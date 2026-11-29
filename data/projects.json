@@ -1,6 +1,6 @@
 {
   "meta": {
-    "snapshot_date": "2026-11-28",
+    "snapshot_date": "2026-11-29",
     "note": "Ngày snapshot là ngày tập hợp catalog, không phải ngày kiểm mọi hồ sơ. last_verified_at/verified_ref/verification_level/sources chỉ cập nhật cho phạm vi thực sự đã đọc. stars là snapshot có ngày/nguồn trong từng hồ sơ và không đại diện chất lượng. Đợt Anh Kỹ Sư AI 2026-11-23 bao phủ 1.295 link, thêm 691 hồ sơ, đối chiếu 4 repo đổi tên; 600 repo đã có giữ phạm vi cũ. Xem METHOD.md, SOURCES.md và data/collections/anhkysuai-kho.json. Ngày 2026-11-24 loại bốn hồ sơ chưa đọc lại được khỏi catalog; xem ghi chú đầu các chuyên mục 02, 12, 23.",
     "categories": [
       "coding-agent",
@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2786,
+    "count": 2787,
     "schema_version": 2
   },
   "projects": [
@@ -54111,6 +54111,34 @@
         "https://github.com/callstack/agent-device/blob/ecb2089867e91c626be0f29e1c41cab466ceb954/packages/command-surface/src/management/app.ts"
       ],
       "verified_ref": "ecb2089867e91c626be0f29e1c41cab466ceb954"
+    },
+    {
+      "id": "derrors-iphone-control",
+      "name": "iphone-control (Derrors)",
+      "repo": "Derrors/iphone-control",
+      "category": "mobile",
+      "license": "MIT (vendor/ có thành phần Impactor theo MPL-2.0 và MIT; WebDriverAgent BSD-3-Clause tải lúc ký, không phân phối kèm)",
+      "stars": 153,
+      "open_source": true,
+      "notes": "Một file nhị phân Rust (Linux/macOS) giữ iPhone/iPad cắm USB và mở cho AI agent qua 18 công cụ MCP, không cần Xcode hay jailbreak. Từ iOS 27 đi đường gốc (remoteAXService đọc cây accessibility, CoreDevice HID, screencaptureservice), không cài gì lên máy, không cần Apple ID; iOS 17–26 đi WebDriverAgent ký bằng Apple ID miễn phí, tự ký lại trước hạn 7 ngày. Điều đáng học: hành động trả màn hình đã đứng yên (then=elements/screenshot), batch 20 bước, tác vụ AI có tạm dừng/giành quyền và token theo tác vụ, phát hành ký Ed25519. Rủi ro: đường WDA mặc định dùng anisette công cộng mac-ani.jkcoxson.com, DDI tải từ mirror cộng đồng, passcode auto-unlock lưu văn bản thường, file vendor MPL-2.0, dự án 0.x mới tạo 2026-11-01. code-read; đọc README, LICENSE, THIRD_PARTY.md, SECURITY.md, Cargo.toml, ci.yml, ictl-ax/src/lib.rs, docs/dev/ios27-native.md (phần đầu), schedule.rs và update.rs (đoạn chính sách cập nhật), chưa chạy upstream. Kiểm 2026-11-29; commit ddc27195199d4d7b9fa1d0126fff3081a020185d; ★ 2026-11-29: 153 (GitHub search API)",
+      "section": "11",
+      "profile_path": "11-browser-computer-use-sandbox/README.md",
+      "profile_anchor": "11-browser-computer-use-sandbox/README.md#ub-iphone-control",
+      "last_verified_at": "2026-11-29",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/Derrors/iphone-control/blob/ddc27195199d4d7b9fa1d0126fff3081a020185d/README.md",
+        "https://github.com/Derrors/iphone-control/blob/ddc27195199d4d7b9fa1d0126fff3081a020185d/LICENSE",
+        "https://github.com/Derrors/iphone-control/blob/ddc27195199d4d7b9fa1d0126fff3081a020185d/THIRD_PARTY.md",
+        "https://github.com/Derrors/iphone-control/blob/ddc27195199d4d7b9fa1d0126fff3081a020185d/SECURITY.md",
+        "https://github.com/Derrors/iphone-control/blob/ddc27195199d4d7b9fa1d0126fff3081a020185d/Cargo.toml",
+        "https://github.com/Derrors/iphone-control/blob/ddc27195199d4d7b9fa1d0126fff3081a020185d/.github/workflows/ci.yml",
+        "https://github.com/Derrors/iphone-control/blob/ddc27195199d4d7b9fa1d0126fff3081a020185d/crates/ictl-ax/src/lib.rs",
+        "https://github.com/Derrors/iphone-control/blob/ddc27195199d4d7b9fa1d0126fff3081a020185d/docs/dev/ios27-native.md",
+        "https://github.com/Derrors/iphone-control/blob/ddc27195199d4d7b9fa1d0126fff3081a020185d/apps/iphone-control/src/schedule.rs",
+        "https://github.com/Derrors/iphone-control/blob/ddc27195199d4d7b9fa1d0126fff3081a020185d/apps/iphone-control/src/update.rs"
+      ],
+      "verified_ref": "ddc27195199d4d7b9fa1d0126fff3081a020185d"
     },
     {
       "id": "authlib",
