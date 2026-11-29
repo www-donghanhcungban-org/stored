@@ -2216,3 +2216,9 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Số liệu 29/11/2026: GitHub search API (★, fork, license, archived, ngày tạo/push); tìm ứng viên bằng `search/repositories` với "generative engine optimization", "answer engine optimization", "ai search visibility".
 - Nguồn chính thức: developers.google.com/search/docs/appearance/ai-features, developers.google.com/search/docs/fundamentals/ai-optimization-guide, developers.google.com/search/docs/essentials/spam-policies, developers.google.com/search/blog/2024/03/core-update-spam-policies (đọc qua kết quả tìm kiếm web, chưa mở trực tiếp); arXiv 2311.09735 và 2510.11438 (dẫn từ README repo).
 - Không chạy mã của repo ngoài.
+
+## Bổ sung 2026-11-29c (100× Engineer Skill → mục 20)
+
+- Ảnh phần đầu README bản tiếng Việt của `DeadInternetStudios/100x-engineer-skill` do người dùng gửi (29/11/2026); clone `blob:none` tại `ea61fdab6104d2d57c392c79e100fb7ae59dee22`, đọc README, LICENSE, NOTICE.md, UPSTREAM.md, package.json, `.github/workflows/ci.yml`, `lib/verify.mjs`, `lib/cursor-sdk.mjs`, `lib/pins.mjs`, `scripts/install.sh`, `plugins/100x/skills/100x/assets/property-checker.mjs.md`, `verify/ledger.tsv`, `evals/PROTOCOL.md`, `docs/plans-and-setup.md`; grep URL và telemetry trong `lib/`, `bin/`.
+- Số liệu 29/11/2026: GitHub search API (★, fork, license, ngày tạo/push) cho repo trên và `cursor/plugins`; tìm `100x engineer skill` thấy bản trùng tên `jazsinedanadyaksa-art/100x-engineer-skill` (clone ra rỗng).
+- Không chạy mã của repo ngoài; mức kiểm là code-read.
