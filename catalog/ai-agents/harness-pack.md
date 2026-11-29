@@ -2,7 +2,7 @@
 
 # harness-pack — AI agent, skill & điều phối
 
-[← Mục lục catalog](../README.md) · 71 hồ sơ.
+[← Mục lục catalog](../README.md) · 73 hồ sơ.
 
 ## Quy trình coding/TDD/review (`coding-workflow`, 16)
 
@@ -46,13 +46,15 @@
 | [Markdown Exporter](../../20-claude-plugins-ecosystem/README.md#nt-markdown-exporter) | `bowenliang123/markdown-exporter` | Apache-2.0 | 275 | đọc mã 2026-11-23 | 20 | Vừa là Agent Skill, plugin Dify, vừa là CLI Python (`md-exporter`) đổi Markdown sang DOCX, PPTX, XLSX, PDF, PNG, SVG, HTML, IPYNB, CSV, JSON, XML, LaTeX hoặc tách code b… |
 | [Carbone agent plugin](../../20-claude-plugins-ecosystem/README.md#nt-carbone-agent-plugin) | `carboneio/carbone-agent-plugin` | Apache-2.0 | 6 | đọc mã 2026-11-23 | 20 | Plugin chính thức của Carbone gồm một skill dạy cú pháp mẫu (tag, vòng lặp, điều kiện, formatter, `:set`) cho DOCX, XLSX, PPTX, HTML, Markdown, PDF form và một máy chủ M… |
 
-## Marketing, bán hàng & kinh doanh (`marketing-business`, 16)
+## Marketing, bán hàng & kinh doanh (`marketing-business`, 18)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
 | [Marketing Skills](../../20-claude-plugins-ecosystem/README.md#3zb-kiểm-ảnh-8-plugin-8-kỹ-năng-8-mcp-bộ-cài-sẵn-cho-claude-ảnh-phandonggiang-người-dùng-gửi-đọc-mã-8112026) | `coreyhaines31/marketingskills` | MIT | 59.094 | đọc tài liệu 2026-11-08 | 20 | 53 skill marketing của Corey Haines (CRO, copywriting, SEO, analytics, growth); |
 | [pm-skills](../../20-claude-plugins-ecosystem/README.md#chuyen-pm-skills) | `phuryn/pm-skills` | MIT | 28.113 | đọc tài liệu 2026-11-18 | 20 | Marketplace plugin quản lý sản phẩm: 72 skill và 42 command chia 9 plugin (discovery, strategy, execution, go-to-market, growth, analytics…), mỗi skill mã hóa một khung… |
 | [Claude SEO](../../20-claude-plugins-ecosystem/README.md#3z-hồ-sơ-agricidanielclaude-seo-claude-seo-plugin-audit-seo-và-geo-cho-claude-code-26-skill--19-agent--1077-test-ảnh-readme-người-dùng-gửi-đọc-mã-5112026) | `AgriciDaniel/claude-seo` | MIT | 27.295 | đọc mã 2026-11-05 | 20 | Plugin SEO/GEO cho Claude Code (marketplace): 26 skill + 19 agent + ~30 script Python (GSC, GA4, CrUX, Bing, Common Crawl, drift baseline); |
+| [geo-seo-claude](../../28-product-discovery-experimentation/README.md#seo-geo-seo-claude) | `zubair-trabzada/geo-seo-claude` | MIT | 11.911 | đọc mã 2026-11-29 | 28 | Skill Claude Code audit GEO trước SEO sau: 15 skill, 5 subagent, script chấm citability từng đoạn, sinh llms.txt, kiểm crawler AI, schema. |
+| [Open SEO MCP Skills (Ryze)](../../28-product-discovery-experimentation/README.md#seo-ryze-open-seo-mcp-skills) | `Ryze-AI-Adgent/open-seo-mcp-skills` | MIT (skill); máy chủ MCP đóng | 10.697 | đọc tài liệu 2026-11-29 | 28 | 8 SKILL.md SEO/GEO cho Claude chạy trên connector MCP đóng của Ryze: thứ hạng từ Search Console, lưu lượng và referral AI từ GA4, volume từ Keyword Planner, đối thủ/back… |
 | [social-media-skills (Charlie Hills)](../../20-claude-plugins-ecosystem/README.md#3f5-đọc-lại-2112026-ảnh-readme-mới-bốn-commit-thêm-rồi-gỡ-claude-reel-editor-banner-giữ-số-cũ-ảnh-người-dùng-gửi) | `charlie947/social-media-skills` | MIT | 4.603 | đọc mã 2026-11-02 | 20 | 17 skill viết nội dung mạng xã hội (LinkedIn là chính), voice-builder làm nền, plugin Claude Code + Codex v1.1.0; |
 | [AI Marketing Skills (Single Grain)](../../20-claude-plugins-ecosystem/README.md#xlsx-2026-11-23-ericosiu-ai-marketing-skills) | `ericosiu/ai-marketing-skills` | MIT | 3.876 | đọc mã 2026-11-23 | 20 | 45 skill marketing/sales-ops của Single Grain, nhiều script Python (enrich, outbound sender, gong); |
 | [Stripe AI (plugin Claude)](../../20-claude-plugins-ecosystem/README.md#3zd-kiểm-danh-sách-7-plugin-thay-7-vị-trí-quickbooks-stripe-shopify-canva-hubspot-legalzoom-zapier-danh-sách-người-dùng-gửi-đọc-mã-20112026) | `stripe/ai` | MIT | 2.075 | đọc mã 2026-11-20 | 20 | Monorepo AI của Stripe; |

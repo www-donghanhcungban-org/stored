@@ -2,7 +2,7 @@
 
 # docs — Học tập, tài liệu & tri thức
 
-[← Mục lục catalog](../README.md) · 104 hồ sơ.
+[← Mục lục catalog](../README.md) · 105 hồ sơ.
 
 ## Site tài liệu (`docs-site`, 21)
 
@@ -45,7 +45,7 @@
 | [seiso](../../16-docs-tools/README.md#nt-seiso) | `scarletkc/seiso` | MIT | 196 | đọc mã 2026-11-23 | 16 | Linter cho quy ước tài liệu mà agent đọc lại làm ngữ cảnh: kind, một nơi sở hữu cho mỗi dữ kiện, con trỏ cụ thể, có exit code 0/1/2 dùng làm cổng CI. |
 | [Sybil](../../16-docs-tools/README.md#factory-docs-executable-2026-11-04) | `simplistix/sybil` | MIT | 91 | đọc mã 2026-11-04 | 16 | Đọc mã 4/11/2026: parser ví dụ reST/Markdown/MyST đưa vào pytest; |
 
-## Tài liệu cho agent (llms.txt, context) (`docs-for-agents`, 6)
+## Tài liệu cho agent (llms.txt, context) (`docs-for-agents`, 7)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -54,6 +54,7 @@
 | [book-to-skill](../../16-docs-tools/README.md#chuyen-book-to-skill) | `virgiliojr94/book-to-skill` | MIT | 38.301 | đọc tài liệu 2026-11-18 | 16 | Biến sách kỹ thuật hoặc thư mục tài liệu (PDF, EPUB, DOCX, MD, HTML…) thành agent skill có cấu trúc: SKILL.md, file theo chương, glossary, để agent nạp khi cần. |
 | [llms.txt](../../16-docs-tools/README.md#ch-llms-txt) | `AnswerDotAI/llms-txt` | Apache-2.0 | 2.701 | đọc tài liệu 2026-11-23 | 16 | đề xuất 9/2024. |
 | [docs.page](../../16-docs-tools/README.md#nt-docs-page) | `invertase/docs.page` | Apache-2.0 | 686 | đọc mã 2026-11-23 | 16 | Lấp khoảng trống docs cho agent: llms.txt và MCP sinh sẵn cho mọi site, kèm CLI check cho CI. |
+| [Dualmark](../../28-product-discovery-experimentation/README.md#seo-dualmark) | `dodopayments/dualmark` | Apache-2.0 | 127 | đọc mã 2026-11-29 | 28 | Hạ tầng AEO: mỗi trang có bản markdown cùng URL chọn bằng content negotiation; |
 | [agent-notion-template-docs (notion-doc)](../../16-docs-tools/README.md#xlsx-2026-11-23-agent-notion-template-docs) | `heyman333/agent-notion-template-docs` | MIT | 106 | đọc tài liệu 2026-11-23 | 16 | Skill notion-doc: tài liệu HTML kiểu Notion từ một template chuẩn + lint + hook PostToolUse fail-open + workflow tuần so token với trang Notion công khai của bên thứ ba; |
 
 ## Sơ đồ & hình vẽ (`diagram`, 5)
