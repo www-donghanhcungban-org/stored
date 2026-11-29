@@ -85,7 +85,7 @@ updated: 2026-10-20
 |---|---|---|---|---|
 | Template sự cố | issue template `incident.md` với trường bắt buộc | CI kiểm template tồn tại | repo | thiếu = đỏ |
 | Post-mortem đúng hạn | script so ngày đóng sự cố (label `sev1`/`sev2`) với file post-mortem | lịch hàng ngày | CI `schedule` | > 5 ngày làm việc = cảnh báo |
-| Hành động có hàng rào máy | script đọc bảng hành động post-mortem | ≥ 1 hàng loại `phòng ngừa|phát hiện` trỏ PR/rule | CI khi merge post-mortem | thiếu = đỏ |
+| Hành động có hàng rào máy | script đọc bảng hành động post-mortem | ≥ 1 hàng loại `phòng ngừa\|phát hiện` trỏ PR/rule | CI khi merge post-mortem | thiếu = đỏ |
 | Hành động quá hạn | script đọc ticket | hàng tháng | lịch | liệt kê |
 | Runbook ↔ alert | script | mọi `runbook_url` trỏ file/URL tồn tại | CI | hỏng = đỏ |
 | Drift sau sự cố | IaC `plan -detailed-exitcode` | sau đóng sự cố | CI | exit 2 = ticket |

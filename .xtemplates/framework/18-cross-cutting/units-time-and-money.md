@@ -77,7 +77,7 @@ updated: 2026-11-24
 
 | Việc kiểm | Công cụ (license) | Lệnh | Đặt ở | Ngưỡng |
 |---|---|---|---|---|
-| Kiểu cột thời gian/tiền | script SQL lint / squawk (GPL-3.0, Postgres) | grep migration `timestamp without time zone|FLOAT|REAL|DOUBLE` | CI | 0 ở cột thời điểm/tiền |
+| Kiểu cột thời gian/tiền | script SQL lint / squawk (GPL-3.0, Postgres) | grep migration `timestamp without time zone\|FLOAT\|REAL\|DOUBLE` | CI | 0 ở cột thời điểm/tiền |
 | API naive/float | Semgrep OSS rule tự viết; ESLint `no-restricted-syntax`; ruff `DTZ001–DTZ012` (flake8-datetimez) | `ruff check --select DTZ`; `lint` | hook + CI | 0 |
 | tzdata tươi | script so `tzdata.IANA_VERSION`/`process.versions.tz` với `https://www.iana.org/time-zones` | cron tuần | CI | ≤ 1 năm tuổi |
 | DST/biên ngày | test với clock giả (`@sinonjs/fake-timers`, `freezegun`/`time-machine`, `testing/clock`) | `test` | CI | pass |

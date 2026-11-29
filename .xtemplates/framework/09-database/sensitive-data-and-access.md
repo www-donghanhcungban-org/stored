@@ -93,10 +93,10 @@ updated: 2026-11-24
 | Bí mật trong code | gitleaks (xem [`../12-security/secrets-management.md`](../12-security/secrets-management.md)) | theo module đó | pre-commit + CI | 0 |
 | TLS/`pg_hba` | kiểm cấu hình (IaC test/conftest) + test kết nối `sslmode=disable` | script | CI | từ chối |
 | Ẩn danh hoá bản sao | `scripts/anonymize.sql` (dự án tự viết) + test | pipeline tạo staging | CI | không có PII mẫu |
-| Xoá theo yêu cầu | `scripts/erase-user.*` + test | CI | 0 dòng PII còn lại |
-| Lưu giữ/xoá quá hạn | job cron + test | CI nightly | 0 bản ghi quá hạn |
+| Xoá theo yêu cầu | `scripts/erase-user.*` + test | CI | 0 dòng PII còn lại | |
+| Lưu giữ/xoá quá hạn | job cron + test | CI nightly | 0 bản ghi quá hạn | |
 | Cứng hoá máy chủ | CIS Benchmark PostgreSQL 18 v1.0.0 (tài liệu); công cụ quét **chưa xác minh** | báo cáo | hằng quý | sai lệch có lý do |
-| Audit log bất biến | test `UPDATE/DELETE audit_log` bằng vai trò app | CI | bị từ chối |
+| Audit log bất biến | test `UPDATE/DELETE audit_log` bằng vai trò app | CI | bị từ chối | |
 
 ## Nguồn
 

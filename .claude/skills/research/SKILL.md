@@ -11,6 +11,7 @@ argument-hint: "<chủ đề hoặc danh sách công nghệ cần xác minh>"
 Luật: `<FW>/00-method/evidence-and-sources.md` (13 luật). Không chọn theo trí nhớ. Không xác minh được → ghi **(chưa xác minh)**.
 
 ## Quy trình
+
 1. **Đặt câu hỏi đúng:** cần gì (năng lực), ràng buộc (giấy phép, chi phí, đội, hạ tầng, pháp lý), quy mô S/M/L, hồ sơ dự án.
 2. **Đọc khung trước:** hồ sơ (`<FW>/02-profiles/<slug>.md`) đã có stack mặc định + phiên bản + ngày, chỉ là điểm xuất phát: **luôn xác minh lại trước khi dùng và ghi ngày** (`<FW>/00-method/conventions.md` §6); cái hồ sơ chưa có thì tra mới.
 3. **Xác minh sống** (giao subagent `researcher` khi nhiều mục; ≥ 3 mục độc lập, có tool Workflow và người gõ trực tiếp `/research` trong phiên tương tác → một workflow: mỗi mục một `agent()` `agentType: 'researcher'`, rồi một `agent()` `researcher` đối chiếu chéo nguồn mâu thuẫn — lô ≤ 5, không lọc `null`, không tự chạy lại (mục `null`/bị chặn → ghi **(chưa xác minh)**, báo người), khuôn `/audit` §3, ADR-0049; gọi khác (`/autopilot`, `/complete`) → subagent; phiên chính chọn và đề xuất ở bước 4–5):
@@ -27,6 +28,7 @@ Luật: `<FW>/00-method/evidence-and-sources.md` (13 luật). Không chọn theo
 5. **Đề xuất:** mặc định + lý do + 1–2 thay thế + điều kiện đổi; ghi ADR (`/adr`) nếu là quyết định lớn.
 
 ## Đầu ra (bảng)
+
 | Thành phần | Chọn | Phiên bản | Nguồn + ngày xác minh | Thay thế | Lý do/điều kiện |
 |---|---|---|---|---|---|
 

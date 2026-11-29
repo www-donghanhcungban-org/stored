@@ -48,7 +48,7 @@ Mọi object dùng đúng bộ khoá đã nêu; khoá thừa cũng bị từ ch�
 | `content_sha256` | Digest nội dung triển khai được đánh giá, so với policy ngoài report. |
 | `runtime` | Object `{implementation, version, platform}` bằng chuỗi khác rỗng, so chính xác với policy. |
 | `claim` | Một trong bốn loại ở bảng dưới. |
-| `execution` | Object `{mode, cache, attempts_per_case}`. `mode=fresh|replay`; `cache=off|provider|replay`; `attempts_per_case` là số nguyên 1–1000. `mode=replay` khi và chỉ khi `cache=replay`. |
+| `execution` | Object `{mode, cache, attempts_per_case}`. `mode=fresh\|replay`;`cache=off\|provider\|replay`;`attempts_per_case` là số nguyên 1–1000. `mode=replay` khi và chỉ khi `cache=replay`. |
 | `cases` | Mảng 1–100.000 bản ghi, mỗi cặp `id`/`attempt` duy nhất. Giới hạn bytes vẫn áp dụng trước giới hạn số ca. |
 | `counts` | Object gồm `total`, `eligible` và đủ sáu trạng thái. Các giá trị là số nguyên không âm, khớp hoàn toàn với `cases`. |
 

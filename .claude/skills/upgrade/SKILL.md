@@ -11,6 +11,7 @@ runtime còn hỗ trợ, `007` cập nhật tự động, `008` ghim SHA/digest,
 toolchain, `020` major tự làm khi L3), `<FW>/12-security/supply-chain.md`. Phiên bản lấy từ **nguồn sống**, ghi ngày (`/research`).
 
 ## 1. Kiểm kê
+
 1. Liệt kê: runtime (`.python-version`, `.nvmrc`/`engines`, `go`, `rust-toolchain`), gói (manifest + lockfile), action CI (`uses:`),
    base image (`FROM`), công cụ ghim (requirements có hash, pre-commit). Ghi bản hiện tại.
 2. Tra bản **ổn định mới nhất** từ registry/trang phát hành chính thức (PyPI, npm, endoflife.date, GitHub Releases không đánh dấu
@@ -18,19 +19,22 @@ toolchain, `020` major tự làm khi L3), `<FW>/12-security/supply-chain.md`. Ph
 3. Ghi bảng: thành phần · hiện tại · ổn định mới nhất · loại (patch/minor/major) · nguồn + ngày.
 
 ## 2. Nâng theo nhóm nhỏ (mỗi nhóm một PR nháp — `LOOP-STOP-031`)
-4. Thứ tự: bản vá bảo mật → patch/minor gom theo hệ sinh thái → từng major một PR riêng → runtime sau cùng.
-5. Đổi bản bằng công cụ của hệ sinh thái (`npm install x@ver`, `uv lock --upgrade-package`, `pip-compile --generate-hashes`…),
+
+1. Thứ tự: bản vá bảo mật → patch/minor gom theo hệ sinh thái → từng major một PR riêng → runtime sau cùng.
+2. Đổi bản bằng công cụ của hệ sinh thái (`npm install x@ver`, `uv lock --upgrade-package`, `pip-compile --generate-hashes`…),
    **cập nhật lockfile và hash**; action/image ghim lại theo SHA/digest của bản mới (`BASE-DEP-008`), comment ghi tag.
-6. **Major:** đọc changelog/hướng dẫn migration của upstream từ bản hiện tại tới bản đích; liệt kê breaking change chạm repo
+3. **Major:** đọc changelog/hướng dẫn migration của upstream từ bản hiện tại tới bản đích; liệt kê breaking change chạm repo
    (`grep` API bị bỏ/đổi); sửa code; thêm test cho hành vi đổi. Link changelog vào PR.
-7. Chạy cổng đầy đủ (`/gate`): build · typecheck · lint · test (+ e2e khi chạm UI). Đỏ do breaking change → sửa; đỏ không giải thích được
+4. Chạy cổng đầy đủ (`/gate`): build · typecheck · lint · test (+ e2e khi chạm UI). Đỏ do breaking change → sửa; đỏ không giải thích được
    → `/debug`; không hạ ngưỡng, không ghim ngược lặng lẽ.
 
 ## 3. Quyết và merge
-8. `xt.py loop decide` ghi D-NNN cho mỗi major: rủi ro · cách kiểm · **đường lùi** (revert PR; với runtime: giữ bản cũ trong CI một vòng).
-9. Merge theo làn (`xt.py pr next`). Tự chủ (`BASE-DEP-020`): khi `merge_autonomy: L3` + `merge_hard_exceptions: auto`, autopilot làm
+
+1. `xt.py loop decide` ghi D-NNN cho mỗi major: rủi ro · cách kiểm · **đường lùi** (revert PR; với runtime: giữ bản cũ trong CI một vòng).
+2. Merge theo làn (`xt.py pr next`). Tự chủ (`BASE-DEP-020`): khi `merge_autonomy: L3` + `merge_hard_exceptions: auto`, autopilot làm
    trọn PR major có reviewer năng lực cao hơn duyệt ở head; runtime, engine CSDL, thư viện auth/mật mã vẫn theo `BASE-DEP-012`.
-10. Bản cần mà chỉ có pre-release: không dùng, trừ khi ADR nêu lý do và ngày bỏ (`BASE-DEP-019`).
+3. Bản cần mà chỉ có pre-release: không dùng, trừ khi ADR nêu lý do và ngày bỏ (`BASE-DEP-019`).
 
 ## Báo cáo
+
 Bảng kiểm kê · nhóm đã nâng (PR) · breaking change đã xử lý · lệnh cổng + exit code · thành phần giữ lại và lý do · lần rà kế tiếp.

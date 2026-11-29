@@ -25,7 +25,7 @@ updated: 2026-10-13
 - stdin chung: `session_id`, `transcript_path`, `cwd`, `hook_event_name`, `permission_mode`, …; riêng Stop:
   `stop_hook_active`, `last_assistant_message`, `background_tasks`, `session_crons`.
 - Chặn dừng: exit 0 + stdout `{"decision":"block","reason":"..."}` (`reason` bắt buộc, được đưa cho Claude); hoặc exit 2
-  + stderr. Không có `decision` = cho dừng.
+  - stderr. Không có `decision` = cho dừng.
 - Bảo vệ vòng lặp có sẵn: sau **8 lần** liên tiếp hook chặn mà không có tool call xen giữa, Claude Code bỏ qua lần chặn
   kế tiếp (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`). Có tool call thì đếm lại.
 - Stop không chạy khi người dùng ngắt; lỗi API chạy `StopFailure`. `matcher` trên Stop bị bỏ qua.

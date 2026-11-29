@@ -76,7 +76,7 @@ updated: 2026-10-15
 | Việc | Công cụ / lệnh | Đặt ở | Ngưỡng |
 |---|---|---|---|
 | `PROJECT.md` đủ mục bắt buộc | `rg -c "^## " PROJECT.md` đối chiếu danh sách mục của mẫu; hoặc script `scripts/check-project-md.sh` tự viết | CI (job docs) | Thiếu mục → đỏ |
-| Không còn chỗ điền | `rg -n "<ĐIỀN|\[chặn\]|TODO" PROJECT.md` | pre-commit + CI | 0 kết quả tại cổng G0 |
+| Không còn chỗ điền | `rg -n "<ĐIỀN\|\[chặn\]\|TODO" PROJECT.md` | pre-commit + CI | 0 kết quả tại cổng G0 |
 | ID yêu cầu không trùng | `rg -o "R-[0-9]{3}" PROJECT.md \| sort \| uniq -d` | CI | Rỗng |
 | Liên kết bằng chứng còn sống | `lychee PROJECT.md docs/` (MIT/Apache-2.0) | CI hằng tuần | 0 link hỏng |
 | Markdown hợp lệ | `markdownlint-cli2 "**/*.md"` (MIT) | pre-commit | 0 lỗi |

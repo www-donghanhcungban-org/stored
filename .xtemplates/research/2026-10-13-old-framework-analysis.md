@@ -28,6 +28,7 @@ copy-framework.sh/.ps1: Lớp 1 copy thẳng, file gốc copy-if-absent (.framew
 ```
 
 **Triết lý cốt lõi (nhất quán xuyên suốt, là tài sản lớn nhất):**
+
 - **9 giai đoạn + cổng** (`01-process-and-standards.md`): GĐ0 ý tưởng → GĐ8 sau ra mắt, mỗi GĐ có "Cổng" + "Đầu ra"; 7 nguyên tắc nền; **ba tầng phòng thủ** (AI kỷ luật → hook cục bộ → CI+branch protection).
 - **Research-first** (`03-tech-selection…` Nguyên tắc số 1): không đề xuất phiên bản theo trí nhớ, xác minh nguồn sống, ghi ngày; 19 khía cạnh đề xuất chủ động (PHẦN A); heuristic "proven/boring ở lõi, cách tân 1 chỗ".
 - **ADR** không sửa cũ, đổi ý viết mới (`docs/adr/0000-template.md`; ADR-0003 là ví dụ rất tốt).
@@ -66,6 +67,7 @@ copy-framework.sh/.ps1: Lớp 1 copy thẳng, file gốc copy-if-absent (.framew
 ## 3. Điểm yếu / lỗ hổng
 
 **3a. Trùng lặp nặng (cùng nội dung ở ≥4 chỗ):**
+
 - Cổng commit/merge: CLAUDE.md §5–§6, KHUNG-2 Phần A, `gate.md`, `CONTRIBUTING.md`, runbook Phần B, PR template.
 - DoD: KHUNG-1 GĐ1, PR template, CONTRIBUTING, PROJECT.md §8. DoR: KHUNG-1, supplements N1.7, CONTRIBUTING, runbook B.
 - "Dự án cấm": CLAUDE.md §0b, README, KHUNG-3 A0, runbook đầu file, consult.md.
@@ -76,6 +78,7 @@ copy-framework.sh/.ps1: Lớp 1 copy thẳng, file gốc copy-if-absent (.framew
 - Runbook Phần A Bước 4 ≈ Phần D ≈ Phần E §1 (ba lần cùng danh sách gói/hàng rào).
 
 **3b. Mâu thuẫn thật:**
+
 - **Tên model**: CLAUDE.md §1 và `models-and-automation.md` nói **Opus 4.8** (`claude-opus-4-8`, 7 lần); spec §A11.2 và ADR-0002 nói **Opus 5** (`claude-opus-5`, 8 lần). Giá Sonnet 5: supplements/models nói $3/$15 (2026-07), spec nói $2/$10 (2026-09).
 - Spec dòng 6 ghi "hồ sơ **C3 + C7**" cho Backend/API — theo KHUNG-3, C3 là Desktop, Backend/API là **C4**.
 - `PROGRESS.md` (376 dòng) ghi "Giai đoạn hiện tại: GĐ 7" cho một repo khung (mô hình 9 GĐ không khớp); nửa sau là nhật ký của repo **Claude-Agents** (PR #40/#45/#47, ADR-0028) chứ không phải khung này; "Nợ kỹ thuật: (không có)" trong khi "Tiếp theo" còn ≥3 việc treo; bullet đầu "Đã xong" vẫn nhắc file `CONG-CU-OPUSPLAN-CHO-DU-AN.md` và `thuc-thi` (tên đã xóa).
@@ -88,6 +91,7 @@ copy-framework.sh/.ps1: Lớp 1 copy thẳng, file gốc copy-if-absent (.framew
 **3d. Chỉ nói chung chung:** hồ sơ C2–C10 (mỗi cái 1 bảng, không checklist, không file cấu hình); `ui-ux.md`; KHUNG-1 GĐ7 ra mắt (7 dòng); Phần A mục 6 pháp lý (1 dòng "GDPR/Nghị định 13"); observability ngoài Sentry; test data (3 dòng); `01-process` còn trỏ "xem file hướng dẫn pre-commit + CI" (tên cũ, mơ hồ).
 
 **3e. Chủ đề thiếu hẳn:**
+
 - **AI agent/agentic như một hồ sơ dự án**: KHUNG-3 C7 chỉ có 1 câu "dùng model Claude mới nhất (xem skill claude-api)". Spec 2487 dòng rất sâu nhưng là đặc tả cho *một* hệ nội bộ (Claude-Agents), chưa được tích hợp thành hồ sơ C11 + checklist cổng (eval, prompt-as-code, tool gateway, OWASP ASI) dùng được cho dự án khác.
 - **Ngành nghề đặc thù**: không có (e-commerce/thanh toán, fintech, y tế, giáo dục, SaaS multi-tenant); chỉ 1 dòng "ngành đặc thù phải rà trước" ở spec §A4.6.3.
 - **Backend/database chi tiết**: không có quy ước API (dạng lỗi, phân trang, versioning, OpenAPI), auth patterns (session/JWT/OAuth), caching/queue/job nền, N+1/index/transaction, data modeling ngoài 5 gạch đầu dòng GĐ2; migration chỉ cho Supabase.
@@ -122,6 +126,7 @@ copy-framework.sh/.ps1: Lớp 1 copy thẳng, file gốc copy-if-absent (.framew
 ## 5. Giữ nguyên văn/gần nguyên văn vs viết lại
 
 **Giữ (gần nguyên văn):**
+
 - CLAUDE.md §2 (quản lý), §4 (chống ảo giác), §7 (báo cáo), §9 (dừng & hỏi), §8 quy trình PR→merge FIFO.
 - `01-process`: 7 nguyên tắc nền, bảng 9 GĐ + cổng, DoD/DoR, ba tầng phòng thủ.
 - `02-ai-rules` Phần A toàn bộ; mẫu PROJECT.md Phần B.
@@ -136,6 +141,7 @@ copy-framework.sh/.ps1: Lớp 1 copy thẳng, file gốc copy-if-absent (.framew
 - `case-study-greenfield-dry-run.md` (giữ làm bằng chứng lịch sử).
 
 **Nên viết lại:**
+
 - CLAUDE.md §1 (15 bullet TRIGGER dày đặc), §3/§5/§6 (web-bias + `[ĐIỀN]`), §10.
 - README (web-centric, danh sách file lỗi thời).
 - Runbook: gộp Phần A/D/E, tách phần web ra hồ sơ C1.

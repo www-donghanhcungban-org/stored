@@ -49,7 +49,7 @@ python3 .xtemplates/scripts/xt.py blueprint-status BLUEPRINT.md --strict --run
 2. **Tick bằng bằng chứng máy chạy lại được** (`LOOP-DESIGN-023`): chỉ đổi `[ ]` → `[x]` khi phần "→ Kiểm" của mục
    chạy được bằng lệnh, và ghi lệnh đó ở cuối dòng: `— Kiểm: \`<lệnh exit 0 = đạt>\`` — một cặp backtick, nhiều lệnh gộp bằng `&&` (vd `— Kiểm: \`test -f .env.example && git check-ignore -q .env\``).
    `blueprint-status --run` và `loop verify` chạy lại mọi lệnh này; đỏ = mục **chưa đạt** dù đã tick. Mục không có cách
-   kiểm bằng lệnh (tài liệu, quyết định) ghi `— Bằng chứng: <file:dòng | URL job CI>`; `--run` liệt kê số MUST tick kiểu
+   kiểm bằng lệnh (tài liệu, quyết định) ghi `— Bằng chứng: <file:dòng | URL job CI>`;`--run` liệt kê số MUST tick kiểu
    này để reviewer soát. Mục còn thiếu có thể ghi `— Thiếu: <việc cần làm>`. Ghi bằng chứng ở PR tương ứng.
 3. **Miễn trừ có lý do**: mục không áp dụng → `[~]` kèm `— Không áp dụng: <điều kiện>` (vd "không có thanh toán"); mục có áp dụng mà bỏ/hoãn → `— Miễn: <lý do>`, ở mức MUST thêm `Duyệt: "<lời chủ dự án>" <ngày>` hoặc link (`LOOP-STOP-024`). Máy chặn miễn
    trừ thiếu lý do, và mục ghi **cả hai** nghĩa (`Không áp dụng` lẫn `Miễn`) ở mọi mức (T-2511).

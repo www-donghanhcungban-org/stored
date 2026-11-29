@@ -89,11 +89,11 @@ updated: 2026-11-24
 | Plan FTS dùng GIN | `EXPLAIN (ANALYZE)` + script | như DB-PERF | CI | Bitmap Index Scan |
 | Cách ly quyền trong kết quả | test tích hợp 2 tenant | `pytest tests/search/test_acl.py` | CI | 0 rò |
 | Tái dựng index | `scripts/reindex.*` | CI trên mẫu | CI | exit 0, truy vấn mẫu đúng |
-| Độ trễ đồng bộ | metric + cảnh báo | production | ≤ ngưỡng SLO |
+| Độ trễ đồng bộ | metric + cảnh báo | production | ≤ ngưỡng SLO | |
 | Chiều vector/model | ràng buộc `vector(n)` + cột model | test chèn sai chiều | CI | bị từ chối |
 | Meilisearch/OpenSearch | Meilisearch 1.55.0 MIT · OpenSearch 3.9.0 Apache-2.0 (testcontainers) | test tích hợp | CI | xanh |
 | Giấy phép engine | bảng license/SBOM (xem [`../12-security/supply-chain.md`](../12-security/supply-chain.md)) | theo module đó | CI | không có license cấm |
-| Mặc định ngôn ngữ + tiền xử lý | test truy vấn tiếng Việt qua đúng đường code thư viện; so `preprocess_version` index ↔ query | CI | mặc định `english`/`-en` chưa thay (hoặc chưa ghi lý do) = đỏ; lệch phiên bản = từ chối |
+| Mặc định ngôn ngữ + tiền xử lý | test truy vấn tiếng Việt qua đúng đường code thư viện; so `preprocess_version` index ↔ query | CI | mặc định `english`/`-en` chưa thay (hoặc chưa ghi lý do) = đỏ; lệch phiên bản = từ chối | |
 
 ## Nguồn
 

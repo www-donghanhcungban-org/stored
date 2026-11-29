@@ -65,6 +65,7 @@ cổng TCP/UDP, không lọc tên miền), `sandbox-exec` (Apple đánh dấu DE
 ## 3. Chi tiết theo công cụ (dữ kiện, nguồn, ngày)
 
 ### Claude Code
+
 - 33 sự kiện hook (gồm SessionStart, UserPromptSubmit, PreToolUse, PermissionRequest, PostToolUse(+Failure), Stop,
   StopFailure, SubagentStart/Stop, PreCompact, PostCompact, SessionEnd); handler `command`/`http`/`mcp_tool`/`prompt`/`agent`.
   Stdin: `session_id`, `cwd`, `permission_mode`, `hook_event_name`, `transcript_path`, `tool_name`, `tool_input`,
@@ -76,6 +77,7 @@ cổng TCP/UDP, không lọc tên miền), `sandbox-exec` (Apple đánh dấu DE
   registry.npmjs.org/@anthropic-ai/claude-code/latest → 2.1.316 (2026-11-02).
 
 ### OpenAI Codex CLI
+
 - Hook: 12 sự kiện; cấu hình `~/.codex/hooks.json|config.toml`, `<repo>/.codex/hooks.json` (chỉ khi lớp `.codex` dự án được
   tin cậy); bật mặc định (`features.hooks = false` để tắt). Docs: "a useful guardrail, not a complete enforcement boundary".
 - Sandbox: `approval_policy` on-request/never/granular; `sandbox_mode` read-only/workspace-write/danger-full-access;
@@ -85,6 +87,7 @@ cổng TCP/UDP, không lọc tên miền), `sandbox-exec` (Apple đánh dấu DE
   `rust-v0.166.0` = `6ff1e1ca…` (2026-11-02).
 
 ### Gemini CLI
+
 - 11 sự kiện (`SessionStart`, `BeforeAgent`, `AfterAgent`, `BeforeModel`, `AfterModel`, `BeforeToolSelection`, `BeforeTool`,
   `AfterTool`, `PreCompress`, `Notification`, `SessionEnd`); `hooksConfig.enabled` mặc định true; hook dự án có fingerprint,
   đổi → cảnh báo; env `GEMINI_PROJECT_DIR` và alias `CLAUDE_PROJECT_DIR`.
@@ -94,6 +97,7 @@ cổng TCP/UDP, không lọc tên miền), `sandbox-exec` (Apple đánh dấu DE
   `6814e00d6b148c3a1d57244d5d7040f7c541009d`.
 
 ### Cursor
+
 - `.cursor/hooks.json` (`version: 1`); sự kiện: `sessionStart/End`, `preToolUse`, `postToolUse(+Failure)`,
   `beforeShellExecution`, `afterShellExecution`, `beforeMCPExecution`, `beforeReadFile`, `afterFileEdit`,
   `beforeSubmitPrompt`, `preCompact`, `stop`, `workspaceOpen`…; khoá `matcher`, `timeout`, `failClosed`, `loop_limit`.
@@ -104,6 +108,7 @@ cổng TCP/UDP, không lọc tên miền), `sandbox-exec` (Apple đánh dấu DE
   reference/permissions}, /docs/agent/security/run-modes, cursor.com/install (đọc, không chạy) — 2026-11-02.
 
 ### GitHub Copilot CLI
+
 - Hook: `.github/hooks/*.json`, `~/.copilot/hooks/`, `.github/copilot/settings(.local).json`, policy
   `/etc/github-copilot/policy.d/`; 14 sự kiện; `preToolUse` trả `permissionDecision` + `permissionDecisionReason` (bắt
   buộc khi deny) + `modifiedArgs`; `ask` dưới cloud agent = deny.
@@ -114,6 +119,7 @@ cổng TCP/UDP, không lọc tên miền), `sandbox-exec` (Apple đánh dấu DE
   1.0.105 (publish 2026-10-28T00:44Z); repo github/copilot-cli HEAD `e1928292498b` (chỉ README/LICENSE/install.sh).
 
 ### Grok Build (xAI) và grok-cli cộng đồng
+
 - Chính chủ: repo xai-org/grok-build (Rust, Apache-2.0, "Synced from monorepo", không nhận đóng góp ngoài); 14 sự kiện
   hook, **chỉ `PreToolUse` chặn**; hook dự án cần `/hooks-trust` hoặc `--trust`. Quyền `ask`/`auto`/`always-approve`; sandbox
   profile `workspace|devbox|read-only|strict` + `.grok/sandbox.toml`; `requirements.toml` khoá chính sách; auto-update mặc
@@ -125,6 +131,7 @@ cổng TCP/UDP, không lọc tên miền), `sandbox-exec` (Apple đánh dấu DE
   `git ls-remote` hai repo (2026-11-02).
 
 ### OpenCode
+
 - Hai repo cùng tên: anomalyco/opencode (trước là sst/opencode; MIT; v1.19.5) và opencode-ai/opencode (**archived
   2025-09-18**, thành charmbracelet/crush). Plugin từ `.opencode/plugins/`, `~/.config/opencode/plugins/`, mảng `plugin`
   (npm, cài bằng Bun); sự kiện `tool.execute.before/after`, `session.idle`, `permission.asked/replied`, `file.edited`,
@@ -134,6 +141,7 @@ cổng TCP/UDP, không lọc tên miền), `sandbox-exec` (Apple đánh dấu DE
   (có `postinstall`); tag `v1.19.5` = `810c0eba…`.
 
 ### Chuẩn AGENTS.md
+
 - agents.md (MIT, 38 commit, không Releases), do Agentic AI Foundation (Linux Foundation) quản lý từ 2025-12-09; OpenAI phát
   hành 2025-08. Spec: Markdown thuần, gần-nhất thắng, prompt người dùng ghi đè; **không** import/include, không phiên bản.
   Danh sách công cụ đọc AGENTS.md trên site là tự công bố; đã tự đối chiếu docs chính thức cho Codex, Claude Code, Cursor,
@@ -141,6 +149,7 @@ cổng TCP/UDP, không lọc tên miền), `sandbox-exec` (Apple đánh dấu DE
   (2026-11-02).
 
 ### Sandbox độc lập
+
 - sandbox-runtime (anthropics/sandbox-runtime, HEAD `98a4016d` 2026-10-25): Seatbelt (macOS), bubblewrap + netns + seccomp
   (Linux x64/arm64), Windows alpha; proxy HTTP + SOCKS5 với `allowedDomains`/`deniedDomains` (deny thắng), kiểm địa chỉ đã
   phân giải; cần `bwrap`, `socat`, `ripgrep`; `srt "<lệnh>"`. bubblewrap v0.13.1 (tag 2026-10-14). Landlock từ Linux 5.13,
@@ -207,6 +216,7 @@ cổng TCP/UDP, không lọc tên miền), `sandbox-exec` (Apple đánh dấu DE
 > dưới (không chạy mã). Mục còn chưa chắc giữ nhãn **(chưa xác minh)**; nguồn diễn đàn ghi **thứ cấp**.
 
 **Shell tool và `SHELL`/`PATH` (wrapper trên PATH có chặn được lệnh không):**
+
 - Claude Code: `CLAUDE_CODE_SHELL` nhận bash/zsh; tự dò dùng `$SHELL` nếu là bash/zsh, không thì zsh rồi bash trên `PATH`;
   `CLAUDE_CODE_SHELL_PREFIX` bọc lệnh Bash tool, hook, MCP stdio (docs ghi "logging or auditing", hook PowerShell và dạng
   exec không qua prefix) — code.claude.com/docs/en/env-vars.

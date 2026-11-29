@@ -5,6 +5,7 @@ updated: 2026-10-13
 ---
 
 # BÁO CÁO NGHIÊN CỨU: Xây dựng AI agent / agentic system / ứng dụng LLM đạt chất lượng production
+
 **Ngày nghiên cứu:** 2026-10-13 · **Phương pháp:** WebFetch trực tiếp trang chính thống (Anthropic docs, MCP spec, A2A spec, OWASP, PyPI/GitHub releases…) + WebSearch (mode extended) cho tin mới. Mọi mục ghi rõ mức xác minh: **[F]** = fetch trực tiếp nguồn gốc; **[S]** = chỉ qua kết quả tìm kiếm/nguồn thứ cấp; **[K]** = từ kiến thức nền, chưa xác minh sống. *Lưu ý:* quota WebSearch của phiên đã hết ở bước cuối, nên vài chi tiết thứ cấp (ghi [S]) chưa được đối chiếu lần hai.
 
 ---
@@ -12,6 +13,7 @@ updated: 2026-10-13
 ## 1. NỀN TẢNG ANTHROPIC
 
 ### 1.1 Claude Agent SDK (Claude Code đóng gói thành thư viện)
+
 | Mục | Giá trị | Xác minh |
 |---|---|---|
 | Python `claude-agent-sdk` | **0.2.165** (2026-10-08) | [F] PyPI |
@@ -44,15 +46,18 @@ updated: 2026-10-13
 **Claude Managed Agents (beta `managed-agents-2026-04-01`)** [F]: Agent (model/system/tools/MCP/skills, versioned) → Environment (cloud sandbox hoặc **self-hosted sandbox**) → Session (SSE events, steer/interrupt) → Events; thêm Vaults (credential thay thế tại egress), scheduled deployments (cron), outcomes (grader theo rubric), multiagent/dynamic workflows, memory stores (`agent-memory-2026-07-22`); **không** eligible ZDR/HIPAA BAA; rate limit 300 create/1.200 read rpm.
 
 ### 1.2 Claude API (Messages) — trạng thái 2026-10-13 [F] (platform.claude.com/docs/en/about-claude/models/overview + skill `claude-api` cache 2026-10-06)
+
 | Model | ID | Giá in/out $/MTok | Ghi chú |
 |---|---|---|---|
 | Claude Fable 5.1 | `claude-fable-5-1` | 10 / 50 | thinking luôn bật, effort mặc định `high`, cache read 2.5% |
 | Claude Opus 5.5 (mặc định khuyến nghị) | `claude-opus-5-5` | 4 / 20 | thinking luôn bật, effort mặc định **`medium`**, cache read 5% |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | 2 / 10 | effort mặc định `high`; tắt thinking bằng `{type:"between_tools"}` |
 | Claude Haiku 5.5 | `claude-haiku-5-5` | từ 0.10 / 0.50 (≤100K prompt) | effort mặc định `medium` |
+
 Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement không sớm hơn 9–10/2027. Legacy còn dùng: Fable 5, Opus 5/4.8/4.7/4.6/4.5, Sonnet 5/4.6, Haiku 4.5. ID là snapshot pinned, **không thêm hậu tố ngày**. Models API trả `max_input_tokens`, `max_tokens`, `capabilities`, `line`.
 
 **Quy tắc API có thể biến thành checklist:**
+
 - ☐ **Thinking**: dùng `thinking: {type:"adaptive"}` (hoặc bỏ qua); `budget_tokens` **bị 400** trên 5.x; điều khiển bằng `output_config.effort` = low/medium/high/xhigh/max; `display` mặc định `"omitted"` → đặt `"summarized"` nếu UI cần hiện reasoning; `"updates"` (beta `thinking-display-updates-2026-08-18`) cho progress notes.
 - ☐ **Không prefill assistant** (400 từ 4.6+); dùng structured outputs.
 - ☐ **Forced `tool_choice` any/tool → 400** trên Fable 5.1 / Opus 5.5 / Sonnet 5.5 → dùng `auto` + `strict:true` + chỉ dẫn trong prompt.
@@ -67,6 +72,7 @@ Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement k
 - ☐ **Khác**: task budgets (beta `task-budgets-2026-03-13`, min 20.000), fast mode (beta `fast-mode-2026-02-01`, Opus 5/5.5/4.8), `inference_geo`, Admin API beta (từ 2026-08-26), WIF; SDK `max_retries` mặc định 2, timeout 10 phút (TS tính **ms**); streaming cho `max_tokens` lớn.
 
 ### 1.3 Hướng dẫn kỹ thuật của Anthropic (ngày xác minh [F] từ anthropic.com/engineering)
+
 | Bài | Ngày | URL |
 |---|---|---|
 | Building effective agents | 2024-12-19 | anthropic.com/engineering/building-effective-agents |
@@ -92,6 +98,7 @@ Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement k
 | A harness for every task: dynamic workflows in Claude Code | 2026-06-02 | claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code |
 
 **Checklist rút ra (Building effective agents + Context engineering + Writing tools):**
+
 - ☐ Bắt đầu từ cách đơn giản nhất: 1 lời gọi → workflow → agent; chỉ nâng cấp khi đo thấy cần (4 tiêu chí: complexity, value, viability, cost of error).
 - ☐ 3 nguyên tắc agent: **đơn giản, minh bạch (hiện bước lập kế hoạch), ACI (giao diện agent–máy tính) được thiết kế & test như HCI**.
 - ☐ System prompt ở "độ cao đúng": không if-else cứng, không mơ hồ; bắt đầu tối thiểu rồi bổ sung theo lỗi quan sát được; ví dụ canonical thay vì liệt kê mọi edge case.
@@ -99,6 +106,7 @@ Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement k
 - ☐ Tool: thiết kế quanh việc agent cần làm (không bọc 1:1 endpoint); gộp bước (vd `schedule_event`); ưu tiên search hơn list-all; namespacing theo service/resource; trả trường ý nghĩa (tên thay UUID), tham số `response_format` concise/detailed; phân trang/truncate có hướng dẫn thu hẹp; **lỗi nói rõ cái gì sai + cách sửa + ví dụ input hợp lệ**; tên tham số không mơ hồ (`user_id`); schema chặt; dùng MCP annotations cho tool phá hủy/open-world; **mọi thay đổi description phải đo bằng eval** (đường dẫn tuyệt đối thay tương đối là ví dụ "poka-yoke").
 
 ### 1.4 Chính sách & hiến pháp
+
 - **Claude's constitution** (2026-01-22, CC0) [S — anthropic.com/news/claude-new-constitution]: thứ tự ưu tiên *broadly safe → ethical → tuân thủ guideline Anthropic → helpful*; có "hard constraints" (vd không hỗ trợ vũ khí hủy diệt hàng loạt, không phá hoại giám sát của con người).
 - **Usage Policy update** (công bố 2026-10-08, **hiệu lực 2026-11-12**) [F — anthropic.com/news/2026-usage-policy-update]: yêu cầu khi Claude điều khiển **phần cứng vật lý** (operator quan sát & dừng được; thiết bị về trạng thái an toàn khi mất kết nối; "Model Hardware Standard"); **high-risk use** (y tế, pháp lý, tài chính, sinh kế, dịch vụ thiết yếu) phải có **người có chuyên môn review & sửa**, và thông báo cho người bị ảnh hưởng rằng có AI; mục mới "Do Not Engage in Deceptive Campaigns or Artificial Activity"; cấm dùng để quyết định điều tra/bắt/truy tố, cấm xây công cụ giám sát; cấm hành vi lạm dụng kéo dài với model.
 - **Agent SDK terms** [F]: không được cung cấp claude.ai login/rate limit cho bên thứ ba; không dùng thương hiệu "Claude Code"; Commercial Terms áp dụng.
@@ -108,6 +116,7 @@ Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement k
 ## 2. GIAO THỨC & FRAMEWORK
 
 ### 2.1 MCP — Model Context Protocol
+
 - **Spec hiện hành: `2026-07-28`** [F] (trước đó 2025-11-25, 2025-06-18, 2025-03-26). URL: https://modelcontextprotocol.io/specification/2026-07-28 · changelog: …/2026-07-28/changelog. Quản trị: **Agentic AI Foundation (AAIF, Linux Foundation)**, thành lập 2025-12-09 (Anthropic, OpenAI, Block; dự án khởi đầu MCP, AGENTS.md, goose) [S].
 - **Thay đổi lớn 2026-07-28** [F]: (1) **Stateless** — bỏ `Mcp-Session-Id` và handshake `initialize`; mỗi request mang `_meta` `io.modelcontextprotocol/protocolVersion` + `clientCapabilities`; state xuyên request dùng **handle server cấp** truyền như tham số tool; (2) `server/discover` bắt buộc; (3) `subscriptions/listen` thay HTTP GET + `resources/subscribe`; (4) bỏ `ping`, `logging/setLevel`, `notifications/roots/list_changed`; (5) **Tasks** thành extension `io.modelcontextprotocol/tasks` (polling `tasks/get`, `tasks/update`); (6) **MRTR** (Multi Round-Trip Requests: `resultType:"input_required"` + `inputRequests`) thay cho server-initiated `sampling/createMessage`, `elicitation/create`, `roots/list`; (7) mọi result có `resultType` (`complete`/`input_required`); (8) bỏ SSE resumability/`Last-Event-ID` → client phải re-issue request mới; (9) `extensions` trong capabilities; (10) **OTel trace context trong `_meta`** (`traceparent/tracestate/baggage`); (11) `tools/list` phải **thứ tự xác định** (tăng cache hit); (12) header `Mcp-Method`, `Mcp-Name`; (13) `CacheableResult` (`ttlMs`, `cacheScope`); (14) auth: validate `iss` (RFC 9207), `application_type` khi DCR, credential key theo issuer; (15) JSON Schema 2020-12 đầy đủ cho `inputSchema/outputSchema`; (16) phân vùng error code (-32020…-32099 dành cho spec). **Deprecated**: Roots, Sampling, Logging; HTTP+SSE transport; `includeContext` thisServer/allServers; **Dynamic Client Registration (RFC 7591) → Client ID Metadata Documents (CIMD)**. Chính sách vòng đời: deprecation tối thiểu 12 tháng.
 - **Transports**: stdio; Streamable HTTP (HTTP+SSE deprecated từ 2025-03-26). **Auth**: OAuth 2.1 + Protected Resource Metadata (RFC 9728) + resource indicators + PKCE + CIMD + `iss`. **Extensions**: Tasks, **MCP Apps** (UI inline), Skills over MCP.
@@ -124,28 +133,36 @@ Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement k
   - ☐ **Tool description/annotations là untrusted** trừ khi từ server tin cậy (nguyên tắc spec) — nền tảng chống *tool poisoning* / *rug pull*; cố định & review tool list, pin version server, so hash description.
 
 ### 2.2 A2A — Agent2Agent
+
 - **v1.0.0** (2026-03-12), **v1.0.1** (2026-05-26, bug fix) [F GitHub releases]; spec https://a2a-protocol.org/latest/specification/ [F]. Trước đó 0.3.0 (2025-07-30). Banner spec: "A2A joins the Agentic AI Foundation" (blog 2026-08-27) [F banner; chi tiết [S]].
 - Bindings: **JSON-RPC 2.0/HTTPS, gRPC, HTTP+JSON/REST**; khái niệm: **Agent Card** (có thể ký số), **Task** (submitted→working→input-required→completed/failed), **Message/Part**, **Artifact** (kết quả phải vào Artifact), `contextId`, streaming (`TaskStatusUpdateEvent`, `TaskArtifactUpdateEvent`, giữ thứ tự), push notifications (webhook), header `A2A-Version`, extensions qua `A2A-Extensions` (có `required`). Security schemes: API key, HTTP auth, OAuth2, OIDC, mTLS; server không được lộ sự tồn tại tài nguyên không được phép. SDK: `a2a-sdk` (Python), `@a2a-js/sdk`, Java, Go, .NET [S].
 
 ### 2.3 AG-UI (Agent–User Interaction, CopilotKit)
+
 - https://docs.ag-ui.com [F]: giao thức **event-based** trên HTTP/WebSocket; tích hợp first-party: Microsoft Agent Framework, Google ADK, AWS Strands/Bedrock AgentCore, Mastra, Pydantic AI, Agno, LlamaIndex, AG2; partnership LangChain, CrewAI; community: Claude Agent SDK, Claude Managed Agents SDK. Release tag mới nhất `release/2026-10-12` [F GitHub]. Tuyên bố "AG-UI 1.0 spec ổn định" (bài CopilotKit 2026-10-05) **[S – chưa xác minh trên docs]**.
 
 ### 2.4 OpenAI Agents SDK / Responses API
+
 - `openai-agents` **0.23.1** (2026-10-02) [F PyPI]; docs https://openai.github.io/openai-agents-python/ [F]: primitives **Agents, Handoffs/agents-as-tools, Guardrails (input/output, chạy song song, fail-fast), Sessions (memory layer), Tracing**; dùng **Responses API** mặc định; realtime agents (`gpt-realtime-2.1`).
 
 ### 2.5 Vercel AI SDK
+
 - **AI SDK 7 GA 2026-06-25** [F vercel.com/blog/ai-sdk-7]: `@ai-sdk/workflow` **WorkflowAgent** (durable, resume sau restart/deploy/approval chậm), **tool approvals** per-tool (approve/deny/escalate function; **HMAC-signed approvals**), telemetry đăng ký 1 lần (OTel GenAI semconv, Node tracing channel; Datadog/Langfuse/Sentry), **timeouts** (run/step/chunk/tool → `TimeoutError`), **HarnessAgent** experimental (chạy Claude Code/Codex/Pi…), codemod `npx @ai-sdk/codemod v7`. npm `ai` mới nhất **7.0.138** (12 Oct, năm không hiện) + 6.0.304 + 5.0.274 còn bảo trì [F GitHub releases]. **AI SDK 6** (blog vercel.com/blog/ai-sdk-6): `ToolLoopAgent` (mặc định 20 bước), `instructions` thay `system`, LanguageModel spec v3, DevTools [S].
 
 ### 2.6 LangGraph / LangChain
+
 - LangGraph 1.0 & LangChain 1.0 ra 2025-10-22 (LTS, không breaking tới 2.0) [S langchain.com]; **`langgraph` 1.2.15** (2026-10-12) [F PyPI]. LangChain `create_agent` trên runtime LangGraph. Persistence [F docs]: **checkpointer** (short-term, theo `thread_id`), **store** (long-term, cross-thread), time-travel, human-in-the-loop (interrupt), fault tolerance.
 
 ### 2.7 CrewAI
+
 - **1.15.26** (2026-10-08) [S PyPI/GitHub qua search]; hai mô hình **Crews** (tự trị, cộng tác) và **Flows** (event-driven, có state, điều kiện — khuyên dùng cho production).
 
 ### 2.8 Google ADK
+
 - **ADK 2.0 GA**: Python 2026-05-19, Go 2026-06-30, TypeScript 2026-08-21 [F adk.dev/2.0]; chuyển sang **graph-based Workflow Runtime** (agent/tool/function là node; `BaseAgent` kế thừa `BaseNode`); `adk-python` **v2.11.0** (2026-10-01) [S GitHub]; Java 1.0.0 (2026-03-30) [S]; Kotlin/Android 0.1.0 (I/O 2026) [S].
 
 ### 2.9 Microsoft Agent Framework (hợp nhất Semantic Kernel + AutoGen)
+
 - **1.0 GA 2026-04-03** [S nhiều nguồn]; Python `agent-framework` **1.21.0** (2026-10-08) [F PyPI]; .NET `Microsoft.Agents.AI`; Go preview (repo riêng) [F GitHub README]. Tính năng: agents (YAML declarative, Agent Skills), **workflows** graph (sequential/concurrent/handoff/group) + checkpointing + streaming + HITL + time-travel, middleware, **OTel tích hợp sẵn**, A2A hosting samples, Foundry Hosted Agents. AutoGen → maintenance; SK vẫn 1.x [S].
 
 ---
@@ -159,6 +176,7 @@ Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement k
 **3.3 Human-in-the-loop**: mọi framework lớn đều có primitive: Agent SDK `canUseTool` + `ask` rules + `PreToolUse` hook + `AskUserQuestion`; Managed Agents permission policies `always_allow/always_ask/auto`; MCP elicitation → nay là **MRTR** `input_required`; A2A task state `input-required`; LangGraph `interrupt`; Vercel tool approvals (HMAC-signed); ADK 2.x tool confirmation; 12-factor #7 "contact humans with tool calls".
 
 **3.4 Vòng lặp agent & long-running**
+
 - ☐ **Ralph loop** (Geoffrey Huntley, 2025-07) [S]: `while :; do cat PROMPT.md | claude -p; done` — **context mới mỗi vòng**, tiến độ ở file + git; plugin Anthropic `ralph-wiggum@claude-plugins-official` (2025-12) dùng Stop hook giữ 1 session (tranh luận về chất lượng); luôn chạy trong sandbox/worktree/VM, có `--max-iterations` + completion promise.
 - ☐ **Harness long-running (Anthropic 2025-11-26)** [F]: initializer agent + coding agent; giả định mỗi session **không nhớ gì** → state ở file & git; `feature list` JSON (agent chỉ đổi pass/fail, không xoá test); `init.sh`; `claude-progress.txt`; mở đầu session: đọc log, git log, feature list, smoke test E2E; **1 feature/session**; test như người dùng (browser automation); kết thúc ở trạng thái mergeable; dùng git để rollback.
 - ☐ **Harness design 2026-03-24** [F]: "context anxiety" → reset context với handoff có cấu trúc; **sprint contract** (generator đề xuất + evaluator duyệt trước khi code); **mỗi thành phần harness là một giả định về cái model chưa làm được** → gỡ từng cái, đo lại khi đổi model; chi phí harness đầy đủ ~20× solo.
@@ -179,6 +197,7 @@ Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement k
 ## 4. CHẤT LƯỢNG & EVAL
 
 **4.1 Eval-driven development (Anthropic "Demystifying evals" 2026-01-09 + docs define-success)** [F] — checklist:
+
 - ☐ Viết tiêu chí **trước** prompt: specific, measurable, achievable, relevant; đa chiều (task fidelity, consistency, relevance, tone, privacy, context use, latency, price).
 - ☐ **Capability evals** bắt đầu pass rate thấp (mục tiêu); **regression evals** ~100%; chuyển eval đã ổn định sang regression.
 - ☐ Grader: ưu tiên **code-based** (exact match, unit test, state check) → **model-based** cho mở (hiệu chuẩn với chuyên gia; cho judge lựa chọn "Unknown"; **một judge cho mỗi chiều rubric**; judge khác model sinh) → human để hiệu chuẩn.
@@ -190,6 +209,7 @@ Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement k
 - ☐ Golden dataset có holdout; chạy eval **mỗi lần đổi prompt/tool description/model** (regression test cho prompt); eval infra noise (Anthropic 2026-02-05) và eval awareness (2026-03-06) là nguồn sai số cần tính.
 
 **4.2 Framework eval (phiên bản [F] PyPI/GitHub trừ ghi chú)**
+
 | Công cụ | Phiên bản | Ngày | Ghi chú |
 |---|---|---|---|
 | Promptfoo | 0.124.1 | 2026-10-08 | CLI/YAML, CI-first, red-team; tin "OpenAI mua Promptfoo" **chưa xác minh** [S] |
@@ -210,12 +230,14 @@ Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement k
 ## 5. BẢO MẬT & AN TOÀN AI
 
 **5.1 OWASP** [F genai.owasp.org]
+
 - **Top 10 for LLM Applications 2025** (công bố 2024-11-17): LLM01 Prompt Injection · 02 Sensitive Information Disclosure · 03 Supply Chain · 04 Data & Model Poisoning · 05 Improper Output Handling · 06 Excessive Agency · 07 System Prompt Leakage · 08 Vector & Embedding Weaknesses · 09 Misinformation · 10 Unbounded Consumption. Chưa có bản 2026. **Đính chính 2026-10-14:** ấn bản **2026** đã công bố 04/08/2026 (README repo chính chủ <https://github.com/GenAI-Security-Project/GenAI-LLM-Top10>): LLM01 Prompt Injection · 02 Sensitive Information Disclosure · 03 Excessive Agency · 04 Supply Chain · 05 Data and Model Poisoning · 06 Unbounded Consumption · 07 Misinformation · 08 Hidden Context Exposure · 09 Vector and Embedding Weaknesses · 10 Improper Output Handling.
 - **Top 10 for Agentic Applications 2026** (công bố **2025-12-09**, OWASP GenAI Agentic Security Initiative) [F ngày; danh mục [S] nhiều nguồn nhất quán]: **ASI01 Agent Goal Hijack · ASI02 Tool Misuse & Exploitation · ASI03 Identity & Privilege Abuse · ASI04 Agentic Supply Chain · ASI05 Unexpected Code Execution · ASI06 Memory & Context Poisoning · ASI07 Insecure Inter-Agent Communication · ASI08 Cascading Failures · ASI09 Human-Agent Trust Exploitation · ASI10 Rogue Agents**.
 - **Agentic AI Threats & Mitigations** v1.0 (2025-02-17) [F]; v1.1 phát hành cùng Top 10 Agentic (12/2025) [S].
 - **OWASP AI Testing Guide v1** (2025-11-26) [S owasp.github.io/www-project-ai-testing-guide].
 
 **5.2 Prompt injection — lớp phòng thủ (checklist tổng hợp)**
+
 - Anthropic (2025-11-24, Opus 4.5 + Claude for Chrome: ASR ~1% trước Best-of-N 100 lần) [F]: RL chống injection trong huấn luyện; **classifier quét mọi nội dung untrusted vào context** (hidden text, ảnh, UI lừa); red team liên tục; "không browser agent nào miễn nhiễm". Claude for Chrome (08/2025): site-level permission, confirm trước hành động rủi ro cao [S]. Auto mode: classifier **bỏ qua tool output** để không bị nội dung thù địch lái; **check subagent handoff hai chiều** [F].
 - Google DeepMind (paper 05/2025) & Chrome (12/2025) [S]: không có đơn giải pháp; model-level + system-level (CaMeL-style) + user-level; **User Alignment Critic** (model thứ hai không nhìn web content), classifier chạy song song, markdown sanitization, xác nhận hành động rủi ro.
 - Microsoft (MSRC 07/2025; Learn "Defend against indirect prompt injection") [S]: **phòng ngừa** (hardened system prompt, **spotlighting**: delimiting/datamarking/encoding) → **phát hiện** (Prompt Shields classifier) → **giảm tác động** (data governance, consent, chặn kênh exfiltration như markdown image, plan-drift detection, critic agent).
@@ -226,6 +248,7 @@ Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement k
 **5.4 MCP security (tool poisoning, rug pull)** [K + spec]: tool poisoning = chỉ dẫn độc trong description/annotation; rug pull = server đổi description/tool sau khi được duyệt. Spec: description/annotation **untrusted**; host phải lấy consent; 2026-07-28 yêu cầu tool list deterministic + `ttlMs` → client nên **pin & diff** tool list, cảnh báo khi đổi, cách ly server theo quyền, chạy local server trong sandbox.
 
 **5.5 Khung quản trị**
+
 - **NIST AI RMF 1.0** (01/2023) + **AI 600-1 Generative AI Profile** (07/2024) — không có revision 2026 [S]; **NIST AI Agent Standards Initiative** (2026-02-17) [F nist.gov]: 3 trụ cột (chuẩn do ngành dẫn dắt; giao thức mã nguồn mở; nghiên cứu bảo mật & **danh tính agent**); CAISI RFI về AI agent security (hạn 2026-03-09); ITL **AI Agent Identity & Authorization Concept Paper** (hạn góp ý 2026-04-02); overlay SP 800-53 cho AI (COSAiS) đang soạn [S].
 - **ISO/IEC 42001:2023** (AI management system) — được chấp nhận thành EN ISO/IEC 42001:2026 ở châu Âu (03–07/2026) nhưng **không phải harmonised standard** của AI Act; chưa có amendment agentic [S]; ISO/IEC FDIS 27090 (cybersecurity for AI) đang FDIS 03/2026 [S].
 - **EU AI Act** [F artificialintelligenceact.eu + Orrick 2026-07-29]: 2025-02-02 cấm & AI literacy; **2025-08-02 nghĩa vụ GPAI** (Ch. V), governance, penalties; **2026-08-02**: phần còn lại gồm **Art. 50 minh bạch** (chatbot phải tiết lộ AI, deepfake/synthetic content đánh dấu); **Digital Omnibus (Reg. (EU) 2026/1744, hiệu lực cuối 07/2026)**: high-risk **Annex III → 2027-12-02**, **Annex I → 2028-08-02**, cơ quan công quyền → 2030-08-02; Art. 50(2) cho hệ thống đã lên thị trường trước 2026-08-02: **ân hạn đến 2026-12-02**; cấm mới (nudifier/NCII/CSAM) từ 2026-12-02; GPAI model lên thị trường trước 2025-08-02 phải tuân thủ trước **2027-08-02**; thêm "small mid-cap", AI Office tập trung giám sát hệ thống dựa trên GPAI.
@@ -235,6 +258,7 @@ Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement k
 ---
 
 ## 6. VẬN HÀNH AGENT (checklist)
+
 - ☐ **Rate limits** [F]: RPM/ITPM/OTPM theo model & tier (Start/Build/Scale/Custom; spend cap $500/$1k/$200k); **cache read không tính ITPM** → caching tăng throughput; headers `anthropic-ratelimit-{requests,input-tokens,output-tokens}-{limit,remaining,reset}`, `retry-after`; 429 spend-cap có `error_code: enforced_spend_limit_reached` **không retry**; acceleration limits → tăng traffic từ từ; `max_tokens` không ảnh hưởng OTPM.
 - ☐ **Retries/backoff**: SDK retry 408/409/429/5xx + connection (mặc định 2 lần); tôn trọng `retry-after`; 529 overloaded → backoff dài (Claude Code `CLAUDE_CODE_OVERLOADED_RETRY_MAX_DELAY_MS`); bắt lỗi theo chuỗi cụ thể → tổng quát (NotFound → RateLimit → APIStatus → APIConnection); không retry refusal/400.
 - ☐ **Idempotent tools**: thiết kế tool có idempotency key; MCP stateless → request bị đứt phải re-issue bằng request id mới; batch key theo `custom_id`.
@@ -251,6 +275,7 @@ Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement k
 ---
 
 ## 7. UX CHO AI
+
 - **Streaming UI**: SSE/stream-json; AG-UI events (text, tool, state diff, HITL pause) [F]; Vercel `useChat`/TUI; thinking `display:"summarized"|"updates"` để tránh "pause dài" [F].
 - **Generative UI**: **MCP Apps** extension (UI inline trong hội thoại) [F]; AG-UI generative UI; CopilotKit; A2UI [S].
 - **Confidence/citation**: Claude **Citations API** (`citations:{enabled:true}` → `cited_text`, `page_location`) [F]; Shape of AI patterns *Citations, Verification, Caveat, Disclosure*; HAX G2 "make clear how well the system can do" [K].
@@ -264,6 +289,7 @@ Tất cả: **1M context, 128K output**, knowledge cutoff Jun 2026, retirement k
 ---
 
 ## BẢNG TỔNG HỢP: Công nghệ/chuẩn → phiên bản → ngày xác minh (2026-10-13) → URL
+
 | Công nghệ / chuẩn | Phiên bản / trạng thái | Mức xác minh | URL |
 |---|---|---|---|
 | Claude Agent SDK (Python) | 0.2.165 (2026-10-08) | F | pypi.org/project/claude-agent-sdk |

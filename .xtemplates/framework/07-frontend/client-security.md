@@ -33,9 +33,9 @@ updated: 2026-11-24
 | Render HTML giàu từ người dùng/AI/CMS | Sanitize bằng **DOMPurify 3.4.17** (MPL-2.0 OR Apache-2.0) ngay trước sink, cấu hình allowlist thẻ/thuộc tính; cập nhật thường xuyên | Markdown/WYSIWYG, output AI | Có thể tránh HTML (render Markdown → React element) thì không cần sink HTML |
 | CSP cho script | **Nonce per-response + `'strict-dynamic'`** (`script-src 'nonce-…' 'strict-dynamic'; object-src 'none'; base-uri 'none'`) | SSR/có server render HTML | Site tĩnh không nonce → **hash** cho inline script; CDN cache HTML làm nonce tĩnh → dùng hash hoặc không cache HTML |
 | Trusted Types | Bật `require-trusted-types-for 'script'` + policy có tên khi framework hỗ trợ (Angular 22 `angular`/`angular#unsafe-bypass`; React 19.3 hỗ trợ) | App có nhiều DOM sink, đội có năng lực | Thư viện bên thứ ba chưa tương thích → chạy Report-Only đến khi xử lý xong |
-| Nơi giữ token phiên | Cookie `HttpOnly; Secure; SameSite=Lax|Strict` do server/BFF đặt | Web app có backend riêng | SPA gọi thẳng IdP bên thứ ba → token trong bộ nhớ (không storage), refresh qua cookie HttpOnly nếu IdP hỗ trợ (chi tiết ở 08 authn-authz) |
+| Nơi giữ token phiên | Cookie `HttpOnly; Secure; SameSite=Lax\|Strict` do server/BFF đặt | Web app có backend riêng | SPA gọi thẳng IdP bên thứ ba → token trong bộ nhớ (không storage), refresh qua cookie HttpOnly nếu IdP hỗ trợ (chi tiết ở 08 authn-authz) |
 | Script bên thứ ba | Self-host có ghim phiên bản; nếu từ CDN → URL ghim phiên bản + `integrity` sha384 + `crossorigin="anonymous"` | Mọi script ngoài | URL `latest`/không ghim (SRI sẽ gãy khi nội dung đổi) |
-| Chống clickjacking | `Content-Security-Policy: frame-ancestors 'none'|'self'` + `X-Frame-Options: DENY` fallback | Mọi trang có phiên | Trang cố ý nhúng → liệt kê origin cụ thể trong `frame-ancestors` |
+| Chống clickjacking | `Content-Security-Policy: frame-ancestors 'none'\|'self'` + `X-Frame-Options: DENY` fallback | Mọi trang có phiên | Trang cố ý nhúng → liệt kê origin cụ thể trong `frame-ancestors` |
 
 ## Checklist
 

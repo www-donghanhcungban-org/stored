@@ -81,7 +81,7 @@ Xác minh ngày **2026-10-13** — **xác minh lại trước khi dùng**. Chọ
 |---|---|---|---|
 | Core Web Vitals | Thời gian khởi động (`--help`, `--version`, lệnh chính trên dữ liệu mẫu) | Phản hồi đầu tiên < 100 ms (clig.dev); ngân sách tuyệt đối dự án đặt; đỏ khi hồi quy | `hyperfine` trong CI, lưu theo commit |
 | Bundle budget | Kích thước binary/package mỗi OS-arch | Dự án đặt trong `PROJECT.md` | CI đo artifact; `size-limit`; `-ldflags -s -w` |
-| axe/a11y | Khả năng dùng không màu, không TTY, screen reader đọc output thuần | 0 mã ANSI khi không TTY; `--plain` có | Test `| cat`, `NO_COLOR` |
+| axe/a11y | Khả năng dùng không màu, không TTY, screen reader đọc output thuần | 0 mã ANSI khi không TTY; `--plain` có | Test `\| cat`,`NO_COLOR` |
 | E2E Playwright | Golden test output + exit code trên ma trận OS | 100 % lệnh công khai có golden; 3 OS xanh | `testscript`/`insta`/snapshot; GitHub matrix |
 | Security headers/CSP | Cài đặt có checksum + chữ ký; không secret trong argv | 100 % artifact có SHA-256 + attestation | GoReleaser/cargo-dist checksums, cosign, `gh attestation verify` |
 | Contract API | Hợp đồng `--json`/`--plain` + exit code (semver) | Đổi schema = major | Snapshot schema; CHANGELOG |

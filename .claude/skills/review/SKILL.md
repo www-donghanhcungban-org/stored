@@ -11,6 +11,7 @@ Reviewer luôn ở bậc `top-1` với effort `high` (ADR-0110, ADR-0114; Claude
 Trong bản cài Codex kế thừa model phiên, chạy reviewer từ phiên dùng model `top-1` hoặc ghim model qua `--codex-models`. Chọn tuyến theo model và effort thực tế của người viết. Nếu reviewer chạy ngoài bậc `top-1` hoặc thiếu thông tin để chứng minh đủ năng lực, ghi `--inconclusive`.
 
 ## Thứ tự rà
+
 1. **Đúng việc:** diff làm đúng SPEC/task? có sửa nhầm chỗ khác? phạm vi phình?
 2. **Lỗi logic & ca biên:** rỗng/null vs 0, off-by-one, race/idempotency, thời gian (UTC, DST, cuối tháng), tiền (số nguyên, làm tròn), Unicode/tiếng Việt, giới hạn kích thước, lỗi mạng/timeout có nhánh xử lý.
 3. **Bảo mật:** input validate ở biên, quyền kiểm ở server cho mọi hành động, không secret/PII vào log, SSRF/injection/XSS, phụ thuộc mới (license, trạng thái).
@@ -20,4 +21,5 @@ Trong bản cài Codex kế thừa model phiên, chạy reviewer từ phiên dù
 7. **Tài liệu:** CHANGELOG/ADR/README cập nhật khi đổi hành vi/API.
 
 ## Cách báo
+
 Mỗi phát hiện: `file:dòng` · mức (🔴 chặn merge / 🟠 nên sửa / 🟢 gợi ý) · **đường tái hiện cụ thể** (input → kết quả sai) · đề xuất sửa ngắn. Không tái hiện được → **không báo là lỗi** (tối đa một dòng "nghi ngờ" 🟢, không chặn merge) — chống sửa thừa. Phát hiện của công cụ AI khác cũng là claim cần verify. **Lỗi có từ trước** (tái hiện được cả ở base, diff không tạo ra, không làm tệ hơn, không nằm trên đường mã diff vừa thêm) **không chặn PR này**: báo riêng mục "Có từ trước" kèm mức thật để phiên chính ghi sổ audit + task mới — 🔴 mở trong sổ vẫn chặn phát hành (`audit check --strict`), không chặn merge; sửa trong PR đang mở làm PR phình và mỗi lượt lộ lỗi cũ mới (ADR-0056). Kết luận: APPROVE / REQUEST CHANGES + lý do.

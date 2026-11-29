@@ -39,7 +39,7 @@ updated: 2026-11-26
 
 | Trope | Dấu hiệu máy bắt | Thay bằng |
 |---|---|---|
-| Gradient tím/hồng mesh làm nền hero | `linear-gradient|radial-gradient` chứa màu ngoài token | Nền surface token, một màu nhấn |
+| Gradient tím/hồng mesh làm nền hero | `linear-gradient\|radial-gradient` chứa màu ngoài token | Nền surface token, một màu nhấn |
 | Hero căn giữa + 3 card giống hệt + CTA to | ≥ 3 card cùng class trong section đầu, `text-align:center` toàn section | Bố cục bất đối xứng có nội dung thật |
 | Font Inter + ảnh stock + icon lẫn bộ | `font-family` ngoài token; ảnh không trong `assets/` có nguồn | Token typography, ảnh có quyền |
 | Mọi thứ đều có bóng + bo góc lớn + glassmorphism | `backdrop-filter: blur` > N chỗ; `box-shadow` ngoài token | Elevation token 3–4 bậc |
@@ -85,7 +85,7 @@ updated: 2026-11-26
 
 | Công cụ (license) | Lệnh | Đặt ở đâu | Ngưỡng |
 |---|---|---|---|
-| `@lhci/cli` 0.15.1 + lighthouse 13.5.0 (Apache-2.0; lhci không commit từ 26/06/2025 — theo dõi thay thế) | `lhci autorun` với `categories:performance|accessibility|best-practices|seo minScore 0.9` | CI PR | ≥ 0.9 cả 4, median của 3 lần |
+| `@lhci/cli` 0.15.1 + lighthouse 13.5.0 (Apache-2.0; lhci không commit từ 26/06/2025 — theo dõi thay thế) | `lhci autorun` với `categories:performance\|accessibility\|best-practices\|seo minScore 0.9` | CI PR | ≥ 0.9 cả 4, median của 3 lần |
 | Playwright 1.64.0 (Apache-2.0) | `playwright test --project=visual` trên hai theme, mobile và desktop; cùng viewport, đặt `deviceScaleFactor` 1 và 4, chụp bằng `toHaveScreenshot({ scale: 'device' })` | CI (container cố định) | So ảnh với baseline riêng từng DPR và theme, diff ≤ `maxDiffPixelRatio` đã chốt |
 | Playwright (reflow) | Đặt viewport rộng 320 CSS px; chạy luồng chính ở hai theme | CI E2E | Trang cuộn dọc giữ đủ nội dung và thao tác, không tràn ngang ngoài vùng cần bố cục hai chiều |
 | Trình duyệt (cỡ chữ) | Bật chế độ chỉ phóng chữ, tăng đến 200%, chạy lại luồng chính ở hai theme | Kiểm tay | Nhãn đọc đủ và điều khiển vẫn dùng được |

@@ -30,7 +30,7 @@ updated: 2026-11-27
 |---|---|---|---|---|
 | `PROJECT.md` | Vấn đề, người dùng, chỉ số, "không làm" (G0) | Người + agent ở G0 | Có | Cổng G0 có ≥ 1 chỉ số đo được |
 | `BLUEPRINT.md` | Mục có ID ghép từ khung (G1) | `xt.py compose` sinh; chỉ đổi trạng thái tick | Có | `blueprint-status --strict` (cổng phát hành G7) |
-| `docs/autopilot/PLAN.md` | Task `T-NNN` + Gate; 4 con số theo [`LOOP-DESIGN-001`](loop-design.md); điểm dừng dự kiến | Agent soạn, **người duyệt** một lần | Có | `parse_plan` (regex `- [ ] \`T-\d{3,}\``, `Gate:`) |
+| `docs/autopilot/PLAN.md` | Task `T-NNN` + Gate; 4 con số theo [`LOOP-DESIGN-001`](loop-design.md); điểm dừng dự kiến | Agent soạn, **người duyệt** một lần | Có | `parse_plan` (regex `- [ ] \`T-\d{3,}\``,`Gate:`) |
 | `PROGRESS.md` | 4 mục: Đang làm · Tiếp theo · Quyết định · Bàn giao phiên | Agent, theo lát (commit cuối của lát) và cuối phiên (ADR-0033) | Có | `xt.py progress-check` (≤ 8 KB; SHA là tổ tiên HEAD) — luật ở `LOOP-HARNESS-004`/`005` |
 | `.autopilot/state.json` | `active, plan, blueprint, scope, max_iterations, iterations, deadline, same_failure_count, last_failure_signature, blocked, rev, task_runs, max_task_runs, objective, deferred, attached, resolved, unblocked` (`attached[]`/`resolved[]`/`unblocked[]` = dấu vết `loop attach`/`resolve`/`unblock`, mang sang đợt kế — ADR-0051; `scope` = blueprint/profile/scale/rev/gate_floor khoá lúc `loop init`: blueprint mất/hỏng/đổi quy mô → `verify`, sàn Gate đọc từ đây; `rev` tăng mỗi lần ghi, `task_runs` đếm lần đỏ theo task, `objective.batches` = mốc đầu đợt cho `loop next-step` (dấu đợt xong do `loop verify --all` xanh/Stop hook ghi) — ADR-0052, D-228) | `xt.py loop` qua `update_state` (khoá `state.lock`, kiểm `rev`, ghi atomic qua `.tmp`; hook lỗi khoá → fail-open, ghi `hook-stop.log`/`hook-checkpoint.log`) | **Không** (gitignore, theo máy) | `loop status` |
 | `.autopilot/evidence/T-NNN.json` | `task, cmd, cmd_sha256, exit_code, started, finished, head, output_tail` (40 dòng; `zero_tests_red: true` khi Gate exit 0 mà `Ran 0 tests`) | `xt.py loop record` | Không (bằng chứng cục bộ); bằng chứng chia sẻ = link CI/PR | `loop_verdict` so `cmd_sha256` rồi dạng chuẩn của `cmd` với Gate (nháy có nghĩa, chỉ khoảng trắng ngoài nháy tự do) |
@@ -154,7 +154,7 @@ OS/devcontainer có egress allowlist (`LOOP-HARNESS-022`) và việc phiên chí
   hiện hay đổi dòng ký §5 (MỘT dòng, ô tên + ô ngày `YYYY-MM-DD` khác rỗng) theo văn bản thô HAY theo đúng phần
   `release-check` thấy (AUD-SEC-615: bản chép `_markdown_shown`, xuống dòng như `read_text`) → deny; nội dung có `\r` không
   kèm `\n`, BOM lệch file trên đĩa, file trên đĩa không đọc được/không phải UTF-8 → deny; xoá dòng ký, sửa phần khác, bảng
-  mẫu trống → cho chạy. File đã ký mà Write đổi tiêu đề `# ` đầu tiên (ngoài frontmatter) hay tập dòng `subject:` — trên
+  mẫu trống → cho chạy. File đã ký mà Write đổi tiêu đề `#` đầu tiên (ngoài frontmatter) hay tập dòng `subject:` — trên
   văn bản thô hay phần hiển thị — và kết quả còn dòng ký → deny cùng mã (D-392) — xoá dòng ký trước (cùng lần ghi cũng
   được), người ký lại. Agent ký: `xt.py release-sign` (ADR-0074). Bash ghi/dời/khôi phục file đó (chuyển hướng, `tee`, `sed -i`, đích `cp`/`mv`, `git checkout|restore
   <rev> --`, glob ở tên nở ra file có sẵn, symlink có sẵn, chuỗi nguyên văn trong script trình thông dịch không chỉ đọc)
@@ -474,9 +474,9 @@ Mẫu theo stack (giữ MỘT bộ): **Node** `lint: npm run lint` · `typecheck
 - [ ] `T-002` API tạo đơn hàng theo SPEC-order — Gate: `python3 -m pytest tests/order -q`
 ```
 
-Dòng task khớp `^- \[( |x|~)\] \`T-\d{3,}\``; Gate lấy từ `Gate:\s*\`...\`` (chuỗi phải **y nguyên** khi `loop record`; phần bí mật
-được so ở dạng đã che như trong evidence). Dòng *giống* task mà sai định dạng (thụt lề, thiếu backtick, ID ngắn, ô lạ) → `verify`,
-không bị bỏ qua im lặng; task `[~]` phải ghi `— Bỏ: <lý do>`.
+Dòng task khớp `^- \[( |x|~)\] \`T-\d{3,}\``; Gate lấy từ`Gate:\s*\`...\`` (chuỗi phải **y nguyên** khi `loop record`; phần bí mật
+được so ở dạng đã che như trong evidence). Dòng *giống* task mà sai định dạng (thụt lề, thiếu backtick, ID ngắn, ô lạ) →`verify`,
+không bị bỏ qua im lặng; task`[~]` phải ghi `— Bỏ: <lý do>`.
 Mẫu đầy đủ: [`../templates/PLAN.md`](../templates/PLAN.md); PROGRESS: [`../templates/PROGRESS.md`](../templates/PROGRESS.md).
 
 ### Context vs memory vs tài liệu
@@ -502,7 +502,7 @@ Nguồn: catalog `www-donghanhcungban-org/stored` 10 §4b (agentmemory), §4c (e
 ## Checklist
 
 - [ ] `LOOP-HARNESS-001` **MUST** `PLAN.md` dùng đúng cú pháp parser: mỗi task một dòng bắt đầu bằng `- [ ]` rồi mã `T-NNN` trong backtick, việc, và `Gate:` theo sau là lệnh trong backtick; không lồng danh sách con. → Kiểm: `xt.py loop status` không báo "PLAN không có task"; số task parse được = số dòng `T-`.
-- [ ] `LOOP-HARNESS-002` **MUST** Lệnh Gate của mỗi task lấy từ `xt.yaml`/`dev-task.sh` hoặc là lệnh test cụ thể, chạy được trên máy sạch; không ghi "kiểm tay". → Kiểm: `grep -c 'Gate: `' docs/autopilot/PLAN.md` = số task; mỗi Gate chạy được trong CI.
+- [ ] `LOOP-HARNESS-002` **MUST** Lệnh Gate của mỗi task lấy từ `xt.yaml`/`dev-task.sh` hoặc là lệnh test cụ thể, chạy được trên máy sạch; không ghi "kiểm tay". → Kiểm: `grep -c 'Gate:`' docs/autopilot/PLAN.md` = số task; mỗi Gate chạy được trong CI.
 - [ ] `LOOP-HARNESS-003` **MUST** `PLAN.md` ghi đủ 4 con số theo [`LOOP-DESIGN-001`](loop-design.md) (trần vòng · ngân sách tiền/token · timeout mỗi lệnh kiểm · hạn chót) và danh sách điểm dừng bắt buộc dự kiến trước cổng duyệt. → Kiểm: mục "Ngân sách" và "Điểm dừng" tồn tại; trần vòng và hạn khớp tham số `loop init`.
 - [ ] `LOOP-HARNESS-004` **MUST@L** Nhà của luật định dạng `PROGRESS.md` (mục sàn: [`BASE-DOC-008`](../01-baseline/documentation-minimum.md)): ≤ 8 KB, đúng 4 mục (Đang làm · Tiếp theo · Quyết định · Bàn giao phiên); lịch sử dài chuyển sang `CHANGELOG.md`/`docs/`. → Kiểm: `xt.py progress-check` exit 0 (≤ 8192 byte, đúng 4 mục theo thứ tự). · Nguồn: stored 23 §2.1
 - [ ] `LOOP-HARNESS-005` **MUST@L** Nhà của luật độ tươi `PROGRESS.md`: mục Bàn giao ghi SHA commit cuối và nhánh; SHA phải là tổ tiên của HEAD và **đã có trên nhánh chính** (squash-merge xoá SHA của nhánh PR, nên không kiểm "nhánh còn trên remote"). → Kiểm: `xt.py progress-check` exit 0 trong CI (mọi SHA ở Bàn giao là tổ tiên HEAD và của nhánh chính: `XT_PROGRESS_BASE`, mặc định `origin/HEAD` → `origin/main` → `origin/master`; checkout `fetch-depth: 0`). · Nguồn: stored 21 §8 điểm 9

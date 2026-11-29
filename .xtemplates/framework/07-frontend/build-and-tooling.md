@@ -83,7 +83,7 @@ updated: 2026-11-24
 | Env schema (`@t3-oss/env-nextjs` 0.13.11 / Zod `env.ts`) | chạy trong `next.config`/`vite.config` | build | fail khi thiếu/sai |
 | size-limit 14.2.0 + analyzer | `size-limit` | CI | ≤ ngân sách |
 | lefthook 2.2.1 / husky 9.1.7 + lint-staged 17.6.0 (MIT) | `pre-commit: lint/format staged; pre-push: typecheck+test` | máy dev | < 10 s pre-commit |
-| Grep cấu hình nguy hiểm | `rg -n "ignoreBuildErrors|ignoreDuringBuilds|@ts-ignore" --glob '!node_modules'` | pre-commit + CI | 0 |
+| Grep cấu hình nguy hiểm | `rg -n "ignoreBuildErrors\|ignoreDuringBuilds\|@ts-ignore" --glob '!node_modules'` | pre-commit + CI | 0 |
 | curl | `curl -I <asset>.js.map` | smoke sau deploy | 404 |
 | Renovate/Dependabot | cấu hình gom nhóm | lịch | PR tự động qua cổng |
 

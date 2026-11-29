@@ -8,6 +8,7 @@ updated: 2026-11-19
 
 > Chọn **0..n** gói ngành khi `compose` (vd ví điện tử cho bệnh viện = `fintech` + `healthcare`). Mỗi gói = **khung
 > pháp lý** (Việt Nam + quốc tế, số hiệu + ngày hiệu lực + nguồn, xác minh 2026-10-13) + **mô hình nghiệp vụ** + **ca biên**
+>
 > + **checklist đặc thù** (prefix `IND-*`) + `modules` kéo thêm module khung cần cho ngành. Ngành bị quản lý (fintech,
 > healthcare, government) quy mô khi vận hành thật **L** (`compose` vắng `--scale` ra S, ADR-0081). Luật Việt Nam đổi nhanh trong 2025–2026 (Luật 91/2025 + NĐ 356/2025 thay
 > NĐ 13/2023; Luật ANM 2025 + NĐ 333/2026 thay Luật 2018 + NĐ 53/2022; Luật TMĐT 2025; Luật AI 2025) — **kiểm tra văn bản
@@ -31,8 +32,8 @@ python3 .xtemplates/scripts/xt.py list industries
 python3 .xtemplates/scripts/xt.py compose --profile web-app --industry fintech --industry healthcare --scale L --out BLUEPRINT.md
 ```
 
-- `modules` của mỗi gói kéo thêm module khung (vd `16-compliance-privacy/*`, `09-database/transactions-and-consistency`);
++ `modules` của mỗi gói kéo thêm module khung (vd `16-compliance-privacy/*`, `09-database/transactions-and-consistency`);
   trùng với hồ sơ thì máy bỏ trùng.
-- Mục không áp dụng → `[~] — Miễn: <lý do>` trong blueprint (vd fintech chỉ nhúng PSP: `Miễn: SAQ A`).
-- Nghĩa vụ pháp lý chung về dữ liệu cá nhân nằm ở [`../16-compliance-privacy/`](../16-compliance-privacy/README.md); gói
++ Mục không áp dụng → `[~] — Miễn: <lý do>` trong blueprint (vd fintech chỉ nhúng PSP: `Miễn: SAQ A`).
++ Nghĩa vụ pháp lý chung về dữ liệu cá nhân nằm ở [`../16-compliance-privacy/`](../16-compliance-privacy/README.md); gói
   ngành chỉ nêu điều khoản ngành và trỏ tới đó.

@@ -39,7 +39,7 @@ updated: 2026-11-26
 
 ## Checklist
 
-- [ ] `PM-PLAN-001` **MUST** `PLAN.md` tồn tại, mỗi task một dòng đúng cú pháp `- [ ] \`T-NNN\` <việc> — Gate: \`<lệnh>\``; ID tăng dần, không trùng. → Kiểm: `python3 -c "import sys;sys.path.insert(0,'scripts');import xt,pathlib;t=xt.parse_plan(pathlib.Path('PLAN.md'));assert t and all(x['gate'] for x in t)"` thoát 0.
+- [ ] `PM-PLAN-001` **MUST** `PLAN.md` tồn tại, mỗi task một dòng đúng cú pháp `- [ ] \`T-NNN\` <việc> — Gate: \`<lệnh>\``; ID tăng dần, không trùng. → Kiểm:`python3 -c "import sys;sys.path.insert(0,'scripts');import xt,pathlib;t=xt.parse_plan(pathlib.Path('PLAN.md'));assert t and all(x['gate'] for x in t)"` thoát 0.
 - [ ] `PM-PLAN-002` **MUST@L** Mỗi task ≤1 ngày việc; task lớn hơn phải chia trước khi bắt đầu. → Kiểm: cột ước lượng P90 ≤ 1 ngày cho mọi task mở; review PLAN tại cổng.
 - [ ] `PM-PLAN-003` **MUST** Gate của task là lệnh chạy được trong repo, trả exit 0 khi đạt (test, lint, build, script kiểm, smoke). → Kiểm: `xt.py loop record --task T-NNN -- <gate>` tạo `.autopilot/evidence/T-NNN.json` với `exit_code: 0`; Gate dạng "đã review" không được chấp nhận.
 - [ ] `PM-PLAN-004` **MUST@L** Mỗi task trỏ về spec/yêu cầu (`F-NNN`/`S-NNN`/`RK-NNN`); không có task mồ côi. → Kiểm: `rg -n "T-[0-9]{3}" PLAN.md | rg -v "F-|S-|RK-|chore"` rỗng.
@@ -81,7 +81,7 @@ updated: 2026-11-26
 | Bằng chứng khớp Gate | `xt.py loop status` → verdict không phải `verify` | Stop hook / CI | Task tick mà không có bằng chứng → `verify` |
 | WIP PR | `gh pr list --state open --json number --jq length` | CI (`pr-policy`) | ≤ 3, kể cả bot/draft |
 | PROGRESS kích thước + SHA | `xt.py progress-check` | pre-commit + CI | ≤ 8192 byte; SHA là tổ tiên |
-| Mục bắt buộc của PLAN | `rg -n "^## (Điểm dừng bắt buộc|Ngân sách|Hạn)" PLAN.md` | CI | Đủ 3 mục |
+| Mục bắt buộc của PLAN | `rg -n "^## (Điểm dừng bắt buộc\|Ngân sách\|Hạn)" PLAN.md` | CI | Đủ 3 mục |
 | Dòng chảy (throughput, cycle time) | Script đọc `gh pr list --state merged --json createdAt,mergedAt` → CSV | CI hằng tuần | Báo cáo, không chặn |
 
 ## Nguồn

@@ -1,0 +1,4 @@
+# Frontmatter title is metadata; the document heading is the title.
+config:
+  MD025:
+    front_matter_title: "^xt_document_title:"

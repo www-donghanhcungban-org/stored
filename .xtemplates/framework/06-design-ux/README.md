@@ -7,6 +7,7 @@ updated: 2026-11-25
 # 06 — Thiết kế & UI/UX
 
 > Yêu cầu kiểm được cho **mọi hồ sơ có giao diện** (web, mobile, desktop, site tĩnh, game): token và theme, tiếp cận WCAG 2.2 AA
+>
 > + hướng dẫn nền tảng mobile, bốn trạng thái UI, microcopy tiếng Việt và chống dark pattern, mobile-first, UX cho tính năng AI,
 > chuyển động và chất lượng thị giác có cổng máy, biểu đồ/KPI đúng số và đọc được. Mảng này là "nhà" của a11y và của ngưỡng thiết kế; cách test E2E a11y ở
 > `14-testing-quality/`, hiệu năng web ở `07-frontend/performance-web-vitals.md`. Đọc theo giai đoạn: G4 (thiết kế) đọc 1–2 +

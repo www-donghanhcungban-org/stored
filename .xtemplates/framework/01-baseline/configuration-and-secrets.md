@@ -75,7 +75,7 @@ updated: 2026-11-03
 | `.env.example` ↔ schema | script repo (`check:env-example`) | so khoá trong `.env.example` với schema | CI | lệch = đỏ |
 | Bí mật trong repo | gitleaks v8.30.1 (MIT) · detect-secrets (Apache-2.0) | `gitleaks git --log-opts=--all` · `gitleaks protect --staged` | pre-commit + CI | 0 |
 | Bí mật trong image | Trivy (Apache-2.0, ghim SHA) `--scanners secret` · `docker history` | `trivy image --scanners secret <img>` | CI build | 0 |
-| Tiền tố công khai | script/lint | grep schema cho `NEXT_PUBLIC_|VITE_|EXPO_PUBLIC_` ∩ danh sách bí mật | CI | ∅ |
+| Tiền tố công khai | script/lint | grep schema cho `NEXT_PUBLIC_\|VITE_\|EXPO_PUBLIC_` ∩ danh sách bí mật | CI | ∅ |
 | Mã hoá file cấu hình GitOps | SOPS v3.13.3 (MPL-2.0) + age | `sops --decrypt` chỉ trong CD với KMS/OIDC | CD | file `*.enc.yaml` không bao giờ plaintext trong repo |
 | Hook đọc `.env` | Claude Code `permissions.deny: Read(./.env*)` | — | `.claude/settings.json` | chặn |
 

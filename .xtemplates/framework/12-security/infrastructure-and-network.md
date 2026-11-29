@@ -90,7 +90,7 @@ updated: 2026-11-24
 | IaC misconfig (IAM wildcard, cổng mở, public DB, IMDSv1) | checkov 3.4.8 (Apache-2.0) | `checkov -d infra --framework terraform,kubernetes,dockerfile` | CI PR | HIGH/CRITICAL = đỏ |
 | Dockerfile/compose | hadolint (GPL-3.0) + conftest | `hadolint Dockerfile`; policy cấm `privileged`, `docker.sock` | pre-commit + CI | vi phạm = đỏ |
 | K8s manifest | kube-score / Pod Security Admission `restricted` | `kube-score score manifests/*.yaml`; namespace label enforce | CI + cluster | critical = đỏ; PSA từ chối pod |
-| Mật mã hậu lượng tử | `openssl s_client -connect host:443 -groups X25519MLKEM768` (OpenSSL ≥ 3.5) | Sau deploy, khi đổi stack TLS | bắt tay thành công hoặc lý do ghi trong kiểm kê (`SEC-INFRA-025`) |
+| Mật mã hậu lượng tử | `openssl s_client -connect host:443 -groups X25519MLKEM768` (OpenSSL ≥ 3.5) | Sau deploy, khi đổi stack TLS | bắt tay thành công hoặc lý do ghi trong kiểm kê (`SEC-INFRA-025`) | |
 | TLS | testssl.sh (GPL-2.0) hoặc sslyze (AGPL-3.0) | `testssl.sh --severity HIGH https://host` | CI đêm + sau deploy | TLS 1.0/1.1 hoặc HIGH = đỏ |
 | CIS host/K8s/Docker | kube-bench, docker-bench-security (Apache-2.0) | theo lịch tuần | job lịch | Level 1 fail = ticket |
 | Image | OSV-Scanner v2.7.1 (2026-11-09) / Trivy (ghim SHA + checksum) | `osv-scanner scan image <ref>` | CI build | critical = đỏ |

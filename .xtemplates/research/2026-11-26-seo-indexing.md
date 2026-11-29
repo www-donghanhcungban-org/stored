@@ -3,6 +3,7 @@
 > Đọc 2026-11-27 từ trang chính thức (subagent `researcher`; trích qua công cụ fetch tóm lược — so lại trang gốc trước khi dẫn nguyên văn). Dùng cho `FE-RENDER-019/020/021`. Không có SHA commit nào được đọc.
 
 ## Kết luận dùng cho khung
+
 - **JSON-LD là định dạng khuyến nghị**, nhưng Google chấp nhận cả ba định dạng nếu markup hợp lệ. Markup phải khớp nội dung hiển thị; đánh dấu nội dung người đọc không thấy là vi phạm chính sách. → `FE-RENDER-019`.
 - **Organization, Article/NewsArticle/BlogPosting không có thuộc tính bắt buộc** (chỉ khuyến nghị); `WebSite` (tên site) cần `name`, `url`; `BreadcrumbList` cần `itemListElement`, mỗi `ListItem` cần `position` và `item`/`name`. Bài "bắt buộc" của khung là hợp lệ cú pháp + khớp nội dung, không phải đủ trường khuyến nghị.
 - **Danh sách rich result đổi nhanh**: FAQ ngừng hẳn (2026-05), practice problem (2026-01), sitelinks search box gỡ (2024-11), HowTo không còn trên desktop (2023-09), Dataset chỉ còn cho Dataset Search (2025-11). → Mục kiểm không được chốt cứng danh sách loại; đối chiếu lại ngày làm.
@@ -47,6 +48,7 @@
 **Hệ quả**: không có công cụ nào đã xác minh kiểm "đúng loại, đủ trường, khớp nội dung" ngoài mạng. Mục kiểm của `FE-RENDER-019` nên là test của chính dự án (parse JSON-LD từ HTML build, kiểm `@type` + trường theo bảng ở trên + giá trị khớp thẻ hiển thị), có thể dùng `ajv` với schema tự viết.
 
 ## Chưa xác minh
+
 - Ngày Google tắt ping sitemap; Google có tham gia IndexNow không; trailing slash.
 - Phần sau của nhật ký `search/updates` (chỉ đọc 100 000/200 186 ký tự đầu).
 - README các công cụ: `structured-data-testing-tool`, `schema-dts`, `lychee`; mã các audit Lighthouse ngoài `canonical`, `robots-txt`; license thật của `lychee`; Schema.org Validator, `xmllint`/XSD.

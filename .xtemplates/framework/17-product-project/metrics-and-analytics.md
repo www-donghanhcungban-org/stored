@@ -76,7 +76,7 @@ updated: 2026-11-04
 | Việc | Công cụ / lệnh | Đặt ở | Ngưỡng |
 |---|---|---|---|
 | Schema sự kiện hợp lệ | `npx ajv-cli validate -s analytics/events.schema.json -d "analytics/examples/*.json"` (MIT) · `check-jsonschema` (Apache-2.0) | pre-commit + CI | 0 lỗi |
-| Một điểm gửi sự kiện | `rg -n "capture\(|gtag\(|\.track\(" src/ --glob '!src/analytics/**'` | CI | 0 kết quả |
+| Một điểm gửi sự kiện | `rg -n "capture\(\|gtag\(\|\.track\(" src/ --glob '!src/analytics/**'` | CI | 0 kết quả |
 | Không request analytics trước đồng ý | Playwright: `page.on('request')` lọc domain analytics khi tải lần đầu và sau khi từ chối | CI E2E | 0 request |
 | Không PII trong payload | Test đơn vị quét payload mẫu bằng regex email/điện thoại; danh sách trường cấm | CI | 0 vi phạm |
 | Tương thích ngược schema | Test validate payload phiên bản cũ với schema mới | CI | 0 lỗi |

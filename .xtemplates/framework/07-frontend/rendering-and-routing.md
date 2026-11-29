@@ -82,8 +82,8 @@ cho dự án có sẵn chỉ vì "mới".
 |---|---|---|---|
 | Playwright 1.64.0 (Apache-2.0) | E2E: 2 phiên cùng URL; header `Cache-Control`; console `/hydrat/i` → fail; 404/500 status; back/forward | CI E2E | xanh |
 | curl + script | `curl -sI -b "" <route bảo vệ>` → 302/401; `curl -A Googlebot` chứa `<title>` | CI smoke sau deploy preview | đúng mã/nội dung |
-| Grep cấu hình | `rg -n "ignoreBuildErrors|ignoreDuringBuilds" next.config.*` | pre-commit | 0 |
-| Lint tuỳ chỉnh (ESLint 10.12.0 `no-restricted-syntax`) | cấm `Date.now()|Math.random()` trong file server component/`use cache` | CI | 0 |
+| Grep cấu hình | `rg -n "ignoreBuildErrors\|ignoreDuringBuilds" next.config.*` | pre-commit | 0 |
+| Lint tuỳ chỉnh (ESLint 10.12.0 `no-restricted-syntax`) | cấm `Date.now()\|Math.random()`trong file server component/`use cache` | CI | 0 |
 | Bundle analyzer (`@next/bundle-analyzer` 16.4.6 / `rollup-plugin-visualizer` 7.1.1, MIT) + size-limit 14.2.0 | `size-limit` entry chunk | CI | ≤ ngân sách đã chốt |
 | Lighthouse 13.5.0 (SEO/Performance) | `lhci autorun` trang công khai | CI | ≥ 0.9 |
 | `docs/ROUTES.md` ↔ cây route | `node scripts/check-routes.mjs` | CI | lệch = 0 |

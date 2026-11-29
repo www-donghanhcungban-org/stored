@@ -81,7 +81,7 @@ updated: 2026-10-14
 | MSW 3.0.3 (MIT) | handler lỗi dùng chung cho component test và E2E | test | mọi mutation có test nhánh lỗi |
 | Lighthouse 13.5.0 (Apache-2.0) CLS | `lhci assert cumulative-layout-shift maxNumericValue 0.1` | CI | ≤ 0.1 |
 | `@axe-core/playwright` 4.13.0 (MPL-2.0) | quét sau khi hiện trạng thái lỗi/rỗng | CI E2E | 0 vi phạm (`aria-*`, `color-contrast`) |
-| Grep thông điệp lỗi rải rác | `rg -n "Đã xảy ra lỗi|Something went wrong" src --glob '!src/lib/error-messages.ts'` | pre-commit | 0 kết quả |
+| Grep thông điệp lỗi rải rác | `rg -n "Đã xảy ra lỗi\|Something went wrong" src --glob '!src/lib/error-messages.ts'` | pre-commit | 0 kết quả |
 
 ## Nguồn
 

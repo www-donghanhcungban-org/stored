@@ -74,7 +74,7 @@ updated: 2026-10-14
 |---|---|---|---|---|
 | Mã hoá file | EditorConfig (`charset = utf-8`) + editorconfig-checker 7.0.0 (MIT) | `editorconfig-checker` | hook + CI | 0 |
 | Null/0/rỗng | typescript-eslint `prefer-nullish-coalescing`, `strict-boolean-expressions`; pyright `strict` | `lint`, `typecheck` | CI | 0 |
-| Kiểu cột cấm | script SQL lint / `squawk` (Postgres, GPL-3.0) | grep migration `FLOAT|REAL|DOUBLE|timestamp without time zone` | CI | 0 ở cột tiền/thời điểm |
+| Kiểu cột cấm | script SQL lint / `squawk` (Postgres, GPL-3.0) | grep migration `FLOAT\|REAL\|DOUBLE\|timestamp without time zone` | CI | 0 ở cột tiền/thời điểm |
 | Float trong tiền | Semgrep/ESLint rule tự viết cho `modules/money/**` | `lint` | CI | 0 |
 | Ca biên | fast-check (MIT) · Hypothesis 6.169.0 (MPL-2.0) · fixture Unicode | `test` | CI | property test cho module lõi |
 | Idempotency | test tích hợp gửi trùng + đồng thời | `test` | CI | 1 bản ghi |

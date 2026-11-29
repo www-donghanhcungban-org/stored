@@ -86,7 +86,7 @@ updated: 2026-10-15
 | PR `feat:` có dòng `Spec:` | Job CI đọc PR body (`gh pr view --json body`) | CI (pull_request) | Thiếu → đỏ |
 | Mọi scenario có test trỏ về | Script so khớp `S-NNN` trong `docs/specs/` với `tests/` | CI | 0 scenario mồ côi |
 | Contract test khớp spec | Pact / Schemathesis (MIT) chạy với OpenAPI | CI | 0 lệch |
-| Spec còn chỗ điền | `rg -n "<ĐIỀN|\[chặn\]" docs/specs/` | pre-commit | 0 tại trạng thái Approved |
+| Spec còn chỗ điền | `rg -n "<ĐIỀN\|\[chặn\]" docs/specs/` | pre-commit | 0 tại trạng thái Approved |
 
 ## Nguồn
 

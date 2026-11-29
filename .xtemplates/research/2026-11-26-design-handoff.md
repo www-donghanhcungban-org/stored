@@ -3,6 +3,7 @@
 > Đọc 2026-11-26 từ trang chính thức (subagent `researcher`; trích qua công cụ fetch tóm lược — so lại trang gốc trước khi dẫn nguyên văn). Dùng cho ADR-0106, `UX-DS-023/024`.
 
 ## Kết luận dùng cho khung
+
 - **Không có trạng thái "khách đã duyệt" đọc được từ công cụ.** Figma Dev Mode status (`READY_FOR_DEV`, `COMPLETED`) là nhãn ai có quyền đều đặt được, không ghi người duyệt; đọc qua webhook `DEV_MODE_STATUS_UPDATE`, REST không trả (nguồn thứ cấp, chưa đối chiếu OpenAPI). → Bằng chứng duyệt nằm ở sổ của khung (`docs/autopilot/DESIGN.json`).
 - **Agent vẽ hộ là tuỳ chọn, không phải mặc định.** Figma MCP ghi canvas được nhưng đang beta, cần seat Full trả phí; Penpot MCP ghi được, tự host. Người thiết kế (designer) vẫn chịu trách nhiệm bản thiết kế.
 - **Mặc định tự host khi chưa có công cụ** (AGENTS.md §4): Penpot; khách đã dùng Figma thì giữ Figma.
@@ -27,4 +28,5 @@
 | 14 | DTCG | Bản ổn định đầu tiên 2025.10 (ngày 2025-10-28 suy từ URL thông báo) | https://www.designtokens.org/TR/2025.10/format/ |
 
 ## Chưa xác minh
+
 Ngày GA ghi canvas của Figma MCP; REST có trả Dev Mode status không (chỉ nguồn thứ cấp); người nhận file Figma có cần seat trả phí không; branching review của Figma; định dạng xuất Penpot 2.19.x; telemetry mặc định của Penpot.
