@@ -340,3 +340,175 @@ Hồ sơ lập trong đợt nâng trần thứ hai: đọc mã hoặc tài liệ
 | Giới hạn và rủi ro | License lõi là Fair Core License (FCL-1.0-MIT): không phải OSI ngay, cấm Competing Use (bán sản phẩm/dịch vụ thay thế hoặc cùng chức năng), chuyển sang MIT sau 2 năm theo điều khoản FCL. Chỉ `errors/`, `rpc/flipt`, `sdk/go` có LICENSE MIT riêng. File trong `internal/coss/` mang header nói không được dùng nếu không có giấy phép trả phí (chặt hơn phần Limitations của FCL, chỉ cấm vượt khoá). Usage ping (UUID, phiên bản, OS, kiến trúc) qua Segment bật mặc định (`TelemetryEnabled: true`), tắt khi có `DO_NOT_TRACK`, `CI` hoặc bản không phải release. Nhánh mặc định là `v2`, bản v1 ở `main`. Tuyên bố 'zero dependencies' và SSE là của README (chưa xác minh). |
 | So với | Unleash (`unleash`) và flagd (`flagd`) cùng nhóm feature flag; GO Feature Flag (`go-feature-flag`) cũng đọc cờ từ file/Git; chuẩn client là OpenFeature (`openfeature-spec`). Flipt khác ở chỗ ghi ngược về Git có kiểm HEAD. |
 | Nguồn | [README](https://github.com/flipt-io/flipt/blob/e98febd579aeeced549ae812fccd0064ac8811d7/README.md) · [LICENSE](https://github.com/flipt-io/flipt/blob/e98febd579aeeced549ae812fccd0064ac8811d7/LICENSE) · [errors/LICENSE](https://github.com/flipt-io/flipt/blob/e98febd579aeeced549ae812fccd0064ac8811d7/errors/LICENSE) · [gpg.go](https://github.com/flipt-io/flipt/blob/e98febd579aeeced549ae812fccd0064ac8811d7/internal/coss/signing/gpg.go) · [license.go](https://github.com/flipt-io/flipt/blob/e98febd579aeeced549ae812fccd0064ac8811d7/internal/coss/license/license.go) · [telemetry.go](https://github.com/flipt-io/flipt/blob/e98febd579aeeced549ae812fccd0064ac8811d7/internal/telemetry/telemetry.go) · [main.go](https://github.com/flipt-io/flipt/blob/e98febd579aeeced549ae812fccd0064ac8811d7/cmd/flipt/main.go) · [repository.go](https://github.com/flipt-io/flipt/blob/e98febd579aeeced549ae812fccd0064ac8811d7/internal/storage/git/repository.go) · [test.yml](https://github.com/flipt-io/flipt/blob/e98febd579aeeced549ae812fccd0064ac8811d7/.github/workflows/test.yml) · [integration-test.yml](https://github.com/flipt-io/flipt/blob/e98febd579aeeced549ae812fccd0064ac8811d7/.github/workflows/integration-test.yml) |
+
+<a id="seo-2026-11-29"></a>
+
+## Cụm SEO hiện đại: SEO · AEO · GEO · AIO · SXO (infographic người dùng gửi, đọc mã 29/11/2026)
+
+Infographic "Modern SEO Cluster" chia việc tối ưu tìm kiếm thành năm trụ: **SEO** (kỹ thuật, on-page, thẩm quyền chủ đề, thực thể và ngữ nghĩa, off-page), **AEO** (đoạn trích nổi bật, nội dung theo câu hỏi, tìm kiếm giọng nói, FAQ, AI Overview), **GEO** (trích dẫn AI, độ hiển thị trên LLM, lượt nhắc thương hiệu, tín hiệu thực thể, đề xuất từ AI), **AIO** (độ hiển thị trên tìm kiếm AI, tối ưu nội dung cho AI, AI Overview, AI Mode, phân tích tìm kiếm AI) và **SXO** (ý định tìm kiếm, UX và trải nghiệm trang, CRO, trải nghiệm nội dung, tương tác và giữ chân). Phần này đối chiếu sơ đồ với nguồn gốc, gắn mỗi trụ với chuẩn, cổng kiểm và công cụ đã có trong kho, rồi thêm tám hồ sơ cho chỗ còn trống. Mỗi repo mới được clone nông tại commit ghi trong hồ sơ, đọc LICENSE, README và file triển khai chính; không cài hay chạy mã upstream.
+
+### Đọc sơ đồ cho đúng
+
+- **AEO, GEO và AIO chồng lấn rất nhiều.** Cả ba đều nói về một việc: được hệ thống AI trả lời nhắc tới hoặc trích dẫn. "AI Overview" còn xuất hiện ở cả AEO lẫn AIO. Đây là cách đặt tên của giới marketing, không phải ba ngành tách biệt; trong kho, chúng được xếp chung một lớp đo là **độ hiển thị trên AI** (mention, citation, share of voice).
+- **Google nói không có yêu cầu riêng.** Trang Search Central "AI features and your website" ghi rằng để xuất hiện trong AI Overviews hay AI Mode, trang chỉ cần được index và đủ điều kiện hiện snippet; không có yêu cầu kỹ thuật nào thêm. Lưu lượng từ tính năng AI được tính chung trong báo cáo Search Console. Điều khiển vẫn là `nosnippet`, `data-nosnippet`, `max-snippet` và `noindex`. Nghĩa là trụ SEO vẫn là nền của AEO/GEO/AIO, không bị thay thế.
+- **GEO có nghiên cứu gốc, nhưng con số không chuyển thẳng sang thực tế.** Bài GEO (Aggarwal và cộng sự, arXiv 2311.09735, KDD 2024) báo các chỉnh sửa như thêm trích dẫn, số liệu, nguồn đáng tin tăng độ hiển thị tới 40% **trên benchmark GEO-bench với engine mô phỏng** dùng `gpt-3.5-turbo-16k`. AutoGEO (ICLR 2026) nhấn mạnh quy tắc rút ra phải chạy lại cho từng engine và từng lĩnh vực. Các con số trên README sản phẩm (ví dụ "+527% lưu lượng AI", "đoạn 134–167 từ được trích nhiều nhất") không có nguồn đi kèm: coi là **(chưa xác minh)**.
+- **Một số kỹ thuật "tối ưu cho AI" chạm chính sách spam.** Google định nghĩa *cloaking* là đưa nội dung khác nhau cho người dùng và công cụ tìm kiếm để thao túng xếp hạng, và từ 3/2024 có chính sách *scaled content abuse*: tạo hàng loạt trang chủ yếu để thao túng xếp hạng là spam, dù viết bằng người, tự động hay AI tạo sinh. Phục vụ bản riêng theo User-Agent của bot và sản xuất bài hàng loạt để "phủ" AI cần được kiểm theo hai chính sách này trước khi dùng.
+
+### Bản đồ năm trụ → chuẩn, cổng kiểm, công cụ
+
+| Trụ | Chuẩn / nguồn gốc | Cổng kiểm bằng máy | Công cụ (hồ sơ trong kho) |
+|---|---|---|---|
+| SEO | Google Search Essentials, chính sách spam; robots.txt (RFC 9309); [schema.org](24-ai-data-engineering/README.md#6c-business-ontology-cho-doanh-nghiệp-quy-trình-8-bước-core-mở-rộng-theo-ngành-kiến-trúc-5-lớp-và-công-cụ-mở-cho-từng-bước-3-infographic-người-dùng-gửi-8112026) | [Lighthouse](30-software-testing-quality/README.md#anhkysuai-googlechrome-lighthouse), [Lighthouse CI](13-dev-stack-devops/README.md#ch-lighthouse-ci), [squirrelscan](06-ui-ux-design/README.md#ux-squirrelscan) | [open-seo](36-self-hosting-homelab/README.md#chuyen-open-seo), [claude-seo](20-claude-plugins-ecosystem/README.md#3z-hồ-sơ-agricidanielclaude-seo-claude-seo-plugin-audit-seo-và-geo-cho-claude-code-26-skill--19-agent--1077-test-ảnh-readme-người-dùng-gửi-đọc-mã-5112026), [marketingskills](20-claude-plugins-ecosystem/README.md#3zb-kiểm-ảnh-8-plugin-8-kỹ-năng-8-mcp-bộ-cài-sẵn-cho-claude-ảnh-phandonggiang-người-dùng-gửi-đọc-mã-8112026) |
+| AEO | Dữ liệu có cấu trúc FAQPage/QAPage/Speakable của schema.org; [llms.txt](16-docs-tools/README.md#ch-llms-txt) (đề xuất, chưa phải chuẩn) | `dualmark verify` (điểm conformance cho bản markdown) | [Dualmark](#seo-dualmark), [geo-seo-claude](#seo-geo-seo-claude) |
+| GEO | [GEO / GEO-bench](#seo-geo-paper), [AutoGEO](#seo-autogeo) | GEO score (độ hiển thị) và GEU score (độ hữu ích) của AutoGEO | [Elmo](#seo-elmo) đo mention/citation; [geo-seo-claude](#seo-geo-seo-claude) audit; [GEOFlow](#seo-geoflow) sản xuất nội dung (thận trọng) |
+| AIO | Google "AI features and your website" và hướng dẫn tối ưu cho tính năng AI tạo sinh; danh sách bot và dải IP chính thức của từng nhà cung cấp | Đối chiếu log máy chủ với dải IP chính thức | [GEOInflow](#seo-geoinflow) (log crawler AI + referral AI), Search Console |
+| SXO | Core Web Vitals; WCAG 2.2 | Lighthouse, [web-quality-skills](06-ui-ux-design/README.md#ch-web-quality-skills) | [PostHog](#posthog), [GrowthBook](#growthbook), [OpenReplay](#openreplay), [Formbricks](#formbricks), [Umami](#anhkysuai-2026-11-23-umami) |
+
+Cột "Công cụ" của SXO chính là phần đầu mục này: CRO và giữ chân là bài toán thí nghiệm có guardrail (§1, §3), không phải checklist SEO.
+
+<a id="seo-geo-paper"></a>
+
+### GEO: Generative Engine Optimization (GEO-optim)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/GEO-optim/GEO |
+| Loại | Nghiên cứu gốc + benchmark (lớp chuẩn) |
+| License | Apache-2.0 (LICENSE) |
+| Phiên bản đã đọc | `c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888` (commit 2025-10-29) |
+| Kiểm chứng | 2026-11-29; code-read; đã đọc README, LICENSE, `src/run_geo.py`, `src/geo_functions.py`, `src/generative_le.py` (phần đầu); chưa chạy |
+| ★ (ngày) | 355 ★ (2026-11-29, GitHub search API) |
+| Vì sao đáng tham khảo | - Định nghĩa GEO và cách đo "impression" của một nguồn trong câu trả lời sinh ra (vị trí và số từ được dùng, `impression_wordpos_count_simple`).<br>- Chín phép biến đổi nội dung có tên rõ trong `GEO_METHODS`: fluent, unique words, authoritative, more quotes, citing credible sources, simple language, technical terms, statistics, và một phép "SEO" truyền thống làm đối chứng.<br>- Dataset GEO-bench trên Hugging Face để người khác so cùng thước đo. |
+| Hạn chế / rủi ro | Engine là mô phỏng bằng `gpt-3.5-turbo-16k` qua API OpenAI cũ (`openai.ChatCompletion`), không phải ChatGPT/Perplexity/Google thật; con số "tới 40%" chỉ đúng trong thiết lập đó. Mã nghiên cứu, không có CI, commit cuối 10/2025. |
+| So với | AutoGEO (cùng bài toán, rút quy tắc tự động); Elmo (đo trên engine thật) |
+| Nguồn | [README.md](https://github.com/GEO-optim/GEO/blob/c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888/README.md) · [LICENSE](https://github.com/GEO-optim/GEO/blob/c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888/LICENSE) · [run_geo.py](https://github.com/GEO-optim/GEO/blob/c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888/src/run_geo.py) · [geo_functions.py](https://github.com/GEO-optim/GEO/blob/c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888/src/geo_functions.py) · [arXiv 2311.09735](https://arxiv.org/abs/2311.09735) |
+
+<a id="seo-autogeo"></a>
+
+### AutoGEO (CMU)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/cxcscmu/AutoGEO |
+| Loại | Nghiên cứu (ICLR 2026): rút quy tắc ưa thích của engine và viết lại tài liệu |
+| License | MIT (LICENSE); trong repo có sẵn thư mục `LLaMA-Factory/` và `open-r1/` của bên thứ ba, giữ license riêng |
+| Phiên bản đã đọc | `49456df236774ea24087c44f45e9e52005b8e6a4` (commit 2026-06-13) |
+| Kiểm chứng | 2026-11-29; docs-read; đã đọc README, LICENSE, cây thư mục `autogeo/`; chưa chạy |
+| ★ (ngày) | 239 ★ (2026-11-29, GitHub search API) |
+| Vì sao đáng tham khảo | - Đo hai chiều cùng lúc: **GEO score** (độ hiển thị) và **GEU score** (chất lượng trích dẫn, độ phủ ý chính, chất lượng câu trả lời), nên tối ưu không được làm hỏng câu trả lời của engine.<br>- Hai bản: AutoGEO_API dùng prompt với quy tắc đã rút; AutoGEO_Mini là model 1.7B huấn luyện bằng GRPO, có checkpoint cho E-commerce, GEO-Bench, Researchy-GEO.<br>- README nói rõ: đổi engine hay lĩnh vực thì phải rút lại quy tắc và huấn luyện lại. |
+| Hạn chế / rủi ro | Cần API key của nhà cung cấp model (`keys.env`); huấn luyện Mini cần GPU. Là mã nghiên cứu, không có CI. |
+| So với | GEO (bài gốc); geo-seo-claude (luật viết tay, không học từ engine) |
+| Nguồn | [README.md](https://github.com/cxcscmu/AutoGEO/blob/49456df236774ea24087c44f45e9e52005b8e6a4/README.md) · [LICENSE](https://github.com/cxcscmu/AutoGEO/blob/49456df236774ea24087c44f45e9e52005b8e6a4/LICENSE) · [arXiv 2510.11438](https://arxiv.org/abs/2510.11438) |
+
+<a id="seo-geo-seo-claude"></a>
+
+### geo-seo-claude
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/zubair-trabzada/geo-seo-claude |
+| Loại | Skill Claude Code: audit GEO trước, SEO sau |
+| License | MIT (LICENSE, Zubair Trabzada) |
+| Phiên bản đã đọc | `989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c` (commit 2026-10-05) |
+| Kiểm chứng | 2026-11-29; code-read; đã đọc README, LICENSE, `install.sh`, `scripts/citability_scorer.py`, `scripts/fetch_page.py` (phần đầu), danh sách skill/agent/test; chưa chạy |
+| ★ (ngày) | 11.911 ★ (2026-11-29, GitHub search API) |
+| Vì sao đáng tham khảo | - 15 skill (`geo-audit`, `geo-citability`, `geo-crawlers`, `geo-llmstxt`, `geo-schema`, `geo-brand-mentions`…) và 5 subagent chạy song song cho `/geo audit <url>`.<br>- `citability_scorer.py` chấm từng đoạn theo độ tự đủ nghĩa, mẫu câu trả lời, mật độ số liệu: dễ đọc, dễ sửa.<br>- Cài vào venv riêng `~/.claude/skills/geo/.venv`, không đụng Python hệ thống. |
+| Hạn chế / rủi ro | Điểm citability là **luật viết tay**, ngưỡng "134–167 từ" ghi "based on research" nhưng không dẫn nguồn. `fetch_page.py` giả User-Agent của GPTBot, ClaudeBot, PerplexityBot để xem site trả gì: kết quả không chứng minh bot thật được phép, và giả UA có thể trái điều khoản site. Cài bằng `curl … main/install.sh \| bash`, không ghim commit. CI chỉ có workflow `star-history.yml`; hai file test không chạy tự động. Có skill `geo-prospect`, `geo-proposal`, `crm_dashboard.py`: một phần là bộ bán dịch vụ agency. README đưa số liệu thị trường không nguồn. |
+| So với | [claude-seo](20-claude-plugins-ecosystem/README.md#3z-hồ-sơ-agricidanielclaude-seo-claude-seo-plugin-audit-seo-và-geo-cho-claude-code-26-skill--19-agent--1077-test-ảnh-readme-người-dùng-gửi-đọc-mã-5112026) (rộng hơn, có test và chặn SSRF), Ryze open-seo-mcp-skills |
+| Nguồn | [README.md](https://github.com/zubair-trabzada/geo-seo-claude/blob/989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c/README.md) · [LICENSE](https://github.com/zubair-trabzada/geo-seo-claude/blob/989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c/LICENSE) · [install.sh](https://github.com/zubair-trabzada/geo-seo-claude/blob/989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c/install.sh) · [citability_scorer.py](https://github.com/zubair-trabzada/geo-seo-claude/blob/989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c/scripts/citability_scorer.py) · [fetch_page.py](https://github.com/zubair-trabzada/geo-seo-claude/blob/989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c/scripts/fetch_page.py) |
+
+<a id="seo-elmo"></a>
+
+### Elmo
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/elmohq/elmo |
+| Loại | Nền tảng tự host đo độ hiển thị trên AI (AEO/GEO/LLMO) |
+| License | MIT (LICENSE.md, Blue Whale Software, LLC); đóng góp phải ký CLA kiểu Apache |
+| Phiên bản đã đọc | `d8dda67d28bd9ef6f3127c544351246d5babe367` (commit 2026-11-25) |
+| Kiểm chứng | 2026-11-29; code-read; đã đọc README, LICENSE.md, CLA.md, `apps/web/src/lib/posthog.ts`, `apps/web/src/server/config.ts`, danh sách workflow; chưa chạy |
+| ★ (ngày) | 771 ★ (2026-11-29, GitHub search API) |
+| Vì sao đáng tham khảo | - Định nghĩa chỉ số rõ: visibility = tỉ lệ lượt chạy có nhắc tới bạn; sentiment tích cực 100, trung tính/hỗn hợp 50, tiêu cực 0; position = thứ hạng trung bình giữa các công ty được nêu. Câu trả lời thô lưu trong PostgreSQL nên mọi con số tính lại được.<br>- Theo dõi cả **query fan-out** (các truy vấn web engine chạy trước khi trả lời) và URL được trích, nhóm theo miền.<br>- Có REST API, SDK TypeScript/Python và MCP server; workflow `evals`, `e2e`, `license-check`, `test-providers`. |
+| Hạn chế / rủi ro | Lấy câu trả lời bằng cách **scrape ứng dụng tiêu dùng thật** (ChatGPT, Google AI Mode/Overviews, Gemini) qua nhà cung cấp như Cloro (link affiliate trong README): chi phí, độ ổn định và điều khoản dịch vụ của engine là rủi ro của người vận hành. Bản tự host **mặc định gắn khoá PostHog của Elmo** (gửi tới `var.elmohq.com`, autocapture), chỉ tải sau khi người dùng đồng ý cookie; tắt bằng `DISABLE_TELEMETRY`. Có bản Cloud trả phí. |
+| So với | Profound, Peec, Otterly (đóng); GEOInflow (đo phía site chứ không hỏi engine) |
+| Nguồn | [README.md](https://github.com/elmohq/elmo/blob/d8dda67d28bd9ef6f3127c544351246d5babe367/README.md) · [LICENSE.md](https://github.com/elmohq/elmo/blob/d8dda67d28bd9ef6f3127c544351246d5babe367/LICENSE.md) · [CLA.md](https://github.com/elmohq/elmo/blob/d8dda67d28bd9ef6f3127c544351246d5babe367/CLA.md) · [posthog.ts](https://github.com/elmohq/elmo/blob/d8dda67d28bd9ef6f3127c544351246d5babe367/apps/web/src/lib/posthog.ts) · [config.ts](https://github.com/elmohq/elmo/blob/d8dda67d28bd9ef6f3127c544351246d5babe367/apps/web/src/server/config.ts) |
+
+<a id="seo-geoinflow"></a>
+
+### GEOInflow
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/yaojingang/GEOInflow |
+| Loại | Phân tích web và crawler AI tự host (bản phát triển từ Umami) |
+| License | MIT (LICENSE giữ bản quyền Umami Software 2022); THIRD_PARTY_NOTICES.md liệt kê ECharts (Apache-2.0), DB-IP Lite (CC BY 4.0), GeoLite2 tuỳ chọn (điều khoản MaxMind) |
+| Phiên bản đã đọc | `7007a2f533e689031b1ebddfe88e80daa005e330` (commit 2026-11-14, bản 1.2.0) |
+| Kiểm chứng | 2026-11-29; code-read; đã đọc README, LICENSE, THIRD_PARTY_NOTICES.md, `src/app/api/scripts/telemetry/route.ts`, `src/lib/constants.ts` (dòng telemetry), danh sách `config/liekan/` và workflow; chưa chạy |
+| ★ (ngày) | 884 ★ (2026-11-29, GitHub search API) |
+| Vì sao đáng tham khảo | - Tách **UA khai báo, khớp dải IP chính thức, DNS/edge** thành ba bằng chứng riêng; README nói UA một mình không đủ xác nhận bot (`config/liekan/bot-ranges.json` ghi URL nguồn và ngày lấy).<br>- Phân loại mục đích truy cập: huấn luyện, tìm kiếm AI, do người dùng kích hoạt; nhập sitemap/CSV để đo trang quan trọng nào **chưa** được crawler AI ghé.<br>- Câu kỷ luật đáng chép: log crawl chỉ chứng minh đã truy cập; index, huấn luyện, trích dẫn và khách hàng mỗi thứ cần bằng chứng riêng. |
+| Hạn chế / rủi ro | Giữ **pixel telemetry của Umami** (`i.umami.is/a.png?v=<phiên bản>`) khi chạy production; tắt bằng `DISABLE_TELEMETRY` hoặc `PRIVATE_MODE`. Đội phát hành là 猎看科技 và một đơn vị GEO thuộc Báo Bắc Kinh; nhiều tài liệu tham khảo chỉ có tiếng Trung. Điều khiển Cloudflare cần credential Zone riêng. |
+| So với | [Umami](#anhkysuai-2026-11-23-umami) (upstream), [Plausible](#anhkysuai-2026-11-23-plausible-analytics); Elmo (hỏi engine thay vì đọc log) |
+| Nguồn | [README.md](https://github.com/yaojingang/GEOInflow/blob/7007a2f533e689031b1ebddfe88e80daa005e330/README.md) · [LICENSE](https://github.com/yaojingang/GEOInflow/blob/7007a2f533e689031b1ebddfe88e80daa005e330/LICENSE) · [THIRD_PARTY_NOTICES.md](https://github.com/yaojingang/GEOInflow/blob/7007a2f533e689031b1ebddfe88e80daa005e330/THIRD_PARTY_NOTICES.md) · [telemetry/route.ts](https://github.com/yaojingang/GEOInflow/blob/7007a2f533e689031b1ebddfe88e80daa005e330/src/app/api/scripts/telemetry/route.ts) · [constants.ts](https://github.com/yaojingang/GEOInflow/blob/7007a2f533e689031b1ebddfe88e80daa005e330/src/lib/constants.ts) |
+
+<a id="seo-dualmark"></a>
+
+### Dualmark (Dodo Payments)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/dodopayments/dualmark |
+| Loại | Hạ tầng AEO: mỗi trang có bản markdown cùng URL, chọn bằng content negotiation |
+| License | Apache-2.0 (LICENSE, NOTICE) |
+| Phiên bản đã đọc | `986d791ddfced3965d2fefaa235ac7bac2bb27b7` (commit 2026-09-15) |
+| Kiểm chứng | 2026-11-29; code-read; đã đọc README, LICENSE, `spec/content-negotiation.md`, `spec/ai-bot-detection.md`, `spec/README.md` (phần header), `ci.yml`, `conformance.yml`; chưa chạy |
+| ★ (ngày) | 127 ★ (2026-11-29, GitHub search API) |
+| Vì sao đáng tham khảo | - Có **đặc tả viết theo MUST/SHOULD** (`spec/`): `Accept: text/markdown` trả bản markdown, bắt buộc `Vary: Accept`, HTML quảng bá bản kia qua `Link: rel="alternate"; type="text/markdown"`, bản markdown gắn `X-Robots-Tag: noindex` để không tranh index với HTML.<br>- `dualmark verify` chấm điểm theo bảng conformance; workflow `conformance.yml` build ví dụ Astro và kiểm bằng máy.<br>- Adapter cho Astro, Next.js, SvelteKit, Nuxt, Cloudflare, Vercel, Netlify, Fastly, Deno; tự sinh `llms.txt`. |
+| Hạn chế / rủi ro | Phần mở rộng **tuỳ chọn** trả markdown theo User-Agent của bot AI (registry 25 bot): đặc tả yêu cầu vẫn tôn trọng `Accept: text/html` và đặt `Vary: User-Agent, Accept`, nhưng nếu bản markdown khác nội dung HTML thì chạm định nghĩa cloaking của Google; giữ nội dung tương đương và ưu tiên negotiation bằng `Accept`. Đây là đặc tả của một công ty, chưa phải chuẩn IETF/W3C; chưa có bằng chứng engine nào ưu tiên bản markdown. |
+| So với | [llms.txt](16-docs-tools/README.md#ch-llms-txt), [docs.page](16-docs-tools/README.md#nt-docs-page) |
+| Nguồn | [README.md](https://github.com/dodopayments/dualmark/blob/986d791ddfced3965d2fefaa235ac7bac2bb27b7/README.md) · [LICENSE](https://github.com/dodopayments/dualmark/blob/986d791ddfced3965d2fefaa235ac7bac2bb27b7/LICENSE) · [content-negotiation.md](https://github.com/dodopayments/dualmark/blob/986d791ddfced3965d2fefaa235ac7bac2bb27b7/spec/content-negotiation.md) · [ai-bot-detection.md](https://github.com/dodopayments/dualmark/blob/986d791ddfced3965d2fefaa235ac7bac2bb27b7/spec/ai-bot-detection.md) · [ci.yml](https://github.com/dodopayments/dualmark/blob/986d791ddfced3965d2fefaa235ac7bac2bb27b7/.github/workflows/ci.yml) · [conformance.yml](https://github.com/dodopayments/dualmark/blob/986d791ddfced3965d2fefaa235ac7bac2bb27b7/.github/workflows/conformance.yml) |
+
+<a id="seo-geoflow"></a>
+
+### GEOFlow
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/yaojingang/GEOFlow |
+| Loại | Hệ vận hành nội dung GEO: nhập tri thức, viết bài bằng AI, cổng chất lượng, duyệt tay, phân phối nhiều site |
+| License | AGPL-3.0 only (LICENSE, NOTICE); phiên bản trước khi đổi license vẫn theo Apache-2.0; tác giả bán license thương mại thay thế; đóng góp phải ký CLA |
+| Phiên bản đã đọc | `6976eec849cc8be7829f15723c600b111552d99c` (commit 2026-11-14, bản 3.2.1) |
+| Kiểm chứng | 2026-11-29; code-read; đã đọc README, LICENSE, NOTICE, CLA.md (phần đầu), `ci.yml`, `config/geoflow.php` (telemetry), `AnonymousUsageTelemetry.php` (phần đầu); chưa chạy |
+| ★ (ngày) | 4.223 ★ (2026-11-29, GitHub search API) |
+| Vì sao đáng tham khảo | - Chuỗi có **cổng chất lượng AI rồi người duyệt** trước khi xuất bản, lưu nguồn tri thức, cấu hình tác vụ, lần gọi model và bằng chứng kiểm để truy lại.<br>- Telemetry ẩn danh **tắt mặc định** (`GEOFLOW_TELEMETRY_ENABLED=false`, endpoint rỗng).<br>- CI: `composer validate --strict`, `pint --test`, kiểm độ phủ quản trị. |
+| Hạn chế / rủi ro | Công cụ sản xuất và phân phối bài hàng loạt sang nhiều site: dùng sai là đúng mô tả **scaled content abuse** của Google. AGPL-3.0: chạy bản sửa đổi như dịch vụ mạng thì phải công khai mã. Ứng dụng PHP/Laravel lớn (khoảng 3.700 file). |
+| So với | Elmo, GEOInflow (đo, không sản xuất nội dung) |
+| Nguồn | [README.md](https://github.com/yaojingang/GEOFlow/blob/6976eec849cc8be7829f15723c600b111552d99c/README.md) · [LICENSE](https://github.com/yaojingang/GEOFlow/blob/6976eec849cc8be7829f15723c600b111552d99c/LICENSE) · [NOTICE](https://github.com/yaojingang/GEOFlow/blob/6976eec849cc8be7829f15723c600b111552d99c/NOTICE) · [ci.yml](https://github.com/yaojingang/GEOFlow/blob/6976eec849cc8be7829f15723c600b111552d99c/.github/workflows/ci.yml) · [geoflow.php](https://github.com/yaojingang/GEOFlow/blob/6976eec849cc8be7829f15723c600b111552d99c/config/geoflow.php) |
+
+<a id="seo-ryze-open-seo-mcp-skills"></a>
+
+### Open SEO MCP Skills (Ryze)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills |
+| Loại | 8 SKILL.md SEO/GEO cho Claude, chạy trên connector MCP đóng của Ryze |
+| License | MIT (LICENSE, Ryze AI) cho các skill; máy chủ MCP không mở mã |
+| Phiên bản đã đọc | `f587b0a69dc1ed92b65cdb241e4f14985b1031fd` (commit 2026-10-27) |
+| Kiểm chứng | 2026-11-29; docs-read; đã đọc README, LICENSE và danh sách 14 file (8 SKILL.md, `.claude-plugin/`, `install.sh`), chưa mở nội dung từng SKILL.md; chưa chạy |
+| ★ (ngày) | 10.697 ★, 406 fork (2026-11-29, GitHub search API) |
+| Vì sao đáng tham khảo | - Hướng ngược với các tool "mở" bọc DataForSEO: lấy thứ hạng thật từ Search Console, lưu lượng (cả referral AI) từ GA4, volume từ Keyword Planner.<br>- Ví dụ gọn về cách đóng gói skill + MCP thành plugin marketplace. |
+| Hạn chế / rủi ro | Phần "open source" chỉ là lớp prompt; dữ liệu đi qua `connector.get-ryze.ai` và người dùng phải cấp OAuth Search Console, GA4, tài khoản quảng cáo cho bên thứ ba. README dày link UTM tới sản phẩm trả phí. Số sao rất lớn so với repo 14 file tạo 2 tháng trước, chỉ 4 issue: không dùng sao làm tín hiệu chất lượng **(chưa xác minh nguồn gốc lượt sao)**. |
+| So với | [open-seo](36-self-hosting-homelab/README.md#chuyen-open-seo) (tự host, mở mã), [claude-seo](20-claude-plugins-ecosystem/README.md#3z-hồ-sơ-agricidanielclaude-seo-claude-seo-plugin-audit-seo-và-geo-cho-claude-code-26-skill--19-agent--1077-test-ảnh-readme-người-dùng-gửi-đọc-mã-5112026) |
+| Nguồn | [README.md](https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills/blob/f587b0a69dc1ed92b65cdb241e4f14985b1031fd/README.md) · [LICENSE](https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills/blob/f587b0a69dc1ed92b65cdb241e4f14985b1031fd/LICENSE) · [install.sh](https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills/blob/f587b0a69dc1ed92b65cdb241e4f14985b1031fd/install.sh) |
+
+### Stack gợi ý theo năm trụ
+
+1. **Nền SEO trước:** cho Googlebot và các bot tìm kiếm AI crawl được (robots.txt, CDN), sitemap, structured data đúng schema.org, Lighthouse CI chặn hồi quy Core Web Vitals; audit bằng claude-seo hoặc squirrelscan.
+2. **Chọn chính sách bot rõ ràng:** tách bot huấn luyện (GPTBot, ClaudeBot, Google-Extended…) khỏi bot tìm kiếm và bot do người dùng gọi (OAI-SearchBot, Claude-SearchBot, PerplexityBot, ChatGPT-User…); xác minh bằng dải IP chính thức như GEOInflow, đừng tin UA.
+3. **Nội dung trả lời được:** đoạn tự đủ nghĩa, có số liệu và nguồn (khớp các phép biến đổi của GEO), nhưng đo bằng cặp chỉ số kiểu AutoGEO (độ hiển thị và độ hữu ích) thay vì tối đa hoá một điểm luật viết tay.
+4. **Đo trên engine thật:** Elmo (hỏi engine, đo mention/citation/share of voice) kết hợp log crawler và referral AI phía site (GEOInflow, Umami, Plausible) và Search Console.
+5. **SXO là thí nghiệm:** đo chuyển đổi và giữ chân bằng PostHog/GrowthBook với guardrail (§3, §5), không kết luận từ thay đổi thứ hạng.
+6. **Cổng chính sách trước khi tự động hoá nội dung:** mọi pipeline sinh bài (GEOFlow hay agent tự viết) phải qua duyệt người, giới hạn số lượng và kiểm theo cloaking/scaled content abuse.
+
+**Nguồn §này:** permalink trong từng hồ sơ; [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) · [Google: tối ưu cho tính năng AI tạo sinh](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) · [Google: chính sách spam](https://developers.google.com/search/docs/essentials/spam-policies) · [Google Search Central blog 3/2024](https://developers.google.com/search/blog/2024/03/core-update-spam-policies) · [arXiv 2311.09735](https://arxiv.org/abs/2311.09735) · [arXiv 2510.11438](https://arxiv.org/abs/2510.11438).

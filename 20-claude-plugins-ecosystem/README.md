@@ -1424,7 +1424,7 @@ Các số đo hữu ích gồm tỷ lệ kích hoạt sai trên bộ ca âm, ch�
 - Gọi `/seo` để audit trọn site, hoặc gọi thẳng skill cần dùng (`seo-technical`, `seo-schema`, `seo-geo`…).
 - Nối Search Console và GA4 để kế hoạch hành động dựa trên dữ liệu truy cập thật.
 - Khi làm trang programmatic, giữ nguyên cổng chặn nội dung mỏng của `seo-programmatic`.
-- Cùng nhóm: `zubair-trabzada/geo-seo-claude` (11,5k★, MIT) tập trung vào GEO.
+- Cùng nhóm: `zubair-trabzada/geo-seo-claude` (11,5k★, MIT) tập trung vào GEO. Hồ sơ riêng (đọc mã 29/11/2026): [mục 28 §cụm SEO hiện đại](../28-product-discovery-experimentation/README.md#seo-geo-seo-claude).
 
 **Nguồn §3z:** ảnh README người dùng gửi 5/11/2026 · clone https://github.com/AgriciDaniel/claude-seo HEAD `6be93f45064ffbadced572b5d5c95f55fd263af0`: https://github.com/AgriciDaniel/claude-seo/blob/6be93f45064ffbadced572b5d5c95f55fd263af0/README.md · https://github.com/AgriciDaniel/claude-seo/blob/6be93f45064ffbadced572b5d5c95f55fd263af0/PRIVACY.md · https://github.com/AgriciDaniel/claude-seo/blob/6be93f45064ffbadced572b5d5c95f55fd263af0/LICENSE · https://github.com/AgriciDaniel/claude-seo/blob/6be93f45064ffbadced572b5d5c95f55fd263af0/scripts/fetch_page.py · https://github.com/AgriciDaniel/claude-seo/blob/6be93f45064ffbadced572b5d5c95f55fd263af0/skills/seo-programmatic/SKILL.md · https://github.com/AgriciDaniel/claude-seo/blob/6be93f45064ffbadced572b5d5c95f55fd263af0/.github/workflows/ci.yml · `skills/`, `agents/`, `tests/` · GitHub search API `claude-seo` 5/11/2026.
 

@@ -2,7 +2,7 @@
 
 # product-research — Kỹ thuật phần mềm & vận hành
 
-[← Mục lục catalog](../README.md) · 7 hồ sơ.
+[← Mục lục catalog](../README.md) · 9 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -12,4 +12,6 @@
 | [Formbricks](../../28-product-discovery-experimentation/README.md#formbricks) | `formbricks/formbricks` | AGPL-3.0 (core); MIT (SDKs); proprietary (ee) | 13.211 | đọc mã 2026-11-02 | 28 | Đọc mã/đặc tả 2/11/2026, 76b05fb98dd8; |
 | [TinyTroupe](../../06-ui-ux-design/README.md#ux-tinytroupe) | `microsoft/TinyTroupe` | MIT | 7.710 | đọc tài liệu 2026-11-23 | 06 | Thư viện Python mô phỏng nhiều persona (TinyPerson) trong môi trường TinyWorld để phỏng vấn khách hàng, brainstorm, chấm quảng cáo và trích kết quả có cấu trúc. |
 | [Cookiy User Research Skill](../../06-ui-ux-design/README.md#ux-cookiy-user-research-skill) | `cookiy-ai/user-research-skill` | MIT | 1.575 | đọc tài liệu 2026-11-23 | 06 | Skill định tuyến ba việc: lập kế hoạch nghiên cứu định tính (kế hoạch, bảng sàng lọc, hướng dẫn phỏng vấn), tổng hợp báo cáo từ bản ghi phỏng vấn qua pipeline 5 pha có c… |
+| [GEO: Generative Engine Optimization](../../28-product-discovery-experimentation/README.md#seo-geo-paper) | `GEO-optim/GEO` | Apache-2.0 | 355 | đọc mã 2026-11-29 | 28 | Mã và benchmark của bài GEO (arXiv 2311.09735, KDD 2024): chín phép biến đổi nội dung (trích dẫn, số liệu, nguồn đáng tin, ngôn ngữ đơn giản…) và thước đo impression của… |
+| [AutoGEO](../../28-product-discovery-experimentation/README.md#seo-autogeo) | `cxcscmu/AutoGEO` | MIT (kèm thư mục LLaMA-Factory/, open-r1/ của bên thứ ba) | 239 | đọc tài liệu 2026-11-29 | 28 | Nghiên cứu ICLR 2026 của CMU: rút quy tắc ưa thích của generative engine rồi viết lại tài liệu; |
 | [UXAgent](../../06-ui-ux-design/README.md#ux-uxagent) | `neuhai/UXAgent` | — | 152 | đọc mã 2026-11-23 | 06 | Khung mô phỏng kiểm thử khả dụng web: sinh nhiều persona theo trọng số nhân khẩu, mỗi agent LLM dùng Playwright duyệt site thật, ghi memory (observation/action/thought,… |

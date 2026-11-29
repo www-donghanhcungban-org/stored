@@ -2,11 +2,11 @@
 
 # Catalog theo nhóm, danh mục và danh mục con
 
-Sinh từ `data/projects.json` (2787 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
+Sinh từ `data/projects.json` (2795 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
 
 Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính năng đã chắt lọc kèm cách áp dụng) và [GUIDES.md](../GUIDES.md).
 
-## AI agent, skill & điều phối (527)
+## AI agent, skill & điều phối (529)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
@@ -20,7 +20,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [reasoning-skill](ai-agents/reasoning-skill.md) | 2 | — |
 | [context-optimization](ai-agents/context-optimization.md) | 7 | — |
 | [agent-memory](ai-agents/agent-memory.md) | 20 | — |
-| [harness-pack](ai-agents/harness-pack.md) | 71 | Quy trình coding/TDD/review (16), Điều phối nhiều agent (9), Văn phòng & tài liệu (2), Marketing, bán hàng & kinh doanh (16), Media & sáng tạo (5), Chuyên ngành (20), Tạo/quản lý skill (3) |
+| [harness-pack](ai-agents/harness-pack.md) | 73 | Quy trình coding/TDD/review (16), Điều phối nhiều agent (9), Văn phòng & tài liệu (2), Marketing, bán hàng & kinh doanh (18), Media & sáng tạo (5), Chuyên ngành (20), Tạo/quản lý skill (3) |
 | [plugin-marketplace](ai-agents/plugin-marketplace.md) | 17 | — |
 | [protocol](ai-agents/protocol.md) | 56 | — |
 | [llm-gateway](ai-agents/llm-gateway.md) | 20 | — |
@@ -33,11 +33,11 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [spec-driven](ai-agents/spec-driven.md) | 11 | — |
 | [code-review](ai-agents/code-review.md) | 11 | — |
 
-## Tự động hóa & quy trình (124)
+## Tự động hóa & quy trình (125)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
-| [workflow-automation](automation/workflow-automation.md) | 58 | — |
+| [workflow-automation](automation/workflow-automation.md) | 59 | — |
 | [durable-execution](automation/durable-execution.md) | 15 | — |
 | [low-code](automation/low-code.md) | 28 | — |
 | [scheduling](automation/scheduling.md) | 10 | — |
@@ -82,7 +82,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [video-engine](design-media/video-engine.md) | 39 | — |
 | [agentic-video](design-media/agentic-video.md) | 55 | — |
 
-## Kỹ thuật phần mềm & vận hành (503)
+## Kỹ thuật phần mềm & vận hành (507)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
@@ -94,16 +94,16 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [reverse-engineering](software/reverse-engineering.md) | 8 | — |
 | [app-launcher](software/app-launcher.md) | 5 | — |
 | [feature-management](software/feature-management.md) | 6 | — |
-| [product-analytics](software/product-analytics.md) | 10 | — |
-| [product-research](software/product-research.md) | 7 | — |
+| [product-analytics](software/product-analytics.md) | 12 | — |
+| [product-research](software/product-research.md) | 9 | — |
 
-## Học tập, tài liệu & tri thức (398)
+## Học tập, tài liệu & tri thức (399)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
 | [learning](knowledge/learning.md) | 167 | Khóa học LLM/GenAI & deep learning (36), Khóa học/hướng dẫn agent & Claude Code (15), Nền tảng khoa học máy tính (17), Học ngôn ngữ lập trình (29), Phỏng vấn & thuật toán (25), Thiết kế hệ thống & kiến trúc (6), Dự án mẫu & cookbook (15), Tham chiếu thiết kế UI/UX (3), Học bảo mật (7), Lộ trình, sách & tài liệu tổng hợp (14) |
 | [awesome-list](knowledge/awesome-list.md) | 85 | Skill, plugin & agent (15), MCP server (3), Thiết kế & UI (12), Hệ sinh thái ngôn ngữ/framework (13), Dữ liệu & ML (10), DevOps & sysadmin (5), Bảo mật (4), Marketing & tăng trưởng (4), Tài nguyên chung & xếp hạng (19) |
-| [docs](knowledge/docs.md) | 104 | Site tài liệu (21), Kiểm tài liệu (lint, link, chính tả) (10), Tài liệu cho agent (llms.txt, context) (6), Sơ đồ & hình vẽ (5), Slide & trình chiếu (7), Ghi chú & knowledge base (21), Office, bảng tính & PDF (11), Soạn thảo & xuất bản (Markdown, Typst) (11), Ứng dụng năng suất (12) |
+| [docs](knowledge/docs.md) | 105 | Site tài liệu (21), Kiểm tài liệu (lint, link, chính tả) (10), Tài liệu cho agent (llms.txt, context) (7), Sơ đồ & hình vẽ (5), Slide & trình chiếu (7), Ghi chú & knowledge base (21), Office, bảng tính & PDF (11), Soạn thảo & xuất bản (Markdown, Typst) (11), Ứng dụng năng suất (12) |
 | [vietnam](knowledge/vietnam.md) | 27 | — |
 | [own-repo](knowledge/own-repo.md) | 15 | — |
 

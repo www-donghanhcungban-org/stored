@@ -2208,3 +2208,11 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Số liệu 29/11/2026: GitHub search API (★, license, archived, ngày tạo/push) cho `Derrors/iphone-control`, `Derrors/iphone-control-toolkit` (archived), `jkcoxson/idevice`, `claration/impactor`, `mobile-next/mobile-mcp`, `danielpaulus/go-ios`, `doronz88/pymobiledevice3`.
 - Nguồn ngoài: glama.ai/mcp/servers/Derrors/iphone-control (mô tả cách cài Docker cũ, lệch README hiện tại); các MCP iPhone khác tìm qua web (mcpservers.org, pypi chuk-mcp-ios) đều chỉ chạy macOS hoặc cần jailbreak.
 - Không chạy mã của repo ngoài, không có thiết bị để thử; mức kiểm là code-read.
+
+## Bổ sung 2026-11-29b (Cụm SEO hiện đại SEO/AEO/GEO/AIO/SXO → mục 28)
+
+- Infographic "Modern SEO Cluster / Cụm SEO hiện đại" do người dùng gửi (29/11/2026); không có tác giả hay link đi kèm.
+- Clone `blob:none` nông, đọc LICENSE, README và file triển khai ghi trong từng hồ sơ: `GEO-optim/GEO` `c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888`, `cxcscmu/AutoGEO` `49456df236774ea24087c44f45e9e52005b8e6a4`, `zubair-trabzada/geo-seo-claude` `989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c`, `elmohq/elmo` `d8dda67d28bd9ef6f3127c544351246d5babe367`, `yaojingang/GEOInflow` `7007a2f533e689031b1ebddfe88e80daa005e330`, `dodopayments/dualmark` `986d791ddfced3965d2fefaa235ac7bac2bb27b7`, `yaojingang/GEOFlow` `6976eec849cc8be7829f15723c600b111552d99c`, `Ryze-AI-Adgent/open-seo-mcp-skills` `f587b0a69dc1ed92b65cdb241e4f14985b1031fd`.
+- Số liệu 29/11/2026: GitHub search API (★, fork, license, archived, ngày tạo/push); tìm ứng viên bằng `search/repositories` với "generative engine optimization", "answer engine optimization", "ai search visibility".
+- Nguồn chính thức: developers.google.com/search/docs/appearance/ai-features, developers.google.com/search/docs/fundamentals/ai-optimization-guide, developers.google.com/search/docs/essentials/spam-policies, developers.google.com/search/blog/2024/03/core-update-spam-policies (đọc qua kết quả tìm kiếm web, chưa mở trực tiếp); arXiv 2311.09735 và 2510.11438 (dẫn từ README repo).
+- Không chạy mã của repo ngoài.

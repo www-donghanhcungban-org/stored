@@ -2,7 +2,7 @@
 
 # product-analytics — Kỹ thuật phần mềm & vận hành
 
-[← Mục lục catalog](../README.md) · 10 hồ sơ.
+[← Mục lục catalog](../README.md) · 12 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -15,4 +15,6 @@
 | [GrowthBook](../../28-product-discovery-experimentation/README.md#growthbook) | `growthbook/growthbook` | MIT (core); GrowthBook Enterprise License (enterprise dirs) | 8.556 | đọc mã 2026-11-02 | 28 | Đọc mã/đặc tả 2/11/2026, 0553a68def70; |
 | [OpenPanel](../../28-product-discovery-experimentation/README.md#n2-openpanel) | `openpanel-dev/openpanel` | AGPL-3.0 | 7.319 | đọc mã 2026-11-23 | 28 | Product analytics mã nguồn mở thay Mixpanel: SDK web/mobile/server gửi sự kiện qua Fastify API, đệm bằng Redis và BullMQ rồi ghi vào ClickHouse, Postgres giữ cấu hình; |
 | [Retentioneering](../../06-ui-ux-design/README.md#ux-retentioneering) | `retentioneering/retentioneering-tools` | Apache-2.0 | 948 | đọc mã 2026-11-23 | 06 | Thư viện Python phân tích nhật ký sự kiện (user/session id, tên sự kiện, thời gian) thành đường đi người dùng: transition graph, step matrix, step sankey, funnel, phân c… |
+| [GEOInflow](../../28-product-discovery-experimentation/README.md#seo-geoinflow) | `yaojingang/GEOInflow` | MIT (bản phát triển từ Umami; dữ liệu DB-IP CC BY 4.0, GeoLite2 tuỳ chọn) | 884 | đọc mã 2026-11-29 | 28 | Phân tích web và crawler AI tự host phát triển từ Umami: xác minh bot bằng ba bằng chứng tách riêng (UA khai báo, dải IP chính thức, DNS/edge), phân loại huấn luyện/tìm… |
+| [Elmo](../../28-product-discovery-experimentation/README.md#seo-elmo) | `elmohq/elmo` | MIT (Blue Whale Software, LLC; đóng góp ký CLA) | 771 | đọc mã 2026-11-29 | 28 | Nền tảng tự host đo độ hiển thị trên AI (AEO/GEO): chạy prompt nhiều lần mỗi ngày trên ChatGPT, Google AI Mode/Overviews, Gemini, Claude, Perplexity; |
 | [ConfSeq](../../28-product-discovery-experimentation/README.md#n2-confseq) | `gostevehoward/confseq` | MIT | 89 | đọc mã 2026-11-23 | 28 | Thư viện C++ kèm Python/R tính confidence sequence, biên đồng nhất và p-value luôn hợp lệ (always-valid) cho kiểm định tuần tự, dựa trên các bài của Howard, Ramdas, Waud… |

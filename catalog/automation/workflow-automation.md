@@ -2,7 +2,7 @@
 
 # workflow-automation — Tự động hóa & quy trình
 
-[← Mục lục catalog](../README.md) · 58 hồ sơ.
+[← Mục lục catalog](../README.md) · 59 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -45,6 +45,7 @@
 | [LoopForge](../../21-autonomous-workflows/README.md#nt-tencent-loopforge) | `Tencent/LoopForge` | MIT (Tencent) kèm thành phần bên thứ ba trong LICENSE, ví dụ superpowers (MIT) | 5.867 | đọc mã 2026-11-23 | 21 | Nền tảng tự host (Go, Docker) để giao việc cho CLI coding agent (Codex, Claude Code, OpenCode, Cursor CLI...) qua SOP có nút Agent, Script, cổng người duyệt và SOP con,… |
 | [OpenAgents Control](../../01-ai-coding-agents/README.md#nt-openagentscontrol) | `darrenhinde/OpenAgentsControl` | MIT | 4.986 | đọc mã 2026-11-23 | 01 | Bộ agent markdown cho OpenCode v1 theo quy trình plan, approve, execute, validate; |
 | [Camunda 8 (Zeebe, Operate, Tasklist, Optimize)](../../21-autonomous-workflows/README.md#n2-camunda-8-monorepo) | `camunda/camunda` | Camunda License 1.0 (mã nguồn có sẵn nhưng chỉ dùng miễn phí cho môi trường phi sản xuất) cùng Apache-2.0 cho một số module client/protocol | 4.366 | đọc mã 2026-11-23 | 21 | Monorepo Java 21 của Camunda 8: engine BPMN/DMN Zeebe, Operate, Tasklist, Identity, Optimize; |
+| [GEOFlow](../../28-product-discovery-experimentation/README.md#seo-geoflow) | `yaojingang/GEOFlow` | AGPL-3.0-only (bản cũ Apache-2.0; có license thương mại; đóng góp ký CLA) | 4.223 | đọc mã 2026-11-29 | 28 | Hệ vận hành nội dung GEO cho website doanh nghiệp (PHP/Laravel): nhập tri thức, viết bài bằng AI, cổng chất lượng AI, duyệt tay, phân phối nhiều site, phân tích AI visib… |
 | [Svix Webhooks](../../34-backend-data-identity-integration/README.md#n2-svix-webhooks) | `svix/svix-webhooks` | MIT | 3.488 | đọc mã 2026-11-23 | 34 | Máy chủ gửi webhook viết bằng Rust (Postgres cùng Redis hoặc RabbitMQ) và nhiều SDK (Go, Python, JavaScript, Java, Kotlin, C#, PHP, Ruby, Rust). |
 | [OpenRPA](../../21-autonomous-workflows/README.md#nt-openrpa) | `open-rpa/openrpa` | MPL-2.0 | 3.127 | đọc mã 2026-11-23 | 21 | RPA mã mở cho Windows (WPF, .NET Framework 4.6.2, phiên bản 1.4.57.13): ghi thao tác và dựng workflow trên Windows Workflow Foundation, plugin cho IE, Java, SAP, Office,… |
 | [Social Media Agent (LangChain)](../../19-agentic-video-media/README.md#ch-social-media-agent-langchain) | `langchain-ai/social-media-agent` | MIT | 3.054 | đọc tài liệu 2026-11-23 | 19 | Ví dụ LangGraph: URL → nháp X/LinkedIn, duyệt HITL, lên lịch; |
