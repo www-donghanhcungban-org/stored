@@ -2,7 +2,7 @@
 
 # mobile — Kỹ thuật phần mềm & vận hành
 
-[← Mục lục catalog](../README.md) · 39 hồ sơ.
+[← Mục lục catalog](../README.md) · 40 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -39,6 +39,7 @@
 | [Flashlight](../../30-software-testing-quality/README.md#n2-flashlight) | `bamlab/flashlight` | MIT | 1.614 | đọc mã 2026-11-23 | 30 | Công cụ chấm điểm hiệu năng app Android (CPU, FPS, RAM, luồng CPU cao) qua adb, không cần cài gì vào app, xuất báo cáo HTML; |
 | [Patrol](../../30-software-testing-quality/README.md#n2-patrol) | `leancodepl/patrol` | Apache-2.0 | 1.459 | đọc mã 2026-11-23 | 30 | Framework E2E cho Flutter vượt giới hạn integration_test bằng cách gọi UI native (quyền, thông báo, wifi, WebView) qua UiAutomator trên Android, kèm finders cú pháp gọn,… |
 | [maestro-runner](../../30-software-testing-quality/README.md#n2-maestro-runner) | `devicelab-dev/maestro-runner` | Apache-2.0 (mã nguồn); driver APK/iOS agent của DeviceLab là proprietary | 535 | đọc mã 2026-11-23 | 30 | Runner Go một file nhị phân chạy flow YAML của Maestro trên Android (UIAutomator2), iOS (WebDriverAgent), web (Chrome CDP) và cloud Appium, có chạy song song, retry nguy… |
+| [iphone-control (Derrors)](../../11-browser-computer-use-sandbox/README.md#ub-iphone-control) | `Derrors/iphone-control` | MIT (vendor/ có thành phần Impactor theo MPL-2.0 và MIT; WebDriverAgent BSD-3-Clause tải lúc ký, không phân phối kèm) | 153 | đọc mã 2026-11-29 | 11 | Một file nhị phân Rust (Linux/macOS) giữ iPhone/iPad cắm USB và mở cho AI agent qua 18 công cụ MCP, không cần Xcode hay jailbreak. |
 | [news-app](../../34-backend-data-identity-integration/README.md#ch-hoangtien2k3-news-app) | `hoangtien2k3/news-app` | Không có LICENSE (mặc định giữ mọi quyền) | 2 | đọc tài liệu 2026-11-25 | 34 | App Android tin tức Kotlin (Gradle KTS, 359 file) ghép với news-backend; |
 | [money-detection-android-app](../../34-backend-data-identity-integration/README.md#ch-hoangtien2k3-money-detection-android-app) | `hoangtien2k3/money-detection-android-app` | Không có LICENSE (mặc định giữ mọi quyền) | 1 | đọc tài liệu 2026-11-25 | 34 | Mã decompile của VoidMoney-Final.apk (9.316 file Java), kèm file APK và SDK nhận dạng tiền của bên thứ ba (cashreader), cùng mã kiểm tra bản quyền Google Play (pairip). |
 | [alarm-ht21](../../34-backend-data-identity-integration/README.md#ch-hoangtien2k3-alarm-ht21) | `hoangtien2k3/alarm-ht21` | Không có LICENSE (mặc định giữ mọi quyền) | 0 | đọc tài liệu 2026-11-25 | 34 | App báo thức Android, kiến trúc nhiều module (app, core, feature, build-logic), có 43 file test và CI; |
