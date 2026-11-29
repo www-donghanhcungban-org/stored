@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2795,
+    "count": 2796,
     "schema_version": 2
   },
   "projects": [
@@ -63347,6 +63347,37 @@
         "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills/blob/f587b0a69dc1ed92b65cdb241e4f14985b1031fd/install.sh"
       ],
       "verified_ref": "f587b0a69dc1ed92b65cdb241e4f14985b1031fd"
+    },
+    {
+      "id": "100x-engineer-skill",
+      "name": "100× Engineer Skill",
+      "repo": "DeadInternetStudios/100x-engineer-skill",
+      "category": "harness-pack",
+      "subcategory": "coding-workflow",
+      "license": "MIT (dựng từ pstack trong cursor/plugins, MIT)",
+      "stars": 2124,
+      "open_source": true,
+      "notes": "Skill và CLI Node cho Claude Code, Cursor, Codex, Pi: viết lại yêu cầu thành prompt đầy đủ, chia khối nhỏ, kiểm từng khối bằng model checking trạng thái tường minh (exhaustive/bounded/sampled, hàm thật làm bước chuyển), model khác duyệt theo vòng, tổng kết sinh từ bằng chứng; sổ verify/ledger.tsv gắn hash mã được phủ, mỗi thuộc tính phải fail một lần trên lỗi cài sẵn; phụ thuộc ghim SHA-512, cài tắt script. Rủi ro: tuyên bố cựu kỹ sư Cursor và 1.000 PR/tháng rollback dưới 2% chưa có nguồn, chưa công bố benchmark (ô tiêu đề còn trống), repo 6 ngày hơn 2.000 sao; một lượt chạy hàng giờ, có thể hết hạn mức gói 20 USD; người chấm mặc định qua Cursor SDK nên mã gửi cho Cursor. code-read; đọc README, LICENSE, NOTICE.md, UPSTREAM.md, package.json, ci.yml, verify.mjs, cursor-sdk.mjs, pins.mjs, property-checker.mjs.md, evals/PROTOCOL.md, plans-and-setup.md, chưa chạy upstream. Kiểm 2026-11-29; commit ea61fdab6104d2d57c392c79e100fb7ae59dee22; ★ 2026-11-29: 2.124 (GitHub search API)",
+      "section": "20",
+      "profile_path": "20-claude-plugins-ecosystem/README.md",
+      "profile_anchor": "20-claude-plugins-ecosystem/README.md#ub-100x-engineer-skill",
+      "last_verified_at": "2026-11-29",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/README.md",
+        "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/LICENSE",
+        "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/NOTICE.md",
+        "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/UPSTREAM.md",
+        "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/package.json",
+        "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/.github/workflows/ci.yml",
+        "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/lib/verify.mjs",
+        "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/lib/cursor-sdk.mjs",
+        "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/lib/pins.mjs",
+        "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/plugins/100x/skills/100x/assets/property-checker.mjs.md",
+        "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/evals/PROTOCOL.md",
+        "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/docs/plans-and-setup.md"
+      ],
+      "verified_ref": "ea61fdab6104d2d57c392c79e100fb7ae59dee22"
     }
   ]
 }

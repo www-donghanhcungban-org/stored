@@ -2,9 +2,9 @@
 
 # harness-pack — AI agent, skill & điều phối
 
-[← Mục lục catalog](../README.md) · 73 hồ sơ.
+[← Mục lục catalog](../README.md) · 74 hồ sơ.
 
-## Quy trình coding/TDD/review (`coding-workflow`, 16)
+## Quy trình coding/TDD/review (`coding-workflow`, 17)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -23,6 +23,7 @@
 | [ub-mode](../../20-claude-plugins-ecosystem/README.md#ch-ub-mode) | `unclebob/ub-mode` | MIT | 8.413 | đọc tài liệu 2026-11-23 | 20 | Skill của Robert C. |
 | [Waza](../../20-claude-plugins-ecosystem/README.md#ch-waza) | `tw93/Waza` | MIT | 7.636 | đọc tài liệu 2026-11-23 | 20 | 8 skill kỹ thuật khoá cứng bằng SCOPE.md + .out-of-scope; |
 | [WordPress agent-skills](../../20-claude-plugins-ecosystem/README.md#xlsx-2026-11-23-wordpress-agent-skills) | `WordPress/agent-skills` | GPL-2.0-or-later (GitHub: NOASSERTION) | 2.396 | đọc tài liệu 2026-11-23 | 20 | 20 skill WordPress (block, theme, plugin, REST, Interactivity, Abilities, WP-CLI, perf, PHPStan, Playground); |
+| [100× Engineer Skill](../../20-claude-plugins-ecosystem/README.md#ub-100x-engineer-skill) | `DeadInternetStudios/100x-engineer-skill` | MIT (dựng từ pstack trong cursor/plugins, MIT) | 2.124 | đọc mã 2026-11-29 | 20 | Skill và CLI Node cho Claude Code, Cursor, Codex, Pi: viết lại yêu cầu thành prompt đầy đủ, chia khối nhỏ, kiểm từng khối bằng model checking trạng thái tường minh (exha… |
 | [claude-code-playground](../../20-claude-plugins-ecosystem/README.md#ch-claude-code-playground) | `anthropics/claude-code-playground` | Apache-2.0 | 980 | đọc tài liệu 2026-11-28 | 20 | Kho cấu hình Claude Code của nhóm DevRel Anthropic (hooks, claude-md, settings, workflows, mods); |
 
 ## Điều phối nhiều agent (`multi-agent-orchestration`, 9)
