@@ -35,7 +35,7 @@
 **Không nên bắt đầu mới với (kiểm 12/10/2026):**
 
 - `anthropics/courses` (22,9k★): **archive 15/9/2026**, license CC BY-NC 4.0 (phi thương mại).
-- `anthropics/prompt-eng-interactive-tutorial` (38,5k★): commit cuối 8/4/2024, không thấy file LICENSE — vẫn đọc để học được, nhưng nội dung đã cũ 2,5 năm.
+- `anthropics/prompt-eng-interactive-tutorial` (38,5k★): commit cuối 8/4/2024, không thấy file LICENSE — vẫn đọc để học được, nhưng nội dung đã cũ 2,5 năm. *Đính chính 30/11/2026:* `AmazonBedrock/` có LICENSE MIT-0; model mặc định Claude 3 Haiku đã ngừng trên API từ 20/4/2026, xem [hồ sơ](#ch-prompt-engineering-interactive-tutorial).
 - `microsoft/promptflow` (11,2k★): **ngừng phát triển tính năng 20/4/2026, nghỉ hẳn 20/4/2027**; Microsoft hướng dẫn chuyển sang Microsoft Agent Framework (mục 02).
 - `microsoft/LLMLingua` (6,7k★): commit code cuối 28/10/2025 (9/2026 chỉ ghim CI); `microsoft/poml` (5,0k★): commit cuối 20/9/2025; `MadcowD/ell` (5,8k★): commit cuối 5/6/2025.
 
@@ -143,7 +143,7 @@
 
 | Repo | Nhóm | ★ · license | Commit cuối | Một dòng | Cờ |
 |---|---|---|---|---|---|
-| `anthropics/prompt-eng-interactive-tutorial` | Khoá học chính chủ | 39k · **không có LICENSE** | 7/4/2024 (`master`) | 9 chương + 3 phụ lục dạng notebook, bản 1P và Bedrock | Model 2024, 9 commit |
+| `anthropics/prompt-eng-interactive-tutorial` | Khoá học chính chủ | 39k · **không có LICENSE** (đính chính 30/11: riêng `AmazonBedrock/` là MIT-0) | 7/4/2024 (`master`) | 9 chương + 3 phụ lục dạng notebook, bản 1P và Bedrock | Model 2024, 9 commit; Claude 3 Haiku đã ngừng trên API từ 20/4/2026 |
 | `linshenkx/prompt-optimizer` | Công cụ tối ưu prompt | 40,1k · **AGPL-3.0-only** (từ 30/10/2025) | 30/10/2026 | Web, desktop, extension Chrome, Docker, MCP; v2.13.0 | **Docker lộ API key**, `/mcp` không xác thực |
 | `gepa-ai/gepa` | Tối ưu prompt bằng phản tư | 7,2k · MIT | 31/10/2026 | Thư viện Python tiến hoá prompt theo Pareto; là optimizer GEPA trong DSPy | Số liệu marketing lấy từ blog |
 | `danielmiessler/Fabric` | Thư viện prompt + CLI | 44,5k · MIT | 29/10/2026 | 265 "pattern" (`system.md`) + CLI Go với ~15 nhà cung cấp | Không có eval cho pattern |
@@ -625,12 +625,15 @@ Các hồ sơ dưới đây có từ trước khi kho ghi mức kiểm. Ngày 20
 | Thuộc tính | Giá trị |
 |---|---|
 | Repo / URL | https://github.com/anthropics/prompt-eng-interactive-tutorial |
-| License | không có file LICENSE |
-| Phiên bản đã đọc | `0d277542e927652da25b0014c9b346723af55881` (commit 2024-04-07) |
-| Kiểm chứng | 2026-11-23; docs-read; đã đọc README.md; chưa chạy upstream |
-| Bảo trì | Commit gần nhất 07/04/2024, gần như bỏ ngỏ. |
-| Nhận định | Khoá thực hành prompt cho Claude bằng notebook, có bản 1P và Bedrock. Không có giấy phép nên chưa rõ quyền tái sử dụng; nội dung đứng yên từ 4/2024. |
-| Nguồn | [README.md](https://github.com/anthropics/prompt-eng-interactive-tutorial/blob/0d277542e927652da25b0014c9b346723af55881/README.md) |
+| License | **Không có LICENSE ở gốc và ở `Anthropic 1P/`** (phần notebook chính); thư mục `AmazonBedrock/` có LICENSE riêng là **MIT-0** của Amazon (thêm ở commit `caa0c7b`, 6/4/2024). Đính chính 30/11/2026: hồ sơ cũ ghi "không có file LICENSE" cho cả repo là chưa đủ |
+| Phiên bản đã đọc | `0d277542e927652da25b0014c9b346723af55881` (master, commit 2024-04-07) |
+| Kiểm chứng | 2026-11-30; code-read; đã đọc README.md, `AmazonBedrock/LICENSE`, `AmazonBedrock/CONTRIBUTING.md`, `AmazonBedrock/requirements.txt`, ô cấu hình model trong notebook 00/01 của cả ba bản, grep tên model trong mọi notebook, log của 4 nhánh; tra issue bằng GitHub search API; chưa chạy notebook |
+| ★ (ngày) | 40.020 ★, 4.480 fork (2026-11-30, GitHub search API); 43 issue và 27 PR đang mở |
+| Nội dung | 9 chương (cấu trúc prompt cơ bản, rõ ràng và trực tiếp, gán vai, tách dữ liệu khỏi chỉ dẫn, định dạng đầu ra và "nói thay Claude", suy nghĩ từng bước, few-shot, tránh bịa, prompt phức tạp theo ngành) và phụ lục (nối chuỗi prompt, tool use, tìm kiếm và truy xuất; bản Bedrock thêm đánh giá thực nghiệm). Ba bản song song: `Anthropic 1P/` (SDK `anthropic`), `AmazonBedrock/anthropic/` và `AmazonBedrock/boto3/`, kèm CloudFormation cho workshop. Mỗi bài có bài tập chấm tự động bằng regex và gợi ý trong `hints.py`. |
+| Bảo trì | `master` đứng yên từ 7/4/2024. Từ đó chỉ có nhánh chưa merge: `br-tooluse` (6/2024, chuyển sang Converse API), Dependabot nâng `awscli` (3/2026), và `jasonnoll/sec-refresh-aug28-awscli` (28/8/2026, nâng pin awscli/boto3/botocore vì 3 cảnh báo bảo mật). Ngày push 28/8/2026 trên GitHub là của nhánh này, không phải nội dung khoá học. |
+| Hạn chế / rủi ro | - **Chạy nguyên trạng sẽ lỗi.** `MODEL_NAME = "claude-3-haiku-20240307"`, mà model này đã ngừng trên API Anthropic từ 20/4/2026 (trang Model deprecations, thay bằng `claude-haiku-4-5-20251001`); phụ lục tool use dùng `claude-3-sonnet-20240229`, cũng đã ngừng. Issue #93 ("Tutorial using Haiku 3 - needs update", 14/4/2026), #61 (Sonnet 3 trong 10.2) và #114 (lỗi ở chương 1, 22/11/2026) vẫn mở. Bản Bedrock dùng `anthropic.claude-3-haiku-20240307-v1:0`, có lịch ngừng riêng của AWS **(chưa xác minh ngày)**.<br>- **Phụ thuộc cũ:** `anthropic==0.21.3`, `boto3==1.34.74`; bản vá pin bảo mật nằm ở nhánh chưa merge.<br>- **Link hỏng:** issue #101 báo link Claude for Sheets trong bản Google Sheets không còn.<br>- **Quyền dùng lại:** phần 1P không có giấy phép nên chỉ đọc để học; chép nội dung bài sang khoá học khác cần xin phép. Phần Bedrock (MIT-0) dùng lại tự do. |
+| Cách dùng hiện nay | Đọc để học các kỹ thuật (vẫn đúng về nguyên tắc), nhưng đổi `MODEL_NAME` sang model đang hỗ trợ trước khi chạy, và đọc kèm tài liệu prompt engineering hiện hành của Anthropic. Bài tập chấm bằng regex được viết cho đầu ra của Haiku 3, nên model mới có thể trả lời đúng mà vẫn bị chấm trượt. `anthropics/courses` (bộ khoá rộng hơn) đã archive 15/9/2026. |
+| Nguồn | [README.md](https://github.com/anthropics/prompt-eng-interactive-tutorial/blob/0d277542e927652da25b0014c9b346723af55881/README.md) · [AmazonBedrock/LICENSE](https://github.com/anthropics/prompt-eng-interactive-tutorial/blob/0d277542e927652da25b0014c9b346723af55881/AmazonBedrock/LICENSE) · [requirements.txt](https://github.com/anthropics/prompt-eng-interactive-tutorial/blob/0d277542e927652da25b0014c9b346723af55881/AmazonBedrock/requirements.txt) · [00_Tutorial_How-To.ipynb (1P)](https://github.com/anthropics/prompt-eng-interactive-tutorial/blob/0d277542e927652da25b0014c9b346723af55881/Anthropic%201P/00_Tutorial_How-To.ipynb) · [Issue #93](https://github.com/anthropics/prompt-eng-interactive-tutorial/issues/93) · [Issue #61](https://github.com/anthropics/prompt-eng-interactive-tutorial/issues/61) · [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) |
 
 <a id="ch-prompt-optimizer"></a>
 
