@@ -1,6 +1,6 @@
 {
   "meta": {
-    "snapshot_date": "2026-11-29",
+    "snapshot_date": "2026-11-30",
     "note": "Ngày snapshot là ngày tập hợp catalog, không phải ngày kiểm mọi hồ sơ. last_verified_at/verified_ref/verification_level/sources chỉ cập nhật cho phạm vi thực sự đã đọc. stars là snapshot có ngày/nguồn trong từng hồ sơ và không đại diện chất lượng. Đợt Anh Kỹ Sư AI 2026-11-23 bao phủ 1.295 link, thêm 691 hồ sơ, đối chiếu 4 repo đổi tên; 600 repo đã có giữ phạm vi cũ. Xem METHOD.md, SOURCES.md và data/collections/anhkysuai-kho.json. Ngày 2026-11-24 loại bốn hồ sơ chưa đọc lại được khỏi catalog; xem ghi chú đầu các chuyên mục 02, 12, 23.",
     "categories": [
       "coding-agent",
@@ -15626,18 +15626,21 @@
       "name": "Prompt Engineering Interactive Tutorial",
       "repo": "anthropics/prompt-eng-interactive-tutorial",
       "category": "prompt",
-      "license": null,
-      "stars": 39667,
+      "license": "Không có ở gốc và Anthropic 1P; AmazonBedrock/ theo MIT-0 (Amazon)",
+      "stars": 40020,
       "open_source": false,
-      "notes": "9 chương + 3 phụ lục notebook (1P và Bedrock); master dừng 7/4/2024 (9 commit), dùng claude-3-haiku-20240307; không LICENSE nên chỉ học/tham khảo; ★ 31/10/2026 (GitHub API), mục 17 §4b. Không có file LICENSE (xác nhận catalog); commit gần nhất 07/04/2024, thư mục Anthropic, AmazonBedrock, 1P. docs-read; đọc README.md, chưa chạy upstream. Kiểm 2026-11-23; commit 0d277542e927652da25b0014c9b346723af55881.; ★ 2026-11-23: 39.667 (GitHub search API)",
+      "notes": "Khoá prompt engineering chính chủ của Anthropic: 9 chương và phụ lục dạng notebook, ba bản (Anthropic 1P, Bedrock SDK anthropic, Bedrock boto3), bài tập chấm bằng regex. master đứng yên từ 7/4/2024; chỉ có nhánh chưa merge (Converse API 6/2024, nâng pin bảo mật awscli/boto3 28/8/2026). Chạy nguyên trạng sẽ lỗi: MODEL_NAME claude-3-haiku-20240307 đã ngừng trên API từ 20/4/2026, phụ lục tool use dùng claude-3-sonnet-20240229 cũng đã ngừng; issue #93, #61, #114 còn mở. Đính chính: AmazonBedrock/ có LICENSE MIT-0, phần 1P không có giấy phép. code-read; đọc README.md, AmazonBedrock/LICENSE, CONTRIBUTING.md, requirements.txt, ô cấu hình model trong notebook, log 4 nhánh, chưa chạy notebook. Kiểm 2026-11-30; commit 0d277542e927652da25b0014c9b346723af55881; ★ 2026-11-30: 40.020 (GitHub search API)",
       "section": "17",
       "id": "prompt-engineering-interactive-tutorial",
       "profile_path": "17-prompt-engineering/README.md",
-      "verification_level": "docs-read",
-      "last_verified_at": "2026-11-23",
+      "verification_level": "code-read",
+      "last_verified_at": "2026-11-30",
       "verified_ref": "0d277542e927652da25b0014c9b346723af55881",
       "sources": [
-        "https://github.com/anthropics/prompt-eng-interactive-tutorial/blob/0d277542e927652da25b0014c9b346723af55881/README.md"
+        "https://github.com/anthropics/prompt-eng-interactive-tutorial/blob/0d277542e927652da25b0014c9b346723af55881/README.md",
+        "https://github.com/anthropics/prompt-eng-interactive-tutorial/blob/0d277542e927652da25b0014c9b346723af55881/AmazonBedrock/LICENSE",
+        "https://github.com/anthropics/prompt-eng-interactive-tutorial/blob/0d277542e927652da25b0014c9b346723af55881/AmazonBedrock/requirements.txt",
+        "https://github.com/anthropics/prompt-eng-interactive-tutorial/blob/0d277542e927652da25b0014c9b346723af55881/Anthropic%201P/00_Tutorial_How-To.ipynb"
       ],
       "profile_anchor": "17-prompt-engineering/README.md#ch-prompt-engineering-interactive-tutorial"
     },

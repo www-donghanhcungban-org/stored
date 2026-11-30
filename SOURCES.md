@@ -2222,3 +2222,10 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Ảnh phần đầu README bản tiếng Việt của `DeadInternetStudios/100x-engineer-skill` do người dùng gửi (29/11/2026); clone `blob:none` tại `ea61fdab6104d2d57c392c79e100fb7ae59dee22`, đọc README, LICENSE, NOTICE.md, UPSTREAM.md, package.json, `.github/workflows/ci.yml`, `lib/verify.mjs`, `lib/cursor-sdk.mjs`, `lib/pins.mjs`, `scripts/install.sh`, `plugins/100x/skills/100x/assets/property-checker.mjs.md`, `verify/ledger.tsv`, `evals/PROTOCOL.md`, `docs/plans-and-setup.md`; grep URL và telemetry trong `lib/`, `bin/`.
 - Số liệu 29/11/2026: GitHub search API (★, fork, license, ngày tạo/push) cho repo trên và `cursor/plugins`; tìm `100x engineer skill` thấy bản trùng tên `jazsinedanadyaksa-art/100x-engineer-skill` (clone ra rỗng).
 - Không chạy mã của repo ngoài; mức kiểm là code-read.
+
+## Bổ sung 2026-11-30 (đọc lại prompt-eng-interactive-tutorial → mục 17)
+
+- Link người dùng gửi (30/11/2026); clone `blob:none` tại `0d277542e927652da25b0014c9b346723af55881` (master) cùng 3 nhánh khác (`br-tooluse`, `dependabot/pip/AmazonBedrock/awscli-1.44.38`, `jasonnoll/sec-refresh-aug28-awscli`); đọc README.md, `AmazonBedrock/LICENSE`, `AmazonBedrock/CONTRIBUTING.md`, `AmazonBedrock/requirements.txt`, ô cấu hình model của notebook, grep tên model trong mọi notebook.
+- Số liệu 30/11/2026: GitHub search API (★, fork, license, archived, push) và `search/issues` (43 issue mở, 27 PR mở; issue #61, #93, #101, #114).
+- Lịch ngừng model: platform.claude.com/docs/en/about-claude/model-deprecations (đọc qua kết quả tìm kiếm web: claude-3-haiku-20240307 ngừng 20/4/2026); ngày ngừng trên Bedrock chỉ có nguồn bên thứ ba, chưa xác minh.
+- Không chạy notebook.
