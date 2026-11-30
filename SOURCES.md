@@ -2229,3 +2229,9 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Số liệu 30/11/2026: GitHub search API (★, fork, license, archived, push) và `search/issues` (43 issue mở, 27 PR mở; issue #61, #93, #101, #114).
 - Lịch ngừng model: platform.claude.com/docs/en/about-claude/model-deprecations (đọc qua kết quả tìm kiếm web: claude-3-haiku-20240307 ngừng 20/4/2026); ngày ngừng trên Bedrock chỉ có nguồn bên thứ ba, chưa xác minh.
 - Không chạy notebook.
+
+## Bổ sung 2026-11-30b (đọc lại Claude-BugHunter → mục 12 §3l)
+
+- Ảnh banner README mới do người dùng gửi (30/11/2026: "85 skills · 16 commands · 681 H1 reports (608 cited) · 5 harnesses"); clone lại `elementalsouls/Claude-BugHunter` tại `08e7a233aef636d778555076f339270dd8f86928`, diff từ `35e7614` (158 commit); đọc CHANGELOG.md, `.claude-plugin/plugin.json`, `mcp/hackerone/server.py`, `skills/exploit-completion/SKILL.md`, `eval/BASELINE.md`, diff `scripts/install.sh`, `.github/workflows/`; đếm `skills/` (85, 58 `hunt-*`) và `commands/` (16).
+- Số sao: `assets/star-history-light.svg` (repo tự sinh từ GitHub API) tại commit `9269278` (31/10: 5.355), `8ac4242` (14/11: 5.787), `6a2153d` (25/11: 21.697), `08e7a23` (30/11: 28.845); shields.io 30/11 (29k★, 3k fork). Nguyên nhân tăng vọt chưa xác minh.
+- Không chạy mã upstream; mức kiểm là code-read.

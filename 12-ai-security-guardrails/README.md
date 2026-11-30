@@ -408,6 +408,44 @@ Từ Dhcb-Tools `SECURITY.md` (Revit/AutoCAD HTTP bridge 127.0.0.1): bind IPv4 l
 
 **Nguồn §3l:** clone đầy đủ `elementalsouls/Claude-BugHunter` 2026-10-17 (HEAD `35e7614`; README.md, INSTALL.md, SECURITY.md, ENGAGEMENTS.md, LICENSE, LICENSE-CONTENT, pyproject.toml v2.1.0, `.claude-plugin/{plugin,marketplace}.json`, scripts/install.sh + install-community-skills.sh + setup_harness_mcp.py + hunt.sh, đếm `skills/` = 83 dir / 58 `hunt-*`, `commands/` = 15, cây `engine/` + `cbh/`) · trang GitHub 2026-10-17 (~5,1k★/780 fork) · WebSearch 2026-10-17: https://themenonlab.blog/blog/claude-bughunter-ai-security-testing-skills/ · https://skillselion.com/skills/elementalsouls/claude-bughunter · https://gittrend.io/repo/elementalsouls/Claude-BugHunter · https://www.sourcepulse.org/projects/30010978
 
+<a id="claude-bughunter-2026-11-30"></a>
+
+#### Cập nhật 2026-11-30: đọc lại tại `08e7a23` (ảnh banner mới người dùng gửi)
+
+Ảnh mới ghi "85 skills · 16 commands · 58 hunt modules · 681 H1 reports (608 cited) · 5 harnesses". Repo đã được clone lại ở HEAD `08e7a233aef636d778555076f339270dd8f86928` (commit 2026-11-30). Tính từ `35e7614`, repo có thêm 158 commit, đổi 235 file, +12.993/−896 dòng. Plugin vẫn ở `v2.1.0` và chưa cắt bản mới. Đã đọc `CHANGELOG.md`, `.claude-plugin/plugin.json`, `mcp/hackerone/server.py`, `skills/exploit-completion/SKILL.md`, `eval/BASELINE.md`, diff `scripts/install.sh` và `.github/workflows/`. Không chạy mã upstream.
+
+| Hạng mục | 17/10 (`35e7614`) | 30/11 (`08e7a23`), đếm trong clone |
+|---|---|---|
+| Skill / `hunt-*` / command | 83 / 58 / 15 | **85 / 58 / 16**: khớp ảnh. Thêm `exploit-completion` và `regression-hunting`, cùng command `/diff` |
+| Mẫu báo cáo H1 "đã trích dẫn" | 433 | **608** theo CHANGELOG: thêm 12 lớp lỗi; `hunt-xss` được đối soát giảm từ 174 xuống 29. Thêm trạng thái `curation: uncited` do lint cưỡng chế. Con số tổng 681 vẫn **(chưa xác minh)** |
+| ★ / fork | ~5,1k / 780 | **28.845 ★** (biểu đồ `assets/star-history-*.svg` repo tự sinh hằng ngày từ GitHub API, mốc 30/11) · shields 30/11: 29k★ / 3k fork |
+| Người commit (158 commit mới) | — | Rudy Mizrahi Celekli 55 · Sachin Sharma 48 · `github-actions[bot]` 44 · còn lại lẻ tẻ |
+
+**Điểm mới cần biết:**
+
+- **MCP HackerOne đi kèm plugin và tự bật.** `plugin.json` khai `mcpServers.hackerone` (`python3 mcp/hackerone/server.py`) cùng `userConfig` cho username và token. Token được đánh dấu `sensitive` để lưu vào kho bảo mật của harness. Server gồm 485 dòng stdlib và có 7 tool, đều **chỉ đọc**: tìm báo cáo đã công khai, xem program/scope/report, liệt kê program và report của chính mình. Không có GraphQL `mutation`. API đăng nhập (`api.hackerone.com/v1/hackers`) chỉ gửi GET với Basic auth. Khi cài qua marketplace, server này chạy cả khi bạn để trống token: lúc đó các tool công khai vẫn gọi `hackerone.com`. Đây là kết nối ra ngoài mới so với bản 17/10.
+- **Eval có trung thực, nhưng chưa chứng minh skill giúp ích.** `eval/BASELINE.md` (25/8/2026) chạy 3 challenge Juice Shop: skills-off và skills-on đều giải 3/3. Bản skills-on còn **tốn thêm** 1 lượt và +0,076 USD. Tác giả tự ghi đây là hiệu ứng trần và cần tầng v1 (PortSwigger Academy), nhưng tầng này chưa chạy vì thiếu tài khoản. Tức là **chưa có số liệu nào cho thấy bộ skill giúp tìm lỗi tốt hơn**.
+- **Cổng scope được cộng đồng audit và vá nhiều lỗ fail-open** (mục Security của CHANGELOG, mỗi lỗi có test hồi quy):
+  - Deny rule CIDR kèm comment cuối dòng bị bỏ qua.
+  - IPv6 viết không chuẩn lọt qua deny.
+  - OpenAPI sweep gửi request ra host ngoài scope khi path trong spec do mục tiêu trả về thiếu `/` hoặc chứa `@`.
+  - Tên target trong `hunt.sh` thoát khỏi `$HUNT_BASE` (`../`).
+
+  Đây là tín hiệu tốt về độ chín, nhưng cũng cho thấy `engine/scope.py` từng để lọt. Khi dùng engine tự động thì vẫn nên khoá tầng mạng (allowlist egress).
+- **`install.sh` mới vẫn sạch.** Script thêm cờ `--hackerone-mcp` và `--uninstall`. Uninstall lọc mục manifest không an toàn (`..`, `/`, ký tự lạ), gỡ dòng `source hunt.sh` khỏi rc và để lại `.bak`. Backup dùng `mktemp -d`. Phần diff thêm vào không có `curl|bash`, `base64 -d` hay `eval`.
+- **Giảm rủi ro nội dung.** `hunt-springboot` đã bỏ chuỗi RCE CVE-2022-22947 chạy được ngay, vì nó làm antivirus báo động. Thay vào đó, skill dùng phép thử số học `#{5*5}` không phá hoại. Ghi ledger của `/autopilot` đã chuyển sang opt-in (`--use-memory`).
+- **CI:** 9 workflow (skill-lint, doc-count-check, leak-guard, install-smoke, runtime-tests, eval-harness, research-tools, publish, star-history). `star-history.yml` có quyền `contents: write` và commit biểu đồ hằng ngày, nên lịch sử commit bị bot chiếm khoảng 28%.
+
+**Rủi ro bổ sung:**
+
+- **Sao tăng đột biến, nguyên nhân chưa xác minh.** Biểu đồ của repo ghi 5.355 (31/10), 5.787 (14/11), 21.697 (25/11) và 28.845 (30/11): tăng khoảng 23k sao trong 16 ngày. Không tìm thấy nguồn giải thích (bài viral hay mua sao) → **(chưa xác minh)**. Đừng dùng số sao để đánh giá chất lượng.
+- **Chuỗi cung ứng:** `install-community-skills.sh` vẫn còn trong repo. Nó clone repo ngoài mà không pin commit (đã ghi ở trên).
+- **Chi phí ngữ cảnh** tăng thêm 2 skill. Eval v0 cho thấy trên mục tiêu dễ, skill chỉ là chi phí → chỉ bật khi đi săn thật.
+
+**Kết luận cập nhật:** giữ đánh giá cũ: đây là bộ tri thức dual-use có ràng scope, và installer sạch. Bản này trưởng thành hơn nhờ lint trích dẫn, test hồi quy cho scope và eval công khai số âm. Nhưng repo thêm kết nối HackerOne tự bật, và chưa có bằng chứng định lượng rằng skill giúp agent tìm lỗi tốt hơn.
+
+**Nguồn cập nhật 30/11:** clone `elementalsouls/Claude-BugHunter` 2026-11-30 (HEAD `08e7a23`, diff từ `35e7614`): [CHANGELOG.md](https://github.com/elementalsouls/Claude-BugHunter/blob/08e7a233aef636d778555076f339270dd8f86928/CHANGELOG.md) · [plugin.json](https://github.com/elementalsouls/Claude-BugHunter/blob/08e7a233aef636d778555076f339270dd8f86928/.claude-plugin/plugin.json) · [mcp/hackerone/server.py](https://github.com/elementalsouls/Claude-BugHunter/blob/08e7a233aef636d778555076f339270dd8f86928/mcp/hackerone/server.py) · [eval/BASELINE.md](https://github.com/elementalsouls/Claude-BugHunter/blob/08e7a233aef636d778555076f339270dd8f86928/eval/BASELINE.md) · [skills/exploit-completion/SKILL.md](https://github.com/elementalsouls/Claude-BugHunter/blob/08e7a233aef636d778555076f339270dd8f86928/skills/exploit-completion/SKILL.md) · `assets/star-history-light.svg` tại các commit `9269278`/`8ac4242`/`6a2153d`/`08e7a23` · shields.io 30/11 (stars, forks).
+
 ### 3m. `cloudflare/security-audit-skill`: skill audit bảo mật nhiều pha, hạt giống của harness tìm lỗ hổng của Cloudflare (ảnh người dùng gửi, clone đầy đủ 2026-10-25)
 
 > Ảnh là trang GitHub của repo: 43,6k★, 2,7k fork, 14 commit, README mô tả 6 pha audit. §3e đã nhắc repo này trong bảng danh sách Awesome (28,6k★ ngày 12/10). Mục này clone đầy đủ (HEAD `c1c8a8c`, 14/9/2026), đọc toàn bộ `skills/security-audit/`, chạy test của hai validator từ một bản sao trong thư mục nháp, và đối chiếu với bài blog Cloudflare mà README dẫn.
@@ -919,11 +957,11 @@ Các hồ sơ dưới đây có từ trước khi kho ghi mức kiểm. Ngày 20
 |---|---|
 | Repo / URL | https://github.com/elementalsouls/Claude-BugHunter |
 | License | MIT (mã) + CC-BY-4.0 (nội dung) (khác catalog cũ: MIT + CC-BY-4.0) |
-| Phiên bản đã đọc | `a7e73914e6e7eba98f39721df53d76629b9bed23` (commit 2026-11-23) |
-| Kiểm chứng | 2026-11-23; docs-read; đã đọc README.md, LICENSE, LICENSE-CONTENT; chưa chạy upstream |
-| Bảo trì | Commit 2026-11-23; 8 workflow (lint, test, leak-guard...) |
-| Nhận định | Bundle skill săn lỗi/red-team cho Claude Code (README tuyên bố 83 skill, 681 mẫu báo cáo **(chưa xác minh)**). Dual-use; nội dung theo CC-BY-4.0 nên cần ghi công. |
-| Nguồn | [README](https://github.com/elementalsouls/Claude-BugHunter/blob/a7e73914e6e7eba98f39721df53d76629b9bed23/README.md) · [LICENSE](https://github.com/elementalsouls/Claude-BugHunter/blob/a7e73914e6e7eba98f39721df53d76629b9bed23/LICENSE) · [LICENSE-CONTENT](https://github.com/elementalsouls/Claude-BugHunter/blob/a7e73914e6e7eba98f39721df53d76629b9bed23/LICENSE-CONTENT) |
+| Phiên bản đã đọc | `08e7a233aef636d778555076f339270dd8f86928` (commit 2026-11-30) |
+| Kiểm chứng | 2026-11-30; code-read; clone lại, đọc CHANGELOG, plugin.json, `mcp/hackerone/server.py`, `eval/BASELINE.md`, diff `install.sh` từ `35e7614`; chưa chạy upstream |
+| Bảo trì | Commit 2026-11-30; 9 workflow (lint, test, leak-guard, eval-harness...); 158 commit từ 17/10 |
+| Nhận định | Bundle skill săn lỗi/red-team đa harness: đếm được 85 skill (58 `hunt-*`) và 16 command. CHANGELOG ghi 608 mẫu H1 đã trích dẫn; con số tổng 681 **(chưa xác minh)**. Mới: MCP HackerOne chỉ đọc, tự bật khi cài plugin; scope engine đã vá nhiều lỗ fail-open. Eval v0 chưa cho thấy skill giúp ích. Sao tăng từ 5,8k lên 28,8k trong 16 ngày, nguyên nhân **(chưa xác minh)**. Dual-use; nội dung CC-BY-4.0 cần ghi công. Chi tiết: [§3l cập nhật 30/11](#claude-bughunter-2026-11-30). |
+| Nguồn | [README](https://github.com/elementalsouls/Claude-BugHunter/blob/08e7a233aef636d778555076f339270dd8f86928/README.md) · [CHANGELOG](https://github.com/elementalsouls/Claude-BugHunter/blob/08e7a233aef636d778555076f339270dd8f86928/CHANGELOG.md) · [plugin.json](https://github.com/elementalsouls/Claude-BugHunter/blob/08e7a233aef636d778555076f339270dd8f86928/.claude-plugin/plugin.json) · [LICENSE](https://github.com/elementalsouls/Claude-BugHunter/blob/08e7a233aef636d778555076f339270dd8f86928/LICENSE) · [LICENSE-CONTENT](https://github.com/elementalsouls/Claude-BugHunter/blob/08e7a233aef636d778555076f339270dd8f86928/LICENSE-CONTENT) |
 
 <a id="ch-claude-code-security-review"></a>
 
