@@ -2,9 +2,9 @@
 
 # harness-pack — AI agent, skill & điều phối
 
-[← Mục lục catalog](../README.md) · 74 hồ sơ.
+[← Mục lục catalog](../README.md) · 75 hồ sơ.
 
-## Quy trình coding/TDD/review (`coding-workflow`, 17)
+## Quy trình coding/TDD/review (`coding-workflow`, 18)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -19,6 +19,7 @@
 | [compound-engineering-plugin](../../20-claude-plugins-ecosystem/README.md#ch-compound-engineering-plugin) | `EveryInc/compound-engineering-plugin` | MIT | 26.204 | đọc tài liệu 2026-11-23 | 20 | Plugin research→plan→work→review→compound; |
 | [skills](../../20-claude-plugins-ecosystem/README.md#chuyen-skills) | `google/skills` | Apache-2.0 | 24.400 | đọc tài liệu 2026-11-18 | 20 | Bộ Agent Skills chính thức của Google, chủ yếu Google Cloud (GKE, Compute Engine, Cloud Storage, BigQuery, Gemini, IAM…) cùng Ads, Analytics, Identity; |
 | [SuperClaude Framework](../../20-claude-plugins-ecosystem/README.md#ch-superclaude-framework) | `SuperClaude-Org/SuperClaude_Framework` | MIT | 23.953 | đọc tài liệu 2026-11-23 | 20 | 30 command, 20 agent; |
+| [Rust Anything](../../01-ai-coding-agents/README.md#n3-rust-anything) | `erkamyaman/rust-anything` | MIT OR Apache-2.0 | 12.000 | đọc mã 2026-12-01 | 01 | CLI Rust + MCP + skill cho Claude Code, Codex, Cursor, Gemini CLI, OpenCode: chuyển từng đơn vị (hoặc cả CLI/server qua front door) sang Rust, record hành vi bản gốc rồi… |
 | [gsd-core](../../20-claude-plugins-ecosystem/README.md#ch-gsd-core) | `open-gsd/gsd-core` | MIT | 11.786 | đọc tài liệu 2026-11-23 | 20 | Kế nhiệm gsd-build/get-shit-done (archive 26/6/2026, 64,3k★); |
 | [ub-mode](../../20-claude-plugins-ecosystem/README.md#ch-ub-mode) | `unclebob/ub-mode` | MIT | 8.413 | đọc tài liệu 2026-11-23 | 20 | Skill của Robert C. |
 | [Waza](../../20-claude-plugins-ecosystem/README.md#ch-waza) | `tw93/Waza` | MIT | 7.636 | đọc tài liệu 2026-11-23 | 20 | 8 skill kỹ thuật khoá cứng bằng SCOPE.md + .out-of-scope; |

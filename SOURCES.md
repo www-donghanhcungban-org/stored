@@ -2235,3 +2235,9 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Ảnh banner README mới do người dùng gửi (30/11/2026: "85 skills · 16 commands · 681 H1 reports (608 cited) · 5 harnesses"); clone lại `elementalsouls/Claude-BugHunter` tại `08e7a233aef636d778555076f339270dd8f86928`, diff từ `35e7614` (158 commit); đọc CHANGELOG.md, `.claude-plugin/plugin.json`, `mcp/hackerone/server.py`, `skills/exploit-completion/SKILL.md`, `eval/BASELINE.md`, diff `scripts/install.sh`, `.github/workflows/`; đếm `skills/` (85, 58 `hunt-*`) và `commands/` (16).
 - Số sao: `assets/star-history-light.svg` (repo tự sinh từ GitHub API) tại commit `9269278` (31/10: 5.355), `8ac4242` (14/11: 5.787), `6a2153d` (25/11: 21.697), `08e7a23` (30/11: 28.845); shields.io 30/11 (29k★, 3k fork). Nguyên nhân tăng vọt chưa xác minh.
 - Không chạy mã upstream; mức kiểm là code-read.
+
+## Bổ sung 2026-12-01 (Rust Anything → mục 01)
+
+- Ảnh chụp dòng liên kết GitHub `erkamyaman/rust-anything` do người dùng gửi (01/12/2026); clone đầy đủ tại `e38671affffbd46b5fa59170aa7c9a0f1ca6b9d0` (912 commit, commit đầu 2026-11-16); đọc README, LICENSE-MIT, LICENSE-APACHE, SECURITY.md, CHANGELOG (phần đầu), Cargo.toml, `.mcp.json`, docs/STATUS.md (phần đầu), docs/privacy.md, `npm/rust-anything/{package.json,bin/rust-anything.js}`, `scripts/npm-packages.mjs`, phần đầu `src/setup.rs`; grep telemetry trong `src/`.
+- Số liệu 01/12/2026: shields.io (stars ~12k, forks ~1k, license Apache-2.0 theo nhãn, npm tải theo huy hiệu); huy hiệu crates.io lỗi nên không có số. Nhãn license GitHub chỉ ghi Apache-2.0, trong khi `Cargo.toml` và `package.json` ghi MIT OR Apache-2.0 và repo có cả hai file.
+- Không build, không chạy mã upstream; chưa đọc kỹ `release.yml`. Mức kiểm là code-read.
