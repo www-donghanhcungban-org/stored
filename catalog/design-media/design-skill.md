@@ -2,7 +2,7 @@
 
 # design-skill — Thiết kế, giao diện & media
 
-[← Mục lục catalog](../README.md) · 56 hồ sơ.
+[← Mục lục catalog](../README.md) · 57 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -37,6 +37,7 @@
 | [Figma MCP Server Guide (figma plugin + skills)](../../06-ui-ux-design/README.md#7ze-kiểm-ảnh-bộ-skill-figma-cho-claude-telos-academy-11-skill-từ-figma-use-tới-cc-figma-tokens-ảnh-người-dùng-gửi-đọc-mã-16112026) | `figma/mcp-server-guide` | Figma Developer Terms (không có LICENSE) | 2.197 | đọc tài liệu 2026-11-16 | 06 | Plugin figma v2.2.174 (Beta): Figma MCP + 16 skill (figma-use, figma-use-motion, figma-implement-motion, figma-design-to-code…); |
 | [Design DNA](../../22-motion-design-animation/README.md#9l-kiểm-ảnh-4-skill-claude-code-làm-animation-threejs-gsap-design-dna-motion-design-ảnh-người-dùng-gửi-đọc-mã-16112026) | `zanwei/design-dna` | MIT | 2.131 | đọc mã 2026-11-16 | 22 | Skill trích "ADN thiết kế" từ ảnh/URL thành JSON (design system, style, visual effects), 3 pha Structure/Analyze/Generate; |
 | [Product Engineer Skills](../../06-ui-ux-design/README.md#ux-product-engineer-skills) | `Trystan-SA/product-engineer-skills` | MIT | 2.066 | đọc tài liệu 2026-11-23 | 06 | Bộ 15 skill cho kỹ sư sản phẩm: chuẩn bị phỏng vấn và test khả dụng, đếm chi phí luồng (click, trường, ký tự, màn hình, quyết định, chờ) kèm ước lượng thời gian KLM, đặt… |
+| [unslop-anything](../../06-ui-ux-design/README.md#ch-unslop-anything) | `erkamyaman/unslop-anything` | MIT | 1.900 | đọc mã 2026-12-02 | 06 | Skill agent + CLI detect (Node 18+, không phụ thuộc) tìm và sửa UI trông như AI làm cho mobile/web: README nói 36 luật tất định (SwiftUI, Compose, RN, Flutter, React, Vu… |
 | [MotionSites Web Builder (claude-skill)](../../06-ui-ux-design/README.md#7w-kiểm-link-motionsitesai-thư-viện-prompt-trả-phí-skill-claude-miễn-phí-làm-mồi-và-các-bản-dump-bị-dmca-link-người-dùng-gửi-3112026) | `Motionsites-AI/claude-skill` | MIT (skill) + © MotionSites (examples, media) | 1.545 | đọc mã 2026-11-03 | 06 | Skill/plugin Claude chính thức của motionsites.ai: 40 example prompt có số liệu, media shelf trên CloudFront/Cloudinary/figma.site, 4.332 dòng recipe kỹ thuật, spec trướ… |
 | [UI Design Brain](../../06-ui-ux-design/README.md#ux-ui-design-brain) | `carmahhawwari/ui-design-brain` | MIT | 910 | đọc tài liệu 2026-11-23 | 06 | Skill một lệnh clone cho Cursor: SKILL.md (triết lý, quy trình 4 bước, 5 preset phong cách, danh sách anti-pattern) trỏ sang components.md (60 component, mỗi mục có bí d… |
 | [Refactoring UI Skill](../../06-ui-ux-design/README.md#ch-refactoring-ui-skill) | `s0xDk/refactoring-ui-skill` | MIT (kèm điều khoản: không bao gồm sách Refactoring UI) | 705 | đọc tài liệu 2026-11-23 | 06 | Skill quy tắc sách Refactoring UI (thang spacing/type/màu HSL/bóng, 9 hard rule, bảng chẩn đoán) + tokens.css có dark mode; |

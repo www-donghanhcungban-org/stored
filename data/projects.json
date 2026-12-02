@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2797,
+    "count": 2798,
     "schema_version": 2
   },
   "projects": [
@@ -63413,6 +63413,30 @@
         "https://github.com/erkamyaman/rust-anything/blob/e38671affffbd46b5fa59170aa7c9a0f1ca6b9d0/src/setup.rs"
       ],
       "verified_ref": "e38671affffbd46b5fa59170aa7c9a0f1ca6b9d0"
+    },
+    {
+      "id": "unslop-anything",
+      "name": "unslop-anything",
+      "repo": "erkamyaman/unslop-anything",
+      "category": "design-skill",
+      "license": "MIT",
+      "stars": 1900,
+      "open_source": true,
+      "notes": "Skill agent + CLI detect (Node 18+, không phụ thuộc) tìm và sửa UI trông như AI làm cho mobile/web: README nói 36 luật tất định (SwiftUI, Compose, RN, Flutter, React, Vue, Tailwind...), không model, không mạng; --json, --sarif, --fail-on làm cổng PR; chẩn đoán trước khi sửa, màn khoẻ để yên, báo cáo ghi Not profiled. Nghiên cứu review công khai mã/phương pháp. Rủi ro: 5.008.684 là kích thước corpus thu thập, nhãn tham chiếu chỉ 1.200 review điểm thấp + 300 review 4 sao do Claude gán một lần, phần còn lại do bộ luật từ khoá (kappa 0,2-0,4 ở chủ đề lỗi/dịch vụ/tính năng); kết quả trước/sau là app minh hoạ tác giả tự chạy; detector chỉ đọc mã; cài ghi vào ~/.claude/skills, ~/.agents/skills hoặc thư mục dự án; repo 2 tuần tuổi ~1,9k sao. code-read; đọc README, LICENSE, package.json, install.js, research, summary, chưa chạy upstream (không chạy detect.js). Kiểm 2026-12-02; commit 31287f385ecca591311437806ff3d7c2e92211dd; ★ 2026-12-02: ~1,9k (shields.io)",
+      "section": "06",
+      "profile_path": "06-ui-ux-design/README.md",
+      "profile_anchor": "06-ui-ux-design/README.md#ch-unslop-anything",
+      "last_verified_at": "2026-12-02",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/erkamyaman/unslop-anything/blob/31287f385ecca591311437806ff3d7c2e92211dd/README.md",
+        "https://github.com/erkamyaman/unslop-anything/blob/31287f385ecca591311437806ff3d7c2e92211dd/LICENSE",
+        "https://github.com/erkamyaman/unslop-anything/blob/31287f385ecca591311437806ff3d7c2e92211dd/package.json",
+        "https://github.com/erkamyaman/unslop-anything/blob/31287f385ecca591311437806ff3d7c2e92211dd/cli/install.js",
+        "https://github.com/erkamyaman/unslop-anything/blob/31287f385ecca591311437806ff3d7c2e92211dd/research/README.md",
+        "https://github.com/erkamyaman/unslop-anything/blob/31287f385ecca591311437806ff3d7c2e92211dd/research/results/summary.md"
+      ],
+      "verified_ref": "31287f385ecca591311437806ff3d7c2e92211dd"
     }
   ]
 }

@@ -2241,3 +2241,9 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Ảnh chụp dòng liên kết GitHub `erkamyaman/rust-anything` do người dùng gửi (01/12/2026); clone đầy đủ tại `e38671affffbd46b5fa59170aa7c9a0f1ca6b9d0` (912 commit, commit đầu 2026-11-16); đọc README, LICENSE-MIT, LICENSE-APACHE, SECURITY.md, CHANGELOG (phần đầu), Cargo.toml, `.mcp.json`, docs/STATUS.md (phần đầu), docs/privacy.md, `npm/rust-anything/{package.json,bin/rust-anything.js}`, `scripts/npm-packages.mjs`, phần đầu `src/setup.rs`; grep telemetry trong `src/`.
 - Số liệu 01/12/2026: shields.io (stars ~12k, forks ~1k, license Apache-2.0 theo nhãn, npm tải theo huy hiệu); huy hiệu crates.io lỗi nên không có số. Nhãn license GitHub chỉ ghi Apache-2.0, trong khi `Cargo.toml` và `package.json` ghi MIT OR Apache-2.0 và repo có cả hai file.
 - Không build, không chạy mã upstream; chưa đọc kỹ `release.yml`. Mức kiểm là code-read.
+
+## Bổ sung 2026-12-02 (unslop-anything → mục 06)
+
+- Ảnh phần đầu README `erkamyaman/unslop-anything` do người dùng gửi (02/12/2026); clone đầy đủ tại `31287f385ecca591311437806ff3d7c2e92211dd` (261 commit, commit đầu 2026-11-09); đọc README, LICENSE, `package.json`, `cli/install.js` (đoạn xoá/ghi), `research/README.md`, `research/results/summary.md`, cây `skills/` và `.github/workflows/`; grep mạng và tiến trình con trong `skills/unslop-anything/scripts/detect.js`.
+- Số liệu 02/12/2026: shields.io (stars ~1,9k, forks 159, license MIT, npm v3.4.0). Số 5.008.684 review lấy từ `research/results/summary.md` (corpus thu thập), nhãn tham chiếu 1.200 + 300 theo `research/README.md`.
+- Không chạy mã repo ngoài (lệnh `detect.js --list-rules` bị chặn và bỏ); số luật 36 là của README, chưa tự đếm. Mức kiểm là code-read.
