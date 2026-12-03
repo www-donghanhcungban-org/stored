@@ -2247,3 +2247,8 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Ảnh phần đầu README `erkamyaman/unslop-anything` do người dùng gửi (02/12/2026); clone đầy đủ tại `31287f385ecca591311437806ff3d7c2e92211dd` (261 commit, commit đầu 2026-11-09); đọc README, LICENSE, `package.json`, `cli/install.js` (đoạn xoá/ghi), `research/README.md`, `research/results/summary.md`, cây `skills/` và `.github/workflows/`; grep mạng và tiến trình con trong `skills/unslop-anything/scripts/detect.js`.
 - Số liệu 02/12/2026: shields.io (stars ~1,9k, forks 159, license MIT, npm v3.4.0). Số 5.008.684 review lấy từ `research/results/summary.md` (corpus thu thập), nhãn tham chiếu 1.200 + 300 theo `research/README.md`.
 - Không chạy mã repo ngoài (lệnh `detect.js --list-rules` bị chặn và bỏ); số luật 36 là của README, chưa tự đếm. Mức kiểm là code-read.
+
+## Bổ sung 2026-12-03 (đối chiếu 5 trang thiết kế → mục 06 §7zc)
+
+- Bài đăng "5 trang web thiết kế cực chất" do người dùng gửi (03/12/2026). Cả 5 trang đã có hồ sơ từ 16/11 nên không thêm hồ sơ mới; tải HTML trang chủ bằng curl (03/12/2026) của styles.refero.design, scrolltide.co, scrollshaders.com, cta.gallery, footer.design và đọc tiêu đề, mô tả, số lượng, giá, giấy phép.
+- Chỉ Scrolltide đổi số liệu (174 template, 134 component, 177 shader, 31 section, 14 màn UI); bốn trang còn lại khớp hồ sơ cũ. Không đăng nhập, không dùng bản trả phí; mức kiểm là docs-read.

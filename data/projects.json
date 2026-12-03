@@ -23735,12 +23735,12 @@
       "license": null,
       "stars": null,
       "open_source": false,
-      "notes": "149 template, 107 component, 55 shader, 24 section dạng prompt cho AI ra Next.js/React/Tailwind/GSAP/Three.js; MCP chỉ đọc; lifetime $299 (đọc trang 16/11/2026), mục 06 §7zc",
+      "notes": "Prompt/template cho AI ra Next.js/React/Tailwind/GSAP/Three.js; MCP chỉ đọc; lifetime $299 (trang 16/11 và 3/12/2026). Số lượng: 16/11 là 149 template, 107 component, 55 shader, 24 section; 3/12 là 174 template, 134 component, 177 shader, 31 section, 14 màn UI. 19.500+ builders là tuyên bố của trang (chưa xác minh). Mục 06 §7zc",
       "section": "06",
       "id": "scrolltide",
       "profile_path": "06-ui-ux-design/README.md",
       "profile_anchor": "06-ui-ux-design/README.md#7zc-hai-mươi-trang-cảm-hứng-và-tài-nguyên-thiết-kế-gallery-từng-phần-giao-diện-chuyển-động-làm-web-bằng-ai-danh-sách-người-dùng-gửi-đọc-16112026",
-      "last_verified_at": "2026-11-16",
+      "last_verified_at": "2026-12-03",
       "verification_level": "docs-read",
       "sources": [
         "https://www.scrolltide.co/"
