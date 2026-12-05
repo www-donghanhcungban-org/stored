@@ -6140,7 +6140,6 @@ Người dùng gửi ảnh chụp có dòng `/plugin install ux-engine` và "ins
 | Tích hợp | Không nên tích hợp; nếu cần UX skill, chọn repo có SKILL.md thật ở các mục tương tự và đọc script trước khi cài |
 | Nguồn | [LICENSE](https://github.com/agent-nau/Antigravity-UX-Engine-Skills/blob/3e4e5d8bd74b0b1ff5325a6014635a2f0951f527/LICENSE) · [README.md](https://github.com/agent-nau/Antigravity-UX-Engine-Skills/blob/3e4e5d8bd74b0b1ff5325a6014635a2f0951f527/README.md) · GitHub search API (28/11/2026) · ảnh người dùng gửi 28/11/2026 |
 
-
 <a id="ub-2026-12-05-cpui"></a>
 
 ## Bổ sung 05/12/2026 (link người dùng gửi: DEEIX-AI/cpui)
