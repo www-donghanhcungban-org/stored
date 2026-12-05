@@ -1,6 +1,6 @@
 {
   "meta": {
-    "snapshot_date": "2026-11-30",
+    "snapshot_date": "2026-12-05",
     "note": "Ngày snapshot là ngày tập hợp catalog, không phải ngày kiểm mọi hồ sơ. last_verified_at/verified_ref/verification_level/sources chỉ cập nhật cho phạm vi thực sự đã đọc. stars là snapshot có ngày/nguồn trong từng hồ sơ và không đại diện chất lượng. Đợt Anh Kỹ Sư AI 2026-11-23 bao phủ 1.295 link, thêm 691 hồ sơ, đối chiếu 4 repo đổi tên; 600 repo đã có giữ phạm vi cũ. Xem METHOD.md, SOURCES.md và data/collections/anhkysuai-kho.json. Ngày 2026-11-24 loại bốn hồ sơ chưa đọc lại được khỏi catalog; xem ghi chú đầu các chuyên mục 02, 12, 23.",
     "categories": [
       "coding-agent",
@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2796,
+    "count": 2797,
     "schema_version": 2
   },
   "projects": [
@@ -63385,6 +63385,35 @@
         "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/docs/plans-and-setup.md"
       ],
       "verified_ref": "ea61fdab6104d2d57c392c79e100fb7ae59dee22"
+    },
+    {
+      "id": "deeix-ai-cpui",
+      "name": "CPUI",
+      "repo": "DEEIX-AI/cpui",
+      "category": "ui-library",
+      "license": "Apache-2.0; không cấp quyền dùng tên và logo CPUI",
+      "stars": 1094,
+      "open_source": true,
+      "notes": "Framework UI immediate-mode Rust vẽ hoàn toàn bằng CPU, hơn 40 widget; macOS, Windows, Linux đã kiểm, iOS và Android thử nghiệm. Tự đo trên một máy M4 Pro: cửa sổ 800×600 rảnh 27 MB, khung đầy 0,098 ms p95; bảng so với iced, Slint, egui, GPUI do tác giả viết, script đo ngoài repo, chưa xác minh độc lập. Rất mới (tạo 2026-11-28, 0.1.3, API chưa ổn định); unsafe tập trung ở lớp nền tảng và renderer. code-read, chưa build hay chạy test. Kiểm 2026-12-05; commit 1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9.",
+      "section": "06",
+      "profile_path": "06-ui-ux-design/README.md",
+      "profile_anchor": "06-ui-ux-design/README.md#ub-deeix-ai-cpui",
+      "last_verified_at": "2026-12-05",
+      "verified_ref": "1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/README.md",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/LICENSE",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/NOTICE",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/Cargo.toml",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/docs/performance.md",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/docs/roadmap.md",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/.github/SECURITY.md",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/.github/workflows/ci.yml",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/.github/workflows/publish.yml",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/CHANGELOG.md"
+      ],
+      "subcategory": "tui-native-gui"
     }
   ]
 }

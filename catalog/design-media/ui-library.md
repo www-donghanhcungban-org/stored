@@ -2,7 +2,7 @@
 
 # ui-library — Thiết kế, giao diện & media
 
-[← Mục lục catalog](../README.md) · 106 hồ sơ.
+[← Mục lục catalog](../README.md) · 107 hồ sơ.
 
 ## Component React (`component-react`, 15)
 
@@ -142,7 +142,7 @@
 | [Radix Colors](../../06-ui-ux-design/README.md#ch-radix-colors) | `radix-ui/colors` | MIT | 1.747 | đọc tài liệu 2026-11-23 | 06 | Thang màu 12 bước có vai trò định sẵn, sáng/tối + alpha, v3.0.0; |
 | [Harmony (Evil Martians)](../../06-ui-ux-design/README.md#ch-harmony-evil-martians) | `evilmartians/harmony` | MIT | 249 | đọc tài liệu 2026-11-23 | 06 | Bảng màu OKLCH tương phản đều theo mức sáng, có P3, thay thế bảng Tailwind; |
 
-## TUI & GUI native (`tui-native-gui`, 10)
+## TUI & GUI native (`tui-native-gui`, 11)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -156,6 +156,7 @@
 | [Gum](../../06-ui-ux-design/README.md#anhkysuai-charmbracelet-gum) | `charmbracelet/gum` | MIT | 24.647 | đọc tài liệu 2026-11-23 | 06 | Các lệnh giao diện terminal để ghép vào shell script. |
 | [xterm.js](../../06-ui-ux-design/README.md#anhkysuai-xtermjs-xterm.js) | `xtermjs/xterm.js` | MIT | 21.384 | đọc tài liệu 2026-11-23 | 06 | Component terminal chạy trong trình duyệt cho IDE web, console máy chủ hoặc công cụ điều khiển từ xa. |
 | [GPUI Kit](../../06-ui-ux-design/README.md#anhkysuai-longbridge-gpui-kit) | `longbridge/gpui-kit` | Apache-2.0 cho mã; văn bản và minh họa đủ quyền trong docs còn có lựa chọn CC-BY-4.0 | 21.217 | đọc tài liệu 2026-11-23 | 06 | Framework component desktop Rust trên GPUI, có lớp hành vi nền, giao diện có style và gói ghép ứng dụng. |
+| [CPUI](../../06-ui-ux-design/README.md#ub-deeix-ai-cpui) | `DEEIX-AI/cpui` | Apache-2.0; không cấp quyền dùng tên và logo CPUI | 1.094 | đọc mã 2026-12-05 | 06 | Framework UI immediate-mode Rust vẽ hoàn toàn bằng CPU, hơn 40 widget; |
 
 ## Media player & upload (`media-player`, 3)
 
