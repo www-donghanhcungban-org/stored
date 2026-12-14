@@ -385,6 +385,20 @@ Không đọc lại X-Templates trong phiên này (yêu cầu thêm repo bị t�
 |---|---|---|---|
 | XT-H-163 | Design system kèm lớp cho agent: khối hướng dẫn có đánh dấu và băm do CLI ghi, MCP cục bộ và bản host chỉ đọc không nhận đường dẫn, CI kiểm văn bản hướng dẫn sinh ra bằng `--check`. Hồ sơ: 06 §7zh, `ch-astryx-meta` | `XC-DOCAI-028`, `XC-DOCAI-016`, `XC-DOCAI-014`, `UX-DS-001` | shallower: đề xuất thêm vế `--check` cho văn bản hướng dẫn sinh ra vào `XC-DOCAI-028` và vế phạm vi bản host vào `XC-DOCAI-016`; không đổi mức |
 
+## 4q. Bàn giao mốc 2800 hồ sơ (24/11–14/12/2026)
+
+Phạm vi `stored`: `ed37692..a147236` (49 commit: đọc lại Claude-BugHunter, security-audit-skill, CPUI, stitch-skills; 9 repo Anthropic/Google/Vercel; mục 22 §9n; cụm SEO mục 28; hoangtien2k3 mục 34; X-Templates 3.37.0). Đã đối chiếu ID với `framework/` của bản X-Templates cài sẵn trong `.xtemplates` (v3.37.0), đọc nguyên văn các control ở bảng dưới; phiên này không đọc được HEAD của repo X-Templates, nên chưa đối chiếu với thay đổi sau 3.37.0. Các quan sát về repo bên thứ ba là đọc mã hoặc tài liệu, chưa chạy. Chưa gửi đề xuất sang X-Templates.
+
+| Handoff | Bài học và hồ sơ | Control đã đối chiếu | Cột và xử lý |
+|---|---|---|---|
+| XT-H-164 | Cổng scope/deny trong tiến trình của công cụ agent từng fail-open (comment cuối dòng CIDR, IPv6 không chuẩn, đường dẫn spec thiếu `/` hoặc có `@`, tên target có `../`). Hồ sơ: 12 §3l (cập nhật 30/11) | `SEC-WEB-008`, `LOOP-HARNESS-022`, `SEC-AI-002` | shallower: thêm vector dạng viết không chuẩn vào `SEC-WEB-008` và câu 'cổng scope là lớp thứ hai sau egress' vào `LOOP-HARNESS-022` |
+| XT-H-165 | Kiểm cách ly agent chỉ đọc bằng hành vi: token canary ngoài thư mục được phép và máy chủ 127.0.0.1 ghi request; có trạng thái 'chưa kiểm được'; không báo đạt khi thiếu bằng chứng. Hồ sơ: 12 §3m (cập nhật 14/12) | `LOOP-HARNESS-022`, `SEC-AI-002`, `QA-STATIC-021` | shallower: biến phần 'Kiểm — người' của `LOOP-HARNESS-022` thành self-test tự động |
+| XT-H-166 | Cổng review bằng LLM trong CI: báo cáo trước một tuần, ba trạng thái, baseline phát hiện có id ổn định, finding trỏ vào tệp hoặc dòng không có thì không chặn, reviewer chỉ đọc và không chạy fork có secret. Hồ sơ: 12 §3m | `BASE-GATE-017`, `LOOP-DESIGN-026`, `WF-REVIEW-004`, `QA-STATIC-021` | shallower: mở rộng `BASE-GATE-017` và đề xuất control mới ở nhóm review; vế exit 2 trùng XT-H-029 |
+| XT-H-167 | Quét ký tự bidi và ký tự vô hình trên mọi tệp theo dõi (Trojan Source); fixture test dùng escape. Hồ sơ: 12 §3m | `SEC-AI-018`, `AI-GUARD-018` | shallower: mở rộng phạm vi `SEC-AI-018` từ tài sản prompt sang mọi tệp theo dõi |
+| XT-H-168 | Hai PR xanh merge cách nhau 25 giây làm nhánh chính không build; CI không chạy khi `dev` vào `main`. Hồ sơ: 06 CPUI (05/12) | `BASE-GATE-007`, `BASE-DOC-017` | deeper: đã có; vế (b) của `BASE-GATE-007` bị vi phạm |
+| XT-H-169 | License lệch giữa README, tệp và thư mục con; `NOASSERTION`; README liệt kê nhiều thành phần hơn cây thật. Hồ sơ: 02, 06, 22 §9n | `CMP-LIC-004`, `SEC-SUPPLY-027`, `CMP-LIC-022` | deeper: đã có, các ca thực tế củng cố |
+| XT-H-170 | Thư viện hoạt hình: đồng hồ thật so với bước tất định; `load()` lọc SVG tách khỏi `interpret()`. Hồ sơ: 22 §9n | `FE-SEC-001`, `SEC-WEB-011` | not_adding: chuyên biệt hẹp, phần bảo mật đã có control |
+
 ## 5. Gợi ý tích hợp và nâng cấp X-Templates (theo thứ tự lợi ích / công sức)
 
 1. **Chặn Agent Teams ngoài ý muốn (XT-H-001)** — rủi ro cao nhất, sửa rẻ: thêm kiểm vào `xt.py doctor`/`harness-check` (biến `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` ≠ `1` trừ khi có ADR), vì teammate kế thừa quyền lead và phá giả định `LOOP-ORCH-001` "chỉ phiên chính điều phối". Nếu sau này muốn dùng: hook `TaskCompleted` của khung (đã có) là cổng đúng chỗ.
@@ -527,7 +541,20 @@ Cả ba mục chỉ là sửa chữ hoặc thêm ví dụ vào ID đã có, khô
 
 Các mục deeper chỉ thêm ví dụ/fixture cho yêu cầu hiện có. Phần SHOULD về danh tính cần X-Templates xem xét trước khi thành thay đổi chính thức; trong lúc chờ, dự án có thể ghi tiêu chí đối chiếu trong PR/PLAN của mình. Khi khung phát hành thay đổi, ghép lại blueprint theo §5e rồi liên kết bằng chứng vào công việc tương ứng. Không sửa mã X-Templates trong đợt cập nhật kho này.
 
+## 5j. Gợi ý mốc 2800 và cách áp lên dự án (14/12/2026)
+
+Bốn dòng `shallower` của đợt này (XT-H-164…167) đều là đề xuất mở rộng control có sẵn, mặc định SHOULD. Theo thứ tự lợi ích trên công sức:
+
+1. **XT-H-167, quét ký tự bidi/ẩn trên mọi tệp theo dõi** (công sức nhỏ: một script đọc `git ls-files`). Áp: thêm job CI và đổi fixture test sang escape. Mở rộng `SEC-AI-018`.
+2. **XT-H-164, vector dạng viết không chuẩn cho cổng scope/đích** (công sức nhỏ đến vừa: thêm test vector). Áp: dự án nào có tệp luật scope hoặc allowlist host thì thêm bộ vector và giữ egress allowlist làm lớp thật. Mở rộng `SEC-WEB-008`, `LOOP-HARNESS-022`.
+3. **XT-H-165, self-test cách ly bằng hành vi** (công sức vừa). Áp: harness có giao việc cho agent chỉ đọc thì chạy self-test token canary và máy chủ nghe trước phiên thật; kết quả 'chưa kiểm được' không được tính là đạt. Mở rộng `LOOP-HARNESS-022`.
+4. **XT-H-166, lộ trình cổng AI review trong CI** (công sức lớn nhất). Áp: ra mắt báo cáo-trước một tuần, ba trạng thái, baseline phát hiện có id ổn định, reviewer chỉ đọc. Mở rộng `BASE-GATE-017` và đề xuất control mới ở nhóm review.
+
+XT-H-168 và XT-H-169 là deeper (đã có control; ca thực tế dùng làm ví dụ), XT-H-170 là not_adding.
+
 ## 6. Cách duy trì
+
+- **Mốc 2800 (14/12/2026):** catalog 2.804 hồ sơ; XT-H-164…170 ở §4q, gợi ý và cách áp ở §5j. Đối chiếu bản X-Templates cài sẵn v3.37.0 (không đọc được HEAD repo X-Templates trong phiên): bốn mục shallower, hai deeper, một not_adding. Đã cập nhật `meta.suggest_milestone = 2800` (mốc 2750 gộp vào đợt này); bàn giao được lưu trong stored, chưa mở PR sang X-Templates.
 
 - **Bàn giao Astryx (24/11/2026):** XT-H-163 ở §4p, đối chiếu X-Templates `8201df2`, cột shallower. **Đã gửi đề xuất (24/11/2026):** X-Templates PR [#782](https://github.com/www-donghanhcungban-org/X-Templates/pull/782) (`research/2026-11-24-stored-delta-xt-h-163.md`, chỉ đề xuất, không đổi `framework/`).
 

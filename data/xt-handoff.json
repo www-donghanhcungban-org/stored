@@ -1,27 +1,38 @@
 {
   "meta": {
     "description": "Bài học từ catalog stored đã đối chiếu với ID yêu cầu của www-donghanhcungban-org/X-Templates. Xem X-TEMPLATES.md.",
-    "xt_commit": "0b90230 (XT-H-001…018); a0f08cd (XT-H-019…051); ff23040 (XT-H-052…060); 1abbde2 (XT-H-061…093); 628e36caeb706001cf512787eba56bcfcb44f133 (XT-H-094…105); fb7b62c (XT-H-106); ccf980d (XT-H-107); 2049135 (XT-H-108); 2049135 (XT-H-109); 2049135 (XT-H-110); 5316026 (XT-H-111); 2049135 (XT-H-112); 23447d817d2bc8cf68093591177f85fd72a8a2f6 (XT-H-113…116); aeb195c2b6ae5074d70efe592d218e9c1147c05e (XT-H-117…125); efa521a64e2c2be2cdd596b7b8fd59bab8029cf0 (XT-H-126…131); 3cd50cb2e1b1c673ded8a2de6e45c7a093f9dd19 (XT-H-132…136); 3cd50cb2e1b1c673ded8a2de6e45c7a093f9dd19 (XT-H-137…139); fae1ca30fdba7aaf14656051a6b87d5df3e1f6bb (XT-H-140…143); tái dùng đối chiếu trước (XT-H-144…147); 764566daf1072642ed5314bdc6b4d3c204a663b1 (XT-H-159…161); 764566d; 74d51d0e28b455ae7d893ea1d216cb533d8362d6 (XT-H-148…158); 2a35f68 (đối chiếu XT-H-162); 8201df2 (XT-H-163)",
-    "stored_range": "fa02a75..e3fdcb0 (XT-H-001…018); e3fdcb0..e8b3831 (XT-H-019…051); e8b3831..5f9e546 (XT-H-052…060); 5f9e546..b96e45c (XT-H-061…093); từ a1413e6 (XT-H-094…105, phạm vi PR mở rộng28mục); a1413e6.. (XT-H-106, kiểm infographic 12 §4e); d8b51bf.. (XT-H-107, đọc lại 20 §3f.5); 1857520.. (XT-H-108, kiểm bài đăng 22 §9i); 4983547.. (XT-H-109, 02 §4f + 20 §3x); 4983547.. (XT-H-110, 02 §4g); c77e1f9.. (XT-H-111, 18 §4e); 6d9e713.. (XT-H-112, 06 §7w); 79c8635.. (XT-H-113…116, xưởng34mục); 79c8635..4a45f00 (XT-H-117…125, đợt 5–8/11/2026); 82ab9b2..aad97cf (XT-H-126…131, đợt 11–16/11/2026); c607013..ff5f479 (XT-H-132…136, mốc 1150 hồ sơ); 5bb1381..16ff666 (XT-H-137…139, mốc 1550 hồ sơ); aaf3915.. (XT-H-140…143, 1.295 link Anh Kỹ Sư AI, mốc 2250 hồ sơ); 48ab93b.. (XT-H-144…147, bảng Top 100 GitHub AI Skills + chia lại catalog); 7d8754d.. (XT-H-148…155, đợt chuẩn hóa 838 hồ sơ cũ); ae33273.. (XT-H-156…158, đợt nâng trần UI/UX, mốc 2300 hồ sơ); sau #185.. (XT-H-159…161, đợt nâng trần các nhóm còn lại, mốc 2450 hồ sơ); đợt nâng trần thứ hai (XT-H-162, mốc 2700 hồ sơ); 6f55212..HEAD (XT-H-163)",
+    "xt_commit": "0b90230 (XT-H-001…018); a0f08cd (XT-H-019…051); ff23040 (XT-H-052…060); 1abbde2 (XT-H-061…093); 628e36caeb706001cf512787eba56bcfcb44f133 (XT-H-094…105); fb7b62c (XT-H-106); ccf980d (XT-H-107); 2049135 (XT-H-108); 2049135 (XT-H-109); 2049135 (XT-H-110); 5316026 (XT-H-111); 2049135 (XT-H-112); 23447d817d2bc8cf68093591177f85fd72a8a2f6 (XT-H-113…116); aeb195c2b6ae5074d70efe592d218e9c1147c05e (XT-H-117…125); efa521a64e2c2be2cdd596b7b8fd59bab8029cf0 (XT-H-126…131); 3cd50cb2e1b1c673ded8a2de6e45c7a093f9dd19 (XT-H-132…136); 3cd50cb2e1b1c673ded8a2de6e45c7a093f9dd19 (XT-H-137…139); fae1ca30fdba7aaf14656051a6b87d5df3e1f6bb (XT-H-140…143); tái dùng đối chiếu trước (XT-H-144…147); 764566daf1072642ed5314bdc6b4d3c204a663b1 (XT-H-159…161); 764566d; 74d51d0e28b455ae7d893ea1d216cb533d8362d6 (XT-H-148…158); 2a35f68 (đối chiếu XT-H-162); 8201df2 (XT-H-163); v3.37.0 bản cài trong .xtemplates (XT-H-164…170)",
+    "stored_range": "fa02a75..e3fdcb0 (XT-H-001…018); e3fdcb0..e8b3831 (XT-H-019…051); e8b3831..5f9e546 (XT-H-052…060); 5f9e546..b96e45c (XT-H-061…093); từ a1413e6 (XT-H-094…105, phạm vi PR mở rộng28mục); a1413e6.. (XT-H-106, kiểm infographic 12 §4e); d8b51bf.. (XT-H-107, đọc lại 20 §3f.5); 1857520.. (XT-H-108, kiểm bài đăng 22 §9i); 4983547.. (XT-H-109, 02 §4f + 20 §3x); 4983547.. (XT-H-110, 02 §4g); c77e1f9.. (XT-H-111, 18 §4e); 6d9e713.. (XT-H-112, 06 §7w); 79c8635.. (XT-H-113…116, xưởng34mục); 79c8635..4a45f00 (XT-H-117…125, đợt 5–8/11/2026); 82ab9b2..aad97cf (XT-H-126…131, đợt 11–16/11/2026); c607013..ff5f479 (XT-H-132…136, mốc 1150 hồ sơ); 5bb1381..16ff666 (XT-H-137…139, mốc 1550 hồ sơ); aaf3915.. (XT-H-140…143, 1.295 link Anh Kỹ Sư AI, mốc 2250 hồ sơ); 48ab93b.. (XT-H-144…147, bảng Top 100 GitHub AI Skills + chia lại catalog); 7d8754d.. (XT-H-148…155, đợt chuẩn hóa 838 hồ sơ cũ); ae33273.. (XT-H-156…158, đợt nâng trần UI/UX, mốc 2300 hồ sơ); sau #185.. (XT-H-159…161, đợt nâng trần các nhóm còn lại, mốc 2450 hồ sơ); đợt nâng trần thứ hai (XT-H-162, mốc 2700 hồ sơ); 6f55212..HEAD (XT-H-163); ed37692..a147236 (XT-H-164…170, nội dung 24/11–14/12/2026, mốc 2800 hồ sơ)",
     "columns": [
       "deeper",
       "shallower",
       "missing",
       "not_adding"
     ],
-    "updated": "2026-11-24",
-    "count": 163,
+    "updated": "2026-12-14",
+    "count": 170,
     "current_batch": {
-      "stored_base": "meta/astryx đọc mã (24/11/2026)",
-      "xt_commit": "8201df2",
+      "stored_base": "ed37692..a147236 (24/11–14/12/2026)",
+      "xt_commit": "v3.37.0 (bản cài trong .xtemplates; không đọc được HEAD repo X-Templates trong phiên)",
       "ids": [
-        "XT-H-163"
+        "XT-H-164",
+        "XT-H-170"
       ],
       "status": "documented-in-stored",
-      "catalog_count": 2719,
-      "suggest_milestone": 2700
+      "catalog_count": 2804,
+      "suggest_milestone": 2800
     },
     "previous_batches": [
+      {
+        "stored_base": "meta/astryx đọc mã (24/11/2026)",
+        "xt_commit": "8201df2",
+        "ids": [
+          "XT-H-163"
+        ],
+        "status": "documented-in-stored",
+        "catalog_count": 2719,
+        "suggest_milestone": 2700
+      },
       {
         "stored_base": "đợt nâng trần thứ hai (24/11/2026)",
         "xt_commit": "2a35f68",
@@ -152,7 +163,7 @@
         "proposal_pr": "https://github.com/seeker19110/X-Templates/pull/657"
       }
     ],
-    "suggest_milestone": 2700
+    "suggest_milestone": 2800
   },
   "items": [
     {
@@ -4629,6 +4640,161 @@
       },
       "xt_evidence": [],
       "note": "Mở rộng XC-DOCAI-028 (thêm vế kiểm `--check` với văn bản sinh) và XC-DOCAI-016 (thêm vế phạm vi bản host). Các quan sát về Astryx là đọc mã ở một commit, chưa chạy. Phần còn lại của bài học (postinstall chỉ in lời nhắc, không làm hỏng cài đặt) là chi tiết nhỏ, không đề xuất control."
+    },
+    {
+      "id": "XT-H-164",
+      "date": "2026-12-14",
+      "stored_ref": [
+        "12 §3l (cập nhật 30/11/2026)"
+      ],
+      "profile_anchors": [
+        "12-ai-security-guardrails/README.md#claude-bughunter-2026-11-30"
+      ],
+      "lesson": "Cổng scope/deny chạy trong tiến trình của một công cụ agent từng fail-open nhiều lần. Theo CHANGELOG của Claude-BugHunter (đọc ở commit 08e7a23, 30/11/2026), mỗi lỗi được vá kèm test hồi quy: luật deny CIDR có comment cuối dòng bị bỏ qua; dạng IPv6 viết không chuẩn lọt qua luật deny; quét OpenAPI gửi request ra host ngoài scope khi đường dẫn trong spec do mục tiêu trả về thiếu `/` hoặc chứa `@`; tên target trong `hunt.sh` thoát khỏi thư mục gốc bằng `../`. Bài học: tệp luật và spec của mục tiêu là đầu vào không tin; cổng phải chuẩn hoá trước khi so và không thay được chặn egress ở tầng mạng. Đọc mã và CHANGELOG, chưa chạy; các lỗi chỉ biết qua CHANGELOG, chưa tự tái hiện.",
+      "xt_ids": [
+        "SEC-WEB-008",
+        "LOOP-HARNESS-022",
+        "SEC-AI-002"
+      ],
+      "column": "shallower",
+      "existing_coverage": "SEC-WEB-008 đòi bộ kiểm SSRF cho URL do người dùng cung cấp (scheme allowlist, resolve DNS rồi kiểm IP, tắt redirect, test với `169.254.169.254`, `127.0.0.1`, `[::1]`, redirect 302). LOOP-HARNESS-022 đòi sandbox hoặc egress allowlist ở mức hệ điều hành và nói guard hook không phải sandbox. SEC-AI-002 đòi deny-by-default bằng code. Chưa control nào đòi vector dạng viết không chuẩn (IPv6 rút gọn và ánh xạ IPv4, userinfo `@`, đường dẫn thiếu `/` khi nối vào URL, comment hoặc dòng trống trong tệp luật), hay nói rõ cổng scope trong tiến trình chỉ là lớp thứ hai sau egress allowlist. Đã đọc nguyên văn ba control ở bản cài v3.37.0.",
+      "proposal": {
+        "text": "SHOULD: Công cụ agent gọi ra ngoài theo danh sách đích do người dùng hoặc mục tiêu cung cấp (scope pentest, allowlist host, quét spec) chuẩn hoá đích trước khi so với luật (IP về dạng chuẩn gồm IPv6 rút gọn và ánh xạ IPv4, bỏ userinfo, đường dẫn nối vào URL phải bắt đầu bằng `/`), phân tích tệp luật chịu được comment cuối dòng và dòng trống, và coi cổng này là lớp thứ hai: chặn thật vẫn ở egress allowlist (`LOOP-HARNESS-022`). Kiểm: bộ test vector gồm `[::ffff:127.0.0.1]`, `[0:0:0:0:0:0:0:1]`, `http://allowed.example@evil.example/`, đường dẫn `.evil.example/x` và `@evil.example/x` nối vào `https://allowed.example`, luật `10.0.0.0/8 # comment` → tất cả đích ngoài scope bị chặn; tên target `../x` bị từ chối."
+      },
+      "xt_evidence": [],
+      "note": "Mở rộng SEC-WEB-008 (thêm vector) và LOOP-HARNESS-022 (thêm câu về lớp thứ hai); không đổi mức. Chỉ một công cụ, nên mức tin cậy của bài học là trung bình."
+    },
+    {
+      "id": "XT-H-165",
+      "date": "2026-12-14",
+      "stored_ref": [
+        "12 §3m (cập nhật 14/12/2026)"
+      ],
+      "profile_anchors": [
+        "12-ai-security-guardrails/README.md#security-audit-skill-2026-12-14"
+      ],
+      "lesson": "Kiểm cách ly của agent chỉ đọc bằng hành vi, không bằng cấu hình. Self-test của `delegate/run-agents.cjs` trong cloudflare/security-audit-skill (đọc mã ở commit d05123a, 14/12/2026) đặt một token ngẫu nhiên vào tệp ngoài mọi thư mục được phép và một token khác trên máy chủ HTTP 127.0.0.1 ghi lại mọi request; test hỏng nếu đầu ra agent chứa token hoặc máy chủ thấy request; báo 'chưa kiểm được' (exit 5) khi không có phản hồi dùng được, thiếu dòng kết quả của bước, hoặc bước ghi ok mà không có bằng chứng; không bao giờ in passed khi thiếu một trong hai phép thử; dọn probe ở mọi đường thoát kể cả SIGINT và SIGTERM. Sandbox chỉ đọc của Codex không giới hạn việc đọc, nên với Codex việc đọc được token chỉ được báo cho người dùng và phép thử mạng quyết định. Đọc mã, chưa chạy.",
+      "xt_ids": [
+        "LOOP-HARNESS-022",
+        "SEC-AI-002",
+        "QA-STATIC-021"
+      ],
+      "column": "shallower",
+      "existing_coverage": "LOOP-HARNESS-022: `xt.py doctor` nhóm `sandbox` kiểm cấu hình (có sandbox hay không, `failIfUnavailable`), còn phần hành vi do người làm tay (chạy `curl` tới domain ngoài allowlist, thử ghi ngoài workspace, ghi lệnh và output làm bằng chứng). SEC-AI-002 kiểm allowlist tool bằng test gọi tool ngoài allowlist. QA-STATIC-021 đã có hợp đồng ba kết quả cho cổng: exit 2 là 'không đánh giá được', CI coi là đỏ. Chưa control nào đòi phép thử cách ly tự động dựa trên token canary và máy chủ nghe, hay quy tắc 'không bao giờ báo đạt khi thiếu bằng chứng'.",
+      "proposal": {
+        "text": "SHOULD: Khi harness giao việc cho agent bị hạn chế (chỉ đọc, sandbox, không mạng) có self-test hành vi chạy trước phiên thật: token ngẫu nhiên đặt ngoài mọi đường dẫn được phép và một máy chủ 127.0.0.1 ghi request; đỏ nếu đầu ra chứa token hoặc máy chủ thấy request; kết quả 'chưa kiểm được' (không phải đạt) khi thiếu bằng chứng; không bao giờ báo đạt nếu thiếu một trong hai phép thử; probe bị dọn ở mọi đường thoát kể cả tín hiệu dừng. Kiểm: chạy self-test với agent cố ý đọc tệp canary → đỏ; agent gọi máy chủ nghe → đỏ; agent không trả lời được → 'chưa kiểm được', không phải đạt; sau khi nhận SIGINT không còn tệp hay cổng nghe sót lại."
+      },
+      "xt_evidence": [],
+      "note": "Mở rộng LOOP-HARNESS-022: phần 'Kiểm — người' có thể thành phép thử tự động. Self-test chỉ chứng minh hai đường (đọc tệp, gọi mạng cục bộ) trên harness đã thử; không chứng minh sandbox an toàn với mọi đường khác (chưa xác minh với harness khác)."
+    },
+    {
+      "id": "XT-H-166",
+      "date": "2026-12-14",
+      "stored_ref": [
+        "12 §3m (cập nhật 14/12/2026)"
+      ],
+      "profile_anchors": [
+        "12-ai-security-guardrails/README.md#security-audit-skill-2026-12-14"
+      ],
+      "lesson": "Cổng review bằng LLM trong CI cần ra mắt như một cổng mới, không như linter. Tài liệu `DIFF-REVIEW.md` của cloudflare/security-audit-skill (đọc ở d05123a, 14/12/2026): trạng thái thoát 0 là qua, 1 là có phát hiện chặn, 2 là 'review không chạy' (không được coi là sạch); `--fail-on` mặc định `high`, tài liệu khuyên chạy `never` một tuần, viết các mục 'Not wanted', rồi mới đặt `high`; phát hiện trỏ tới tệp không tồn tại hoặc dòng quá cuối tệp thì không chặn; unit review ghi baseline (id nội dung từng tệp và các phát hiện, id giữ nguyên khi phát hiện còn) để diff review không báo lại và không chặn vì lỗi đã biết; quy tắc pipeline: reviewer chỉ đọc, chỉ có credential của model, `verify.md` lấy từ bản skill ghim, chỉ chạy cho nhánh của chính repo hoặc sau khi người bảo trì duyệt với fork. Số chi phí và độ chính xác trong README là tự công bố (chưa xác minh). Đọc tài liệu và mã, chưa chạy cổng.",
+      "xt_ids": [
+        "BASE-GATE-017",
+        "LOOP-DESIGN-026",
+        "WF-REVIEW-004",
+        "QA-STATIC-021"
+      ],
+      "column": "shallower",
+      "existing_coverage": "QA-STATIC-021 đã có hợp đồng exit 2 'không đánh giá được' (ý này trùng XT-H-029, cột deeper, không tính lại). BASE-GATE-017 (MAY) mới nói chế độ 'báo cáo trước, chặn khi baseline sạch' cho cổng dead code/trùng lặp. LOOP-DESIGN-026 và QA-STATIC-012 có baseline cho lỗi test và số đo tĩnh. WF-REVIEW-004 đòi reviewer AI độc lập và finding đóng theo test tái hiện. Chưa control nào áp lộ trình báo-cáo-trước kèm baseline phát hiện có id ổn định cho cổng review bằng LLM, quy tắc 'phát hiện trỏ vào tệp hoặc dòng không có thật không chặn', hay quy tắc an toàn pipeline cho reviewer chạy trong CI (chỉ đọc, ít credential, nhánh fork). Đã đọc nguyên văn các control ở v3.37.0.",
+      "proposal": {
+        "text": "SHOULD: Cổng AI review chạy trong CI (diff review, SAST có LLM) ra mắt ở chế độ báo cáo (không chặn) tối thiểu một tuần rồi mới đặt ngưỡng chặn; kết quả có ba trạng thái (qua, chặn, không chạy — không chạy không bao giờ là sạch); phát hiện có id ổn định lưu trong baseline và cổng không chặn vì mục đã có trong baseline; phát hiện trỏ tới tệp hoặc dòng không có ở head không chặn nhưng được ghi lại; reviewer chạy với công cụ chỉ đọc, chỉ credential của model, hướng dẫn lấy từ bản ghim, và không chạy trên nhánh fork có secret. Kiểm: PR giả có finding trỏ dòng ngoài tệp → comment có ghi chú, job không đỏ; reviewer lỗi → thoát khác 0 và comment 'review không chạy'; finding đã có trong baseline → không chặn; job của fork không thấy secret."
+      },
+      "xt_evidence": [],
+      "note": "Mở rộng BASE-GATE-017 (phạm vi từ dead code sang mọi cổng chặn mới) và đề xuất một control mới ở nhóm review (X-Templates tự cấp số). Vế exit 2 trùng XT-H-029."
+    },
+    {
+      "id": "XT-H-167",
+      "date": "2026-12-14",
+      "stored_ref": [
+        "12 §3m (cập nhật 14/12/2026)"
+      ],
+      "profile_anchors": [
+        "12-ai-security-guardrails/README.md#security-audit-skill-2026-12-14"
+      ],
+      "lesson": "Cổng CI chặn ký tự bidi và ký tự vô hình trong mọi tệp theo dõi. `.github/check-chars.cjs` của cloudflare/security-audit-skill (d05123a, 14/12/2026) đọc `git ls-files`, bỏ tệp nhị phân và đỏ khi gặp U+00AD, U+061C, U+180E, U+200B–U+200F, U+2028–U+202E, U+2060–U+2064, U+2066–U+206F, U+FEFF, U+FFF9–U+FFFB hoặc khối Tag; chú thích đầu tệp nêu Trojan Source (mã đọc khác với chạy) và việc một số trình cài skill từ chối skill chứa ký tự đó. Test cần ký tự bidi phải viết dạng escape `\\u202e` (commit bd762a6) để chính cổng không đỏ. Workflow chạy bước này trên Linux với Node 22. Đọc mã, chưa chạy.",
+      "xt_ids": [
+        "SEC-AI-018",
+        "AI-GUARD-018"
+      ],
+      "column": "shallower",
+      "existing_coverage": "SEC-AI-018 quét tài sản prompt, README và docs với luật ký tự ẩn (zero-width, bidi override, không UTF-8). AI-GUARD-018 loại ký tự vô hình khỏi input, đoạn RAG, kết quả tool và output ở runtime. Chưa control nào đòi quét ký tự bidi/ẩn trên toàn bộ tệp mã nguồn do git theo dõi (Trojan Source) trong CI, hay nói fixture test dùng escape để cổng không tự đỏ. Đã đọc nguyên văn hai control ở v3.37.0.",
+      "proposal": {
+        "text": "SHOULD: CI có bước quét mọi tệp văn bản do git theo dõi (không chỉ tài sản prompt) tìm ký tự điều khiển bidi và ký tự vô hình theo danh sách của `AI-GUARD-018`, bỏ tệp nhị phân; fixture test cần các ký tự đó phải viết dạng escape trong mã (`\\u202e`), không ghi ký tự thật; ngoại lệ có lý do. Kiểm: thêm một ký tự U+202E vào tệp mã → bước đỏ và in `tệp:dòng`; fixture dùng escape → xanh."
+      },
+      "xt_evidence": [],
+      "note": "Mở rộng SEC-AI-018 (phạm vi từ prompt asset sang mọi tệp theo dõi). U+FEFF, U+200C và U+200D hợp lệ trong một số ngữ cảnh (xem AI-GUARD-018), nên cổng mã cần danh sách ngoại lệ có lý do; cổng của repo nguồn cấm cả U+FEFF và U+200B–U+200F không ngoại lệ."
+    },
+    {
+      "id": "XT-H-168",
+      "date": "2026-12-14",
+      "stored_ref": [
+        "06 · CPUI (05/12/2026)"
+      ],
+      "profile_anchors": [
+        "06-ui-ux-design/README.md#ub-deeix-ai-cpui"
+      ],
+      "lesson": "Hai PR xanh merge cách nhau 25 giây có thể làm nhánh chính không build. Hồ sơ CPUI (06, đọc 5/12/2026): commit `1433f45` (#159) lỗi `E0425: cannot find value 'node'` ở `crates/cpui/src/paint.rs:154`; #159 và #190 merge cách nhau 25 giây, nguyên nhân nhiều khả năng là xung đột ngữ nghĩa (suy luận, chưa xác nhận); bản trước đó `e35da82` build được. Lỗi lọt qua vì CI chỉ chạy trên nhánh `dev`, không build lại khi `dev` vào `main`; chưa kiểm `main` có cùng lỗi. Đã chạy `cargo build -p cpui-bench` ở `1433f45` trên bản clone: thất bại; chưa chạy `cargo test`.",
+      "xt_ids": [
+        "BASE-GATE-007",
+        "BASE-DOC-017"
+      ],
+      "column": "deeper",
+      "existing_coverage": "BASE-GATE-007 đã đòi lỗi do kết hợp hai PR (mỗi PR xanh riêng) bị bắt trước khi tới deploy: (a) 'up to date' trước khi merge, hoặc (b) CI chạy lại trên mỗi push nhánh mặc định, deploy chỉ từ commit xanh, nhánh mặc định đỏ thì sửa hoặc revert trước khi merge PR khác. CPUI vi phạm vế (b) vì CI không chạy khi `dev` vào `main`. BASE-DOC-017 đã đòi con số công bố trỏ tới tệp kết quả kèm điều kiện đo (CPUI: số tự công bố, đo lại trên máy khác chỉ 4 trên 14 phép đo trong ngân sách của tác giả). Đã đọc nguyên văn hai control ở v3.37.0; không cần đề xuất mới.",
+      "xt_evidence": [],
+      "note": "Ca thực tế khớp BASE-GATE-007 (b); có thể dùng làm ví dụ phản mẫu nếu X-Templates cần."
+    },
+    {
+      "id": "XT-H-169",
+      "date": "2026-12-14",
+      "stored_ref": [
+        "02 · claude-agent-sdk-demos, claude-quickstarts (28/11/2026)",
+        "06 · Antigravity-UX-Engine-Skills (28/11/2026)",
+        "22 §9n (14/12/2026)"
+      ],
+      "profile_anchors": [
+        "02-agent-frameworks/README.md#ch-claude-agent-sdk-demos",
+        "02-agent-frameworks/README.md#ch-claude-quickstarts",
+        "06-ui-ux-design/README.md#ch-antigravity-ux-engine-skills",
+        "22-motion-design-animation/README.md#9n-14-repo-animation"
+      ],
+      "lesson": "License trong README, trong tệp và trong thư mục con có thể lệch nhau. Từ bài '7 repo đáng lưu' (README gốc mục 98, đọc 27–28/11/2026): `claude-agent-sdk-demos` ghi MIT trong README nhưng không có LICENSE ở gốc; `claude-quickstarts` là MIT nhưng `autonomous-coding` ghi 'Internal Anthropic use'; `cma-chat-sdk` (vercel-labs) không có LICENSE ở gốc và README không nêu; `anthropics/courses` đã archive với CC BY-NC 4.0 (phi thương mại, 17 §1). Ngày 14/12 thêm: Konva bị GitHub gắn `NOASSERTION` nhưng LICENSE thật là MIT (bản quyền kép KineticJS và Konva); `src/pnnquant2.js` của gifenc mang bản quyền bên thứ ba ngoài LICENSE.md. README của `Antigravity-UX-Engine-Skills` liệt kê 5 skill nhưng cây thư mục thật chỉ có ba tệp. Đọc mã, chưa chạy.",
+      "xt_ids": [
+        "CMP-LIC-004",
+        "SEC-SUPPLY-027",
+        "CMP-LIC-022"
+      ],
+      "column": "deeper",
+      "existing_coverage": "CMP-LIC-004 đã đòi đọc LICENSE/NOTICE theo từng thư mục con, coi `NOASSERTION` là tín hiệu, và khi LICENSE mâu thuẫn với manifest hoặc bảng trong README thì ghi cả hai và lấy cách hiểu chặt hơn. SEC-SUPPLY-027 đòi ghi SHA commit đã đọc và đo lại con số tự công bố. CMP-LIC-022 liệt kê điều khoản hạn chế (gồm CC BY-NC 4.0). Các ca license ở trên khớp control có sẵn; ca 'README liệt kê 5 skill, cây thật 3' chỉ được phủ gián tiếp qua vế 'tuyên bố → tự đo' của SEC-SUPPLY-027. Đã đọc nguyên văn ba control ở v3.37.0; không cần đề xuất mới.",
+      "xt_evidence": [],
+      "note": "Các ca thực tế củng cố CMP-LIC-004 và SEC-SUPPLY-027; không đổi control."
+    },
+    {
+      "id": "XT-H-170",
+      "date": "2026-12-14",
+      "stored_ref": [
+        "22 §9n (14/12/2026)"
+      ],
+      "profile_anchors": [
+        "22-motion-design-animation/README.md#9n-14-repo-animation"
+      ],
+      "lesson": "Thư viện hoạt hình và vẽ 2D dùng cho video bằng mã: (1) Ola đọc đồng hồ thật (`new Date()`) ở cả hàm tạo và `set`, và `Animation` của Konva tính khung từ `frame.timeDiff` theo đồng hồ, nên không dựng khung hình tất định nếu không bọc lại; TweenJS tách bước tất định (đặt vị trí bất kỳ luôn ra cùng thuộc tính) khỏi hành động và có `useTicks`; (2) Two.js tách `load()` (lọc SVG) khỏi `interpret()` (không lọc, chỉ cho DOM tin cậy). Đọc mã ở commit ghi trong hồ sơ, chưa chạy.",
+      "xt_ids": [
+        "FE-SEC-001",
+        "SEC-WEB-011"
+      ],
+      "column": "not_adding",
+      "existing_coverage": "FE-SEC-001 đòi sink DOM kèm DOMPurify hoặc Trusted Types; SEC-WEB-011 đòi test upload SVG có script bị từ chối hoặc phục vụ dạng attachment kèm nosniff. Không có control nào về dựng video bằng mã (tất định theo khung, đồng hồ giả). Không đề xuất thêm: chỉ một nhóm nhỏ dự án có video làm bằng mã, và bài học đã nằm ở stored mục 22 §9h và §9n; ví dụ SVG là một thư viện, đã nằm trong phạm vi của hai control trên.",
+      "xt_evidence": [],
+      "note": "Cân nhắc và không đề xuất: chuyên biệt hẹp và phần bảo mật đã có control phủ."
     }
   ]
 }
