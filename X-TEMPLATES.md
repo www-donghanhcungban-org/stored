@@ -387,7 +387,7 @@ Không đọc lại X-Templates trong phiên này (yêu cầu thêm repo bị t�
 
 ## 4q. Bàn giao mốc 2800 hồ sơ (24/11–14/12/2026)
 
-Phạm vi `stored`: `ed37692..a147236` (49 commit: đọc lại Claude-BugHunter, security-audit-skill, CPUI, stitch-skills; 9 repo Anthropic/Google/Vercel; mục 22 §9n; cụm SEO mục 28; hoangtien2k3 mục 34; X-Templates 3.37.0). Đã đối chiếu ID với `framework/` của bản X-Templates cài sẵn trong `.xtemplates` (v3.37.0), đọc nguyên văn các control ở bảng dưới; phiên này không đọc được HEAD của repo X-Templates, nên chưa đối chiếu với thay đổi sau 3.37.0. Các quan sát về repo bên thứ ba là đọc mã hoặc tài liệu, chưa chạy. Chưa gửi đề xuất sang X-Templates.
+Phạm vi `stored`: `ed37692..a147236` (49 commit: đọc lại Claude-BugHunter, security-audit-skill, CPUI, stitch-skills; 9 repo Anthropic/Google/Vercel; mục 22 §9n; cụm SEO mục 28; hoangtien2k3 mục 34; X-Templates 3.37.0). Đã đối chiếu ID với `framework/` của bản X-Templates cài sẵn trong `.xtemplates` (v3.37.0), đọc nguyên văn các control ở bảng dưới; bảng dưới đối chiếu theo bản cài này. Khi gửi đề xuất, các control của XT-H-164…167 đã được đọc lại nguyên văn ở commit X-Templates `ff07ef7` và không thấy khác biệt làm vô hiệu đề xuất. Các quan sát về repo bên thứ ba là đọc mã hoặc tài liệu, chưa chạy. **Đã gửi đề xuất (14/12/2026):** X-Templates PR nháp [#1240](https://github.com/www-donghanhcungban-org/X-Templates/pull/1240) (`research/2026-12-14-stored-delta-xt-h-164-167.md`, chỉ đề xuất, không đổi `framework/`); XT-H-168…170 không có đề xuất nên không nằm trong PR.
 
 | Handoff | Bài học và hồ sơ | Control đã đối chiếu | Cột và xử lý |
 |---|---|---|---|
@@ -554,7 +554,7 @@ XT-H-168 và XT-H-169 là deeper (đã có control; ca thực tế dùng làm v�
 
 ## 6. Cách duy trì
 
-- **Mốc 2800 (14/12/2026):** catalog 2.804 hồ sơ; XT-H-164…170 ở §4q, gợi ý và cách áp ở §5j. Đối chiếu bản X-Templates cài sẵn v3.37.0 (không đọc được HEAD repo X-Templates trong phiên): bốn mục shallower, hai deeper, một not_adding. Đã cập nhật `meta.suggest_milestone = 2800` (mốc 2750 gộp vào đợt này); bàn giao được lưu trong stored, chưa mở PR sang X-Templates.
+- **Mốc 2800 (14/12/2026):** catalog 2.804 hồ sơ; XT-H-164…170 ở §4q, gợi ý và cách áp ở §5j. Đối chiếu bản X-Templates cài sẵn v3.37.0, các control của bốn mục shallower đọc lại ở `ff07ef7` khi gửi: bốn mục shallower, hai deeper, một not_adding. Đã cập nhật `meta.suggest_milestone = 2800` (mốc 2750 gộp vào đợt này). **Đã gửi đề xuất (14/12/2026):** X-Templates PR nháp [#1240](https://github.com/www-donghanhcungban-org/X-Templates/pull/1240) cho XT-H-164…167.
 
 - **Bàn giao Astryx (24/11/2026):** XT-H-163 ở §4p, đối chiếu X-Templates `8201df2`, cột shallower. **Đã gửi đề xuất (24/11/2026):** X-Templates PR [#782](https://github.com/www-donghanhcungban-org/X-Templates/pull/782) (`research/2026-11-24-stored-delta-xt-h-163.md`, chỉ đề xuất, không đổi `framework/`).
 
