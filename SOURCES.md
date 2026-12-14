@@ -2235,3 +2235,10 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Ảnh banner README mới do người dùng gửi (30/11/2026: "85 skills · 16 commands · 681 H1 reports (608 cited) · 5 harnesses"); clone lại `elementalsouls/Claude-BugHunter` tại `08e7a233aef636d778555076f339270dd8f86928`, diff từ `35e7614` (158 commit); đọc CHANGELOG.md, `.claude-plugin/plugin.json`, `mcp/hackerone/server.py`, `skills/exploit-completion/SKILL.md`, `eval/BASELINE.md`, diff `scripts/install.sh`, `.github/workflows/`; đếm `skills/` (85, 58 `hunt-*`) và `commands/` (16).
 - Số sao: `assets/star-history-light.svg` (repo tự sinh từ GitHub API) tại commit `9269278` (31/10: 5.355), `8ac4242` (14/11: 5.787), `6a2153d` (25/11: 21.697), `08e7a23` (30/11: 28.845); shields.io 30/11 (29k★, 3k fork). Nguyên nhân tăng vọt chưa xác minh.
 - Không chạy mã upstream; mức kiểm là code-read.
+
+## Bổ sung 2026-12-14 (bài "14 repo cho agent làm UI động" → mục 22 §9n)
+
+- Bài đăng X của @maxinspo do người dùng gửi (14/12/2026); 14 URL bị ngắt dòng khi dán, ghép lại theo tên. GitHub search API 14/12/2026 cho cả 14 repo (★, license, archived, push).
+- Clone nông `--depth 1 --filter=blob:none` 7 repo chưa có hồ sơ, HEAD: `konvajs/konva` `b836e3c6a0cdda3995e67a6f8a3acf62213e270b`; `jonobr1/two.js` `47dc4f43974fc439a5f74bb800362a17bd5779e4`; `mattdesl/gifenc` `27db5b982dba701ca440b55ea36fad3999040973`; `jeremyckahn/shifty` `cfef1157a8f9278e7ca4d4e5723c53faad8ed31e`; `lume/lume` `6336e365f1c02af6316017bcd6d7f79bd2efe13b`; `CreateJS/TweenJS` `6df2b9ce7e68d3d824cc490b67cab2bc3204810a`; `franciscop/ola` `b269059c570405421acfcc55c84b3347cbeb0674`.
+- Đọc: README, LICENSE, package.json, workflow CI, mã chính từng repo (danh sách tệp ở `sources` của từng hồ sơ trong `data/projects.json`); `konva/REVIEW-TASKS.md`, `two.js/CLAUDE.md`, `two.js/FUZZING_PLAN.md`, `lume/.github/copilot-instructions.md`. TweenJS: `git ls-remote --heads` cho thấy nhánh `master`, `2.0`, `overhaul`, `1.0.0-DocUpdates`.
+- Không chạy mã của repo ngoài; mức kiểm là code-read. `lumeland/lume`, `@tweenjs/tween.js`, Fabric.js, gif.js chỉ nhắc tên, chưa kiểm.

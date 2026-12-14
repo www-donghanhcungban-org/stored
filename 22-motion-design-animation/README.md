@@ -730,6 +730,54 @@ Kết quả: 11 mục đã có hồ sơ, 7 mục thêm mới bên dưới, 2 m�
 - **Chuyển động và video:** GSAP cho timeline web, Remotion dựng video bằng React, Manim cho hoạt hoạ toán, Lottie cho animation vector nhẹ.
 - **Âm thanh và xuất bản:** Openverse tìm nhạc và hiệu ứng âm có giấy phép mở, librosa bắt beat để cắt cảnh theo nhạc, WhisperX làm phụ đề khớp từng từ, FFmpeg encode bản cuối.
 
+<a id="9n-14-repo-animation"></a>
+
+## 9n. Kiểm bài đăng "14 repo cho agent làm UI động" (bài người dùng gửi, đọc mã 14/12/2026)
+
+> Bài đăng trên X của @maxinspo ("Static UI is dead. Feed your agent these 14 repos") liệt kê 14 URL GitHub. Đoạn dán bị ngắt dòng giữa tên repo (ví dụ `flohoeller/aff` / `ectui`), nên ghép lại theo tên rồi đối chiếu từng repo bằng GitHub search API 14/12/2026: cả 14 repo đều tồn tại, không repo nào archived. 7 repo đã có hồ sơ trong kho, 7 repo mới được đọc bằng clone nông (`--depth 1 --filter=blob:none`, HEAD ghi ở SOURCES), không chạy mã.
+
+### 9n.1 Mười bốn mục và chỗ có trong kho
+
+| # | Repo | ★ (14/12/2026) | License | Trong kho |
+|---|---|---|---|---|
+| 1 | `flohoeller/affectui` | 1.383 | MIT | 06 §7za |
+| 2 | `motiondivision/motion` | 36.463 | MIT | 22 §2.6, hồ sơ Motion |
+| 3 | `juliangarnier/anime` | 75.772 | MIT | 22 hồ sơ anime.js |
+| 4 | `remotion-dev/skills` | 9.332 | (GitHub không ghi) | 22 §2.3, 19 §3h |
+| 5 | `airbnb/lottie-web` | 32.937 | MIT | 22 hồ sơ lottie-web |
+| 6 | `ManimCommunity/manim` | 44.063 | MIT | 22 hồ sơ Manim (Community) |
+| 7 | `motion-canvas/motion-canvas` | 20.996 | MIT | 22 hồ sơ Motion Canvas |
+| 8 | `konvajs/konva` | 15.168 | MIT | mới, §9n |
+| 9 | `jonobr1/two.js` | 8.890 | MIT | mới, §9n |
+| 10 | `mattdesl/gifenc` | 478 | MIT | mới, §9n |
+| 11 | `jeremyckahn/shifty` | 1.716 | MIT | mới, §9n |
+| 12 | `lume/lume` | 1.679 | MIT | mới, §9n |
+| 13 | `CreateJS/TweenJS` | 3.681 | MIT | mới, §9n |
+| 14 | `franciscop/ola` | 1.995 | MIT | mới, §9n |
+
+Số sao của 7 repo cũ chỉ là số đọc lại ngày 14/12 để so; hồ sơ gốc giữ nguyên ngày kiểm và mức kiểm của chúng (affectUI đọc 8/11 với 523★, 6 repo còn lại đọc 23/11).
+
+### 9n.2 Bảy repo mới
+
+| Repo | ★ (14/12/2026) | License | Làm gì | Điểm mạnh (đọc mã) | Cài | Điều kiện / rủi ro |
+|---|---|---|---|---|---|---|
+| [`konvajs/konva`](https://github.com/konvajs/konva) | 15168 | MIT | Framework canvas 2D theo scene graph (Stage › Layer › Group › Shape): mỗi hình có sự kiện, kéo thả, biến đổi, cache và xuất ảnh riêng; dùng cho trình chỉnh thiết kế, whiteboard, sơ đồ, annotation. | `Animation` và `Tween` dựng trên vòng khung hình (`frame.timeDiff`, `frameRate`); `Transformer` chọn/đổi kích thước hình; ba backend Node (`canvas`, `skia-canvas`, `napi`) để dựng ngoài trình duyệt; CI chạy ma trận `test:types`, `test:import`, `test:browser`, `test:node`; `REVIEW-TASKS.md` công khai lỗi đã biết và lỗi cố ý không sửa. | `npm install konva`; có `react-konva`, `vue-konva`, `svelte-konva`, `ng2-konva`. | GitHub gắn license `NOASSERTION` nhưng LICENSE thật là MIT (bản quyền kép: KineticJS 2011–2013 của Eric Rowell và Konva 2014 trở đi của Anton Lavrenov). README còn badge trỏ tới workflow `test-browser.yml` và `test-node.yml` không tồn tại (repo chỉ có `test.yml`, `release.yml`). Cùng nhóm bảo trì bán Polotno (SDK trình chỉnh thiết kế thương mại). |
+| [`jonobr1/two.js`](https://github.com/jonobr1/two.js) | 8890 | MIT | API vẽ 2D không phụ thuộc renderer: cùng một đoạn mã dựng hình ra SVG, Canvas2D hoặc WebGL; có scene graph (Group, Path, Shape), gradient, texture, sprite và nạp SVG. | `two.load()` nạp SVG qua tài liệu tách rời đã lọc (bỏ nội dung chủ động, stylesheet, tham chiếu ngoài), còn `two.interpret()` không lọc và chỉ dành cho DOM tin cậy; CI có fuzzing trình duyệt chạy mỗi ngày (fast-check + Playwright), test trên Chromium/WebKit/Firefox, CodeQL, OpenSSF Scorecard; có `CLAUDE.md` mô tả kiến trúc cho agent và workflow `copilot-setup-steps.yml`. | `npm install two.js` hoặc nạp `two.min.js`. | Không có thư viện tween riêng: chuyển động đi qua sự kiện `update` do bạn tự viết. Số phiên bản 0.8.x nên API còn có thể đổi. Nạp SVG của người khác phải dùng `load()`, không dùng `interpret()`. |
+| [`mattdesl/gifenc`](https://github.com/mattdesl/gifenc) | 478 | MIT | Bộ mã hoá GIF thuần JavaScript, nhanh và nhẹ: lượng tử hoá màu (`quantize`), ánh xạ bảng màu (`applyPalette`) và ghi từng khung (`GIFEncoder`); chạy trên trình duyệt và Node. | Hỗ trợ ảnh động, trong suốt, bảng màu riêng từng khung; chia việc cho nhiều web worker; bộ lượng tử hoá là bản port của PnnQuant.js; README tự đo 150 khung 1024×1024 mất khoảng 2,1 giây (số của tác giả); chỉ khoảng 1.170 dòng nguồn nên đọc hết được. | `npm install gifenc` hoặc nạp `https://unpkg.com/gifenc`. | Tự gắn nhãn thực nghiệm (stability badge `experimental`), không có `.github` nên không có CI, các tệp trong `test/` là ví dụ và benchmark chứ không có câu lệnh khẳng định. Commit cuối 19/9/2024. `src/pnnquant2.js` mang dòng bản quyền Mark Tyler, Dmitry Groshev và Miller Cy Chan trong khi LICENSE.md chỉ ghi Matt DesLauriers: nhúng vào sản phẩm thì giữ cả hai thông báo (license của PnnQuant.js gốc chưa đọc, chưa xác minh). Chưa có dithering, interlacing. |
+| [`jeremyckahn/shifty`](https://github.com/jeremyckahn/shifty) | 1716 | MIT | Engine tween TypeScript tối thiểu: `tween()` và `Tweenable` điều khiển phát/dừng từng tween, hook vòng đời, hỗ trợ `Promise`, nội suy cả chuỗi (màu, đơn vị), `Scene` gom nhiều tween. | Bộ easing chuẩn kèm `setBezierFunction`; lịch cập nhật dùng `requestAnimationFrame` và rơi về `setTimeout`, có `Tweenable.setScheduleFunction` để thay (chạy được ngoài trình duyệt); CI chạy lint, Jest kèm coverage, `tsc`, build, rồi `smoke-test-package.js` đóng gói như `npm publish`, cài vào dự án tạm và nạp qua mọi entry point, vì Jest chỉ kiểm `src`. | `npm install --save shifty` | README ghi hỗ trợ Node 10 trở lên trong khi CI chạy Node 22. Tự nhận là lớp thấp để công cụ cấp cao bọc lại, không có timeline nhiều lớp như GSAP. Vòng cập nhật dùng đồng hồ thật nên không tự cho kết quả tất định theo từng khung video. |
+| [`lume/lume`](https://github.com/lume/lume) | 1679 | MIT | Bộ phần tử HTML (web component) dựng cảnh 2D/3D tương tác bằng CSS3D, WebGL hoặc cả hai, ví dụ `<lume-box size="1 2 3">`; monorepo gồm `@lume/element`, `element-behaviors`, `autolayout`, `three-projected-material`. | Dựng cảnh bằng thẻ HTML nên agent sinh và sửa được bằng văn bản; có `Motor` (vòng lặp) và `PropertyAnimator` trong `src/core`; hành vi gắn lên phần tử bằng `element-behaviors`; CI chạy 3 hệ điều hành (kiểm format, build, test, kiểm cây git sạch); có `.github/copilot-instructions.md`. | `npm install lume` | Bản `0.3.0-alpha.46` (alpha). Commit cuối nhánh `main` là 13/10/2025 dù GitHub báo push 12/12/2026 (do các nhánh khác). CI cần submodule đệ quy và secret `ACCESS_TOKEN`, nên fork khó chạy lại CI. Tên dễ nhầm với `lumeland/lume` (trình tạo site tĩnh khác, không kiểm trong đợt này). `glas` (engine WebGL AssemblyScript) ghi là đang làm dở. |
+| [`CreateJS/TweenJS`](https://github.com/CreateJS/TweenJS) | 3681 | MIT | Thư viện tween JavaScript của bộ CreateJS: `Tween.get(target).to(...).wait(...).call(...)` nối chuỗi, `Timeline`, plugin CSS; tween thuộc tính số của đối tượng và thuộc tính CSS. | Tách bước (`to`, `wait`, có thời lượng, tất định: đặt vị trí bất kỳ luôn ra cùng thuộc tính) khỏi hành động (`call`, `set`, `play`, `pause`, chạy đúng thứ tự nhưng không đúng thời điểm); `useTicks` dùng số tick thay mili giây nên phát lại theo khung được; không phụ thuộc EaselJS. | `npm install tweenjs` (tên gói `tweenjs`) hoặc dùng `lib/tweenjs.min.js`. | Ít bảo trì: nhánh mặc định `master` có commit cuối 27/3/2021; các nhánh `2.0` và `overhaul` còn đó (GitHub báo push 18/12/2023 nhưng chưa xác minh nhánh nào). Chưa có TypeScript types trong gói đã đọc (`package.json` không có `types`). Không nhầm với `@tweenjs/tween.js` (thư viện khác, chưa có hồ sơ trong kho). |
+| [`franciscop/ola`](https://github.com/franciscop/ola) | 1995 | MIT | Thư viện nội suy số theo thời gian thực chỉ 113 dòng: tạo `Ola({x: 0, y: 0})`, gán giá trị mới bằng `.set(...)` hoặc `pos.x = 100`, rồi đọc `pos.x` bất cứ lúc nào để lấy giá trị đang chuyển dần. | Dùng đa thức bậc ba (Hermite) theo vị trí và vận tốc hiện tại, nên đổi đích giữa chừng thì chuyển động vẫn liên tục thay vì giật về điểm đầu như tween có easing cố định; không có vòng lặp nội bộ (đọc là tính, nên gọi từ bất kỳ vòng vẽ nào); nhận số, đối tượng hoặc mảng; CI chạy oxlint và vitest, thêm lịch cron mỗi năm. | `npm install ola` hoặc `https://cdn.jsdelivr.net/npm/ola`. | Đọc đồng hồ bằng `new Date()` ở cả `set` lẫn hàm tạo, chỉ `get(name, now)` nhận thời gian truyền vào, nên không dựng video theo khung tất định (như Remotion) mà không bọc lại đồng hồ; `get` ném lỗi `Cannot read in the past` khi đồng hồ lùi. Mặc định 300 ms cho mọi giá trị; `set(..., 0)` giữ thời lượng cũ chứ không phải tức thì. |
+
+### 9n.3 Bài đăng nói gì và kho thấy gì
+
+- **"Feed your agent" chưa đúng nghĩa đen.** Trong 7 repo mới, chỉ Two.js (`CLAUDE.md`) và Lume (`.github/copilot-instructions.md`) có tệp hướng dẫn cho agent; Konva, gifenc, Shifty, TweenJS, Ola chỉ là thư viện cho người đọc README. Phía 7 repo cũ, chỉ `remotion-dev/skills` (skill) và affectUI (MCP, registry shadcn, `llms.txt`) đóng gói cho agent. Muốn agent dùng đúng, phải dựa vào tài liệu và kiểu TypeScript của thư viện chứ không phải gói skill có sẵn.
+- **Danh sách trộn nhiều vai chứ không phải một bộ.** Nội suy/tween: anime, Motion, Shifty, TweenJS, Ola. Dựng hình 2D: Konva, Two.js. Cảnh 3D bằng HTML: Lume. Phát lại hoạt ảnh thiết kế: lottie-web. Video bằng mã: Manim, Motion Canvas (Remotion qua skills). Xuất GIF: gifenc. UI cho việc agent làm: affectUI. Chọn theo vai, đừng nạp cả 14 vào một ngữ cảnh.
+- **Tất định theo khung quyết định có dùng được cho video hay không.** TweenJS tách bước tất định (đặt vị trí bất kỳ luôn ra cùng kết quả) khỏi hành động, và có `useTicks`; Shifty cho thay hàm lập lịch; Ola đọc đồng hồ thật nên cần bọc lại. Cách kiểm: dựng hai lần cùng đầu vào, so khung hình (xem 9h).
+- **Điểm bảo mật đáng nhớ khi agent sinh SVG:** Two.js tách `load()` (lọc) khỏi `interpret()` (không lọc); chỉ dùng `interpret()` cho DOM mình tạo.
+- **Độ tươi:** Konva, Two.js, Shifty, Ola có commit trong 7 tuần gần nhất; Lume `main` đứng từ 10/2025 (alpha); gifenc đứng từ 9/2024; TweenJS `master` đứng từ 3/2021. Chọn gifenc/TweenJS thì chấp nhận tự bảo trì hoặc fork.
+- **Thay thế cùng loại trong kho:** GSAP (19 §3h), PixiJS, p5.js, three.js, react-three-fiber (mục 22). `@tweenjs/tween.js`, Fabric.js, gif.js chưa có hồ sơ, chưa kiểm.
+
 <a id="anhkysuai-2026-11-23"></a>
 
 ## Đánh giá từ kho Anh Kỹ Sư AI — 23/11/2026

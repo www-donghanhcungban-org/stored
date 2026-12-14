@@ -1,6 +1,6 @@
 {
   "meta": {
-    "snapshot_date": "2026-11-30",
+    "snapshot_date": "2026-12-14",
     "note": "Ngày snapshot là ngày tập hợp catalog, không phải ngày kiểm mọi hồ sơ. last_verified_at/verified_ref/verification_level/sources chỉ cập nhật cho phạm vi thực sự đã đọc. stars là snapshot có ngày/nguồn trong từng hồ sơ và không đại diện chất lượng. Đợt Anh Kỹ Sư AI 2026-11-23 bao phủ 1.295 link, thêm 691 hồ sơ, đối chiếu 4 repo đổi tên; 600 repo đã có giữ phạm vi cũ. Xem METHOD.md, SOURCES.md và data/collections/anhkysuai-kho.json. Ngày 2026-11-24 loại bốn hồ sơ chưa đọc lại được khỏi catalog; xem ghi chú đầu các chuyên mục 02, 12, 23.",
     "categories": [
       "coding-agent",
@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2796,
+    "count": 2803,
     "schema_version": 2
   },
   "projects": [
@@ -63385,6 +63385,179 @@
         "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/docs/plans-and-setup.md"
       ],
       "verified_ref": "ea61fdab6104d2d57c392c79e100fb7ae59dee22"
+    },
+    {
+      "name": "Konva",
+      "repo": "konvajs/konva",
+      "category": "animation-library",
+      "license": "MIT",
+      "stars": 15168,
+      "open_source": true,
+      "notes": "Canvas 2D scene graph cho trình chỉnh thiết kế/whiteboard/sơ đồ; Animation + Tween, Transformer, backend Node (canvas, skia-canvas, napi); v10.14.0; LICENSE là MIT dù GitHub ghi NOASSERTION (bản quyền kép KineticJS); badge README trỏ workflow không có; REVIEW-TASKS.md liệt kê lỗi đã biết; ★ 14/12/2026: 15.168 (GitHub search API). code-read; đọc README, LICENSE, package.json, CHANGELOG, REVIEW-TASKS.md, Animation.ts, skia-backend.ts, test.yml, chưa chạy upstream. Kiểm 2026-12-14; commit b836e3c6a0cdda3995e67a6f8a3acf62213e270b.",
+      "section": "22",
+      "id": "konva",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#9n-14-repo-animation",
+      "last_verified_at": "2026-12-14",
+      "verified_ref": "b836e3c6a0cdda3995e67a6f8a3acf62213e270b",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/konvajs/konva/blob/b836e3c6a0cdda3995e67a6f8a3acf62213e270b/README.md",
+        "https://github.com/konvajs/konva/blob/b836e3c6a0cdda3995e67a6f8a3acf62213e270b/LICENSE",
+        "https://github.com/konvajs/konva/blob/b836e3c6a0cdda3995e67a6f8a3acf62213e270b/package.json",
+        "https://github.com/konvajs/konva/blob/b836e3c6a0cdda3995e67a6f8a3acf62213e270b/CHANGELOG.md",
+        "https://github.com/konvajs/konva/blob/b836e3c6a0cdda3995e67a6f8a3acf62213e270b/REVIEW-TASKS.md",
+        "https://github.com/konvajs/konva/blob/b836e3c6a0cdda3995e67a6f8a3acf62213e270b/src/Animation.ts",
+        "https://github.com/konvajs/konva/blob/b836e3c6a0cdda3995e67a6f8a3acf62213e270b/src/skia-backend.ts",
+        "https://github.com/konvajs/konva/blob/b836e3c6a0cdda3995e67a6f8a3acf62213e270b/.github/workflows/test.yml"
+      ]
+    },
+    {
+      "name": "Two.js",
+      "repo": "jonobr1/two.js",
+      "category": "animation-library",
+      "license": "MIT",
+      "stars": 8890,
+      "open_source": true,
+      "notes": "API vẽ 2D độc lập renderer (SVG/Canvas2D/WebGL), scene graph, nạp SVG qua bộ lọc (load) tách khỏi interpret không lọc; CI fuzzing hằng ngày + test 3 trình duyệt + CodeQL + Scorecard; có CLAUDE.md và copilot-setup-steps; v0.8.26; ★ 14/12/2026: 8.890 (GitHub search API). code-read; đọc README, LICENSE, package.json, CLAUDE.md, FUZZING_PLAN.md, SECURITY.md, fuzz.yml, browser-tests.yml, copilot-setup-steps.yml, chú thích load/interpret trong src/two.js, chưa chạy upstream. Kiểm 2026-12-14; commit 47dc4f43974fc439a5f74bb800362a17bd5779e4.",
+      "section": "22",
+      "id": "two-js",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#9n-14-repo-animation",
+      "last_verified_at": "2026-12-14",
+      "verified_ref": "47dc4f43974fc439a5f74bb800362a17bd5779e4",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/jonobr1/two.js/blob/47dc4f43974fc439a5f74bb800362a17bd5779e4/README.md",
+        "https://github.com/jonobr1/two.js/blob/47dc4f43974fc439a5f74bb800362a17bd5779e4/LICENSE",
+        "https://github.com/jonobr1/two.js/blob/47dc4f43974fc439a5f74bb800362a17bd5779e4/package.json",
+        "https://github.com/jonobr1/two.js/blob/47dc4f43974fc439a5f74bb800362a17bd5779e4/CLAUDE.md",
+        "https://github.com/jonobr1/two.js/blob/47dc4f43974fc439a5f74bb800362a17bd5779e4/FUZZING_PLAN.md",
+        "https://github.com/jonobr1/two.js/blob/47dc4f43974fc439a5f74bb800362a17bd5779e4/SECURITY.md",
+        "https://github.com/jonobr1/two.js/blob/47dc4f43974fc439a5f74bb800362a17bd5779e4/.github/workflows/fuzz.yml",
+        "https://github.com/jonobr1/two.js/blob/47dc4f43974fc439a5f74bb800362a17bd5779e4/.github/workflows/browser-tests.yml",
+        "https://github.com/jonobr1/two.js/blob/47dc4f43974fc439a5f74bb800362a17bd5779e4/.github/workflows/copilot-setup-steps.yml"
+      ]
+    },
+    {
+      "name": "gifenc",
+      "repo": "mattdesl/gifenc",
+      "category": "animation-library",
+      "license": "MIT",
+      "stars": 478,
+      "open_source": true,
+      "notes": "Bộ mã hoá GIF thuần JS (quantize + applyPalette + GIFEncoder, worker); v1.0.3; không CI, test chỉ là ví dụ/benchmark, tự nhận experimental; pnnquant2.js mang bản quyền bên thứ ba ngoài LICENSE.md; commit cuối 2024-09-19; ★ 14/12/2026: 478 (GitHub search API). code-read; đọc README, LICENSE.md, package.json, src/index.js, src/pnnquant2.js, test/encode_node.js, chưa chạy upstream. Kiểm 2026-12-14; commit 27db5b982dba701ca440b55ea36fad3999040973.",
+      "section": "22",
+      "id": "gifenc",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#9n-14-repo-animation",
+      "last_verified_at": "2026-12-14",
+      "verified_ref": "27db5b982dba701ca440b55ea36fad3999040973",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/mattdesl/gifenc/blob/27db5b982dba701ca440b55ea36fad3999040973/README.md",
+        "https://github.com/mattdesl/gifenc/blob/27db5b982dba701ca440b55ea36fad3999040973/LICENSE.md",
+        "https://github.com/mattdesl/gifenc/blob/27db5b982dba701ca440b55ea36fad3999040973/package.json",
+        "https://github.com/mattdesl/gifenc/blob/27db5b982dba701ca440b55ea36fad3999040973/src/index.js",
+        "https://github.com/mattdesl/gifenc/blob/27db5b982dba701ca440b55ea36fad3999040973/src/pnnquant2.js",
+        "https://github.com/mattdesl/gifenc/blob/27db5b982dba701ca440b55ea36fad3999040973/test/encode_node.js"
+      ]
+    },
+    {
+      "name": "Shifty",
+      "repo": "jeremyckahn/shifty",
+      "category": "animation-library",
+      "license": "MIT",
+      "stars": 1716,
+      "open_source": true,
+      "notes": "Engine tween TypeScript nhỏ: tween(), Tweenable (play/pause, hook, Promise), Scene, nội suy chuỗi, setScheduleFunction; v3.0.9; CI lint+Jest+tsc+smoke test gói đóng như npm publish; README ghi Node 10+ trong khi CI chạy Node 22; ★ 14/12/2026: 1.716 (GitHub search API). code-read; đọc README, LICENSE-MIT, package.json, src/index.ts, src/tweenable.ts, smoke-test-package.js, ci.yml, chưa chạy upstream. Kiểm 2026-12-14; commit cfef1157a8f9278e7ca4d4e5723c53faad8ed31e.",
+      "section": "22",
+      "id": "shifty",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#9n-14-repo-animation",
+      "last_verified_at": "2026-12-14",
+      "verified_ref": "cfef1157a8f9278e7ca4d4e5723c53faad8ed31e",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/jeremyckahn/shifty/blob/cfef1157a8f9278e7ca4d4e5723c53faad8ed31e/README.md",
+        "https://github.com/jeremyckahn/shifty/blob/cfef1157a8f9278e7ca4d4e5723c53faad8ed31e/LICENSE-MIT",
+        "https://github.com/jeremyckahn/shifty/blob/cfef1157a8f9278e7ca4d4e5723c53faad8ed31e/package.json",
+        "https://github.com/jeremyckahn/shifty/blob/cfef1157a8f9278e7ca4d4e5723c53faad8ed31e/src/index.ts",
+        "https://github.com/jeremyckahn/shifty/blob/cfef1157a8f9278e7ca4d4e5723c53faad8ed31e/src/tweenable.ts",
+        "https://github.com/jeremyckahn/shifty/blob/cfef1157a8f9278e7ca4d4e5723c53faad8ed31e/scripts/smoke-test-package.js",
+        "https://github.com/jeremyckahn/shifty/blob/cfef1157a8f9278e7ca4d4e5723c53faad8ed31e/.github/workflows/ci.yml"
+      ]
+    },
+    {
+      "name": "Lume (3D HTML)",
+      "repo": "lume/lume",
+      "category": "animation-library",
+      "license": "MIT",
+      "stars": 1679,
+      "open_source": true,
+      "notes": "Phần tử HTML cho cảnh 2D/3D (CSS3D + WebGL), Motor/PropertyAnimator, element-behaviors; v0.3.0-alpha.46; main không đổi từ 2025-10-13; CI 3 OS cần submodule + ACCESS_TOKEN; có copilot-instructions.md; tên dễ nhầm lumeland/lume; ★ 14/12/2026: 1.679 (GitHub search API). code-read; đọc README, LICENSE, package.json, .gitmodules, tests.yml, copilot-instructions.md, Motor.ts, chưa chạy upstream. Kiểm 2026-12-14; commit 6336e365f1c02af6316017bcd6d7f79bd2efe13b.",
+      "section": "22",
+      "id": "lume-lume",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#9n-14-repo-animation",
+      "last_verified_at": "2026-12-14",
+      "verified_ref": "6336e365f1c02af6316017bcd6d7f79bd2efe13b",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/lume/lume/blob/6336e365f1c02af6316017bcd6d7f79bd2efe13b/README.md",
+        "https://github.com/lume/lume/blob/6336e365f1c02af6316017bcd6d7f79bd2efe13b/LICENSE",
+        "https://github.com/lume/lume/blob/6336e365f1c02af6316017bcd6d7f79bd2efe13b/package.json",
+        "https://github.com/lume/lume/blob/6336e365f1c02af6316017bcd6d7f79bd2efe13b/.gitmodules",
+        "https://github.com/lume/lume/blob/6336e365f1c02af6316017bcd6d7f79bd2efe13b/.github/workflows/tests.yml",
+        "https://github.com/lume/lume/blob/6336e365f1c02af6316017bcd6d7f79bd2efe13b/.github/copilot-instructions.md",
+        "https://github.com/lume/lume/blob/6336e365f1c02af6316017bcd6d7f79bd2efe13b/src/core/Motor.ts"
+      ]
+    },
+    {
+      "name": "TweenJS",
+      "repo": "CreateJS/TweenJS",
+      "category": "animation-library",
+      "license": "MIT",
+      "stars": 3681,
+      "open_source": true,
+      "notes": "Tween JS nối chuỗi (to/wait/call/set), Timeline, plugin CSS; bước tất định, hành động không; useTicks; v1.0.2; nhánh master commit cuối 2021-03-27 (nhánh 2.0/overhaul còn); không types; ★ 14/12/2026: 3.681 (GitHub search API). code-read; đọc README, LICENSE.txt, package.json, VERSIONS.txt, cấu trúc src/tweenjs, chưa chạy upstream. Kiểm 2026-12-14; commit 6df2b9ce7e68d3d824cc490b67cab2bc3204810a.",
+      "section": "22",
+      "id": "tweenjs",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#9n-14-repo-animation",
+      "last_verified_at": "2026-12-14",
+      "verified_ref": "6df2b9ce7e68d3d824cc490b67cab2bc3204810a",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/CreateJS/TweenJS/blob/6df2b9ce7e68d3d824cc490b67cab2bc3204810a/README.md",
+        "https://github.com/CreateJS/TweenJS/blob/6df2b9ce7e68d3d824cc490b67cab2bc3204810a/LICENSE.txt",
+        "https://github.com/CreateJS/TweenJS/blob/6df2b9ce7e68d3d824cc490b67cab2bc3204810a/package.json",
+        "https://github.com/CreateJS/TweenJS/blob/6df2b9ce7e68d3d824cc490b67cab2bc3204810a/VERSIONS.txt",
+        "https://github.com/CreateJS/TweenJS/blob/6df2b9ce7e68d3d824cc490b67cab2bc3204810a/src/tweenjs/Tween.js"
+      ]
+    },
+    {
+      "name": "Ola",
+      "repo": "franciscop/ola",
+      "category": "animation-library",
+      "license": "MIT",
+      "stars": 1995,
+      "open_source": true,
+      "notes": "Nội suy số theo thời gian thực 113 dòng; Hermite bậc ba giữ vận tốc khi đổi đích; không vòng lặp nội bộ; v1.2.2; đồng hồ new Date() nên không tất định theo khung video; ★ 14/12/2026: 1.995 (GitHub search API). code-read; đọc readme.md, LICENSE, package.json, ola.js, tests.yml, chưa chạy upstream. Kiểm 2026-12-14; commit b269059c570405421acfcc55c84b3347cbeb0674.",
+      "section": "22",
+      "id": "ola",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#9n-14-repo-animation",
+      "last_verified_at": "2026-12-14",
+      "verified_ref": "b269059c570405421acfcc55c84b3347cbeb0674",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/franciscop/ola/blob/b269059c570405421acfcc55c84b3347cbeb0674/readme.md",
+        "https://github.com/franciscop/ola/blob/b269059c570405421acfcc55c84b3347cbeb0674/LICENSE",
+        "https://github.com/franciscop/ola/blob/b269059c570405421acfcc55c84b3347cbeb0674/package.json",
+        "https://github.com/franciscop/ola/blob/b269059c570405421acfcc55c84b3347cbeb0674/ola.js",
+        "https://github.com/franciscop/ola/blob/b269059c570405421acfcc55c84b3347cbeb0674/.github/workflows/tests.yml"
+      ]
     }
   ]
 }
