@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2803,
+    "count": 2804,
     "schema_version": 2
   },
   "projects": [
@@ -12694,17 +12694,18 @@
       "license": "Apache-2.0",
       "stars": 12150,
       "open_source": true,
-      "notes": "16 skill/3 plugin cho Google Stitch MCP (Codex, Claude Code, Cursor); 'validation' là kiểm AST 2 luật; cần Stitch API key, dữ liệu lên Google; 'không phải sản phẩm Google hỗ trợ chính thức'; đứng từ 17/8/2026; ★ 31/10/2026 (GitHub API), mục 06 §7p. Xác nhận 16 SKILL.md trong 3 plugin (stitch-design/build/utilities), README ghi \"not an officially supported Google product\"; đính chính: không còn đứng từ 17/8/2026, commit mới nhất 20/11/2026; CI validate-skills chạy test helper script bằng Node 24. docs-read; đọc README.md, LICENSE, .github/workflows/validate-skills.yml, chưa chạy upstream. Kiểm 2026-11-23; commit 62fdcd679747aca0792e5dd6591b10ddfad56825.; ★ 2026-11-23: 12.150 (GitHub search API)",
+      "notes": "16 skill/3 plugin cho Google Stitch MCP (Codex, Claude Code, Cursor); 'validation' là kiểm AST 2 luật; cần Stitch API key, dữ liệu lên Google; 'không phải sản phẩm Google hỗ trợ chính thức'; đứng từ 17/8/2026; ★ 31/10/2026 (GitHub API), mục 06 §7p. Xác nhận 16 SKILL.md trong 3 plugin (stitch-design/build/utilities), README ghi \"not an officially supported Google product\"; đính chính: không còn đứng từ 17/8/2026, commit mới nhất 20/11/2026; CI validate-skills chạy test helper script bằng Node 24. docs-read; đọc README.md, LICENSE, .github/workflows/validate-skills.yml, chưa chạy upstream. Kiểm 2026-11-23; commit 62fdcd679747aca0792e5dd6591b10ddfad56825.; ★ 2026-11-23: 12.150 (GitHub search API). Đọc lại 2026-12-03 ở commit 347cd50 (2026-12-01): README thêm hướng dẫn MCP cho 6 agent, cài bằng npx skills/npx plugins, skill mới taste-design và react-vite-dashboard, CI có 9 tệp test .mjs; chưa đọc lại số sao.",
       "section": "06",
       "id": "stitch-skills-google-labs",
       "profile_path": "06-ui-ux-design/README.md",
       "verification_level": "docs-read",
-      "last_verified_at": "2026-11-23",
-      "verified_ref": "62fdcd679747aca0792e5dd6591b10ddfad56825",
+      "last_verified_at": "2026-12-03",
+      "verified_ref": "347cd50212b2a293fadb84f106f5f5b79fabf4d8",
       "sources": [
-        "https://github.com/google-labs-code/stitch-skills/blob/62fdcd679747aca0792e5dd6591b10ddfad56825/README.md",
-        "https://github.com/google-labs-code/stitch-skills/blob/62fdcd679747aca0792e5dd6591b10ddfad56825/LICENSE",
-        "https://github.com/google-labs-code/stitch-skills/blob/62fdcd679747aca0792e5dd6591b10ddfad56825/.github/workflows/validate-skills.yml"
+        "https://github.com/google-labs-code/stitch-skills/blob/347cd50212b2a293fadb84f106f5f5b79fabf4d8/README.md",
+        "https://github.com/google-labs-code/stitch-skills/blob/347cd50212b2a293fadb84f106f5f5b79fabf4d8/LICENSE",
+        "https://github.com/google-labs-code/stitch-skills/blob/347cd50212b2a293fadb84f106f5f5b79fabf4d8/SECURITY.md",
+        "https://github.com/google-labs-code/stitch-skills/blob/347cd50212b2a293fadb84f106f5f5b79fabf4d8/.github/workflows/validate-skills.yml"
       ],
       "profile_anchor": "06-ui-ux-design/README.md#ch-stitch-skills-google-labs"
     },
@@ -63558,6 +63559,35 @@
         "https://github.com/franciscop/ola/blob/b269059c570405421acfcc55c84b3347cbeb0674/ola.js",
         "https://github.com/franciscop/ola/blob/b269059c570405421acfcc55c84b3347cbeb0674/.github/workflows/tests.yml"
       ]
+    },
+    {
+      "id": "deeix-ai-cpui",
+      "name": "CPUI",
+      "repo": "DEEIX-AI/cpui",
+      "category": "ui-library",
+      "license": "Apache-2.0; không cấp quyền dùng tên và logo CPUI",
+      "stars": 1094,
+      "open_source": true,
+      "notes": "Framework UI immediate-mode Rust vẽ hoàn toàn bằng CPU, hơn 40 widget; macOS, Windows, Linux đã kiểm, iOS và Android thử nghiệm. HEAD 1433f45 không biên dịch được (E0425 ở paint.rs:154, sau hai PR merge cách nhau 25 giây); bản e35da82 build được. Tự chạy cpui-bench ở e35da82 (Xeon 2,1 GHz, VM, một lần): 4/14 phép đo trong ngân sách của tác giả, khung đầy 800×600 p95 0,732 ms (tác giả 0,098 trên M4 Pro), khung rảnh 0,015 ms; hello 7,5 MB (tác giả ghi 2,0). Bảng so với iced, Slint, egui, GPUI do tác giả viết, chưa xác minh. Rất mới (tạo 2026-11-28, 0.1.3, API chưa ổn định); unsafe tập trung ở lớp nền tảng và renderer. code-read kèm chạy bench một phần, chưa chạy cargo test. Kiểm 2026-12-05; commit 1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9.",
+      "section": "06",
+      "profile_path": "06-ui-ux-design/README.md",
+      "profile_anchor": "06-ui-ux-design/README.md#ub-deeix-ai-cpui",
+      "last_verified_at": "2026-12-05",
+      "verified_ref": "1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/README.md",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/LICENSE",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/NOTICE",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/Cargo.toml",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/docs/performance.md",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/docs/roadmap.md",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/.github/SECURITY.md",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/.github/workflows/ci.yml",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/.github/workflows/publish.yml",
+        "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/CHANGELOG.md"
+      ],
+      "subcategory": "tui-native-gui"
     }
   ]
 }

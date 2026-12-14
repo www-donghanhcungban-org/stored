@@ -2242,3 +2242,9 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Clone nông `--depth 1 --filter=blob:none` 7 repo chưa có hồ sơ, HEAD: `konvajs/konva` `b836e3c6a0cdda3995e67a6f8a3acf62213e270b`; `jonobr1/two.js` `47dc4f43974fc439a5f74bb800362a17bd5779e4`; `mattdesl/gifenc` `27db5b982dba701ca440b55ea36fad3999040973`; `jeremyckahn/shifty` `cfef1157a8f9278e7ca4d4e5723c53faad8ed31e`; `lume/lume` `6336e365f1c02af6316017bcd6d7f79bd2efe13b`; `CreateJS/TweenJS` `6df2b9ce7e68d3d824cc490b67cab2bc3204810a`; `franciscop/ola` `b269059c570405421acfcc55c84b3347cbeb0674`.
 - Đọc: README, LICENSE, package.json, workflow CI, mã chính từng repo (danh sách tệp ở `sources` của từng hồ sơ trong `data/projects.json`); `konva/REVIEW-TASKS.md`, `two.js/CLAUDE.md`, `two.js/FUZZING_PLAN.md`, `lume/.github/copilot-instructions.md`. TweenJS: `git ls-remote --heads` cho thấy nhánh `master`, `2.0`, `overhaul`, `1.0.0-DocUpdates`.
 - Không chạy mã của repo ngoài; mức kiểm là code-read. `lumeland/lume`, `@tweenjs/tween.js`, Fabric.js, gif.js chỉ nhắc tên, chưa kiểm.
+
+## Bổ sung 2026-12-05 (CPUI → mục 06)
+
+- Link người dùng gửi (05/12/2026): `github.com/DEEIX-AI/cpui`; clone nông 50 commit tại `1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9`; đọc README.md, LICENSE, NOTICE, Cargo.toml, `docs/performance.md`, `docs/roadmap.md`, `.github/SECURITY.md`, `ci.yml`, `publish.yml`, đoạn đầu CHANGELOG.md; đếm `unsafe` (33 tệp), `#[test]` (856) và tác giả (8) bằng grep/git.
+- Số liệu 05/12/2026: GitHub search API (1.094 ★, 57 fork, 12 issue mở, tạo 2026-11-28) và crates.io API (cpui 0.1.3, 4 phiên bản, khoảng 1.037 lượt tải).
+- Build release và chạy `cpui-bench` tại `e35da82692c84a7a6b602b56307607c16d24fc48` (Xeon 2,1 GHz, 4 nhân, VM, rustc 1.97.0, một lần chạy); `1433f45` không biên dịch được (E0425, `crates/cpui/src/paint.rs:154`). Không chạy `cargo test`, không đo bộ nhớ cửa sổ.
