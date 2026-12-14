@@ -13,14 +13,15 @@
     "count": 170,
     "current_batch": {
       "stored_base": "ed37692..a147236 (24/11–14/12/2026)",
-      "xt_commit": "v3.37.0 (bản cài trong .xtemplates; không đọc được HEAD repo X-Templates trong phiên)",
+      "xt_commit": "v3.37.0 (bản cài trong .xtemplates); ff07ef7 (đọc lại control của XT-H-164…167 khi gửi đề xuất)",
       "ids": [
         "XT-H-164",
         "XT-H-170"
       ],
-      "status": "documented-in-stored",
+      "status": "proposal-pr-open",
       "catalog_count": 2804,
-      "suggest_milestone": 2800
+      "suggest_milestone": 2800,
+      "proposal_pr": "https://github.com/www-donghanhcungban-org/X-Templates/pull/1240"
     },
     "previous_batches": [
       {
