@@ -2235,3 +2235,9 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Ảnh banner README mới do người dùng gửi (30/11/2026: "85 skills · 16 commands · 681 H1 reports (608 cited) · 5 harnesses"); clone lại `elementalsouls/Claude-BugHunter` tại `08e7a233aef636d778555076f339270dd8f86928`, diff từ `35e7614` (158 commit); đọc CHANGELOG.md, `.claude-plugin/plugin.json`, `mcp/hackerone/server.py`, `skills/exploit-completion/SKILL.md`, `eval/BASELINE.md`, diff `scripts/install.sh`, `.github/workflows/`; đếm `skills/` (85, 58 `hunt-*`) và `commands/` (16).
 - Số sao: `assets/star-history-light.svg` (repo tự sinh từ GitHub API) tại commit `9269278` (31/10: 5.355), `8ac4242` (14/11: 5.787), `6a2153d` (25/11: 21.697), `08e7a23` (30/11: 28.845); shields.io 30/11 (29k★, 3k fork). Nguyên nhân tăng vọt chưa xác minh.
 - Không chạy mã upstream; mức kiểm là code-read.
+
+## Bổ sung 2026-12-05 (CPUI → mục 06)
+
+- Link người dùng gửi (05/12/2026): `github.com/DEEIX-AI/cpui`; clone nông 50 commit tại `1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9`; đọc README.md, LICENSE, NOTICE, Cargo.toml, `docs/performance.md`, `docs/roadmap.md`, `.github/SECURITY.md`, `ci.yml`, `publish.yml`, đoạn đầu CHANGELOG.md; đếm `unsafe` (33 tệp), `#[test]` (856) và tác giả (8) bằng grep/git.
+- Số liệu 05/12/2026: GitHub search API (1.094 ★, 57 fork, 12 issue mở, tạo 2026-11-28) và crates.io API (cpui 0.1.3, 4 phiên bản, khoảng 1.037 lượt tải).
+- Build release và chạy `cpui-bench` tại `e35da82692c84a7a6b602b56307607c16d24fc48` (Xeon 2,1 GHz, 4 nhân, VM, rustc 1.97.0, một lần chạy); `1433f45` không biên dịch được (E0425, `crates/cpui/src/paint.rs:154`). Không chạy `cargo test`, không đo bộ nhớ cửa sổ.
