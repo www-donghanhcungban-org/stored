@@ -107,7 +107,7 @@ Chọn theo bài toán bằng bảng "Nhu cầu → item" ở đầu mỗi chư�
 - **Giải quyết:** agent audit bảo mật sinh nhiều cảnh báo sai, không có độ phủ đo được, kết quả không có cấu trúc.
 - **Cơ chế cốt lõi:** trinh sát → săn theo **coverage ledger** → mỗi ứng viên giao một agent mới tìm cách bác bỏ → ghi `findings.json` theo schema → agent mới kiểm lại → báo cáo. Hai validator Node (`validate-findings.cjs`, `validate-coverage-ledger.cjs`) không mạng, không `child_process`, mở file `O_NOFOLLOW`, kiểm trace `entrypoint → propagation → sink` có `file`/`line`, fingerprint không trùng, trường bắt buộc theo verdict; hồ sơ ghi đã chạy test validator 65/65 pass. **Chỉ là văn xuôi:** file/dòng trích dẫn có tồn tại không, verifier có khác agent tìm ra không.
 - **Áp dụng vào dự án khác:**
-  1. `npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit`; chạy trong sandbox (1.19) không có secret.
+  1. Cài: từ 14/12/2026 README hướng dẫn clone rồi `cp -rL skills/security-audit` vào thư mục skills của harness (không còn nhắc `npx skills add`); ghim SHA. Chạy trong sandbox (1.19) không có secret. Mô tả ở trên là chế độ six-phase đọc 25/10; bản dựng lại có unit review và diff review (12 §3m, cập nhật 14/12/2026).
   2. Đưa hai validator vào CI để `findings.json`/ledger sai schema làm job thất bại.
   3. Tự thêm phần harness mà skill thiếu: kiểm file/dòng trích dẫn bằng code, verifier dùng **model khác**, PoC + bản vá cho phát hiện `confirmed`.
   4. Xác minh: một `findings.json` cố ý sai thứ tự trace phải bị validator từ chối.
