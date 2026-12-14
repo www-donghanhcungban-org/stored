@@ -597,6 +597,10 @@ Cả 7 URL trong bài đều là repo thật; ba repo chưa có trong catalog đ
 
 Mục 22 §9n đối chiếu 14 repo: 7 đã có hồ sơ, 7 được đọc mã và thêm mới (Konva, Two.js, gifenc, Shifty, Lume, TweenJS, Ola; cả bảy MIT). Điều đáng nhớ: (1) "feed your agent" chưa đúng nghĩa đen, vì trong 7 repo mới chỉ Two.js (`CLAUDE.md`) và Lume (`copilot-instructions.md`) có tệp hướng dẫn cho agent; (2) Konva bị GitHub gắn `NOASSERTION` nhưng LICENSE thật là MIT; (3) độ tươi lệch xa: TweenJS `master` đứng từ 3/2021, gifenc từ 9/2024 và không có CI, Lume là alpha; (4) Ola đọc đồng hồ thật nên không dựng video tất định theo khung nếu không bọc lại; (5) Two.js tách `load()` (lọc SVG) khỏi `interpret()` (không lọc), đáng nhớ khi agent sinh SVG.
 
+### 100. Đọc lại `cloudflare/security-audit-skill` (14/12/2026): dựng lại quanh unit review, thêm diff review cho CI, 87,5k★
+
+Mục 12 §3m có thêm phần cập nhật tại `d05123a` (12 commit từ lần đọc 25/10, trong đó 10 commit ngày 14/12). Skill nay có ba chế độ (unit review mặc định, diff review cho CI, six-phase còn lại), script điều phối thay cho một agent mẹ, CI đa hệ điều hành, benchmark 451 case từ advisory công khai và `safe-open.cjs` cho validator. Hai hạn chế hồ sơ cũ ghi (không phòng prompt injection ở six-phase, validator từ chối input trên Windows) đã được xử lý ngày 14/12, nhưng luật "nội dung repo là dữ liệu" vẫn chỉ nằm trong prompt. Cách cài đổi: README không còn nhắc `npx skills add`. Số chi phí và độ chính xác là tự công bố; không chạy test upstream.
+
 ## 🧭 Cách dùng kho này
 
 1. Đọc README của chuyên mục để nắm bối cảnh, bảng so sánh và điều kiện tích hợp (license, rủi ro, phương án thay thế).
