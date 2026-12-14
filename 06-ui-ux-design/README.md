@@ -4930,11 +4930,11 @@ Các hồ sơ dưới đây có từ trước khi kho ghi mức kiểm. Ngày 20
 |---|---|
 | Repo / URL | https://github.com/google-labs-code/stitch-skills |
 | License | Apache-2.0 |
-| Phiên bản đã đọc | `62fdcd679747aca0792e5dd6591b10ddfad56825` (commit 2026-11-20) |
-| Kiểm chứng | 2026-11-23; docs-read; đã đọc README.md, LICENSE, .github/workflows/validate-skills.yml; chưa chạy upstream |
+| Phiên bản đã đọc | `347cd50212b2a293fadb84f106f5f5b79fabf4d8` (commit 2026-12-01, merge PR #122) |
+| Kiểm chứng | 2026-12-03; docs-read; đã đọc README.md, LICENSE, SECURITY.md, .github/workflows/validate-skills.yml, cây `plugins/`; chưa chạy upstream |
 | Bảo trì | active (đang hoạt động) |
-| Nhận định | Bộ 16 skill/3 plugin cho Google Stitch MCP, cài qua marketplace Codex/Claude Code. Cần Stitch API key và gửi dữ liệu thiết kế lên Google; không phải sản phẩm Google hỗ trợ chính thức. Repo hoạt động lại (commit 20/11/2026). |
-| Nguồn | [README.md](https://github.com/google-labs-code/stitch-skills/blob/62fdcd679747aca0792e5dd6591b10ddfad56825/README.md) · [LICENSE](https://github.com/google-labs-code/stitch-skills/blob/62fdcd679747aca0792e5dd6591b10ddfad56825/LICENSE) · [validate-skills.yml](https://github.com/google-labs-code/stitch-skills/blob/62fdcd679747aca0792e5dd6591b10ddfad56825/.github/workflows/validate-skills.yml) |
+| Nhận định | Bộ 16 skill/3 plugin (`stitch-design` 6, `stitch-build` 5, `stitch-utilities` 5) cho Google Stitch MCP (`https://stitch.googleapis.com/mcp`). README nay có hướng dẫn thêm MCP server cho 6 agent (Antigravity, Claude Code, Codex, Cursor, OpenCode, VS Code/Copilot) và hai đường cài: `npx skills add` (rộng nhất) hoặc `npx plugins add` (claude-code, cursor, codex, github-copilot/vscode, grok, kimi); Antigravity cài bằng `agy plugin install`, Codex qua marketplace. Cần Stitch API key (header `X-Goog-Api-Key`; README dặn để ở cấu hình người dùng/biến môi trường, không commit) và thiết kế đi lên dịch vụ Google. README và SECURITY.md ghi "không phải sản phẩm Google hỗ trợ chính thức", không thuộc chương trình thưởng lỗ hổng. Skill phụ thuộc nhau (vd `code-to-design` gọi `extract-static-html`, `extract-design-md`, `upload-to-stitch`): cài chọn lọc dễ thiếu mắt xích. OpenCode: README ghi 8/16 skill đặt tên `stitch::…`, phải đổi tên về kebab-case khớp tên thư mục mới dùng được. CI chạy `node --test` cho 9 tệp `*.test.mjs` và validator ở `react-components` + `react-native`; vẫn là kiểm mã, không phải kiểm hình ảnh. Có thêm `taste-design` (DESIGN.md chống giao diện generic) và `react-vite-dashboard`. Số sao chưa đọc lại được ở lần này (API GitHub bị chặn). |
+| Nguồn | [README.md](https://github.com/google-labs-code/stitch-skills/blob/347cd50212b2a293fadb84f106f5f5b79fabf4d8/README.md) · [LICENSE](https://github.com/google-labs-code/stitch-skills/blob/347cd50212b2a293fadb84f106f5f5b79fabf4d8/LICENSE) · [SECURITY.md](https://github.com/google-labs-code/stitch-skills/blob/347cd50212b2a293fadb84f106f5f5b79fabf4d8/SECURITY.md) · [validate-skills.yml](https://github.com/google-labs-code/stitch-skills/blob/347cd50212b2a293fadb84f106f5f5b79fabf4d8/.github/workflows/validate-skills.yml) |
 
 <a id="ch-storybook"></a>
 

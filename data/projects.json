@@ -12694,17 +12694,18 @@
       "license": "Apache-2.0",
       "stars": 12150,
       "open_source": true,
-      "notes": "16 skill/3 plugin cho Google Stitch MCP (Codex, Claude Code, Cursor); 'validation' là kiểm AST 2 luật; cần Stitch API key, dữ liệu lên Google; 'không phải sản phẩm Google hỗ trợ chính thức'; đứng từ 17/8/2026; ★ 31/10/2026 (GitHub API), mục 06 §7p. Xác nhận 16 SKILL.md trong 3 plugin (stitch-design/build/utilities), README ghi \"not an officially supported Google product\"; đính chính: không còn đứng từ 17/8/2026, commit mới nhất 20/11/2026; CI validate-skills chạy test helper script bằng Node 24. docs-read; đọc README.md, LICENSE, .github/workflows/validate-skills.yml, chưa chạy upstream. Kiểm 2026-11-23; commit 62fdcd679747aca0792e5dd6591b10ddfad56825.; ★ 2026-11-23: 12.150 (GitHub search API)",
+      "notes": "16 skill/3 plugin cho Google Stitch MCP (Codex, Claude Code, Cursor); 'validation' là kiểm AST 2 luật; cần Stitch API key, dữ liệu lên Google; 'không phải sản phẩm Google hỗ trợ chính thức'; đứng từ 17/8/2026; ★ 31/10/2026 (GitHub API), mục 06 §7p. Xác nhận 16 SKILL.md trong 3 plugin (stitch-design/build/utilities), README ghi \"not an officially supported Google product\"; đính chính: không còn đứng từ 17/8/2026, commit mới nhất 20/11/2026; CI validate-skills chạy test helper script bằng Node 24. docs-read; đọc README.md, LICENSE, .github/workflows/validate-skills.yml, chưa chạy upstream. Kiểm 2026-11-23; commit 62fdcd679747aca0792e5dd6591b10ddfad56825.; ★ 2026-11-23: 12.150 (GitHub search API). Đọc lại 2026-12-03 ở commit 347cd50 (2026-12-01): README thêm hướng dẫn MCP cho 6 agent, cài bằng npx skills/npx plugins, skill mới taste-design và react-vite-dashboard, CI có 9 tệp test .mjs; chưa đọc lại số sao.",
       "section": "06",
       "id": "stitch-skills-google-labs",
       "profile_path": "06-ui-ux-design/README.md",
       "verification_level": "docs-read",
-      "last_verified_at": "2026-11-23",
-      "verified_ref": "62fdcd679747aca0792e5dd6591b10ddfad56825",
+      "last_verified_at": "2026-12-03",
+      "verified_ref": "347cd50212b2a293fadb84f106f5f5b79fabf4d8",
       "sources": [
-        "https://github.com/google-labs-code/stitch-skills/blob/62fdcd679747aca0792e5dd6591b10ddfad56825/README.md",
-        "https://github.com/google-labs-code/stitch-skills/blob/62fdcd679747aca0792e5dd6591b10ddfad56825/LICENSE",
-        "https://github.com/google-labs-code/stitch-skills/blob/62fdcd679747aca0792e5dd6591b10ddfad56825/.github/workflows/validate-skills.yml"
+        "https://github.com/google-labs-code/stitch-skills/blob/347cd50212b2a293fadb84f106f5f5b79fabf4d8/README.md",
+        "https://github.com/google-labs-code/stitch-skills/blob/347cd50212b2a293fadb84f106f5f5b79fabf4d8/LICENSE",
+        "https://github.com/google-labs-code/stitch-skills/blob/347cd50212b2a293fadb84f106f5f5b79fabf4d8/SECURITY.md",
+        "https://github.com/google-labs-code/stitch-skills/blob/347cd50212b2a293fadb84f106f5f5b79fabf4d8/.github/workflows/validate-skills.yml"
       ],
       "profile_anchor": "06-ui-ux-design/README.md#ch-stitch-skills-google-labs"
     },
