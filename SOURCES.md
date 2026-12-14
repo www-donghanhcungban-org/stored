@@ -2243,6 +2243,12 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Đọc: README, LICENSE, package.json, workflow CI, mã chính từng repo (danh sách tệp ở `sources` của từng hồ sơ trong `data/projects.json`); `konva/REVIEW-TASKS.md`, `two.js/CLAUDE.md`, `two.js/FUZZING_PLAN.md`, `lume/.github/copilot-instructions.md`. TweenJS: `git ls-remote --heads` cho thấy nhánh `master`, `2.0`, `overhaul`, `1.0.0-DocUpdates`.
 - Không chạy mã của repo ngoài; mức kiểm là code-read. `lumeland/lume`, `@tweenjs/tween.js`, Fabric.js, gif.js chỉ nhắc tên, chưa kiểm.
 
+## Bổ sung 2026-12-05 (CPUI → mục 06)
+
+- Link người dùng gửi (05/12/2026): `github.com/DEEIX-AI/cpui`; clone nông 50 commit tại `1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9`; đọc README.md, LICENSE, NOTICE, Cargo.toml, `docs/performance.md`, `docs/roadmap.md`, `.github/SECURITY.md`, `ci.yml`, `publish.yml`, đoạn đầu CHANGELOG.md; đếm `unsafe` (33 tệp), `#[test]` (856) và tác giả (8) bằng grep/git.
+- Số liệu 05/12/2026: GitHub search API (1.094 ★, 57 fork, 12 issue mở, tạo 2026-11-28) và crates.io API (cpui 0.1.3, 4 phiên bản, khoảng 1.037 lượt tải).
+- Build release và chạy `cpui-bench` tại `e35da82692c84a7a6b602b56307607c16d24fc48` (Xeon 2,1 GHz, 4 nhân, VM, rustc 1.97.0, một lần chạy); `1433f45` không biên dịch được (E0425, `crates/cpui/src/paint.rs:154`). Không chạy `cargo test`, không đo bộ nhớ cửa sổ.
+
 ## Bổ sung 2026-12-14b (đọc lại cloudflare/security-audit-skill → mục 12 §3m)
 
 - Link người dùng gửi (14/12/2026); clone `--depth 1 --filter=blob:none` rồi `git fetch --unshallow`, HEAD `d05123a4df6aff54011e84a9bb77e085e1314eed`, diff từ `c1c8a8c1471069fb0e188eeaff69b8e8db6564a8` (12 commit: 2 ngày 9/12, 10 ngày 14/12). Đọc README.md, LICENSE, `.github/workflows/tests.yml`, `.github/check-chars.cjs`, `skills/security-audit/{prompt-parts.md, safe-open.cjs, DIFF-REVIEW.md, UNIT-REVIEW.md, DELEGATION.md, delegate/run-agents.cjs, deps/scan-deps.cjs}`, `bench/README.md`; đếm 451 case trong `bench/cases` theo trường `kind`; thông điệp commit `0af7d42`, `4137eb2`, `d05123a`, `932c79e`.
