@@ -1,6 +1,6 @@
 {
   "meta": {
-    "snapshot_date": "2026-12-14",
+    "snapshot_date": "2026-12-17",
     "note": "Ngày snapshot là ngày tập hợp catalog, không phải ngày kiểm mọi hồ sơ. last_verified_at/verified_ref/verification_level/sources chỉ cập nhật cho phạm vi thực sự đã đọc. stars là snapshot có ngày/nguồn trong từng hồ sơ và không đại diện chất lượng. Đợt Anh Kỹ Sư AI 2026-11-23 bao phủ 1.295 link, thêm 691 hồ sơ, đối chiếu 4 repo đổi tên; 600 repo đã có giữ phạm vi cũ. Xem METHOD.md, SOURCES.md và data/collections/anhkysuai-kho.json. Ngày 2026-11-24 loại bốn hồ sơ chưa đọc lại được khỏi catalog; xem ghi chú đầu các chuyên mục 02, 12, 23.",
     "categories": [
       "coding-agent",
@@ -10122,22 +10122,25 @@
       "name": "awesome-design-md",
       "repo": "VoltAgent/awesome-design-md",
       "category": "awesome-list",
-      "license": "MIT",
-      "stars": 128738,
+      "license": "MIT (repo; 50 file DESIGN.md mang license riêng của getdesign.md)",
+      "stars": 141602,
       "open_source": true,
-      "notes": "84 DESIGN.md trích xuất từ website; getdesign.md bán bản riêng $39 (13/10/2026); ★ 31/10/2026: 124.854 (GitHub API). Xác nhận MIT và đúng 84 thư mục trong `design-md/`; README quảng bá dịch vụ đặt DESIGN.md riêng. docs-read; đọc README.md, LICENSE, chưa chạy upstream. Kiểm 2026-11-23; commit fcc70284932276d085f01ef9f83edde90b1258cb.; ★ 2026-11-23: 128.738 (GitHub search API)",
+      "notes": "134 DESIGN.md phân tích website (17/12/2026; 84 ở 23/11, thêm 50 file ngày 3/12). 50 file mới ghi `analyzedBy: getdesign.md` và `license: getdesign.md License`: cấm bán lại, đăng lại công khai (kể cả repo công khai), dùng huấn luyện mô hình và xóa dòng attribution, dù LICENSE của repo là MIT; 84 file cũ không có dòng license riêng, chưa rõ thuộc license nào (chưa xác minh). Repo đã thành danh mục dẫn sang getdesign.md (83 README thư mục ghi nội dung đã chuyển; 0 preview.html dù README nói có). CONTRIBUTING không nhận PR DESIGN.md, README gốc vẫn mời sửa file. ★ 17/12/2026: 141.602, 15.314 fork (GitHub search API). code-read; đọc README, LICENSE, CONTRIBUTING, front matter của 134 DESIGN.md, trang getdesign.md/license, chưa so file với site gốc. Kiểm 2026-12-17; commit f263c872e7ca1d41581cfee762df0017ce9018cc.",
       "section": "06",
       "id": "awesome-design-md",
       "profile_path": "06-ui-ux-design/README.md",
       "subcategory": "design-ui",
-      "verification_level": "docs-read",
-      "last_verified_at": "2026-11-23",
-      "verified_ref": "fcc70284932276d085f01ef9f83edde90b1258cb",
+      "verification_level": "code-read",
+      "last_verified_at": "2026-12-17",
+      "verified_ref": "f263c872e7ca1d41581cfee762df0017ce9018cc",
       "sources": [
-        "https://github.com/VoltAgent/awesome-design-md/blob/fcc70284932276d085f01ef9f83edde90b1258cb/README.md",
-        "https://github.com/VoltAgent/awesome-design-md/blob/fcc70284932276d085f01ef9f83edde90b1258cb/LICENSE"
+        "https://github.com/VoltAgent/awesome-design-md/blob/f263c872e7ca1d41581cfee762df0017ce9018cc/README.md",
+        "https://github.com/VoltAgent/awesome-design-md/blob/f263c872e7ca1d41581cfee762df0017ce9018cc/LICENSE",
+        "https://github.com/VoltAgent/awesome-design-md/blob/f263c872e7ca1d41581cfee762df0017ce9018cc/CONTRIBUTING.md",
+        "https://github.com/VoltAgent/awesome-design-md/blob/f263c872e7ca1d41581cfee762df0017ce9018cc/design-md/algolia/DESIGN.md",
+        "https://getdesign.md/license"
       ],
-      "profile_anchor": "06-ui-ux-design/README.md#ch-awesome-design-md"
+      "profile_anchor": "06-ui-ux-design/README.md#awesome-design-md-2026-12-17"
     },
     {
       "name": "DESIGN.md spec (Google)",

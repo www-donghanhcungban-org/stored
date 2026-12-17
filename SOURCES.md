@@ -2255,3 +2255,10 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Số liệu 14/12/2026: GitHub search API (★ 87.498, fork 6.447, 175 issue và PR mở, MIT, archived: không).
 - Bài thứ cấp qua WebSearch 14/12/2026: unite.ai/cloudflare-rebuilds-open-source-security-skill-for-ai-code-audits, flaviocopes.com/cloudflare-security-audit-skill (chỉ đọc trích đoạn kết quả tìm kiếm); bài thông báo chính thức của Cloudflare chưa mở được nên các điểm chỉ có ở bài thứ cấp ghi (chưa xác minh).
 - Không chạy mã hay test của repo ngoài; mức kiểm là code-read.
+
+## Bổ sung 2026-12-17 (đọc lại VoltAgent/awesome-design-md → mục 06)
+
+- Ảnh chụp tiêu đề repo người dùng gửi (17/12/2026); repo đã có hồ sơ nên cập nhật tại chỗ, giữ id `awesome-design-md`. Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=300`, HEAD `f263c872e7ca1d41581cfee762df0017ce9018cc` (2026-12-11), 74 commit.
+- Số liệu 17/12/2026: GitHub search API (★ 141.602, fork 15.314, 310 issue và PR mở, MIT, archived: không).
+- Trang https://getdesign.md/license (đọc 17/12/2026, cập nhật 2/12/2026): điều khoản của 50 file DESIGN.md thêm ngày 3/12.
+- Không chạy mã hay dùng thử file của repo ngoài; mức kiểm là code-read.
