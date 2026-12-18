@@ -1,6 +1,6 @@
 <!-- File sinh tự động bởi scripts/build_exemplars.py; sửa data/exemplars.json rồi chạy lại. -->
 
-# Mẫu tham khảo: Website ngành Portfolio, agency, nhiếp ảnh, thiết kế (7 mẫu)
+# Mẫu tham khảo: Website ngành Portfolio, agency, nhiếp ảnh, thiết kế (35 mẫu)
 
 Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn mở để đọc bố cục, thành phần và cách dựng. Điểm theo [tiêu chí](README.md#tiêu-chí-và-điểm); sắp theo điểm giảm dần. Mỗi mẫu dẫn nguồn ghim commit; đây là tóm tắt bằng lời của kho, không phải bản sao nội dung gốc.
 
@@ -134,6 +134,244 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/pages/index.tsx`, `src/data/data.tsx`, `src/data/dataDef.ts`, `src/components/Layout/Section.tsx`, `src/components/Layout/Page.tsx`, `src/hooks/useNavObserver.tsx`, `tailwind.config.js`, `LICENSE`.
 
+## portfolYOU (theme Jekyll portfolio) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang portfolio cá nhân tĩnh (Jekyll) với chủ đề sáng/tối bằng một mixin Sass, thẻ dự án và dòng thời gian lấy từ file dữ liệu
+
+[liên kết](https://github.com/yousinix/portfolYOU) · `yousinix/portfolYOU` · license: MIT (LICENSE, Youssef Raafat 2019) · ★ 1.172 (2026-12-18) · đọc mã tại `7a3e795d`
+
+**Vì sao hay:**
+
+- \_sass/\_theme.scss định nghĩa một mixin duy nhất `themed($property, $light-value, $dark-value)` sinh cả hai nhánh `[data-theme="light"]` và `[data-theme="dark"]`; các lớp .text-themed, .bg-themed, .navbar-themed đều dùng lại mixin đó.
+- assets/js/theme.js chọn chủ đề theo thứ tự: giá trị lưu trong localStorage, rồi `(prefers-color-scheme: dark)`, rồi mặc định sáng, và lắng nghe thay đổi của hệ điều hành.
+- \_sass/\_variables.scss chỉ 12 dòng: 8 màu kiểu Bootstrap ($primary #007bff ...), $text-black, $text-white và $rounded-borders: 15px; \_sass/\_theme-dark.scss đặt thang nền tối $dark-100/300/600/900.
+- Nội dung tách khỏi giao diện: docs/\_data/timeline.yml (from/to/title), skills, social-media và bộ sưu tập docs/\_projects/\*.md; \_includes/projects/project-card.html gắn id theo `{{ project_id }}-name` và hiển thị công nghệ bằng badge-pill.
+- \_includes/head.html tạo title/description (cắt `truncate: 160`) và thẻ og:title/og:description/og:image từ front matter hoặc site.author.image.
+
+**Học được:**
+
+- Gom mọi thuộc tính phụ thuộc chủ đề vào một mixin nhận cặp giá trị sáng/tối, thay vì lặp hai khối CSS.
+- Chủ đề: lưu lựa chọn người dùng, nếu không có thì theo hệ điều hành, và đặt thuộc tính data-theme lên thẻ html bằng script nạp ở head để tránh nhấp nháy.
+- Trang portfolio dùng collection (\_projects) cho dự án và file YAML cho dòng thời gian/kỹ năng để người dùng chỉ sửa dữ liệu.
+- Thẻ dự án là một include nhận biến (tên, mô tả, công cụ, ảnh) và dùng lại ở trang chủ lẫn trang dự án.
+
+**Cách áp dụng:** Đọc \_sass/\_theme.scss và assets/js/theme.js trước, rồi \_includes/projects/project-card.html. Bắt chước mixin chủ đề và cơ chế chọn chủ đề cho một site portfolio/giới thiệu cá nhân dạng tĩnh; dữ liệu đặt ở \_data.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, văn bản mẫu và nội dung bài viết/dự án giả. Phụ thuộc CDN Bootstrap 4.6.0, Font Awesome 5.15.4 và animate.css 3.7.0 trong head.html (bản cũ). Không thấy xử lý prefers-reduced-motion (đã grep \_sass, không có). License MIT: giữ thông báo bản quyền.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `_sass/_variables.scss`, `_sass/_theme.scss`, `_sass/_theme-dark.scss`, `assets/js/theme.js`, `_includes/head.html`, `_includes/landing.html`, `_includes/projects/project-card.html`, `docs/_data/timeline.yml`.
+
+## React Portfolio (nhiều trang, chuyển trang tự dựng, con trỏ tùy biến) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn portfolio nhiều trang (home/about/portfolio/contact) nền tối, chuyển trang bằng lớp CSS và dữ liệu nằm trong một file content\_option.js
+
+[liên kết](https://github.com/ubaimutl/react-portfolio) · `ubaimutl/react-portfolio` · license: MIT (LICENSE, Ubai Mutl 2021) · ★ 1.172 (2026-12-18) · đọc mã tại `ceb60ff0`
+
+**Vì sao hay:**
+
+- src/content\_option.js gom toàn bộ nội dung: meta, introdata (3 dòng chữ gõ), dataabout, `worktimeline`, skills (name + value), dataportfolio; trang chỉ map dữ liệu.
+- src/app/routes.jsx tự cài chuyển trang: `const TRANSITION_MS = 400`, giữ trang cũ với lớp page-exit và trang mới với page-enter(-active), dọn sau timeout, không cần thư viện hoạt ảnh.
+- src/index.css định nghĩa bộ biến `--bg-color`, `--primary-color`, `--text-color`, `--overlay-color` ở :root và ghi đè trong `[data-theme="light"]`; themetoggle đặt `data-theme` lên html và lưu localStorage.
+- pages/portfolio/index.jsx dựng lưới `po_item` (ảnh + lớp nội dung hiện khi hover) và mỗi trang có Helmet title "Portfolio | tên" riêng; index.html có theme-color và preload font Raleway/Marcellus.
+
+**Học được:**
+
+- Chuyển trang bằng cặp lớp enter/exit + timeout khớp hằng số CSS.
+- Biến màu theo mặt nền/chữ/lớp phủ, đổi chủ đề chỉ đổi giá trị biến.
+- Mỗi trang có metadata riêng qua Helmet.
+- Dữ liệu portfolio nằm trong một module JS thay vì CMS.
+
+**Cách áp dụng:** Đọc src/app/routes.jsx, src/index.css và src/content\_option.js; bắt chước cách chuyển trang và biến màu cho portfolio nhiếp ảnh/thiết kế cần vài trang riêng.
+
+**Tránh/giới hạn:** Ảnh unsplash và tên mẫu là của bên khác, không sao chép. Một số thuộc tính dùng click trên div (themetoggle là div có onClick, không phải button) nên chưa đạt a11y bàn phím; con trỏ tùy biến (components/cursor) phát hiện thiết bị bằng userAgent. Chưa kiểm chạy thật. License MIT.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/content_option.js`, `src/app/routes.jsx`, `src/index.css`, `src/components/themetoggle/index.jsx`, `src/pages/portfolio/index.jsx`, `src/components/cursor/index.jsx`, `index.html`.
+
+## Hugo Profile (theme portfolio mobile-first, đa ngôn ngữ) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang portfolio một trang Hugo điều khiển hoàn toàn bằng cấu hình: mỗi section bật/tắt riêng, có i18n và màu sáng/tối cấu hình được
+
+[liên kết](https://github.com/gurusabarish/hugo-profile) · `gurusabarish/hugo-profile` · license: MIT (LICENSE, Guru Sabarish 2021) · ★ 1.093 (2026-12-18) · đọc mã tại `5fc40a91`
+
+**Vì sao hay:**
+
+- layouts/index.html chỉ gọi lần lượt 7 partial section (hero, about, experience, education, projects, achievements, contact); projects.html bọc bằng `if .Site.Params.projects.enable` nên mỗi section bật/tắt từ cấu hình.
+- layouts/partials/head.html khai báo biến CSS màu (vd --background-color-dark mặc định #18191a lấy từ `.Site.Params.color.darkmode.backgroundColor`); static/css/theme.css chỉ gán lại biến trong lớp .dark.
+- Đa ngôn ngữ thật: exampleSite/hugo.yaml có en/es/fr với menu và params riêng, `defaultContentLanguageInSubdir: false`; thư mục i18n/ chứa en.toml, es.toml, fr.toml và partial language-switcher.
+- Thẻ dự án (projects.html) dùng lưới Bootstrap `col-lg-4 col-md-6`, `h-100`, ảnh có alt = tiêu đề, badge công nghệ và chân thẻ chỉ hiện khi có link/featured; dự án lấy từ cấu hình lẫn từ content/projects.
+- static/css/index.css có breakpoint `@media all and (max-width:768px)`; font tải bằng preconnect + preload + `media=print onload` để không chặn render.
+
+**Học được:**
+
+- Mỗi section trang chủ là một partial bọc `enable` + tiêu đề lấy từ params hoặc i18n, để người dùng cuối chỉ sửa cấu hình.
+- Màu theme đi qua biến CSS sinh từ params ở head, chế độ tối chỉ đổi biến.
+- Nội dung đa ngôn ngữ đặt ở params theo từng ngôn ngữ, chuỗi giao diện ở i18n/\*.toml.
+- Tải font không chặn render (preload + onload) kèm thẻ noscript dự phòng.
+
+**Cách áp dụng:** Đọc layouts/index.html, rồi layouts/partials/sections/projects.html và layouts/partials/head.html; so với exampleSite/hugo.yaml. Bắt chước cấu trúc partial-theo-section và params màu cho theme Hugo của một portfolio/studio nhỏ.
+
+**Tránh/giới hạn:** Không sao chép ảnh, nội dung mẫu (Isabella...), logo. Kho kèm bản minify Bootstrap 5, Font Awesome 6 và viewer trong static/ (thư viện bên thứ ba, license riêng). Chỉ có 3 breakpoint ở CSS tùy biến, phần lớn responsive dựa vào Bootstrap. Chưa kiểm hành vi chạy thật.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `layouts/index.html`, `layouts/partials/sections/projects.html`, `layouts/partials/head.html`, `static/css/theme.css`, `static/css/index.css`, `exampleSite/hugo.yaml`.
+
+## Cleanfolio (portfolio React điều khiển bằng một file dữ liệu) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang portfolio một trang React nhỏ gọn: toàn bộ nội dung nằm trong một file JS, section rỗng tự ẩn, chủ đề sáng/tối theo hệ điều hành
+
+[liên kết](https://github.com/rjshkhr/cleanfolio) · `rjshkhr/cleanfolio` · license: MIT (LICENSE, Raj Shekhar 2021) · ★ 828 (2026-12-18) · đọc mã tại `d8b1b55a`
+
+**Vì sao hay:**
+
+- src/portfolio.js gom header, about, projects, skills, contact thành các hằng số; chú thích ngay trong file nói rõ không có dự án/kỹ năng thì section tương ứng không hiện.
+- src/App.js ghép main gồm About, Projects, Skills, Contact, kèm ScrollToTop và Footer; lớp chủ đề đặt ở gốc bằng `className={`${themeName} app`}`.
+- src/contexts/theme.js khởi tạo chủ đề từ `(prefers-color-scheme: dark)`, lắng nghe thay đổi và lưu lựa chọn vào localStorage.
+- src/components/Projects/Projects.css dùng lưới tự co giãn `grid-template-columns: repeat(auto-fit, minmax(18em, 1fr))`, max-width 1100px, khoảng cách 2em, không cần media query cho lưới.
+- Cấu trúc mỗi component là một thư mục có .js + .css riêng (Header, Navbar, ProjectContainer, ScrollToTop...), 35 file không kể ảnh.
+
+**Học được:**
+
+- Một file dữ liệu duy nhất cho nội dung, component chỉ đọc và tự ẩn khi mảng rỗng.
+- Lưới thẻ dự án bằng auto-fit/minmax thay vì breakpoint cứng.
+- Chủ đề dùng Context + lớp gốc, mặc định theo hệ điều hành.
+- Mỗi component một thư mục, CSS cạnh JS.
+
+**Cách áp dụng:** Đọc src/portfolio.js rồi src/App.js và src/components/Projects/Projects.css. Dùng làm khung cho portfolio freelancer/lập trình viên cần ra trang nhanh với ít file.
+
+**Tránh/giới hạn:** Không sao chép ảnh, tên mẫu (John Smith), văn bản lorem. Dùng Create React App/yarn cũ nên cần nâng khi tái dùng. Chưa thấy a11y đặc biệt (grep aria/alt chưa kiểm kỹ). License MIT: giữ thông báo.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/portfolio.js`, `src/App.js`, `src/contexts/theme.js`, `src/components/Projects/Projects.css`, `src/components/Projects/Projects.js`.
+
+## Developer Portfolio (React, 16 bảng màu theme, 13 file dữ liệu) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang portfolio nhiều section (về tôi, học vấn, kỹ năng, kinh nghiệm, dự án, thành tích, dịch vụ, đánh giá, blog, liên hệ) với bộ theme đổi bằng một dòng cấu hình
+
+[liên kết](https://github.com/hhhrrrttt222111/developer-portfolio) · `hhhrrrttt222111/developer-portfolio` · license: Apache-2.0 (LICENSE) · ★ 728 (2026-12-18) · đọc mã tại `fbb3b053`
+
+**Vì sao hay:**
+
+- src/pages/Main/Main.js xếp 13 component theo thứ tự Navbar, Landing, About, Education, Skills, Experience, Projects, Achievement, Services, Testimonials, Blog, Contacts, Footer; có thêm trang /blog và /projects trong App.js.
+- src/theme/theme.js xuất mỗi theme là một object (primary, primary400, primary600, primary80/50/30, secondary, tertiary kèm biến thể alpha) và cả ảnh minh họa theo màu; src/data/themeData.js chọn bằng một dòng `theme: orangeThemeDark` từ 16 theme (8 màu x sáng/tối).
+- src/data/ có 13 file (projectsData, experienceData, skillsData, testimonialsData...); mỗi dự án có tags, code, demo, image và mảng được map ra thẻ.
+- Landing.js dùng breakpoint của Material UI (`t.breakpoints.down('sm')`) trong makeStyles; public/index.html có description, og:\*, twitter:card đầy đủ.
+
+**Học được:**
+
+- Tách palette thành object có thang độ đậm và biến thể alpha, chọn theme ở một file.
+- Mỗi loại nội dung một file dữ liệu, component chỉ map.
+- Bố cục portfolio đầy đủ: thứ tự section phản ánh luồng thuyết phục (giới thiệu, bằng chứng, dịch vụ, liên hệ).
+- Thành phần lặp lại (Card cho Experience/Education/Achievement) dùng chung khuôn.
+
+**Cách áp dụng:** Đọc src/pages/Main/Main.js, src/theme/theme.js, src/data/themeData.js và src/data/projectsData.js. Dùng thứ tự section và cách đặt tên palette cho portfolio/agency cá nhân cần nhiều mục.
+
+**Tránh/giới hạn:** Style trộn Material UI makeStyles khai báo trong thân component (tạo lại mỗi lần render) và console.log ở App.js, không nên bắt chước. Ảnh SVG minh họa theo theme là tài sản của tác giả: không sao chép. Dùng react-router v5, CRA cũ. License Apache-2.0: giữ NOTICE/thông báo.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/App.js`, `src/pages/Main/Main.js`, `src/theme/theme.js`, `src/data/themeData.js`, `src/data/projectsData.js`, `src/components/Projects/Projects.js`, `src/components/Projects/Projects.css`, `src/components/Landing/Landing.js`, `public/index.html`.
+
+## Astro Sphere (portfolio + blog Astro tối giản) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang portfolio + blog Astro với content collection có schema, hiệu ứng nền sao/hạt cho chủ đề tối và hiện dần theo thứ tự
+
+[liên kết](https://github.com/markhorn-dev/astro-sphere) · `markhorn-dev/astro-sphere` · license: MIT (LICENSE, Mark Horn 2024) · ★ 697 (2026-12-18) · đọc mã tại `f7e3a40f`
+
+**Vì sao hay:**
+
+- src/content/config.ts định nghĩa 4 collection (work, blog, projects, legal) bằng zod; `work` có dateStart và `dateEnd: z.union([z.coerce.date(), z.string()])` để ghi "Present"; blog/projects có tags, draft, demoUrl, repoUrl.
+- src/pages/index.astro lấy 3 bài/3 dự án mới nhất đã lọc draft và sắp theo ngày, rồi dựng hero + danh sách; nền chia theo chủ đề (`dark:block` cho sao, `block dark:hidden` cho hạt).
+- public/js/animate.js thêm lớp `show` cho từng phần tử `.animate` cách nhau `index * 150` ms và chạy lại ở sự kiện astro:after-swap (ViewTransitions).
+- public/js/theme.js tắt tạm mọi transition (`transition: none !important`) khi đổi chủ đề rồi lưu vào localStorage, tránh nhấp nháy từng phần tử.
+- BaseHead.astro có canonical, Open Graph, Twitter card, sitemap, RSS, preload font; Header/Drawer dùng aria-label cho nút (theme, search, rss, drawer); src/consts.ts gom SITE/LINKS/SOCIALS.
+
+**Học được:**
+
+- Content collection + schema zod cho từng loại nội dung, lọc draft và sắp xếp ngay ở trang.
+- Hiện dần theo thứ tự bằng một script nhỏ (150ms mỗi bước) thay cho thư viện chuyển động.
+- Đổi chủ đề: vô hiệu hóa transition trong khoảnh khắc đổi.
+- Gom hằng số site (tiêu đề, link, social) vào một file consts.
+
+**Cách áp dụng:** Đọc src/content/config.ts, src/pages/index.astro và public/js/animate.js + theme.js. Bắt chước schema và cách dựng trang chủ cho portfolio/blog của một người sáng tạo; chuyển động nền chỉ dùng khi hợp thương hiệu.
+
+**Tránh/giới hạn:** Hiệu ứng nền (sao, thiên thạch, particles) chạy liên tục và không thấy xử lý prefers-reduced-motion (đã grep src và public/js). Không sao chép font Atkinson, ảnh, bài viết mẫu, tên tác giả. License MIT: giữ thông báo.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/content/config.ts`, `src/pages/index.astro`, `src/components/BaseHead.astro`, `src/components/Header.astro`, `src/consts.ts`, `public/js/animate.js`, `public/js/theme.js`, `tailwind.config.mjs`.
+
+## Portfolio HTML thuần (CommunityPro) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang portfolio một trang HTML/CSS/JS thuần: hero, lưới dự án, chân trang, chủ đề sáng/tối bằng biến CSS, menu hamburger
+
+[liên kết](https://github.com/CommunityPro/portfolio-html) · `CommunityPro/portfolio-html` · license: MIT (LICENSE, Communitypro 2022) · ★ 673 (2026-12-18) · đọc mã tại `6a3ea3f1`
+
+**Vì sao hay:**
+
+- src/css/style.css mở đầu bằng khối :root token: --primary-color #ffcd42, --bg-primary, --text-color, --card-background, --shadow, ba bề rộng --width-small 600px / --width-medium 1100px / --width-large 1300px; khối `[data-theme="dark"]` ghi đè đúng các biến đó.
+- src/index.html chia rõ `<header id="hero">` gồm nav + `section.header-container`, rồi `<section id="projects" class="project-container container">` và `<footer id="footer">`; head có og:\*/twitter:\* và Metatags.md hướng dẫn tạo thẻ meta.
+- src/js/script.js xử lý hamburger (toggle lớp active, đóng menu khi bấm link) và công tắc chủ đề `data-theme` có lưu cho lần sau; CSS responsive ở 1000px (lưới 2 cột) và 670px (menu cố định trượt từ phải `right: -100vw`).
+- src/css/utilities.css tách tiện ích dùng lại (`.container` max-width: var(--width-medium), `.btn` bo 30px, .btn-primary/secondary) khỏi style.css.
+
+**Học được:**
+
+- Tách style.css (bố cục) và utilities.css (container, nút).
+- Token màu + bề rộng trong :root, chủ đề tối chỉ ghi đè biến.
+- Menu di động bằng position fixed + chuyển right, không cần thư viện.
+- Kèm tài liệu hướng dẫn thẻ meta cho người dùng cuối.
+
+**Cách áp dụng:** Đọc src/index.html, src/css/style.css (khối biến) và src/js/script.js. Dùng làm điểm khởi đầu cho trang một trang tĩnh của freelancer, không cần bước build.
+
+**Tránh/giới hạn:** Đây là mẫu cộng đồng: nav có link `#` giả, breakpoint 768 để trống, hai hàm switchTheme trùng tên trong script.js, ảnh logo/profile thay bằng của bạn. Menu và công tắc chủ đề thiếu aria. License MIT: giữ thông báo.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/index.html`, `src/css/style.css`, `src/css/utilities.css`, `src/js/script.js`, `Metatags.md`.
+
+## WowFolio (portfolio HTML/CSS/JS thuần, BEM, một biến màu RGB) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang portfolio một trang thuần với hệ rem 62,5%, tên lớp BEM và toàn bộ màu nhấn sinh từ một biến RGB
+
+[liên kết](https://github.com/rammcodes/WowFolio) · `rammcodes/WowFolio` · license: MIT (LICENSE, Ram Maheshwari 2023) · ★ 595 (2026-12-18) · đọc mã tại `a18a1635`
+
+**Vì sao hay:**
+
+- style.css đặt `--themeColor: 29, 161, 242;` ở :root (định dạng R,G,B) để dùng cho cả rgb() lẫn rgba() với độ trong suốt khác nhau; đổi màu thương hiệu chỉ sửa một dòng.
+- Hệ cỡ chữ: `html { font-size: 62.5% }` rồi giảm 60%, 58%, 56% ở 1200px/900px/600px (comment ghi 75em, 56.25em, 37.5em); mọi kích thước sau đó tính theo rem.
+- index.html chia `header.main-header`, `#home-hero`, `#about`, `.skills-showcase`, `#projects`, `#contact`, `footer.main-footer`; tên lớp BEM như `main-header__sm-menu--active`.
+- script.js dựng menu toàn màn hình mobile bằng trễ lần lượt cho 4 link (0,5s; 0,8s; 1,1s; 1,4s) và đảo lại khi đóng.
+
+**Học được:**
+
+- Biến màu dạng thành phần RGB cho phép tạo biến thể trong suốt mà không thêm token.
+- Đặt html 62,5% rồi co dần theo breakpoint để cả trang co giãn.
+- BEM đặt tên theo khối + trạng thái.
+- Menu mobile xuất hiện lần lượt bằng transition-delay.
+
+**Cách áp dụng:** Đọc style.css (đầu file), index.html rồi script.js. Dùng khi cần trang portfolio/landing tĩnh không build và một màu thương hiệu dễ đổi.
+
+**Tránh/giới hạn:** Chỉ có 1 biến (không có chủ đề tối), script.js lặp lại thao tác từng link thay vì vòng lặp, ảnh dùng alt chung chung. Font PT Sans nạp từ Google, ảnh/logo không sao chép. License MIT: giữ thông báo.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `style.css`, `index.html`, `script.js`.
+
+## Space Portfolio (Next.js 14, nền vũ trụ, chuyển động Framer) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang portfolio tối giàu hiệu ứng: hero có video nền, canvas sao, các biến thể chuyển động dùng lại, thẻ dự án đơn giản
+
+[liên kết](https://github.com/sanidhyy/space-portfolio) · `sanidhyy/space-portfolio` · license: MIT (LICENSE, Sanidhya Kumar Verma 2024) · ★ 553 (2026-12-18) · đọc mã tại `a97fc010`
+
+**Vì sao hay:**
+
+- app/page.tsx ghép đúng 4 section (Hero, Skills, Encryption, Projects) trong `flex flex-col gap-20`; mỗi section là component riêng ở components/main, phần con ở components/sub.
+- lib/motion.ts xuất sẵn các biến thể Framer Motion (`slideInFromLeft(delay)`, slideInFromRight, slideInFromTop) với dịch chuyển 100px, thời lượng 0.5s, nên mọi phần tử vào theo cùng một ngôn ngữ chuyển động.
+- components/main/hero.tsx đặt `<video autoPlay muted loop>` nền (blackhole.webm) với z âm; app/layout.tsx đặt nền #030014, themeColor cùng giá trị và StarsCanvas dùng chung cho mọi trang.
+- components/sub/project-card.tsx: toàn thẻ là một Link `rel="noreferrer noopener"`, ảnh có alt = tiêu đề, viền #2A0E61, tiêu đề text-2xl; dữ liệu danh sách nằm ở constants/index.ts.
+
+**Học được:**
+
+- Tách biến thể chuyển động thành hàm nhận delay để cả trang dùng một bộ.
+- Trang chủ chỉ là danh sách section; nội dung và ảnh nằm ở constants.
+- Nền động (video + canvas sao) đặt ở layout, nội dung đặt trên với z-index.
+- Thẻ dự án là một link bao toàn thẻ, giữ rel an toàn.
+
+**Cách áp dụng:** Đọc app/page.tsx, lib/motion.ts, components/main/hero.tsx, components/sub/project-card.tsx. Dùng làm mẫu bố cục + chuyển động cho portfolio/landing của studio sáng tạo cần cảm giác điện ảnh.
+
+**Tránh/giới hạn:** Không thấy prefers-reduced-motion (đã grep app/ và components/), video nền autoPlay tốn băng thông. Không sao chép video, ảnh, logo kỹ năng, nội dung thương hiệu. Màu viết cứng dạng mã hex trong className, chưa có token đặt tên. License MIT: giữ thông báo.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/page.tsx`, `app/layout.tsx`, `app/globals.css`, `lib/motion.ts`, `components/main/hero.tsx`, `components/sub/project-card.tsx`, `constants/index.ts`.
+
 ## chanhdai.com: portfolio Next.js dạng panel kẻ đường với dữ liệu theo tính năng (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang portfolio kiêm blog cá nhân: các panel có đường kẻ viền, dữ liệu mỗi mục (dự án, kinh nghiệm, số liệu) tách thành module riêng, kèm JSON-LD và llms.txt
@@ -185,3 +423,500 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép tên, nội dung, ảnh tác giả; tên và biểu tượng VS Code/GitHub là nhãn hiệu của bên khác, màu theme gắn tên (Dracula, Nord...) có license riêng chưa kiểm. Mô phỏng IDE tốn công trên mobile (chỉ thấy vài mốc max-width 480-640px). AGENTS.md trong repo là khối tự sinh của Next, không phải luật dự án.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `portfolio.config.ts`, `styles/themes.css`, `lib/themes.ts`, `lib/bootScript.ts`, `components/ActivityBar.tsx`, `components/CommandPalette.tsx`, `app/sitemap.ts`, `styles/globals.css`, `LICENSE`.
+
+## theodorusclarence.com (bản cũ: website cá nhân Next.js + Tailwind) (7/10)
+
+**Là khuôn chuẩn cho:** khuôn website cá nhân/blog Next.js với màu chủ đạo là biến RGB trong Tailwind, chế độ tối theo class và trang chủ có mục nổi bật (blog, dự án, shorts)
+
+[liên kết](https://github.com/theodorusclarence/theodorusclarence.com) · `theodorusclarence/theodorusclarence.com` · license: GPL-3.0 (LICENSE) · ★ 821 (2026-12-18) · đọc mã tại `60e77f19`
+
+**Vì sao hay:**
+
+- tailwind.config.js khai báo `primary` 200-500 dạng `rgb(var(--tw-clr-primary-200) / <alpha-value>)` và `darkMode: 'class'`; globals.css đặt giá trị gốc `--tw-clr-primary-200: 219 255 0;` kèm chú thích hex, đổi bảng màu ở một nơi mà vẫn dùng được độ trong suốt.
+- tailwind.config.js còn có màu `dark: '#0e1111'` và keyframes `flicker`, `tilt` cho chữ hiệu ứng neon/nghiêng.
+- globals.css nạp Inter bản variable (weight 100 900) với `font-display: optional` và unicode-range chỉ latin, giảm dịch bố cục.
+- src/pages/index.tsx lấy featured posts/projects/shorts từ lib/mdx.server, dùng `InView` của react-intersection-observer để chạy hiệu ứng khi cuộn tới, và ghép BlogCard, ProjectCard, ShortsCard; components/ chia theo nhóm (buttons, content, layout, links, images, table).
+
+**Học được:**
+
+- Màu chủ đạo là biến dạng thành phần RGB để Tailwind vẫn hỗ trợ alpha.
+- Font variable subset + font-display optional.
+- Trang chủ gom nội dung nổi bật từ nhiều loại (blog, dự án, shorts) bằng một hàm lấy featured.
+- Chia components theo vai trò (buttons, content, layout, links).
+
+**Cách áp dụng:** Đọc tailwind.config.js, src/styles/globals.css rồi src/pages/index.tsx. Bắt chước cách khai báo primary bằng biến RGB và nạp font cho site cá nhân/blog.
+
+**Tránh/giới hạn:** Tác giả ghi đây là repo cũ, thiết kế mới đóng nguồn; license GPL-3.0 (copyleft), chỉ học khuôn không chép mã vào dự án đóng. Kèm Prisma/Spotify/Cloudinary, không cần cho portfolio. Không sao chép nội dung, ảnh, thương hiệu. Chỉ đọc 3 file mã chính, chưa kiểm a11y.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `tailwind.config.js`, `src/styles/globals.css`, `src/pages/index.tsx`.
+
+## Portfolio Template (HTML/CSS thuần, chú trọng ngữ nghĩa và focus) (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang portfolio tĩnh một trang có ngữ nghĩa ARIA landmark, focus chỉ hiện cho người dùng bàn phím và thang cỡ chữ bằng biến
+
+[liên kết](https://github.com/nisarhassan12/portfolio-template) · `nisarhassan12/portfolio-template` · license: GPL-3.0 (LICENSE.md); images/LICENSE.txt ghi MIT · ★ 731 (2026-12-18) · đọc mã tại `f3ed8859`
+
+**Vì sao hay:**
+
+- index.html dùng landmark rõ ràng: `<header class="header" role="banner" id="top">`, nav role=navigation, `<main role="main">`, footer role=contentinfo; thứ tự work, clients, about, contact.
+- index.js cài lớp `user-is-tabbing` lên body khi phím Tab được bấm và gỡ khi chuột bấm, để chỉ hiện viền focus cho người dùng bàn phím; nút Back to Top hiện/ẩn bằng visibility+opacity.
+- index.css khai báo thang chữ bằng biến (`--font-size-small: 1.8rem` ... `--font-size-large: 5.5rem`, `--font-size-huge: 7.5rem`), line-height 1.7/1.2 và bảng màu (--pink #ff3258, --white #f0e9f2).
+- Ảnh dự án đều có thẻ img kèm alt, icon mạng xã hội có alt và title; kho có 3 file mã (index.html 275 dòng, index.css 613 dòng, index.js 43 dòng).
+
+**Học được:**
+
+- Landmark và role đặt rõ trên header/main/footer.
+- Kỹ thuật focus chỉ cho bàn phím bằng lớp trên body.
+- Thang chữ và line-height đặt thành biến.
+- Trang portfolio tĩnh gọn trong 3 file.
+
+**Cách áp dụng:** Đọc index.html (đầu và cấu trúc), index.js rồi khối :root của index.css. Bắt chước focus bàn phím và landmark cho mọi trang portfolio tĩnh.
+
+**Tránh/giới hạn:** Alt trùng/sai (hai ảnh đều ghi "Project 1", ảnh about alt rỗng), một số alt kiểu Company 1/3 lặp lại: không bắt chước. License mã GPL-3.0 (copyleft; images/LICENSE.txt ghi MIT cho thư mục ảnh); font HK Grotesk và Jost kèm file riêng, không sao chép; ảnh/logo khách hàng giả là tài sản riêng.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `index.html`, `index.css`, `index.js`, `LICENSE.md`, `images/LICENSE.txt`.
+
+## Portfolio 3D (Three.js + GSAP, phòng 3D cuộn theo trang) (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang giới thiệu sáng tạo có cảnh 3D: lớp Experience (Three.js) tách module, tải tài nguyên có preloader, cuộn trang điều khiển camera bằng GSAP ScrollTrigger
+
+[liên kết](https://github.com/andrewwoan/abigail-bloom-portolio-bokoko33) · `andrewwoan/abigail-bloom-portolio-bokoko33` · license: MIT (LICENSE.md, Andrew Woan 2023) · ★ 543 (2026-12-18) · đọc mã tại `3402ac0a`
+
+**Vì sao hay:**
+
+- Experience/ tổ chức như một engine nhỏ: Experience.js là singleton (`static instance`) nối Sizes, Time, Resources, Camera, Renderer, Theme, World, Preloader; Controls chỉ khởi tạo sau sự kiện `enablecontrols` của preloader.
+- Experience/Utils/Sizes.js tính pixelRatio `Math.min(window.devicePixelRatio, 2)` và chia thiết bị mobile/desktop ở ngưỡng 968px, phát sự kiện switchdevice để cảnh đổi bố cục.
+- Experience/World/Controls.js nối ASScroll (cuộn mượt) với `ScrollTrigger.scrollerProxy`, mỗi section điều khiển timeline GSAP riêng; Preloader.js tạo `new GSAP.timeline()` cho phần giới thiệu và tách chữ thành span để hiện từng ký tự.
+- style.css đặt token chủ đề bằng biến (`--color-background-light: #FAF4E5`, hồng/xanh lá/xanh dương) và lớp .light-theme/.dark-theme gán lại, transition 0,5s cho nền/chữ.
+
+**Học được:**
+
+- Tách cảnh 3D thành lớp có singleton và phát sự kiện (resize, switchdevice, worldready).
+- Giới hạn pixelRatio ở 2 và chia mobile/desktop theo ngưỡng.
+- Cuộn trang đồng bộ timeline bằng scrollerProxy.
+- Preloader che thời gian tải tài nguyên, chỉ bật điều khiển khi sẵn sàng.
+
+**Cách áp dụng:** Đọc Experience/Experience.js, Experience/Utils/Sizes.js, Experience/World/Controls.js. Chỉ nên bắt chước kiến trúc khi trang cần cảnh 3D tương tác; trang thông thường dùng mẫu nhẹ hơn.
+
+**Tránh/giới hạn:** Đây là bản dựng lại thiết kế của một tác giả khác (ghi trong mô tả), nên không sao chép thiết kế, mô hình 3D (.glb), ảnh, văn bản; chỉ học kiến trúc. Đã không đọc tài nguyên nhị phân. Nặng, cần dự phòng cho thiết bị yếu và prefers-reduced-motion (chưa thấy). License MIT: giữ thông báo.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `Experience/Experience.js`, `Experience/Utils/Sizes.js`, `Experience/Preloader.js`, `Experience/World/Controls.js`, `style.css`, `index.html`.
+
+## aulianza.id (website cá nhân Next.js chia theo module) (7/10)
+
+**Là khuôn chuẩn cho:** khuôn website cá nhân Next.js + Tailwind chia module theo tính năng (about, blog, contact, chat...), layout phản hồi theo trang và SEO cấu hình tập trung
+
+[liên kết](https://github.com/aulianza/aulianza.id) · `aulianza/aulianza.id` · license: GPL-3.0 (LICENSE) · ★ 528 (2026-12-18) · đọc mã tại `e80405a8`
+
+**Vì sao hay:**
+
+- src/modules/ có thư mục theo tính năng (about, blog, chat, cmdpallete, contact...), mỗi cái có components/ và index.ts re-export (vd modules/contact/index.ts chỉ `import Contact from './components/Contact'`); Contact.tsx ghép SocialMediaList, BookACall, ContactForm.
+- Nội dung tĩnh ở src/common/constant/ tách riêng (about.ts, careers.ts, education.ts, stacks.tsx, menu.tsx...), menu là mảng MenuItemProps có `isShow`.
+- tailwind.config.js bật `darkMode: 'class'`, màu `dark: '#121212'`, `light: '#fafafa'` và biến font qua `var(--onestSans-font)`; globals.css lặp lại `--color-dark/--color-light` cho lớp .dark/.light.
+- Layout (common/components/layouts/index.tsx) quyết định header đầy trang theo đường dẫn (blog, learn, playground) và ẩn nút chat ở /guestbook; next-seo.config.js cấu hình canonical, og:image 3 kích thước (800x600, 1200x630, 1600x900) và twitter card.
+- Card.tsx dùng nền `hsla(0, 0%, 100%, 0.05)` kèm viền inset cùng độ trong suốt, kiểu thẻ kính mờ tối.
+
+**Học được:**
+
+- Chia theo tính năng: module/<tên>/components + index.ts.
+- Constant tách khỏi component; menu là dữ liệu.
+- SEO mặc định đặt trong một file next-seo.config.js với og:image nhiều kích thước.
+- Thẻ kính mờ bằng nền trắng 5% + viền inset.
+
+**Cách áp dụng:** Đọc src/modules/contact/\*, src/common/constant/menu.tsx, tailwind.config.js, next-seo.config.js. Dùng để tổ chức site cá nhân/blog của người làm sáng tạo khi có nhiều tính năng.
+
+**Tránh/giới hạn:** License GPL-3.0 (copyleft): chỉ học cấu trúc, không chép mã vào dự án đóng. Repo kèm Prisma/Firebase/chat/AI nên phức tạp hơn nhu cầu portfolio; không sao chép ảnh, nội dung, thương hiệu tác giả. Chưa kiểm a11y.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `src/modules/contact/index.ts`, `src/modules/contact/components/Contact.tsx`, `src/common/constant/menu.tsx`, `src/common/components/layouts/index.tsx`, `src/common/components/elements/Card.tsx`, `src/common/styles/globals.css`, `tailwind.config.js`, `next-seo.config.js`.
+
+## Devfolio (Gatsby + Tailwind, trang một cột tối giản) (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang cá nhân tối giản kiểu tài liệu: tiêu đề section ở cột trái, nội dung bên phải, dữ liệu trong gatsby-config
+
+[liên kết](https://github.com/RyanFitzgerald/devfolio) · `RyanFitzgerald/devfolio` · license: MIT (LICENSE.md, Ryan Fitzgerald 2020) · ★ 489 (2026-12-18) · đọc mã tại `66a7342a`
+
+**Vì sao hay:**
+
+- src/components/section/index.jsx là một wrapper duy nhất (tiêu đề + nội dung) với bảng lớp Tailwind gom thành object `classes`: `md:flex`, tiêu đề `md:max-w-150`, chữ `uppercase tracking-widest text-sm text-gray-600`, nội dung `md:pl-20`; mọi section dùng lại.
+- src/pages/index.jsx đọc about/projects/experience/skills từ siteMetadata và chỉ dựng section khi dữ liệu có; mục blog chỉ hiện `{!noBlog && <SectionBlog posts={posts} />}`.
+- gatsby-config.js chú thích rõ trường bắt buộc/tùy chọn (`// Optional: List your projects, they must have name and description`), nên người dùng chỉ sửa một file.
+- tailwind.config.js rất nhỏ: chỉ thêm breakpoint `xs: '480px'`; src/components/seo/index.jsx dùng Helmet tạo title dạng "trang | tên site", description và og:title.
+
+**Học được:**
+
+- Một component Section làm khuôn cho mọi khối nội dung, lớp CSS gom thành object cho dễ đọc.
+- Section chỉ render khi dữ liệu tồn tại.
+- Giữ cấu hình Tailwind tối thiểu, đặt kiểu bài viết trong @layer base (.blog-content).
+- SEO là một component nhận title/description, ghép với tên site.
+
+**Cách áp dụng:** Đọc src/components/section/index.jsx, src/pages/index.jsx rồi gatsby-config.js. Bắt chước khuôn cột trái-phải và dữ liệu một file cho trang cá nhân hoặc CV trực tuyến.
+
+**Tránh/giới hạn:** Gatsby/Tailwind phiên bản cũ (có `fields: [frontmatter___date]` kiểu Gatsby 3-4), cần nâng khi tái dùng. Sao 489 (<500). Không sao chép tên, văn bản lorem, ảnh. Không có chủ đề tối. License MIT: giữ thông báo.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/components/section/index.jsx`, `src/components/section-projects/index.jsx`, `src/pages/index.jsx`, `src/components/seo/index.jsx`, `gatsby-config.js`, `tailwind.config.js`, `src/css/index.css`.
+
+## Portfolio Next.js điều khiển bằng file cấu hình + token HSL (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang portfolio/blog cá nhân: toàn bộ nội dung nằm trong src/config/\*.ts, trang chủ ghép từ các thẻ lặp
+
+[liên kết](https://github.com/iAmCorey/coreychiu-portfolio-template) · `iAmCorey/coreychiu-portfolio-template` · license: MIT (đọc LICENSE: giữ dòng bản quyền và thông báo MIT khi dùng lại mã) · ★ 459 (2026-12-18) · đọc mã tại `170f9e20`
+
+**Vì sao hay:**
+
+- src/config/infoConfig.ts gom nội dung bằng `export * from './career'`, './projects', './education'...; page.tsx chỉ import `headline, introduction, projects, techIcons` nên đổi nội dung không đụng JSX.
+- src/app/page.tsx: hero lưới `grid-cols-1 md:grid-cols-2` (chữ trái, IconCloud phải), danh sách dự án `grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-3`.
+- Career.tsx dùng `<dl>` với `<dt className="sr-only">Company</dt>` và `aria-label` cho khoảng ngày: thẻ kinh nghiệm có ngữ nghĩa cho trình đọc màn hình.
+- src/styles/tailwind.css định nghĩa token HSL `--primary: 171 70% 40%`, `--radius: 0.75rem` cho cả :root và .dark; layout.tsx đặt title template `%s - ${name}` và link RSS trong metadata.
+
+**Học được:**
+
+- Tách nội dung ra src/config (một file/mảng mỗi mục) để trang chỉ là ghép thẻ
+- Token màu dạng HSL không đơn vị trong :root/.dark, một màu nhấn duy nhất
+- Thẻ danh sách dùng dl/dt sr-only thay cho div thuần
+- Metadata dùng title template + RSS alternates; có sitemap.ts, robots.ts, feed/route.ts
+
+**Cách áp dụng:** Mở src/app/page.tsx rồi src/config/infoConfig.ts và src/styles/tailwind.css. Bắt chước cách tách cấu hình và thẻ Career/Education cho trang giới thiệu cá nhân hay freelancer.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Có analytics, GitHub snake, tweet grid phụ thuộc dịch vụ ngoài; icon cloud và logo công ty là tài sản riêng của tác giả. Chưa kiểm test và hiệu năng.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/page.tsx`, `src/app/layout.tsx`, `src/components/home/Career.tsx`, `src/styles/tailwind.css`, `src/config/infoConfig.ts`.
+
+## Portfolio dev tối với Reveal framer-motion và font co theo màn hình (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang portfolio một trang nền tối: Hero, About, Skills, Projects, Contact, Footer với cuộn hiện dần
+
+[liên kết](https://github.com/shubh73/devfolio) · `shubh73/devfolio` · license: MIT (đọc LICENSE: giữ dòng bản quyền và thông báo MIT khi dùng lại mã), LICENSE.md ghi bản quyền 2022 của tác giả · ★ 453 (2026-12-18) · đọc mã tại `5b0b0dad`
+
+**Vì sao hay:**
+
+- pages/index.js xếp section theo thứ tự `<Hero> <About1> <Skills> <About2> <Projects> <Contact>` rồi `<Footer>`: một trang, thứ tự kể chuyện cố định.
+- tailwind.config.js ghi đè toàn bộ bảng màu: `purple: "#8b31ff"`, indigo light/dark, hai thang gray light 1-4 và dark 1-5; thêm breakpoint `xs: "475px"`.
+- styles/globals.scss co cỡ chữ gốc theo màn hình: 14px từ 320, 15px từ 768, 16px từ 1024, 18px từ 1536, 22px từ 2000: cả layout rem co theo.
+- components/Reveal/Reveal.js bọc con bằng motion.div `initial {opacity 0, y 4rem}`, `whileInView`, `viewport={{ once: true }}`, ease [0.5,0,0,1].
+- Loader.module.scss dùng `@media (prefers-reduced-motion: reduce)` để ẩn thanh tiến trình: có xử lý giảm chuyển động.
+
+**Học được:**
+
+- Bọc mọi section trong một Reveal dùng lại, chạy một lần (once: true)
+- Co cỡ chữ gốc html theo breakpoint thay vì sửa từng text-size
+- Bảng màu tự đặt thay màu mặc định Tailwind để cả trang chỉ có một tím + thang xám
+- Tôn trọng prefers-reduced-motion trong loader
+
+**Cách áp dụng:** Đọc pages/index.js, components/Reveal/Reveal.js và styles/globals.scss. Dùng cho portfolio lập trình viên/sáng tạo cần cảm giác nền tối, nhấn tím.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Có Cursor tùy biến, SoundBar/âm thanh và Meteors trang trí: bật âm mặc định là xấu cho UX, nên bỏ. Dùng pages router và framer-motion cũ. Không sao chép tên 'calibre' font nếu không có giấy phép.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `pages/index.js`, `tailwind.config.js`, `styles/globals.scss`, `components/Reveal/Reveal.js`, `components/Loader/Loader.module.scss`.
+
+## Portfolio backend: token chữ clamp, kiểm tương phản, chuyển chế độ (7/10)
+
+**Là khuôn chuẩn cho:** khuôn site portfolio có hệ token chữ co giãn, kiểm tương phản bằng script và công tắc 'chế độ' bằng link thật
+
+[liên kết](https://github.com/randifajar/developer-portfolio) · `randifajar/developer-portfolio` · license: MIT (LICENSE, bản quyền 2026 Randi Fajar Wicaksono) · ★ 452 (2026-12-18) · đọc mã tại `38684d56`
+
+**Vì sao hay:**
+
+- src/app/globals.css khai thang chữ bằng clamp có thành phần rem, vd `--text-display-hero: clamp(2.5rem, 1.6rem + 4vw, 4.5rem)`, rồi `--text-body: 1rem`, `--text-meta: 0.875rem`: chín bậc theo thứ bậc nội dung.
+- docs/design/v2/tokens.css ghi 'ĐÃ ĐO': 93 cặp màu kiểm, ngưỡng nội bộ 4.8 (cao hơn AA 4.5) và ngưỡng 3.3 chỉ cho viền điều khiển/focus; scripts/check-contrast.ts in cả ma trận (import `NON_TEXT_SCOPE`).
+- src/components/layout/mode-switch.tsx dùng link thật cho ba chế độ (Overall/Backend/Infrastructure), `aria-current="page"`, nhãn ngắn 'Infra' dưới 640 px để khớp tên truy cập; route (modes)/backend, (modes)/infrastructure có opengraph-image.
+- Có e2e/accessibility.spec.ts, sitemap.ts, robots.ts, workflows smoke-check và release-audit: kiểm tra chất lượng nằm trong CI.
+
+**Học được:**
+
+- Đo tương phản bằng script thay vì mắt, đặt ngưỡng nội bộ cao hơn chuẩn
+- Thang chữ clamp có thành phần rem để zoom chữ vẫn hoạt động
+- Công tắc chế độ là link thật, đánh dấu bằng aria-current và hình dạng
+- Mỗi route có ảnh OG riêng
+
+**Cách áp dụng:** Đọc docs/design/v2/tokens.css đầu file, scripts/check-contrast.ts và mode-switch.tsx. Dùng khi cần portfolio nghiêm ngặt về a11y và có nhiều 'góc nhìn' cho cùng một hồ sơ.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Repo có kho tài liệu quy trình và CLAUDE.md riêng của tác giả; không sao chép nội dung/kế hoạch đó. Font Geist/Archivo có giấy phép OFL riêng. Chưa chạy test hay CI.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/globals.css`, `docs/design/v2/tokens.css`, `scripts/check-contrast.ts`, `src/components/layout/mode-switch.tsx`.
+
+## Portfolio + blog Next.js/Sanity với hiện dần Slide và nền noise (7/10)
+
+**Là khuôn chuẩn cho:** khuôn site portfolio kèm blog, dự án, ảnh (/photos) và trang heroes, nội dung đến từ Sanity
+
+[liên kết](https://github.com/Evavic44/victoreke.com) · `Evavic44/victoreke.com` · license: MIT (LICENSE, bản quyền 2023 Victor Eke) · ★ 447 (2026-12-18) · đọc mã tại `9ec78cab`
+
+**Vì sao hay:**
+
+- app/ có route `about`, `blog/[post]`, `projects/[project]`, `photos`, `studio` (Sanity) và `blog/not-found.tsx`, `loading.tsx` riêng cho bài/dự án: đủ trạng thái tải và lỗi.
+- app/components/pages/Heroes.tsx dựng danh sách `grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6` từ truy vấn `heroesQuery`; mỗi thẻ có viền `dark:border-zinc-800 border-zinc-200`.
+- app/animation/Slide.tsx: hiện dần khi vào khung nhìn bằng `useInView(..., { once: true })`, từ `translateY: 10` về 0: độ dịch chỉ 10 px, kiềm chế.
+- app/styles/globals.css phủ ảnh noise `background-size: 200px 200px` lên body, heading dùng biến font `--incognito`; layout.tsx đặt `metadataBase: new URL(options.url)` cho OG.
+
+**Học được:**
+
+- Mỗi route nội dung có loading + not-found riêng
+- Một wrapper Slide dùng lại cho mọi khối thay vì animation rải rác
+- Danh sách lưới 1/2/4 cột + dark: biến thể Tailwind trên từng thẻ
+- Nền noise PNG nhỏ để tạo chất liệu cho trang tối giản
+
+**Cách áp dụng:** Đọc app/page.tsx, app/components/pages/Heroes.tsx, app/animation/Slide.tsx. Dùng cho portfolio có blog và nội dung quản lý bằng CMS headless.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Cần Sanity project, Buy-me-a-coffee, comments (Giscus): phụ thuộc dịch vụ. Ảnh, noise.png, font 'Incognito' và danh sách 'heroes' là của tác giả.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/page.tsx`, `app/components/pages/Heroes.tsx`, `app/animation/Slide.tsx`, `app/styles/globals.css`, `app/layout.tsx`.
+
+## Portfolio freelancer: atomic design, case study, trang recruiter (7/10)
+
+**Là khuôn chuẩn cho:** khuôn site freelancer/tư vấn có trang case study xen kẽ trái-phải, trang dành cho nhà tuyển dụng, tổ chức component atomic
+
+[liên kết](https://github.com/jakeherp/portfolio) · `jakeherp/portfolio` · license: MIT (LICENCE.md, bản quyền 2022 Jacob Herper) · ★ 447 (2026-12-18) · đọc mã tại `e358167f`
+
+**Vì sao hay:**
+
+- src/components chia `atoms/molecules/organisms/templates`, mỗi component một thư mục kèm `.stories.tsx`, `.test.tsx` và `__snapshots__` (vd Header): UI có test và Storybook.
+- CaseStudy.tsx tính `isEven = index % 2 === 0` để đảo `md:flex-row` / `md:flex-row-reverse`: ảnh trái-phải xen kẽ, kèm logo khách (`alt={client.name}`).
+- src/app/(user)/page.tsx: HeroSection rồi `<section id="tools" ...>` logo công cụ có `aria-label`; có thêm route `recruiters`, `uses`, `case-studies/[slug]`, `contact`; metadata có title, description, keywords.
+- tailwind.config.js đặt `'off-black': '#14142B'` và thang grey 0-900 tông tím-xanh, `darkMode: 'class'`; SkipToContent.tsx dùng `sr-only ... focus:not-sr-only`.
+
+**Học được:**
+
+- Dựng phần lặp bằng atom/molecule có story + test
+- Xen kẽ bố cục thẻ case study bằng chỉ số chẵn/lẻ
+- Trang riêng 'recruiters' và 'uses' cho đối tượng cụ thể của freelancer
+- Link bỏ qua nội dung (skip link) ngay đầu trang
+
+**Cách áp dụng:** Đọc src/app/(user)/page.tsx, CaseStudy.tsx và tailwind.config.js. Áp dụng cho trang portfolio của agency nhỏ/freelancer cần case study và trang chuyển đổi.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Dữ liệu lấy từ Sanity CMS (cần tài khoản), có Sentry; logo khách hàng và nội dung case study là của tác giả. Chưa chạy test.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/(user)/page.tsx`, `src/components/molecules/CaseStudy/CaseStudy.tsx`, `src/components/atoms/SkipToContent/SkipToContent.tsx`, `tailwind.config.js`.
+
+## Trang cá nhân Next.js: tile cuộn, con trỏ splash có kiểm tra giảm chuyển động (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang cá nhân một màn hình hero tương tác kèm trang projects/thoughts/uses/stats, token màu Tailwind v4
+
+[liên kết](https://github.com/dlarroder/dalelarroder) · `dlarroder/dalelarroder` · license: MIT (LICENSE, bản quyền 2022 Dale Larroder) · ★ 444 (2026-12-18) · đọc mã tại `ab7ea07e`
+
+**Vì sao hay:**
+
+- app/tailwind.css dùng Tailwind v4: `@custom-variant dark (&:where(.dark, .dark *))`, token sáng `--accent: #8e2c3b` và tối `--accent: #e08592`, có `--surface-raised`, `--surface-sunk`, rồi ánh xạ qua `@theme inline`.
+- app/components/splash-cursor.tsx bỏ mô phỏng khi `(prefers-reduced-motion: reduce)` hoặc thiết bị không có con trỏ tinh (`hover: hover) and (pointer: fine)`): hiệu ứng nặng có đường lùi.
+- app/components/tiles/tile.tsx tính độ mờ theo tiến độ cuộn `Math.min(1, Math.max(0, progress * 4))`, và mờ dần khi `progress > 0.85`: chuyển cảnh theo cuộn, chạy trên Lenis (LenisProvider).
+- hero.tsx giữ danh sách trang `['projects', 'thoughts', 'uses', 'stats']` và cột nội dung 672 px; có opengraph-image.tsx, sitemap.ts, robots.ts.
+
+**Học được:**
+
+- Hiệu ứng canvas nặng phải có điều kiện tắt cho reduced-motion và cảm ứng
+- Dùng cặp token accent sáng/tối + surface-raised/sunk thay nhiều màu
+- Chuyển cảnh theo cuộn bằng một hàm tiến độ thuần túy
+- Giữ cột chữ hẹp (672 px) cho trang cá nhân
+
+**Cách áp dụng:** Đọc app/tailwind.css, app/components/splash-cursor.tsx và tiles/tile.tsx. Dùng cho landing creative/studio muốn hero tương tác mà vẫn có đường lùi tiếp cận.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Có tích hợp Spotify, WakaTime, GitHub contributions cần khóa API riêng. Chưa kiểm hiệu năng canvas. Tên, bio và các dự án là của tác giả.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/tailwind.css`, `app/components/splash-cursor.tsx`, `app/components/tiles/tile.tsx`, `app/components/hero/hero.tsx`, `app/page.tsx`.
+
+## Portfolio kiểu bento bằng Astro (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang chủ portfolio một trang dạng lưới bento các thẻ Card (works, blog, travel, guestbook)
+
+[liên kết](https://github.com/Ladvace/astro-bento-portfolio) · `Ladvace/astro-bento-portfolio` · license: MIT (LICENSE, 'Gianmarco Cavallo and others'); font Departure Mono có LICENSE riêng · ★ 405 (2026-12-18) · đọc mã tại `e01ff42d`
+
+**Vì sao hay:**
+
+- src/pages/index.astro: lưới `grid gap-2 max-w-6xl ... md:grid-cols-2 ... lg:grid-rows-8 lg:grid-cols-4` cao `max(100dvh,750px)`; từng ô khai báo `colSpan`/`rowSpan` qua prop của Card.
+- src/components/Card/index.astro có props `title, colSpan, rowSpan, href, height, padding, arrowCorner, prefetch` và chuỗi `chrome` gồm `rounded-lg border ... hover:border-primary-500`: một thẻ dùng lại cho mọi ô.
+- Ba component (AvatarCompanion, ChristmasLights, GithubStarHint) đều có `@media (prefers-reduced-motion: reduce)`: hiệu ứng trang trí đều có khối giảm chuyển động.
+- src/lib/card-grids.ts, card-morph.ts và layouts/BasicLayout, LayoutBlogPost, LayoutWork: tách bố cục theo kiểu trang; có thư mục guestbook gồm form, phân trang, trả lời.
+
+**Học được:**
+
+- Lưới bento: container lưới + Card nhận colSpan/rowSpan như prop
+- Prefetch bằng prop (hover/viewport/load/tap) ngay trên thẻ liên kết
+- Mọi hiệu ứng trang trí gói trong prefers-reduced-motion
+- Tách layout theo loại trang (work, blog post, basic)
+
+**Cách áp dụng:** Đọc src/pages/index.astro rồi src/components/Card/index.astro. Dùng cho trang chủ designer/dev cần tổng quan nhiều mục trong một màn hình.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Nhiều trang trí (avatar dither blender, đèn Giáng sinh, sprite pixel) và font Departure Mono có license riêng ở src/assets/fonts: không sao chép. Guestbook cần backend. Chưa chạy build.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/pages/index.astro`, `src/components/Card/index.astro`, `src/components/AvatarCompanion.astro`.
+
+## Portfolio React điều khiển bằng JSON, theme sáng/tối (7/10)
+
+**Là khuôn chuẩn cho:** khuôn portfolio React Vite có nội dung ở file JSON (profile/\*.json), route nạp lười, theme sáng/tối kiểu bento
+
+[liên kết](https://github.com/mayankagarwal09/dev-portfolio) · `mayankagarwal09/dev-portfolio` · license: MIT (LICENSE.md) · ★ 401 (2026-12-18) · đọc mã tại `b079d4a5`
+
+**Vì sao hay:**
+
+- src/constants/endpoints.js ánh xạ 9 mục tới `profile/projects.json`, `profile/experiences.json`, ...: toàn bộ nội dung tải từ JSON, đổi nội dung không build lại.
+- src/MainApp.jsx đọc `routes.json` rồi `React.lazy(() => import(`./components/${route.component}.jsx`))` để sinh Route: menu và trang do dữ liệu quyết định.
+- src/theme/themes.js định nghĩa lightTheme/darkTheme với `accentColor: '#4f46e5'`, `accentColor2: '#7c3aed'`, `shadowSm`, `navbarBackground` trong suốt, cùng bộ khóa cho hai theme.
+- ProjectCard.jsx là `<article className="tile ... span-4 project-card--featured">` với alt cho ảnh; useDarkMode.js lưu lựa chọn vào localStorage (`STORAGE_KEY = 'darkMode'`) và bọc try/catch.
+
+**Học được:**
+
+- Nội dung trong JSON + một bảng endpoints
+- Sinh route từ dữ liệu bằng React.lazy
+- Hai theme cùng bộ khóa, có accent thứ hai chỉ dùng cho gradient
+- Thẻ ô lưới dùng lớp span-N để thẻ nổi bật chiếm 4 cột
+
+**Cách áp dụng:** Đọc src/MainApp.jsx, src/theme/themes.js và public/profile/\*.json. Dùng cho portfolio cần người không biết code tự sửa nội dung qua JSON.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). React cũ kèm styled-components và nhiều CSS tay trong src/css; chưa kiểm bundle. Nội dung hồ sơ trong profile/\*.json là dữ liệu cá nhân của tác giả.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/MainApp.jsx`, `src/theme/themes.js`, `src/constants/endpoints.js`, `src/components/projects/ProjectCard.jsx`, `src/hooks/useDarkMode.js`.
+
+## Portfolio sáng tạo 3D với menu tròn (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang chủ portfolio sáng tạo một màn hình: mô hình 3D nền, điều hướng tròn đặt theo góc, trang phụ về/dự án/liên hệ
+
+[liên kết](https://github.com/codebucks27/Next.js-Creative-Portfolio-Website) · `codebucks27/Next.js-Creative-Portfolio-Website` · license: MIT (LICENSE.md, bản quyền 2024-present CODEBUCKS) · ★ 401 (2026-12-18) · đọc mã tại `1afc669b`
+
+**Vì sao hay:**
+
+- src/app/page.js chỉ gồm ảnh nền `fill` `opacity-50` + `<Navigation/>` + `<RenderModel><Wizard/></RenderModel>`: trang chủ là một cảnh, không cuộn.
+- src/components/navigation/index.jsx tính `angleIncrement = 360 / BtnList.length`, đổi bố cục theo `useScreenSize` (480/768/1024) và dùng container framer-motion `staggerChildren: 0.3`.
+- tailwind.config.js định nghĩa token qua biến `rgb(var(--background))`, `--accent: 254 254 91`, đổ bóng `glass-sm`, `animate spin-slow` 40 s và breakpoint `xs: '480px'`; data.js ghi lại bảng màu.
+- Cấu trúc `(sub pages)` có layout riêng cho about/projects/contact; models 3D tách file `*Client.jsx` để chỉ chạy phía client.
+
+**Học được:**
+
+- Điều hướng tròn: chia góc đều theo số nút, rơi về danh sách ở màn nhỏ
+- Token màu dạng `rgb(var(--x))` để đổi theme chỉ một chỗ
+- Tách thành phần 3D thành file \*Client để SSR không lỗi
+- Dữ liệu dự án/nút nằm trong src/app/data.js
+
+**Cách áp dụng:** Đọc src/app/page.js, src/components/navigation/index.jsx và tailwind.config.js. Dùng khi khách muốn trang 'wow' tương tác 3D cho creative/game studio.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Mô hình 3D (wizard, mũ, gậy), ảnh nền và âm thanh là tài sản riêng của tác giả/tutorial; LICENSE.md ghi 'CODEBUCKS' nên kiểm lại phạm vi trước khi dùng thương mại. Nặng, cần WebGL; chưa kiểm hiệu năng và a11y.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/page.js`, `src/app/data.js`, `tailwind.config.js`, `src/components/navigation/index.jsx`.
+
+## Trang bio-link (thay Linktree) Next.js (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang liên kết cá nhân một cột cho creator: avatar, mô tả, danh sách link bật/tắt bằng dữ liệu
+
+[liên kết](https://github.com/realvjy/nxt-lnk) · `realvjy/nxt-lnk` · license: MIT (LICENSE.md) · ★ 382 (2026-12-18) · đọc mã tại `660fc4b4`
+
+**Vì sao hay:**
+
+- data/BioData.js gom hồ sơ (name, avatar, description, `nftAvatar: true`, footerText) và data/LinksData.js liệt kê link với `type`, `icon`, `on: true/false`: bật tắt link bằng cờ, không sửa JSX.
+- public/noflash.js chọn theme trước khi vẽ: ưu tiên localStorage rồi `prefers-color-scheme: dark`, thêm lớp lên body: tránh nháy sáng/tối.
+- styles/theme.config.js định nghĩa cặp light/dark với `bg.tertiary: 'rgba(0,0,0,0.03)'` và `text.secondary`, dùng với styled-components ThemeProvider.
+- components/Seo.js dùng NextSeo với ảnh OG `width: 1200, height: 630` và twitter `summary_large_image`.
+
+**Học được:**
+
+- Tách hồ sơ và danh sách link thành file dữ liệu
+- Script chống nháy theme chạy trước khi vẽ
+- Cặp token bg/text cho sáng/tối trong một file
+- SEO/OG ảnh 1200x630 tạo từ cấu hình
+
+**Cách áp dụng:** Đọc data/LinksData.js, components/WebLinks.js và public/noflash.js. Dùng cho trang link-in-bio của nghệ sĩ/creator hoặc trang 'link' cho sự kiện.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). WebLinks.js dài 523 dòng, styled-components trộn nhiều logic; avatar, tiêu đề SVG (title.svg) và icon NFT là tài sản của tác giả. Link và tên mytiny.page/vjy.me là của tác giả.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `data/BioData.js`, `data/LinksData.js`, `components/Seo.js`, `styles/theme.config.js`, `public/noflash.js`, `components/WebLinks.js`.
+
+## Website nhiếp ảnh: nửa trái cố định, nửa phải cuộn, thẻ thành phố (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang chủ nhiếp ảnh chia đôi (slider ảnh cố định + cột thẻ cuộn) kèm bản đồ khám phá, ảnh theo thành phố, dashboard
+
+[liên kết](https://github.com/ECarry/photography-website) · `ECarry/photography-website` · license: MIT (LICENSE, bản quyền Sera) · ★ 380 (2026-12-18) · đọc mã tại `1808bad0`
+
+**Vì sao hay:**
+
+- src/app/(home)/page.tsx: cột trái `lg:fixed lg:top-0 lg:left-0 lg:h-screen` chứa SliderView, cột phải cuộn gồm ProfileCard, LatestTravelCard, CitiesView; có `export const revalidate = 3600` (ISR 1 giờ) và prefetch tRPC.
+- src/modules/home/ui/components/city-card.tsx: `AspectRatio ratio={0.75 / 1}` bọc BlurImage có `blurhash`, `sizes="(max-width: 767px) 100vw, ..."`, `quality={65}` và làm mờ khi hover chỉ trên lg.
+- src/components/photo-carousel.tsx dùng Embla với Autoplay `autoplayDelay = 6000`, `stopOnInteraction: false`, chấm điều hướng theo scrollSnaps.
+- Route group `(home)`, `(photograph)/p/[id]`, `(dashboard)`, `(auth)`: tách khu công khai, trang ảnh, quản trị; có `sitemap.ts`, `robots.ts` và `discover/` có bản đồ Mapbox.
+
+**Học được:**
+
+- Chia đôi màn hình: nửa fixed + nửa cuộn, về dọc khi dưới lg
+- Ảnh dùng blurhash + sizes + quality thay vì ảnh lớn thô
+- Carousel tự chạy 6 s nhưng không dừng khi người dùng tương tác
+- Nhóm route theo vai trò (home/photograph/dashboard)
+
+**Cách áp dụng:** Đọc src/app/(home)/page.tsx và city-card.tsx. Dùng cho site nhiếp ảnh có nhiều bộ ảnh theo địa điểm.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). DESIGN.md trong repo là tài liệu mô tả ngôn ngữ thiết kế của một hãng khác: không sao chép nội dung hay nhận diện đó. Cần S3, Mapbox, CMS tự dựng. Chưa kiểm dashboard.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/(home)/page.tsx`, `src/modules/home/ui/components/city-card.tsx`, `src/components/photo-carousel.tsx`, `src/app/globals.css`.
+
+## Starter portfolio tối giản với hiện dần stagger và mục lục bài (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang cá nhân một cột cực tối giản có bài viết MDX (guides/examples) và mục lục 'on this page'
+
+[liên kết](https://github.com/raphaelsalaja/sylph) · `raphaelsalaja/sylph` · license: MIT (LICENSE.md) · ★ 344 (2026-12-18) · đọc mã tại `f6da0a73`
+
+**Vì sao hay:**
+
+- components/screens/home/index.tsx chỉ gồm tiêu đề, một đoạn, hai `<Posts category=...>` và Footer, bọc bằng `FadeIn.Container/Item`: một cột, ít phần tử.
+- components/motion/staggers/fade/index.tsx: `staggerChildren: 0.05`, `delayChildren: 0.2`, item `opacity 0, y 16, blur(4px)` về rõ bằng spring `stiffness: 150, damping: 19`.
+- components/on-this-page/index.tsx gom h1-h3 có id và theo dõi bằng IntersectionObserver `threshold: 0`: mục lục bài viết bám theo cuộn.
+- Nội dung nằm trong app/(posts)/guides/posts/\*.mdx và examples/posts; app/api/og/route.tsx sinh ảnh OG; styles/main.css và module CSS riêng cho footnote, preview.
+
+**Học được:**
+
+- Một bộ Container/Item stagger dùng lại cho mọi trang
+- Chuyển cảnh có blur 4 px + spring thay vì easing dài
+- Mục lục bài viết từ heading có id và IntersectionObserver
+- Bài viết là MDX theo thư mục category
+
+**Cách áp dụng:** Đọc components/screens/home/index.tsx, motion/staggers/fade/index.tsx và on-this-page/index.tsx. Dùng cho trang cá nhân/ghi chú của nhà thiết kế cần giữ rất tối giản.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Chỉ có một cột chữ, không có bố cục gallery/dự án: không hợp trang cần trưng bày ảnh. Nút Deploy (components/deploy) trỏ dịch vụ Vercel, nên bỏ. Chưa kiểm a11y.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `components/screens/home/index.tsx`, `components/motion/staggers/fade/index.tsx`, `components/on-this-page/index.tsx`, `app/page.tsx`.
+
+## Trang cá nhân/notebook với DESIGN.md và token oklch (7/10)
+
+**Là khuôn chuẩn cho:** khuôn site cá nhân dạng sổ ghi chú: một cột, token oklch sáng/tối, ghi lại luật thiết kế trong DESIGN.md, JSON-LD và llms.txt
+
+[liên kết](https://github.com/BartoszJarocki/jarocki.me) · `BartoszJarocki/jarocki.me` · license: MIT (LICENSE, bản quyền 2022 Bartosz Jarocki) · ★ 329 (2026-12-18) · đọc mã tại `1e911592`
+
+**Vì sao hay:**
+
+- DESIGN.md (501 dòng) có mục Overview, Colors, Typography, Page layout, The index row, Note pages, Share image, Text mode: luật thiết kế viết thành văn bản kèm giá trị cụ thể (YAML đầu file liệt kê `bg-light: oklch(98.4% 0.0025 95)`).
+- src/styles/index.css khai `--bg`, `--ink`, `--body`, `--faint`, `--rule`, `--wash`, `--value` bằng oklch và đảo sang bộ khác khi tối (`--bg: oklch(15.5% 0.004 70)`): một nhấn màu ấm duy nhất cho giá trị trong code.
+- src/components/PageShell.tsx đặt `sections = ['notes', 'work', 'about']`, nhận `seoTitle`, `article`, `noindex` và gắn JsonLd; src/pages/index.tsx dựng `'@type': 'ProfilePage'` (schema.org).
+- Có `src/pages/api/llms.txt.ts`, `rss.xml.ts`, `markdown/[[...path]].ts`: cùng nội dung xuất ra RSS, markdown và văn bản cho máy.
+
+**Học được:**
+
+- Ghi luật thiết kế vào DESIGN.md để agent bám theo
+- Dùng oklch cho bộ xám ấm sáng/tối, một nhấn màu
+- Một PageShell cho SEO, JSON-LD, điều hướng
+- Xuất nội dung ở nhiều định dạng (RSS, markdown, llms.txt)
+
+**Cách áp dụng:** Đọc DESIGN.md rồi src/styles/index.css và PageShell.tsx. Dùng cho site cá nhân hoặc studio nhỏ nơi chữ là trọng tâm.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Font Geist Pixel/Mono là của Vercel (kiểm giấy phép riêng). Nền backdrop từ dữ liệu GitHub và Clock không phù hợp mọi ngành. Chưa kiểm phần demo trong docs/ai-series.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `DESIGN.md`, `src/styles/index.css`, `src/components/PageShell.tsx`, `src/pages/index.tsx`.
+
+## Portfolio nhiếp ảnh Tailwind tĩnh (lưới ảnh + lightbox) (6/10)
+
+**Là khuôn chuẩn cho:** khuôn trang portfolio nhiếp ảnh tĩnh một lưới ảnh có lightbox, chế độ tối và menu hamburger thuần HTML/Tailwind
+
+[liên kết](https://github.com/JoaoFranco03/photography-portfolio) · `JoaoFranco03/photography-portfolio` · license: MIT (đọc LICENSE: giữ dòng bản quyền và thông báo MIT khi dùng lại mã) · ★ 478 (2026-12-18) · đọc mã tại `9de2a663`
+
+**Vì sao hay:**
+
+- index.html (349 dòng) dựng lưới ảnh bằng flex-wrap, mỗi ô `w-full md:w-1/2 p-1` lồng nhau; có 17 thẻ `data-fancybox="gallery"` nên mọi ảnh mở lightbox Fancybox cùng một nhóm.
+- Mỗi ảnh có alt mô tả thật (vd 'a snow covered mountain...'), `object-cover` trong khung `overflow-hidden` và `hover:scale-110` với transition 500 ms: hiệu ứng zoom nằm trong khung nên không làm vỡ lưới.
+- dist/fade\_in.js hiện body rồi từng ảnh cách nhau `delay += 100` ms (ảnh khởi đầu `opacity-0`): chuyển động nhẹ, không cần thư viện.
+- Menu mobile: nút có `sr-only` 'Open main menu', ba thanh `aria-hidden` biến thành dấu X bằng Alpine `:class`; dist/menu.js gỡ lớp mở khi cửa sổ rộng hơn 640 px.
+- Chế độ tối dùng biến thể `dark:bg-black dark:text-white` ngay trên body và `src/input.css` chỉ thêm tiện ích `animate-wave` (2.5 s).
+
+**Học được:**
+
+- Lưới ảnh khung cố định + ảnh object-cover + zoom trong overflow-hidden thay cho masonry JS
+- Gắn data-fancybox cùng nhóm để có lightbox chuyển ảnh mà không viết JS
+- Ảnh hiện lần lượt bằng delay tăng dần 100 ms, body bắt đầu opacity-0
+- Nút menu mobile có sr-only và thanh aria-hidden; reset trạng thái khi vượt breakpoint 640 px
+
+**Cách áp dụng:** Đọc index.html phần `<section>` gallery và dist/fade\_in.js trước. Dùng cho portfolio ảnh/studio/nghệ sĩ cần một trang gallery gọn; nhớ tự build Tailwind thay vì CDN.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Trang chạy Tailwind CDN `cdn.tailwindcss.com` kèm jQuery chỉ để Fancybox: không dùng cho sản xuất. Ảnh là Unsplash (bản quyền riêng); kích thước lưới viết tay lặp từng ô, không tách dữ liệu.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `index.html`, `src/input.css`, `dist/fade_in.js`, `dist/menu.js`, `dist/contact.html`.

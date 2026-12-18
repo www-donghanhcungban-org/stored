@@ -1,6 +1,6 @@
 <!-- File sinh tự động bởi scripts/build_exemplars.py; sửa data/exemplars.json rồi chạy lại. -->
 
-# Mẫu tham khảo: Website ngành Tin tức, blog, tạp chí, podcast (14 mẫu)
+# Mẫu tham khảo: Website ngành Tin tức, blog, tạp chí, podcast (40 mẫu)
 
 Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn mở để đọc bố cục, thành phần và cách dựng. Điểm theo [tiêu chí](README.md#tiêu-chí-và-điểm); sắp theo điểm giảm dần. Mỗi mẫu dẫn nguồn ghim commit; đây là tóm tắt bằng lời của kho, không phải bản sao nội dung gốc.
 
@@ -267,6 +267,396 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/assets/scss/base/_root.scss`, `src/assets/scss/base/_breakpoint.scss`, `src/layouts/DefaultLayout.astro`, `src/components/Header.astro`, `src/components/Navigation.astro`, `src/content.config.ts`.
 
+## Hugo Universal Theme (trang chủ đa mục đích điều khiển bằng dữ liệu YAML) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang chủ công ty/toà soạn nhiều section (carousel, tính năng, đánh giá, bài mới, khách hàng) mà nội dung nằm ở thư mục data, không ở HTML
+
+[liên kết](https://github.com/devcows/hugo-universal-theme) · `devcows/hugo-universal-theme` · license: MIT (LICENSE: The MIT License, Copyright 2016 DevCows) · ★ 927 (2026-12-18) · đọc mã tại `d3000904`
+
+**Vì sao hay:**
+
+- layouts/index.html chỉ là danh sách partial theo thứ tự cố định: top, nav, carousel, features, testimonials, see\_more, recent\_posts, clients, footer; bật/tắt từng khối bằng .Site.Params.<khối>.enable.
+- layouts/partials/features.html đọc exampleSite/data/features/\*.yaml (trường weight, name, icon, url, description), sắp theo weight, chia lưới theo .Site.Params.features.cols mặc định 3 bằng class col-md-{{ div 12 $elements }}; thêm tính năng = thêm một file YAML.
+- nav.html dùng navbar-affixed-top với data-spy="affix" data-offset-top="62", nút bật menu có nhãn sr-only qua i18n, logo hai kích thước ẩn/hiện bằng hidden-xs/visible-xs.
+- static/css có 8 biến thể màu (style.default/blue/green/marsala/pink/red/turquoise/violet.css) và style.default.css đổi bố cục tại @media (max-width: 991px) và (max-width: 767px).
+
+**Học được:**
+
+- Trang chủ nhiều section = danh sách partial; mỗi partial tự kiểm cấu hình 'enable' và dữ liệu rỗng trước khi vẽ.
+- Nội dung lặp (tính năng, lời chứng thực, khách hàng, carousel) để ở data/<tên>/<n>.yaml có trường weight.
+- Đổi màu thương hiệu bằng hoán đổi một file CSS chủ đề thay vì sửa từng quy tắc.
+- Số cột lưới là tham số cấu hình, không cứng trong HTML.
+
+**Cách áp dụng:** Đọc layouts/index.html, layouts/partials/features.html rồi một file exampleSite/data/features/\*.yaml. Bắt chước cách ghép partial + dữ liệu YAML cho trang giới thiệu dịch vụ/nhà xuất bản.
+
+**Tránh/giới hạn:** Bootstrap 3 và Font Awesome cũ: không nên lấy nguyên khung. Không sao chép ảnh carousel, logo, nội dung Lorem. License MIT (giữ thông báo bản quyền).
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `layouts/index.html`, `layouts/partials/features.html`, `layouts/partials/nav.html`, `exampleSite/data/features/seo.yaml`, `exampleSite/data/carousel/design.yaml`, `exampleSite/hugo.toml`.
+
+## Reverie (Jekyll: pull quote, thanh tiến độ, tìm kiếm client-side) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang bài viết dài giàu biên tập: trích dẫn nổi, thanh tiến độ đọc, trang lưu trữ/chuyên mục/tìm kiếm tĩnh
+
+[liên kết](https://github.com/amitmerchant1990/reverie) · `amitmerchant1990/reverie` · license: MIT (LICENSE: The MIT License, Copyright 2019 Amit Merchant) · ★ 856 (2026-12-18) · đọc mã tại `418c330c`
+
+**Vì sao hay:**
+
+- \_includes/pullquote.html chỉ một dòng: in câu trích vào dòng chảy và gắn data-pullquote; assets/style.scss hiện câu đó bằng content: attr(data-pullquote), float phải rộng 200px, chữ nghiêng 1.3em và ẩn trên mobile (mixin mobile).
+- \_layouts/default.html có <div id="bar"> làm thanh cố định phía trên, dùng {% seo title=false %} cho SEO, canonical, theme-color #000000 và liên kết RSS; điều hướng gồm Home, Getting Started, Search, About, Archive.
+- Tìm kiếm tĩnh: search.json + assets/simple-jekyll-search.min.js và các trang \_pages/search.md, archive.md, categories.md.
+- \_sass/\_variables.scss rất gọn (xanh liên kết #4183C4, thang xám #000 đến #eee, mixin mobile cho max-width 640px); \_config.yml đặt permalink /:title/ và paginate: 6.
+
+**Học được:**
+
+- Biến yếu tố biên tập (pull quote) thành include một dòng + thuộc tính data- cho CSS.
+- Thanh trên cùng là một phần tử cố định cao 7px (#bar, position: fixed, z-index 1000) để gắn tiến độ tải/đọc; chưa kiểm phần JS điều khiển.
+- Tìm kiếm không backend bằng JSON được sinh lúc build.
+- Mixin breakpoint đơn (mobile 640px) thay cho hệ lưới phức tạp.
+
+**Cách áp dụng:** Đọc \_includes/pullquote.html, \_layouts/default.html, \_sass/\_variables.scss, \_config.yml. Bắt chước pull quote và thanh tiến độ cho tạp chí/bài longform.
+
+**Tránh/giới hạn:** Nội dung bài mẫu giới thiệu theme và hình/biểu tượng không được sao chép; bản Jekyll cũ (jekyll-seo-tag). License MIT.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `_includes/pullquote.html`, `_layouts/default.html`, `_sass/_variables.scss`, `_config.yml`, `assets/style.scss`.
+
+## Hugo Theme CleanWhite (blog có ảnh bìa, thư viện ảnh, tìm kiếm) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang blog kỹ thuật có ảnh bìa đầu trang, danh sách bài có phụ đề, thư viện ảnh và tìm kiếm Pagefind/Algolia, dùng biến CSS cho chế độ sáng/tối
+
+[liên kết](https://github.com/zhaohuabing/hugo-theme-cleanwhite) · `zhaohuabing/hugo-theme-cleanwhite` · license: Apache-2.0 (LICENSE: Apache License Version 2.0) · ★ 827 (2026-12-18) · đọc mã tại `f1266b57`
+
+**Vì sao hay:**
+
+- static/css/theme-variables.css (746 dòng) khai báo token trong :root (--color-bg #ffffff, --color-text-main #404040, --color-primary #0085a1) cùng bản tối, và lớp .theme-switching \* { transition: none !important } chống nháy khi đổi theme.
+- layouts/baseof.html định nghĩa block 'header' là ảnh bìa intro-header lấy từ .Site.Params.header\_image và block 'main'; trang con ghi đè từng block; home.html chỉ gọi partial portfolio.
+- layouts/\_partials/post\_list.html bọc danh sách trong data-pagefind-ignore="all", mỗi bài có post-title, post-subtitle, post-content-preview (Description rồi mới đến Summary) và dòng post-meta; phân trang qua $.Paginator.Pages.
+- Có sẵn shortcode gallery, figure, notice, bilibili, mind và hai partial tìm kiếm (search-algolia, search-pagefind); CSS chính đổi bố cục ở 768px, 1200px, 1700px.
+
+**Học được:**
+
+- Tách 'ảnh bìa trang' thành block layout để mỗi loại trang đổi ảnh/tiêu đề riêng.
+- Danh sách bài: tiêu đề, phụ đề, đoạn xem trước ưu tiên Description, dòng meta tùy biến bằng Params.metadata.
+- Tìm kiếm tĩnh bằng Pagefind: đánh dấu vùng loại trừ bằng data-pagefind-ignore.
+- Gói shortcode cho nội dung truyền thông (ảnh có chú thích, hộp lưu ý, nhúng video).
+
+**Cách áp dụng:** Đọc static/css/theme-variables.css, layouts/baseof.html, layouts/\_partials/post\_list.html. Bắt chước khung header-block + token màu cho blog/tạp chí; thêm Pagefind khi site tĩnh cần tìm kiếm.
+
+**Tránh/giới hạn:** Bố cục dựa Bootstrap 3, jQuery và nhiều CSS dựng sẵn (bootstrap.css, font-awesome); không sao chép ảnh, nội dung bài tiếng Trung, mã hiệu ứng thưởng 'zanshang'. License Apache-2.0: giữ thông báo và NOTICE nếu có.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `static/css/theme-variables.css`, `layouts/baseof.html`, `layouts/home.html`, `layouts/_partials/header.html`, `layouts/_partials/post_list.html`.
+
+## Hugo Blog Awesome (blog tối giản, chế độ tối) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang blog cá nhân/tạp chí ngắn của ngành media: trang chủ gồm bio + 5 bài mới, danh sách bài dạng dòng, chế độ sáng/tối ghi nhớ trong localStorage
+
+[liên kết](https://github.com/hugo-sid/hugo-blog-awesome) · `hugo-sid/hugo-blog-awesome` · license: MIT (LICENSE: The MIT License, Copyright 2023 Sidharth R.) · ★ 816 (2026-12-18) · đọc mã tại `099f089b`
+
+**Vì sao hay:**
+
+- assets/sass/main.scss gom toàn bộ token ở đầu file: bảng màu sáng ($text-base-color #434648, $text-link-blue #003fff) và bản tối song song ($dark-text-link-blue #77a8fd), cỡ chữ $base-font-size 16px, $base-line-height 1.85, bề rộng $wide-size 890px/$narrow-size 720px, điểm ngắt $on-mobile 768px.
+- assets/js/theme.js chỉ ~76 dòng: đọc khóa localStorage 'theme', rơi về prefers-color-scheme khi cấu hình 'auto', gắn class light/dark lên <html> trước khi trang vẽ; baseof.html gắn class 'notransition' lên <body> rồi gỡ trong requestAnimationFrame nên không nháy màu khi nạp.
+- layouts/home.html dựng trang chủ bằng bio + <main aria-label="Content"> + chỉ 5 bài mới nhất (range first 5), kèm liên kết 'xem tất cả' chỉ hiện khi có nhiều hơn 5 bài; postCard.html là một <article class="post-item"> với <time datetime> ISO 8601.
+- Có 9 tệp i18n (de-de, en-gb, en-us, fr-fr, it, ja, pt-br, ru-ru, zh-cn) và SCSS tách theo vai trò (\_navbar, \_post, \_tableOfContent, \_dark, \_goToTop).
+
+**Học được:**
+
+- Đặt toàn bộ màu sáng/tối thành hai khối biến cạnh nhau rồi để một lớp .dark trên <html> quyết định; thêm tên biến mới ở cả hai khối.
+- Chống nháy khi đổi theme: class chặn transition trên body, gỡ sau khung hình đầu.
+- Trang chủ báo chí tối giản: bio, 5 bài, liên kết xem tất cả; mỗi dòng bài chỉ gồm tiêu đề + ngày.
+- Thẻ ngữ nghĩa và nhãn aria trên vùng nội dung, <time datetime> cho ngày đăng.
+
+**Cách áp dụng:** Đọc assets/sass/main.scss rồi assets/js/theme.js, sau đó layouts/home.html và \_partials/postCard.html. Bắt chước cặp biến sáng/tối và đoạn JS đổi theme cho blog tin tức hoặc trang tác giả; chỉ cần đổi font và màu liên kết.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, biểu tượng SVG, văn bản mẫu hay tên thương hiệu trong exampleSite. License MIT (giữ thông báo bản quyền). Chưa chạy Hugo để xem kết xuất thật; nhận định chỉ dựa trên mã đọc được.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `assets/sass/main.scss`, `assets/sass/_base.scss`, `assets/js/theme.js`, `layouts/baseof.html`, `layouts/home.html`, `layouts/_partials/postCard.html`.
+
+## Next.js + Tailwind Blog Template (trang chủ tạp chí: bìa, nổi bật, mới nhất) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang chủ tạp chí/blog Next.js App Router: ba section (bìa, bài nổi bật dạng lưới, bài mới), ba biến thể thẻ bài, nội dung MDX có schema
+
+[liên kết](https://github.com/codebucks27/Nextjs-tailwindcss-blog-template) · `codebucks27/Nextjs-tailwindcss-blog-template` · license: MIT (LICENSE: MIT License, Copyright 2023 CodeBucks) · ★ 758 (2026-12-18) · đọc mã tại `064fe3e8`
+
+**Vì sao hay:**
+
+- src/app/globals.css (Tailwind v4) khai báo token bằng @theme: --color-accent #7B00D3, --color-accentDark #ffdb4d, --breakpoint-xs 480px, --breakpoint-sxl 1180px và animation --animate-roll 24s; dark mode bằng @custom-variant dark.
+- src/app/page.js chỉ ghép HomeCoverSection, FeaturedPosts, RecentPosts; FeaturedPosts dùng lưới grid-cols-2 grid-rows-2 gap-6 với một thẻ lớn (BlogLayoutOne) chiếm row-span-2 cạnh hai thẻ nhỏ (BlogLayoutTwo).
+- BlogLayoutOne: ảnh next/image có placeholder="blur", lớp phủ gradient để chữ trắng đọc được, hover zoom scale-105 và gạch chân tiêu đề tăng từ bg-[length:0px\_6px] lên 100% trong 500ms.
+- velite.config.js định nghĩa schema bài (title, publishedAt, updatedAt, description, image, isPublished, tags, toc) và tính readingTime; blogs/[slug]/page.js có generateMetadata + JSON-LD application/ld+json.
+
+**Học được:**
+
+- Trang chủ tạp chí = bìa + lưới nổi bật bất đối xứng (1 lớn, 2 nhỏ) + danh sách mới nhất.
+- Một thẻ bài, nhiều biến thể bố cục (One/Two/Three) cùng nhận prop blog.
+- Đặt token và breakpoint tùy chỉnh trong @theme thay vì tailwind.config.
+- Ảnh bìa: blur placeholder, sizes theo breakpoint, gradient phủ cho chữ.
+
+**Cách áp dụng:** Đọc src/app/globals.css, src/app/page.js, src/components/Home/FeaturedPosts.js, src/components/Blog/BlogLayoutOne.js. Bắt chước lưới nổi bật và schema nội dung cho trang tin/blog Next.js.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, nội dung mẫu, thông tin liên hệ và tên tác giả trong siteMetaData. License MIT. Mã dùng .js (không TypeScript); chưa chạy build để kiểm.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/globals.css`, `src/app/page.js`, `src/components/Home/FeaturedPosts.js`, `src/components/Blog/BlogLayoutOne.js`, `velite.config.js`, `src/utils/siteMetaData.js`, `src/app/blogs/[slug]/page.js`.
+
+## Devlopr Jekyll (hero + blog + gallery + shop trên một theme Jekyll) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn site cá nhân/ấn phẩm trên Jekyll gồm hero gõ chữ, blog có sidebar, thư viện ảnh theo dữ liệu YAML và trang sản phẩm có giỏ hàng
+
+[liên kết](https://github.com/sujaykundu777/devlopr-jekyll) · `sujaykundu777/devlopr-jekyll` · license: MIT (LICENSE: The MIT License, Copyright 2018 Sujay Kundu) · ★ 742 (2026-12-18) · đọc mã tại `8eb8cb7e`
+
+**Vì sao hay:**
+
+- \_layouts có đủ home, blog, post, author, gallery, product, contact, about-me, full-width; \_includes/hero.html dựng khối jumbotron nền cố định (background-attachment: fixed) với dòng typewriteText và hai nút CTA.
+- \_data/galleries/overview.yml + thư mục từng bộ ảnh (mountains) cấp dữ liệu cho layout gallery: mỗi bộ có title, directory và bản preview/thumbnail.
+- \_config.yml khai báo collections products và authors có output: true, permalink tác giả /blog/authors/:slug, paginate: 4 với paginate\_path /blog/page/:num/.
+- \_sass/\_devlopr.scss (1287 dòng) có bản tối qua html[data-theme="dark"] với biến --box-background-color, --light-border-color; $text-width 650px; điểm ngắt 768px, 480px; layout product.html có giỏ hàng nổi snipcart-floating-cart với bộ đếm snipcart-items-count.
+
+**Học được:**
+
+- Gom nhiều loại trang (blog, ảnh, sản phẩm) vào cùng theme bằng collections + layout riêng.
+- Thư viện ảnh điều khiển bằng \_data/galleries/\*.yml.
+- Hero có nút CTA và hiệu ứng gõ chữ cho trang tác giả.
+- Giỏ hàng nhúng bên thứ ba qua layout product (không cần backend).
+
+**Cách áp dụng:** Đọc \_includes/hero.html, \_config.yml (collections, defaults), \_data/galleries/overview.yml, \_layouts/product.html. Bắt chước tổ chức collection + data cho site cá nhân có mục ảnh/cửa hàng nhỏ.
+
+**Tránh/giới hạn:** \_layouts/default.html có sẵn khóa API Snipcart ghi cứng: không sao chép và không dùng lại khóa của người khác; dùng khóa của riêng bạn. Không sao chép ảnh, nội dung demo. License MIT (kho đã commit cả thư mục \_site build nên cây tệp rất lớn).
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `_includes/hero.html`, `_layouts/default.html`, `_layouts/product.html`, `_config.yml`, `_data/galleries/overview.yml`, `_sass/_devlopr.scss`.
+
+## Retypeset (blog Astro đa ngôn ngữ, chữ làm trung tâm) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang blog/tạp chí chữ nghĩa: cấu hình giao diện một file, màu OKLCH sáng/tối, nhiều ngôn ngữ, ảnh OG sinh theo bài, chuyển trang có hiệu ứng
+
+[liên kết](https://github.com/radishzzz/astro-theme-retypeset) · `radishzzz/astro-theme-retypeset` · license: MIT (LICENSE: MIT License, Copyright 2025 radishz) · ★ 717 (2026-12-18) · đọc mã tại `7dfbcc8a`
+
+**Vì sao hay:**
+
+- src/config.ts gom thương hiệu, màu, ngôn ngữ vào một object: màu OKLCH (light primary 'oklch(25% 0.005 298)', background 'oklch(96% 0.005 298)'; dark background 'oklch(22% 0.005 298)'), mode light|dark|auto, locale mặc định 'zh' với 11 mã ngôn ngữ.
+- src/content.config.ts kiểm frontmatter bằng zod: title, published bắt buộc; pin số nguyên 0-99; abbrlink chỉ chữ thường/số/gạch ngang; lang enum theo danh sách locale.
+- src/layouts/Head.astro lắp tiêu đề trang, mô tả, ảnh OG theo slug (/og/${postSlug}.png), mã xác minh công cụ tìm kiếm; src/pages/og/[...image].ts sinh ảnh OG, scripts/apply-lqip.ts tạo ảnh mờ placeholder.
+- src/styles/transition.css dùng View Transition: hiệu ứng đổi theme 0.7s cubic-bezier(0.4, 0, 0.2, 1) và fadeInUp translateY(3rem); có tùy chọn reduceMotion trong config.
+
+**Học được:**
+
+- Một tệp cấu hình theme gom màu/ngôn ngữ/SEO; màu viết OKLCH để chỉnh độ sáng nhất quán.
+- Schema nội dung chặt (zod) cho frontmatter, kể cả ràng buộc regex cho slug.
+- Định tuyến i18n bằng src/pages/[...lang]/ cùng bản dịch bài ngay trong content.
+- Chuyển động kiềm chế và có công tắc giảm chuyển động.
+
+**Cách áp dụng:** Đọc src/config.ts, src/content.config.ts, src/layouts/Head.astro, src/styles/transition.css. Bắt chước mô hình config + schema + OG cho blog đa ngôn ngữ.
+
+**Tránh/giới hạn:** Không sao chép nội dung bài (văn học Trung Quốc có bản quyền riêng), font, logo. License MIT. Nhiều plugin rehype/remark tùy biến: chưa đọc từng plugin.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/config.ts`, `src/content.config.ts`, `src/layouts/Head.astro`, `src/styles/transition.css`.
+
+## Hugo Theme Console (blog kiểu terminal có mục ảnh) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang chủ gộp 3 bài mới + 3 ảnh mới (lưới ảnh có thumbnail tự cắt) cho blog kết hợp nhiếp ảnh
+
+[liên kết](https://github.com/mrmierzejewski/hugo-theme-console) · `mrmierzejewski/hugo-theme-console` · license: MIT (LICENSE: MIT License, Copyright 2020 Marcin Mierzejewski) · ★ 678 (2026-12-18) · đọc mã tại `0418631e`
+
+**Vì sao hay:**
+
+- layouts/index.html lấy 3 bài mới nhất (sort .Pages 'Date' 'desc', bỏ bài .Params.private) và 3 ảnh mới nhất từ mục /photos, mỗi mục có ngày + tiêu đề + tóm tắt.
+- layouts/gallery/list.html và single.html là mẫu riêng cho mục ảnh: .Resources.GetMatch lấy ảnh theo Params.image, .Resize "400x" tạo thumbnail, lưới class image-grid, alt lấy từ tiêu đề.
+- static/hugo-theme-console/css/console.css đặt token trong :root (--global-font-size 16px, --global-line-height 1.6em, --page-width 70em) và đổi sang --background-color #222225, --page-width 60em trong @media (prefers-color-scheme: dark).
+- partials/opengraph.html phát og:title/description/type (article hay website), published\_time ISO 8601 và og:see\_also cho bài cùng series.
+
+**Học được:**
+
+- Hai loại nội dung (bài, ảnh) trên cùng trang chủ, mỗi loại một mẫu danh sách riêng.
+- Thumbnail sinh lúc build bằng Hugo image processing (Resize 400x).
+- Dark mode chỉ bằng media query prefers-color-scheme, không cần JS.
+- Một partial OpenGraph đầy đủ, hỗ trợ series và published\_time.
+
+**Cách áp dụng:** Đọc layouts/index.html, layouts/gallery/list.html, static/hugo-theme-console/css/console.css, layouts/partials/opengraph.html. Bắt chước mục ảnh + OG cho blog nhiếp ảnh/tin.
+
+**Tránh/giới hạn:** Dựa vào terminal.css 0.7.4 và animate.css đóng gói sẵn: kiểm license riêng của chúng trước khi dùng. Không sao chép ảnh, chữ 'Console'. License MIT.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `layouts/index.html`, `layouts/gallery/list.html`, `layouts/_default/baseof.html`, `layouts/partials/opengraph.html`, `static/hugo-theme-console/css/console.css`.
+
+## Hashnode Starter Kit (blog Next.js lấy nội dung qua GraphQL) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn blog headless: Next.js Pages Router + Tailwind, dữ liệu qua truy vấn GraphQL, ISR, ba theme (enterprise, hashnode, personal)
+
+[liên kết](https://github.com/Hashnode/starter-kit) · `Hashnode/starter-kit` · license: MIT (license.md; package.json ghi MIT) · ★ 651 (2026-12-18) · đọc mã tại `b9027521`
+
+**Vì sao hay:**
+
+- packages/blog-starter-kit/themes có 3 theme (enterprise, hashnode, personal) dùng chung truy vấn; lib/api/queries/\*.graphql (PostsByPublication, SinglePostByPublication, SearchPostsOfPublication, RSSFeed, Sitemap, SubscribeToNewsletter) và fragments Post/Publication/PageInfo tách riêng khỏi mã giao diện.
+- pages/index.tsx và pages/[slug].tsx dùng getStaticProps với revalidate: 1 (tái tạo tĩnh gia tăng) cùng getStaticPaths; có thêm rss.xml.tsx, robots.txt.tsx và api/og/post.tsx.
+- tailwind.config.js bật darkMode 'class', đặt primary: colors.blue và tùy biến typography cho khối callout (viền #E2E8F0, nền #F8FAFC, bo 0.5rem); hero-post.tsx dùng lưới grid-cols-1, ảnh bìa cắt w 1600 h 840, tiêu đề text-xl lên lg:text-3xl.
+- components/meta.tsx đưa metaTags của publication vào <Head> kèm favicon dự phòng và link RSS.
+
+**Học được:**
+
+- Tách lớp truy vấn GraphQL (queries/fragments) khỏi component giao diện.
+- Dùng ISR (revalidate) để blog headless vẫn nhanh và cập nhật.
+- Style nội dung Markdown nhập từ CMS qua plugin typography, tùy biến các khối đặc thù (callout).
+- Meta/OG lấy từ dữ liệu CMS, có phương án dự phòng.
+
+**Cách áp dụng:** Đọc themes/enterprise/lib/api/queries/PostsByPublication.graphql, pages/index.tsx, tailwind.config.js, components/hero-post.tsx. Bắt chước tách data layer + ISR cho trang tin lấy nội dung từ CMS.
+
+**Tránh/giới hạn:** Bị gắn với dịch vụ Hashnode (host, API riêng). Không sao chép logo/biểu tượng Hashnode (nhãn hiệu), ảnh mặc định. License MIT ghi ở license.md.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/blog-starter-kit/themes/enterprise/lib/api/queries/PostsByPublication.graphql`, `packages/blog-starter-kit/themes/enterprise/pages/index.tsx`, `packages/blog-starter-kit/themes/enterprise/tailwind.config.js`, `packages/blog-starter-kit/themes/enterprise/components/hero-post.tsx`, `packages/blog-starter-kit/themes/enterprise/components/meta.tsx`.
+
+## Typo (Hugo: đổi bảng màu bằng một tham số, nối CSS có fingerprint) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn blog Hugo cực gọn: biến CSS cho khoảng cách/chữ, 9 bảng màu thay được bằng một tham số, danh sách bài dạng dòng
+
+[liên kết](https://github.com/tomfran/typo) · `tomfran/typo` · license: MIT (LICENSE: MIT License, Copyright 2024 Francesco Tomaselli) · ★ 614 (2026-12-18) · đọc mã tại `1b3db752`
+
+**Vì sao hay:**
+
+- assets/css/vars.css đặt token khoảng cách và chữ: --main-width 780px, --main-padding 1.4em, font serif --font-body 'Literata', cỡ --h1-font-size 2em / --h2-font-size 1.8em, --p-line-height 1.5em.
+- layouts/partials/head/css.html nối 7 tệp (reset, vars, utils, fonts, syntax-highlighting, main, custom), thêm css/colors/<colorPalette>.css theo tham số rồi minify + fingerprint thành một <link>.
+- assets/css/colors/ có 9 bảng màu (default, catpuccin, gruvebox, eink, base16-\*) mỗi bảng chỉ khai báo vài biến sáng/tối, ví dụ catpuccin: --background-dark rgb(48, 52, 70).
+- layouts/\_default/home.html hiển thị khối giới thiệu từ tham số homeIntroTitle/homeIntroContent rồi biểu tượng xã hội; post-entry.html là một dòng 'ngày + tiêu đề (+ tóm tắt nếu bật listSummaries)'.
+
+**Học được:**
+
+- Palette là tệp biến nhỏ (6-10 biến sáng/tối); đổi giao diện bằng một tham số cấu hình.
+- Gộp CSS theo thứ tự cố định rồi minify/fingerprint để cache bền.
+- Danh sách bài dạng dòng ngày + tiêu đề cho trang lưu trữ báo chí.
+- Tách tệp custom.css để người dùng ghi đè mà không sửa theme.
+
+**Cách áp dụng:** Đọc assets/css/vars.css, layouts/partials/head/css.html, assets/css/colors/catpuccin.css, layouts/partials/post-entry.html. Bắt chước cơ chế palette cho site tin/blog cần nhiều tông màu.
+
+**Tránh/giới hạn:** Font Literata/Monaspace có điều khoản riêng: không đóng gói lại. Không sao chép bài trong content/, ảnh, logo. License MIT.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `assets/css/vars.css`, `layouts/partials/head/css.html`, `assets/css/colors/catpuccin.css`, `layouts/_default/home.html`, `layouts/partials/post-entry.html`.
+
+## Astro Ink (blog cá nhân, nhiều bảng màu) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang blog cá nhân một cột: hero tác giả, ba bài gần nhất, thẻ bài kiểu ngày lớn, đổi bảng màu bằng một khóa cấu hình
+
+[liên kết](https://github.com/one-aalam/astro-ink) · `one-aalam/astro-ink` · license: MIT · ★ 595 (2026-12-18) · đọc mã tại `5457fb87`
+
+**Vì sao hay:**
+
+- tailwind.theme.config.cjs định nghĩa 7 bảng màu (purpleheart, pinktown, orangecity, ambersky, limeroute, indigone, rosegarden) và mỗi bảng chỉ gồm primary/secondary/dark.primary/dark.secondary/accent, nên đổi nhận diện chỉ cần đổi một khóa.
+- PostPreview.astro có hai biến thể bằng BEM (post-preview và post-preview--card); biến thể thẻ đổi hướng bằng 'flex flex-col-reverse gap-4 sm:w-72 md:w-60 lg:w-64', ngày hiển thị cỡ text-6xl làm điểm nhấn thay cho ảnh bìa.
+- index.astro dựng trang chủ gồm hero (ảnh tròn trên mobile, bo góc từ md), đường kẻ, danh sách 'posts.slice(0, 3)' rồi nút 'All Posts'; thứ tự section ngắn và dễ lặp.
+- content/config.ts ép schema Zod cho bài (title tối đa 100 ký tự, tags, category, date) và BaseHead.astro gắn og:/twitter:card, theme-color, script nội tuyến đọc localStorage/prefers-color-scheme trước khi vẽ để tránh nháy màu.
+
+**Học được:**
+
+- Tách bảng màu thành một file theme (primary, secondary, bản dark) rồi cho Tailwind đọc, thay vì rải màu trong component.
+- Làm thẻ danh sách một component hai biến thể (hàng/thẻ) bằng modifier BEM + @apply.
+- Đặt script chọn theme sáng/tối inline trong head để không bị flash.
+- Khóa schema frontmatter bằng Zod, giới hạn độ dài tiêu đề để giữ giao diện không vỡ.
+
+**Cách áp dụng:** Đọc tailwind.theme.config.cjs, PostPreview.astro và BaseHead.astro trước; áp cho blog/ghi chú cá nhân hoặc trang tác giả của tòa soạn nhỏ.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Dự án Tailwind v3 và Astro đời cũ (getEntryBySlug, ViewTransitions): kiểm tương thích trước khi nâng. Ảnh avatar trong hero là URL ngoài, không dùng.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `tailwind.theme.config.cjs`, `src/components/PostPreview.astro`, `src/components/BaseHead.astro`, `src/pages/index.astro`, `src/content/config.ts`.
+
+## Hugo Dream (lưới thẻ daisyUI, mặt sau lật) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang chủ blog dạng lưới thẻ có ảnh bìa, chế độ zen một cột và đa ngôn ngữ 18 locale
+
+[liên kết](https://github.com/g1eny0ung/hugo-theme-dream) · `g1eny0ung/hugo-theme-dream` · license: MIT · ★ 591 (2026-12-18) · đọc mã tại `6f63d731`
+
+**Vì sao hay:**
+
+- layouts/index.html lát bài vào lưới 'w-full md:w-1/2 lg:w-1/3 xl:w-1/4' (1/2/3/4 cột theo màn hình) và có nhánh zenMode dùng cột 'max-w-[65ch]'.
+- layouts/\_default/summary.html là thẻ bài: ảnh bìa xử lý ra webp qua .Process, có width/height, tiêu đề dùng 'after:absolute after:inset-0' để cả thẻ bấm được chỉ với một thẻ a, kèm thời gian đọc.
+- baseof.html đọc khóa 'hugo-theme-dream-is-dark' trong localStorage hoặc prefers-color-scheme rồi đặt data-theme trước khi vẽ; hai theme sáng/tối cấu hình qua site.Params.lightTheme/darkTheme.
+- Thư mục i18n có 18 file ngôn ngữ (có cả vi.toml) và baseof đặt dir theo site.Language.Direction cho ngôn ngữ phải-sang-trái.
+
+**Học được:**
+
+- Lưới thẻ 1/2/3/4 cột bằng bốn class breakpoint trên cùng một phần tử.
+- Thẻ bấm được cả khối bằng liên kết kéo giãn (after:absolute after:inset-0), không bọc cả thẻ trong a.
+- Cho phép chế độ đọc một cột (zen) như một cờ cấu hình, dùng chung dữ liệu bài.
+- Tách chuỗi UI ra i18n/\*.toml và đặt dir theo ngôn ngữ.
+
+**Cách áp dụng:** Đọc layouts/index.html, layouts/\_default/summary.html và baseof.html; dùng cho trang tin/blog cần lưới ảnh bìa và đa ngôn ngữ.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Tải Alpine, Mermaid, ionicons từ CDN (có SRI) nên cần chính sách CSP/tự host. Ảnh bìa mặc định default1-4.jpg là nội dung của theme.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `layouts/index.html`, `layouts/_default/baseof.html`, `layouts/_default/summary.html`, `i18n/en.toml`, `LICENSE`.
+
+## Astro Micro (blog + dự án, Tailwind 4, không framework) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn trang blog/portfolio một cột hẹp: giới thiệu, bài mới, dự án gần đây, liên hệ; header kính mờ cố định, animate khi cuộn
+
+[liên kết](https://github.com/trevortylerlee/astro-micro) · `trevortylerlee/astro-micro` · license: MIT · ★ 542 (2026-12-18) · đọc mã tại `af69926c`
+
+**Vì sao hay:**
+
+- src/styles/global.css (150 dòng) gom nền tảng: header cố định 'saturate-200 backdrop-blur-xs' nền 75% trong suốt, main 'py-32', 'scroll-padding-top: 100px' để neo không bị header che.
+- Dark mode dùng '@custom-variant dark (&:is(.dark \*))' của Tailwind 4 và hai bộ biến mã nguồn --astro-code-\* (sáng/tối) cho Shiki, kèm nút copy code có hiệu ứng active:scale-90.
+- index.astro lặp ba khối cùng khuôn (tiêu đề + liên kết 'See all' + danh sách ArrowCard) với số bài lấy từ SITE.NUM\_POSTS\_ON\_HOMEPAGE và lớp .animate (translate-y-3, opacity-0) để hiện dần.
+- content.config.ts định nghĩa hai collection blog và projects bằng glob loader, date 'z.coerce.date()', trường draft; các liên kết mạng xã hội có aria-label dạng 'Tên site on Dịch vụ'.
+
+**Học được:**
+
+- Một khối 'tiêu đề + See all + danh sách thẻ' dùng lại cho bài và dự án.
+- Header cố định kính mờ cộng scroll-padding-top để neo heading.
+- Chuyển động nhẹ: một class .animate dịch 12px + mờ, không thư viện.
+- Hai collection độc lập với trường draft để lọc bản nháp ở mọi trang.
+
+**Cách áp dụng:** Đọc global.css, index.astro rồi content.config.ts; dùng làm nền cho blog cá nhân, trang khoa học/ghi chú kỹ thuật.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Thư mục public/pagefind là chỉ mục sinh sẵn, không học. Bài giới thiệu trên trang chủ là nội dung riêng của tác giả.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/styles/global.css`, `src/pages/index.astro`, `src/content.config.ts`.
+
+## Hugo m10c (cột bên cố định, SCSS) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn blog có thanh bên tác giả cố định bên trái từ 940px, màu chỉnh qua params, danh sách bài viền đứt
+
+[liên kết](https://github.com/vaga/hugo-theme-m10c) · `vaga/hugo-theme-m10c` · license: MIT · ★ 526 (2026-12-18) · đọc mã tại `862c6e94`
+
+**Vì sao hay:**
+
+- main.scss mở đầu bằng 5 biến SCSS lấy từ params Hugo với mặc định (darkest #242930, dark #353b43, light #afbac4, lightest #ffffff, primary #57cc8a) nên người dùng đổi palette không cần sửa SCSS.
+- components/\_app.scss: header là cột 20rem 'position: fixed; min-height: 100vh' chỉ khi '@media (min-width: 940px)', còn dưới đó là khối xếp dọc; nội dung nhận 'margin-left: 20rem' và 'max-width: 65rem'.
+- baseof.html gọi template nội bộ opengraph, twitter\_cards, google\_analytics và biên dịch SCSS qua css.Sass | resources.Minify | resources.Fingerprint; avatar có alt lấy từ tên tác giả.
+- \_posts\_list.scss chỉ 26 dòng: mục danh sách ngăn bằng 'border-bottom: 1px dashed rgba(255,255,255,0.3)', mô tả 0.8em căn cùng icon.
+
+**Học được:**
+
+- Truyền màu từ cấu hình Hugo vào biến SCSS bằng ExecuteAsTemplate.
+- Một breakpoint duy nhất (940px) đổi từ xếp dọc sang sidebar cố định.
+- Pipeline asset: Sass, Minify, Fingerprint.
+- Dùng partial icon + data/icons.json thay cho thư viện icon font.
+
+**Cách áp dụng:** Đọc assets/css/main.scss, components/\_app.scss và layouts/\_default/baseof.html; dùng cho blog/nhật ký có sidebar giới thiệu.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Chỉ 1 breakpoint và không có chế độ sáng; font hệ thống nên không nên coi là mẫu chữ. Chưa kiểm a11y của bảng màu (tương phản chưa đo).
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `assets/css/main.scss`, `assets/css/components/_app.scss`, `assets/css/components/_posts_list.scss`, `layouts/_default/baseof.html`.
+
+## Shirone (blog Material 3 Expressive, DESIGN.md) (8/10)
+
+**Là khuôn chuẩn cho:** khuôn blog theo hệ token Material 3: DESIGN.md máy đọc được, atoms/molecules/organisms, quy tắc cho agent
+
+[liên kết](https://github.com/LyraVoid/Shirone) · `LyraVoid/Shirone` · license: MIT · ★ 525 (2026-12-18) · đọc mã tại `fd376dc6`
+
+**Vì sao hay:**
+
+- DESIGN.md (575 dòng) khai màu bằng oklch cho từng vai (primary 'oklch(42% 0.16 315)', surface-container-lowest...highest, outline, error) kèm typography display/headline với cỡ, line-height, letter-spacing cụ thể.
+- Phần Layout của DESIGN.md định nghĩa lớp kích thước cửa sổ Compact (<600dp), Medium (600-839dp)... cùng mật độ comfortable/compact theo '(hover: hover) and (pointer: fine)'.
+- src/components/atoms có 68 file chia theo nhóm action/blog/display/feedback/input/navigation/overlay; PostCard.astro (479 dòng) chú thích dùng token Card, bo 'corner-large', có sẵn srcset avif và 'imageSizes'.
+- AGENTS.md (58 dòng) cấm màu cố định ngoài token, cấm chuỗi UI hard-code (dùng i18nKey cho 10 locale) và đặt quy tắc 'zero extra burden' cho tính năng tùy chọn.
+
+**Học được:**
+
+- Viết DESIGN.md làm nguồn sự thật token, rồi buộc mã dùng token (--shape-corner-\*, --m3e-type-\*).
+- Phân lớp atoms/molecules/organisms và cấm lớp dưới import lớp trên.
+- Tính năng tùy chọn tắt thì không gửi request ngoài, không để lại DOM.
+- Khai mật độ giao diện theo kiểu con trỏ, không theo kích thước màn hình.
+
+**Cách áp dụng:** Đọc DESIGN.md, AGENTS.md rồi PostCard.astro; dùng khi dựng blog/tạp chí cần hệ thiết kế đầy đủ và rõ luật cho agent.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Repo là bản fork phong cách từ Fuwari (LICENSE MIT ghi tên saicaca), giữ thông báo bản quyền gốc nếu lấy mã. Phong cách anime là bản sắc riêng, không phù hợp mọi ngành. Chưa chạy được build nên chưa kiểm hiển thị.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `DESIGN.md`, `AGENTS.md`, `src/components/atoms/blog/PostCard.astro`, `src/components/AGENTS.md`, `LICENSE`.
+
 ## Hugo Bear Blog (blog siêu nhẹ, SEO đầy đủ) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang blog văn bản thuần siêu nhẹ: baseof 1 trang CSS nội tuyến, partial SEO/OG/schema, dark mode theo hệ điều hành
@@ -372,3 +762,289 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu. License GPL-2.0 (đã đọc LICENSE.md): mã dẫn xuất phải giữ GPL, chỉ học cấu trúc rồi viết lại; theme gốc cũng dựa trên theme WordPress MH Magazine lite. Thiết kế dùng font Google Open Sans theo mặc định. Chưa chạy hugo.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `layouts/_default/baseof.html`, `layouts/partials/sidebar.html`, `layouts/_default/summary.html`, `layouts/partials/post_thumbnail.html`, `layouts/partials/widgets/recent.html`, `assets/css/style.css`.
+
+## Simply (theme Ghost nhiều mẫu: lưới ảnh, podcast, portfolio) (7/10)
+
+**Là khuôn chuẩn cho:** khuôn theme xuất bản Ghost/Handlebars có nhiều mẫu trang chủ (slider, lưới, nhiếp ảnh, podcast, portfolio) chọn theo cấu hình
+
+[liên kết](https://github.com/godofredoninja/simply) · `godofredoninja/simply` · license: GPL-3.0-or-later (package.json) / LICENSE GNU GPL v3 · ★ 704 (2026-12-18) · đọc mã tại `fc639405`
+
+**Vì sao hay:**
+
+- Gốc theme có sẵn các mẫu godo-template-featured-slider, -featured, -grid, -medium, -medium-sidebar, -photographer, -portfolio, -sidebar, godo-podcast, godo-home-personal; mỗi mẫu dùng chung partial thẻ bài (components/media-cover, primary-tag, author-meta).
+- godo-template-photographer.hbs: lưới grid md:grid-cols-2 lg:grid-cols-3, mỗi <article> có ảnh bìa phủ gradient, tiêu đề text-4xl ở đáy thẻ, nền bg-dark khi bài không có ảnh.
+- package.json khai báo posts\_per\_page 18 và mục config.custom gồm các lựa chọn select/text/color (kiểu bố cục, kiểu phân trang như Infinite Scroll, màu), cho phép người biên tập chỉnh giao diện trong admin Ghost.
+- locales/ có nhiều ngôn ngữ (es.json 88 khóa như 'Newer Posts', 'Older Posts') và có amp.hbs riêng cho AMP.
+
+**Học được:**
+
+- Một theme xuất bản, nhiều bố cục trang chủ: tách mẫu theo file và chọn bằng custom setting.
+- Thẻ ảnh bìa với gradient phủ để chữ đọc được kể cả khi thiếu ảnh (fallback nền tối).
+- Khóa dịch cho nhãn UI (Newer/Older Posts, By, Updated) ở locales/\*.json.
+- Có bản AMP và cuộn vô hạn tùy chọn.
+
+**Cách áp dụng:** Đọc package.json (config.custom), godo-template-photographer.hbs, default.hbs, locales/es.json. Bắt chước tách mẫu trang chủ theo loại nội dung cho trang tin, nhiếp ảnh, podcast.
+
+**Tránh/giới hạn:** License GPL-3.0-or-later (copyleft): chỉ học khuôn, không chép mã vào dự án đóng. main.css đã build/minify nên không đọc để học. Không sao chép ảnh, logo, nội dung demo.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `godo-template-photographer.hbs`, `package.json`, `locales/es.json`, `custom-post-sidebar.hbs`, `assets/styles/main.css`.
+
+## Long Haul (Jekyll tập trung chữ: thang chữ và breakpoint tách tệp) (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang bài dài/tiểu luận: thang chữ có ghi chú px, SCSS tách theo breakpoint, bố cục một cột 880px
+
+[liên kết](https://github.com/brianmaierjr/long-haul) · `brianmaierjr/long-haul` · license: MIT (LICENSE: The MIT License, phần năm/tác giả để trống) · ★ 703 (2026-12-18) · đọc mã tại `0ac58f67`
+
+**Vì sao hay:**
+
+- \_sass/\_config.scss gom biến màu (bảng 'cool/warm/gray' kiểu Clrs, $primary-color: seagreen, $secondary-color: #233E5B) và màu ngữ nghĩa ($bad-color, $good-color, $info-color, $warning-color, $subtle-color).
+- \_sass/partials/\_typography.scss ghi chú thang chữ bằng em kèm giá trị px: thân bài 1.25em line-height 1.7, h1 2em/1.25 (32px) rồi 2.5em/1.125 (40px) và 3em/1.05 (48px) ở màn lớn; tiêu đề lớn có line-height nhỏ hơn.
+- Breakpoint tách thành ba tệp: \_sass/breakpoints/\_mobileup.scss, \_800up.scss, \_1200up.scss; \_800up.scss đặt body font-size 125% và .container max-width 880px, thêm nền nghiêng skewY(-2deg) sau .content.
+- \_layouts/default.html chỉ 25 dòng: head, header, .content > .container, footer, scripts.
+
+**Học được:**
+
+- Thang chữ có chú thích 'x lần cỡ thân bài = n px' giúp giữ nhịp dọc.
+- Chia SCSS theo breakpoint (mobile-up, 800up, 1200up) thay vì rải @media.
+- Cột đọc hẹp 880px và cỡ chữ 125% từ 800px để bài dài dễ đọc.
+- Màu ngữ nghĩa (bad/good/info/warning) đặt tên theo vai trò.
+
+**Cách áp dụng:** Đọc \_sass/\_config.scss, \_sass/partials/\_typography.scss, \_sass/breakpoints/\_800up.scss, \_layouts/default.html. Bắt chước thang chữ và cấu trúc breakpoint cho blog tiểu luận.
+
+**Tránh/giới hạn:** Phụ thuộc jQuery 1.11, Modernizr, responsive-nav cũ; LICENSE còn ghi '<year> <copyright holders>' chưa điền, nên xem như MIT chung và giữ nguyên thông báo. Không sao chép ảnh, nội dung mẫu.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `_sass/_config.scss`, `_sass/partials/_typography.scss`, `_sass/breakpoints/_800up.scss`, `_layouts/default.html`.
+
+## Astro Theme Typography (blog hai cột: nội dung cuộn, cột tiêu đề cố định) (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang blog chữ hai cột trên desktop (3fr nội dung + 1fr tiêu đề/menu/chân trang) với cấu hình mặc định có thể ghi đè
+
+[liên kết](https://github.com/moeyua/astro-theme-typography) · `moeyua/astro-theme-typography` · license: MIT (LICENSE: MIT License, Copyright 2023 Moeyua) · ★ 636 (2026-12-18) · đọc mã tại `162ca9ce`
+
+**Vì sao hay:**
+
+- src/layouts/LayoutDefault.astro: <body> giới hạn max-w-1200px min-w-390px, lg chuyển sang grid cols-[3fr\_1fr] rows-[1fr\_9rem]; header ở cột 2, main cuộn riêng (overflow-y-scroll scrollbar-hide) ở cột 1, footer cột 2.
+- src/.config/default.ts là cấu hình mặc định (pageSize 5, socialLinks, navLinks Posts/Archive/Categories), người dùng chỉ ghi đè ở user.ts thay vì sửa file gốc.
+- src/components/SiteSeo.astro dùng astro-seo, dựng link RSS/favicon và bộ meta twitter:card summary\_large\_image với ảnh đã tối ưu qua getImage.
+- Thư mục src/pages có [...page].astro phân trang, archive, categories/[...category].astro và atom.xml.ts.
+
+**Học được:**
+
+- Bố cục sách: cột nội dung rộng cuộn độc lập, cột bên hẹp giữ tên site và menu.
+- Tách default.ts (không sửa) khỏi user.ts (ghi đè) để nâng cấp theme dễ.
+- Gói SEO vào một component dùng chung với giá trị mặc định lấy từ config.
+- Lớp phủ chuyển trang bằng class transition-swup-\*.
+
+**Cách áp dụng:** Đọc src/layouts/LayoutDefault.astro, src/.config/default.ts, src/components/SiteSeo.astro. Bắt chước lưới 3fr/1fr cho blog tập trung đọc.
+
+**Tránh/giới hạn:** Dùng UnoCSS thuộc tính (attributify) nên cú pháp class khác Tailwind thường. Không sao chép bài mẫu, favicon, tên 'Typography'. License MIT.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `src/layouts/LayoutDefault.astro`, `src/.config/default.ts`, `src/components/SiteSeo.astro`.
+
+## Gokarna (Hugo tối giản, CSS biến) (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang cá nhân/blog tối giản: avatar, tiêu đề, biểu tượng mạng xã hội, danh sách bài gần đây, TOC cố định, sáng/tối bằng biến CSS
+
+[liên kết](https://github.com/gokarna-theme/gokarna-hugo) · `gokarna-theme/gokarna-hugo` · license: GPL-3.0 · ★ 549 (2026-12-18) · đọc mã tại `582aa987`
+
+**Vì sao hay:**
+
+- assets/css/main.css khai báo hai biến độ rộng '--content-width: 1120px' và '--container-width: 810px', còn màu là biến RGB để pha alpha (rgba(var(--dark-primary-color), 0.95)).
+- assets/css/dark.css chỉ ghi đè bộ biến '--dark-\*' (primary 34, 39, 46; secondary #2d333b) nên tổng 127 dòng so với 817 dòng main.css; màu nhấn lấy từ cấu hình qua --accent-color.
+- layouts/index.html dựng home theo đúng thứ tự: avatar, h1, mô tả, 'gk-social-icons' (aria-label + rel noopener), nội dung giới thiệu, rồi danh sách bài theo tham số ShowPostsOnHomePage (popular/recent) và NumberPostsOnHomePage.
+- Thư mục i18n có 8 ngôn ngữ; baseof.html chỉ 21 dòng, gọi head/header/footer partial và đặt theme trước khi vẽ bằng setThemeByUserPref().
+
+**Học được:**
+
+- Dùng biến màu dạng 'r, g, b' để dùng cả rgb() và rgba() từ một token.
+- Chia CSS: main.css cho bố cục và dark.css chỉ đổi biến.
+- Cho trang chủ chọn kiểu danh sách bài bằng tham số cấu hình, không hard-code.
+- Mục mạng xã hội là danh sách ảnh svg kèm aria-label nêu tên dịch vụ.
+
+**Cách áp dụng:** Đọc assets/css/main.css, dark.css và layouts/index.html; dùng cho trang giới thiệu cá nhân/ghi chú nhẹ không framework CSS.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. License GPL-3.0 (copyleft): chỉ học cấu trúc, không chép mã vào dự án có license khác. Font Lato đi kèm là tài sản riêng.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `assets/css/main.css`, `assets/css/dark.css`, `layouts/index.html`, `layouts/_default/baseof.html`, `i18n/en.toml`.
+
+## Dante (blog + portfolio, serif và viền đứt) (7/10)
+
+**Là khuôn chuẩn cho:** khuôn trang tác giả đơn: hero, dự án nổi bật, bài nổi bật, cặp chữ Newsreader + Inter, palette 4 token đổi được
+
+[liên kết](https://github.com/JustGoodUI/dante-astro-theme) · `JustGoodUI/dante-astro-theme` · license: GPL-3.0 · ★ 526 (2026-12-18) · đọc mã tại `bb2e72b9`
+
+**Vì sao hay:**
+
+- global.css khai 4 token duy nhất (--text-main #171717, --bg-main #f2f1ec, --bg-muted #eae9e1, --border-main) và bản html.dark đảo màu; kèm hai palette Cyan/Green để bật bằng cách bỏ chú thích.
+- Tiêu đề dùng font-serif (Newsreader) nghiêng, thân dùng Inter; liên kết trong .prose dùng 'decoration-dashed decoration-1 underline-offset-2' và đổi nét liền khi hover thay vì đổi màu.
+- index.astro lọc 'isFeatured' cho dự án và bài, chỉ hiện section khi có phần tử, mỗi section kết bằng Button 'View All'; khoảng cách 'mb-16 sm:mb-24'.
+- PostPreview.astro là một thẻ a toàn khối, nhãn 'Read Post' mờ dần hiện khi hover (group-hover:opacity-100), tiêu đề h2/h3 chọn bằng prop headingLevel; content.config.ts ràng seo.description 15-160 ký tự.
+
+**Học được:**
+
+- Chỉ 4 biến màu là đủ một hệ sáng/tối biên tập, màu nhấn nhờ độ tương phản và kiểu chữ.
+- Cặp serif cho tiêu đề + sans cho thân tạo cảm giác tòa soạn.
+- Prop headingLevel để giữ cấu trúc heading đúng ở từng trang.
+- Ràng độ dài SEO title/description ngay trong schema nội dung.
+
+**Cách áp dụng:** Đọc global.css, index.astro, PostPreview.astro; dùng cho tạp chí cá nhân, blog nhà văn/nhà báo.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. GPL-3.0 (copyleft). Font @fontsource là bản của bên thứ ba, đọc license riêng. Ảnh hero/post-\*.jpg là nội dung mẫu.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `src/styles/global.css`, `src/pages/index.astro`, `src/components/PostPreview.astro`, `src/content.config.ts`.
+
+## Frosti (blog Astro + daisyUI, cấu hình YAML) (7/10)
+
+**Là khuôn chuẩn cho:** khuôn blog thẻ ngang ảnh bìa, chọn theme sáng/tối daisyUI và menu từ một file YAML
+
+[liên kết](https://github.com/EveSunMaple/Frosti) · `EveSunMaple/Frosti` · license: MIT · ★ 493 (2026-12-18) · đọc mã tại `e8ebaa9a`
+
+**Vì sao hay:**
+
+- frosti.config.yaml gom site (light: winter, dark: dracula, code: github-dark, pageSize: 8) và menu có id/text/href/svg/subItems, nên đổi theme và điều hướng không đụng mã.
+- PostCard.astro đảo thứ tự bằng flex: thân bài 'lg:order-1 order-2', ảnh 'lg:w-2/5 aspect-video lg:aspect-auto' (ảnh lên trên ở mobile, sang phải ở lg), lớp phủ hiện icon khi hover.
+- BaseLayout.astro đặt data-theme='winter' và data-theme-type='light', rồi script kiểm tra theme lưu trong localStorage còn hợp lệ, nếu không thì xóa để tránh biến daisyUI mất.
+- Cấu trúc trang: archives, categories, tags, search, friend, project, og/[...slug].png.ts, rss, robots; có ảnh OG sinh động theo bài.
+
+**Học được:**
+
+- Đưa theme/menu/phân trang vào một file cấu hình dễ đọc.
+- Thẻ bài ngang đổi thứ tự ảnh/chữ bằng order theo breakpoint.
+- Kiểm tra giá trị theme đã lưu trước khi áp dụng.
+- Sinh ảnh OG bằng route .png.ts cho từng bài.
+
+**Cách áp dụng:** Đọc frosti.config.yaml, PostCard.astro và BaseLayout.astro; dùng cho blog/tin tức cần chọn theme nhanh qua daisyUI.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Chuỗi trong cấu hình, mô tả viết tiếng Trung/Anh và email trong menu là nội dung cá nhân. Hiệu ứng 'btn-shine-effect' và gradient chữ nên dùng tiết chế.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `frosti.config.yaml`, `src/components/PostCard.astro`, `src/layouts/BaseLayout.astro`, `src/pages/index.astro`, `src/styles/tailwind.css`.
+
+## Bookworm Light (tạp chí Astro, theme.json) (7/10)
+
+**Là khuôn chuẩn cho:** khuôn tạp chí/blog nhiều tác giả: ảnh lớn bài đầu + lưới 2 cột, tác giả, danh mục, thẻ, bài liên quan, tìm kiếm
+
+[liên kết](https://github.com/themefisher/bookworm-light-astro) · `themefisher/bookworm-light-astro` · license: MIT · ★ 394 (2026-12-18) · đọc mã tại `b94f01ef`
+
+**Vì sao hay:**
+
+- theme.json gom màu (primary #01AD9F, body #fff, dark #152035, text #747577) và chữ (Mulish, base 16, scale 1.2); tw-theme.mjs đọc file này để sinh token Tailwind, kể cả nhánh darkmode.
+- components/Posts.astro: bài đầu chiếm 'col-12' với ảnh 925x475, các bài sau 'col-12 sm:col-6' ảnh 445x230; ảnh dùng astro:assets Image, hover 'scale-[1.03] transition duration-300'.
+- Cấu trúc trang: index, blog/[single], authors, categories, tags, search, contact, about, [regular]; lib/utils có readingTime, similarItems, taxonomyFilter, sortFunctions.
+- Base.astro nhận title/meta\_title/description/image/noindex/canonical, thêm theme-color theo prefers-color-scheme và dùng ClientRouter; content.config.ts khai about với khối what\_i\_do.
+
+**Học được:**
+
+- Một file theme.json làm nguồn token cho cả Tailwind và font.
+- Bài đầu lớn, bài sau nhỏ: đổi col-12 thành sm:col-6 theo chỉ số.
+- Tách taxonomy (tác giả, danh mục, thẻ) thành trang và tiện ích lọc riêng.
+- Props SEO đầy đủ gồm noindex và canonical ở layout gốc.
+
+**Cách áp dụng:** Đọc theme.json, tw-theme.mjs, Posts.astro và Base.astro; dùng cho tạp chí điện tử nhiều tác giả.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Dùng cột kiểu Bootstrap (tw-bs-grid). Theme của Themefisher có điều khoản riêng trên trang bán, chỉ dựa vào LICENSE MIT trong repo. Chưa chạy được build.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/config/theme.json`, `src/tailwind-plugin/tw-theme.mjs`, `src/layouts/components/Posts.astro`, `src/layouts/Base.astro`, `src/content.config.ts`.
+
+## Ghost Dawn (chủ đề tạp chí Ghost, sáng/tối) (7/10)
+
+**Là khuôn chuẩn cho:** khuôn chủ đề Ghost cho tạp chí: băng nổi bật dạng carousel, bìa giới thiệu, cấu hình tùy chỉnh trong package.json, dark mode
+
+[liên kết](https://github.com/TryGhost/Dawn) · `TryGhost/Dawn` · license: MIT · ★ 303 (2026-12-18) · đọc mã tại `d5510dcb`
+
+**Vì sao hay:**
+
+- partials/featured-posts.hbs lấy 'featured:true' tối đa 15 bài, dựng carousel owl với ảnh srcset, 'sizes' theo breakpoint và liên kết phủ có aria-label bằng tiêu đề.
+- assets/css/general/basics.css khai --navbar-height: 80px, --content-font-size: 1.7rem, --brand-color lấy từ --ghost-accent-color và hạ --header-spacing còn 30px dưới 767px.
+- assets/css/misc/dark.css trong '@media (prefers-color-scheme: dark)' đảo bộ biến (--white-color #282c35, --primary-text-color #e2e2e2) với chọn lọc 'html:not(.theme-light):root' cho phép người dùng ép sáng.
+- Có ba template bài tùy biến (custom-full-feature-image.hbs, custom-narrow-feature-image.hbs, custom-no-feature-image.hbs) và locales/ nhiều ngôn ngữ; AGENTS.md nêu pnpm, zip, giữ assets/built đồng bộ.
+
+**Học được:**
+
+- Dark mode bằng cách đảo biến CSS và tôn trọng class theme-light.
+- Nhiều template bài (ảnh rộng/hẹp/không ảnh) chọn trong biên tập.
+- Khối nổi bật dùng ảnh responsive đầy đủ và liên kết phủ có aria-label.
+- Đồng bộ file build trong assets/built khi sửa nguồn.
+
+**Cách áp dụng:** Đọc partials/featured-posts.hbs, assets/css/general/basics.css và assets/css/misc/dark.css; dùng cho chủ đề tạp chí chạy trên Ghost.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Chỉ hợp khi triển khai trên Ghost (Handlebars). Thư viện Owl Carousel và ảnh/ font đi kèm có license riêng. Tên thương hiệu Ghost/Dawn không dùng lại.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `partials/featured-posts.hbs`, `assets/css/general/basics.css`, `assets/css/misc/dark.css`, `AGENTS.md`, `assets/css/site/cover.css`.
+
+## Ghost Starter (CSS biến + thẻ bài srcset) (6/10)
+
+**Là khuôn chuẩn cho:** khuôn chủ đề Ghost tối thiểu để dựng blog: biến CSS, thẻ bài dùng lại, ảnh avif/webp, infinite scroll
+
+[liên kết](https://github.com/TryGhost/Starter) · `TryGhost/Starter` · license: MIT · ★ 495 (2026-12-18) · đọc mã tại `ed850c69`
+
+**Vì sao hay:**
+
+- assets/css/vars.css chỉ khai 6 màu, 3 họ chữ, 5 breakpoint (xsmall 480, small 740, medium 980, large 1280, xlarge 1680) và 3 kích thước (--height 4rem, --margin 2rem, --radius 0.5rem).
+- partials/card.hbs là thẻ bài 'gh-card' dùng lại ở mọi danh sách: picture với nguồn avif, webp, rồi img; ảnh đầu danh sách không lazy ('^if @first'), alt rơi về tiêu đề, ngày bằng thẻ time datetime.
+- assets/css được tách theo vùng (components/buttons, forms; ghost/: header, footer, members, pagination...), cùng js/infiniteScroll.js và menuOpen.js; có thư mục members/ (signin, signup, account).
+- AGENTS.md liệt kê lệnh pnpm và ranh giới: không commit node\_modules, đồng bộ assets/built.
+
+**Học được:**
+
+- Khai breakpoint, kích thước ở :root và dùng lại, không rải số.
+- Thẻ bài tách partial, ảnh đầu danh sách không lazy.
+- Tách CSS theo vùng chức năng thay vì một file lớn.
+- Dùng ảnh avif/webp với srcset 30-2000w.
+
+**Cách áp dụng:** Đọc vars.css, partials/card.hbs và AGENTS.md; dùng làm khung khởi đầu khi cần chủ đề Ghost riêng thay vì Casper.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Chỉ là khung tối giản, không có bố cục độc đáo (xem Casper trong catalog cho bản đầy đủ). Chạy được cần Ghost, chưa kiểm.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `assets/css/vars.css`, `partials/card.hbs`, `AGENTS.md`, `assets/css/ghost/members.css`.
+
+## Millennial (Jekyll, ô bài phủ ảnh 400px) (6/10)
+
+**Là khuôn chuẩn cho:** khuôn trang chủ tạp chí/ấn phẩm Jekyll: mỗi bài là một ô ảnh lớn có tiêu đề phủ, menu và mạng xã hội cấu hình trong \_data
+
+[liên kết](https://github.com/LeNPaul/Millennial) · `LeNPaul/Millennial` · license: MIT · ★ 483 (2026-12-18) · đọc mã tại `38541ba6`
+
+**Vì sao hay:**
+
+- \_layouts/home.html lặp include featured-post.html cho từng bài trong paginator và dựng nút phân trang từ chuỗi trong \_data/settings.yml (pagination.previous\_page: 'Older').
+- \_includes/featured-post.html bọc cả ô trong một thẻ a, ảnh nền nhúng qua background-image từ post.image; \_sass/\_home.scss đặt '.featured-post' cao 400px, nền nhãn rgba(0, 0, 0, 0.7).
+- \_data/settings.yml chứa menu 6 mục, social (icon + link) và cờ disqus nên đổi nội dung điều hướng không sửa layout.
+- \_sass/\_default.scss thu hẹp container ở '@media (max-width: $container-width)' thành 95vw; SCSS chia theo vùng (\_header, \_footer, \_home, \_post).
+
+**Học được:**
+
+- Ô bài phủ ảnh toàn chiều rộng với nhãn tiêu đề mờ nền đen.
+- Đưa menu/social/chuỗi giao diện vào \_data/settings.yml.
+- Chia SCSS theo vùng trang.
+- Dùng một biến $container-width cho cả bố cục và media query.
+
+**Cách áp dụng:** Đọc \_layouts/home.html, \_includes/featured-post.html, \_sass/\_home.scss và \_data/settings.yml; dùng cho blog ảnh/ấn phẩm trên GitHub Pages.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Mã cũ (Jekyll 3, Google Analytics UA, Font Awesome cũ) cần cập nhật; ảnh nền chọn qua front matter nên cần quy ước kích thước. Chưa kiểm hiển thị.
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `_layouts/home.html`, `_includes/featured-post.html`, `_sass/_home.scss`, `_data/settings.yml`, `_sass/_default.scss`.
+
+## Hugo Ezhil (blog chữ, danh sách bài một dòng) (6/10)
+
+**Là khuôn chuẩn cho:** khuôn blog chữ tối giản: giới thiệu, 'Recent posts' mỗi bài một dòng (ngày, tiêu đề, mô tả), phân trang
+
+[liên kết](https://github.com/vividvilla/ezhil) · `vividvilla/ezhil` · license: MIT · ★ 446 (2026-12-18) · đọc mã tại `13e8e0d3`
+
+**Vì sao hay:**
+
+- layouts/home.html (khoảng 25 dòng) dựng trang chủ chỉ gồm nội dung giới thiệu và section 'recent-posts'; mỗi bài một dòng gồm ngày 'Jan 2, 2006', liên kết tiêu đề và mô tả hoặc phần tóm tắt cắt bằng plainify.
+- Danh sách chỉ lấy loại trang trong site.Params.mainSections và bỏ bài có Params.hidden; post-list.html loại 'excludedTypes' mặc định slice 'page'.
+- static/css có main.css, dark.css và normalize.css; main.css chỉ có một '@media (max-width: 767px)' nên bố cục đơn giản và dễ đọc.
+- exampleSite/config.toml đặt pagerSize = 5, summaryLength = 20, highlight solarized-dark.
+
+**Học được:**
+
+- Danh sách bài một dòng (ngày, tiêu đề, mô tả) cho blog đọc nhanh.
+- Lọc bài theo mainSections và cờ hidden, không hard-code.
+- Tách dark.css riêng.
+- Giữ một breakpoint duy nhất khi giao diện chỉ là chữ.
+
+**Cách áp dụng:** Đọc layouts/home.html, post-list.html và static/css/main.css; dùng cho blog kỹ thuật, nhật ký.
+
+**Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Giao diện rất mỏng: không có ảnh bìa, không thẻ bài; không dùng cho trang tin có hình. Feather icon là file riêng (feather.min.js).
+
+Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `layouts/home.html`, `layouts/_partials/post-list.html`, `static/css/main.css`, `exampleSite/config.toml`.
