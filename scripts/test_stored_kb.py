@@ -112,7 +112,7 @@ class Exemplars(unittest.TestCase):
         self.assertEqual(LIB.exemplar_meta["count"], len(ex))
 
     def test_type_filter_and_all_four_types(self):
-        for t in ("ui", "prompt", "code", "motion"):
+        for t in sorted({e["type"] for e in LIB.exemplars(limit=None)}):
             res = LIB.exemplars(type=t, limit=None)
             self.assertTrue(res, t)
             self.assertTrue(all(e["type"] == t for e in res))

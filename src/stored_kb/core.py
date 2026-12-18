@@ -81,7 +81,7 @@ class Library:
     ) -> list[dict]:
         """Mẫu hay, đẹp, nổi tiếng để bắt chước (khác `search`: đó là công cụ nên dùng).
 
-        type: 'ui' | 'prompt' | 'code' | 'motion' (hoặc danh sách). reuse như ở `search`, tính theo điểm quyền dùng của mẫu.
+        type: 'ui' | 'prompt' | 'code' | 'motion' | 'docs' | 'api' | 'ops' | 'test' | 'data' (hoặc danh sách). reuse như ở `search`, tính theo điểm quyền dùng của mẫu.
         Mỗi mẫu là dict có why_good, learn, apply, avoid, license, verified_ref, sources, score.
         """
         if reuse not in REUSE_MIN:

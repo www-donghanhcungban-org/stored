@@ -32,6 +32,26 @@ TYPES = {
         "Chuyển động, hoạt ảnh và video",
         "thư viện, preset và template chuyển động/video bằng mã có nguyên tắc rõ",
     ),
+    "docs": (
+        "Tài liệu và quy ước viết",
+        "tài liệu, README, changelog, quy ước commit và khung viết để agent viết tài liệu tốt",
+    ),
+    "api": (
+        "Thiết kế và đặc tả API",
+        "hướng dẫn thiết kế API, đặc tả và bộ kiểm lint để agent thiết kế API nhất quán",
+    ),
+    "ops": (
+        "CI/CD, phát hành và hạ tầng",
+        "workflow CI, cấu hình phát hành, hạ tầng như mã và công cụ vận hành mẫu mực",
+    ),
+    "test": (
+        "Chiến lược và mã kiểm thử",
+        "khung test, bộ test và hướng dẫn kiểm thử để agent viết test có giá trị",
+    ),
+    "data": (
+        "Dữ liệu, ML và biểu đồ",
+        "mã dữ liệu, học máy và trực quan hoá viết gọn, đọc được, có thể học theo",
+    ),
 }
 PARTS = {"fame": 3, "quality": 3, "transfer": 2, "rights": 2}
 STR_KEYS = [
@@ -142,7 +162,9 @@ def esc(text):
     """Thoát _ và * ngoài đoạn `mã` để Markdown không hiểu nhầm là nhấn mạnh."""
     parts = str(text).split("`")
     for i in range(0, len(parts), 2):
-        parts[i] = parts[i].replace("\\", "\\\\").replace("_", "\\_").replace("*", "\\*")
+        parts[i] = (
+            parts[i].replace("\\", "\\\\").replace("_", "\\_").replace("*", "\\*")
+        )
     return "`".join(parts)
 
 
