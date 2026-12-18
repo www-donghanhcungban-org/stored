@@ -1,0 +1,222 @@
+<!-- File sinh tự động bởi scripts/build_exemplars.py; sửa data/exemplars.json rồi chạy lại. -->
+
+# Mẫu tham khảo: CI/CD, phát hành và hạ tầng (8 mẫu)
+
+Mẫu workflow CI, cấu hình phát hành, hạ tầng như mã và công cụ vận hành mẫu mực. Điểm theo [tiêu chí](README.md#tiêu-chí-và-điểm); sắp theo điểm giảm dần. Mỗi mẫu dẫn nguồn ghim commit; đây là tóm tắt bằng lời của kho, không phải bản sao nội dung gốc.
+
+## Awesome Compose: khuôn mẫu ứng dụng nhiều dịch vụ bằng Compose (10/10)
+
+**Là khuôn chuẩn cho:** Khuôn chuẩn cho một sample Compose: thư mục tự chứa có compose.yaml, README mô tả cấu trúc và cách chạy, kèm bí mật qua file và healthcheck.
+
+[liên kết](https://github.com/docker/awesome-compose) · `docker/awesome-compose` · license: CC0-1.0 (LICENSE đọc trực tiếp: Creative Commons Legal Code, CC0 1.0 Universal) · ★ 46.862 (2026-12-18) · đọc mã tại `2fee7d3e`
+
+Hồ sơ đầy đủ trong kho: [docker-awesome-compose](../08-awesome-lists-learning/README.md#anhkysuai-2026-11-23-docker-awesome-compose).
+
+**Vì sao hay:**
+
+- Repo có 40 thư mục mẫu, 39 file compose.y\*ml được theo dõi; mỗi mẫu là thư mục độc lập (nginx-golang-postgres gồm backend/, db/, proxy/, README.md, compose.yaml).
+- nginx-golang-postgres/compose.yaml dùng secrets với POSTGRES\_PASSWORD\_FILE=/run/secrets/db-password, healthcheck pg\_isready (interval 10s, timeout 5s, retries 5) và depends\_on với condition: service\_healthy; bind mount nginx.conf đặt read\_only: true.
+- nginx-flask-mongo/compose.yaml có ghi chú vì sao đặt stop\_signal: SIGINT (Flask cần SIGINT để dừng êm) nên cấu hình lạ luôn có lý do cạnh dòng.
+- CONTRIBUTING.md quy định quy trình thêm mẫu: mở issue đề xuất trước, mỗi mẫu có README riêng và phải sửa README gốc để liệt kê.
+
+**Học được:**
+
+- Dùng secret qua \*\_FILE thay vì biến môi trường chứa mật khẩu; chờ phụ thuộc bằng healthcheck thay vì chỉ depends\_on.
+- Mỗi sample một thư mục, README có cây thư mục và lệnh chạy; mục lục gốc được cập nhật cùng lúc.
+- Chú thích lý do cho cấu hình không hiển nhiên (stop\_signal).
+
+**Cách áp dụng:** Đọc nginx-golang-postgres/compose.yaml trước, rồi nginx-flask-mongo/compose.yaml để thấy phiên bản thiếu bí mật/healthcheck và CONTRIBUTING.md. Bắt chước khi viết compose cho môi trường dev hoặc ví dụ onboarding.
+
+**Tránh/giới hạn:** Không nhất quán: chỉ 8 trong 39 file compose có healthcheck; nginx-flask-mongo dùng image: mongo không ghim tag và không có secret; nhiều mẫu dùng tag trôi (postgres:alpine). Là mẫu dev, không phải cấu hình production. Ảnh/biểu tượng (awesome-compose.jpg, \*.svg) không sao chép dù CC0 không bắt buộc ghi nguồn, nhãn hiệu Docker vẫn áp dụng.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `CONTRIBUTING.md`, `nginx-golang-postgres/compose.yaml`, `nginx-flask-mongo/compose.yaml`, `nginx-flask-mongo/README.md`.
+
+## Changesets: tệp thay đổi theo PR và workflow phát hành bảo mật (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn chuẩn cho versioning monorepo bằng tệp changeset do tác giả PR viết, cộng workflow chọn chế độ version/publish với quyền tối thiểu.
+
+[liên kết](https://github.com/changesets/changesets) · `changesets/changesets` · license: MIT (LICENSE đọc trực tiếp) · ★ 12.624 (2026-12-18) · đọc mã tại `1cba7cac`
+
+Hồ sơ đầy đủ trong kho: [changesets](../32-platform-delivery-engineering/README.md#n2-changesets).
+
+**Vì sao hay:**
+
+- docs/guide/writing-changesets.md hướng dẫn mỗi changeset trả lời WHAT, WHY, HOW (migrate), kèm ví dụ frontmatter patch/major; .changeset/dotdot-package-paths.md là một mẫu thật chỉ một câu cho gói @changesets/git.
+- docs/guide/technical-decisions.md ghi quyết định thiết kế (cách gộp changeset, cách nâng phụ thuộc, khác biệt với công cụ dựa trên commit).
+- docs/guide/\_snippets/automating-trusted-publishing.yaml: permissions: {} ở đầu, mỗi job khai quyền riêng, persist-credentials: false, package-manager-cache: false để tránh nhiễm cache, publish dùng id-token: write (trusted publishing).
+- .github/workflows/publish.yml của repo tách job select-mode, version, pack, publish, đặt timeout-minutes: 20 và dùng GitHub App token cho bước tạo PR; .github/workflows/actions.lock do gh actions-lock sinh ra.
+
+**Học được:**
+
+- Người viết PR ghi thay đổi dưới dạng file nhỏ có loại bump, gộp lại khi phát hành, thay vì suy từ message commit.
+- Tách pipeline phát hành thành các job với quyền riêng; chỉ job publish mới có id-token và quyền ghi release.
+- Bật trusted publishing (OIDC) thay vì token npm lâu dài.
+- Tắt cache ở job phát hành để chống cache poisoning.
+
+**Cách áp dụng:** Đọc docs/guide/\_snippets/automating-trusted-publishing.yaml, rồi docs/guide/writing-changesets.md và .github/workflows/publish.yml. Bắt chước khi cần quy trình phát hành monorepo npm có kiểm soát quyền.
+
+**Tránh/giới hạn:** Gắn với hệ sinh thái npm/pnpm và gói changesets/action. publish.yml dùng cú pháp '$/...' cho action cục bộ (của gh actions-lock) không có ở mọi runner; dùng snippet trong docs thay vì file của repo. Chưa chạy workflow. Logo/ảnh trong assets/ không sao chép.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `docs/guide/writing-changesets.md`, `docs/guide/technical-decisions.md`, `docs/guide/_snippets/automating-trusted-publishing.yaml`, `.github/workflows/publish.yml`, `.changeset/config.json`, `.changeset/dotdot-package-paths.md`, `.github/workflows/actions.lock`.
+
+## GitHub starter-workflows: mẫu workflow CI kèm siêu dữ liệu và validator (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn chuẩn cho một thư viện workflow GitHub Actions theo ngôn ngữ: mỗi mẫu là một cặp file YAML và JSON mô tả, có validator chạy trong CI.
+
+[liên kết](https://github.com/actions/starter-workflows/tree/main/ci) · `actions/starter-workflows` · license: MIT (LICENSE đọc trực tiếp: 'MIT License' Copyright 2020 GitHub, câu cuối loại trừ nhãn hiệu; API ghi NOASSERTION) · ★ 12.368 (2026-12-18) · đọc mã tại `e3c451d6`
+
+**Vì sao hay:**
+
+- ci/ có 53 file .yml và 53 file properties/\*.properties.json tương ứng: mỗi workflow luôn đi kèm name, description, iconName, categories (ci/properties/node.js.properties.json).
+- script/validate-data/index.ts kiểm schema JSON (name không rỗng, iconName bắt buộc), parse YAML và báo lỗi khi trùng tên mẫu ('already exists'); .github/workflows/validate-data.yaml chạy nó với permissions contents: read.
+- ci/node.js.yml gọn: ma trận Node 18.x/20.x/22.x, cache npm, chuỗi npm ci rồi build --if-present rồi test, nhánh đích dùng biến $default-branch để mẫu tái dùng được.
+- ci/docker-publish.yml ghim action bằng SHA 40 ký tự kèm chú thích phiên bản và khai báo permissions tối thiểu theo job.
+
+**Học được:**
+
+- Mỗi mẫu CI = file workflow + file mô tả cùng tên, và một script kiểm tính đầy đủ chạy ở CI.
+- Dùng placeholder cho nhánh mặc định thay vì viết cứng main/master.
+- Khai báo permissions ở cấp job; mẫu liên quan phát hành ghim action theo SHA.
+- Chạy bước build với --if-present để mẫu không vỡ khi dự án thiếu script.
+
+**Cách áp dụng:** Đọc ci/node.js.yml, ci/properties/node.js.properties.json rồi script/validate-data/index.ts. Bắt chước khi tạo thư viện template CI nội bộ hoặc bộ workflow chuẩn cho nhiều repo; ghim SHA theo ci/docker-publish.yml.
+
+**Tránh/giới hạn:** Mức ghim không đồng nhất: ci/node.js.yml dùng thẻ @v4, chỉ docker-publish.yml ghim SHA; ma trận Node 18.x đã cũ so với ngày hôm nay, phải cập nhật phiên bản trước khi dùng. LICENSE là MIT kèm câu loại trừ quyền dùng tên, logo, nhãn hiệu của contributors; icons/ là tài nguyên thương hiệu, không sao chép. Chưa chạy validator.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE`, `ci/node.js.yml`, `ci/properties/node.js.properties.json`, `ci/docker-publish.yml`, `script/validate-data/index.ts`, `.github/workflows/validate-data.yaml`.
+
+## release-please: cấu hình manifest cho phát hành bằng Release PR (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn chuẩn để tự động hóa phát hành từ Conventional Commits bằng hai file cấu hình trong repo (config và manifest), kể cả monorepo.
+
+[liên kết](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md) · `googleapis/release-please` · license: Apache-2.0 (LICENSE đọc trực tiếp) · ★ 7.896 (2026-12-18) · đọc mã tại `5a80913c`
+
+Hồ sơ đầy đủ trong kho: [release-please](../13-dev-stack-devops/README.md#ch-release-please).
+
+**Vì sao hay:**
+
+- docs/manifest-releaser.md (687 dòng) giải thích cặp release-please-config.json và .release-please-manifest.json, tối thiểu chỉ cần một khóa packages; có bootstrap thủ công lẫn bằng CLI.
+- Tài liệu cấu hình nêu rõ các khóa cứu hộ: bootstrap-sha (giới hạn lịch sử lần đầu) và last-release-sha (không bao giờ bị bỏ qua, dùng khi lỡ merge Release PR sai).
+- schemas/config.json là JSON schema đầy đủ (separate-pull-requests, extra-files, changelog-sections...) và release-please-config.json của chính repo tham chiếu schema đó với release-type node.
+- src/strategies/ có 31 file strategy theo loại repo; simple.ts chỉ cập nhật CHANGELOG và version.txt, cho thấy strategy mỏng, tách riêng updater.
+
+**Học được:**
+
+- Giữ cấu hình phát hành là dữ liệu trong repo, có schema, thay vì lệnh rải rác trong CI.
+- Release PR gộp nhiều gói; người duyệt merge PR để phát hành (quyết định của con người nằm ở PR).
+- Dùng extra-files và chú thích x-release-please-version để cập nhật số phiên bản trong file tùy ý.
+- Chuẩn bị đường cứu hộ khi release sai (last-release-sha).
+
+**Cách áp dụng:** Đọc docs/manifest-releaser.md phần Configfile, schemas/config.json, rồi release-please-config.json của repo. Bắt chước khi dựng phát hành tự động theo Conventional Commits cho một hoặc nhiều gói.
+
+**Tránh/giới hạn:** Chỉ đọc cấu hình, tài liệu và một strategy, chưa chạy bot. Cần commit theo Conventional Commits mới sinh đúng phiên bản. Số phiên bản trong .release-please-manifest.json thay đổi từng lần phát hành, không sao chép.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `docs/manifest-releaser.md`, `docs/customizing.md`, `schemas/config.json`, `release-please-config.json`, `src/strategies/simple.ts`.
+
+## pre-commit-hooks: kho hook mẫu kèm test và tự dùng chính nó (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn chuẩn cho một kho hook pre-commit: manifest .pre-commit-hooks.yaml, mỗi hook một module và một file test, và test đồng bộ README với manifest.
+
+[liên kết](https://github.com/pre-commit/pre-commit-hooks) · `pre-commit/pre-commit-hooks` · license: MIT (LICENSE đọc trực tiếp) · ★ 6.766 (2026-12-18) · đọc mã tại `cc3b3aa7`
+
+**Vì sao hay:**
+
+- .pre-commit-hooks.yaml (213 dòng) khai báo 34 hook; mỗi hook có id, name, description, entry, language, types; hook đã gỡ vẫn giữ lại với entry pre-commit-hooks-removed để báo lỗi rõ.
+- Hook cần chạy cho cả push và thủ công ghi stages kèm minimum\_pre\_commit\_version: 3.2.0; no-commit-to-branch dùng pass\_filenames: false và always\_run: true.
+- tests/ có 34 file \*\_test.py; tests/readme\_test.py duyệt manifest và khẳng định README nhắc tới từng id; tests/check\_json\_test.py dùng parametrize với cặp (tên file, mã trả về) và file mẫu trong testing/.
+- tox.ini chạy coverage run -m pytest cùng môi trường pre-commit run --all-files; .pre-commit-config.yaml của repo tự dùng hook của mình (rev v6.0.0) cùng mypy, flake8, autopep8.
+
+**Học được:**
+
+- Mỗi hook = một module nhỏ trả mã thoát 0/1, được test bằng dữ liệu mẫu tĩnh.
+- Có test tự động giữ tài liệu khớp manifest (README liệt kê đủ hook).
+- Khai báo phiên bản pre-commit tối thiểu cho tính năng mới.
+- Chạy chính pre-commit trên repo trong tox/CI (dogfooding).
+
+**Cách áp dụng:** Đọc .pre-commit-hooks.yaml, tests/readme\_test.py, tests/check\_json\_test.py và tox.ini. Bắt chước khi viết bộ hook nội bộ cho tổ chức hoặc kiểm tra tài liệu-khớp-cấu hình.
+
+**Tránh/giới hạn:** Chỉ đọc manifest, test và config, chưa chạy tox hay hook. Hook đã deprecated/removed được giữ để báo lỗi nên không phải mọi id đều nên dùng. CI repo gọi workflow tái dùng ngoài (asottile/workflows@v1.11.1) theo thẻ, không ghim SHA.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `.pre-commit-hooks.yaml`, `.pre-commit-config.yaml`, `tox.ini`, `tests/readme_test.py`, `tests/check_json_test.py`, `.github/workflows/main.yml`.
+
+## OpenSSF Scorecard: workflow phân tích chuỗi cung ứng và mô hình check/probe (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn chuẩn để đo và siết vệ sinh chuỗi cung ứng của repo: workflow chạy định kỳ, quyền tối thiểu, và tài liệu mỗi check có mức rủi ro và cách sửa.
+
+[liên kết](https://github.com/ossf/scorecard) · `ossf/scorecard` · license: Apache-2.0 (LICENSE đọc trực tiếp) · ★ 5.941 (2026-12-18) · đọc mã tại `315fcf48`
+
+Hồ sơ đầy đủ trong kho: [openssf-scorecard](../12-ai-security-guardrails/README.md#ch-openssf-scorecard).
+
+**Vì sao hay:**
+
+- scorecard-analysis.yml đặt permissions: read-all ở đầu, cấp security-events và id-token riêng cho job, checkout persist-credentials: false, ghim mọi action theo SHA kèm chú thích phiên bản, lịch cron '30 1 \* \* 6'.
+- ARCHITECTURE.md (93 dòng) mô tả chuỗi quét: check thu dữ liệu thô, probe đổi thành finding có/không kèm vị trí và cách sửa, điểm 0-10 hoặc -1 khi không kết luận; công cụ chỉ đọc file, không build hay chạy mã của repo bị quét.
+- docs/checks.md ghi mỗi check kèm mức rủi ro và bước khắc phục; mục Token-Permissions nêu rõ điểm tối đa khi quyền read-only ở cấp trên cùng và quyền ghi khai báo theo job; Dangerous-Workflow nêu mẫu pull\_request\_target kèm checkout PR.
+- probes/ có 52 thư mục probe, mỗi thư mục tách khai báo (def.yml), cài đặt (impl.go) và test (impl\_test.go), ví dụ probes/pinsDependencies.
+
+**Học được:**
+
+- Đặt permissions tối thiểu ở cấp workflow, nâng quyền theo job; không lưu credential checkout.
+- Tách thu thập dữ liệu thô khỏi phán định (finding) khỏi chấm điểm, và có giá trị 'không kết luận' riêng.
+- Mỗi quy tắc bảo mật phải có mô tả rủi ro, tiêu chí điểm và bước sửa viết thành tài liệu cạnh mã.
+- Dùng chính công cụ đánh giá lên repo của mình theo lịch.
+
+**Cách áp dụng:** Đọc .github/workflows/scorecard-analysis.yml, rồi ARCHITECTURE.md và các mục Token-Permissions, Dangerous-Workflow trong docs/checks.md. Bắt chước khi dựng checklist siết CI/CD hoặc khi thiết kế bộ quy tắc kiểm có điểm số.
+
+**Tránh/giới hạn:** publish\_results: true trong workflow gửi kết quả ra dịch vụ công khai của dự án; chỉ bật có chủ ý. Repo lớn (386924 KB theo probe); chỉ đọc một phần, chưa chạy công cụ. Logo/artwork trong artwork/ là tài nguyên thương hiệu, không sao chép.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `ARCHITECTURE.md`, `AGENTS.md`, `docs/checks.md`, `.github/workflows/scorecard-analysis.yml`, `probes/pinsDependencies/def.yml`.
+
+## terraform-aws-vpc: cấu trúc module Terraform cộng đồng (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn chuẩn cho một module Terraform tái dùng: tách file chuẩn, nhiều thư mục examples, wrapper for\_each, kiểm bằng pre-commit và phát hành tự động.
+
+[liên kết](https://github.com/terraform-aws-modules/terraform-aws-vpc) · `terraform-aws-modules/terraform-aws-vpc` · license: Apache-2.0 (LICENSE đọc trực tiếp) · ★ 3.287 (2026-12-18) · đọc mã tại `de96717f`
+
+**Vì sao hay:**
+
+- Bố cục chuẩn: versions.tf (required\_version >= 1.0, provider aws >= 6.28), variables.tf 1703 dòng, outputs.tf 669 dòng, main.tf 1549 dòng, thư mục modules/ (flow-log, vpc-endpoints), 13 thư mục examples/ (simple, complete, ipv6-only...).
+- .pre-commit-config.yaml chạy terraform\_fmt, terraform\_docs, tflint với các luật terraform\_documented\_variables, terraform\_documented\_outputs, terraform\_typed\_variables, terraform\_module\_pinned\_source, và terraform\_validate.
+- wrappers/main.tf bao module bằng for\_each = var.items với try(each.value.x, var.defaults.x, giá\_trị\_mặc\_định) để tạo nhiều thể hiện từ một biến.
+- Phát hành: .releaserc.json dùng semantic-release preset conventionalcommits; .github/workflows/pr-title.yml kiểm tiêu đề PR theo loại fix/feat/docs/ci/chore.
+
+**Học được:**
+
+- Mỗi tính năng bật/tắt bằng biến bool và count, mọi biến/đầu ra đều có mô tả và kiểu, ép bằng tflint trong pre-commit.
+- Một thư mục examples/ chạy được cho mỗi kịch bản (ipv6, ipam, network-acls...).
+- Dùng locals để chuẩn hóa độ dài danh sách subnet và local.vpc\_id để ép thứ tự xóa.
+- Tiêu đề PR theo Conventional Commits để tự sinh phiên bản và changelog.
+
+**Cách áp dụng:** Đọc versions.tf, rồi variables.tf (đầu file) và main.tf (khối locals, aws\_vpc), sau đó examples/simple/main.tf và .pre-commit-config.yaml. Bắt chước khi viết module hạ tầng dùng lại nhiều dự án.
+
+**Tránh/giới hạn:** Biến putin\_khuylo (default true) trong variables.tf gắn vào create\_vpc: đặt false thì module không tạo VPC; đây là thông điệp chính trị của tác giả, không nên sao chép vào module của bạn. Ràng buộc provider >= 6.28 và region theo từng resource chỉ hợp với AWS provider 6.x. Terraform CLI chạy module có license riêng của HashiCorp (chưa kiểm trong clone). Chưa chạy terraform validate.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `versions.tf`, `variables.tf`, `main.tf`, `wrappers/main.tf`, `examples/simple/main.tf`, `.pre-commit-config.yaml`, `.releaserc.json`, `.github/workflows/pr-title.yml`.
+
+## GoReleaser: cấu hình phát hành đa nền tảng có ký và xác minh (8/10)
+
+**Là khuôn chuẩn cho:** Khuôn chuẩn cho pipeline phát hành nhị phân Go: một file .goreleaser.yaml khai báo build, archive, changelog, ký, SBOM, và workflow tự xác minh bản phát hành.
+
+[liên kết](https://github.com/goreleaser/goreleaser) · `goreleaser/goreleaser` · license: MIT (LICENSE.md đọc trực tiếp, Copyright 2016-2026 Carlos Alexandro Becker); EULA.md thương mại riêng cho GoReleaser Pro, không phải OSI · ★ 16.226 (2026-12-18) · đọc mã tại `7e81ddfe`
+
+Hồ sơ đầy đủ trong kho: [goreleaser](../13-dev-stack-devops/README.md#goreleaser).
+
+**Vì sao hay:**
+
+- .goreleaser.yaml (471 dòng): builds với CGO\_ENABLED=0, 3 hệ điều hành, 7 kiến trúc, cờ -trimpath, ldflags nhúng version/commit/date; report\_sizes: true; changelog nhóm theo feat/sec/fix/docs và lọc commit test/chore/ci.
+- Cùng file khai báo signs và docker\_signs bằng cosign, sboms, và khối verify; .github/workflows/release.yml có job verify chạy shasum --check, cosign verify-blob và gh attestation verify sau khi phát hành.
+- release.yml đặt permissions: contents: read ở cấp workflow, job goreleaser mới nâng contents/id-token/packages/attestations; action ghim SHA kèm chú thích.
+- Repo có 15 file workflow (build, codeql, govulncheck, grype, gitleaks, scorecard, depsreview...) cạnh THREAT\_MODEL.md và AGENTS.md (17 dòng) tách luật 'không do công cụ cưỡng chế' ra khỏi lệnh build.
+
+**Học được:**
+
+- Một file cấu hình khai báo toàn bộ chuỗi phát hành; build tái lập (mod\_timestamp, -trimpath).
+- Phát hành xong phải tự tải lại và xác minh checksum, chữ ký, attestation.
+- Nhóm changelog bằng regexp trên tiền tố commit và loại commit nhiễu.
+- AGENTS.md ngắn: chỉ ghi luật mà công cụ không ép, trỏ Taskfile.yml cho lệnh build.
+
+**Cách áp dụng:** Đọc .goreleaser.yaml (builds, changelog, signs) rồi .github/workflows/release.yml phần verify. Bắt chước khi dựng phát hành CLI/nhị phân nhiều nền tảng có chữ ký.
+
+**Tránh/giới hạn:** Repo có hai tầng license: LICENSE.md là MIT cho phần OSS, còn EULA.md quy định GoReleaser Pro thương mại. Chính .goreleaser.yaml đặt pro: true và dùng tính năng Pro nên có thể chứa khóa chỉ dành cho Pro (chưa đối chiếu từng khóa); kiểm schema OSS trước khi sao chép. Chưa chạy goreleaser. Tên/logo thương hiệu không sao chép.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE.md`, `EULA.md`, `.goreleaser.yaml`, `.github/workflows/release.yml`, `AGENTS.md`, `THREAT_MODEL.md`.

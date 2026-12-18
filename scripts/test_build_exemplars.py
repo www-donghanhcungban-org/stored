@@ -124,8 +124,10 @@ class Generated(unittest.TestCase):
     def test_data_valid(self):
         self.assertEqual(b.validate(DATA, CATALOG), [])
 
-    def test_all_four_types_present(self):
-        self.assertEqual({e["type"] for e in DATA["items"]}, set(b.TYPES))
+    def test_every_item_type_is_known_and_core_types_present(self):
+        have = {e["type"] for e in DATA["items"]}
+        self.assertTrue(have <= set(b.TYPES))
+        self.assertTrue({"ui", "prompt", "code", "motion"} <= have)
 
     def test_matches_data(self):
         catalog_pf = {

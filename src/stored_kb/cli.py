@@ -41,7 +41,19 @@ def main(argv=None) -> int:
     ex = sub.add_parser("exemplars", help="mẫu hay, đẹp, nổi tiếng để bắt chước")
     ex.add_argument("query", nargs="*")
     ex.add_argument(
-        "--type", action="append", choices=["ui", "prompt", "code", "motion"]
+        "--type",
+        action="append",
+        choices=[
+            "ui",
+            "prompt",
+            "code",
+            "motion",
+            "docs",
+            "api",
+            "ops",
+            "test",
+            "data",
+        ],
     )
     ex.add_argument("--min-score", type=int, default=6)
     ex.add_argument("--reuse", choices=["permissive", "open", "any"], default="any")
