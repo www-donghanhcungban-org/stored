@@ -2256,6 +2256,15 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Bài thứ cấp qua WebSearch 14/12/2026: unite.ai/cloudflare-rebuilds-open-source-security-skill-for-ai-code-audits, flaviocopes.com/cloudflare-security-audit-skill (chỉ đọc trích đoạn kết quả tìm kiếm); bài thông báo chính thức của Cloudflare chưa mở được nên các điểm chỉ có ở bài thứ cấp ghi (chưa xác minh).
 - Không chạy mã hay test của repo ngoài; mức kiểm là code-read.
 
+## Bổ sung 2026-12-15 (lộ trình học AI 14 bước → mục 08)
+
+- Bài đăng người dùng gửi (15/12/2026): 14 tài nguyên, 4 trình độ. 12 repo đã có hồ sơ (không nhân bản); làm mới số sao bằng GitHub search API ngày 15/12/2026 (một truy vấn nhiều `repo:`), không đọc lại nội dung. Thêm hồ sơ mới `karpathy/nn-zero-to-hero` và Claude Academy.
+- `karpathy/nn-zero-to-hero`: clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=200`, commit `73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde` (2024-02-20), 12 commit; ★ 26.520, fork 3.840, MIT (GitHub search API, 15/12/2026).
+- Claude Academy: https://academy.claude.com/ , https://academy.claude.com/collections/build-with-claude , https://claude.com/changelog/claude-academy (GA 20/8/2026; duyệt không cần đăng nhập, đăng nhập bằng tài khoản Claude để lưu tiến độ và nhận huy hiệu).
+- Bài thứ cấp qua WebSearch 15/12/2026 (chưa xác minh với trang chính thức): dev.to/amareswer/anthropic-academy-free-claude-courses-and-certificates-22ki, vanja.io/claude-academy (số khóa, chứng nhận), karpathy.ai/zero-to-hero.html, github.com/karpathy/LLM101n (ghi chú archived; chưa mở).
+- Đính chính trong bài đăng: link mục 1 bị cắt; link mục 11 ("CrewAI") trỏ tới `microsoft/autogen`; `microsoft/autogen` và `anthropics/courses` đã archived (GitHub search API, 15/12/2026).
+- Không chạy mã hay notebook của repo ngoài; mức kiểm là code-read (nn-zero-to-hero) và docs-read (Claude Academy).
+
 ## Bổ sung 2026-12-17 (đọc lại VoltAgent/awesome-design-md → mục 06)
 
 - Ảnh chụp tiêu đề repo người dùng gửi (17/12/2026); repo đã có hồ sơ nên cập nhật tại chỗ, giữ id `awesome-design-md`. Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=300`, HEAD `f263c872e7ca1d41581cfee762df0017ce9018cc` (2026-12-11), 74 commit.
