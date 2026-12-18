@@ -2,7 +2,7 @@
 
 # Mẫu tham khảo: hay, đẹp, nổi tiếng
 
-282 mẫu cụ thể để agent nhìn vào, học cách làm rồi áp dụng vào dự án của mình (khác với [adoption/](../adoption/README.md): đó là công cụ nên dùng, đây là khuôn nên bắt chước). Mỗi mẫu ghi vì sao hay (có bằng chứng từ file đã đọc), học được gì, cách áp dụng, và điều không được sao chép. Tra bằng thư viện: `stored-kb exemplars --type ui` hoặc `load().exemplars(type="ui")`.
+292 mẫu cụ thể để agent nhìn vào, học cách làm rồi áp dụng vào dự án của mình (khác với [adoption/](../adoption/README.md): đó là công cụ nên dùng, đây là khuôn nên bắt chước). Mỗi mẫu ghi vì sao hay (có bằng chứng từ file đã đọc), học được gì, cách áp dụng, và điều không được sao chép. Tra bằng thư viện: `stored-kb exemplars --type ui` hoặc `load().exemplars(type="ui")`.
 
 | Loại | Số mẫu | Một số mẫu đầu |
 |---|---|---|
@@ -19,9 +19,9 @@
 | [Khả năng truy cập](a11y.md) | 15 | Lighthouse: lớp AxeAudit bọc luật axe thành kiểm toán, Radix FocusScope và VisuallyHidden: bẫy focus có ngăn xếp và style ẩn chuẩn, Radix RovingFocusGroup: điều hướng bằng phím mũi tên trong nhóm, Lighthouse: trọng số điểm a11y theo impact/tag và cấu hình axe cố định |
 | [Dòng lệnh và giao diện terminal](cli.md) | 16 | fzf: test tương tác TUI qua tmux, bat: kho hồi quy tô màu 162 ngôn ngữ, bat: snapshot test cho mọi tổ hợp --style, fd: mã thoát, NO_COLOR/TTY và bộ test tích hợp trên thư mục tạm |
 | [Cơ sở dữ liệu và migration](db.md) | 16 | TypeORM: bộ tiện ích test đa driver (enabledDrivers, dropSchema, reloadTestingDatabases), TypeORM: MigrationExecutor với ba chế độ giao dịch all/each/none và cờ ghi đè từng migration, Drizzle ORM: schema-as-code và suy luận kiểu từ builder, Sequelize: bảng năng lực dialect (DialectSupports) kế thừa và mở rộng theo từng CSDL |
-| [Ứng dụng di động](mobile.md) | 13 | expo-haptics: một gói module native hoàn chỉnh (TS + Swift + Kotlin + web), Android architecture-samples: ViewModel + Repository + fake test, react-navigation: bộ kiểm tra kiểu (type test) cho API điều hướng, react-navigation: e2e di động bằng Maestro, chạy lại trên web bằng Playwright |
+| [Ứng dụng di động](mobile.md) | 18 | expo-haptics: một gói module native hoàn chỉnh (TS + Swift + Kotlin + web), Android architecture-samples: ViewModel + Repository + fake test, react-navigation: bộ kiểm tra kiểu (type test) cho API điều hướng, react-navigation: e2e di động bằng Maestro, chạy lại trên web bằng Playwright |
 | [Trò chơi và engine](game.md) | 15 | Bevy: ecs_guide và cách đăng ký ví dụ, raylib — CONVENTIONS.md (quy ước mã C và bố cục tài nguyên game), raylib — mẫu ví dụ một tệp (core_2d_camera.c) và bảng chỉ mục ví dụ, libGDX — ApplicationListener/Gdx và backend headless để test |
-| [Quan sát hệ thống và i18n](obs.md) | 12 | zap: Core.Check/Write tách quyết định khỏi ghi và sampler đếm theo (mức, thông điệp), pino: redaction theo đường dẫn, khóa đối tượng không kế thừa và test ca khóa nguy hiểm, node_exporter: registry collector theo cờ CLI và AGENTS.md ghi luật vận hành, zerolog: Event gom từ sync.Pool, giới hạn bộ đệm và các Sampler kết hợp được |
+| [Quan sát hệ thống và i18n](obs.md) | 17 | zap: Core.Check/Write tách quyết định khỏi ghi và sampler đếm theo (mức, thông điệp), Jaeger: tự đo vết bằng allowlist để tránh vòng lặp đệ quy, pino: redaction theo đường dẫn, khóa đối tượng không kế thừa và test ca khóa nguy hiểm, node_exporter: registry collector theo cờ CLI và AGENTS.md ghi luật vận hành |
 | [Học tập và giáo trình](edu.md) | 15 | TheAlgorithms/Python: mỗi hàm một doctest, luật đóng góp do máy cưỡng chế, ossu/computer-science: giáo trình tự học dạng bảng khoá, thời lượng, tiền đề và trang khoá riêng, trekhleb/javascript-algorithms: bộ ba README, mã, test mỗi thuật toán và ngưỡng coverage, Web-Dev-For-Beginners: manifest bài học điều khiển CI và thư mục your-work/solution |
 
 ## Tiêu chí và điểm

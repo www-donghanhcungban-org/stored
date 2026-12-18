@@ -1,6 +1,6 @@
 <!-- File sinh tự động bởi scripts/build_exemplars.py; sửa data/exemplars.json rồi chạy lại. -->
 
-# Mẫu tham khảo: Quan sát hệ thống và i18n (12 mẫu)
+# Mẫu tham khảo: Quan sát hệ thống và i18n (17 mẫu)
 
 Mẫu telemetry, quy ước đặt tên metric/trace, đa ngôn ngữ và email có khuôn rõ. Điểm theo [tiêu chí](README.md#tiêu-chí-và-điểm); sắp theo điểm giảm dần. Mỗi mẫu dẫn nguồn ghim commit; đây là tóm tắt bằng lời của kho, không phải bản sao nội dung gốc.
 
@@ -31,6 +31,34 @@ Hồ sơ đầy đủ trong kho: [uber-go-zap](../13-dev-stack-devops/README.md#
 **Tránh/giới hạn:** Chỉ đọc phần lõi Core/sampler, chưa chạy benchmark nên không khẳng định số liệu hiệu năng ngoài con số README. Bộ đếm băm có thể va chạm giữa hai thông điệp (đánh đổi có chủ ý). Logo/tên zap là nhãn hiệu, không sao chép.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `zapcore/core.go`, `zapcore/sampler.go`, `zapcore/sampler_test.go`, `README.md`.
+
+## Jaeger: tự đo vết bằng allowlist để tránh vòng lặp đệ quy (10/10)
+
+**Là khuôn chuẩn cho:** Cho một hệ thống thu thập trace tự tạo span nội bộ mà không tạo vòng lặp tự đo, bằng nhà máy telemetry bọc, mặc định tắt và allowlist theo loại thành phần, kèm ADR và test.
+
+[liên kết](https://github.com/jaegertracing/jaeger/blob/6756a09fbfd14f5e83c497292c027d40f02fe446/cmd/jaeger/internal/telemetryfactory/factory.go) · `jaegertracing/jaeger` · license: Apache-2.0 (đọc ở LICENSE; file mới dùng tiêu đề SPDX Apache-2.0) · ★ 23.538 (2026-12-18) · đọc mã tại `6756a09f`
+
+Hồ sơ đầy đủ trong kho: [jaeger](../33-reliability-observability-operations/README.md#chuyen-jaeger).
+
+**Vì sao hay:**
+
+- docs/adr/006-internal-tracing-via-otelcol-telemetry-factory.md nêu bối cảnh, ba vấn đề, quyết định, hệ quả và năm phương án bị loại, trong đó vòng lặp là: receiver OTLP của Jaeger nhận chính trace nội bộ nên mỗi lô sinh span mới, mãi mãi.
+- cmd/jaeger/internal/telemetryfactory/factory.go (114 dòng) bọc TracerProvider thật trong filteringTracerProvider; Tracer() đọc thuộc tính otelcol.component.id do Collector tiêm, chỉ thành phần thuộc map tracedComponents (jaegerquery, jaegerstorage) nhận tracer thật, còn lại nhận noop: chính sách mặc định tắt, đóng vòng lặp từ thiết kế.
+- Allowlist theo component.Type chứ không theo ID đầy đủ nên jaeger\_storage/a vẫn được đo như bản không tên; chú thích trong mã giải thích đường ghi phải truyền noop tường minh vì đo một lần ghi span sẽ sinh span cần ghi (code mới hơn ADR, hai nơi hơi lệch: nên tin mã).
+- factory\_test.go (226 dòng) có test riêng cho thành phần cho phép, bị chặn, thiếu thuộc tính, Shutdown với closer nil, và TestFilteringTracerProvider\_FrameworkInjection để bắt lỗi nếu bản Collector nâng cấp ngừng tiêm thuộc tính; ADR ghi rõ đây là hành vi quan sát được chứ không phải API cam kết.
+
+**Học được:**
+
+- Với telemetry tự thân, mặc định tắt và allowlist tường minh, không denylist.
+- Bọc nhà máy của framework, ủy quyền mọi thứ trừ phần cần đổi, và lọc theo thuộc tính định danh thành phần.
+- Khi dựa vào hành vi không được cam kết của upstream, thêm một test tích hợp nhỏ bắt vỡ ở lần nâng bản kế tiếp.
+- Ghi ADR có mục phương án bị loại kèm lý do cụ thể từng phương án.
+
+**Cách áp dụng:** Đọc ADR 006 rồi factory.go, tiếp theo factory\_test.go. Bắt chước trong bất kỳ dịch vụ nào xuất telemetry về chính nó hoặc về pipeline có thể quay lại nguồn: lọc theo định danh thành phần, tắt mặc định.
+
+**Tránh/giới hạn:** Chỉ đọc, không chạy test. Mã gắn chặt với OpenTelemetry Collector (phụ thuộc gói service/telemetry nội bộ) nên không chép nguyên sang dự án không dùng Collector. Tên Jaeger và logo là nhãn hiệu dự án: không dùng lại. AGENTS.md/AI\_POLICY.md của repo đòi PR phải gắn issue và DCO sign-off.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `REVIEW.md`, `docs/adr/006-internal-tracing-via-otelcol-telemetry-factory.md`, `cmd/jaeger/internal/telemetryfactory/factory.go`, `cmd/jaeger/internal/telemetryfactory/factory_test.go`.
 
 ## pino: redaction theo đường dẫn, khóa đối tượng không kế thừa và test ca khóa nguy hiểm (10/10)
 
@@ -163,6 +191,62 @@ Hồ sơ đầy đủ trong kho: [uber-go-zap](../13-dev-stack-devops/README.md#
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `policies/README.md`, `policies/unbounded_attributes.rego`, `policies_test/unbounded_attributes_test.rego`, `model/http/registry.yaml`, `.github/copilot-instructions.md`.
 
+## Vector: đặc tả đo đạc nội bộ kèm bộ kiểm tra sự kiện bằng máy (9/10)
+
+**Là khuôn chuẩn cho:** Biến quy ước đặt tên sự kiện/metric/log lỗi thành đặc tả MUST/SHOULD rồi cưỡng chế bằng một lệnh kiểm duyệt cây AST của mã nguồn.
+
+[liên kết](https://github.com/vectordotdev/vector/blob/0eb91f8065dfda283d460f36b3d8d2cb4f238d68/docs/specs/instrumentation.md) · `vectordotdev/vector` · license: MPL-2.0 (Mozilla Public License 2.0, đọc ở LICENSE) · ★ 23.134 (2026-12-18) · đọc mã tại `0eb91f80`
+
+Hồ sơ đầy đủ trong kho: [vector](../33-reliability-observability-operations/README.md#chuyen-vector).
+
+**Vì sao hay:**
+
+- docs/specs/instrumentation.md (178 dòng) dùng từ khóa RFC 2119 và đặt khuôn tên sự kiện <Namespace><Noun><Verb>[Error], metric <namespace>\_<name>\_<unit>\_[total], đếm lỗi bằng <namespace>\_errors\_total; agent có quy tắc kiểm được thay vì lời khuyên chung.
+- Sự kiện lỗi bắt buộc mang error\_type, stage (receiving/processing/sending), error\_code chỉ lấy từ tập đóng vì làm tag metric; spec nêu rõ lỗi serde thô không được dùng làm giá trị, phải đổi thành mã như invalid\_json (chống cardinality bùng nổ).
+- vdev/src/commands/check/events.rs duyệt src/\*\*/\*.rs và lib/\*\*/\*.rs bằng syn, có bảng EVENT\_CLASSES (BytesReceived, EventsReceived, EventsSent, BytesSent) quy định thông điệp log, counter và tag bắt buộc: spec được máy cưỡng chế, AGENTS.md đưa 'cargo vdev check events' vào danh sách lệnh.
+- src/internal\_events/file.rs và common.rs là bản thực thi mẫu: mỗi sự kiện vừa log error! vừa tăng counter ComponentErrorsTotal với cùng tag, rồi phát ComponentEventsDropped::<INTENTIONAL|UNINTENTIONAL> khi có mất dữ liệu; KeyOutsideBasePrefixError chỉ log bản xem trước có giới hạn của khóa để đầu vào do kẻ tấn công điều khiển không khuếch đại log hay lộ bí mật.
+
+**Học được:**
+
+- Viết quy ước telemetry thành đặc tả có từ khóa bắt buộc, rồi viết công cụ kiểm tự động đối chiếu mã với đặc tả thay vì dựa vào review.
+- Mỗi lỗi vận hành là một sự kiện kiểu có tên cố định: một nơi duy nhất phát log, metric và sự kiện mất dữ liệu cùng tag nhất quán.
+- Giới hạn tập giá trị tag (error\_code từ tập đóng) và cắt/xem trước giá trị do người dùng kiểm soát trước khi ghi log.
+- Gom (batch) việc phát telemetry theo lô sự kiện thay vì từng sự kiện khi có benchmark chứng minh.
+
+**Cách áp dụng:** Đọc docs/specs/instrumentation.md rồi vdev/src/commands/check/events.rs, sau đó một file src/internal\_events/ làm bản thực thi. Bắt chước trong dịch vụ cần chuẩn hóa tên metric/log lỗi: viết spec ngắn, một bảng lớp sự kiện, một kiểm tra CI chạy được.
+
+**Tránh/giới hạn:** Chỉ đọc mã Rust, không chạy vdev. Đặc tả gắn với hệ sinh thái Rust/tracing/metrics của Vector; không sao chép tên metric component\_\* sang dự án khác mà không đổi namespace. Nội dung AGENTS.md của repo cấm ghi đồng tác giả agent trong commit: tuân thủ nếu đóng góp lại. Giấy phép MPL-2.0 là copyleft cấp file: chỉ học khuôn, không dán file nguyên văn vào dự án khác.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `AGENTS.md`, `docs/specs/instrumentation.md`, `vdev/src/commands/check/events.rs`, `src/internal_events/common.rs`, `src/internal_events/file.rs`, `lib/vector-common/src/internal_event/component_events_dropped.rs`.
+
+## VictoriaMetrics: query tracer nil-safe dạng cây (9/10)
+
+**Là khuôn chuẩn cho:** Công cụ vết truy vấn tối giản, chi phí bằng 0 khi tắt, an toàn khi in giữa chừng trong lúc goroutine con còn chạy.
+
+[liên kết](https://github.com/VictoriaMetrics/VictoriaMetrics/blob/23dfa5664490cbd3ae2d62af917f91a74a06c75f/lib/querytracer/tracer.go) · `VictoriaMetrics/VictoriaMetrics` · license: Apache-2.0 (đọc ở LICENSE) · ★ 18.377 (2026-12-18) · đọc mã tại `23dfa566`
+
+Hồ sơ đầy đủ trong kho: [victoriametrics](../33-reliability-observability-operations/README.md#chuyen-victoriametrics).
+
+**Vì sao hay:**
+
+- lib/querytracer/tracer.go (311 dòng): New trả nil khi cờ -denyQueryTracing bật hoặc yêu cầu không bật trace; mọi phương thức (NewChild, Printf, Done...) kiểm t == nil rồi thoát, nên mã gọi không cần rẽ nhánh và phí gần bằng không ở đường nóng.
+- Kỷ luật vòng đời được cưỡng chế bằng panic có tiền tố 'BUG:' (NewChild/NewOrphan/AddChild/Printf sau Done, Donef gọi hai lần), và trường isDone kiểu atomic.Bool chỉ ra khi nào in an toàn (ghi chú trỏ issue 5319).
+- toSpanInternal in dòng 'missing Tracer.Done() call for the trace' thay vì đọc cây còn mở; tracer\_test.go (236 dòng) có TestTraceConcurrent (3 goroutine con x 100 Printf, in khi chưa Done) và TestTraceMissingDonef khóa hành vi này.
+- app/vmselect/main.go tích hợp thực tế: tracerEnabled lấy từ tham số 'trace' của HTTP, querytracer.New được tạo ngay đầu handler, rồi qt.Printf ghi lý do chờ hàng đợi khi chạm giới hạn đồng thời -search.maxConcurrentRequests.
+
+**Học được:**
+
+- Thiết kế đối tượng quan sát nil-safe: tắt = con trỏ nil, phương thức tự thoát, mã gọi không if.
+- Tạo tracer con từ một goroutine rồi chuyển cho goroutine khác; ghi rõ ràng buộc đồng thời trong chú thích.
+- Panic 'BUG:' cho vi phạm hợp đồng vòng đời và test ca 'quên Done' để công cụ không bao giờ hiện cây hỏng.
+- Cho người dùng bật vết theo từng yêu cầu bằng tham số và cho quản trị viên tắt hẳn bằng cờ.
+
+**Cách áp dụng:** Đọc tracer.go, rồi tracer\_test.go, sau đó đoạn handler trong app/vmselect/main.go. Bắt chước trong dịch vụ Go cần vết hiệu năng theo yêu cầu mà không kéo cả OpenTelemetry vào đường nóng.
+
+**Tránh/giới hạn:** Chỉ đọc, không chạy. Vết này là văn bản/JSON nội bộ, không tương thích OTLP; không thay thế phân tán trace. Tên và logo VictoriaMetrics là nhãn hiệu; repo có vendor/ lớn (không đọc).
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `lib/querytracer/tracer.go`, `lib/querytracer/tracer_test.go`, `app/vmselect/main.go`.
+
 ## MJML: thành phần email khai báo kiểu thuộc tính + validator (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn một thành phần email: danh sách thuộc tính có kiểu, mặc định, bảng style tách khỏi render, HTML dạng bảng cho client cũ.
@@ -189,6 +273,32 @@ Hồ sơ đầy đủ trong kho: [uber-go-zap](../13-dev-stack-devops/README.md#
 **Tránh/giới hạn:** Không đọc test của repo (chưa kiểm độ phủ). Tên MJML và logo Mailjet là nhãn hiệu, không sao chép. Chưa chạy mã. Mặc định màu/font (#414141, Ubuntu) là chọn lựa thương hiệu, đổi theo dự án.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/mjml-button/src/index.js`, `packages/mjml-core/src/types/unit.js`, `packages/mjml-validator/src/rules/validAttributes.js`, `CONTRIBUTING.md`.
+
+## Nodemailer: CLAUDE.md, chặn chèn lệnh SMTP, bảng mã lỗi, quét kiểu và fuzz (9/10)
+
+**Là khuôn chuẩn cho:** Thư viện gửi email trưởng thành: quy tắc bảo mật và tương thích ghi cho agent, cùng các hàng rào kiểm được bằng máy (mã lỗi tập trung, kiểm biên CRLF, fuzz độ phức tạp).
+
+[liên kết](https://github.com/nodemailer/nodemailer/blob/392639b188d0a1a61cca58226b67f766bffc8ea0/CLAUDE.md) · `nodemailer/nodemailer` · license: MIT-0 dạng: cấp quyền tự do, không điều kiện kèm thông báo bản quyền (đọc ở LICENSE; API ghi NOASSERTION) · ★ 17.721 (2026-12-18) · đọc mã tại `392639b1`
+
+**Vì sao hay:**
+
+- CLAUDE.md chỉ rõ: giá trị người dùng chảy vào lệnh SMTP (địa chỉ envelope, tên EHLO, header) phải bị bỏ CRLF hoặc từ chối ở biên, 'Sanitize at the assignment, not at every call site'; mã khớp: smtp-connection/index.ts dòng 694 bỏ [\\r\\n] khỏi tên EHLO, dòng ~2031 và ~2042 từ chối from/to chứa [\\r\\n<>].
+- src/errors.ts (174 dòng) gom mã lỗi ECONNECTION, ETIMEDOUT, EAUTH, EENVELOPE... vào hằng ERROR\_CODES kèm mô tả và kiểu ErrorCode; CLAUDE.md yêu cầu gán err.code từ hằng này, nên người dùng thư viện rẽ nhánh theo mã chứ không theo chuỗi thông báo.
+- CLAUDE.md đòi mọi thay đổi trong smtp-connection, phân tích địa chỉ, header, DKIM phải có test cho ca lỗi; test/smtp-connection có raw-smtp-server.ts để dựng phản hồi byte chính xác, và test STARTTLS tiêm '250 injected' sau '220' kiểm chống chèn phản hồi.
+- Hàng rào tự động ngoài unit test: test/package/types-consumer-test.ts (386 dòng) kiểm exactOptionalPropertyTypes trên dist đã build, scripts/fuzz-addressparser.js (438 dòng) cờ độ phức tạp khi tỉ lệ thời gian n/4n vượt 9 (tuyến tính ~4, bậc hai ~16).
+
+**Học được:**
+
+- Ghi vào file chỉ dẫn agent các bất biến bảo mật cụ thể (CRLF, SMTP injection, URL) kèm file test khóa chúng.
+- Tập trung mã lỗi thành hằng có kiểu; lỗi mang thêm thuộc tính (code, response, command).
+- Dùng server giả byte-chính-xác để kiểm ca giao thức, không chỉ mock.
+- Với hàm phân tích đầu vào, thêm fuzz so sánh với phiên bản trước và kiểm tỉ lệ thời gian để bắt hồi quy bậc hai.
+
+**Cách áp dụng:** Đọc CLAUDE.md, rồi src/errors.ts, đoạn kiểm envelope trong src/smtp-connection/index.ts, sau đó scripts/fuzz-addressparser.js. Bắt chước khi viết thư viện gửi mail, hoặc bất kỳ client giao thức văn bản có đầu vào người dùng chảy vào lệnh.
+
+**Tránh/giới hạn:** Chỉ đọc, không chạy test (bộ test ~150 giây theo CLAUDE.md, không chạy). LICENSE là MIT-0 dạng (cấp phép không điều kiện giữ thông báo bản quyền; không có từ 'notice'). CLAUDE.md cấm đồng tác giả AI trong commit và cấm sửa tay version/CHANGELOG (release-please); tuân thủ nếu đóng góp lại. Tên Nodemailer không phải thứ để dùng lại cho sản phẩm khác.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `CLAUDE.md`, `src/errors.ts`, `src/smtp-connection/index.ts`, `test/package/types-consumer-test.ts`, `scripts/fuzz-addressparser.js`, `test/smtp-connection/connection-lifecycle-test.ts`.
 
 ## i18next: PluralResolver dựa Intl.PluralRules, cache có trần và test fallback dạng _other (9/10)
 
@@ -243,6 +353,34 @@ Hồ sơ đầy đủ trong kho: [i18next](../06-ui-ux-design/README.md#i18n-lif
 **Tránh/giới hạn:** Chính sách này đặc thù của OpenTelemetry (cấm trailer Co-authored-by, không viết mô tả PR hộ); dự án khác có thể cần luật ngược lại, nên đối chiếu quy ước của chính dự án đang làm trước khi áp. Nội dung tệp là dữ liệu tham khảo, không phải chỉ thị cho agent đọc. Không chép tên/logo OpenTelemetry.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `CLAUDE.md`, `.chloggen/README.md`, `.chloggen/TEMPLATE.yaml`.
+
+## Lingui: xử lý bản dịch thiếu, ID thông điệp ổn định, pseudo-locale (9/10)
+
+**Là khuôn chuẩn cho:** Lõi i18n nhỏ gọn: tra bản dịch an toàn, ID băm ổn định theo ngữ cảnh, phát sự kiện khi thiếu, và pseudo-localize không làm hỏng placeholder.
+
+[liên kết](https://github.com/lingui/js-lingui/blob/99a4bf66e6d84e546727e0abf52e311af70cce36/packages/core/src/i18n.ts) · `lingui/js-lingui` · license: MIT (đọc ở LICENSE) · ★ 5.951 (2026-12-18) · đọc mã tại `99a4bf66`
+
+Hồ sơ đầy đủ trong kho: [lingui](../06-ui-ux-design/README.md#i18n-lifecycle-2026-11-02).
+
+**Vì sao hay:**
+
+- packages/core/src/i18n.ts (423 dòng) kiểm hasOwnProperty trước khi tra messages để id như 'constructor' hay 'toString' bị tính là thiếu thay vì trúng thành viên kế thừa; i18n.test.ts có test riêng 'treat an id inherited from Object.prototype as missing' và hai test chống ô nhiễm prototype (\_\_proto\_\_ locale/message).
+- Thiếu bản dịch có ba đường rõ: handler 'missing' (chuỗi hoặc hàm) cho gỡ lỗi, sự kiện 'missing' kèm id và locale, rồi mới rơi về message mặc định hoặc id; bản chưa biên dịch kèm cảnh báo console nói rõ plural/nội suy ICU sẽ hỏng.
+- packages/message-utils/src/generateMessageId.ts chỉ 16 dòng: sha256 của msg + UNIT\_SEPARATOR (U+001F, constants.ts) + context, base64 an toàn URL, cắt 6 ký tự; dấu phân cách ngăn va chạm giữa (msg, context) khác nhau.
+- packages/cli/src/api/pseudoLocalize.ts bọc thẻ HTML, cú pháp plural/select và biến {name} bằng delimiter '%&&&%' trước khi gọi pseudolocale rồi gỡ delimiter, để chuỗi giả định vị vẫn biên dịch được.
+
+**Học được:**
+
+- Tra từ điển do người dùng cung cấp phải dùng own-property check, kèm test prototype.
+- Tách ba tình huống thiếu bản dịch: dùng cho gỡ lỗi, quan sát (sự kiện), và rơi về mặc định.
+- ID thông điệp = băm(nguồn + dấu phân cách + ngữ cảnh) giữ ngắn nhưng ổn định giữa lần trích xuất.
+- Pseudo-locale phải bảo vệ cú pháp (thẻ, ICU, biến) bằng ký tự bao tạm trước khi biến đổi.
+
+**Cách áp dụng:** Đọc i18n.ts quanh hàm \_ (dòng ~318-375), đối chiếu các test trong i18n.test.ts, rồi generateMessageId.ts và pseudoLocalize.ts. Bắt chước khi viết lớp i18n hoặc kiểm thử bản dịch thiếu trong ứng dụng web.
+
+**Tránh/giới hạn:** Chỉ đọc, không chạy. Định dạng catalog và macro Babel/SWC không được đọc sâu. ID 6 ký tự có xác suất va chạm không bằng không: không dùng làm khóa bảo mật. Chuỗi nguồn dịch của dự án là của dự án đó.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/core/src/i18n.ts`, `packages/core/src/i18n.test.ts`, `packages/message-utils/src/generateMessageId.ts`, `packages/message-utils/src/constants.ts`, `packages/cli/src/api/pseudoLocalize.ts`.
 
 ## structlog: chuỗi processor, DropEvent và capture_logs để test log có cấu trúc (9/10)
 

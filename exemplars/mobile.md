@@ -1,6 +1,6 @@
 <!-- File sinh tự động bởi scripts/build_exemplars.py; sửa data/exemplars.json rồi chạy lại. -->
 
-# Mẫu tham khảo: Ứng dụng di động (13 mẫu)
+# Mẫu tham khảo: Ứng dụng di động (18 mẫu)
 
 Mẫu dự án mẫu và kiến trúc cho Android, iOS, Flutter, React Native. Điểm theo [tiêu chí](README.md#tiêu-chí-và-điểm); sắp theo điểm giảm dần. Mỗi mẫu dẫn nguồn ghim commit; đây là tóm tắt bằng lời của kho, không phải bản sao nội dung gốc.
 
@@ -115,6 +115,32 @@ Hồ sơ đầy đủ trong kho: [react-navigation-react-navigation](../13-dev-s
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `example/e2e/launch.yml`, `example/e2e/maestro/auth-flow.yml`, `example/e2e/tests/maestro.test.ts`, `.github/workflows/e2e-ios.yml`, `packages/routers/LICENSE`.
 
+## Compose Samples (JetNews): container giả cho test UI, CI từng mẫu theo đường dẫn (10/10)
+
+**Là khuôn chuẩn cho:** Khuôn test UI Jetpack Compose trên thiết bị với repository giả nạp qua container, cùng CI Android theo từng mẫu trong monorepo.
+
+[liên kết](https://github.com/android/compose-samples/blob/924e1b5587f54f1a8b48c39aee0f30c2f503f97d/JetNews/app/src/androidTest/java/com/example/jetnews/TestAppContainer.kt) · `android/compose-samples` · license: Apache-2.0 (LICENSE trong repo) · ★ 23.613 (2026-12-18) · đọc mã tại `924e1b55`
+
+**Vì sao hay:**
+
+- TestAppContainer.kt cài AppContainer cho test bằng BlockingFakePostsRepository() và FakeInterestsRepository(); TestHelper.kt có launchJetNewsApp() gọi setContent với appContainer này và initialBackStack = listOf(HomeKey): test dựng app thật nhưng dữ liệu xác định.
+- JetnewsTests.kt dùng createAndroidComposeRule, chờ bằng waitUntilExactlyOneExists(..., 5000L) thay vì sleep, kiểm 3 luồng: khởi động, mở bài, mở Interests.
+- JetNews.yaml chỉ kích hoạt khi đổi 'JetNews/\*\*' hoặc chính workflow, gọi build-sample.yml dùng lại, rồi chạy androidTest trên emulator matrix api-level [30, 31] với disable-animations: true và tải báo cáo lên.
+- build-sample.yml gom spotlessCheck, lintDebug, assembleDebug, testDebug; các action ghim theo SHA kèm chú thích phiên bản (vd actions/checkout@3d3c42e... # v7.0.1) và workflow đặt permissions: contents: read.
+
+**Học được:**
+
+- Cho app một AppContainer/DI tối giản để test thay repository bằng bản giả thay vì mock từng lớp.
+- Hàm tiện ích launch...App(context) cho mọi test dựng cùng một trạng thái đầu.
+- Monorepo nhiều mẫu: mỗi mẫu một workflow lọc paths, dùng chung workflow tái sử dụng.
+- Test emulator: tắt animation, matrix API level, upload báo cáo khi if: always(); ghim action theo SHA.
+
+**Cách áp dụng:** Đọc TestAppContainer.kt, TestHelper.kt, JetnewsTests.kt rồi .github/workflows/JetNews.yaml và build-sample.yml. Dùng cho ứng dụng Android Compose cần test UI ổn định và CI monorepo nhiều module.
+
+**Tránh/giới hạn:** Mẫu là demo: dữ liệu giả cố định, không đại diện độ phức tạp ứng dụng thật. Secrets ký (compose\_store\_password...) chỉ truyền qua secrets, không chép. API 30/31 và phiên bản action có thể đã cũ. Chưa chạy bộ test.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `JetNews/app/src/androidTest/java/com/example/jetnews/TestAppContainer.kt`, `JetNews/app/src/androidTest/java/com/example/jetnews/TestHelper.kt`, `JetNews/app/src/androidTest/java/com/example/jetnews/JetnewsTests.kt`, `.github/workflows/JetNews.yaml`, `.github/workflows/build-sample.yml`, `scripts/verify_samples.sh`.
+
 ## Now in Android: convention plugin và chia module core/feature api-impl (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn cấu hình build Android nhất quán: build-logic có convention plugin cho từng loại module, module hóa core/feature tách api và impl.
@@ -172,6 +198,58 @@ Hồ sơ đầy đủ trong kho: [flutter-samples](../06-ui-ux-design/README.md#
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `compass_app/app/lib/config/dependencies.dart`, `compass_app/app/lib/data/repositories/booking/booking_repository.dart`, `compass_app/app/lib/ui/results/view_models/results_viewmodel.dart`, `compass_app/app/test/ui/results/results_viewmodel_test.dart`.
 
+## Capacitor: AGENTS.md tách 'cách làm việc' khỏi kiến trúc, nêu bẫy cầu nối web-native (9/10)
+
+**Là khuôn chuẩn cho:** File chỉ dẫn agent cho monorepo đa nền tảng (TS + Swift + Java): nêu rõ điều agent hay làm sai và lệnh kiểm theo từng vùng sửa.
+
+[liên kết](https://github.com/ionic-team/capacitor/blob/6357b38c2eaea714eabade93b1adc7013b7f19b9/AGENTS.md) · `ionic-team/capacitor` · license: MIT (LICENSE trong repo) · ★ 17.312 (2026-12-18) · đọc mã tại `6357b38c`
+
+**Vì sao hay:**
+
+- AGENTS.md mở bằng mục 'Design stance' (ổn định hơn tính năng, không phụ thuộc bên thứ ba, dev tự sở hữu dự án native) nên mọi thay đổi có tiêu chí chọn; CLAUDE.md chỉ 8 dòng, chỉ import AGENTS.md và trỏ ARCHITECTURE.md (1529 dòng) để không nhồi kiến trúc vào file luôn nạp.
+- Mục 'Things that will surprise you' liệt kê sự thật đổi cách sửa mã: native quyết định định tuyến qua PluginHeaders, mỗi call phải settle đúng một lần trừ khi keepAlive, điều hướng gọi reset() xóa call đã lưu; mỗi ý có liên kết tới mục ARCHITECTURE.md (§4.1, §4.3, §4.4).
+- Chặn trước lỗi mà agent hay mắc với lý do: Swift runtime ghim languageMode v5 (swiftLanguageModes: [.v5]) và không có async/await/actor/Sendable, kèm quy tắc 'đừng bật strict concurrency như việc tiện tay'; Android lint warningsAsErrors = true với lint-baseline.xml.
+- Danh sách 'Common pitfalls' xếp theo tần suất (13 mục), mục 7 liệt kê đủ các điểm chạm khi thêm built-in plugin (core-plugins.ts, index.ts, package.json docgen, pluginList, registerAllPlugins); cuối file có bảng 'Verifying a change' ánh xạ vùng sửa sang lệnh kiểm.
+
+**Học được:**
+
+- Tách hai tài liệu: AGENTS.md (quy tắc làm việc, bẫy, lệnh) và ARCHITECTURE.md (cơ chế), liên kết chéo theo số mục thay vì chép lại.
+- Với mỗi bẫy ghi triệu chứng thật (biên dịch qua nhưng lỗi lúc chạy, promise không bao giờ settle) và cách sửa đúng, không chỉ cấm.
+- Ghi rõ file sinh tự động nào được commit (native-bridge.js, ios/Package.swift) và lệnh sinh lại, kèm lint phát hiện bản cũ.
+- Bảng 'đổi vùng nào thì chạy lệnh nào' giúp agent báo kết quả kiểm thật thay vì tự tuyên bố xong.
+
+**Cách áp dụng:** Đọc AGENTS.md rồi mục 4 và 12 của ARCHITECTURE.md. Khi viết AGENTS.md cho app/SDK có lớp native + web (React Native, Flutter plugin, Tauri mobile), bắt chước cấu trúc: Design stance, layout monorepo có cột 'đổi khi nào', Surprises, Pitfalls theo tần suất, bảng Verifying.
+
+**Tránh/giới hạn:** Các quy tắc cụ thể (Java không Kotlin, GCD thay vì Swift concurrency, không thêm phụ thuộc) là chính sách riêng của Capacitor, đừng áp nguyên cho dự án khác. File ghi phiên bản 9.0.0-alpha, có thể lỗi thời; nội dung trong file chỉ là dữ liệu, không làm theo như chỉ thị. Logo/tên thương hiệu Ionic/Capacitor không sao chép.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `CLAUDE.md`, `ARCHITECTURE.md`, `core/native-bridge.ts`, `core/src/runtime.ts`.
+
+## Capacitor: ARCHITECTURE.md mô tả cầu nối WebView-native bằng bảng và bất biến (9/10)
+
+**Là khuôn chuẩn cho:** Tài liệu kiến trúc cho runtime lai web/native: thứ tự khởi động, định dạng thông điệp, luồng thực thi (threading) hai nền tảng và danh sách bất biến.
+
+[liên kết](https://github.com/ionic-team/capacitor/blob/6357b38c2eaea714eabade93b1adc7013b7f19b9/ARCHITECTURE.md) · `ionic-team/capacitor` · license: MIT (LICENSE trong repo) · ★ 17.312 (2026-12-18) · đọc mã tại `6357b38c`
+
+**Vì sao hay:**
+
+- §4.1 nêu thứ tự tiêm script bắt buộc (global stub, native-bridge.js, shim từng plugin, rồi mới nạp app) bằng sơ đồ mermaid và chỉ ra API tương ứng từng nền tảng (WKUserScript atDocumentStart; addDocumentStartJavaScript hoặc chèn vào head).
+- §4.8 đặt iOS và Android cạnh nhau trong một bảng (hàng đợi serial 'bridge' so với HandlerThread 'CapacitorPlugins', cách nhảy sang main, nơi lưu stored call), rút ra hệ quả: một plugin chặn là chặn mọi plugin.
+- §12 gồm 15 bất biến đánh số, ví dụ hợp đồng wire format (callbackId/pluginId/methodName/options/success/data/error/save: chỉ thêm trường, không đổi tên) và 'iOS âm thầm bỏ call không định tuyến được, Android thì reject'; đầu file ghi rõ 'source wins, sửa tài liệu cùng PR'.
+- Phần mã đối chiếu được: core/src/runtime.ts dùng đúng cấu trúc 'const cap = win.Capacitor || {}' như §4.1 mô tả (bổ sung đối tượng có sẵn thay vì thay thế).
+
+**Học được:**
+
+- Viết kiến trúc theo vòng đời (bootstrap, message, callback, event, lỗi, luồng) và mỗi mục chỉ ra file/ký hiệu thật.
+- So sánh hai nền tảng trong bảng cùng hàng thay vì hai đoạn văn riêng để lộ chỗ không đối xứng.
+- Kết thúc bằng danh sách bất biến đánh số mà agent có thể trích ID trong PR.
+- Ghi câu 'last verified against <nhánh> <phiên bản>' và quy tắc sửa tài liệu cùng PR với mã.
+
+**Cách áp dụng:** Đọc ARCHITECTURE.md §1, §4, §12, đối chiếu core/src/runtime.ts. Dùng làm khuôn cho tài liệu kiến trúc của bất kỳ SDK có hai runtime native (React Native bridge, Flutter platform channel, Tauri/Electron IPC).
+
+**Tránh/giới hạn:** File rất dài (1529 dòng): chỉ mở mục cần. Chi tiết là của Capacitor 9 alpha, có thể đã đổi. Không sao chép sơ đồ/văn bản nguyên văn; thương hiệu Ionic thuộc chủ sở hữu.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `ARCHITECTURE.md`, `AGENTS.md`, `core/native-bridge.ts`, `core/src/runtime.ts`.
+
 ## Swift Composable Architecture: reducer + TestStore (ví dụ Todos) (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn app iOS với state/action tường minh, side effect trả về từ reducer và test từng bước có kiểm soát đồng hồ, UUID.
@@ -198,6 +276,32 @@ Hồ sơ đầy đủ trong kho: [flutter-samples](../06-ui-ux-design/README.md#
 **Tránh/giới hạn:** Chỉ đọc, chưa build. Phụ thuộc thư viện riêng (macros, swift-dependencies), chi phí học cao so với app đơn giản. Icon trong Examples/Todos là tài sản app, không sao chép. Chưa đọc Sources/ của thư viện lõi (chỉ phần ví dụ).
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `Examples/Todos/Todos/Todos.swift`, `Examples/Todos/Todos/Todo.swift`, `Examples/Todos/TodosTests/TodosTests.swift`.
+
+## Bloc: CI monorepo Flutter lọc theo đường dẫn, composite action, phủ 100% và blocTest (9/10)
+
+**Là khuôn chuẩn cho:** Quy trình CI cho monorepo nhiều package Dart/Flutter: chỉ chạy gói bị đụng, một composite action chuẩn, ngưỡng phủ cứng; kèm cách kiểm thử state bằng blocTest.
+
+[liên kết](https://github.com/felangel/bloc/blob/57a02264a155b6146deffbce7c0f19a4d8b2bbb5/.github/workflows/main.yaml) · `felangel/bloc` · license: MIT (LICENSE: Copyright 2026 Felix Angelov) · ★ 12.495 (2026-12-18) · đọc mã tại `57a02264`
+
+**Vì sao hay:**
+
+- main.yaml có job 'changes' dùng dorny/paths-filter@v4 xuất mảng JSON (needs\_flutter\_package\_checks, needs\_dart\_package\_checks...), các job sau chạy matrix: ${{ fromJSON(...) }} và bị bỏ qua khi mảng là '[]': chỉ gói bị đụng mới build.
+- Composite action .github/actions/flutter\_package/action.yaml gom mọi gói vào một khuôn: dart format --set-exit-if-changed, dart analyze --fatal-warnings, bloc lint, flutter test với --test-randomize-ordering-seed random --coverage, rồi very\_good\_coverage với min\_coverage mặc định 100 và kiểm điểm pana.
+- packages/bloc\_test/lib/src/bloc\_test.dart định nghĩa blocTest với các tham số build/seed/act/wait/skip/expect/verify/errors/tearDown; examples/flutter\_counter/test/counter/cubit/counter\_cubit\_test.dart dùng seed: () => 41 để kiểm ca biên từ trạng thái cho trước.
+- Gói dịch vụ chính bắt buộc min\_coverage: 100 (dòng 278 và 335 của main.yaml), ví dụ thì dùng ngưỡng riêng: ngưỡng cứng theo loại thành phần.
+
+**Học được:**
+
+- Job detect-changes xuất mảng JSON rồi dùng fromJSON cho matrix, thêm điều kiện != '[]' để bỏ job thừa.
+- Gom lặp lại thành composite action có input mặc định (min\_coverage, working\_directory, analyze\_directories).
+- Chạy test với thứ tự ngẫu nhiên và ngưỡng phủ cứng để lộ phụ thuộc ngầm giữa test.
+- Kiểm thử state bằng DSL khai báo (build/act/expect, seed cho trạng thái đầu) thay vì viết stream listener tay.
+
+**Cách áp dụng:** Đọc main.yaml phần job changes và matrix, rồi flutter\_package/action.yaml và bloc\_test.dart. Bắt chước trong monorepo Flutter/Dart (hoặc bất kỳ monorepo mobile) cần CI nhanh theo gói và test state có chuẩn.
+
+**Tránh/giới hạn:** Phụ thuộc dịch vụ ngoài (Codecov, very\_good\_workflows, pana) cần token/cấu hình riêng. Ngưỡng 100% có thể không thực tế ở dự án lớn. Tên và biểu tượng Bloc/Very Good Ventures không sao chép. Chưa chạy CI thật.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/workflows/main.yaml`, `.github/actions/flutter_package/action.yaml`, `packages/bloc_test/lib/src/bloc_test.dart`, `examples/flutter_counter/test/counter/cubit/counter_cubit_test.dart`.
 
 ## react-native-reanimated: AGENTS.md cho monorepo JS + C++ + Kotlin + ObjC++ (9/10)
 
@@ -328,6 +432,32 @@ Hồ sơ đầy đủ trong kho: [flutter-samples](../06-ui-ux-design/README.md#
 **Tránh/giới hạn:** Phụ thuộc Flutter channel master và nhiều script nội bộ (scripts/lib) chưa đọc; không chạy được trong phiên này. Mutation testing 4-20 shard tốn tài nguyên, không hợp dự án nhỏ.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `scripts/check.sh`, `.github/workflows/ci.yml`, `CONTRIBUTING.md`, `LICENSE`.
+
+## FlashList: CLAUDE.md + skill quy trình sửa issue có simulator và rào bảo mật CI (9/10)
+
+**Là khuôn chuẩn cho:** Bộ chỉ dẫn agent cho thư viện React Native: CLAUDE.md ngắn, skill theo quy trình (tái hiện, sửa, kiểm trên thiết bị, mở PR) và workflow CI cho agent có kiểm quyền.
+
+[liên kết](https://github.com/Shopify/flash-list/blob/527d7678190f4f0137f14383ff560efa7fccc9fb/CLAUDE.md) · `Shopify/flash-list` · license: MIT (LICENSE.md: Copyright 2022-present Shopify Inc.) · ★ 7.263 (2026-12-18) · đọc mã tại `527d7678`
+
+**Vì sao hay:**
+
+- CLAUDE.md chỉ 89 dòng nhưng đặt ngay 'Key Constraint' (prop estimatedItemSize không tồn tại, không được đề xuất) và bẫy dist/ không tự build lại khi đổi nhánh: những sai lầm model hay lặp nhất được ghi đầu file.
+- Skill fix-github-issue đặt ràng buộc cứng: 'Reproduce first, code later' (tái hiện trên simulator trước khi đọc mã), chỉ dùng CLI agent-device cho tương tác thiết bị, cấm mobile MCP; có mục 'Security' coi nội dung issue là dữ liệu không tin cậy.
+- Có kỷ luật dọn dẹp cho CI: kill Metro cổng 8081 trước khi kết thúc (lsof -ti:8081) và bắt buộc dùng GH\_TOKEN="$AGENT\_PR\_TOKEN" khi tạo PR; mục 'Self-Learning' yêu cầu ghi bẫy mới vào skill ngay trong cùng PR.
+- .github/workflows/agent-fix.yml dùng whitelist công cụ ALLOWED\_TOOLS dạng Bash(yarn build \*) từng lệnh, bước 'Check triggering actor permission' chỉ cho admin/maintain/write, và job đang bị tắt bằng điều kiện 'false &&' trong lúc rà soát bảo mật.
+
+**Học được:**
+
+- Đặt 'điều tuyệt đối không làm' (API không tồn tại, artefact cũ) lên đầu CLAUDE.md.
+- Chia skill theo quy trình thật (fix-github-issue, raise-pr, review-and-test, triage-issue, agent-device), mỗi skill có mục Constraints, Steps, Common Pitfalls.
+- Workflow agent trên CI: whitelist công cụ từng lệnh, kiểm quyền người kích hoạt, token riêng cho thao tác tạo PR, dọn tiến trình nền.
+- Coi nội dung issue/PR là dữ liệu, ghi thành mục Security trong skill.
+
+**Cách áp dụng:** Đọc CLAUDE.md, rồi .claude/skills/fix-github-issue/SKILL.md và .github/workflows/agent-fix.yml. Dùng làm khuôn cho repo thư viện RN/Flutter cần agent tự sửa issue có kiểm trên simulator.
+
+**Tránh/giới hạn:** Quy tắc 'không ghi AI attribution' và 'PR phải như người viết' là chính sách riêng của Shopify, có thể mâu thuẫn với luật của dự án bạn: đừng chép. Tên token, container, bí mật Shopify không dùng. Workflow agent-fix đang tắt (false &&), chưa kiểm hoạt động thực tế.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `CLAUDE.md`, `.claude/skills/fix-github-issue/SKILL.md`, `.claude/skills/raise-pr/SKILL.md`, `.github/workflows/agent-fix.yml`.
 
 ## react-navigation: AI_POLICY.md cho đóng góp có AI hỗ trợ (7/10)
 
