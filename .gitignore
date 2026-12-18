@@ -1,4 +1,7 @@
 __pycache__/
+build/
+dist/
+*.egg-info/
 *.py[cod]
 
 # Công cụ quy trình: trạng thái autopilot cục bộ, settings cá nhân
