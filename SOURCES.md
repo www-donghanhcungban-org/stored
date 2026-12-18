@@ -2279,3 +2279,12 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Trang https://stringers.io/en/styles/ (đọc 18/12/2026): 301 phong cách UI, mỗi phong cách kèm DESIGN.md và bốn màn hình; dữ liệu lưu trên dịch vụ, không có trong repo.
 - WebSearch 18/12/2026: không tìm thấy bài viết độc lập về dự án.
 - Không chạy mã, không gọi API, không tạo khóa; mức kiểm là code-read.
+
+## Bổ sung 2026-12-18 (doorlessai/explainer-video → mục 22)
+
+- Ảnh chụp README trang "Explainer Video" người dùng gửi (18/12/2026); tra web xác định repo `doorlessai/explainer-video`. Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=500` (48 commit) tại `47369c4ae24036b039a5edf14ee260b03a516355`; đã đọc README, LICENSE (MIT thật, tên cá nhân), package.json, AGENTS.md, ARCHITECTURE.md, CHANGELOG.md, SKILL.md, một mẫu `vox-halftone`, mã TTS/readcheck/render/MCP, ba manifest plugin.
+- Số liệu 18/12/2026: GitHub search API (3.534★, 534 fork, 1 issue, MIT, tạo 6/12/2026, push 18/12/2026). Ảnh chụp 1,4k★ và các nguồn khác (SkillsLLM 513★; explainx.ai ~1,8k★, 242 fork, 38 commit) đều lệch do chụp/đọc sớm hơn.
+- Nguồn ngoài (blog/danh mục, chưa mở trang gốc, chỉ thấy tóm tắt kết quả tìm): https://www.skillsdirectory.com/skills/doorlessai-explainer-video , https://skillsllm.com/skill/doorlessai-explainer-video , https://explainx.ai/blog/explainer-video-skill-132-styles-three-js-agent-renders-1080p-mp4-github-trending-december-2026 .
+- Chính sách YouTube (chính thức, đọc qua kết quả tìm 18/12/2026): https://support.google.com/youtube/answer/2801947 (mạo danh), https://support.google.com/youtube/answer/9783148 (fair use).
+- Dự án tương tự: số sao đọc 18/12/2026 qua search API cho hyperframes, remotion, motion-canvas, manim; `redotvideo/revideo` lỗi 422 (chưa xác minh).
+- Không cài, không chạy mã, không gọi API TTS; mức kiểm là code-read.

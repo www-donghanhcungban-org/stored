@@ -2,7 +2,7 @@
 
 # video-engine — Thiết kế, giao diện & media
 
-[← Mục lục catalog](../README.md) · 39 hồ sơ.
+[← Mục lục catalog](../README.md) · 40 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -35,6 +35,7 @@
 | [YouDub Desktop](../../19-agentic-video-media/README.md#nt-youdub-desktop) | `liuzhao1225/YouDub-Desktop` | Apache-2.0 | 5.886 | đọc mã 2026-11-23 | 19 | Workspace bản địa hóa video: tải video, nhận dạng (Whisper large-v3-turbo), tách nền (Demucs), dịch bằng LLM do người dùng cấu hình, nhân bản giọng từng câu (VoxCPM2), c… |
 | [html-video](../../22-motion-design-animation/README.md#ch-html-video) | `nexu-io/html-video` | Apache-2.0 | 4.904 | đọc tài liệu 2026-11-23 | 22 | Studio + CLI HTML → MP4 của nhóm Open Design, 23 template, adapter HyperFrames/Remotion, 14 agent; |
 | [Revideo](../../22-motion-design-animation/README.md#ch-revideo) | `redotvideo/revideo` | MIT | 4.200 | đọc tài liệu 2026-11-23 | 22 | Fork Motion Canvas, render headless/API; |
+| [doorlessai/explainer-video](../../22-motion-design-animation/README.md#ch-explainer-video) | `doorlessai/explainer-video` | MIT (LICENSE: Crazy Mei; chỉ phủ mã, không phủ quyền kênh YouTube hay ảnh nhúng) | 3.534 | đọc mã 2026-12-18 | 22 | Skill agent + engine Node: 132 mẫu cảnh tất định Three.js/Canvas 'kiểu kênh YouTube' (Vox, Kurzgesagt, 3Blue1Brown…), dựng MP4 1080p 16:9/9:16 bằng Chrome headless + FFm… |
 | [GPAC (MP4Box, packager DASH/HLS/CMAF)](../../19-agentic-video-media/README.md#n2-gpac) | `gpac/gpac` | LGPL-2.1-or-later (bản thương mại riêng cho phần lớn mã) | 3.331 | đọc mã 2026-11-23 | 19 | Khung đa phương tiện C với công cụ `MP4Box` và `gpac` (đồ thị bộ lọc) để kiểm, nhập, đóng gói và phát trực tuyến MP4/ISOBMFF, DASH, HLS, CMAF, CENC. |
 | [ManimGX](../../22-motion-design-animation/README.md#ch-manimgx) | `academa-labs/manimgx` | MIT (mã nguồn); wheel gộp thành phần bên thứ ba, bản native | 2.865 | đọc tài liệu 2026-11-23 | 22 | API Manim CE trên lõi Rust/wgpu, chạy cả trình duyệt; |
 | [FreeCut](../../19-agentic-video-media/README.md#nt-freecut) | `walterlow/freecut` | MIT | 2.353 | đọc mã 2026-11-23 | 19 | Trình dựng video nhiều track chạy hoàn toàn trong trình duyệt (WebGPU, WebCodecs qua mediabunny, OPFS, File System Access), kèm dịch vụ render headless để agent/CI dựng… |

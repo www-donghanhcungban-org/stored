@@ -108,14 +108,50 @@ class Exemplars(unittest.TestCase):
     def test_loaded_and_threshold(self):
         ex = LIB.exemplars(limit=None, min_score=0)
         self.assertTrue(ex)
-        self.assertTrue(all(6 <= e["score"] <= 10 for e in ex))
-        self.assertEqual(LIB.exemplar_meta["count"], len(ex))
+        meta = LIB.exemplar_meta
+        for e in ex:
+            ref = e["type"] == "site" and e["score_parts"]["rights"] == 0
+            floor = meta["threshold_ref"] if ref else meta["threshold"]
+            self.assertTrue(floor <= e["score"] <= 10, e["id"])
+        self.assertEqual(meta["count"], len(ex))
+        # mặc định (min_score=None) giữ đúng mọi mẫu của kho, kể cả mẫu site chỉ tham khảo bố cục
+        self.assertEqual(len(LIB.exemplars(limit=None)), len(ex))
+        # reuse="open" loại mẫu rights 0
+        self.assertTrue(
+            all(
+                e["score_parts"]["rights"] >= 1
+                for e in LIB.exemplars(reuse="open", limit=None)
+            )
+        )
 
     def test_type_filter_and_all_four_types(self):
         for t in sorted({e["type"] for e in LIB.exemplars(limit=None)}):
             res = LIB.exemplars(type=t, limit=None)
             self.assertTrue(res, t)
             self.assertTrue(all(e["type"] == t for e in res))
+
+    def test_industry_filter_only_for_site(self):
+        sites = LIB.exemplars(type="site", limit=None)
+        self.assertTrue(sites)
+        for ind in sorted({e["industry"] for e in sites}):
+            res = LIB.exemplars(industry=ind, limit=None)
+            self.assertTrue(res, ind)
+            self.assertTrue(
+                all(e["type"] == "site" and e["industry"] == ind for e in res)
+            )
+        self.assertEqual(LIB.exemplars(industry="khong-co-nganh", limit=None), [])
+        code, out, _ = run(
+            "--json",
+            "exemplars",
+            "--type",
+            "site",
+            "--industry",
+            sites[0]["industry"],
+            "--limit",
+            "1",
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)[0]["industry"], sites[0]["industry"])
 
     def test_reuse_filter(self):
         res = LIB.exemplars(reuse="permissive", limit=None)

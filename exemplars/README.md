@@ -2,7 +2,7 @@
 
 # Mẫu tham khảo: hay, đẹp, nổi tiếng
 
-292 mẫu cụ thể để agent nhìn vào, học cách làm rồi áp dụng vào dự án của mình (khác với [adoption/](../adoption/README.md): đó là công cụ nên dùng, đây là khuôn nên bắt chước). Mỗi mẫu ghi vì sao hay (có bằng chứng từ file đã đọc), học được gì, cách áp dụng, và điều không được sao chép. Tra bằng thư viện: `stored-kb exemplars --type ui` hoặc `load().exemplars(type="ui")`.
+452 mẫu cụ thể để agent nhìn vào, học cách làm rồi áp dụng vào dự án của mình (khác với [adoption/](../adoption/README.md): đó là công cụ nên dùng, đây là khuôn nên bắt chước). Mỗi mẫu ghi vì sao hay (có bằng chứng từ file đã đọc), học được gì, cách áp dụng, và điều không được sao chép. Tra bằng thư viện: `stored-kb exemplars --type ui` hoặc `load().exemplars(type="ui")`.
 
 | Loại | Số mẫu | Một số mẫu đầu |
 |---|---|---|
@@ -23,10 +23,17 @@
 | [Trò chơi và engine](game.md) | 15 | Bevy: ecs_guide và cách đăng ký ví dụ, raylib — CONVENTIONS.md (quy ước mã C và bố cục tài nguyên game), raylib — mẫu ví dụ một tệp (core_2d_camera.c) và bảng chỉ mục ví dụ, libGDX — ApplicationListener/Gdx và backend headless để test |
 | [Quan sát hệ thống và i18n](obs.md) | 17 | zap: Core.Check/Write tách quyết định khỏi ghi và sampler đếm theo (mức, thông điệp), Jaeger: tự đo vết bằng allowlist để tránh vòng lặp đệ quy, pino: redaction theo đường dẫn, khóa đối tượng không kế thừa và test ca khóa nguy hiểm, node_exporter: registry collector theo cờ CLI và AGENTS.md ghi luật vận hành |
 | [Học tập và giáo trình](edu.md) | 15 | TheAlgorithms/Python: mỗi hàm một doctest, luật đóng góp do máy cưỡng chế, ossu/computer-science: giáo trình tự học dạng bảng khoá, thời lượng, tiền đề và trang khoá riêng, trekhleb/javascript-algorithms: bộ ba README, mã, test mỗi thuật toán và ngưỡng coverage, Web-Dev-For-Beginners: manifest bài học điều khiển CI và thư mục your-work/solution |
+| [Website ngành Thương mại điện tử, bán lẻ](site-ecom.md) | 18 | dotnet/eShop WebApp (cửa hàng AdventureWorks), Bagisto Next.js Commerce (storefront headless), MERN Ecommerce: bộ SCSS cửa hàng theo từng khối, Svelte Commerce: storefront theo theme và hợp đồng UX |
+| [Website ngành SaaS, startup, landing sản phẩm](site-saas.md) | 33 | Open SaaS (landing tách nội dung, lưới tính năng bento, FAQ accordion, JSON-LD), SaaS-Boilerplate (landing đa ngôn ngữ, giá lấy từ dữ liệu gói), AstroWind (landing SaaS dựng bằng widget Astro + Tailwind 4), next-saas-stripe-starter (marketing lưới rail + trang giá có Stripe) |
+| [Website ngành Portfolio, agency, nhiếp ảnh, thiết kế](site-creative.md) | 35 | Hugo Blox Kit: trang chủ ghép từ block cấu hình bằng YAML, vCard: portfolio một trang sidebar + tab thuần HTML/CSS/JS, devportfolio: portfolio Astro một trang điều khiển bằng một file config, vivek9patel.github.io: portfolio mô phỏng desktop Ubuntu bằng Next.js |
+| [Website ngành Tin tức, blog, tạp chí, podcast](site-media.md) | 40 | Minimal Mistakes (theme Jekyll: splash, feature row, skin), Tailwind Next.js Starter Blog, Hugo PaperMod (blog tối giản, nhanh), AstroPaper (blog Astro truy cập được, SEO) |
+| [Website ngành Tuyển dụng, việc làm, CV](site-jobs.md) | 4 | sproogen/modern-resume-theme - CV cấu hình bằng danh sách section, jglovier/resume-template - CV một trang, dữ liệu YAML, in được, zero-to-mastery/ZtM-Job-Board - bảng lập trình viên sẵn sàng nhận việc, murraco/jekyll-theme-minimal-resume - hero + dải số liệu + SEO |
+| [Website ngành Tài liệu lập trình, dev tools, AI](site-devdocs.md) | 17 | Docsify core theme (tài liệu từ Markdown, không build), DevDocs (trình duyệt tài liệu API), MkDocs theme mặc định (template Jinja + Bootstrap), Nextra docs theme (Next.js + Tailwind) |
+| [Website ngành Sàn giao dịch, đặt lịch, cộng đồng](site-marketplace.md) | 13 | Apache Answer: giao diện hỏi đáp React + Bootstrap 5 có chủ đề, PaoPao-CE: giao diện cộng đồng Vue 3 + Naive UI, Internship Engine - bảng việc làm một file tĩnh, Awesome Frappe - danh bạ thẻ có tìm kiếm |
 
 ## Tiêu chí và điểm
 
-Điểm 0-10 = **nổi tiếng** (0-3: sao và mức dùng; chỉ là chỉ báo) + **chất lượng đáng học** (0-3: đã đọc file thấy cách làm chặt chẽ; mục chỉ đọc tài liệu tối đa 1; 3 điểm cần đọc từ 3 file) + **áp dụng được** (0-2) + **quyền dùng** (0-2: license dễ dãi 2, có điều kiện 1, không 0). Chỉ giữ mẫu từ 6 điểm.
+Điểm 0-10 = **nổi tiếng** (0-3: sao và mức dùng; chỉ là chỉ báo) + **chất lượng đáng học** (0-3: đã đọc file thấy cách làm chặt chẽ; mục chỉ đọc tài liệu tối đa 1; 3 điểm cần đọc từ 3 file) + **áp dụng được** (0-2) + **quyền dùng** (0-2: license dễ dãi 2, có điều kiện 1, không 0). Chỉ giữ mẫu từ 6 điểm. Ngoại lệ riêng cho **website theo ngành**: repo không có LICENSE (quyền dùng 0) vẫn nhận từ 5 điểm làm mẫu *chỉ tham khảo bố cục*, và mục **Tránh/giới hạn** của mẫu đó luôn ghi là không sao chép mã, nội dung hay asset (không có LICENSE nghĩa là mặc định mọi quyền được giữ). Lọc bằng `reuse="open"` hoặc `reuse="permissive"` trong thư viện để bỏ các mẫu này.
 
 ## Cách agent dùng
 

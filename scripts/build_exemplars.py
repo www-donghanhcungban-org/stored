@@ -15,6 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = "data/exemplars.json"
 PKG = "src/stored_kb/data/exemplars.json"
 THRESHOLD = 6
+# Riêng loại `site`: repo không có LICENSE (rights 0) vẫn nhận từ 5 điểm làm mẫu
+# "chỉ tham khảo bố cục"; mẫu đó bắt buộc ghi rõ trong `avoid` là không sao chép mã/asset.
+THRESHOLD_REF = 5
 TYPES = {
     "ui": (
         "Giao diện và hệ thiết kế",
@@ -84,6 +87,48 @@ TYPES = {
         "Học tập và giáo trình",
         "giáo trình, bài tập thực hành có cấu trúc để agent dựng tài liệu học",
     ),
+    "site": (
+        "Website theo ngành",
+        "website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn mở để đọc bố cục, thành phần và cách dựng",
+    ),
+}
+# Ngành của loại `site` (khóa `industry`): mỗi ngành sinh một file exemplars/site-<ngành>.md.
+INDUSTRIES = {
+    "fnb": "Ăn uống, nhà hàng, quán cà phê",
+    "health": "Y tế, phòng khám, nha khoa",
+    "edu": "Giáo dục, trường học, khoá học",
+    "english": "Trung tâm tiếng Anh, ngoại ngữ",
+    "realestate": "Bất động sản",
+    "interior": "Nội thất, kiến trúc, xây dựng",
+    "finance": "Luật, tài chính, ngân hàng, bảo hiểm",
+    "ecom": "Thương mại điện tử, bán lẻ",
+    "fashion": "Thời trang",
+    "showcase": "Trưng bày sản phẩm",
+    "company": "Giới thiệu công ty, doanh nghiệp",
+    "travel": "Du lịch, khách sạn, lưu trú",
+    "saas": "SaaS, startup, landing sản phẩm",
+    "creative": "Portfolio, agency, nhiếp ảnh, thiết kế",
+    "nonprofit": "Phi lợi nhuận, tổ chức, cộng đồng",
+    "events": "Sự kiện, hội nghị, giải trí",
+    "media": "Tin tức, blog, tạp chí, podcast",
+    "gov": "Chính phủ, dịch vụ công",
+    "religion": "Tôn giáo, đức tin",
+    "sport": "Thể thao, fitness",
+    "music": "Âm nhạc, nghệ sĩ",
+    "game": "Trò chơi, esports",
+    "agri": "Nông nghiệp, môi trường, năng lượng sạch",
+    "logistics": "Vận tải, logistics, ô tô",
+    "industry": "Sản xuất, công nghiệp, B2B",
+    "beauty": "Làm đẹp, spa, salon, mỹ phẩm",
+    "pets": "Thú cưng, thú y",
+    "wedding": "Cưới hỏi, sự kiện cá nhân",
+    "jobs": "Tuyển dụng, việc làm, CV",
+    "science": "Khoa học, nghiên cứu, dược",
+    "devdocs": "Tài liệu lập trình, dev tools, AI",
+    "crypto": "Tiền mã hoá, web3",
+    "culture": "Văn hoá, bảo tàng, thư viện",
+    "local": "Dịch vụ địa phương, doanh nghiệp nhỏ",
+    "marketplace": "Sàn giao dịch, đặt lịch, cộng đồng",
 }
 PARTS = {"fame": 3, "quality": 3, "transfer": 2, "rights": 2}
 STR_KEYS = [
@@ -127,6 +172,11 @@ def validate(data, catalog_ids):
             errs.append(f"{w}: id phải là slug chữ thường gạch ngang")
         if e.get("type") not in TYPES:
             errs.append(f"{w}: type phải thuộc {sorted(TYPES)}")
+        if e.get("type") == "site":
+            if e.get("industry") not in INDUSTRIES:
+                errs.append(f"{w}: type site cần industry thuộc {sorted(INDUSTRIES)}")
+        elif "industry" in e:
+            errs.append(f"{w}: industry chỉ dùng cho type site")
         if e.get("verification_level") not in LEVEL_VI:
             errs.append(f"{w}: verification_level phải là code-read hoặc docs-read")
         if not str(e.get("url", "")).startswith("https://"):
@@ -182,8 +232,14 @@ def validate(data, catalog_ids):
                     and len(e["files_read"]) < 3
                 ):
                     errs.append(f"{w}: quality 3 cần đọc ít nhất 3 file")
-                if score(e) < THRESHOLD:
-                    errs.append(f"{w}: tổng điểm {score(e)} dưới ngưỡng {THRESHOLD}")
+                ref_only = e.get("type") == "site" and sp["rights"] == 0
+                thr = THRESHOLD_REF if ref_only else THRESHOLD
+                if score(e) < thr:
+                    errs.append(f"{w}: tổng điểm {score(e)} dưới ngưỡng {thr}")
+                if ref_only and "sao chép" not in e.get("avoid", ""):
+                    errs.append(
+                        f"{w}: mẫu site không có quyền dùng (rights 0) phải ghi trong avoid là không sao chép"
+                    )
         blob = json.dumps(e, ensure_ascii=False)
         if BAD_CHARS.search(blob):
             errs.append(f"{w}: chứa ký tự điều khiển/ẩn Unicode")
@@ -215,21 +271,30 @@ def render(data, catalog_pf):
     items = sorted(
         data["items"], key=lambda e: (-score(e), -e["stars"], e["name"].lower())
     )
-    by_type = {t: [e for e in items if e["type"] == t] for t in TYPES}
+    groups = []  # (khóa file, tiêu đề, mô tả, mẫu)
+    for t, (title, desc) in TYPES.items():
+        if t == "site":
+            for ind, iname in INDUSTRIES.items():
+                rows = [
+                    e for e in items if e["type"] == "site" and e["industry"] == ind
+                ]
+                groups.append((f"site-{ind}", f"Website ngành {iname}", desc, rows))
+        else:
+            groups.append((t, title, desc, [e for e in items if e["type"] == t]))
     out = {}
     pkg = {
         "meta": {
             "threshold": THRESHOLD,
+            "threshold_ref": THRESHOLD_REF,
             "count": len(items),
             "as_of": data["meta"]["as_of"],
         },
         "items": [dict(e, score=score(e)) for e in items],
     }
     out[PKG] = json.dumps(pkg, ensure_ascii=False, indent=2) + "\n"
-    for t, rows in by_type.items():
+    for t, title, desc, rows in groups:
         if not rows:
             continue
-        title, desc = TYPES[t]
         lines = [
             HEADER + f"# Mẫu tham khảo: {title} ({len(rows)} mẫu)\n",
             f"Mẫu {desc}. Điểm theo [tiêu chí](README.md#tiêu-chí-và-điểm); sắp theo điểm giảm dần. Mỗi mẫu dẫn nguồn ghim commit; "
@@ -266,8 +331,8 @@ def render(data, catalog_pf):
             )
         out[f"exemplars/{t}.md"] = "\n".join(lines)
     rows = "\n".join(
-        f"| [{TYPES[t][0]}]({t}.md) | {len(r)} | {', '.join(cell(e['name']) for e in r[:4])} |"
-        for t, r in by_type.items()
+        f"| [{title}]({t}.md) | {len(r)} | {', '.join(cell(e['name']) for e in r[:4])} |"
+        for t, title, _desc, r in groups
         if r
     )
     out["exemplars/README.md"] = (
@@ -282,7 +347,7 @@ def render(data, catalog_pf):
 
 ## Tiêu chí và điểm
 
-Điểm 0-10 = **nổi tiếng** (0-3: sao và mức dùng; chỉ là chỉ báo) + **chất lượng đáng học** (0-3: đã đọc file thấy cách làm chặt chẽ; mục chỉ đọc tài liệu tối đa 1; 3 điểm cần đọc từ 3 file) + **áp dụng được** (0-2) + **quyền dùng** (0-2: license dễ dãi 2, có điều kiện 1, không 0). Chỉ giữ mẫu từ {THRESHOLD} điểm.
+Điểm 0-10 = **nổi tiếng** (0-3: sao và mức dùng; chỉ là chỉ báo) + **chất lượng đáng học** (0-3: đã đọc file thấy cách làm chặt chẽ; mục chỉ đọc tài liệu tối đa 1; 3 điểm cần đọc từ 3 file) + **áp dụng được** (0-2) + **quyền dùng** (0-2: license dễ dãi 2, có điều kiện 1, không 0). Chỉ giữ mẫu từ {THRESHOLD} điểm. Ngoại lệ riêng cho **website theo ngành**: repo không có LICENSE (quyền dùng 0) vẫn nhận từ {THRESHOLD_REF} điểm làm mẫu *chỉ tham khảo bố cục*, và mục **Tránh/giới hạn** của mẫu đó luôn ghi là không sao chép mã, nội dung hay asset (không có LICENSE nghĩa là mặc định mọi quyền được giữ). Lọc bằng `reuse="open"` hoặc `reuse="permissive"` trong thư viện để bỏ các mẫu này.
 
 ## Cách agent dùng
 

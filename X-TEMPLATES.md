@@ -398,6 +398,7 @@ Phạm vi `stored`: `ed37692..a147236` (49 commit: đọc lại Claude-BugHunter
 | XT-H-168 | Hai PR xanh merge cách nhau 25 giây làm nhánh chính không build; CI không chạy khi `dev` vào `main`. Hồ sơ: 06 CPUI (05/12) | `BASE-GATE-007`, `BASE-DOC-017` | deeper: đã có; vế (b) của `BASE-GATE-007` bị vi phạm |
 | XT-H-169 | License lệch giữa README, tệp và thư mục con; `NOASSERTION`; README liệt kê nhiều thành phần hơn cây thật. Hồ sơ: 02, 06, 22 §9n | `CMP-LIC-004`, `SEC-SUPPLY-027`, `CMP-LIC-022` | deeper: đã có, các ca thực tế củng cố |
 | XT-H-170 | Thư viện hoạt hình: đồng hồ thật so với bước tất định; `load()` lọc SVG tách khỏi `interpret()`. Hồ sơ: 22 §9n | `FE-SEC-001`, `SEC-WEB-011` | not_adding: chuyên biệt hẹp, phần bảo mật đã có control |
+| XT-H-171 | Skill dựng video bằng mã: cổng bố cục bằng máy (hai khổ), chỉ dẫn skill nhúng giới thiệu thương mại, mô phỏng phong cách kênh cụ thể. Hồ sơ: 22 §9o | `XC-DOCAI-025` | not_adding: hẹp, repo mới 12 ngày; chỉ theo dõi |
 
 ## 5. Gợi ý tích hợp và nâng cấp X-Templates (theo thứ tự lợi ích / công sức)
 

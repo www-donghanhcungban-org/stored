@@ -75,24 +75,37 @@ class Library:
         query: str = "",
         *,
         type: STR_OR_LIST = None,
-        min_score: int = 6,
+        industry: STR_OR_LIST = None,
+        min_score: Optional[int] = None,
         reuse: str = "any",
         limit: Optional[int] = 20,
     ) -> list[dict]:
         """Mẫu hay, đẹp, nổi tiếng để bắt chước (khác `search`: đó là công cụ nên dùng).
 
-        type: 'ui' | 'prompt' | 'code' | 'motion' | 'docs' | 'api' | 'ops' | 'test' | 'data' | 'security' | 'a11y' | 'cli' | 'db' | 'mobile' | 'game' | 'obs' | 'edu' (hoặc danh sách). reuse như ở `search`, tính theo điểm quyền dùng của mẫu.
+        type: 'ui' | 'prompt' | 'code' | 'motion' | 'docs' | 'api' | 'ops' | 'test' | 'data' | 'security' | 'a11y' | 'cli' | 'db' | 'mobile' | 'game' | 'obs' | 'edu' | 'site' (hoặc danh sách). industry: ngành của mẫu type 'site' (vd 'fnb', 'saas', 'fashion'; hoặc danh sách). reuse như ở `search`, tính theo điểm quyền dùng của mẫu.
         Mỗi mẫu là dict có why_good, learn, apply, avoid, license, verified_ref, sources, score.
         """
         if reuse not in REUSE_MIN:
             raise ValueError(f"reuse phải là một trong {sorted(REUSE_MIN)}")
         types = _as_set(type)
+        industries = _as_set(industry)
         tokens = fold(query).split()
         scored = []
+        meta = self.exemplar_meta
         for e in self._exemplars:
-            if e["score"] < min_score or e["score_parts"]["rights"] < REUSE_MIN[reuse]:
+            if min_score is not None:
+                floor = min_score
+            elif e["type"] == "site" and e["score_parts"]["rights"] == 0:
+                floor = meta.get(
+                    "threshold_ref", meta["threshold"]
+                )  # chỉ tham khảo bố cục
+            else:
+                floor = meta["threshold"]
+            if e["score"] < floor or e["score_parts"]["rights"] < REUSE_MIN[reuse]:
                 continue
             if types and e["type"] not in types:
+                continue
+            if industries and e.get("industry") not in industries:
                 continue
             rel = 0
             if tokens:

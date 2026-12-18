@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2807,
+    "count": 2808,
     "schema_version": 2
   },
   "projects": [
@@ -63671,6 +63671,44 @@
         "https://github.com/komako-workshop/stringers/blob/a15c61f7c150f70805514667e2d293d1beaabb7b/server.json",
         "https://github.com/komako-workshop/stringers/blob/a15c61f7c150f70805514667e2d293d1beaabb7b/design-md/README.md",
         "https://stringers.io/en/styles/"
+      ]
+    },
+    {
+      "name": "doorlessai/explainer-video",
+      "repo": "doorlessai/explainer-video",
+      "category": "video-engine",
+      "license": "MIT (LICENSE: Crazy Mei; chỉ phủ mã, không phủ quyền kênh YouTube hay ảnh nhúng)",
+      "stars": 3534,
+      "open_source": true,
+      "notes": "Skill agent + engine Node: 132 mẫu cảnh tất định Three.js/Canvas 'kiểu kênh YouTube' (Vox, Kurzgesagt, 3Blue1Brown…), dựng MP4 1080p 16:9/9:16 bằng Chrome headless + FFmpeg, cổng QA bố cục (readcheck) chạy hai khổ, TTS edge-tts + SFX tổng hợp + chuẩn -14 LUFS, MCP server. MIT (mã), ghi tên cá nhân; không có CI; rủi ro: mô phỏng phong cách/tên kênh cụ thể không kèm tuyên bố không liên kết, ảnh nhúng bên thứ ba (131/132 mẫu chưa kiểm credit), chỉ dẫn agent quảng bá đối tác TTS OpenSpeaker kèm mã giới thiệu, manifest lệch (kaomei vs doorlessai), CHANGELOG chỉ tới 1.0.0. ★ 18/12/2026: 3.534 (ảnh chụp 1,4k; nguồn khác 513 và ~1,8k, đều cũ), 534 fork, tạo 6/12/2026; mục 22 §9o. code-read, chưa chạy mã, chưa chạy test. Kiểm 2026-12-18; commit 47369c4ae24036b039a5edf14ee260b03a516355.",
+      "section": "22",
+      "id": "explainer-video",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#ch-explainer-video",
+      "last_verified_at": "2026-12-18",
+      "verified_ref": "47369c4ae24036b039a5edf14ee260b03a516355",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/README.md",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/LICENSE",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/package.json",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/AGENTS.md",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/docs/ARCHITECTURE.md",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/docs/CHANGELOG.md",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/skills/explainer-video/SKILL.md",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/skills/explainer-video/references/audio-tts-guide.md",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/styles/vox-halftone/STYLE.md",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/styles/vox-halftone/style.json",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/styles/INDEX.md",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/core/audio/openspeaker-tts.mjs",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/core/audio/tts_align.py",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/core/render/readcheck.mjs",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/core/render/render-video.mjs",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/core/mcp/server.mjs",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/core/tests/run-all-tests.mjs",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/.claude-plugin/plugin.json",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/.claude-plugin/marketplace.json",
+        "https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/plugin.json"
       ]
     }
   ]

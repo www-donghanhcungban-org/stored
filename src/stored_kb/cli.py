@@ -61,9 +61,20 @@ def main(argv=None) -> int:
             "game",
             "obs",
             "edu",
+            "site",
         ],
     )
-    ex.add_argument("--min-score", type=int, default=6)
+    ex.add_argument(
+        "--industry",
+        action="append",
+        help="ngành của mẫu site (vd fnb, saas, fashion, english)",
+    )
+    ex.add_argument(
+        "--min-score",
+        type=int,
+        default=None,
+        help="mặc định theo ngưỡng của kho (6; mẫu website chỉ tham khảo bố cục từ 5)",
+    )
     ex.add_argument("--reuse", choices=["permissive", "open", "any"], default="any")
     ex.add_argument("--limit", type=int, default=20)
     e1 = sub.add_parser("exemplar", help="chi tiết một mẫu")
@@ -111,6 +122,7 @@ def main(argv=None) -> int:
             res = lib.exemplars(
                 " ".join(a.query),
                 type=a.type,
+                industry=a.industry,
                 min_score=a.min_score,
                 reuse=a.reuse,
                 limit=a.limit,
