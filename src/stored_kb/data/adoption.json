@@ -2,14 +2,14 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2808,
+    "source_count": 2809,
     "source_snapshot_date": "2026-12-18",
-    "kept": 1040,
+    "kept": 1041,
     "score_distribution": {
       "9": 215,
       "8": 193,
       "7": 143,
-      "6": 489,
+      "6": 490,
       "5": 796,
       "4": 543,
       "3": 226,
@@ -22916,6 +22916,34 @@
       "profile": "14-voice-multimodal/README.md#nt-kyutai-delayed-streams",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/14-voice-multimodal/README.md#nt-kyutai-delayed-streams",
       "summary": "Repo hướng dẫn chạy Kyutai STT và TTS streaming theo kỹ thuật Delayed Streams Modeling, có ba cách triển khai: PyTorch (nghiên cứu), máy chủ Rust `mo…"
+    },
+    {
+      "id": "vieneu-tts-rust",
+      "name": "VieNeu-TTS-Rust",
+      "repo": "vuisme/VieNeu-TTS-Rust",
+      "url": null,
+      "group": "models-data",
+      "category": "speech",
+      "use_for": "giọng nói, ASR/TTS",
+      "score": 6,
+      "breakdown": {
+        "applicability": 2,
+        "evidence": 3,
+        "rights": 1,
+        "risk": 0
+      },
+      "flags": [
+        "có điểm ghi (chưa xác minh)",
+        "có phần mang license riêng"
+      ],
+      "caps": [],
+      "license": "Apache-2.0 (mã; model tải từ HuggingFace theo license riêng, bản enhanced là repo gated)",
+      "verification_level": "code-read",
+      "verified_ref": "617999fdecdeca3f331b3c804c74e8a6ba2a7558",
+      "last_verified_at": "2026-12-18",
+      "profile": "18-vietnam-community/README.md#ch-vieneu-tts-rust",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/18-vietnam-community/README.md#ch-vieneu-tts-rust",
+      "summary": "Bản chuyển độc lập VieNeu-TTS v3 Turbo sang Rust: thư viện `vieneu-tts`, CLI `vieneu`, server HTTP kiểu OpenAI (`/v1/audio/speech`, clone giọng), tự…"
     },
     {
       "id": "bytebase",

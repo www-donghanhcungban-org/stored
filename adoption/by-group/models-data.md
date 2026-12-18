@@ -1,10 +1,10 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: Mô hình, dữ liệu & tài liệu (91 hồ sơ, từ 6 điểm)
+# Kho áp dụng: Mô hình, dữ liệu & tài liệu (92 hồ sơ, từ 6 điểm)
 
 Sắp xếp theo điểm giảm dần. Điểm là chỉ số ưu tiên theo [RUBRIC](../RUBRIC.md), không phải phán quyết chất lượng; đọc hồ sơ gốc và làm [danh sách kiểm trước khi áp dụng](../README.md#kiểm-trước-khi-áp-dụng) trước khi dùng.
 
-Danh mục: `data` (24), `data-curation` (14), `document-intelligence` (12), `inference` (12), `model-training` (9), `speech` (8), `rag` (5), `computer-vision` (3), `vector-db` (3), `image-gen` (1)
+Danh mục: `data` (24), `data-curation` (14), `document-intelligence` (12), `inference` (12), `speech` (9), `model-training` (9), `rag` (5), `computer-vision` (3), `vector-db` (3), `image-gen` (1)
 
 | Điểm | Dự án | Dùng cho | License | Bằng chứng | Cờ | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -99,3 +99,4 @@ Danh mục: `data` (24), `data-curation` (14), `document-intelligence` (12), `in
 | 6 | [Unsloth](../../25-model-adaptation-post-training/README.md#unsloth) | huấn luyện/tinh chỉnh model | Apache-2.0 (core); AGPL-3.0-only (Studio); AGPLv3 (CLI) | đọc mã 2026-11-02 | — | Desktop run/train + core tối ưu adapter; |
 | 6 | [verl (HybridFlow)](../../25-model-adaptation-post-training/README.md#verl) | huấn luyện/tinh chỉnh model | Apache-2.0 | đọc mã 2026-11-02 | — | RL post-training phân tán Ray; |
 | 6 | [Kyutai Delayed Streams Modeling (STT/TTS)](../../14-voice-multimodal/README.md#nt-kyutai-delayed-streams) | giọng nói, ASR/TTS | Mã MIT (phần Python, web client) và Apache-2.0 (phần Rust); trọng số STT CC-BY 4.0; trọng số TTS chưa nêu trong README (chưa xác minh) | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Repo hướng dẫn chạy Kyutai STT và TTS streaming theo kỹ thuật Delayed Streams Modeling, có ba cách triển khai: PyTorch (nghiên cứu), máy chủ Rust `mo… |
+| 6 | [VieNeu-TTS-Rust](../../18-vietnam-community/README.md#ch-vieneu-tts-rust) | giọng nói, ASR/TTS | Apache-2.0 (mã; model tải từ HuggingFace theo license riêng, bản enhanced là repo gated) | đọc mã 2026-12-18 | có điểm ghi (chưa xác minh); có phần mang license riêng | Bản chuyển độc lập VieNeu-TTS v3 Turbo sang Rust: thư viện `vieneu-tts`, CLI `vieneu`, server HTTP kiểu OpenAI (`/v1/audio/speech`, clone giọng), tự… |

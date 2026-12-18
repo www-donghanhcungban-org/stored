@@ -2288,3 +2288,11 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Chính sách YouTube (chính thức, đọc qua kết quả tìm 18/12/2026): https://support.google.com/youtube/answer/2801947 (mạo danh), https://support.google.com/youtube/answer/9783148 (fair use).
 - Dự án tương tự: số sao đọc 18/12/2026 qua search API cho hyperframes, remotion, motion-canvas, manim; `redotvideo/revideo` lỗi 422 (chưa xác minh).
 - Không cài, không chạy mã, không gọi API TTS; mức kiểm là code-read.
+
+## Bổ sung 2026-12-18 (vuisme/VieNeu-TTS-Rust → mục 18 §5f)
+
+- Ảnh infographic "VieNeu-TTS-Rust v0.1.0" người dùng gửi (18/12/2026), cuối ảnh ghi github.com/vuisme/VieNeu-TTS-Rust; nội dung trùng `docs/images/benchmark-4k.png` trong repo. Clone `--depth 1` rồi `git fetch --depth=1000` (8 commit, một tác giả) tại `617999fdecdeca3f331b3c804c74e8a6ba2a7558`; `git ls-remote --tags` cho `v0.1.0`, `v0.1.1`, `v0.1.2`.
+- Đã đọc: README, LICENSE, 4 `Cargo.toml`, `.github/workflows/ci.yml` và `release.yml`, `.gitignore`, `crates/vieneu-cli/src/main.rs`, `crates/vieneu-cli/src/server.rs`, `crates/vieneu-tts/src/engine.rs` (trình tải, hằng revision, luồng clone giọng, test), `ort_runtime.rs`, `demucs.rs`, `lib.rs`, đầu `crates/sea-g2p/src/lib.rs`; đếm vùng miền, giới tính trong `assets/voices_v3_turbo.json`.
+- Số liệu 18/12/2026: GitHub search API (30★, 19 fork, 0 issue mở, Apache-2.0, tạo 18/12/2026). Repo so sánh cùng ngày: `pnnbao97/VieNeu-TTS` 3.881★, `zeroweight-ai/ZeroTTS` 369★, `Cuongyd196/cit-voice-studio` 350★, `pnnbao97/sea-g2p` 125★, `k2-fsa/sherpa-onnx` 16.705★.
+- HuggingFace API 18/12/2026: https://huggingface.co/api/models/pnnbao-ump/VieNeu-TTS-v3-Turbo (Apache-2.0, không gated, HEAD `b5daee7`; revision ghim `61b85e3` ngày 23/9/2026 có đủ thư mục `onnx_update/`) · https://huggingface.co/api/models/blaze-voice-ai/vienue-v3-turbo-enhanced (Apache-2.0, `gated: auto`, HEAD `bb7d6f8`) · https://huggingface.co/api/models/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX (Apache-2.0, HEAD `ceff0d0`).
+- Không build, không chạy, không tải model, không nghe tệp WAV mẫu, chưa xem kết quả CI; mức kiểm là code-read. Số đo tốc độ, RAM, SECS là tuyên bố của tác giả.
