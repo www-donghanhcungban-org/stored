@@ -609,6 +609,10 @@ Mục 08 có bảng đối chiếu 14 tài nguyên, kèm hai hồ sơ mới: `ka
 
 Mục 06 có phần cập nhật tại `f263c87`. Số thư mục `design-md/` tăng từ 84 lên 134 (50 file thêm ngày 3/12). Điều đáng nhớ: (1) 50 file mới ghi `license: getdesign.md License`, cấm bán lại, đăng lại công khai (kể cả repo công khai), dùng huấn luyện mô hình, trong khi LICENSE của repo là MIT; (2) repo giờ chủ yếu dẫn sang getdesign.md (83 README thư mục nói nội dung đã chuyển, không có `preview.html` nào dù README gốc nói có); (3) chưa rõ 84 file cũ thuộc MIT hay license kia. Chi tiết: [mục 06, cập nhật 17/12/2026](06-ui-ux-design/README.md#awesome-design-md-2026-12-17).
 
+### 103. `komako-workshop/stringers` (18/12/2026): skill app indie 9 mảng, nhưng dữ liệu nằm trên dịch vụ, không trong repo
+
+Mục 06 có hồ sơ mới (code-read tại `a15c61f`). Repo chỉ chứa skill, máy quét `stringer-preflight` (Python stdlib, 26 luật đúng như README, chạy offline) và 300 `DESIGN.md` thương hiệu; 301 phong cách UI, chuyển động, paywall, quảng cáo, ASO và CSDL 520k app nằm trên stringers.io. Điều đáng nhớ: (1) khóa API `wt_` nằm trong đường dẫn URL của MCP; (2) hook preflight không tự đăng ký và agent tự bỏ qua được bằng `STRINGER_PREFLIGHT_OK=1` ngay trong lệnh; (3) manifest mâu thuẫn nhau (quảng cáo 814 và 817, hạn mức thử 20 và 8 truy vấn/ngày, bốn số phiên bản); (4) một tác giả, 6 tuần tuổi, số liệu quy mô chưa kiểm. Chi tiết: [mục 06, stringers](06-ui-ux-design/README.md#ch-stringers).
+
 ## 🧭 Cách dùng kho này
 
 1. Đọc README của chuyên mục để nắm bối cảnh, bảng so sánh và điều kiện tích hợp (license, rủi ro, phương án thay thế).

@@ -1,10 +1,10 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: Thiết kế, giao diện & media (108 hồ sơ, từ 6 điểm)
+# Kho áp dụng: Thiết kế, giao diện & media (109 hồ sơ, từ 6 điểm)
 
 Sắp xếp theo điểm giảm dần. Điểm là chỉ số ưu tiên theo [RUBRIC](../RUBRIC.md), không phải phán quyết chất lượng; đọc hồ sơ gốc và làm [danh sách kiểm trước khi áp dụng](../README.md#kiểm-trước-khi-áp-dụng) trước khi dùng.
 
-Danh mục: `design-skill` (49), `agentic-video` (22), `animation-library` (13), `video-engine` (11), `design-tool` (7), `motion-design` (4), `ui-library` (2)
+Danh mục: `design-skill` (50), `agentic-video` (22), `animation-library` (13), `video-engine` (11), `design-tool` (7), `motion-design` (4), `ui-library` (2)
 
 | Điểm | Dự án | Dùng cho | License | Bằng chứng | Cờ | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -58,6 +58,7 @@ Danh mục: `design-skill` (49), `agentic-video` (22), `animation-library` (13),
 | 7 | [ThorVG](../../22-motion-design-animation/README.md#n2-thorvg) | thư viện hoạt ảnh | MIT (kèm JerryScript Apache-2.0 và RapidJSON trong module Lottie) | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Thư viện C++ đồ họa vector (SVG, Lottie, GIF, văn bản, hiệu ứng) với bộ dựng CPU, OpenGL và WebGPU, mô-đun hóa qua Meson để cắt kích thước (README nó… |
 | 7 | [component-contracts-figma](../../06-ui-ux-design/README.md#7ze-kiểm-ảnh-bộ-skill-figma-cho-claude-telos-academy-11-skill-từ-figma-use-tới-cc-figma-tokens-ảnh-người-dùng-gửi-đọc-mã-16112026) | skill thiết kế UI/UX cho agent | — | đọc mã 2026-11-16 | — | 2 skill cc-figma-tokens (collection Primitives/Semantic) và cc-figma-component (component set có variant) từ file component contract JSON làm nguồn c… |
 | 7 | [Figma Design System Skills (Edenspiekermann)](../../06-ui-ux-design/README.md#7ze-kiểm-ảnh-bộ-skill-figma-cho-claude-telos-academy-11-skill-từ-figma-use-tới-cc-figma-tokens-ảnh-người-dùng-gửi-đọc-mã-16112026) | skill thiết kế UI/UX cho agent | — | đọc mã 2026-11-16 | — | 3 skill Figma của Chris Goebel: audit-design-system (thiếu component dùng chung, override cục bộ, token chưa gắn), fix-design-system-finding, apply-d… |
+| 7 | [komako-workshop/stringers](../../06-ui-ux-design/README.md#ch-stringers) | skill thiết kế UI/UX cho agent | MIT (repo; dữ liệu và dịch vụ stringers.io tách riêng) | đọc mã 2026-12-18 | có điểm ghi (chưa xác minh) | Skill/plugin 9 mảng cho app di động indie (phong cách UI iOS, chuyển động, paywall, quảng cáo, ASO, preflight, kỹ năng thiết kế, playbook, dữ liệu 52… |
 | 7 | [rad-spacing](../../06-ui-ux-design/README.md#7ze-kiểm-ảnh-bộ-skill-figma-cho-claude-telos-academy-11-skill-từ-figma-use-tới-cc-figma-tokens-ảnh-người-dùng-gửi-đọc-mã-16112026) | skill thiết kế UI/UX cho agent | — | đọc mã 2026-11-16 | — | Skill Figma áp spacing theo cấp bậc lồng bằng biến sẵn có, tự tạo spacing/xs…3xl khi thiếu, cấp cha ≈1,4× cấp con làm tròn 8px/4px (Gestalt proximity… |
 | 7 | [sync-figma-token](../../06-ui-ux-design/README.md#7ze-kiểm-ảnh-bộ-skill-figma-cho-claude-telos-academy-11-skill-từ-figma-use-tới-cc-figma-tokens-ảnh-người-dùng-gửi-đọc-mã-16112026) | skill thiết kế UI/UX cho agent | — | đọc mã 2026-11-16 | — | Skill đồng bộ token giữa code và Figma variables: báo cáo lệch nghiêm ngặt, bắt buộc duyệt trước khi áp, chỉ áp phần chênh, lưu báo cáo; |
 | 7 | [dembrandt](../../06-ui-ux-design/README.md#ch-dembrandt) | công cụ thiết kế | MIT | đọc mã 2026-11-23 | — | CLI/MCP/GitHub Action trích token từ website, DESIGN.md theo spec google-labs-code/design.md 0.4 (test chạy linter thật), Drift Gate chặn lệch token… |
