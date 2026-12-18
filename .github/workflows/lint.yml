@@ -33,5 +33,9 @@ jobs:
         run: |
           python3 -I scripts/build_adoption.py --check
           python3 -I scripts/test_build_adoption.py
+      - name: Kiểm mẫu tham khảo exemplars/ khớp dữ liệu và lược đồ
+        run: |
+          python3 -I scripts/build_exemplars.py --check
+          python3 -I scripts/test_build_exemplars.py
       - name: Kiểm thư viện stored_kb
         run: python3 -I scripts/test_stored_kb.py

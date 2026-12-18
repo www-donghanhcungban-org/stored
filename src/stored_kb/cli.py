@@ -38,6 +38,16 @@ def main(argv=None) -> int:
     c.add_argument("ids", nargs="+")
     k = sub.add_parser("checklist", help="việc cần làm trước khi áp dụng")
     k.add_argument("id")
+    ex = sub.add_parser("exemplars", help="mẫu hay, đẹp, nổi tiếng để bắt chước")
+    ex.add_argument("query", nargs="*")
+    ex.add_argument(
+        "--type", action="append", choices=["ui", "prompt", "code", "motion"]
+    )
+    ex.add_argument("--min-score", type=int, default=6)
+    ex.add_argument("--reuse", choices=["permissive", "open", "any"], default="any")
+    ex.add_argument("--limit", type=int, default=20)
+    e1 = sub.add_parser("exemplar", help="chi tiết một mẫu")
+    e1.add_argument("id")
     sub.add_parser("groups")
     cat = sub.add_parser("categories")
     cat.add_argument("--group")
@@ -77,6 +87,48 @@ def main(argv=None) -> int:
         elif a.cmd == "checklist":
             lst = lib.checklist(a.id)
             out = lst if a.json else "\n".join(f"- {x}" for x in lst)
+        elif a.cmd == "exemplars":
+            res = lib.exemplars(
+                " ".join(a.query),
+                type=a.type,
+                min_score=a.min_score,
+                reuse=a.reuse,
+                limit=a.limit,
+            )
+            out = (
+                res
+                if a.json
+                else "\n".join(
+                    f"{e['score']:>2}  {e['type']:<7} {e['id']:<42} {e['name']}  [{e['license'][:30]}]"
+                    for e in res
+                )
+                or "(không có kết quả)"
+            )
+        elif a.cmd == "exemplar":
+            found = [
+                e for e in lib.exemplars(limit=None, min_score=0) if e["id"] == a.id
+            ]
+            if not found:
+                raise KeyError(f"không có mẫu '{a.id}'")
+            e = found[0]
+            if a.json:
+                out = e
+            else:
+                out = "\n".join(
+                    [
+                        f"{e['name']} ({e['score']}/10, {e['type']})",
+                        f"Khuôn chuẩn cho: {e['exemplar_of']}",
+                        f"Liên kết: {e['url']}",
+                        f"License: {e['license']}",
+                        "Vì sao hay:",
+                        *[f"  - {x}" for x in e["why_good"]],
+                        "Học được:",
+                        *[f"  - {x}" for x in e["learn"]],
+                        f"Cách áp dụng: {e['apply']}",
+                        f"Tránh/giới hạn: {e['avoid']}",
+                        "Nguồn: " + "; ".join(e["sources"]),
+                    ]
+                )
         elif a.cmd == "groups":
             out = (
                 lib.groups()

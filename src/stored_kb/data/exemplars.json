@@ -1,0 +1,1455 @@
+{
+  "meta": {
+    "threshold": 6,
+    "count": 30,
+    "as_of": "2026-12-18"
+  },
+  "items": [
+    {
+      "id": "mattpocock-skills-agents-md-maintenance-contract",
+      "type": "prompt",
+      "name": "AGENTS.md của mattpocock/skills (hợp đồng bảo trì bộ skill)",
+      "repo": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/AGENTS.md",
+      "exemplar_of": "AGENTS.md 33 dòng nêu các bất biến cấu trúc của một repo skill và những nơi phải cập nhật đồng bộ khi thêm hay đổi skill.",
+      "why_good": [
+        "Mỗi đoạn là một bất biến kiểm được: skill ở thư mục promoted phải có tham chiếu trong README gốc và mục trong plugin.json; skill ở misc/in-progress/deprecated thì không. Cho biết cả lệnh kiểm (`claude plugin validate . --strict`).",
+        "Có quy tắc đồng bộ ('router nói dối'): khi thêm, đổi tên hay bỏ skill, phải đọc lại ask-matt/SKILL.md và cập nhật, kèm lý do.",
+        "Ghi quy ước cụ thể, kiểm được bằng grep: không dùng dấu gạch dài; skill gọi subagent phải nói bắt đầu bằng ngữ cảnh mới (vì Codex mặc định fork ngữ cảnh cha).",
+        "Đi cùng SCOPE.md (35 dòng) đặt hai điều kiện để giữ issue: có thất bại quan sát được và hợp triết lý. Các quyết định đã loại nằm trong .out-of-scope/. Tức là phạm vi có tài liệu."
+      ],
+      "learn": [
+        "Liệt kê các bất biến cấu trúc và nơi cần cập nhật cùng lúc, kèm lệnh kiểm.",
+        "Ghi quy ước dựa trên hành vi thực tế của harness (fork ngữ cảnh) thay vì lý thuyết.",
+        "Tách SCOPE.md và .out-of-scope/ để từ chối đề xuất bằng tiêu chí đã ghi.",
+        "Trỏ tới docs phụ (.agents/*.md) bằng liên kết thay vì chép nội dung vào AGENTS.md."
+      ],
+      "apply": "Đọc AGENTS.md rồi SCOPE.md; áp dụng khuôn 'danh mục thư mục, bất biến, nơi cần đồng bộ, lệnh kiểm' cho repo có nhiều tài sản cùng loại (skill, plugin, template).",
+      "avoid": "Đặc thù cho repo skill và plugin Claude Code của một tác giả (tên ask-matt, aihero.dev). Quy tắc 'không gạch dài' là sở thích cá nhân. Một số tham chiếu tới .agents/ (install-block, invocation, writing-docs, adr) tôi chưa đọc. Tên và nhãn hiệu cá nhân của tác giả không được dùng.",
+      "license": "MIT (LICENSE ở gốc repo, 'Copyright (c) 2026 Matt Pocock'; khớp API)",
+      "stars": 351631,
+      "stars_date": "2026-12-18",
+      "verified_ref": "349eb107553f051004ac8fb48323ba4e0e804193",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "SCOPE.md",
+        "skills/engineering/tdd/SKILL.md",
+        "skills/productivity/writing-for-agents/SKILL.md",
+        "LICENSE"
+      ],
+      "catalog_id": "mattpocock-skills",
+      "sources": [
+        "https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/AGENTS.md",
+        "https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/SCOPE.md",
+        "https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/skills/engineering/tdd/SKILL.md"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "mattpocock-writing-for-agents-skill",
+      "type": "prompt",
+      "name": "Skill `writing-for-agents` (viết tài liệu cho agent) của mattpocock",
+      "repo": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/skills/productivity/writing-for-agents/SKILL.md",
+      "exemplar_of": "Tài liệu tham chiếu về cách viết skill, AGENTS.md và CLAUDE.md: con trỏ ngữ cảnh, tầng thông tin, tiêu chí hoàn thành, từ dẫn, cắt tỉa.",
+      "why_good": [
+        "Description một câu (viết tài liệu cho agent; dùng khi tạo/sửa skill, AGENTS.md, CLAUDE.md) đủ để kích hoạt đúng, và phần đặc thù skill được tách sang SKILL-MECHANICS.md (22 dòng) nạp theo điều kiện.",
+        "Định nghĩa 'con trỏ ngữ cảnh': một dòng trong AGENTS.md hay description đều là điều kiện để nạp tài liệu; chính cách diễn đạt con trỏ quyết định độ tin cậy. Nên làm rõ con trỏ trước khi nhét nội dung vào file chính.",
+        "Có hai khoản chi phí (ngữ cảnh cho agent, nhận thức cho người) và thang thông tin: bước trong file, tham chiếu trong file, tham chiếu tách riêng. Ghi tiêu chí hoàn thành cho mỗi bước: rõ và đòi hỏi đủ ('mỗi model đã sửa đều được tính' tốt hơn 'tạo danh sách thay đổi').",
+        "Mục cắt tỉa: nguồn sự thật duy nhất, môi trường (package.json, config) cũng là nguồn sự thật nên tài liệu chỉ nên ghi thứ agent không tra cứu được, và xóa câu 'no-op' (agent vốn đã làm). Mục về phủ định: nêu hành vi đích thay vì cấm."
+      ],
+      "learn": [
+        "Tầng thông tin: bước chính trong file, tham chiếu theo nhánh tách ra file con, trỏ tới bằng điều kiện.",
+        "Mỗi bước kết thúc bằng tiêu chí hoàn thành kiểm được và đòi hỏi đủ.",
+        "Không lặp lại thứ môi trường đã nói; chỉ ghi quy ước ngầm, lý do và bẫy.",
+        "Ưu tiên diễn đạt tích cực; chỉ dùng cấm cứng khi không phát biểu được tích cực."
+      ],
+      "apply": "Đọc SKILL.md (81 dòng) trước khi viết hay rà AGENTS.md/CLAUDE.md/skill của dự án. Dùng nó làm checklist rà soát: mỗi dòng luôn nạp có phải con trỏ có điều kiện rõ không, có lặp thứ môi trường đã chứa không, có câu no-op không.",
+      "avoid": "Nhiều khái niệm trừu tượng (leading word, sprawl, sediment) và các lập luận về hành vi mô hình là quan điểm tác giả, chưa có số đo trong repo; không coi là chuẩn. Chưa đọc SKILL-MECHANICS.md. Không chép nguyên văn.",
+      "license": "MIT (LICENSE ở gốc repo; khớp API)",
+      "stars": 351631,
+      "stars_date": "2026-12-18",
+      "verified_ref": "349eb107553f051004ac8fb48323ba4e0e804193",
+      "verification_level": "code-read",
+      "files_read": [
+        "skills/productivity/writing-for-agents/SKILL.md",
+        "skills/engineering/tdd/SKILL.md",
+        "AGENTS.md",
+        "SCOPE.md"
+      ],
+      "catalog_id": "mattpocock-skills",
+      "sources": [
+        "https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/skills/productivity/writing-for-agents/SKILL.md",
+        "https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/skills/engineering/tdd/SKILL.md",
+        "https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/AGENTS.md"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "superpowers-tdd-and-verification-skills",
+      "type": "prompt",
+      "name": "Superpowers: skill test-driven-development và verification-before-completion",
+      "repo": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md",
+      "exemplar_of": "Skill kỷ luật: một luật bất di bất dịch, quy trình có cổng, bảng 'lý do bào chữa và thực tế', danh sách dấu hiệu dừng.",
+      "why_good": [
+        "Description rất ngắn nhưng chỉ nêu điều kiện kích hoạt (khi triển khai tính năng hoặc sửa lỗi, trước khi viết code), không tóm tắt quy trình.",
+        "TDD (330 dòng): có sơ đồ red-green-refactor, ví dụ Good/Bad song song cho cả test và code, checklist cuối, bảng 'khi bí', và tham chiếu writing-good-tests.md chỉ nạp khi viết hay sửa test.",
+        "Bảng 'Common Rationalizations' và 'Red Flags' chặn các cách lách phổ biến (test sau, giữ code cũ làm tham chiếu, 'chỉ lần này'). Có điều khoản rằng chạy xong test của mình chưa đủ, phải chạy cả bộ test dự án và báo mọi lỗi đã thấy.",
+        "verification-before-completion (120 dòng) đặt cổng 5 bước: xác định lệnh chứng minh, chạy đủ, đọc exit code và số lỗi, so với tuyên bố, rồi mới nói. Bảng 'tuyên bố | cần có | không đủ' (vd linter xanh không chứng minh build đạt)."
+      ],
+      "learn": [
+        "Viết một 'Iron Law' một dòng, rồi bảng lý do bào chữa và phản biện để chặn agent tự thuyết phục mình bỏ qua bước.",
+        "Mỗi bước kiểm có lệnh, điều cần quan sát và hành động nếu sai (test lỗi hay chỉ fail sai lý do).",
+        "Với tuyên bố 'xong/xanh' phải có bằng chứng từ lần chạy mới trong cùng lượt.",
+        "Đẩy ví dụ chuyên sâu sang file riêng, trỏ tới bằng điều kiện."
+      ],
+      "apply": "Đọc test-driven-development/SKILL.md và verification-before-completion/SKILL.md; lấy bảng 'tuyên bố, bằng chứng cần có' và 'Red Flags' làm khuôn cho cổng hoàn thành của dự án. Điều chỉnh giọng điệu cho hợp văn hóa dự án.",
+      "avoid": "Giọng văn rất cưỡng chế (nhắc 'human partner', 'no exceptions', 'delete means delete'); AGENTS.md của repo cấm sửa lại danh sách Red Flags và rationalization nếu không có eval. Nên dùng như mẫu cấu trúc, không dán nguyên văn. Hiệu quả tuyên bố trong tests/ chưa tự đo. Tài sản nhận diện (assets/) và tên 'Superpowers' không nên sao chép.",
+      "license": "MIT (LICENSE ở gốc repo, 21 dòng; khớp API)",
+      "stars": 340192,
+      "stars_date": "2026-12-18",
+      "verified_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "verification_level": "code-read",
+      "files_read": [
+        "skills/test-driven-development/SKILL.md",
+        "skills/verification-before-completion/SKILL.md",
+        "skills/systematic-debugging/SKILL.md",
+        "AGENTS.md",
+        "LICENSE"
+      ],
+      "catalog_id": "superpowers",
+      "sources": [
+        "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md",
+        "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md",
+        "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "codex-nested-agents-md-scoped-contracts",
+      "type": "prompt",
+      "name": "AGENTS.md lồng theo thư mục trong openai/codex (sandbox_integrity, ui_tree, rollout-trace, bottom_pane)",
+      "repo": "openai/codex",
+      "url": "https://github.com/openai/codex/blob/137c8858bf9db9b120d68c4b96ac8f54fa4eb2b2/codex-rs/exec-server/src/sandbox_integrity/AGENTS.md",
+      "exemplar_of": "AGENTS.md cục bộ theo thư mục: mỗi file ngắn, chỉ nói luật của module đó (phạm vi, ranh giới, đồng bộ tài liệu, ca xấp xỉ chấp nhận được).",
+      "why_good": [
+        "sandbox_integrity/AGENTS.md (48 dòng) tách rõ: phạm vi và trạng thái (kiểm tra tạm dừng ở điểm vào runner, khi bật chỉ phát telemetry), trách nhiệm (backend, runner, telemetry), 'xấp xỉ có chủ ý' và điều kiện loại trừ. Dặn người review dựa trên phạm vi này, không phải miễn trừ chung.",
+        "ui_tree/AGENTS.md (28 dòng) viết luật kiểm thử kiểm được: không dùng sleep hay timeout để đồng bộ, fixture sinh lại phải chạy các bất biến độc lập trước khi ghi, mỗi lỗi render phải kiểm bộ kiểm tra chung có bắt được khi bỏ fixture hồi quy. Có lệnh chạy cụ thể và đường dẫn fixture.",
+        "rollout-trace/AGENTS.md (16 dòng) và bottom_pane/AGENTS.md (12 dòng) mỗi file chỉ một ràng buộc: khi đổi sự kiện thô thì sửa writer, reducer và fixture cùng lúc, bump REDUCED_TRACE_SCHEMA_VERSION khi đổi state.json; sửa máy trạng thái thì giữ doc module đồng bộ với code.",
+        "Repo có ít nhất 5 AGENTS.md lồng (code-mode-host chỉ 3 dòng về test), chứng tỏ khuôn dùng ở quy mô lớn (11367 file)."
+      ],
+      "learn": [
+        "Đặt AGENTS.md con cạnh code, mỗi file chỉ chứa luật riêng của thư mục, không lặp luật gốc.",
+        "Với module có phạm vi giới hạn, ghi 'xấp xỉ có chủ ý' để reviewer không bắt lỗi ngoài phạm vi.",
+        "Ghi ràng buộc đồng bộ (đổi A thì sửa B, bump phiên bản schema) ở chỗ người sửa sẽ thấy.",
+        "Viết luật kiểm thử theo hướng quan sát được: chờ tín hiệu rõ, không sleep."
+      ],
+      "apply": "Đọc sandbox_integrity/AGENTS.md và ui_tree/AGENTS.md để lấy khuôn luật cục bộ; với dự án lớn, thêm AGENTS.md con ở các module có bất biến riêng. Giữ mỗi file dưới khoảng 50 dòng.",
+      "avoid": "Không có AGENTS.md ở gốc repo tại SHA này (chỉ có docs/agents_md.md trỏ sang tài liệu ngoài; chưa kiểm URL đó). Các file lồng gắn chặt với codebase Rust của Codex nên khó dùng nguyên; ui_tree/AGENTS.md rất dày và khó đọc. Có NOTICE ghi mã dẫn xuất từ Ratatui (MIT); LICENSE chính Apache-2.0. Tên và nhãn hiệu OpenAI không dùng lại. Không chạy lệnh nào trong repo.",
+      "license": "Apache-2.0 (LICENSE ở gốc repo; khớp API)",
+      "stars": 139041,
+      "stars_date": "2026-12-18",
+      "verified_ref": "137c8858bf9db9b120d68c4b96ac8f54fa4eb2b2",
+      "verification_level": "code-read",
+      "files_read": [
+        "codex-rs/exec-server/src/sandbox_integrity/AGENTS.md",
+        "codex-rs/tui/src/ui_tree/AGENTS.md",
+        "codex-rs/rollout-trace/AGENTS.md",
+        "codex-rs/tui/src/bottom_pane/AGENTS.md",
+        "codex-rs/code-mode-host/AGENTS.md",
+        "docs/agents_md.md",
+        "LICENSE",
+        "NOTICE"
+      ],
+      "catalog_id": "openai-codex-cli",
+      "sources": [
+        "https://github.com/openai/codex/blob/137c8858bf9db9b120d68c4b96ac8f54fa4eb2b2/codex-rs/exec-server/src/sandbox_integrity/AGENTS.md",
+        "https://github.com/openai/codex/blob/137c8858bf9db9b120d68c4b96ac8f54fa4eb2b2/codex-rs/tui/src/ui_tree/AGENTS.md",
+        "https://github.com/openai/codex/blob/137c8858bf9db9b120d68c4b96ac8f54fa4eb2b2/codex-rs/rollout-trace/AGENTS.md",
+        "https://github.com/openai/codex/blob/137c8858bf9db9b120d68c4b96ac8f54fa4eb2b2/codex-rs/tui/src/bottom_pane/AGENTS.md"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "shadcn-ui-theme-tokens-button",
+      "type": "ui",
+      "name": "shadcn/ui: token ngữ nghĩa + Button cva",
+      "repo": "shadcn-ui/ui",
+      "url": "https://github.com/shadcn-ui/ui/tree/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/apps/v4",
+      "exemplar_of": "Khuôn token màu ngữ nghĩa (cặp nền/chữ) cho light/dark bằng CSS variable + Tailwind @theme, và component có biến thể khai báo bằng cva.",
+      "why_good": [
+        "apps/v4/app/globals.css: mỗi vai màu là cặp --X/--X-foreground (card, popover, primary, secondary, muted, accent, destructive, sidebar), giá trị OKLCH ở :root và ghi đè trong .dark; khối @theme inline ánh xạ sang --color-* và suy bán kính từ một --radius (calc 0.6/0.8/1.4...).",
+        "apps/v4/registry/new-york-v4/ui/button.tsx: cva khai báo variant (default/destructive/outline/secondary/ghost/link) và size (xs..lg, icon-*); có focus-visible với vòng ring 3px mờ 50%, disabled:pointer-events-none, aria-invalid, hover theo token; gắn data-slot/data-variant/data-size để style từ ngoài.",
+        "Không có giá trị màu thô trong component: toàn bộ dùng bg-primary, text-muted-foreground... nên đổi theme chỉ sửa biến."
+      ],
+      "learn": [
+        "Đặt token theo vai trò (background/foreground, primary/primary-foreground), không theo màu; luôn đi theo cặp để giữ tương phản.",
+        "Dark mode = ghi đè cùng tên biến dưới .dark, component không viết dark: cho màu nền tảng.",
+        "Biến thể và kích cỡ của component khai báo một chỗ bằng cva với defaultVariants; thêm data-slot/data-variant làm điểm bám.",
+        "Bán kính suy từ một biến gốc --radius để đổi độ bo toàn hệ thống một lần.",
+        "Trạng thái tương tác: focus-visible (không phải focus), disabled loại pointer-events, aria-invalid có style riêng."
+      ],
+      "apply": "Đọc apps/v4/app/globals.css trước để chép bộ tên biến và cấu trúc :root/.dark/@theme, rồi đọc button.tsx để bắt chước cách khai báo variant. Giữ tên token, thay giá trị theo thương hiệu và kiểm tương phản từng cặp.",
+      "avoid": "Mã MIT, dùng được; nhưng giá trị OKLCH và tên preset (luma, maia, vega...) là lựa chọn thiết kế của họ, không phải chuẩn. Tương phản của cặp muted-foreground trên nền cần tự đo, chưa chạy đo. Mã phụ thuộc radix-ui/class-variance-authority/tw-animate-css.",
+      "license": "MIT (LICENSE.md, Copyright (c) 2023 shadcn)",
+      "stars": 130947,
+      "stars_date": "2026-12-18",
+      "verified_ref": "b19754fa65a9b47d361d1c4c3d4167505fdaf41c",
+      "verification_level": "code-read",
+      "files_read": [
+        "apps/v4/app/globals.css",
+        "apps/v4/registry/new-york-v4/ui/button.tsx",
+        "LICENSE.md"
+      ],
+      "catalog_id": "shadcn-ui",
+      "sources": [
+        "https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/apps/v4/app/globals.css",
+        "https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/apps/v4/registry/new-york-v4/ui/button.tsx",
+        "https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/LICENSE.md"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "create-vite-templates",
+      "type": "code",
+      "name": "create-vite (packages/create-vite/template-*)",
+      "repo": "vitejs/vite",
+      "url": "https://github.com/vitejs/vite/tree/e89f649086e1fe3b5a8fa73185bffafdae01ed41/packages/create-vite",
+      "exemplar_of": "Khuôn dự án frontend tối giản chính thức: mỗi framework một template nhỏ, cùng cấu trúc, cùng lệnh dev/build/lint.",
+      "why_good": [
+        "template-react-ts chỉ có 8 file nguồn/cấu hình chính (index.html, src/main.tsx, App.tsx, vite.config.ts, 3 tsconfig, _oxlintrc.json); các template có chung bộ script dev/build/lint/preview.",
+        "tsconfig.app.json bật noUnusedLocals, noUnusedParameters, erasableSyntaxOnly, verbatimModuleSyntax, moduleResolution bundler, tách tsconfig app và node; build chạy 'tsc -b && vite build'.",
+        "Tệp _gitignore, _oxlintrc.json dùng tiền tố gạch dưới để tránh bị công cụ hiểu nhầm khi publish; có thư mục __tests__ trong create-vite.",
+        "Gốc repo ghim .oxfmtrc.json, oxlint.config.ts; ci.yml ghim action theo SHA, permissions: {} mặc định và concurrency cancel-in-progress; engines Node ^20.19.0 || >=22.12.0."
+      ],
+      "learn": [
+        "Template khởi tạo nên nhỏ, không kèm tính năng ngoài yêu cầu, dễ đọc hết trong vài phút.",
+        "Giữ nhất quán tên script giữa mọi template để agent đoán được lệnh.",
+        "Tách tsconfig cho code ứng dụng và cấu hình công cụ.",
+        "Workflow: quyền tối thiểu, ghim SHA, huỷ chạy cũ khi có commit mới."
+      ],
+      "apply": "Đọc template-react-ts/package.json, tsconfig.app.json, _oxlintrc.json rồi ci.yml của gốc repo. Bắt chước bộ cờ tsconfig nghiêm và bộ script thống nhất khi tạo template/dự án khởi đầu.",
+      "avoid": "Template dùng phiên bản rất mới (TypeScript ~7.0.2, Vite ^8.4.3, oxlint) cần kiểm khớp hệ sinh thái của bạn; ngày xác minh 2026-12-18, chưa chạy build. Logo vite.svg, react.svg, hero.png, favicon.svg trong template là tài sản thương hiệu riêng, không sao chép. Hồ sơ catalog 'vite' đã có (nói về Vite chung); mục này chỉ nói về template khởi tạo.",
+      "license": "MIT",
+      "stars": 84543,
+      "stars_date": "2026-12-18",
+      "verified_ref": "e89f649086e1fe3b5a8fa73185bffafdae01ed41",
+      "verification_level": "code-read",
+      "files_read": [
+        "packages/create-vite/template-react-ts/package.json",
+        "packages/create-vite/template-react-ts/tsconfig.app.json",
+        "packages/create-vite/package.json",
+        ".github/workflows/ci.yml",
+        ".oxfmtrc.json",
+        "LICENSE"
+      ],
+      "catalog_id": "vite",
+      "sources": [
+        "https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/packages/create-vite/template-react-ts/package.json",
+        "https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/packages/create-vite/template-react-ts/tsconfig.app.json",
+        "https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/packages/create-vite/package.json",
+        "https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/.github/workflows/ci.yml",
+        "https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/.oxfmtrc.json"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "full-stack-fastapi-template",
+      "type": "code",
+      "name": "fastapi/full-stack-fastapi-template",
+      "repo": "fastapi/full-stack-fastapi-template",
+      "url": "https://github.com/fastapi/full-stack-fastapi-template",
+      "exemplar_of": "Khuôn full-stack FastAPI + SQLModel + React (Vite) với kiểm kiểu nghiêm, migration, test có ngưỡng coverage và CI chia việc.",
+      "why_good": [
+        "backend/pyproject.toml bật mypy strict, ruff với tập luật chọn lọc (E,W,F,I,B,C4,UP,T201), thêm ty; .python-version = 3.14, requires-python khớp.",
+        "backend/app tách rõ api/routes, api/deps.py (SessionDep/CurrentUser dạng Annotated), core/ (config, db, security), models.py, alembic/versions; routes/items.py dùng phụ thuộc tiêm và phân quyền theo owner/superuser.",
+        "backend/tests/conftest.py dùng fixture session/module, tests/utils tách helper; test-backend.yml dựng db bằng docker compose, chạy migrate rồi test, và bắt buộc coverage >= 90 (--fail-under=90).",
+        ".pre-commit-config.yaml ghim hook theo SHA, thêm typos, biome cho frontend, ruff, mypy; thư mục .github/workflows có zizmor và guard-dependencies (kiểm an toàn chuỗi cung ứng)."
+      ],
+      "learn": [
+        "Dùng Annotated[..., Depends(...)] đặt tên (SessionDep, CurrentUser) trong deps.py để route ngắn và nhất quán.",
+        "Đặt ngưỡng coverage là cổng CI, không chỉ báo cáo.",
+        "Ghim hook/action theo SHA kèm chú thích phiên bản; chạy zizmor để lint workflow.",
+        "Migration alembic tách thư mục riêng và loại khỏi ruff/mypy."
+      ],
+      "apply": "Đọc backend/pyproject.toml, backend/app/api/deps.py, tests/conftest.py và test-backend.yml trước. Bắt chước cấu hình lint/typecheck, cách chia api/core/models và cổng coverage cho dịch vụ Python mới.",
+      "avoid": "Dự án gắn với FastAPI Cloud và Docker Compose; phần deploy, email-templates và ảnh trong img/ không nên chép nguyên. .agents/.claude/skills chỉ là symlink trỏ vào .venv nên không đọc được nội dung (chưa kiểm). Python 3.14 và cú pháp 'except A, B' trong deps.py hợp lệ chỉ ở 3.14+. Chưa chạy test (tuyên bố coverage 90 chưa tự đo).",
+      "license": "MIT",
+      "stars": 46498,
+      "stars_date": "2026-12-18",
+      "verified_ref": "a79cf1cd4c4b3884b24a9361844726736ae423fb",
+      "verification_level": "code-read",
+      "files_read": [
+        "backend/pyproject.toml",
+        ".python-version",
+        ".pre-commit-config.yaml",
+        ".github/workflows/test-backend.yml",
+        "backend/app/api/deps.py",
+        "backend/app/api/routes/items.py",
+        "backend/tests/conftest.py",
+        "backend/tests/api/routes/test_items.py",
+        "LICENSE"
+      ],
+      "catalog_id": "fastapi-full-stack-fastapi-template",
+      "sources": [
+        "https://github.com/fastapi/full-stack-fastapi-template/blob/a79cf1cd4c4b3884b24a9361844726736ae423fb/backend/pyproject.toml",
+        "https://github.com/fastapi/full-stack-fastapi-template/blob/a79cf1cd4c4b3884b24a9361844726736ae423fb/backend/app/api/deps.py",
+        "https://github.com/fastapi/full-stack-fastapi-template/blob/a79cf1cd4c4b3884b24a9361844726736ae423fb/backend/tests/conftest.py",
+        "https://github.com/fastapi/full-stack-fastapi-template/blob/a79cf1cd4c4b3884b24a9361844726736ae423fb/.github/workflows/test-backend.yml",
+        "https://github.com/fastapi/full-stack-fastapi-template/blob/a79cf1cd4c4b3884b24a9361844726736ae423fb/.pre-commit-config.yaml"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "motion-dev-animation-engine",
+      "type": "motion",
+      "name": "Motion (ex Framer Motion): cơ chế animation (spring/tween mặc định, frameloop, reduced motion)",
+      "repo": "motiondivision/motion",
+      "url": "https://github.com/motiondivision/motion",
+      "exemplar_of": "Khuôn chuẩn cho thư viện animation UI: mặc định spring cho transform và tween ease cho giá trị khác, vòng lặp khung hình gom theo bước, tôn trọng prefers-reduced-motion.",
+      "why_good": [
+        "default-transitions.ts chọn mặc định theo loại thuộc tính. Transform dùng spring (stiffness 500, damping 25, restSpeed 10). Scale dùng spring gần tới hạn (stiffness 550, damping 30). Các thuộc tính còn lại dùng tween 0.3s với cubic-bezier [0.25, 0.1, 0.35, 1], và keyframes nhiều điểm dùng 0.8s.",
+        "spring.ts có mặc định vật lý riêng cho spring thuần: stiffness 100, damping 10, mass 1. Chế độ duration/bounce có mặc định 800ms, bounce 0.3, kèm cận dưới/trên (duration 0.01s đến 10s, damping tối thiểu 0.05) để spring luôn dừng được.",
+        "acceleratedValues chỉ liệt kê opacity, clipPath, filter, transform cho WAAPI tăng tốc phần cứng. Màu bị loại có chủ ý vì WAAPI trộn sRGB còn JS trộn linear, ngắt giữa chừng sẽ giật.",
+        "batcher.ts chia mỗi khung thành các bước theo thứ tự trong order.ts (setup, read, resolveKeyframes, preUpdate, update, preRender, render, postRender) để tách đọc khỏi ghi DOM, giới hạn delta tối đa 40ms. VisualElement.unmount gọi cancelFrame và gỡ binding.",
+        "Reduced motion: VisualElement.ts hỗ trợ cấu hình never/always/theo hệ thống và chỉ gắn listener matchMedia khi cần. visual-element-target.ts đặt type:false (nhảy thẳng) cho các khoá vị trí và transform (positionalKeys) khi bật giảm chuyển động, các thuộc tính khác như opacity vẫn animate."
+      ],
+      "learn": [
+        "Chọn mặc định theo thuộc tính: chuyển động vật lý (transform) dùng spring, thay đổi thị giác khác dùng tween ngắn khoảng 0.3s với đường cong ease dịu, nhiều keyframe thì dài hơn.",
+        "Ưu tiên animate transform/opacity (và filter/clipPath nếu cần) để đi đường compositor. Khi giảm chuyển động thì bỏ chuyển động vị trí nhưng giữ fade.",
+        "Gom đọc/ghi layout vào một vòng khung hình có thứ tự cố định, kẹp delta khung (tối đa 40ms) để tab nền không làm nhảy.",
+        "Mọi spring cần ngưỡng dừng (restSpeed, restDelta) và cận thời lượng để không chạy vô hạn.",
+        "Cho cấu hình reduced motion ba trạng thái (user/always/never) thay vì bật tắt cứng."
+      ],
+      "apply": "Đọc default-transitions.ts để lấy bảng số mặc định, spring.ts để hiểu tham số spring, rồi VisualElement.ts để bắt chước cách xử lý reduced motion. Khi tự viết animation hoặc đánh giá thư viện, dùng bảng này làm mốc so sánh cho easing/spring mặc định.",
+      "avoid": "Chỉ học cách làm, không sao chép mã. Khi bật reduced motion mà vẫn animate opacity, nên kiểm lại với người dùng nhạy cảm chuyển động (fade vẫn là chuyển động). Chưa chạy bộ test của repo. Repo lớn (3699 file), không nên đọc cả.",
+      "license": "MIT (LICENSE.md; probe/API: MIT)",
+      "stars": 36897,
+      "stars_date": "2026-12-18",
+      "verified_ref": "95c12c662dafdc03a923567d930a132b33e585f4",
+      "verification_level": "code-read",
+      "files_read": [
+        "packages/motion-dom/src/animation/utils/default-transitions.ts",
+        "packages/motion-dom/src/animation/generators/spring.ts",
+        "packages/motion-dom/src/animation/waapi/utils/accelerated-values.ts",
+        "packages/motion-dom/src/frameloop/batcher.ts",
+        "packages/motion-dom/src/frameloop/order.ts",
+        "packages/motion-dom/src/render/VisualElement.ts",
+        "packages/motion-dom/src/render/utils/reduced-motion/index.ts",
+        "packages/motion-dom/src/animation/interfaces/visual-element-target.ts"
+      ],
+      "catalog_id": "motion-ex-framer-motion",
+      "sources": [
+        "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/animation/utils/default-transitions.ts",
+        "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/animation/generators/spring.ts",
+        "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/animation/waapi/utils/accelerated-values.ts",
+        "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/frameloop/batcher.ts",
+        "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/render/VisualElement.ts",
+        "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/animation/interfaces/visual-element-target.ts"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "bulletproof-react",
+      "type": "code",
+      "name": "alan2207/bulletproof-react",
+      "repo": "alan2207/bulletproof-react",
+      "url": "https://github.com/alan2207/bulletproof-react",
+      "exemplar_of": "Khuôn kiến trúc React theo feature, ép chiều phụ thuộc bằng ESLint, kèm AGENTS.md và bộ tài liệu docs/.",
+      "why_good": [
+        "apps/react-vite/.eslintrc.cjs dùng import/no-restricted-paths: cấm import chéo giữa features/auth, comments, discussions, teams, users và cấm features import từ app (kiến trúc một chiều được máy kiểm).",
+        "src/ chia app, components, config, features, hooks, lib, testing, types, utils; mỗi feature có api/ và components/ (features/discussions/api/*.ts, components/*.tsx).",
+        "src/testing có data-generators, mocks (MSW handlers theo miền), setup-tests, test-utils; discussions.test.tsx kiểm luồng tạo-hiển thị-xoá qua vai trò/nhãn (findByRole, userEvent).",
+        "AGENTS.md mô tả cấu trúc feature và lệnh; docs/ có project-structure.md, testing.md, security.md, state-management.md; plop generators và e2e Playwright."
+      ],
+      "learn": [
+        "Ép ranh giới module bằng luật lint, không bằng lời dặn.",
+        "Mỗi feature tự chứa api/components/hooks/stores; code dùng chung nằm ở components, hooks, lib.",
+        "Test theo hành vi người dùng với dữ liệu mock tập trung ở src/testing.",
+        "Có AGENTS.md tóm tắt cấu trúc và lệnh cho agent."
+      ],
+      "apply": "Đọc docs/project-structure.md và .eslintrc.cjs trước, rồi một feature (discussions) từ api đến test. Bắt chước bộ luật restricted-paths và cấu trúc feature cho ứng dụng React mới.",
+      "avoid": "Cấu hình ESLint kiểu .eslintrc.cjs là định dạng cũ (chưa kiểm việc có chạy với ESLint hiện hành); CI dùng actions/checkout@v4 và node lts/*, chưa ghim phiên bản cụ thể. Có 3 app (Vite, Next App, Next Pages), không phải mọi tài liệu đều cập nhật đồng đều. Lần push cuối 2026-05-14. Ảnh trong docs/assets và logo app là tài sản riêng.",
+      "license": "MIT",
+      "stars": 36143,
+      "stars_date": "2026-12-18",
+      "verified_ref": "9506629ed003a561c6627735480cce4994244bb4",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "apps/react-vite/.eslintrc.cjs",
+        "apps/react-vite/src/app/routes/app/discussions/__tests__/discussions.test.tsx",
+        "apps/react-vite/src/testing/test-utils.tsx",
+        "apps/react-vite/src/features/discussions/api/get-discussions.ts",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/alan2207/bulletproof-react/blob/9506629ed003a561c6627735480cce4994244bb4/AGENTS.md",
+        "https://github.com/alan2207/bulletproof-react/blob/9506629ed003a561c6627735480cce4994244bb4/apps/react-vite/.eslintrc.cjs",
+        "https://github.com/alan2207/bulletproof-react/blob/9506629ed003a561c6627735480cce4994244bb4/apps/react-vite/src/app/routes/app/discussions/__tests__/discussions.test.tsx",
+        "https://github.com/alan2207/bulletproof-react/blob/9506629ed003a561c6627735480cce4994244bb4/docs/project-structure.md"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "mantine-css-variables-button",
+      "type": "ui",
+      "name": "Mantine: biến CSS sinh tự động, Button module CSS, focus và giảm chuyển động",
+      "repo": "mantinedev/mantine",
+      "url": "https://github.com/mantinedev/mantine/tree/37ed02841d90d949e612dabf3413c03c16dd1223/packages/@mantine/core/src",
+      "exemplar_of": "Thư viện React có theme object sinh ra biến CSS, component dùng CSS Modules với biến cục bộ theo cỡ, và tiện ích focus/giảm chuyển động dùng chung.",
+      "why_good": [
+        "core/MantineProvider/default-css-variables.css (file sinh, có ghi chú không sửa tay): thang z-index (app 100, modal 200, popover 300, overlay 400), --mantine-scale nhân vào radius/spacing/font-size, spacing xs..xl (0.625 đến 2rem) và line-height theo cỡ.",
+        "components/Button/Button.module.css: khai báo --button-height-xs..xl (30/36/42/50/60px) và biến compact, padding theo cỡ; trạng thái disabled/data-disabled dùng not-allowed và màu --mantine-color-disabled; cỡ lấy từ data-attribute.",
+        "core/MantineProvider/global.css: lớp .mantine-focus-auto (focus-visible, outline 2px offset 2px), -always, -never; khối [data-respect-reduced-motion] tắt transition/animation trong prefers-reduced-motion: reduce.",
+        "color-functions/ có get-contrast-color, luminance, get-auto-contrast-value: chọn màu chữ theo độ sáng nền; AGENTS.md nêu lệnh kiểm (typecheck, oxlint, stylelint, jest) trước khi chốt."
+      ],
+      "learn": [
+        "Sinh biến CSS từ theme, đánh dấu file sinh là không sửa tay.",
+        "Component dùng biến cục bộ --button-* với giá trị mặc định theo cỡ, ghi đè qua prop/style.",
+        "Ba lớp tiện ích focus (auto/always/never) và opt-in giảm chuyển động bằng data-attribute.",
+        "Tính màu chữ tự động theo luminance nền (autoContrast) thay vì chọn tay."
+      ],
+      "apply": "Đọc Button.module.css và default-css-variables.css để chép khuôn biến theo cỡ và thang z-index; đọc global.css để lấy các lớp focus. Chép ý tưởng autoContrast cho theme có màu tuỳ chỉnh.",
+      "avoid": "MIT (Copyright Vitaly Rtishchev). Chưa đọc được CONTEXT.md (file thiếu nội dung trong clone). Nhiều màu và biến thể trong file sinh; không chép hàng loạt. Cần postcss-preset-mantine để dùng mixin (@mixin light/dark, rem()).",
+      "license": "MIT (LICENSE, Copyright (c) 2021 Vitaly Rtishchev)",
+      "stars": 32126,
+      "stars_date": "2026-12-18",
+      "verified_ref": "37ed02841d90d949e612dabf3413c03c16dd1223",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "packages/@mantine/core/src/components/Button/Button.module.css",
+        "packages/@mantine/core/src/core/MantineProvider/default-css-variables.css",
+        "packages/@mantine/core/src/core/MantineProvider/global.css",
+        "packages/@mantine/core/src/core/MantineProvider/color-functions/get-auto-contrast-value/get-auto-contrast-value.ts",
+        "LICENSE"
+      ],
+      "catalog_id": "mantine",
+      "sources": [
+        "https://github.com/mantinedev/mantine/blob/37ed02841d90d949e612dabf3413c03c16dd1223/packages/@mantine/core/src/components/Button/Button.module.css",
+        "https://github.com/mantinedev/mantine/blob/37ed02841d90d949e612dabf3413c03c16dd1223/packages/@mantine/core/src/core/MantineProvider/default-css-variables.css",
+        "https://github.com/mantinedev/mantine/blob/37ed02841d90d949e612dabf3413c03c16dd1223/packages/@mantine/core/src/core/MantineProvider/global.css",
+        "https://github.com/mantinedev/mantine/blob/37ed02841d90d949e612dabf3413c03c16dd1223/AGENTS.md"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "react-spring-physics",
+      "type": "motion",
+      "name": "react-spring: vật lý spring, preset cấu hình, rafz",
+      "repo": "pmndrs/react-spring",
+      "url": "https://github.com/pmndrs/react-spring",
+      "exemplar_of": "Khuôn chuẩn cho animation spring tách khỏi React: preset tension/friction, bước tích phân 1ms, vòng rAF riêng và công tắc skipAnimation toàn cục.",
+      "why_good": [
+        "constants.ts có các preset đặt tên, mass mặc định 1: default tension 170/friction 26, gentle 120/14, wobbly 180/12, stiff 210/20, slow 280/60, molasses 280/120. Số cụ thể và có tên nên dễ chọn theo cảm giác.",
+        "SpringValue.advance(dt) tích phân từng bước 1ms (numSteps = ceil(dt/1)), nên kết quả ổn định với dt bất kỳ. Ngưỡng dừng dựa trên precision tính theo khoảng cách (nhân 0.001 độ chênh, sàn bằng sai số số học) và restVelocity = precision/10; chú thích dẫn một lỗi cụ thể (#2208) khi sai số dấu phẩy động khiến spring không dừng.",
+        "AnimationConfig.ts hỗ trợ cấu hình theo duration/bounce, clamp, decay với velocity ban đầu (vd. kéo thả). Nhánh duration dùng easing riêng nên tween và spring chung một API.",
+        "rafz/src/index.ts là vòng rAF riêng: hàng đợi update/write/onStart/onFrame/onFinish, raf.cancel xoá hàm khỏi mọi hàng đợi, và kẹp delta khung tối đa 64ms (Math.min(64, ts - prevTs), khung đầu 16.667).",
+        "Reduced motion: shared/src/hooks/useReducedMotion.ts nghe matchMedia, đặt skipAnimation toàn cục và gỡ listener khi unmount. Đây là hook tuỳ chọn, không tự động."
+      ],
+      "learn": [
+        "Tách vòng khung hình khỏi lớp UI: một hàng đợi có thứ tự (đọc/cập nhật/ghi) và kẹp delta lớn.",
+        "Chia spring thành bước nhỏ cố định hoặc tích phân ổn định, và định nghĩa ngưỡng dừng theo khoảng cách + vận tốc, có xử lý sai số số học.",
+        "Cung cấp preset có tên và số cụ thể thay vì để người dùng đoán tension/friction.",
+        "Một công tắc toàn cục skipAnimation cho reduced motion và test; phải gắn nó vào hook nếu muốn tự động."
+      ],
+      "apply": "Đọc constants.ts lấy preset, SpringValue.ts (advance, precision) lấy lõi vật lý, rafz/src/index.ts lấy vòng lặp, rồi useReducedMotion.ts để thấy chỗ cần tự nối. Dùng khi chọn thông số spring hoặc viết bộ tích phân spring riêng.",
+      "avoid": "Reduced motion không tự bật: ứng dụng phải gọi useReducedMotion (hoặc đặt skipAnimation), dễ bị bỏ sót. Thư viện animate giá trị bất kỳ, không tự giới hạn ở transform/opacity nên phải kỷ luật ở lớp dùng. Nhánh mặc định của repo là next. Chưa chạy test (vitest).",
+      "license": "MIT (LICENSE; API: MIT)",
+      "stars": 29397,
+      "stars_date": "2026-12-18",
+      "verified_ref": "40c3ce882117b05f8f597e00026ba385d218bc04",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "packages/core/src/constants.ts",
+        "packages/core/src/SpringValue.ts",
+        "packages/core/src/AnimationConfig.ts",
+        "packages/rafz/src/index.ts",
+        "packages/shared/src/hooks/useReducedMotion.ts",
+        "packages/shared/src/globals.ts"
+      ],
+      "catalog_id": "pmndrs-react-spring",
+      "sources": [
+        "https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/LICENSE",
+        "https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/core/src/constants.ts",
+        "https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/core/src/SpringValue.ts",
+        "https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/core/src/AnimationConfig.ts",
+        "https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/rafz/src/index.ts",
+        "https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/shared/src/hooks/useReducedMotion.ts"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "superpowers-agents-md-contributor-gate",
+      "type": "prompt",
+      "name": "AGENTS.md của Superpowers (cổng đóng góp dành cho agent)",
+      "repo": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/AGENTS.md",
+      "exemplar_of": "AGENTS.md viết cho agent đóng góp: nói thẳng agent phải làm gì trước khi mở PR, và danh sách tường minh những gì không nhận.",
+      "why_good": [
+        "Mở đầu bằng mục 'If You Are an AI Agent' với 6 việc BẮT BUỘC trước khi mở PR (đọc mẫu PR, tìm PR trùng cả đang mở và đã đóng, xác nhận vấn đề có thật, xác nhận thuộc core, khai báo model/harness/plugin, cho người xem toàn bộ diff). Có điều kiện dừng: một việc thất bại thì không mở PR.",
+        "Mục 'What We Will Not Accept' liệt kê 10 loại cụ thể (phụ thuộc bên thứ ba, sửa theo kiểu 'tuân thủ', cấu hình riêng, sửa issue của người khác, PR hàng loạt, sửa suy đoán, kỹ năng chuyên ngành, fork, nội dung bịa, gộp nhiều thay đổi).",
+        "Có bài kiểm chấp nhận cụ thể cho harness mới (gửi đúng một câu và xem skill brainstorming có tự kích hoạt không), liệt kê những gì không tính là tích hợp thật.",
+        "Chỉ ra nhánh đích (dev, không phải main), chỗ chạy eval (evals/, tests/) và tài liệu phát hành (docs/releasing.md)."
+      ],
+      "learn": [
+        "Với repo nhận PR từ agent, viết tiền điều kiện thành danh sách có thể kiểm, kèm lệnh 'dừng và báo người'.",
+        "Danh sách 'không nhận' nên cụ thể để agent tự loại việc trước khi làm.",
+        "Đặt bài kiểm chấp nhận có thể lặp lại (một prompt, một hành vi mong đợi).",
+        "Khai báo môi trường tạo ra đóng góp (model, harness, plugin) để người duyệt cân nhắc."
+      ],
+      "apply": "Đọc AGENTS.md nguyên file (122 dòng) rồi bắt chước phần 'agent phải làm gì trước khi mở PR' và 'không nhận gì' cho repo của bạn. Giữ ít, đúng thực tế của dự án.",
+      "avoid": "Giọng điệu dọa nạt và số '94% bị từ chối' là tự công bố, chưa xác minh; đừng chép. Quy định 'human partner' và quyền 'bị đóng ngay' đặc thù cho dự án này. Một số điều (khai báo plugin cài sẵn) có thể không phù hợp dự án khác.",
+      "license": "MIT (LICENSE ở gốc repo; khớp API)",
+      "stars": 340192,
+      "stars_date": "2026-12-18",
+      "verified_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "skills/test-driven-development/SKILL.md",
+        "skills/verification-before-completion/SKILL.md",
+        "LICENSE"
+      ],
+      "catalog_id": "superpowers",
+      "sources": [
+        "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/AGENTS.md",
+        "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "anthropic-skill-frontend-design",
+      "type": "prompt",
+      "name": "Skill `frontend-design` của Anthropic (chỉ dẫn thiết kế giao diện có chủ đích)",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md",
+      "exemplar_of": "Chỉ dẫn thiết kế (không phải quy trình kỹ thuật) giúp agent tránh giao diện máy móc: một file 71 dòng, có quy trình hai lượt và danh sách dấu hiệu mặc định cần né.",
+      "why_good": [
+        "Quy trình có cổng: lập kế hoạch token (4-6 màu hex, vai trò font, ý tưởng bố cục kèm wireframe ASCII), rồi tự đối chiếu với brief và sửa phần giống mặc định, sau đó mới viết code.",
+        "Liệt kê 5 cụm mẫu mặc định mà AI hay sinh ra (nền kem + serif, nền đen + một màu nhấn, kiểu báo, bộ thẻ SaaS đồng dạng, chrome nhãn viết hoa) để agent tự kiểm. Có luật ưu tiên: brief của người dùng luôn thắng.",
+        "Có sàn chất lượng ngắn gọn: responsive, focus bàn phím, giảm chuyển động, màu hài hòa; kèm mục viết nội dung giao diện (nút nói đúng việc xảy ra, lỗi nêu cách sửa).",
+        "Description tuy ngắn nhưng nêu đúng phạm vi: UI mới hoặc cải tạo UI, hướng thẩm mỹ, kiểu chữ."
+      ],
+      "learn": [
+        "Với việc mang tính sáng tạo, đưa ra danh sách 'mặc định cần né' thay vì danh sách bắt buộc, kèm quy tắc cho phép dùng lại nếu brief yêu cầu.",
+        "Buộc bước kế hoạch ngắn và tự phản biện trước khi viết code.",
+        "Chỉ tiêu 'sự táo bạo' ở một điểm và giữ phần còn lại tiết chế.",
+        "Coi nội dung chữ trong giao diện là một phần thiết kế."
+      ],
+      "apply": "Đọc SKILL.md nguyên file (71 dòng) rồi lấy khung 'kế hoạch token, tự đối chiếu, code, tự phê bình' làm bước đầu cho tác vụ UI. Thay danh sách dấu hiệu mặc định bằng danh sách riêng của thương hiệu hay dự án.",
+      "avoid": "Không có references/ hay script kiểm tự động: các tiêu chí chất lượng chỉ là lời hướng dẫn, không có kiểm đo được. Có nhắc màu cụ thể của thương hiệu Anthropic làm ví dụ về 'dấu hiệu mặc định': không dùng như palette. Trường license chỉ trỏ LICENSE.txt (Apache-2.0).",
+      "license": "Apache-2.0 (skills/frontend-design/LICENSE.txt; repo gốc không có LICENSE)",
+      "stars": 209279,
+      "stars_date": "2026-12-18",
+      "verified_ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "verification_level": "code-read",
+      "files_read": [
+        "skills/frontend-design/SKILL.md",
+        "skills/frontend-design/LICENSE.txt",
+        "skills/pdf/SKILL.md"
+      ],
+      "catalog_id": "anthropics-skills",
+      "sources": [
+        "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md",
+        "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/LICENSE.txt"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "anthropic-skill-pdf",
+      "type": "prompt",
+      "name": "Skill `pdf` của Anthropic (SKILL.md + REFERENCE.md + FORMS.md)",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/SKILL.md",
+      "exemplar_of": "Skill theo miền việc cụ thể: description liệt kê đủ tình huống kích hoạt, thân ngắn cho việc thường gặp, việc phức tạp tách sang file tham chiếu.",
+      "why_good": [
+        "Frontmatter chỉ có name, description, license. Description liệt kê các thao tác cụ thể (gộp, tách, xoay, watermark, điền form, mã hóa, OCR) và kết bằng điều kiện 'nhắc tới file .pdf hoặc muốn tạo PDF'. Đủ để kích hoạt đúng mà không cần thân file.",
+        "SKILL.md dài 314 dòng, dưới ngưỡng 500 dòng mà skill-creator khuyên. Phần sâu nằm ở REFERENCE.md và FORMS.md, được trỏ tới ở đầu và cuối file kèm điều kiện (chỉ đọc FORMS.md khi điền form). Thư mục có scripts/ với các script như fill_fillable_fields.py và extract_form_structure.py, chạy được mà không cần nạp vào ngữ cảnh.",
+        "Có bảng Quick Reference (tác vụ | công cụ | lệnh), và một cảnh báo IMPORTANT cụ thể kèm cách thay thế: không dùng ký tự chỉ số trên/dưới Unicode trong ReportLab vì ra ô đen, dùng thẻ sub/super.",
+        "Kết thúc bằng mục Next Steps ghi rõ 'cần X thì đọc file nào'."
+      ],
+      "learn": [
+        "Viết description kiểu 'dùng skill này bất cứ khi nào người dùng muốn ...' và liệt kê các động từ nghiệp vụ cùng đuôi file làm tín hiệu kích hoạt.",
+        "Giữ thân SKILL.md cho đường đi thường gặp. Tách tình huống hiếm (form, API nâng cao) sang file riêng và nêu điều kiện đọc.",
+        "Đặt script xác định (trích trường form, kiểm bounding box) vào scripts/ để thực thi thay vì viết lại mã trong prompt.",
+        "Ghi các bẫy thực tế (glyph thiếu font) cùng cách thay thế."
+      ],
+      "apply": "Đọc SKILL.md, rồi nhìn thư mục pdf/ (REFERENCE.md, FORMS.md, scripts/) để bắt chước bố cục. Khi viết skill cho một loại file hay công cụ, copy khuôn: description nhiều tình huống, thân ngắn, tham chiếu nạp theo điều kiện, scripts cho phần xác định.",
+      "avoid": "Repo gốc không có LICENSE (API: license null), chỉ có LICENSE.txt trong từng thư mục skill. Tôi đã đọc LICENSE.txt của pdf, docx, pptx, xlsx, mcp-builder, skill-creator, frontend-design: tất cả là Apache-2.0 ở SHA này (grep -L 'Apache License' không trả về file nào). Chỉ khuyên học skill có LICENSE.txt Apache-2.0 và hãy kiểm lại từng skill khi dùng. Không chép code ví dụ dài. Chưa đọc FORMS.md, REFERENCE.md hay scripts/ (không chạy). SKILL.md giả định cài pypdf, pdfplumber, reportlab, poppler, qpdf, tesseract: cần sandbox khi chạy lại.",
+      "license": "Apache-2.0 (skills/pdf/LICENSE.txt; repo gốc không có LICENSE, API trả null)",
+      "stars": 209279,
+      "stars_date": "2026-12-18",
+      "verified_ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "verification_level": "code-read",
+      "files_read": [
+        "skills/pdf/SKILL.md",
+        "skills/pdf/LICENSE.txt",
+        "skills/skill-creator/SKILL.md"
+      ],
+      "catalog_id": "anthropics-skills",
+      "sources": [
+        "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/SKILL.md",
+        "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/LICENSE.txt"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "anthropic-skill-creator",
+      "type": "prompt",
+      "name": "Skill `skill-creator` của Anthropic (hướng dẫn viết và đo skill)",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md",
+      "exemplar_of": "Meta-skill mô tả quy trình tạo skill: lấy ý định, viết, thử bằng prompt mẫu, đo, lặp, rồi tối ưu description.",
+      "why_good": [
+        "Giải thích rõ cơ chế nạp 3 tầng: metadata luôn có trong ngữ cảnh (khoảng 100 từ), thân SKILL.md khi kích hoạt (dưới 500 dòng), tài nguyên đi kèm nạp khi cần. Cho sơ đồ thư mục skill (SKILL.md, scripts/, references/, assets/).",
+        "Đặt toàn bộ thông tin 'khi nào dùng' vào description và khuyên viết hơi 'pushy' để chống undertrigger, kèm ví dụ trước/sau.",
+        "Quy trình có vòng đo: soạn prompt thử, chạy có và không có skill, xem kết quả bằng eval-viewer/generate_review.py, rồi viết lại. Thư mục có agents/, assets/, eval-viewer/, references/schemas.md và scripts/, tức quy trình được hậu thuẫn bằng công cụ.",
+        "Có mục 'Principle of Lack of Surprise' chặn skill độc hại hoặc gây hiểu nhầm."
+      ],
+      "learn": [
+        "Tách ý định (ai/khi nào/đầu ra) trước khi viết. Skill có đầu ra kiểm chứng được thì kèm test prompt.",
+        "Với skill nhiều biến thể, tổ chức theo biến thể: SKILL.md chỉ chứa luồng và cách chọn, mỗi biến thể một file trong references/ (aws.md, gcp.md...).",
+        "File tham chiếu trên 300 dòng thì thêm mục lục.",
+        "Tối ưu description bằng đo, không bằng cảm tính."
+      ],
+      "apply": "Đọc phần 'Skill Writing Guide' và 'Progressive Disclosure' trước (khoảng dòng 62 đến 120). Dùng nó làm checklist khi tự viết SKILL.md; chỉ chạy phần eval khi có sandbox.",
+      "avoid": "Chỉ đọc 120 trên 485 dòng của SKILL.md; phần eval, benchmark và tối ưu description chưa đọc, và script (generate_review.py...) không được chạy. Giọng văn hơi thân mật và gắn với hệ sinh thái Claude Code. Các 'tuyên bố' về hiệu quả chưa tự đo. Không chép nguyên văn.",
+      "license": "Apache-2.0 (skills/skill-creator/LICENSE.txt; repo gốc không có LICENSE)",
+      "stars": 209279,
+      "stars_date": "2026-12-18",
+      "verified_ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "verification_level": "code-read",
+      "files_read": [
+        "skills/skill-creator/SKILL.md",
+        "skills/skill-creator/LICENSE.txt",
+        "template/SKILL.md"
+      ],
+      "catalog_id": "anthropics-skills",
+      "sources": [
+        "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md",
+        "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/LICENSE.txt"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "shadcn-ui-agent-skill-ui-rules",
+      "type": "ui",
+      "name": "shadcn/ui: skill luật UI cho agent (Incorrect/Correct)",
+      "repo": "shadcn-ui/ui",
+      "url": "https://github.com/shadcn-ui/ui/tree/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/skills/shadcn",
+      "exemplar_of": "Cách viết luật dựng UI cho AI agent: nguyên tắc ngắn, luật cứng có cặp ví dụ sai/đúng, tách theo chủ đề.",
+      "why_good": [
+        "skills/shadcn/SKILL.md: có phần Principles (4 ý: dùng component sẵn, ghép thay vì viết lại, biến thể dựng sẵn trước, màu ngữ nghĩa) và Critical Rules chia theo Styling, Forms, Component Structure, mỗi nhóm trỏ tới file chi tiết.",
+        "skills/shadcn/rules/styling.md: luật đủ cụ thể kiểm được (không space-x/y, dùng size-* khi rộng bằng cao, không dark: ghi đè màu thủ công, không z-index tay cho lớp phủ), mỗi luật có khối Incorrect/Correct.",
+        "SKILL.md nêu luật a11y trong cấu trúc: Dialog/Sheet/Drawer bắt buộc có Title, Avatar bắt buộc có Fallback, validate dùng data-invalid cùng aria-invalid; skills/shadcn/design-system.md có quy trình 7 bước từ DESIGN.md sang token rồi biến thể."
+      ],
+      "learn": [
+        "Viết luật cho agent dạng mệnh lệnh ngắn kèm cặp sai/đúng và tách file theo chủ đề (styling, forms, composition, icons).",
+        "Cấm giá trị thô ở tầng giao diện: chỉ dùng token ngữ nghĩa, kể cả màu trạng thái.",
+        "Ghi luật a11y thành điều kiện cấu trúc (bắt buộc Title, Fallback, aria-invalid) thay vì lời khuyên.",
+        "Quy trình từ DESIGN.md: ánh xạ token trước, ánh xạ công thức component sang biến thể sau, rồi dựng trang kiểm."
+      ],
+      "apply": "Khi viết AGENTS.md hay skill UI cho dự án, chép bố cục SKILL.md (Principles, Critical Rules, trỏ file rules/*.md) và dạng Incorrect/Correct. Thay tên component bằng thư viện của dự án.",
+      "avoid": "Skill gắn với CLI `npx shadcn@latest` và allowed-tools Bash; không chép nguyên văn. Luật chỉ đúng với Tailwind + shadcn. Chưa chạy thử skill.",
+      "license": "MIT (LICENSE.md, Copyright (c) 2023 shadcn)",
+      "stars": 130947,
+      "stars_date": "2026-12-18",
+      "verified_ref": "b19754fa65a9b47d361d1c4c3d4167505fdaf41c",
+      "verification_level": "code-read",
+      "files_read": [
+        "skills/shadcn/SKILL.md",
+        "skills/shadcn/rules/styling.md",
+        "skills/shadcn/design-system.md"
+      ],
+      "catalog_id": "shadcn-ui",
+      "sources": [
+        "https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/skills/shadcn/SKILL.md",
+        "https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/skills/shadcn/rules/styling.md",
+        "https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/skills/shadcn/design-system.md"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "animate-css-keyframe-catalog",
+      "type": "motion",
+      "name": "Animate.css: thư viện keyframe CSS thuần và biến thời lượng",
+      "repo": "animate-css/animate.css",
+      "url": "https://github.com/animate-css/animate.css",
+      "exemplar_of": "Khuôn chuẩn cho bộ animation CSS thuần: biến tuỳ biến thời lượng/độ trễ/lặp, keyframe dựa trên transform/opacity, tắt chuyển động khi reduced motion.",
+      "why_good": [
+        "source/_vars.css khai báo --animate-duration: 1s, --animate-delay: 1s, --animate-repeat: 1; _base.css dựng các lớp faster/fast/slow/slower bằng calc trên biến (chia 2, nhân 0.8, 2, 3), delay-1s tới 5s và repeat-1/2/3.",
+        "Keyframe dùng transform và opacity: fadeInUp.css đi từ opacity 0, translate3d(0, 100%, 0) về opacity 1, translate3d(0, 0, 0); bounce.css đặt timing-function riêng cho từng đoạn bằng cubic-bezier (ví dụ 0.215, 0.61, 0.355, 1 và 0.755, 0.05, 0.855, 0.06) và dùng translate3d + scaleY.",
+        "_base.css có @media print, (prefers-reduced-motion: reduce) ép animation-duration/transition-duration về 1ms và lặp 1 lần (!important), và ẩn các lớp có 'Out' để không nhấp nháy lại.",
+        "Cấu trúc thư mục source/ chia theo nhóm (attention_seekers, fading_entrances, sliding_exits, ...) mỗi hiệu ứng một file nhỏ, được build bằng PostCSS thành animate.css/animate.min.css/animate.compat.css."
+      ],
+      "learn": [
+        "Dùng biến CSS làm đòn bẩy duy nhất cho thời lượng/độ trễ/lặp để người dùng chỉnh bằng một dòng.",
+        "Khoá reduced-motion ở một chỗ chung (lớp nền) bằng thời lượng gần 0 thay vì sửa từng keyframe.",
+        "Giữ keyframe chỉ ở transform/opacity và dùng translate3d để tránh reflow.",
+        "Mỗi hiệu ứng một file nhỏ cùng quy ước tên để dễ thêm, dễ build."
+      ],
+      "apply": "Đọc source/_vars.css, source/_base.css rồi một vài file trong fading_entrances/ và attention_seekers/ để học cách tổ chức biến và khoá reduced motion. Dùng làm khuôn khi tự xây bộ lớp tiện ích CSS animation cho dự án.",
+      "avoid": "License là Hippocratic License 2.1 (SPDX Hippocratic-2.1, không phải OSI, có điều kiện nhân quyền): chỉ rút ra quy tắc và viết lại bằng lời/mã riêng, không chép nguyên file keyframe vào sản phẩm khi chưa rà điều kiện. Commit cuối 2024-07-29 (lâu, không bị archive). Thời lượng 1s mặc định khá dài cho UI hiện đại. Chưa kiểm build/CI.",
+      "license": "Hippocratic-2.1 (LICENSE và package.json; không phải OSI, license đạo đức có điều kiện nhân quyền; API ghi NOASSERTION)",
+      "stars": 83140,
+      "stars_date": "2026-12-18",
+      "verified_ref": "3f8ab233dbbd9d2fe577528d2296382954be3d1a",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "package.json",
+        "source/_vars.css",
+        "source/_base.css",
+        "source/attention_seekers/bounce.css",
+        "source/fading_entrances/fadeInUp.css"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/animate-css/animate.css/blob/3f8ab233dbbd9d2fe577528d2296382954be3d1a/LICENSE",
+        "https://github.com/animate-css/animate.css/blob/3f8ab233dbbd9d2fe577528d2296382954be3d1a/source/_vars.css",
+        "https://github.com/animate-css/animate.css/blob/3f8ab233dbbd9d2fe577528d2296382954be3d1a/source/_base.css",
+        "https://github.com/animate-css/animate.css/blob/3f8ab233dbbd9d2fe577528d2296382954be3d1a/source/attention_seekers/bounce.css",
+        "https://github.com/animate-css/animate.css/blob/3f8ab233dbbd9d2fe577528d2296382954be3d1a/source/fading_entrances/fadeInUp.css"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 9
+    },
+    {
+      "id": "remotion-video-composition",
+      "type": "motion",
+      "name": "Remotion: video lập trình bằng React (composition theo khung hình)",
+      "repo": "remotion-dev/remotion",
+      "url": "https://github.com/remotion-dev/remotion",
+      "exemplar_of": "Khuôn chuẩn cho animation xác định theo số khung hình (frame-driven): mọi giá trị là hàm thuần của frame, composition/sequence tạo cấu trúc thời gian.",
+      "why_good": [
+        "spring/index.ts là hàm thuần nhận frame, fps, config, from, to, delay, reverse, durationInFrames và trả về số, không có state hay requestAnimationFrame. Nhờ vậy render lại cùng frame luôn cho cùng kết quả, đúng yêu cầu của render video. Có validateFrame/validateFps ở đầu hàm.",
+        "spring-utils.ts đặt mặc định damping 10, mass 1, stiffness 100 (giống spring thuần của Motion) và từ chối damping <= 0 với lý do rõ (spring sẽ không bao giờ dừng, gây vòng lặp vô hạn). measureSpring tính thời lượng tự nhiên để co giãn về durationInFrames.",
+        "Composition.tsx khai báo cấu trúc video bằng prop: durationInFrames, fps, width, height, hoặc calculateMetadata nhận abortSignal (huỷ được) cho metadata bất đồng bộ. Có zod schema cho props và lazyComponent.",
+        "Sequence.tsx dịch thời gian cục bộ bằng from/durationInFrames, hỗ trợ premountFor/postmountFor, kiểm lỗi bằng thông báo rõ (durationInFrames phải dương, loop cần độ dài hữu hạn). delay-render.ts có delayRender/continueRender kèm timeout để chặn render khi dữ liệu chưa sẵn sàng."
+      ],
+      "learn": [
+        "Với animation cần tái lập (video, ảnh tĩnh, test snapshot), viết giá trị là hàm thuần của frame, không dùng state/timer; interpolate với extrapolate rõ ràng, spring tính từ frame.",
+        "Bọc thời gian trong cấu trúc Composition (fps, độ dài, kích thước) và Sequence (offset) thay vì rải delay thủ công.",
+        "Có cơ chế chờ tài nguyên (delayRender/continueRender) với timeout để khung hình không bị chụp khi font/ảnh/dữ liệu chưa tải.",
+        "Kiểm đầu vào ở biên (frame, fps, damping > 0) và báo lỗi bằng thông điệp chỉ ra cách sửa."
+      ],
+      "apply": "Đọc Composition.tsx để lấy khuôn khai báo, spring/index.ts và spring-utils.ts để lấy cách viết spring thuần theo frame, Sequence.tsx để lấy mô hình offset thời gian. Dùng cho dự án sinh video/ảnh động xác định hoặc khi cần test animation bằng snapshot theo frame.",
+      "avoid": "License riêng của Remotion, không phải OSI: miễn phí cho cá nhân, công ty vì lợi nhuận tới 3 nhân viên, tổ chức phi lợi nhuận và người đang đánh giá; công ty lớn hơn cần Company License trả phí. Không được sao chép/sửa mã để bán, cho thuê hay cấp lại phái sinh của Remotion. Chỉ học khuôn, đừng chép mã vào sản phẩm có điều kiện. Không có xử lý prefers-reduced-motion vì đầu ra là video, không áp dụng cho UI trực tiếp. Chưa đọc LICENSE ở các gói con (packages/*) nên có thể có điều khoản riêng.",
+      "license": "Remotion License riêng (LICENSE.md; không phải SPDX/OSI; API ghi NOASSERTION): Free License cho cá nhân, công ty vì lợi nhuận tới 3 nhân viên, phi lợi nhuận, người đang đánh giá; công ty còn lại cần Company License trả phí; cấm sao chép/sửa mã để bán hoặc cấp lại bản phái sinh",
+      "stars": 80190,
+      "stars_date": "2026-12-18",
+      "verified_ref": "cfb9e0643223e9bdd38e45196824fa9d744f92ac",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE.md",
+        "packages/core/src/spring/index.ts",
+        "packages/core/src/spring/spring-utils.ts",
+        "packages/core/src/Composition.tsx",
+        "packages/core/src/Sequence.tsx",
+        "packages/core/src/delay-render.ts",
+        "packages/core/src/interpolate.ts"
+      ],
+      "catalog_id": "remotion",
+      "sources": [
+        "https://github.com/remotion-dev/remotion/blob/cfb9e0643223e9bdd38e45196824fa9d744f92ac/LICENSE.md",
+        "https://github.com/remotion-dev/remotion/blob/cfb9e0643223e9bdd38e45196824fa9d744f92ac/packages/core/src/spring/index.ts",
+        "https://github.com/remotion-dev/remotion/blob/cfb9e0643223e9bdd38e45196824fa9d744f92ac/packages/core/src/spring/spring-utils.ts",
+        "https://github.com/remotion-dev/remotion/blob/cfb9e0643223e9bdd38e45196824fa9d744f92ac/packages/core/src/Composition.tsx",
+        "https://github.com/remotion-dev/remotion/blob/cfb9e0643223e9bdd38e45196824fa9d744f92ac/packages/core/src/Sequence.tsx",
+        "https://github.com/remotion-dev/remotion/blob/cfb9e0643223e9bdd38e45196824fa9d744f92ac/packages/core/src/delay-render.ts"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 9
+    },
+    {
+      "id": "claude-cookbooks-claude-md",
+      "type": "prompt",
+      "name": "CLAUDE.md của anthropics/claude-cookbooks",
+      "repo": "anthropics/claude-cookbooks",
+      "url": "https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/CLAUDE.md",
+      "exemplar_of": "CLAUDE.md 113 dòng cho repo notebook Python: khởi động, lệnh phát triển, style, Git, luật cứng đánh số, slash command và cấu trúc thư mục.",
+      "why_good": [
+        "Bắt đầu bằng khối 'Quick Start' với lệnh thật (uv sync, pre-commit install, sao chép .env.example) và bảng lệnh make (format, lint, check, fix, test) khớp với Makefile trong repo.",
+        "Mục 'Key Rules' đánh số 5 luật cứng cụ thể: không commit .env, thêm phụ thuộc bằng `uv add` chứ không sửa tay pyproject.toml, dùng bí danh mô hình không gắn ngày, giữ output notebook có chủ đích, chạy make check trước commit.",
+        "Liệt kê slash command (/notebook-review, /model-check, /link-review) khớp thư mục .claude/commands/ (7 file) và có .claude/agents/code-reviewer.md, .claude/skills/cookbook-audit.",
+        "Có quy trình thêm một cookbook: tạo notebook, thêm mục vào registry.yaml, thêm tác giả vào authors.yaml, chạy kiểm chất lượng."
+      ],
+      "learn": [
+        "Đặt khối lệnh bắt đầu và lệnh kiểm ở đầu file, ưu tiên bảng make/uv hơn mô tả dài.",
+        "Biến quy ước dễ sai (bí danh mô hình, cách thêm phụ thuộc) thành luật đánh số kèm ví dụ đúng/sai.",
+        "Liệt kê slash command và subagent của dự án để agent biết công cụ sẵn có.",
+        "Kèm bước 'thêm một mục mới' dạng danh sách đánh số."
+      ],
+      "apply": "Đọc CLAUDE.md cùng Makefile và thư mục .claude/ để thấy cách luật khớp với hạ tầng. Với dự án Python dùng uv và ruff, viết CLAUDE.md theo khuôn: lệnh, style, Git, luật cứng, slash command, cấu trúc.",
+      "avoid": "Bảng ID mô hình và Bedrock trong file có thể lỗi thời rất nhanh và chưa tự kiểm với tài liệu chính thức; đừng sao chép giá trị. Chưa đọc Makefile, registry.yaml và nội dung .claude/commands/. Không chạy make hay hooks. Thư mục repo có tên fable_5_fallback_billing: chưa xem. Dùng file này làm khuôn cấu trúc, không làm nguồn ID mô hình.",
+      "license": "MIT (LICENSE ở gốc repo, 'Copyright (c) 2023 Anthropic'; khớp API)",
+      "stars": 56458,
+      "stars_date": "2026-12-18",
+      "verified_ref": "6456e20168a6041444f863c702f8b742497b27a1",
+      "verification_level": "code-read",
+      "files_read": [
+        "CLAUDE.md",
+        "LICENSE"
+      ],
+      "catalog_id": "claude-cookbooks",
+      "sources": [
+        "https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/CLAUDE.md",
+        "https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/LICENSE"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "daisyui-semantic-themes-button",
+      "type": "ui",
+      "name": "daisyUI 5: theme bằng biến màu ngữ nghĩa OKLCH + skill cho agent",
+      "repo": "saadeghi/daisyui",
+      "url": "https://github.com/saadeghi/daisyui/tree/6b542047b900ec4c5a864c8397afc7486883b8be",
+      "exemplar_of": "Thư viện class-name trên Tailwind: một theme là một khối biến CSS, nhiều theme đổi được bằng thuộc tính, kèm skill hướng dẫn agent dùng class.",
+      "why_good": [
+        "packages/daisyui/src/themes/light.css và dark.css: mỗi theme gồm base-100/200/300 + base-content, primary/secondary/accent/neutral/info/success/warning/error, mỗi màu có cặp -content, giá trị OKLCH; thêm --radius-selector/field/box, --size-*, --border, --depth, --noise.",
+        "packages/daisyui/src/components/button.css: nút nhận --btn-color qua modifier, tính viền bằng color-mix theo --depth, bóng nhiều lớp, transition 0.2s với cubic-bezier; có :focus-visible và khối disabled gộp .btn-disabled, :disabled, [disabled], [aria-disabled=true]; bọc trong @layer daisyui.",
+        "skills/daisyui/SKILL.md: bảng 'Tác vụ, Hướng dẫn' ép đọc usage, colors, component guide trước khi viết class; skills/ có thư mục con theo components, colors, config, install."
+      ],
+      "learn": [
+        "Theme = tập biến ngữ nghĩa có cặp -content; đổi theme chỉ đổi giá trị.",
+        "Dùng vài núm toàn cục (--depth, --noise, --radius-*, --border) để biến đổi phong cách mà không viết lại component.",
+        "Đặt CSS thư viện vào @layer để dễ ghi đè bằng tiện ích Tailwind.",
+        "Skill dạng chỉ mục: bảng việc cần làm trỏ tới hướng dẫn con và danh sách component."
+      ],
+      "apply": "Đọc light.css và dark.css rồi button.css; chép cách đặt tên cặp màu và các núm toàn cục. Với agent, dùng cấu trúc SKILL.md (chỉ mục + guide con) cho bộ hướng dẫn UI của dự án.",
+      "avoid": "MIT (Copyright Pouya Saadeghi). Class-name kiểu 'btn-primary' dựa vào Tailwind 4; không phù hợp stack không có Tailwind. Chưa đo tương phản của từng theme (có 30+ theme, một số màu nhạt khả nghi); chưa đọc phần focus của nút đến hết. Skill tự ghi 'phải dùng mọi lúc' là tuyên bố của tác giả.",
+      "license": "MIT (LICENSE, Copyright (c) 2020 Pouya Saadeghi)",
+      "stars": 43219,
+      "stars_date": "2026-12-18",
+      "verified_ref": "6b542047b900ec4c5a864c8397afc7486883b8be",
+      "verification_level": "code-read",
+      "files_read": [
+        "packages/daisyui/src/themes/light.css",
+        "packages/daisyui/src/themes/dark.css",
+        "packages/daisyui/src/components/button.css",
+        "skills/daisyui/SKILL.md",
+        "LICENSE"
+      ],
+      "catalog_id": "daisyui",
+      "sources": [
+        "https://github.com/saadeghi/daisyui/blob/6b542047b900ec4c5a864c8397afc7486883b8be/packages/daisyui/src/themes/light.css",
+        "https://github.com/saadeghi/daisyui/blob/6b542047b900ec4c5a864c8397afc7486883b8be/packages/daisyui/src/themes/dark.css",
+        "https://github.com/saadeghi/daisyui/blob/6b542047b900ec4c5a864c8397afc7486883b8be/packages/daisyui/src/components/button.css",
+        "https://github.com/saadeghi/daisyui/blob/6b542047b900ec4c5a864c8397afc7486883b8be/skills/daisyui/SKILL.md"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "awesome-copilot-agents-md",
+      "type": "prompt",
+      "name": "AGENTS.md của github/awesome-copilot (hợp đồng đóng góp theo loại tài sản)",
+      "repo": "github/awesome-copilot",
+      "url": "https://github.com/github/awesome-copilot/blob/b90a917abab5938d6769ccc57ac4d4ef5dfc1172/AGENTS.md",
+      "exemplar_of": "AGENTS.md cho repo kho cộng đồng: cấu trúc thư mục, lệnh cài/build/validate, và yêu cầu metadata từng loại tài sản (agent, instruction, skill, hook, workflow, plugin).",
+      "why_good": [
+        "Sơ đồ cây thư mục chú thích từng thư mục (agents/, instructions/, skills/, hooks/, workflows/, plugins/...) và khối 'Setup Commands' có lệnh thật (npm ci, npm run build, skill:validate, plugin:validate).",
+        "Mỗi loại tài sản có các điều kiện metadata kiểm được (skill: name khớp tên thư mục, tối đa 64 ký tự, description 10-1024 ký tự, file đi kèm dưới 5MB), và cuối file có checklist tương ứng cho từng loại để rà trước khi commit.",
+        "Tham chiếu validator chung làm nguồn sự thật duy nhất cho dữ liệu plugin ngoài, thay vì nhân bản luật.",
+        "Repo có 477 thư mục skill, 225 file agents, 196 file instructions trong cây: khuôn này đã được dùng ở quy mô lớn."
+      ],
+      "learn": [
+        "Với repo kho (nhiều tài sản cùng loại), khai báo metadata bắt buộc từng loại và checklist trước khi commit.",
+        "Chỉ lệnh validate/build thật, kèm quy ước đặt tên (chữ thường, gạch nối).",
+        "Dẫn tới validator là nguồn sự thật thay vì mô tả lại luật."
+      ],
+      "apply": "Đọc AGENTS.md để lấy khung 'tổng quan, cấu trúc, lệnh, quy tắc theo loại, checklist'. Khi dự án có nhiều tài sản chuẩn hóa (skill, template), viết bảng ràng buộc metadata và một lệnh validate.",
+      "avoid": "File dài (352 dòng); tôi chưa đọc dòng 130-200 (phần quy trình plugin ngoài). Có đoạn hướng dẫn CRLF/LF quá dài và nhiều chi tiết quy trình nội bộ (nhãn issue, lệnh /approve), không nên sao chép. Chuẩn skill dựa vào agentskills.io và schema agent-plugins.org: chưa kiểm các URL đó. Chưa chạy validate. Tài sản cộng đồng trong repo có tác giả khác; license MIT ở gốc, chưa kiểm từng skill.",
+      "license": "MIT (LICENSE ở gốc repo, 'Copyright GitHub, Inc.'; khớp API)",
+      "stars": 42248,
+      "stars_date": "2026-12-18",
+      "verified_ref": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "LICENSE"
+      ],
+      "catalog_id": "awesome-github-copilot",
+      "sources": [
+        "https://github.com/github/awesome-copilot/blob/b90a917abab5938d6769ccc57ac4d4ef5dfc1172/AGENTS.md",
+        "https://github.com/github/awesome-copilot/blob/b90a917abab5938d6769ccc57ac4d4ef5dfc1172/LICENSE"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "create-t3-app",
+      "type": "code",
+      "name": "t3-oss/create-t3-app",
+      "repo": "t3-oss/create-t3-app",
+      "url": "https://github.com/t3-oss/create-t3-app",
+      "exemplar_of": "Khuôn CLI scaffold theo từng 'installer' có thể ghép, dựng ứng dụng Next.js typesafe với biến môi trường được kiểm bằng schema.",
+      "why_good": [
+        "cli/src/installers/index.ts liệt kê availablePackages bằng 'as const' và suy ra kiểu; mỗi tuỳ chọn (prisma, drizzle, trpc, tailwind, eslint, biome...) là một installer riêng, thêm tuỳ chọn không đụng phần khác.",
+        "cli/template/base/src/env.js dùng createEnv với zod: tách server/client, emptyStringAsUndefined, cho phép bỏ qua kiểm khi build Docker.",
+        "cli/template/base/tsconfig.json bật strict, noUncheckedIndexedAccess, verbatimModuleSyntax, alias ~/*.",
+        ".github/workflows/ci.yml chạy lint, prettier, kiểm changeset cho thay đổi trong cli/, dùng turbo; có e2e.yml và .changeset cho phát hành."
+      ],
+      "learn": [
+        "Chia tính năng tuỳ chọn của generator thành installer riêng với danh sách 'as const'.",
+        "Validate biến môi trường bằng schema ngay lúc khởi động và build.",
+        "Bật noUncheckedIndexedAccess trong template TS mới.",
+        "Bắt buộc changeset cho thay đổi gói phát hành."
+      ],
+      "apply": "Đọc cli/src/installers/index.ts, template/base/src/env.js và tsconfig.json trước. Dùng khi tự viết CLI scaffold hoặc template có nhiều lựa chọn ghép; bắt chước cách tách installer và env schema.",
+      "avoid": "Lần push cuối 2025-12-13, cách 12 tháng so với 2026-12-18, nên phiên bản phụ thuộc trong template có thể cũ (chưa kiểm dependencyVersionMap.ts). Chạy trên pnpm 10.8.0, Node >=20 (package.json). Logo/tên T3 là nhãn của cộng đồng, không dùng lại. Chưa đọc test của cli.",
+      "license": "MIT",
+      "stars": 29267,
+      "stars_date": "2026-12-18",
+      "verified_ref": "4709861f7e67a15564c0460c13e7b4b6cfcae40d",
+      "verification_level": "code-read",
+      "files_read": [
+        "cli/src/installers/index.ts",
+        "cli/template/base/src/env.js",
+        "cli/template/base/tsconfig.json",
+        ".github/workflows/ci.yml",
+        "package.json",
+        "cli/package.json",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/t3-oss/create-t3-app/blob/4709861f7e67a15564c0460c13e7b4b6cfcae40d/cli/src/installers/index.ts",
+        "https://github.com/t3-oss/create-t3-app/blob/4709861f7e67a15564c0460c13e7b4b6cfcae40d/cli/template/base/src/env.js",
+        "https://github.com/t3-oss/create-t3-app/blob/4709861f7e67a15564c0460c13e7b4b6cfcae40d/cli/template/base/tsconfig.json",
+        "https://github.com/t3-oss/create-t3-app/blob/4709861f7e67a15564c0460c13e7b4b6cfcae40d/.github/workflows/ci.yml"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "agents-md-nextjs-dev-server-guide",
+      "type": "prompt",
+      "name": "AGENTS.md của chính repo agents.md (hướng dẫn dev server Next.js)",
+      "repo": "agentsmd/agents.md",
+      "url": "https://github.com/agentsmd/agents.md/blob/d001185d792eb6402a58e4cbef1c228b309ec25d/AGENTS.md",
+      "exemplar_of": "Một AGENTS.md ngắn (43 dòng) nêu lệnh nên dùng, lệnh cấm trong phiên agent và lý do kỹ thuật, kèm bảng lệnh tóm tắt.",
+      "why_good": [
+        "AGENTS.md có 4 mục đánh số: dùng dev server, đồng bộ phụ thuộc, quy ước code, bảng lệnh. Mỗi quy tắc đi kèm lý do cụ thể (build production làm đổi thư mục .next và hỏng HMR).",
+        "Điều cấm được ghi rõ ở hai nơi: mục 1 và dòng `npm run build` trong bảng lệnh được gắn nhãn không chạy trong phiên agent. Agent khó bỏ sót.",
+        "Bảng cuối map lệnh sang mục đích. Các lệnh dev/lint/build khớp scripts trong package.json (đã đối chiếu), nên agent chạy được ngay.",
+        "Mặt trái: bảng liệt kê `npm run test` kèm ghi chú 'nếu có', nhưng package.json chỉ có dev/build/lint (không có script test). Mẫu này đúng ở chỗ dùng điều kiện, nhưng nên bỏ hàng không tồn tại."
+      ],
+      "learn": [
+        "Nêu lệnh cấm kèm hậu quả cụ thể (cái gì hỏng) thay vì chỉ ghi 'đừng làm'.",
+        "Kết bằng bảng lệnh | mục đích, và chỉ liệt kê script có thật trong manifest.",
+        "Mỗi mục là một quy tắc nhỏ có thứ tự (khi thêm phụ thuộc: cập nhật lockfile rồi khởi động lại server).",
+        "Thêm một câu 'khi nghi ngờ thì làm gì' (ở đây: restart dev server, không build) làm mặc định an toàn."
+      ],
+      "apply": "Đọc AGENTS.md rồi package.json để thấy cách đối chiếu lệnh với manifest. Với dự án web, viết AGENTS.md theo khung: lệnh nên dùng, lệnh cấm trong phiên tương tác kèm lý do, quy ước ngôn ngữ, bảng lệnh. Chỉ giữ lệnh có thật.",
+      "avoid": "Chỉ cho một stack Next.js. README còn có logo và trang web (public/og.png), là tài sản thương hiệu của dự án, không sao chép. Bỏ dòng `npm run test` vì không có script tương ứng. Không có phần PR hay bảo mật, nên chỉ làm mẫu cho phần dev loop. Không file nào trong repo chứa lệnh nhắm vào agent đọc.",
+      "license": "MIT (LICENSE ở gốc repo; khớp API)",
+      "stars": 26104,
+      "stars_date": "2026-12-18",
+      "verified_ref": "d001185d792eb6402a58e4cbef1c228b309ec25d",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "README.md",
+        "package.json"
+      ],
+      "catalog_id": "agents-md",
+      "sources": [
+        "https://github.com/agentsmd/agents.md/blob/d001185d792eb6402a58e4cbef1c228b309ec25d/AGENTS.md",
+        "https://github.com/agentsmd/agents.md/blob/d001185d792eb6402a58e4cbef1c228b309ec25d/README.md",
+        "https://github.com/agentsmd/agents.md/blob/d001185d792eb6402a58e4cbef1c228b309ec25d/package.json"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "lenis-smooth-scroll",
+      "type": "motion",
+      "name": "Lenis: cuộn mượt (lerp/easing, reduced motion, dọn dẹp)",
+      "repo": "darkroomengineering/lenis",
+      "url": "https://github.com/darkroomengineering/lenis",
+      "exemplar_of": "Khuôn chuẩn cho animation giá trị số dựa trên lerp độc lập tốc độ khung hình, có chế độ dự phòng cho reduced motion và huỷ sạch.",
+      "why_good": [
+        "animate.ts có hai chế độ trong cùng một lớp: tween theo duration và easing, hoặc lerp qua damp(value, to, lerp*60, deltaTime) có dt nên không phụ thuộc tần số quét. Lerp mặc định 0.1 (lenis.ts). Mỗi chế độ có điều kiện hoàn tất rõ ràng.",
+        "Lerp tiệm cận không bao giờ chạm đích nên animate.ts dùng EPSILON = 0.05 (nhỏ hơn một pixel thiết bị) để chốt về đúng đích. Chú thích kể lại lý do (lỗi wheel delta nhỏ hơn nửa pixel bị trình duyệt làm tròn mất).",
+        "Easing mặc định trong lenis.ts là hàm mũ min(1, 1.001 - 2^(-10t)). Chuyển sang chế độ thời gian khi cung cấp duration hoặc easing (duration mặc định 1 giây nếu chỉ có easing).",
+        "lenis.ts: respectReducedMotion mặc định true. Khi bật, scrollTo lập trình nhảy ngay (immediate), còn cuộn do người dùng thì lerp = 1 (theo sát 1:1, bỏ easing). Có lớp phân biệt hai trường hợp.",
+        "destroy() gỡ từng listener (scroll, scrollend, pointerdown, click), xoá timeout, huỷ instance lồng và các thành phần con (virtualScroll, dimensions)."
+      ],
+      "learn": [
+        "Dùng damp có dt (lerp độc lập khung hình) thay vì nhân hệ số cố định mỗi khung.",
+        "Luôn có ngưỡng chốt đích (epsilon nhỏ hơn đơn vị hiển thị nhỏ nhất) cho animation tiệm cận, để trạng thái isScrolling/onComplete không treo.",
+        "Reduced motion: phân biệt chuyển động do mã (nhảy thẳng) với chuyển động do người dùng điều khiển (bám 1:1, không làm mượt), thay vì tắt hết.",
+        "Mọi listener, timer và instance con đều phải có đường gỡ trong destroy()."
+      ],
+      "apply": "Đọc animate.ts (khoảng 100 dòng) và maths.ts để lấy mẫu lerp/tween có hoàn tất, rồi đoạn đầu scrollTo và destroy() trong lenis.ts để lấy cách xử lý reduced motion và dọn dẹp. Dùng khi tự viết vòng animation giá trị số hoặc kiểm một thư viện cuộn.",
+      "avoid": "Lenis đổi vị trí cuộn thật (scrollTop), không phải transform/opacity, nên quy tắc 'chỉ animate compositor' không áp dụng; cuộn tuỳ biến vẫn có rủi ro hỗ trợ tiếp cận và cuộn lồng nhau. Chưa chạy test hay playground. Chưa đọc các gói react/vue/snap.",
+      "license": "MIT (LICENSE; API: MIT)",
+      "stars": 17885,
+      "stars_date": "2026-12-18",
+      "verified_ref": "8ad191a7ac511db8a93efc1864d03fcd88daafe3",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "packages/core/src/animate.ts",
+        "packages/core/src/lenis.ts",
+        "packages/core/src/maths.ts"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/darkroomengineering/lenis/blob/8ad191a7ac511db8a93efc1864d03fcd88daafe3/LICENSE",
+        "https://github.com/darkroomengineering/lenis/blob/8ad191a7ac511db8a93efc1864d03fcd88daafe3/packages/core/src/animate.ts",
+        "https://github.com/darkroomengineering/lenis/blob/8ad191a7ac511db8a93efc1864d03fcd88daafe3/packages/core/src/lenis.ts",
+        "https://github.com/darkroomengineering/lenis/blob/8ad191a7ac511db8a93efc1864d03fcd88daafe3/packages/core/src/maths.ts"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "auto-animate-flip",
+      "type": "motion",
+      "name": "AutoAnimate (FormKit): chuyển động tự động theo kiểu FLIP bằng WAAPI",
+      "repo": "formkit/auto-animate",
+      "url": "https://github.com/formkit/auto-animate",
+      "exemplar_of": "Khuôn chuẩn cho animation không cấu hình: quan sát thay đổi DOM, tính vị trí cũ/mới rồi chạy FLIP bằng Web Animations API, kèm huỷ/dọn dẹp đầy đủ.",
+      "why_good": [
+        "src/index.ts dùng MutationObserver, ResizeObserver, IntersectionObserver và các WeakMap (coords, animations, siblings...) để theo dõi phần tử mà không rò bộ nhớ khi phần tử bị gỡ. Mặc định duration 250ms, easing ease-in-out (getOptions).",
+        "Di chuyển dùng FLIP: keyframe từ translate(deltaLeft, deltaTop) về translate(0, 0) qua el.animate(). Thêm phần tử dùng scale(.98) + opacity 0 → 1 và xoá dùng scale(.98) + opacity 1 → 0, duration tuỳ chọn (thêm là x1.5 với ease-in). Phần lớn chuyển động đi qua transform/opacity.",
+        "Reduced motion: autoAnimate() kiểm matchMedia('(prefers-reduced-motion: reduce)') và không bật nếu người dùng chọn giảm; chỉ bỏ qua khi cấu hình tường minh disrespectUserMotionPreference.",
+        "Controller trả về enable/disable/destroy. Disable và destroy huỷ animation đang chạy (cancel, hoặc finish cho phần tử đang bị xoá), xoá debounce/polling, ngắt observer và xoá state. Trước khi animate, animation cũ của phần tử bị cancel. Có 9+ spec e2e (memory.spec.ts, disable.spec.ts, offscreen.spec.ts...)."
+      ],
+      "learn": [
+        "FLIP bằng WAAPI: đo vị trí trước/sau, rồi animate transform từ hiệu số về 0 thay vì animate top/left.",
+        "Lưu state theo phần tử bằng WeakMap để không rò bộ nhớ, và có đường huỷ rõ cho mỗi tài nguyên (observer, timer, animation).",
+        "Tôn trọng reduced motion ở điểm khởi tạo, kèm một lối thoát tường minh có tên rõ nghĩa.",
+        "Giá trị mặc định ngắn gọn (250ms, ease-in-out) và cho phép ghi đè bằng tuỳ chọn hoặc plugin."
+      ],
+      "apply": "Đọc hàm animate() và phần khởi tạo autoAnimate() trong src/index.ts để lấy khuôn FLIP và vòng đời, rồi tests/e2e để xem cách kiểm. Dùng khi cần thêm/bớt/sắp xếp lại danh sách mượt mà mà không viết animation tay.",
+      "avoid": "Đường di chuyển có thể animate cả width/height khi kích thước đổi (không thuần transform), gây layout; đừng khái quát thành 'chỉ transform'. Tự đặt position: relative cho phần tử cha nếu là static, có tác dụng phụ. Chưa chạy test e2e (Playwright). Chưa đọc các binding framework.",
+      "license": "MIT (LICENSE; API: MIT)",
+      "stars": 14018,
+      "stars_date": "2026-12-18",
+      "verified_ref": "cdaef5660220f562770f84fec6733a13b97438e8",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "src/index.ts",
+        "tests/e2e/disable.spec.ts",
+        "tests/e2e/memory.spec.ts",
+        ".github/workflows/main.yml"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/formkit/auto-animate/blob/cdaef5660220f562770f84fec6733a13b97438e8/LICENSE",
+        "https://github.com/formkit/auto-animate/blob/cdaef5660220f562770f84fec6733a13b97438e8/src/index.ts",
+        "https://github.com/formkit/auto-animate/blob/cdaef5660220f562770f84fec6733a13b97438e8/tests/e2e/disable.spec.ts",
+        "https://github.com/formkit/auto-animate/blob/cdaef5660220f562770f84fec6733a13b97438e8/tests/e2e/memory.spec.ts",
+        "https://github.com/formkit/auto-animate/blob/cdaef5660220f562770f84fec6733a13b97438e8/.github/workflows/main.yml"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "radix-themes-css-tokens-states",
+      "type": "ui",
+      "name": "Radix Themes: token CSS có thang tỉ lệ, bóng 6 bậc, trạng thái nút",
+      "repo": "radix-ui/themes",
+      "url": "https://github.com/radix-ui/themes/tree/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src",
+      "exemplar_of": "Khuôn thư viện CSS thuần: token khoảng cách/bóng/màu tách file, component dùng :where để hạ độ ưu tiên, trạng thái nút đầy đủ.",
+      "why_good": [
+        "styles/tokens/space.css: 9 bậc --space-1..9 (4px đến 64px) đều nhân với --scaling; scaling.css đổi tỉ lệ 90% đến 110% qua thuộc tính data-scaling.",
+        "styles/tokens/shadow.css: --shadow-1..6 xếp lớp (viền 1px bằng gray-a3, bóng ngắn, bóng mờ rộng), có nhánh @supports color-mix; color.css có --color-background/panel/overlay/surface đổi riêng cho .dark và đặt color-scheme theo class light/dark.",
+        "components/_internal/base-button.css: focus-visible vẽ outline 2px var(--focus-8) offset 2px; hover bọc trong @media (hover: hover); [data-disabled] đặt màu gray-a8, bỏ bóng, outline none; có nhánh pointer: coarse.",
+        "components/tooltip.css: hoạt ảnh chỉ bật trong @media (prefers-reduced-motion: no-preference). AGENTS.md ở gốc mô tả cấu trúc monorepo cho agent."
+      ],
+      "learn": [
+        "Tách token theo file (space, radius, shadow, typography, color) và nhân mọi cỡ với một biến scaling.",
+        "Bọc selector component trong :where để người dùng ghi đè dễ, trạng thái qua data-attribute (data-disabled, data-state).",
+        "Chỉ gắn hover trong @media (hover: hover) và hoạt ảnh trong prefers-reduced-motion: no-preference.",
+        "Bóng nhiều lớp: một viền 1px bằng alpha + bóng đổ mềm, dùng biến alpha của thang xám."
+      ],
+      "apply": "Đọc space.css, shadow.css và base-button.css; chép cấu trúc thang bậc và mẫu trạng thái nút. Dùng no-preference làm mặc định cho mọi animation mới.",
+      "avoid": "MIT (Copyright WorkOS). Màu lấy từ gói @radix-ui/colors (import ngoài, chưa đọc license gói đó). Repo đẩy lần cuối 2026-04-11, ít cập nhật hơn nhóm khác. Không chép thương hiệu Radix/WorkOS.",
+      "license": "MIT (LICENSE, Copyright (c) 2023 WorkOS)",
+      "stars": 8937,
+      "stars_date": "2026-12-18",
+      "verified_ref": "1faff10ac26ae17f09944d418c6949b93fc6b566",
+      "verification_level": "code-read",
+      "files_read": [
+        "packages/radix-ui-themes/src/styles/tokens/space.css",
+        "packages/radix-ui-themes/src/styles/tokens/scaling.css",
+        "packages/radix-ui-themes/src/styles/tokens/shadow.css",
+        "packages/radix-ui-themes/src/styles/tokens/color.css",
+        "packages/radix-ui-themes/src/components/button.css",
+        "packages/radix-ui-themes/src/components/_internal/base-button.css",
+        "packages/radix-ui-themes/src/components/tooltip.css",
+        "AGENTS.md",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/styles/tokens/space.css",
+        "https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/styles/tokens/shadow.css",
+        "https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/components/_internal/base-button.css",
+        "https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/components/tooltip.css"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "go-clean-template",
+      "type": "code",
+      "name": "evrone/go-clean-template (Clean Architecture cho dịch vụ Go)",
+      "repo": "evrone/go-clean-template",
+      "url": "https://github.com/evrone/go-clean-template",
+      "exemplar_of": "Khuôn chuẩn tách lớp entity/usecase/repo/controller cho một dịch vụ Go, kèm AGENTS.md hướng dẫn agent.",
+      "why_good": [
+        "AGENTS.md vẽ quy tắc phụ thuộc cmd/app -> internal/app -> controller/repo -> usecase -> entity, có bảng 'code biết về cái gì thì đặt ở đâu'; cây internal/ khớp đúng mô tả (entity, usecase, repo/persistent, controller/<transport>/v1).",
+        "internal/usecase/contracts.go chỉ chứa interface, kèm chỉ thị go:generate mockgen; task_test.go dùng mock sinh ra, t.Parallel, require/assert, helper newTaskUseCase có t.Helper.",
+        "Makefile là điểm vào duy nhất (format, linter-golangci, test, pre-commit); AGENTS.md ghi rõ 'dùng target, không dùng công cụ trực tiếp' và nêu các bẫy (integration-test chạy host sẽ lỗi).",
+        ".golangci.yml bật lượng lớn linter (cyclop, funlen, gosec, err113, paralleltest...); ci.yml chạy golangci-lint, yamllint, hadolint, dotenv-linter, unit test, integration test qua docker compose."
+      ],
+      "learn": [
+        "Đặt interface của tầng trong ở file contracts.go, tầng ngoài implement; nối dây đúng một chỗ (internal/app/app.go).",
+        "Mỗi transport một package riêng có request/ và response/ DTO, controller không import lẫn nhau.",
+        "Viết AGENTS.md dạng bảng lệnh 'dùng cái này, không dùng cái kia' kèm các bẫy đã biết.",
+        "pkg/ chỉ chứa hạ tầng không biết gì về domain và không được import internal/."
+      ],
+      "apply": "Đọc AGENTS.md rồi internal/usecase/contracts.go và task_test.go trước. Bắt chước quy tắc phụ thuộc, bảng 'đặt code ở đâu' và cách mock bằng mockgen khi dựng dịch vụ Go mới; chỉ lấy số lượng transport (REST/gRPC/AMQP/NATS) theo nhu cầu thực.",
+      "avoid": "Template dựng 4 transport cùng lúc nên thừa với dịch vụ nhỏ. Logo docs/img/logo.svg và ảnh trong docs/img thuộc nhãn Evrone, không sao chép. Go 1.27 và action v7 (ci.yml) cần khớp toolchain của bạn. Chưa chạy make test/lint (tuyên bố chưa tự đo).",
+      "license": "MIT",
+      "stars": 7739,
+      "stars_date": "2026-12-18",
+      "verified_ref": "6ec2e3ed3d22a209b88561a203dc8567c84b3962",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "Makefile",
+        ".golangci.yml",
+        ".github/workflows/ci.yml",
+        "go.mod",
+        "internal/usecase/contracts.go",
+        "internal/usecase/task_test.go",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/evrone/go-clean-template/blob/6ec2e3ed3d22a209b88561a203dc8567c84b3962/AGENTS.md",
+        "https://github.com/evrone/go-clean-template/blob/6ec2e3ed3d22a209b88561a203dc8567c84b3962/internal/usecase/contracts.go",
+        "https://github.com/evrone/go-clean-template/blob/6ec2e3ed3d22a209b88561a203dc8567c84b3962/internal/usecase/task_test.go",
+        "https://github.com/evrone/go-clean-template/blob/6ec2e3ed3d22a209b88561a203dc8567c84b3962/.golangci.yml",
+        "https://github.com/evrone/go-clean-template/blob/6ec2e3ed3d22a209b88561a203dc8567c84b3962/.github/workflows/ci.yml"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "uswds-tokens-a11y-skill",
+      "type": "ui",
+      "name": "USWDS: token màu/đơn vị theo thang số + skill truy cập cho agent",
+      "repo": "uswds/uswds",
+      "url": "https://github.com/uswds/uswds/tree/5775d507a62a81bfa28015746bcdce17bd083f8a",
+      "exemplar_of": "Hệ thiết kế chính phủ lấy khả năng truy cập làm điều kiện cứng: thang màu có số cấp, mixin trạng thái nút, hỗ trợ forced-colors, và skill a11y cho agent.",
+      "why_good": [
+        "packages/uswds-core/src/styles/tokens/color/_blue.scss: thang xám-xanh đánh số 5..90 và nhánh 'vivid'; đặt tên số cho phép suy cặp tương phản theo hiệu số cấp.",
+        "packages/usa-button/src/styles/_usa-button.scss: hover/active đổi cấp (primary, primary-dark, primary-darker) qua mixin set-text-and-bg; disabled dùng cả :disabled lẫn [aria-disabled=true]; focus offset; khối @media (forced-colors: active) đặt viền cho chế độ tương phản cao.",
+        "packages/uswds-core/src/styles/settings/_settings-general.scss: $theme-focus-color blue-40v, width 0.5 đơn vị, style solid; cấu hình qua biến !default.",
+        ".agents/skills/uswds-accessibility/SKILL.md: ngưỡng WCAG 2.1 AA, 4.5:1 chữ và 3:1 thành phần UI, mục tiêu chạm 24x24 CSS px, tôn trọng prefers-reduced-motion/forced-colors/zoom 400%; lỗi Axe trong test:a11y là chặn. AGENTS.md nêu CI chạy Playwright + Axe."
+      ],
+      "learn": [
+        "Đặt tên màu theo thang số để suy tương phản, và cấu hình theme bằng biến !default.",
+        "Kiểu disabled gộp thuộc tính disabled và aria-disabled; luôn có nhánh forced-colors.",
+        "Viết 'bất khả xâm phạm' a11y thành danh sách đánh số trong skill của agent, kèm tiêu chí WCAG cụ thể.",
+        "Kiểm a11y bằng máy (Axe) là cổng chặn nhưng không thay kiểm thủ công với trình đọc màn hình."
+      ],
+      "apply": "Đọc SKILL.md a11y và _usa-button.scss; chép danh sách bất biến a11y vào luật của dự án và mẫu trạng thái nút (hover/active/disabled/forced-colors). Dùng thang màu có số cho palette.",
+      "avoid": "Giấy phép nhiều lớp (LICENSE.md): phần phần mềm GSA là CC0/công cộng, nhưng icon Material (Apache-2.0), font Source Sans/Merriweather/Public Sans (SIL OFL 1.1), Roboto Mono (Apache-2.0), normalize (MIT/CC0) có điều kiện riêng. API báo NOASSERTION. Dấu hiệu, logo và cờ chính phủ Mỹ không được dùng lại. Sass + Gulp, đã đọc 2 file SCSS nhưng chưa đọc test.",
+      "license": "LICENSE.md mô tả nhiều lớp: sửa đổi của GSA phát hành CC0 (công cộng); thành phần bên thứ ba Apache-2.0, SIL OFL-1.1, MIT, CC0 (probe/API: NOASSERTION)",
+      "stars": 7263,
+      "stars_date": "2026-12-18",
+      "verified_ref": "5775d507a62a81bfa28015746bcdce17bd083f8a",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "packages/usa-button/src/styles/_usa-button.scss",
+        "packages/uswds-core/src/styles/tokens/color/_blue.scss",
+        "packages/uswds-core/src/styles/settings/_settings-general.scss",
+        ".agents/skills/uswds-accessibility/SKILL.md",
+        "LICENSE.md"
+      ],
+      "catalog_id": "uswds",
+      "sources": [
+        "https://github.com/uswds/uswds/blob/5775d507a62a81bfa28015746bcdce17bd083f8a/packages/usa-button/src/styles/_usa-button.scss",
+        "https://github.com/uswds/uswds/blob/5775d507a62a81bfa28015746bcdce17bd083f8a/packages/uswds-core/src/styles/tokens/color/_blue.scss",
+        "https://github.com/uswds/uswds/blob/5775d507a62a81bfa28015746bcdce17bd083f8a/.agents/skills/uswds-accessibility/SKILL.md",
+        "https://github.com/uswds/uswds/blob/5775d507a62a81bfa28015746bcdce17bd083f8a/LICENSE.md"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 8
+    },
+    {
+      "id": "motion-primitives-presets",
+      "type": "motion",
+      "name": "Motion-Primitives: bộ thành phần chuyển động dựng trên Motion",
+      "repo": "ibelick/motion-primitives",
+      "url": "https://github.com/ibelick/motion-primitives",
+      "exemplar_of": "Khuôn cho thư viện thành phần chuyển động nhỏ, tuỳ biến được, đóng gói theo preset variant và cấu hình spring đặt tên, cài kiểu copy-paste.",
+      "why_good": [
+        "components/core/ có khoảng 34 file, mỗi file một thành phần (dock, magnetic, tilt, text-effect, in-view, transition-panel...), gọn và độc lập, phù hợp mô hình sao chép vào dự án.",
+        "magnetic.tsx đặt SPRING_CONFIG = { stiffness: 26.7, damping: 4.1, mass: 0.2 } thành hằng đầu file, cho ghi đè qua springOptions, đồng thời dùng useMotionValue + useSpring (không setState mỗi khung) và gỡ listener mousemove trong cleanup của useEffect. dock.tsx mặc định spring mass 0.1, stiffness 150, damping 12.",
+        "animated-group.tsx định nghĩa các preset spring cụ thể (ví dụ stiffness 300/damping 20, 400/10, 200/15, 300/8); text-effect.tsx có preset blur, fade-in-blur, scale, fade, slide và stagger 0.05; in-view.tsx dùng variants hidden/visible với mặc định chỉ đổi opacity."
+      ],
+      "learn": [
+        "Đặt cấu hình spring thành hằng có tên ở đầu file và cho phép ghi đè qua prop, thay vì rải số trong JSX.",
+        "Dùng motion value + useSpring cho chuyển động theo con trỏ để tránh render lại, và dọn listener trong cleanup.",
+        "Mô tả hiệu ứng vào/ra bằng cặp variants hidden/visible (có thể ghi đè) và preset đặt tên.",
+        "Một thành phần một file, không phụ thuộc lẫn nhau, để người dùng sao chép được."
+      ],
+      "apply": "Đọc magnetic.tsx, animated-group.tsx và text-effect.tsx để lấy cách khai báo preset và spring, rồi in-view.tsx để lấy mẫu kích hoạt theo vùng nhìn. Dùng làm khuôn khi viết thư viện thành phần chuyển động trên Motion cho dự án.",
+      "avoid": "Không thấy xử lý prefers-reduced-motion trong components, hooks, lib, app (đã grep, không có kết quả): agent phải tự thêm (MotionConfig reducedMotion hoặc useReducedMotion của Motion). Một số hiệu ứng animate blur/filter và chiều rộng/cao (text-roll, spotlight, magnetic có tính width/height khi đo) nên không phải lúc nào cũng chỉ transform/opacity. Mô hình copy-paste nghĩa là không có test; chưa đọc cli/ hoặc registry. Chưa kiểm demo trang web.",
+      "license": "MIT (LICENCE.md; API: MIT)",
+      "stars": 7229,
+      "stars_date": "2026-12-18",
+      "verified_ref": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENCE.md",
+        "components/core/magnetic.tsx",
+        "components/core/dock.tsx",
+        "components/core/animated-group.tsx",
+        "components/core/text-effect.tsx",
+        "components/core/in-view.tsx"
+      ],
+      "catalog_id": "motion-primitives",
+      "sources": [
+        "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/LICENCE.md",
+        "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/magnetic.tsx",
+        "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/dock.tsx",
+        "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/animated-group.tsx",
+        "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/text-effect.tsx",
+        "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/in-view.tsx"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 8
+    },
+    {
+      "id": "primer-primitives-token-governance",
+      "type": "ui",
+      "name": "Primer Primitives: token JSON5 có metadata cho LLM và cổng tương phản",
+      "repo": "primer/primitives",
+      "url": "https://github.com/primer/primitives/tree/98abf5c5801d7bc3c4f0b5fd8479dfc91eaa350f",
+      "exemplar_of": "Cách quản trị token thiết kế: định dạng W3C, tầng base/functional, ghi đè theo chủ đề, kèm luật cho LLM và kiểm tương phản bằng cấu hình.",
+      "why_good": [
+        "src/tokens/functional/color/fgColor.json5: mỗi token có $value, $type, $description, org.primer.overrides (dark, dark-dimmed, các bản high-contrast, tritanopia...) và org.primer.llm với usage + rules (vd muted không dùng cho nội dung chính).",
+        "DESIGN_TOKENS_GUIDE.md: bảng cặp nền/chữ (emphasis phải đi với onEmphasis, bgColor-muted không đi với fgColor-muted), ngưỡng 4.5:1 chữ và 3:1 UI, quy tắc 'không dùng giá trị thô'.",
+        "scripts/colorContrast.config.ts: danh sách cặp (fg, bg) phải đạt contrast.text 4.5 / contrast.border 3, bản high-contrast 7 / 4.5; contributor-docs/agents/token-authoring.md hướng dẫn thêm cặp vào cấu hình thay vì viết test rời.",
+        "src/tokens/functional/motion/motion.json5: duration micro/short/medium kèm rule 'giữ tương tác UI ≤300ms, không quá 500ms'. AGENTS.md ép chạy lint, format, test, build sau mỗi thay đổi."
+      ],
+      "learn": [
+        "Ghi quy tắc dùng token ngay trong token (usage, rules) để agent đọc được thay vì chỉ đặt tên.",
+        "Mỗi chủ đề (dark, dimmed, high-contrast) chỉ khai báo phần ghi đè trên token chuẩn.",
+        "Biến tương phản thành dữ liệu kiểm được: danh sách cặp + ngưỡng + script chạy trong CI.",
+        "Tách tầng base (thang thô) và functional (vai trò), component dùng tầng functional.",
+        "Đặt trần thời lượng chuyển động thành token kèm luật."
+      ],
+      "apply": "Đọc DESIGN_TOKENS_GUIDE.md, rồi fgColor.json5 và colorContrast.config.ts. Dùng cùng khuôn: token có description + rules, bảng cặp màu bắt buộc, và cổng tương phản do máy chạy.",
+      "avoid": "MIT (Copyright GitHub Inc.) cho mã/token; tên GitHub/Primer, logo và hình readme-*.png là nhãn hiệu/asset, không dùng lại. Bộ build là Style Dictionary, chưa chạy (chỉ đọc). Sao thấp (429) nhưng là nguồn token của GitHub.",
+      "license": "MIT (LICENSE, Copyright (c) 2018 GitHub Inc.)",
+      "stars": 429,
+      "stars_date": "2026-12-18",
+      "verified_ref": "98abf5c5801d7bc3c4f0b5fd8479dfc91eaa350f",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "DESIGN_TOKENS_GUIDE.md",
+        "src/tokens/functional/color/fgColor.json5",
+        "src/tokens/functional/motion/motion.json5",
+        "scripts/colorContrast.config.ts",
+        "contributor-docs/agents/token-authoring.md",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/primer/primitives/blob/98abf5c5801d7bc3c4f0b5fd8479dfc91eaa350f/DESIGN_TOKENS_GUIDE.md",
+        "https://github.com/primer/primitives/blob/98abf5c5801d7bc3c4f0b5fd8479dfc91eaa350f/src/tokens/functional/color/fgColor.json5",
+        "https://github.com/primer/primitives/blob/98abf5c5801d7bc3c4f0b5fd8479dfc91eaa350f/scripts/colorContrast.config.ts",
+        "https://github.com/primer/primitives/blob/98abf5c5801d7bc3c4f0b5fd8479dfc91eaa350f/src/tokens/functional/motion/motion.json5"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 8
+    }
+  ]
+}

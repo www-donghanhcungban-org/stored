@@ -104,6 +104,60 @@ class Cli(unittest.TestCase):
         self.assertIn("ai-agents", out)
 
 
+class Exemplars(unittest.TestCase):
+    def test_loaded_and_threshold(self):
+        ex = LIB.exemplars(limit=None, min_score=0)
+        self.assertTrue(ex)
+        self.assertTrue(all(6 <= e["score"] <= 10 for e in ex))
+        self.assertEqual(LIB.exemplar_meta["count"], len(ex))
+
+    def test_type_filter_and_all_four_types(self):
+        for t in ("ui", "prompt", "code", "motion"):
+            res = LIB.exemplars(type=t, limit=None)
+            self.assertTrue(res, t)
+            self.assertTrue(all(e["type"] == t for e in res))
+
+    def test_reuse_filter(self):
+        res = LIB.exemplars(reuse="permissive", limit=None)
+        self.assertTrue(res)
+        self.assertTrue(all(e["score_parts"]["rights"] == 2 for e in res))
+        self.assertLess(
+            len(res), len(LIB.exemplars(limit=None))
+        )  # mẫu license riêng bị loại
+
+    def test_query_diacritics_and_all_tokens(self):
+        a = {e["id"] for e in LIB.exemplars("chuyển động", limit=None)}
+        b = {e["id"] for e in LIB.exemplars("chuyen dong", limit=None)}
+        self.assertEqual(a, b)
+        self.assertTrue(
+            {e["id"] for e in LIB.exemplars("spring reduced", limit=None)}
+            <= {e["id"] for e in LIB.exemplars("spring", limit=None)}
+        )
+
+    def test_every_exemplar_has_pinned_sources(self):
+        for e in LIB.exemplars(limit=None):
+            self.assertRegex(e["verified_ref"], r"^[0-9a-f]{40}$")
+            self.assertTrue(
+                all(e["verified_ref"] in s for s in e["sources"] if "/blob/" in s)
+            )
+
+    def test_bad_reuse(self):
+        with self.assertRaises(ValueError):
+            LIB.exemplars(reuse="x")
+
+    def test_cli(self):
+        code, out, _ = run("--json", "exemplars", "--type", "ui", "--limit", "2")
+        self.assertEqual(code, 0)
+        self.assertLessEqual(len(json.loads(out)), 2)
+        first = LIB.exemplars(type="ui", limit=1)[0]["id"]
+        code, out, _ = run("exemplar", first)
+        self.assertEqual(code, 0)
+        self.assertIn("Vì sao hay", out)
+        code, _, err = run("exemplar", "khong-co")
+        self.assertEqual(code, 2)
+        self.assertIn("lỗi", err)
+
+
 class Packaging(unittest.TestCase):
     def test_pyproject(self):
         meta = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
