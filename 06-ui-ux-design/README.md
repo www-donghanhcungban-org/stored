@@ -3463,8 +3463,35 @@ Các hồ sơ dưới đây có từ trước khi kho ghi mức kiểm. Ngày 20
 | Phiên bản đã đọc | `fcc70284932276d085f01ef9f83edde90b1258cb` (commit 2026-10-28) |
 | Kiểm chứng | 2026-11-23; docs-read; đã đọc README.md, LICENSE; chưa chạy upstream |
 | Bảo trì | Hoạt động (commit 28/10/2026) |
-| Nhận định | Bộ DESIGN.md trích từ website thật (thư mục `design-md/` có 84 mục). README dẫn tới getdesign.md để đặt bản riêng. Mức chính xác so với site gốc và quyền dùng nhận diện thương hiệu bên thứ ba **(chưa xác minh)**. |
+| Nhận định | Bộ DESIGN.md trích từ website thật (thư mục `design-md/` có 84 mục). README dẫn tới getdesign.md để đặt bản riêng. Mức chính xác so với site gốc và quyền dùng nhận diện thương hiệu bên thứ ba **(chưa xác minh)**. **Đọc lại 17/12/2026: số mục, license và vai trò của repo đã đổi, xem [cập nhật bên dưới](#awesome-design-md-2026-12-17).** |
 | Nguồn | [README](https://github.com/VoltAgent/awesome-design-md/blob/fcc70284932276d085f01ef9f83edde90b1258cb/README.md) · [LICENSE](https://github.com/VoltAgent/awesome-design-md/blob/fcc70284932276d085f01ef9f83edde90b1258cb/LICENSE) |
+
+<a id="awesome-design-md-2026-12-17"></a>
+
+**Cập nhật 2026-12-17: đọc lại tại `f263c872e7ca1d41581cfee762df0017ce9018cc` (commit 2026-12-11, "Update README").** Nguồn: ảnh chụp tiêu đề repo `VoltAgent/awesome-design-md` do người dùng gửi. Mức kiểm: code-read (clone `blob:none`, 74 commit; đã đọc README, LICENSE, CONTRIBUTING, front matter của cả 134 `DESIGN.md`, README của thư mục mẫu và trang license của getdesign.md); chưa dùng thử file nào với agent, chưa so với site gốc.
+
+| Mục | Lần đọc 23/11 (`fcc7028`) | Lần đọc 17/12 (`f263c87`) |
+|---|---|---|
+| Số thư mục `design-md/` | 84 | **134** (50 file thêm ngày 3/12, commit "Add 50 DESIGN.md files (#482)") |
+| ★ · fork | 128.738 ★ (23/11) | **141.602 ★**, 15.314 fork, 310 issue và PR mở, MIT, archived: không (GitHub search API, 17/12/2026); tạo 31/3/2026 |
+| Nội dung mỗi thư mục | `DESIGN.md` (README ghi trích từ website) | 83 thư mục có `DESIGN.md` + một README ngắn nói chi tiết "đã chuyển sang getdesign.md"; 51 thư mục chỉ có `DESIGN.md`. **Không có `preview.html` hay `preview-dark.html` nào (0 trên 134)** dù README gốc và CONTRIBUTING nói mỗi site có hai tệp này |
+| Cách mô tả | "trích xuất từ website" | README gốc vẫn ghi "extracted"; tên trong file ghi "Inspired design analysis" hoặc "Analysis" (phân tích độc lập, bên thứ ba); 10 file cũ không có front matter, 74 file `version: alpha`, 50 file `version: "DESIGN.md Pro"` |
+| Mọi mục trong README gốc | liên kết nội bộ | **liên kết sang getdesign.md** (commit 6/12 "Link all README collection entries to getdesign.md") |
+
+**Điểm quan trọng nhất: 50 file mới không theo license MIT của repo.** Mỗi file trong số 50 file thêm ngày 3/12 mang front matter `analyzedBy: getdesign.md` và `license: "getdesign.md License"`, kèm dòng "Third-party analysis, not affiliated with …. Keep the analyzedBy and license lines when copying or sharing this file." Trang https://getdesign.md/license (cập nhật 2/12/2026) nói: nhóm tác giả VoltAgent **sở hữu bản quyền phần phân tích**; được dùng không giới hạn trong dự án cá nhân, nội bộ, thương mại và của khách hàng, và sửa để tạo design system riêng; **cấm bán lại, phân phối lại, cấp phép lại hay đăng lại công khai tệp (kể cả "public repository", "dataset", bộ sưu tập)**, cấm dùng tệp (từng tệp hay hàng loạt) để huấn luyện hoặc tinh chỉnh mô hình học máy hay dựng thư mục DESIGN.md cạnh tranh, và cấm xóa hay sửa các dòng `analyzedBy`, `source`, `license` trong bản chia sẻ. Trong một repo LICENSE ghi MIT, README chỉ ghi "MIT License - see LICENSE", nên người dùng có thể hiểu nhầm cả 134 file đều là MIT. 84 file cũ không có dòng license riêng; điều khoản trang license nói áp dụng cho "mọi DESIGN.md do Service công bố", nên chưa rõ 84 file cũ thuộc MIT hay thuộc license này (chưa xác minh, nên hỏi chủ repo nếu cần dùng thương mại hoặc chép lại).
+
+**Các điểm khác cần nhớ:**
+
+- Repo đã chuyển vai: từ kho chứa nội dung sang danh mục dẫn khách tới getdesign.md, nơi bán DESIGN.md Pro, MCP, mẫu website, video, slide (theo menu trang license; giá chưa đọc lại, lần trước ghi bản riêng $39 ngày 13/10).
+- CONTRIBUTING ghi "We cannot accept DESIGN.md pull requests", nhưng README gốc vẫn mời "Improve existing files: Fix wrong colors": hai tài liệu mâu thuẫn nhau.
+- Dòng "Ranked #150 globally on GitHub" trong README là số tự công bố (chưa xác minh).
+- README tự ghi kèm miễn trừ: tệp "as is", các token là giá trị CSS công khai, không nhận quyền sở hữu nhận diện của site nào; trang license nhấn mạnh thêm: không dùng để làm sản phẩm giống thương hiệu đến mức gây nhầm lẫn, font độc quyền chỉ để tham chiếu.
+- Định dạng DESIGN.md theo đặc tả Stitch của Google (README dẫn link; chưa mở đặc tả đợt này); 74 file ghi `version: alpha`.
+- Độ chính xác của từng file so với site thật vẫn **chưa kiểm** (cần mở site và đối chiếu mã màu).
+
+**Cách dùng khuyến nghị:** dùng để tham khảo phong cách cho dự án nội bộ và agent; không chép hàng loạt vào repo công khai, không dùng làm dữ liệu huấn luyện, giữ nguyên các dòng `analyzedBy`/`license` nếu chia sẻ lại; với 84 file cũ, kiểm license trước khi dùng thương mại. Phương án thay thế cùng tổ chức: `VoltAgent/official-design-md` (mục 06 §7c, file do chính thương hiệu công bố theo hồ sơ cũ; license chưa đọc lại đợt này).
+
+Nguồn đọc lại: [README](https://github.com/VoltAgent/awesome-design-md/blob/f263c872e7ca1d41581cfee762df0017ce9018cc/README.md) · [LICENSE](https://github.com/VoltAgent/awesome-design-md/blob/f263c872e7ca1d41581cfee762df0017ce9018cc/LICENSE) · [CONTRIBUTING](https://github.com/VoltAgent/awesome-design-md/blob/f263c872e7ca1d41581cfee762df0017ce9018cc/CONTRIBUTING.md) · [mẫu file có license riêng](https://github.com/VoltAgent/awesome-design-md/blob/f263c872e7ca1d41581cfee762df0017ce9018cc/design-md/algolia/DESIGN.md) · [getdesign.md License](https://getdesign.md/license) (đọc 17/12/2026) · GitHub search API (17/12/2026).
 
 <a id="ch-awesome-design-skills-bergside-typeui"></a>
 

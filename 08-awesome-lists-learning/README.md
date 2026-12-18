@@ -3966,3 +3966,79 @@ Phần này có các hồ sơ mới của đợt nâng trần: mười trinh sá
 | So với | `prompt-engineering-interactive-tutorial` (chính khóa 2 tách thành repo riêng, mục 17, 39,7k ★), `claude-cookbooks` (code copy được, MIT, mục 17), `learn-claude-code`, `cookbook` của google-gemini |
 | Tích hợp | Dùng làm lộ trình đọc, không nhúng tài liệu vào sản phẩm thương mại; thay tên model bằng model hiện hành trước khi chạy; xem `claude-cookbooks` cho phiên bản còn cập nhật |
 | Nguồn | [LICENSE](https://github.com/anthropics/courses/blob/f4dbb137d7b02dddaf3cc73e32e20a702d3b5e77/LICENSE) · [README.md](https://github.com/anthropics/courses/blob/f4dbb137d7b02dddaf3cc73e32e20a702d3b5e77/README.md) · GitHub search API (28/11/2026) |
+
+## Bổ sung 15/12/2026 (lộ trình học AI 14 bước, 4 trình độ)
+
+<a id="lo-trinh-hoc-ai-14-buoc"></a>
+
+Nguồn: một bài đăng người dùng dán (danh sách 14 tài nguyên chia 4 trình độ, kết luận "tất cả đều miễn phí"). Trong 14 mục, 12 repo đã có hồ sơ nên không nhân bản (CONTRIBUTING.md); thêm hai hồ sơ mới là `karpathy/nn-zero-to-hero` (mục 14 của bài) và Claude Academy (mục 8). Với 12 hồ sơ cũ, lần này chỉ làm mới số sao bằng GitHub search API ngày 15/12/2026 và đối chiếu lại lời trong bài; nội dung repo chưa đọc lại, nên số sao trong `data/projects.json` giữ nguyên ngày cũ.
+
+**Điều đính chính trong bài đăng:**
+
+- Mục 1: link bị cắt (`github.com/anthro.../prompt-eng-interactive-tutorial`); repo đúng là `anthropics/prompt-eng-interactive-tutorial`.
+- Mục 11 ghi "CrewAI" nhưng link trỏ tới `microsoft/autogen` (trùng mục 12); repo CrewAI đúng là `crewAIInc/crewAI`.
+- Mục 12: `microsoft/autogen` đã **archived** (GitHub search API, 15/12/2026) và README ghi không còn bảo trì, kế nhiệm là Microsoft Agent Framework; vẫn đọc được để học khái niệm nhưng không nên chọn để xây mới.
+- Mục 2: `anthropics/courses` đã **archived**, license CC BY-NC 4.0 (phi thương mại), tên model Claude 3 nên cũ; nên đọc kèm Claude Academy (mục 8).
+- Mục 1: license repo chưa có (GitHub không nhận diện), model mặc định Claude 3 Haiku đã ngừng trên API; xem hồ sơ ở mục 17.
+- "Tất cả đều miễn phí" đúng với phần đọc và xem (repo công khai, video YouTube, Claude Academy theo trang chính thức), nhưng chạy bài tập cần khoá API hoặc gói trả phí của bên thứ ba (chưa kiểm từng khoá) và license không đồng nhất (CC BY-NC ở mục 2).
+
+| # | Tài nguyên | Hồ sơ trong kho | ★ catalog → 15/12/2026 | Ghi chú đọc lại |
+|---|---|---|---|---|
+| 1 | `anthropics/prompt-eng-interactive-tutorial` | [17](../17-prompt-engineering/README.md#ch-prompt-engineering-interactive-tutorial) | 40.020 → 40.709 | Trang Claude Academy vẫn dẫn tới repo này; nội dung cũ (xem trên) |
+| 2 | `anthropics/courses` | [08](#ch-anthropics-courses) | 23.222 → 23.774 | Archived; CC BY-NC 4.0 |
+| 3 | `anthropics/claude-cookbooks` | [17](../17-prompt-engineering/README.md#ch-claude-cookbooks) | 55.100 → 56.343 | MIT, còn cập nhật (push 14/12/2026) |
+| 4 | `openai/openai-cookbook` | [17](../17-prompt-engineering/README.md#ch-openai-cookbook) | 77.433 → 78.317 | MIT, còn cập nhật (push 15/12/2026) |
+| 5 | `dair-ai/Prompt-Engineering-Guide` | [17](../17-prompt-engineering/README.md#ch-prompt-engineering-guide) | 80.310 → 80.817 | MIT; push cuối 11/3/2026, ít cập nhật hơn các mục trên |
+| 6 | `microsoft/generative-ai-for-beginners` | [08](#ch-generative-ai-for-beginners) | 124.070 → 125.452 | MIT; 21 bài (đã đối chiếu ở hồ sơ) |
+| 7 | `GoogleCloudPlatform/generative-ai` | [08](#6c512-học-ai--machine-learning) | 17.955 → 18.121 | Apache-2.0; khoảng 347 notebook và mã mẫu cho Gemini, RAG, thị giác trên Google Cloud (theo hồ sơ); **cần dự án Google Cloud** nên không hoàn toàn "miễn phí", README nói không phải sản phẩm được hỗ trợ chính thức |
+| 8 | Claude Academy | [08](#ch-claude-academy) | không áp dụng (web) | **Mới 15/12/2026**; miễn phí theo trang chính thức |
+| 9 | `microsoft/ai-agents-for-beginners` | [08](#ch-ai-agents-for-beginners) | 80.833 → 83.246 | MIT |
+| 10 | `huggingface/agents-course` | [08](#ch-agents-course) | 35.338 → 36.531 | Apache-2.0; push cuối 1/12/2026 |
+| 11 | `crewAIInc/crewAI` (bài ghi sai link) | [02](../02-agent-frameworks/README.md#ch-crewai) | 61.200 → 61.909 | MIT; link trong bài sai |
+| 12 | `microsoft/autogen` | [02](../02-agent-frameworks/README.md#ch-autogen) | 61.965 → 62.002 | **Archived**; kế nhiệm Microsoft Agent Framework |
+| 13 | `Shubhamsaboo/awesome-llm-apps` | [08](#ch-awesome-llm-apps) | 145.497 → 148.162 | Apache-2.0 |
+| 14 | `karpathy/nn-zero-to-hero` | [08](#ch-nn-zero-to-hero) | mới: 26.520 | **Mới 15/12/2026**; MIT |
+
+**Cách đọc lộ trình:** thứ tự của bài là hợp lý (cách viết prompt, rồi ví dụ mã, rồi tác nhân, rồi nền tảng toán), nhưng ba điểm cần sửa nếu dùng làm giáo trình: bỏ hoặc thay mục 12 (AutoGen đã archived, đọc Microsoft Agent Framework thay thế), thay link mục 11, và đặt Claude Academy (mục 8) cạnh mục 2 vì `anthropics/courses` đã dừng. Mục 14 hợp với người muốn hiểu mô hình chứ không bắt buộc cho người chỉ dùng API.
+
+<a id="ch-nn-zero-to-hero"></a>
+
+### karpathy/nn-zero-to-hero
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo / URL | https://github.com/karpathy/nn-zero-to-hero |
+| Mô tả 1 dòng | Loạt video YouTube của Andrej Karpathy dạy xây và huấn luyện mạng nơ-ron từ gốc (backprop, mô hình ngôn ngữ, GPT, tokenizer); repo chỉ giữ mô tả từng bài và notebook |
+| Loại | learning (llm-genai-course) |
+| License | MIT (LICENSE: "Copyright (c) 2022 Andrej Karpathy"); GitHub search API nhận diện MIT |
+| Phiên bản đã đọc | `73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde` (commit 2024-02-20, "add lecture 8 tokenization") |
+| Kiểm chứng | 2026-12-15; code-read; clone `blob:none` tại commit trên, đọc README, LICENSE, cây thư mục và `git log` (12 commit); chưa xem video, chưa mở hay chạy notebook, chưa thử bài tập |
+| ★ (ngày) | 26.520 ★, 3.840 fork, MIT, archived = false, tạo 2022-09-08 (GitHub search API, 2026-12-15); `pushed_at` 2024-08-18 nhưng commit cuối ở nhánh mặc định là 2024-02-20 |
+| Cấu trúc thật | `README.md`, `LICENSE`, `lectures/micrograd` (2 notebook) và `lectures/makemore` (5 notebook); tổng khoảng 1,17 MB. README liệt kê 8 bài: micrograd (backprop), makemore phần 1 đến 5 (bigram, MLP, kích hoạt và BatchNorm, backprop thủ công, WaveNet), "Let's build GPT" và tokenizer GPT. **Bài 7 và 8 không có notebook trong repo**: link sang mô tả video, repo `karpathy/minbpe` và Google Colab |
+| Vì sao đáng tham khảo | - Giáo trình có thứ tự rõ từ phép tính cơ bản đến GPT, mỗi bước dựng lại từ đầu thay vì gọi thư viện.<br>- Bài 5 yêu cầu tự lan truyền ngược qua cả mạng, không dùng `loss.backward()`, để hiểu gradient chảy như thế nào.<br>- Bài 8 (tokenizer) giải thích nhiều lỗi lạ của LLM bắt nguồn từ bước tokenization.<br>- Nội dung nền tảng ít lỗi thời hơn các khóa gắn với một model hoặc API cụ thể. |
+| Hạn chế / rủi ro | README ghi "Ongoing..." nhưng repo không còn commit sau 20/2/2024; không có CI, test hay phiên bản ghim thư viện (chưa mở `requirements`, không thấy trong cây thư mục); bài tập nằm ở phần mô tả video chứ không trong repo (theo README, chưa xác minh); video là nội dung YouTube, repo không chứa nên nội dung có thể đổi hoặc biến mất ngoài tầm kiểm soát của kho; chỉ dạy mạng nơ-ron cổ điển và Transformer ở mức huấn luyện, không dạy dùng API, agent hay đánh giá |
+| So với | `nanochat` (cùng tác giả, huấn luyện cả quy trình ChatGPT nhỏ, mục 08); `karpathy/micrograd`, `makemore`, `minbpe`, `nanoGPT` (repo con của khóa, chưa có hồ sơ riêng); `generative-ai-for-beginners` (mức ứng dụng, không đi vào huấn luyện). Khóa LLM101n của Eureka Labs (cùng tác giả) được nhắc là khóa kế tiếp nhưng repo `karpathy/LLM101n` đã archived với ghi chú khóa chưa tồn tại (theo kết quả tìm web 15/12/2026, chưa mở repo) |
+| Tích hợp | Dùng làm tài liệu tự học, không nhúng vào sản phẩm; dùng notebook làm bài thực hành sau khi xem video; làm mới môi trường bằng phiên bản PyTorch hiện hành trước khi chạy; giữ MIT notice nếu chép mã |
+| Liên quan | mục 08 (`nanochat`, `generative-ai-for-beginners`), mục 17 (`claude-cookbooks`) |
+| Nguồn | [README.md](https://github.com/karpathy/nn-zero-to-hero/blob/73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde/README.md) · [LICENSE](https://github.com/karpathy/nn-zero-to-hero/blob/73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde/LICENSE) · [lectures](https://github.com/karpathy/nn-zero-to-hero/tree/73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde/lectures) · GitHub search API (15/12/2026) · [karpathy.ai/zero-to-hero.html](https://karpathy.ai/zero-to-hero.html) (kết quả tìm web, chưa mở) |
+
+<a id="ch-claude-academy"></a>
+
+### Claude Academy (academy.claude.com)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo / URL | https://academy.claude.com/ (không có repo mã nguồn) |
+| Mô tả 1 dòng | Trang học chính thức của Anthropic: khóa học, hướng dẫn nhanh và huy hiệu hoàn thành về Claude, Claude Code, Claude Platform (API) và MCP |
+| Loại | learning (llm-genai-course), dịch vụ web |
+| License | Không nêu license nội dung trên các trang đã đọc; coi là nội dung độc quyền của Anthropic, điều khoản dùng nằm ở chính sách của Anthropic (chưa đọc) |
+| Phiên bản đã đọc | Không có commit hay tag; đọc bản web ngày 2026-12-15 |
+| Kiểm chứng | 2026-12-15; docs-read; đã đọc trang chủ, trang bộ sưu tập "Build with Claude" và trang changelog chính thức; chưa đăng nhập, chưa học khóa nào, chưa kiểm huy hiệu |
+| ★ (ngày) | không áp dụng; ra mắt chính thức (generally available) **20/8/2026** theo [changelog](https://claude.com/changelog/claude-academy) |
+| Cấu trúc thật | Ba nhóm trên trang chủ: sản phẩm (Claude, Claude Code, Claude Tag, Claude Platform), phát triển AI Fluency và cách AI hoạt động. Nhóm "Build with Claude" liệt kê: **Claude Code 101** (12 bài, 1,5 giờ), **Claude Code in action** (9 bài, 1 giờ), **Claude Platform 101** (13 bài, 1,5 giờ), Introduction to agent skills (6 bài), Introduction to subagents (4 bài), **Building with the Claude API** (67 bài, 8 bài kiểm tra, 9 giờ; có bản cho Amazon Bedrock và Google Cloud), **Introduction to MCP** (10 bài), MCP advanced topics (11 bài), Tool use with the Messages API (9 bài), Introduction to evals (4 bài); kèm hướng dẫn ngắn và liên kết tới docs, cookbooks. Nhóm AI Fluency có AI Fluency: Framework and foundations (14 bài, 4 giờ) và AI capabilities and limitations (13 bài) |
+| Vì sao đáng tham khảo | - Là bản thay thế cập nhật cho `anthropics/courses` đã archived: có Claude Code, Skills, subagents, MCP, tool use và evals.<br>- Mô tả "Free AI education from Anthropic" trên meta và trang chủ; xem được không cần đăng nhập, đăng nhập bằng tài khoản Claude để lưu tiến độ và nhận huy hiệu (theo changelog).<br>- Trang bộ sưu tập vẫn dẫn tới `prompt-eng-interactive-tutorial`, cho thấy Anthropic còn dùng repo đó làm tài liệu chính thức dù nội dung cũ. |
+| Hạn chế / rủi ro | Nội dung đóng, không có mã nguồn hay phiên bản nên không ghim được; số khóa nhiều và đổi nhanh, nguồn bên thứ ba nêu 22 đến 28 khóa (chưa xác minh, trang chính thức không đưa tổng số); chính thức chỉ nói **huy hiệu hoàn thành**, bài viết ngoài nói thêm có chứng nhận trả phí qua Pearson VUE (chưa xác minh); một số khóa thực hành Claude Code cần gói trả phí (theo bài viết ngoài, chưa xác minh); điều kiện dùng và quyền riêng tư theo chính sách của Anthropic; các số bài và thời lượng đọc từ trang bộ sưu tập, có thể đã đổi |
+| So với | `anthropics/courses` (cũ, archived, CC BY-NC, mục 08); `claude-cookbooks` (mã chạy được, MIT, mục 17); `prompt-eng-interactive-tutorial` (khóa prompt cũ, mục 17); `generative-ai-for-beginners` (khóa Microsoft, MIT, mục 08) |
+| Tích hợp | Dùng làm lộ trình tự học chính thức; không sao chép nội dung vào sản phẩm khác (không có license cho phép); với đội nhóm, dùng như bài đọc bắt buộc rồi đối chiếu với `claude-cookbooks` để lấy mã; kiểm lại số khóa và điều kiện miễn phí khi dùng để tuyên bố với người khác |
+| Liên quan | mục 08 (`anthropics-courses`), mục 17 (`claude-cookbooks`, `prompt-engineering-interactive-tutorial`), mục 04 (MCP), mục 21 (khóa AI-native SDLC playbook đã nhắc ở SOURCES) |
+| Nguồn | [academy.claude.com](https://academy.claude.com/) · [Build with Claude](https://academy.claude.com/collections/build-with-claude) · [changelog 20/8/2026](https://claude.com/changelog/claude-academy) · bài viết ngoài về số khóa và huy hiệu (chưa xác minh): [dev.to](https://dev.to/amareswer/anthropic-academy-free-claude-courses-and-certificates-22ki), [vanja.io](https://vanja.io/claude-academy/) |
