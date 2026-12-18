@@ -33,7 +33,7 @@
 
 ## Tiêu chí và điểm
 
-Điểm 0-10 = **nổi tiếng** (0-3: sao và mức dùng; chỉ là chỉ báo) + **chất lượng đáng học** (0-3: đã đọc file thấy cách làm chặt chẽ; mục chỉ đọc tài liệu tối đa 1; 3 điểm cần đọc từ 3 file) + **áp dụng được** (0-2) + **quyền dùng** (0-2: license dễ dãi 2, có điều kiện 1, không 0). Chỉ giữ mẫu từ 6 điểm.
+Điểm 0-10 = **nổi tiếng** (0-3: sao và mức dùng; chỉ là chỉ báo) + **chất lượng đáng học** (0-3: đã đọc file thấy cách làm chặt chẽ; mục chỉ đọc tài liệu tối đa 1; 3 điểm cần đọc từ 3 file) + **áp dụng được** (0-2) + **quyền dùng** (0-2: license dễ dãi 2, có điều kiện 1, không 0). Chỉ giữ mẫu từ 6 điểm. Ngoại lệ riêng cho **website theo ngành**: repo không có LICENSE (quyền dùng 0) vẫn nhận từ 5 điểm làm mẫu *chỉ tham khảo bố cục*, và mục **Tránh/giới hạn** của mẫu đó luôn ghi là không sao chép mã, nội dung hay asset (không có LICENSE nghĩa là mặc định mọi quyền được giữ). Lọc bằng `reuse="open"` hoặc `reuse="permissive"` trong thư viện để bỏ các mẫu này.
 
 ## Cách agent dùng
 

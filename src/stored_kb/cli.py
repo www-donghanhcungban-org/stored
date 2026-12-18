@@ -69,7 +69,12 @@ def main(argv=None) -> int:
         action="append",
         help="ngành của mẫu site (vd fnb, saas, fashion, english)",
     )
-    ex.add_argument("--min-score", type=int, default=6)
+    ex.add_argument(
+        "--min-score",
+        type=int,
+        default=None,
+        help="mặc định theo ngưỡng của kho (6; mẫu website chỉ tham khảo bố cục từ 5)",
+    )
     ex.add_argument("--reuse", choices=["permissive", "open", "any"], default="any")
     ex.add_argument("--limit", type=int, default=20)
     e1 = sub.add_parser("exemplar", help="chi tiết một mẫu")

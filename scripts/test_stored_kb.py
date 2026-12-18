@@ -108,8 +108,21 @@ class Exemplars(unittest.TestCase):
     def test_loaded_and_threshold(self):
         ex = LIB.exemplars(limit=None, min_score=0)
         self.assertTrue(ex)
-        self.assertTrue(all(6 <= e["score"] <= 10 for e in ex))
-        self.assertEqual(LIB.exemplar_meta["count"], len(ex))
+        meta = LIB.exemplar_meta
+        for e in ex:
+            ref = e["type"] == "site" and e["score_parts"]["rights"] == 0
+            floor = meta["threshold_ref"] if ref else meta["threshold"]
+            self.assertTrue(floor <= e["score"] <= 10, e["id"])
+        self.assertEqual(meta["count"], len(ex))
+        # mặc định (min_score=None) giữ đúng mọi mẫu của kho, kể cả mẫu site chỉ tham khảo bố cục
+        self.assertEqual(len(LIB.exemplars(limit=None)), len(ex))
+        # reuse="open" loại mẫu rights 0
+        self.assertTrue(
+            all(
+                e["score_parts"]["rights"] >= 1
+                for e in LIB.exemplars(reuse="open", limit=None)
+            )
+        )
 
     def test_type_filter_and_all_four_types(self):
         for t in sorted({e["type"] for e in LIB.exemplars(limit=None)}):

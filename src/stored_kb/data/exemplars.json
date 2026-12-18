@@ -1,6 +1,7 @@
 {
   "meta": {
     "threshold": 6,
+    "threshold_ref": 5,
     "count": 345,
     "as_of": "2026-12-18"
   },

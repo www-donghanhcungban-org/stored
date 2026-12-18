@@ -72,6 +72,36 @@ class Validate(unittest.TestCase):
             )
         )
 
+    def test_site_without_license_is_reference_only(self):
+        ref = {"fame": 0, "quality": 3, "transfer": 2, "rights": 0}
+        site = dict(
+            type="site", industry="fnb", score_parts=ref, license="không có LICENSE"
+        )
+        # 5 điểm, rights 0, avoid có "không sao chép": hợp lệ
+        self.assertEqual(errs(item(avoid="không sao chép mã hay ảnh", **site)), [])
+        # thiếu lời dặn không sao chép: lỗi
+        self.assertTrue(
+            any("không sao chép" in x for x in errs(item(avoid="tránh", **site)))
+        )
+        # dưới 5 điểm vẫn lỗi
+        low = dict(
+            site, score_parts={"fame": 0, "quality": 2, "transfer": 2, "rights": 0}
+        )
+        self.assertTrue(
+            any("dưới ngưỡng 5" in x for x in errs(item(avoid="không sao chép", **low)))
+        )
+        # loại khác không được hưởng ngoại lệ (5 điểm vẫn dưới ngưỡng 6)
+        other = dict(type="ui", score_parts=ref)
+        self.assertTrue(
+            any(
+                "dưới ngưỡng 6" in x
+                for x in errs(item(avoid="không sao chép", **other))
+            )
+        )
+        # site phải có industry hợp lệ; industry không dùng cho loại khác
+        self.assertTrue(any("industry" in x for x in errs(item(type="site"))))
+        self.assertTrue(any("industry" in x for x in errs(item(industry="fnb"))))
+
     def test_docs_read_caps_quality(self):
         self.assertTrue(
             any("docs-read" in x for x in errs(item(verification_level="docs-read")))

@@ -76,7 +76,7 @@ class Library:
         *,
         type: STR_OR_LIST = None,
         industry: STR_OR_LIST = None,
-        min_score: int = 6,
+        min_score: Optional[int] = None,
         reuse: str = "any",
         limit: Optional[int] = 20,
     ) -> list[dict]:
@@ -91,8 +91,17 @@ class Library:
         industries = _as_set(industry)
         tokens = fold(query).split()
         scored = []
+        meta = self.exemplar_meta
         for e in self._exemplars:
-            if e["score"] < min_score or e["score_parts"]["rights"] < REUSE_MIN[reuse]:
+            if min_score is not None:
+                floor = min_score
+            elif e["type"] == "site" and e["score_parts"]["rights"] == 0:
+                floor = meta.get(
+                    "threshold_ref", meta["threshold"]
+                )  # chỉ tham khảo bố cục
+            else:
+                floor = meta["threshold"]
+            if e["score"] < floor or e["score_parts"]["rights"] < REUSE_MIN[reuse]:
                 continue
             if types and e["type"] not in types:
                 continue

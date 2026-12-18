@@ -15,6 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = "data/exemplars.json"
 PKG = "src/stored_kb/data/exemplars.json"
 THRESHOLD = 6
+# Riêng loại `site`: repo không có LICENSE (rights 0) vẫn nhận từ 5 điểm làm mẫu
+# "chỉ tham khảo bố cục"; mẫu đó bắt buộc ghi rõ trong `avoid` là không sao chép mã/asset.
+THRESHOLD_REF = 5
 TYPES = {
     "ui": (
         "Giao diện và hệ thiết kế",
@@ -229,8 +232,14 @@ def validate(data, catalog_ids):
                     and len(e["files_read"]) < 3
                 ):
                     errs.append(f"{w}: quality 3 cần đọc ít nhất 3 file")
-                if score(e) < THRESHOLD:
-                    errs.append(f"{w}: tổng điểm {score(e)} dưới ngưỡng {THRESHOLD}")
+                ref_only = e.get("type") == "site" and sp["rights"] == 0
+                thr = THRESHOLD_REF if ref_only else THRESHOLD
+                if score(e) < thr:
+                    errs.append(f"{w}: tổng điểm {score(e)} dưới ngưỡng {thr}")
+                if ref_only and "sao chép" not in e.get("avoid", ""):
+                    errs.append(
+                        f"{w}: mẫu site không có quyền dùng (rights 0) phải ghi trong avoid là không sao chép"
+                    )
         blob = json.dumps(e, ensure_ascii=False)
         if BAD_CHARS.search(blob):
             errs.append(f"{w}: chứa ký tự điều khiển/ẩn Unicode")
@@ -276,6 +285,7 @@ def render(data, catalog_pf):
     pkg = {
         "meta": {
             "threshold": THRESHOLD,
+            "threshold_ref": THRESHOLD_REF,
             "count": len(items),
             "as_of": data["meta"]["as_of"],
         },
@@ -337,7 +347,7 @@ def render(data, catalog_pf):
 
 ## Tiêu chí và điểm
 
-Điểm 0-10 = **nổi tiếng** (0-3: sao và mức dùng; chỉ là chỉ báo) + **chất lượng đáng học** (0-3: đã đọc file thấy cách làm chặt chẽ; mục chỉ đọc tài liệu tối đa 1; 3 điểm cần đọc từ 3 file) + **áp dụng được** (0-2) + **quyền dùng** (0-2: license dễ dãi 2, có điều kiện 1, không 0). Chỉ giữ mẫu từ {THRESHOLD} điểm.
+Điểm 0-10 = **nổi tiếng** (0-3: sao và mức dùng; chỉ là chỉ báo) + **chất lượng đáng học** (0-3: đã đọc file thấy cách làm chặt chẽ; mục chỉ đọc tài liệu tối đa 1; 3 điểm cần đọc từ 3 file) + **áp dụng được** (0-2) + **quyền dùng** (0-2: license dễ dãi 2, có điều kiện 1, không 0). Chỉ giữ mẫu từ {THRESHOLD} điểm. Ngoại lệ riêng cho **website theo ngành**: repo không có LICENSE (quyền dùng 0) vẫn nhận từ {THRESHOLD_REF} điểm làm mẫu *chỉ tham khảo bố cục*, và mục **Tránh/giới hạn** của mẫu đó luôn ghi là không sao chép mã, nội dung hay asset (không có LICENSE nghĩa là mặc định mọi quyền được giữ). Lọc bằng `reuse="open"` hoặc `reuse="permissive"` trong thư viện để bỏ các mẫu này.
 
 ## Cách agent dùng
 
