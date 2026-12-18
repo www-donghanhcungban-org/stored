@@ -52,6 +52,38 @@ TYPES = {
         "Dữ liệu, ML và biểu đồ",
         "mã dữ liệu, học máy và trực quan hoá viết gọn, đọc được, có thể học theo",
     ),
+    "security": (
+        "Bảo mật và chuỗi cung ứng",
+        "hướng dẫn, tiêu chuẩn và công cụ bảo mật để agent viết và rà mã an toàn",
+    ),
+    "a11y": (
+        "Khả năng truy cập",
+        "mẫu ARIA, công cụ kiểm a11y và tài liệu để agent dựng giao diện truy cập được",
+    ),
+    "cli": (
+        "Dòng lệnh và giao diện terminal",
+        "nguyên tắc và mã mẫu cho công cụ dòng lệnh, TUI có trải nghiệm tốt",
+    ),
+    "db": (
+        "Cơ sở dữ liệu và migration",
+        "công cụ schema, migration, truy vấn có kiểu và quy ước làm việc với CSDL",
+    ),
+    "mobile": (
+        "Ứng dụng di động",
+        "dự án mẫu và kiến trúc cho Android, iOS, Flutter, React Native",
+    ),
+    "game": (
+        "Trò chơi và engine",
+        "dự án mẫu, kiến trúc ECS và ví dụ cho phát triển game",
+    ),
+    "obs": (
+        "Quan sát hệ thống và i18n",
+        "telemetry, quy ước đặt tên metric/trace, đa ngôn ngữ và email có khuôn rõ",
+    ),
+    "edu": (
+        "Học tập và giáo trình",
+        "giáo trình, bài tập thực hành có cấu trúc để agent dựng tài liệu học",
+    ),
 }
 PARTS = {"fame": 3, "quality": 3, "transfer": 2, "rights": 2}
 STR_KEYS = [

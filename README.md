@@ -620,7 +620,7 @@ Mục 06 có hồ sơ mới (code-read tại `a15c61f`). Repo chỉ chứa skill
 3. Thêm dự án mới theo [TEMPLATE.md](TEMPLATE.md); luôn ghi ngày và nguồn cho số sao.
    Khi gửi link mới, kho được cập nhật theo [WORKFLOW.md](WORKFLOW.md) (đọc nguồn gốc, tác giả, nguồn ngoài, dự án tương tự, phân tích, ghi vào kho).
 4. Mọi nhận định "nổi tiếng/dẫn đầu" đều gắn mốc thời gian 10/2026 – cần cập nhật định kỳ (gợi ý: mỗi quý).
-5. Agent cần tìm skill/công cụ để áp dụng vào dự án của mình: dùng [adoption/](adoption/README.md), lớp chắt lọc chấm điểm 1-10 và chỉ giữ hồ sơ từ 6 điểm ([thang điểm](adoption/RUBRIC.md)), hoặc tra bằng [thư viện `stored_kb`](#thư-viện-stored_kb). Cần khuôn để bắt chước (hệ thiết kế, AGENTS.md/skill viết tốt, repo khởi tạo, chuyển động): dùng [exemplars/](exemplars/README.md), 30 mẫu nổi tiếng đã đọc mã, có điểm và điều không được sao chép.
+5. Agent cần tìm skill/công cụ để áp dụng vào dự án của mình: dùng [adoption/](adoption/README.md), lớp chắt lọc chấm điểm 1-10 và chỉ giữ hồ sơ từ 6 điểm ([thang điểm](adoption/RUBRIC.md)), hoặc tra bằng [thư viện `stored_kb`](#thư-viện-stored_kb). Cần khuôn để bắt chước (hệ thiết kế, AGENTS.md/skill viết tốt, repo khởi tạo, chuyển động, tài liệu, API, CI/CD, test, dữ liệu, bảo mật, a11y, CLI, CSDL, mobile, game, quan sát hệ thống, giáo trình): dùng [exemplars/](exemplars/README.md), 292 mẫu nổi tiếng trong 17 hạng mục (mỗi hạng mục từ 15 mẫu), đã đọc mã, có điểm và điều không được sao chép.
 
 ## Thư viện `stored_kb`
 

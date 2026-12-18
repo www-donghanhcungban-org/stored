@@ -1,8 +1,36 @@
 <!-- File sinh tự động bởi scripts/build_exemplars.py; sửa data/exemplars.json rồi chạy lại. -->
 
-# Mẫu tham khảo: CI/CD, phát hành và hạ tầng (8 mẫu)
+# Mẫu tham khảo: CI/CD, phát hành và hạ tầng (16 mẫu)
 
 Mẫu workflow CI, cấu hình phát hành, hạ tầng như mã và công cụ vận hành mẫu mực. Điểm theo [tiêu chí](README.md#tiêu-chí-và-điểm); sắp theo điểm giảm dần. Mỗi mẫu dẫn nguồn ghim commit; đây là tóm tắt bằng lời của kho, không phải bản sao nội dung gốc.
+
+## github/gitignore: bộ mẫu .gitignore có luật biên tập và kiểm định dạng (10/10)
+
+**Là khuôn chuẩn cho:** Khuôn viết và duy trì file .gitignore theo công nghệ: phạm vi hẹp, tách rule theo hệ điều hành/editor, chú thích lý do, kiểm định dạng bằng CI.
+
+[liên kết](https://github.com/github/gitignore) · `github/gitignore` · license: CC0-1.0 · ★ 176.562 (2026-12-18) · đọc mã tại `2dd7806f`
+
+Hồ sơ đầy đủ trong kho: [gitignore](../13-dev-stack-devops/README.md#chuyen-gitignore).
+
+**Vì sao hay:**
+
+- CONTRIBUTING.md buộc phạm vi hẹp: chỉ sửa một template mỗi PR, rule riêng của macOS chỉ nằm ở Global/macOS.gitignore, cấm rule trùng, mỗi thay đổi phải kèm liên kết tài liệu.
+- Python.gitignore để rule ở dạng comment cho thứ có tranh luận (ví dụ `# poetry.lock`) kèm giải thích nên commit hay không, thay vì ép một lựa chọn lên mọi người.
+- Global/Agents.gitignore liệt kê file cấu hình agent (AGENTS.md, .codex/) ở dạng comment vì chúng thường được commit; chỉ rule lịch sử/cục bộ như `.aider.chat.history.md` mới bật sẵn.
+- Workflow gitignore-formatting.yml chạy dos2unix, trailing-whitespace-fixer, end-of-file-fixer rồi `git diff --exit-code` để thất bại nếu file cần sửa; PR template hỏi trang chủ, lý do, tài liệu.
+
+**Học được:**
+
+- Tách .gitignore theo tầng: ngôn ngữ/framework, OS/editor (Global), cộng đồng (community).
+- Rule gây tranh cãi để dạng comment kèm lý do, rule chắc chắn (artifact, cache, secret cục bộ) mới bật.
+- Mỗi rule hoặc nhóm có tiêu đề comment nói nó sinh từ công cụ nào.
+- Kiểm định dạng file cấu hình bằng CI dựa trên diff, không dựa vào tay người.
+
+**Cách áp dụng:** Đọc CONTRIBUTING.md, Python.gitignore và Global/Agents.gitignore, rồi workflow gitignore-formatting.yml. Dùng khi tạo .gitignore cho repo mới hoặc đặt luật đóng góp cho bộ template.
+
+**Tránh/giới hạn:** Template là điểm khởi đầu, phải rà lại theo stack thật (không ignore lock file nếu dự án cần). Không phải mọi rule ở dạng comment nên bật. Giấy phép CC0 cho phép dùng tự do, nhưng vẫn kiểm từng template mới.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `CONTRIBUTING.md`, `.github/workflows/gitignore-formatting.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `Python.gitignore`, `Global/Agents.gitignore`, `Global/macOS.gitignore`, `Terraform.gitignore`.
 
 ## Awesome Compose: khuôn mẫu ứng dụng nhiều dịch vụ bằng Compose (10/10)
 
@@ -30,6 +58,88 @@ Hồ sơ đầy đủ trong kho: [docker-awesome-compose](../08-awesome-lists-le
 **Tránh/giới hạn:** Không nhất quán: chỉ 8 trong 39 file compose có healthcheck; nginx-flask-mongo dùng image: mongo không ghim tag và không có secret; nhiều mẫu dùng tag trôi (postgres:alpine). Là mẫu dev, không phải cấu hình production. Ảnh/biểu tượng (awesome-compose.jpg, \*.svg) không sao chép dù CC0 không bắt buộc ghi nguồn, nhãn hiệu Docker vẫn áp dụng.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `CONTRIBUTING.md`, `nginx-golang-postgres/compose.yaml`, `nginx-flask-mongo/compose.yaml`, `nginx-flask-mongo/README.md`.
+
+## microservices-demo: Kustomize base + components và manifest cứng hóa (10/10)
+
+**Là khuôn chuẩn cho:** Khuôn tổ chức manifest Kubernetes: base nhỏ, tính năng tùy chọn tách thành Kustomize Component bật/tắt bằng comment, kèm CI build thử mọi tổ hợp.
+
+[liên kết](https://github.com/GoogleCloudPlatform/microservices-demo) · `GoogleCloudPlatform/microservices-demo` · license: Apache-2.0 · ★ 21.280 (2026-12-18) · đọc mã tại `10186d66`
+
+Hồ sơ đầy đủ trong kho: [googlecloudplatform-microservices-demo](../29-software-architecture-api-contracts/README.md#anhkysuai-2026-11-23-googlecloudplatform-microservices-demo).
+
+**Vì sao hay:**
+
+- kustomize/kustomization.yaml chỉ gồm `resources: base` và danh sách component dạng comment, ghi rõ ba component ảnh phải chạy cuối theo đúng thứ tự.
+- Mỗi component (memorystore, network-policies, service-mesh-istio, ...) có kustomization riêng loại Component; memorystore dùng patch thay REDIS\_ADDR và `$patch: delete` xóa redis-cart thay vì sửa base.
+- network-policies bật deny-all (podSelector rỗng, cả Ingress và Egress) rồi mở lẻ từng dịch vụ bằng file riêng, tổng 13 tài nguyên.
+- kustomize/tests chứa ba tổ hợp (memorystore, istio, spanner kèm toàn bộ component) và workflow kustomize-build-ci.yaml chạy `kustomize build` cho từng thư mục khi file thay đổi.
+- cartservice.yaml cứng hóa: `runAsNonRoot`, drop ALL capabilities, `readOnlyRootFilesystem: true`, `allowPrivilegeEscalation: false`, có requests/limits.
+
+**Học được:**
+
+- Giữ base tối giản, mỗi tùy chọn là một Component độc lập có README.
+- Kiểm CI bằng cách build thử các tổ hợp component, kích hoạt theo `paths:` chỉ khi thư mục kustomize đổi.
+- Cách mặc định an toàn: deny-all rồi allow từng đường đi, container không root, rootfs chỉ đọc.
+- Component sửa tag/registry ảnh đặt cuối để kết quả không phụ thuộc thứ tự khác.
+
+**Cách áp dụng:** Đọc kustomize/kustomization.yaml, một component (memorystore) và kustomize-build-ci.yaml, rồi cartservice.yaml. Dùng khi dựng bộ manifest nhiều biến thể môi trường mà không muốn nhân đôi YAML.
+
+**Tránh/giới hạn:** Là demo: ảnh trỏ registry của Google, tên dự án CI và branding (Cymbal) không được sao chép. Tag action trong CI chưa ghim SHA. File README/branding thuộc thương hiệu riêng.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `kustomize/kustomization.yaml`, `kustomize/components/network-policies/kustomization.yaml`, `kustomize/components/network-policies/network-policy-deny-all.yaml`, `kustomize/components/memorystore/kustomization.yaml`, `kustomize/components/container-images-tag/kustomization.yaml`, `kustomize/tests/README.md`, `.github/workflows/kustomize-build-ci.yaml`, `kubernetes-manifests/cartservice.yaml`.
+
+## actions/checkout: CI chống lệch dist và kiểm e2e bằng script verify (10/10)
+
+**Là khuôn chuẩn cho:** Khuôn CI cho một GitHub Action viết bằng TypeScript: bắt bản build lệch mã nguồn, sinh tài liệu từ action.yml, kiểm e2e bằng chính action trên ba hệ điều hành.
+
+[liên kết](https://github.com/actions/checkout) · `actions/checkout` · license: MIT · ★ 9.075 (2026-12-18) · đọc mã tại `f548e57e`
+
+**Vì sao hay:**
+
+- check-dist.yml cài, build rồi `git diff --ignore-space-at-eol dist/` và thoát lỗi nếu khác, kèm giải thích ở đầu file vì sao dist/index.js phải khớp.
+- test.yml chạy job build (npm ci, build, format-check, lint, test) rồi `__test__/verify-no-unstaged-changes.sh`; script này in git status/diff và gợi ý lệnh sửa cục bộ.
+- Job test dùng ma trận ubuntu/macos/windows, gọi `uses: ./` với nhánh dữ liệu test-data/... rồi chạy từng script verify-\*.sh khẳng định trạng thái .git, sparse-checkout, submodule.
+- generate-docs.ts viết lại mục usage trong README giữa hai mốc `<!-- start usage -->` và `<!-- end usage -->` từ action.yml, nên tài liệu không lệch khai báo input.
+- unsafe-pr-checkout-helper.ts chặn checkout PR không tin cậy khi sự kiện là pull\_request\_target hoặc workflow\_run, trừ khi người dùng bật cờ cho phép rõ ràng.
+
+**Học được:**
+
+- Mọi file sinh ra (dist, tài liệu) có bước CI dựng lại rồi so diff.
+- Test e2e của action: dùng chính action với dữ liệu cố định rồi verify bằng script shell nhỏ, mỗi script một khẳng định.
+- Thông báo lỗi nêu lệnh sửa cục bộ chính xác.
+- Mặc định an toàn với sự kiện nguy hiểm, mở cổng bằng cờ đặt tên rõ ràng.
+
+**Cách áp dụng:** Đọc check-dist.yml, test.yml, \_\_test\_\_/verify-no-unstaged-changes.sh, rồi generate-docs.ts. Áp dụng cho action/CLI có artifact build commit vào repo hoặc tài liệu sinh từ metadata.
+
+**Tránh/giới hạn:** Workflow dùng tag (@v7, @v6) chưa ghim SHA; dependabot gom minor/patch, duyệt tay major. Phần dữ liệu test nằm ở các nhánh test-data riêng nên không tái dùng được nguyên xi. Chưa chạy thử.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/workflows/check-dist.yml`, `.github/workflows/test.yml`, `__test__/verify-no-unstaged-changes.sh`, `__test__/verify-basic.sh`, `src/misc/generate-docs.ts`, `.github/dependabot.yml`, `src/unsafe-pr-checkout-helper.ts`.
+
+## cert-manager: Makefile module dùng chung, verify/generate và Renovate cho biến (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn dùng Makefile như giao diện chuẩn của dự án lớn: module chung ghim hash bằng klone, nhóm target verify/generate, Renovate cập nhật biến phiên bản trong .mk.
+
+[liên kết](https://github.com/cert-manager/cert-manager) · `cert-manager/cert-manager` · license: Apache-2.0 · ★ 14.215 (2026-12-18) · đọc mã tại `7b260711`
+
+**Vì sao hay:**
+
+- klone.yaml liệt kê các module Makefile chung của tổ chức, mỗi module ghim `repo_hash` 19330d8...; Makefile gốc nạp theo thứ tự 00\_mod.mk, 01\_mod.mk, 02\_mod.mk của repo rồi của module (`-include make/_shared/*/00_mod.mk`).
+- make/ci.mk đăng ký kiểm tra vào danh sách chung bằng `shared_verify_targets += verify-errexit` (và các target generate), nên một lệnh verify chạy cả bộ.
+- make/02\_mod.mk đặt chú thích `# renovate: datasource=go packageName=sigs.k8s.io/gateway-api` ngay trên biến phiên bản; renovate.json5 có customManagers regex đọc cú pháp này, và base\_images.mk ghim ảnh distroless theo `@sha256:` từng kiến trúc.
+- hack/verify-errexit.sh tự kiểm mọi script shell phải bật errexit, như một hàng rào lặp lại.
+
+**Học được:**
+
+- Dùng Make làm điểm vào duy nhất, chia thành các file .mk theo chủ đề.
+- Ghim module chung theo hash và có lệnh nâng cấp rõ ràng.
+- Gắn chú thích `renovate:` vào biến phiên bản để bot nâng được cả trong Makefile.
+- Biến mỗi quy ước lặp lại thành script verify và đăng ký vào nhóm verify chung.
+
+**Cách áp dụng:** Đọc klone.yaml, Makefile (phần include), make/ci.mk, make/02\_mod.mk và renovate.json5. Dùng cho dự án Go/đa dịch vụ muốn gom lệnh chuẩn và tự động hóa cập nhật phụ thuộc.
+
+**Tránh/giới hạn:** Phụ thuộc kho makefile-modules riêng của cert-manager và hệ công cụ bin\_dir tự lập; đây là hạ tầng nặng, không nên sao chép cho dự án nhỏ. Chưa chạy `make`. Logo và nhãn hiệu cert-manager không được sao chép.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `klone.yaml`, `Makefile`, `make/ci.mk`, `make/02_mod.mk`, `make/base_images.mk`, `.github/renovate.json5`, `hack/verify-errexit.sh`.
 
 ## Changesets: tệp thay đổi theo PR và workflow phát hành bảo mật (9/10)
 
@@ -85,6 +195,32 @@ Hồ sơ đầy đủ trong kho: [changesets](../32-platform-delivery-engineerin
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE`, `ci/node.js.yml`, `ci/properties/node.js.properties.json`, `ci/docker-publish.yml`, `script/validate-data/index.ts`, `.github/workflows/validate-data.yaml`.
 
+## fluxcd/flux2: workflow phát hành có SLSA, cosign và quyền theo job (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn pipeline phát hành CLI + image + manifest OCI: quyền tối thiểu theo job, ký keyless, provenance SLSA tách job riêng, ma trận phiên bản Kubernetes khi kiểm tra.
+
+[liên kết](https://github.com/fluxcd/flux2) · `fluxcd/flux2` · license: Apache-2.0 · ★ 8.814 (2026-12-18) · đọc mã tại `6aedc27d`
+
+**Vì sao hay:**
+
+- release.yaml đặt `permissions: contents: read` ở gốc; chỉ job phát hành mới nâng `contents: write`, `id-token: write # needed for keyless signing`, `packages: write`, mỗi quyền có chú thích lý do.
+- Mọi action ghim SHA kèm phiên bản (checkout, setup-go, goreleaser-action, cosign-installer...); job phát hành xuất `hashes`, `image_url`, `image_digest` làm output cho job sau.
+- Provenance tách thành ba job gọi `generator_generic_slsa3.yml` và `generator_container_slsa3.yml` của slsa-framework (ghim v2.1.0), mỗi job chỉ có quyền `actions: read`, `id-token: write` và quyền tải lên cần thiết.
+- conformance.yaml chạy e2e trên ma trận `KUBERNETES_VERSION: [1.35.2, 1.36.1, 1.37.0]` kèm chú thích đồng bộ với endoflife.date; dependabot gom mọi cập nhật actions thành một PR hằng tháng.
+
+**Học được:**
+
+- Tách job build/ký khỏi job provenance, truyền hash và digest bằng outputs.
+- Chú thích lý do ngay cạnh mỗi quyền được nâng.
+- Đẩy artifact (manifest) lên OCI rồi ký bằng cosign sau khi đẩy.
+- Ma trận kiểm thử theo các phiên bản nền còn được hỗ trợ, có nguồn tham chiếu.
+
+**Cách áp dụng:** Đọc release.yaml từ đầu đến hết, sau đó conformance.yaml và dependabot.yml. Dùng khi thiết kế pipeline phát hành có chữ ký và chứng nhận nguồn gốc.
+
+**Tránh/giới hạn:** Dùng runner lớn riêng (nhóm Default Larger Runners), tài khoản bot và secret của dự án: không bắt chước. Một số action ghim `# main` thay vì tag, không phải điểm nên theo. Chưa chạy thử.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/workflows/release.yaml`, `.github/workflows/conformance.yaml`, `.github/workflows/scan.yaml`, `.github/dependabot.yml`.
+
 ## release-please: cấu hình manifest cho phát hành bằng Release PR (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn để tự động hóa phát hành từ Conventional Commits bằng hai file cấu hình trong repo (config và manifest), kể cả monorepo.
@@ -139,6 +275,35 @@ Hồ sơ đầy đủ trong kho: [release-please](../13-dev-stack-devops/README.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `.pre-commit-hooks.yaml`, `.pre-commit-config.yaml`, `tox.ini`, `tests/readme_test.py`, `tests/check_json_test.py`, `.github/workflows/main.yml`.
 
+## Cosign: workflow quyền tối thiểu, ghim SHA, kiểm lệch tài liệu sinh (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn CI cho công cụ bảo mật chuỗi cung ứng: permissions rỗng mặc định, action ghim SHA, kiểm tài liệu sinh tự động không lệch.
+
+[liên kết](https://github.com/sigstore/cosign/tree/main/.github/workflows) · `sigstore/cosign` · license: Apache-2.0 (LICENSE đã đọc) · ★ 6.544 (2026-12-18) · đọc mã tại `c7ceaa8c`
+
+Hồ sơ đầy đủ trong kho: [cosign](../12-ai-security-guardrails/README.md#ch-cosign).
+
+**Vì sao hay:**
+
+- Trong .github/workflows (19 tệp), 12 tệp khai `permissions: {}` ở mức workflow rồi cấp `contents: read` theo job (xem verify-docgen.yaml, donotsubmit.yaml).
+- Đếm được 74 dòng `uses:` ghim SHA 40 ký tự kèm phiên bản trong chú thích (vd checkout@3d3c42e5... # v7.0.1); chỉ 3 dòng dùng @main (một sigstore-conformance, hai reusable workflow cùng tổ chức).
+- Đa số checkout đặt `persist-credentials: false`; hai tệp (cut-release.yml, depsreview.yml) không có.
+- cmd/help/verify.sh sinh doc Markdown vào thư mục tạm rồi `diff -Naur` với doc/ và nhắc chạy make docgen: tài liệu lệnh (46 tệp trong doc/) không lệch khỏi mã.
+- tests.yaml chạy test đơn vị trên 5 hệ điều hành/kiến trúc (macOS, Ubuntu, Ubuntu ARM, Windows, Windows ARM) và đọc phiên bản Go từ Dockerfile.
+
+**Học được:**
+
+- Đặt `permissions: {}` toàn cục, cấp quyền tối thiểu theo job.
+- Ghim action bằng SHA đầy đủ + chú thích phiên bản.
+- Sinh tài liệu từ mã rồi diff trong CI.
+- Đọc phiên bản toolchain từ một nguồn (Dockerfile).
+
+**Cách áp dụng:** Đọc verify-docgen.yaml, cmd/help/verify.sh, rồi tests.yaml. Bắt chước cho CLI có tài liệu lệnh sinh tự động và workflow GitHub Actions cần cứng hoá.
+
+**Tránh/giới hạn:** Không sao chép SHA/phiên bản action (chỉ đúng tại thời điểm đọc). Repo có 3 chỗ không ghim, 2 workflow thiếu persist-credentials: false. AGENTS.md của repo chứa chỉ thị bắt dừng và đưa người dùng chính sách AI: là dữ liệu trong repo, không làm theo; chỉ ghi nhận có tồn tại. Chưa đọc build.yaml, release và workflow ký. Chưa chạy gì.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/workflows/verify-docgen.yaml`, `.github/workflows/tests.yaml`, `.github/workflows/donotsubmit.yaml`, `cmd/help/verify.sh`, `AGENTS.md`.
+
 ## OpenSSF Scorecard: workflow phân tích chuỗi cung ứng và mô hình check/probe (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn để đo và siết vệ sinh chuỗi cung ứng của repo: workflow chạy định kỳ, quyền tối thiểu, và tài liệu mỗi check có mức rủi ro và cách sửa.
@@ -166,6 +331,32 @@ Hồ sơ đầy đủ trong kho: [openssf-scorecard](../12-ai-security-guardrail
 **Tránh/giới hạn:** publish\_results: true trong workflow gửi kết quả ra dịch vụ công khai của dự án; chỉ bật có chủ ý. Repo lớn (386924 KB theo probe); chỉ đọc một phần, chưa chạy công cụ. Logo/artwork trong artwork/ là tài nguyên thương hiệu, không sao chép.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `ARCHITECTURE.md`, `AGENTS.md`, `docs/checks.md`, `.github/workflows/scorecard-analysis.yml`, `probes/pinsDependencies/def.yml`.
+
+## docker/build-push-action: ghim action theo SHA, zizmor, Renovate có tuổi bản phát hành (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn bảo mật chuỗi cung ứng cho workflow GitHub Actions: ghim mọi action theo SHA kèm chú thích semver, quét workflow bằng zizmor, cập nhật bằng Renovate có độ trễ an toàn.
+
+[liên kết](https://github.com/docker/build-push-action) · `docker/build-push-action` · license: Apache-2.0 · ★ 5.449 (2026-12-18) · đọc mã tại `37a9a50a`
+
+**Vì sao hay:**
+
+- Mọi `uses:` trong ci.yml/validate.yml ghim theo SHA 40 ký tự kèm chú thích phiên bản (ví dụ actions/checkout@3d3c42e... # v7.0.1), không dùng tag trôi.
+- Mọi workflow đều khai `permissions: contents: read` ở cấp gốc và `concurrency` với `cancel-in-progress: true`; chỉ job zizmor mới được nâng thêm `security-events: write`.
+- zizmor.yml chạy ở mức `persona: pedantic` với ngưỡng `min-severity: medium`; file .github/zizmor.yml chỉ loại trừ có lý do một workflow tái sử dụng (.e2e-run.yml) khỏi luật excessive-permissions.
+- renovate.json5 dùng preset `helpers:pinGitHubActionDigestsToSemver`, `minimumReleaseAge` 2 ngày, và tắt tự nâng devDependencies; tiền tố commit tách theo trình quản lý (`deps(ci)`, `deps(npm)`).
+
+**Học được:**
+
+- Ghim action theo SHA đầy đủ, ghi phiên bản trong chú thích để Renovate nâng được.
+- Mặc định quyền tối thiểu ở cấp workflow, nâng quyền theo từng job và có chú thích lý do.
+- Đặt độ trễ phát hành (minimumReleaseAge) cho bản mới, miễn trừ có chủ đích cho nguồn tin cậy của chính mình.
+- Ngoại lệ của linter workflow đặt trong file cấu hình riêng, kèm câu giải thích.
+
+**Cách áp dụng:** Đọc zizmor.yml, .github/zizmor.yml rồi renovate.json5 trước, sau đó xem đầu ci.yml để thấy cách ghim. Bắt chước trong mọi repo dùng GitHub Actions: thêm job zizmor, ghim SHA, bật Renovate với preset ghim digest.
+
+**Tránh/giới hạn:** Workflow zizmor gọi workflow tái sử dụng của tổ chức crazy-max (ghim SHA); dự án khác phải tự có hoặc gọi trực tiếp zizmor. Giá trị version/runner (ubuntu-26.04) chỉ đúng tại thời điểm đọc. Không sao chép tên tổ chức, tài khoản registry hay thông tin e2e.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/workflows/zizmor.yml`, `.github/zizmor.yml`, `.github/renovate.json5`, `.github/workflows/ci.yml`, `.github/workflows/validate.yml`.
 
 ## terraform-aws-vpc: cấu trúc module Terraform cộng đồng (9/10)
 
@@ -220,3 +411,29 @@ Hồ sơ đầy đủ trong kho: [goreleaser](../13-dev-stack-devops/README.md#g
 **Tránh/giới hạn:** Repo có hai tầng license: LICENSE.md là MIT cho phần OSS, còn EULA.md quy định GoReleaser Pro thương mại. Chính .goreleaser.yaml đặt pro: true và dùng tính năng Pro nên có thể chứa khóa chỉ dành cho Pro (chưa đối chiếu từng khóa); kiểm schema OSS trước khi sao chép. Chưa chạy goreleaser. Tên/logo thương hiệu không sao chép.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE.md`, `EULA.md`, `.goreleaser.yaml`, `.github/workflows/release.yml`, `AGENTS.md`, `THREAT_MODEL.md`.
+
+## geerlingguy/ansible-role-docker: role Ansible kiểm thử Molecule đa distro (8/10)
+
+**Là khuôn chuẩn cho:** Khuôn role Ansible dùng lại được: biến theo họ hệ điều hành, kiểm bằng Molecule trên ma trận distro trong CI, lint tách job riêng, chạy lịch hằng tuần.
+
+[liên kết](https://github.com/geerlingguy/ansible-role-docker) · `geerlingguy/ansible-role-docker` · license: MIT · ★ 2.311 (2026-12-18) · đọc mã tại `5daab495`
+
+**Vì sao hay:**
+
+- ci.yml có job Lint (yamllint) tách khỏi job Molecule và ma trận 8 distro (rockylinux10 đến opensuseleap16), chạy cả theo lịch `0 7 * * 0` để bắt vỡ do phía thượng nguồn.
+- molecule.yml chọn distro qua biến `MOLECULE_DISTRO` (mặc định rockylinux9) nên cùng một kịch bản chạy cục bộ và trong CI; chạy container privileged với cgroup host để có systemd.
+- verify.yml kiểm hành vi thật: `docker version`, dịch vụ đang active, kéo hello-world; các lệnh chỉ đọc có `changed_when: false` để bảo đảm tính lũy đẳng.
+- tasks/main.yml nạp biến theo `first_found` (distribution, os\_family, main) và tách setup-Debian/RedHat/Suse; defaults/main.yml khai các tùy chọn như `docker_edition`, `docker_install_compose_plugin`, `docker_users`.
+
+**Học được:**
+
+- Mỗi role có converge + verify riêng, verify khẳng định kết quả chứ không chỉ chạy qua.
+- Chọn biến theo `first_found` từ tên distro đến os\_family đến mặc định, thay cho chuỗi if.
+- Ma trận distro trong CI thông qua biến môi trường, thêm lịch tuần để phát hiện hồi quy ngoài ý muốn.
+- Mặc định ở defaults/, giá trị theo OS ở vars/, tài liệu hóa trong README.
+
+**Cách áp dụng:** Đọc molecule.yml, ci.yml rồi verify.yml, sau đó tasks/main.yml. Dùng làm khuôn khi viết role/hạ tầng như mã cần kiểm trên nhiều bản Linux.
+
+**Tránh/giới hạn:** Cần Docker privileged và cgroup host nên không chạy được trên runner thiếu đặc quyền; `.ansible-lint` bỏ qua vài luật (yaml, risky-shell-pipe, role-name) nên không coi đó là chuẩn lint nghiêm. Action đang dùng tag (checkout@v4) chưa ghim SHA. Chưa chạy thử.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `molecule/default/molecule.yml`, `molecule/default/verify.yml`, `molecule/default/converge.yml`, `.github/workflows/ci.yml`, `tasks/main.yml`, `defaults/main.yml`, `.ansible-lint`.

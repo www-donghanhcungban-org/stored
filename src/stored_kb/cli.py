@@ -53,6 +53,14 @@ def main(argv=None) -> int:
             "ops",
             "test",
             "data",
+            "security",
+            "a11y",
+            "cli",
+            "db",
+            "mobile",
+            "game",
+            "obs",
+            "edu",
         ],
     )
     ex.add_argument("--min-score", type=int, default=6)
