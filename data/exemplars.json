@@ -13631,6 +13631,2658 @@
         "transfer": 2,
         "rights": 2
       }
+    },
+    {
+      "id": "site-vcard-portfolio-sidebar-tabs",
+      "type": "site",
+      "industry": "creative",
+      "name": "vCard: portfolio một trang sidebar + tab thuần HTML/CSS/JS",
+      "repo": "codewithsadee/vcard-personal-portfolio",
+      "url": "https://github.com/codewithsadee/vcard-personal-portfolio",
+      "exemplar_of": "khuôn trang portfolio cá nhân sáng tạo kiểu danh thiếp: sidebar thông tin cố định, năm tab (About, Resume, Portfolio, Blog, Contact), lọc dự án theo danh mục, không framework",
+      "why_good": [
+        "index.html (1200 dòng) tách rõ aside.sidebar và năm article có thuộc tính data-page (about, resume, portfolio, blog, contact); điều hướng bằng nút navbar-link có data-nav-link, không cần router.",
+        "Lọc dự án khai báo bằng dữ liệu: mỗi li.project-item mang data-filter-item và data-category (vd \"web design\"); script.js dùng hàm filterFunc, một bộ lọc cho cả dãy nút lẫn select trên mobile (data-select-item).",
+        "style.css đặt token ở :root: màu hsl đặt tên (--orange-yellow-crayola hsl(45,100%,72%), --eerie-black-1, --jet), thang cỡ chữ --fs-1..--fs-8 (24px đến 11px), năm mức bóng --shadow-1..5, hai thời lượng --transition-1/2.",
+        "Responsive mobile-first bằng 5 mốc min-width (450, 580, 768, 1024, 1250px) trong style.css 1881 dòng; ảnh dự án và blog có loading=\"lazy\" và alt riêng; form liên hệ giữ nút gửi disabled tới khi các data-form-input hợp lệ."
+      ],
+      "learn": [
+        "Dùng thuộc tính data-* làm móc cho JS (data-page, data-filter-item, data-category) để tách giao diện khỏi logic.",
+        "Đặt toàn bộ màu/cỡ chữ/bóng/transition thành biến :root có tên, rồi chỉ tham chiếu biến trong component.",
+        "Bố cục portfolio cá nhân: sidebar hồ sơ cố định + vùng nội dung đổi tab; trên mobile sidebar thu gọn có nút mở thêm.",
+        "Bộ lọc danh mục dùng một hàm dùng chung cho nút (desktop) và select (mobile)."
+      ],
+      "apply": "Đọc assets/css/style.css phần :root rồi index.html phần article.portfolio và script.js hàm filterFunc. Bắt chước cấu trúc sidebar + tab và bộ lọc data-category cho portfolio nhiếp ảnh, thiết kế, kiến trúc sư; thay token màu bằng bảng màu riêng.",
+      "avoid": "Không sao chép ảnh, avatar, logo khách hàng, tên và nội dung mẫu. Điều hướng chỉ là nút (button) không có URL/hash cho từng tab nên không chia sẻ/SEO được từng mục; phụ thuộc Ionicons và Poppins từ CDN. License MIT: giữ thông báo bản quyền khi dùng phần lớn mã.",
+      "license": "MIT",
+      "stars": 8194,
+      "stars_date": "2026-12-18",
+      "verified_ref": "927f09a6ef894a24cc8aef7a2e51f8e93ac306f7",
+      "verification_level": "code-read",
+      "files_read": [
+        "index.html",
+        "assets/css/style.css",
+        "assets/js/script.js",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/codewithsadee/vcard-personal-portfolio/blob/927f09a6ef894a24cc8aef7a2e51f8e93ac306f7/index.html",
+        "https://github.com/codewithsadee/vcard-personal-portfolio/blob/927f09a6ef894a24cc8aef7a2e51f8e93ac306f7/assets/css/style.css",
+        "https://github.com/codewithsadee/vcard-personal-portfolio/blob/927f09a6ef894a24cc8aef7a2e51f8e93ac306f7/assets/js/script.js"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-hugoblox-landing-blocks",
+      "type": "site",
+      "industry": "creative",
+      "name": "Hugo Blox Kit: trang chủ ghép từ block cấu hình bằng YAML",
+      "repo": "HugoBlox/kit",
+      "url": "https://github.com/HugoBlox/kit",
+      "exemplar_of": "khuôn trang chủ portfolio/hồ sơ nhà sáng tạo dựng từ danh sách block (hero, portfolio, tech-stack, kinh nghiệm, liên hệ, CTA), mỗi block có manifest và tùy chọn thiết kế",
+      "why_good": [
+        "templates/dev-portfolio/content/_index.md (255 dòng) là trang type: landing, chỉ liệt kê block theo thứ tự: dev-hero, portfolio, tech-stack, resume-experience, collection, contact-info, cta-card; đổi bố cục = đổi thứ tự YAML.",
+        "Mỗi block là thư mục trong modules/blox/blox/ (32 block) có manifest.json (id, category, tags, license) và block.html/component.jsx; dev-hero/block.html (472 dòng) chỉ nhận style trong danh sách trắng \"centered\" hoặc \"split\" và ép kiểu an toàn cho mọi tham số.",
+        "modules/blox/assets/css/config/theme.css khai báo thang màu Tailwind v4 qua @theme (--color-gray-50..950, slate, zinc, neutral, kèm --color-hb-dark rgb(23 24 28)) để chủ đề đổi màu chính mà không sửa block.",
+        "Thẻ tính năng features/component.jsx dùng cặp light/dark trên cùng class (ring-gray-200 dark:ring-gray-700, hover:ring-primary-300) và dev-hero có aria-label cho nút cuộn, alt avatar lấy từ hồ sơ tác giả."
+      ],
+      "learn": [
+        "Mô hình hóa trang thành mảng block có manifest, mỗi block đọc nội dung từ front matter, thiết kế từ nhóm design riêng.",
+        "Mọi tùy chọn thiết kế phải có danh sách giá trị hợp lệ và giá trị mặc định (centered/split).",
+        "Giữ màu ở token chủ đề (primary-*), component chỉ dùng tên vai trò + biến thể dark:.",
+        "Tách template theo ngành (dev-portfolio, link-in-bio, resume, saas-landing-page) dùng chung module block."
+      ],
+      "apply": "Đọc templates/dev-portfolio/content/_index.md rồi modules/blox/blox/dev-hero/block.html và portfolio/README.md. Dùng ý tưởng block + manifest để dựng hệ trang chủ cho studio, nhiếp ảnh gia, nghệ sĩ trong bất kỳ SSG nào.",
+      "avoid": "Không sao chép ảnh, avatar, tên và nội dung mẫu. Khung phụ thuộc Hugo + module Go và hệ block riêng, khó trích lẻ; license MIT của Lore Labs nên giữ thông báo bản quyền. Chưa đọc phần dựng module/CI.",
+      "license": "MIT",
+      "stars": 9822,
+      "stars_date": "2026-12-18",
+      "verified_ref": "68cbf3353012a6f962093df1dac3ed571df7b93d",
+      "verification_level": "code-read",
+      "files_read": [
+        "templates/dev-portfolio/content/_index.md",
+        "modules/blox/blox/dev-hero/block.html",
+        "modules/blox/blox/dev-hero/manifest.json",
+        "modules/blox/blox/features/component.jsx",
+        "modules/blox/assets/css/config/theme.css",
+        "LICENSE.md"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/HugoBlox/kit/blob/68cbf3353012a6f962093df1dac3ed571df7b93d/templates/dev-portfolio/content/_index.md",
+        "https://github.com/HugoBlox/kit/blob/68cbf3353012a6f962093df1dac3ed571df7b93d/modules/blox/blox/dev-hero/block.html",
+        "https://github.com/HugoBlox/kit/blob/68cbf3353012a6f962093df1dac3ed571df7b93d/modules/blox/blox/features/component.jsx",
+        "https://github.com/HugoBlox/kit/blob/68cbf3353012a6f962093df1dac3ed571df7b93d/modules/blox/assets/css/config/theme.css"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-devportfolio-astro-config",
+      "type": "site",
+      "industry": "creative",
+      "name": "devportfolio: portfolio Astro một trang điều khiển bằng một file config",
+      "repo": "RyanFitzgerald/devportfolio",
+      "url": "https://github.com/RyanFitzgerald/devportfolio",
+      "exemplar_of": "khuôn trang portfolio một trang tối giản: hero, giới thiệu, dự án, kinh nghiệm, học vấn, toàn bộ nội dung nằm trong một file config.ts",
+      "why_good": [
+        "src/pages/index.astro chỉ 39 dòng: ghép 7 component (Header, Hero, About, Projects, Experience, Education, Footer) và đọc title/description SEO từ siteConfig.",
+        "src/config.ts (92 dòng) là nguồn nội dung duy nhất: name, accentColor \"#1d4ed8\", social, skills, projects[{name,description,link,skills}], experience, education.",
+        "Section tự ẩn khi dữ liệu rỗng: Header.astro tính hasProjects/hasExperience/hasEducation và chỉ render link điều hướng tương ứng; header cố định chỉ hiện từ md và thêm bg-white/80 backdrop-blur-sm khi cuộn quá 100px.",
+        "Một màu nhấn truyền khắp site qua style inline và biến --accent-color (Footer.astro hover:text-[var(--accent-color)]); global.css chỉ 5 dòng, phần còn lại là tiện ích Tailwind v4; CLAUDE.md mô tả kiến trúc cho agent."
+      ],
+      "learn": [
+        "Dồn mọi nội dung và màu nhấn vào một object cấu hình có kiểu; component chỉ đọc, không nhúng chữ.",
+        "Điều kiện hiển thị theo dữ liệu: không có dữ liệu thì section và link menu cùng biến mất.",
+        "Một phông đơn sắc (IBM Plex Mono) làm bản sắc, thay vì nhiều lớp trang trí.",
+        "Viết CLAUDE.md ngắn nêu quyết định kiến trúc để agent sửa đúng chỗ."
+      ],
+      "apply": "Đọc src/config.ts, src/pages/index.astro, src/components/Header.astro. Bắt chước mô hình config + component độc lập cho portfolio freelancer hoặc trang giới thiệu cá nhân nhỏ trên Astro/Tailwind.",
+      "avoid": "Không sao chép tên, ảnh, liên kết sản phẩm và văn bản mẫu của tác giả (có ref link quảng cáo). Phông tải từ Google Fonts; chưa kiểm contrast/focus; không có i18n, không có trang con. License MIT (LICENSE.md).",
+      "license": "MIT",
+      "stars": 5010,
+      "stars_date": "2026-12-18",
+      "verified_ref": "852d650fb0a8cf0c98f874af5a56a0a9b7d7d4b7",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/config.ts",
+        "src/pages/index.astro",
+        "src/components/Header.astro",
+        "src/components/Footer.astro",
+        "src/styles/global.css",
+        "CLAUDE.md",
+        "LICENSE.md"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/RyanFitzgerald/devportfolio/blob/852d650fb0a8cf0c98f874af5a56a0a9b7d7d4b7/src/config.ts",
+        "https://github.com/RyanFitzgerald/devportfolio/blob/852d650fb0a8cf0c98f874af5a56a0a9b7d7d4b7/src/pages/index.astro",
+        "https://github.com/RyanFitzgerald/devportfolio/blob/852d650fb0a8cf0c98f874af5a56a0a9b7d7d4b7/src/components/Header.astro",
+        "https://github.com/RyanFitzgerald/devportfolio/blob/852d650fb0a8cf0c98f874af5a56a0a9b7d7d4b7/CLAUDE.md"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-react-resume-section-nav",
+      "type": "site",
+      "industry": "creative",
+      "name": "react-resume-template: resume một trang Next.js với điều hướng theo section",
+      "repo": "tbakerx/react-resume-template",
+      "url": "https://github.com/tbakerx/react-resume-template",
+      "exemplar_of": "khuôn trang resume/portfolio cá nhân một trang: hero ảnh nền, giới thiệu, timeline, kỹ năng, portfolio, lời giới thiệu, liên hệ, nội dung tách khỏi component",
+      "why_good": [
+        "src/pages/index.tsx ghép Header, Hero, About, Resume, Portfolio, Testimonials, Contact, Footer; Header nạp bằng dynamic import ssr:false vì phụ thuộc DOM.",
+        "src/data/data.tsx (373 dòng) chứa toàn bộ nội dung; id section lấy từ hằng SectionId (hero, about, contact, portfolio, resume, skills, stats, testimonials) và kiểu ở dataDef.ts nên sửa dữ liệu không đụng component.",
+        "Layout/Section.tsx dùng một khuôn đệm 'px-4 py-16 md:py-24 lg:px-8' và khung mx-auto max-w-screen-lg cho mọi section, có tùy chọn noPadding.",
+        "hooks/useNavObserver.tsx dùng IntersectionObserver (threshold 0.1, rootMargin '0px 0px -70% 0px') để tô sáng mục menu hiện tại; Layout/Page.tsx đặt description, og:title, og:url, twitter:title; tailwind.config.js định nghĩa keyframes typing/blink cho hiệu ứng gõ chữ."
+      ],
+      "learn": [
+        "Gom id section vào một hằng as const dùng chung cho menu, anchor và observer.",
+        "Một component Section bao mọi khối để khoảng cách dọc và độ rộng nhất quán.",
+        "Theo dõi section hiện tại bằng IntersectionObserver với rootMargin âm thay vì lắng nghe scroll.",
+        "Đặt metadata og/twitter trong một component Page."
+      ],
+      "apply": "Đọc src/data/data.tsx và dataDef.ts, rồi Layout/Section.tsx và hooks/useNavObserver.tsx. Dùng cho trang CV/portfolio cá nhân hoặc trang giới thiệu đội nhỏ cần menu bám theo section.",
+      "avoid": "Không sao chép ảnh, nội dung và tên tác giả. Chỉ có aria-label cho nút menu (ít thuộc tính a11y khác), chưa kiểm contrast; Next pages router bản cũ. License MIT.",
+      "license": "MIT",
+      "stars": 2149,
+      "stars_date": "2026-12-18",
+      "verified_ref": "49ce16c0dd1b382edc1ec2cef6120345776d19b9",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/pages/index.tsx",
+        "src/data/data.tsx",
+        "src/data/dataDef.ts",
+        "src/components/Layout/Section.tsx",
+        "src/components/Layout/Page.tsx",
+        "src/hooks/useNavObserver.tsx",
+        "tailwind.config.js",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/tbakerx/react-resume-template/blob/49ce16c0dd1b382edc1ec2cef6120345776d19b9/src/pages/index.tsx",
+        "https://github.com/tbakerx/react-resume-template/blob/49ce16c0dd1b382edc1ec2cef6120345776d19b9/src/data/data.tsx",
+        "https://github.com/tbakerx/react-resume-template/blob/49ce16c0dd1b382edc1ec2cef6120345776d19b9/src/components/Layout/Section.tsx",
+        "https://github.com/tbakerx/react-resume-template/blob/49ce16c0dd1b382edc1ec2cef6120345776d19b9/src/hooks/useNavObserver.tsx"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-vscode-portfolio-ide-shell",
+      "type": "site",
+      "industry": "creative",
+      "name": "vscode-portfolio: portfolio dạng cửa sổ IDE có theme và command palette",
+      "repo": "itsnitinr/vscode-portfolio",
+      "url": "https://github.com/itsnitinr/vscode-portfolio",
+      "exemplar_of": "khuôn trang portfolio lập trình viên dựng như giao diện VS Code: activity bar, explorer, tab, status bar, command palette, 12 theme đổi được",
+      "why_good": [
+        "Toàn bộ nội dung cá nhân gom ở portfolio.config.ts (profile, routes, extensions, project); app/sitemap.ts và manifest đọc lại từ đây, lọc route /settings khỏi sitemap.",
+        "styles/themes.css (472 dòng): mỗi theme chỉ khai báo bảng màu gốc; các token dẫn xuất (--text-muted, --border, --list-active-bg: rgba(var(--accent-color-rgb), 0.16)) tính chung cho [data-theme] nên thêm theme chỉ cần màu nền gốc.",
+        "lib/themes.ts liệt kê 12 theme (10 dark, 2 light) với id/type; lib/bootScript.ts chạy inline trước khi vẽ để áp theme từ localStorage, tránh nháy sai màu.",
+        "components/ActivityBar.tsx dùng nav aria-label=\"Activity bar\", aria-pressed, aria-current=\"page\"; CommandPalette.tsx là role=\"dialog\" aria-modal; styles/globals.css có khối prefers-reduced-motion: reduce."
+      ],
+      "learn": [
+        "Chia token thành màu gốc theo theme và token dẫn xuất tính chung bằng rgba(var(--fg-rgb), alpha).",
+        "Script nhỏ chạy trong head để áp theme trước first paint.",
+        "Dựng giao diện lạ (IDE) vẫn giữ vai trò ARIA đúng cho nav, dialog, nút bật tắt.",
+        "Mỗi component một CSS module, kèm file config trung tâm cho nội dung."
+      ],
+      "apply": "Đọc styles/themes.css, lib/themes.ts, lib/bootScript.ts và components/ActivityBar.tsx. Dùng cơ chế theme + boot script cho portfolio hoặc trang công cụ cần nhiều giao diện; chỉ mượn ý tưởng IDE nếu đối tượng là lập trình viên.",
+      "avoid": "Không sao chép tên, nội dung, ảnh tác giả; tên và biểu tượng VS Code/GitHub là nhãn hiệu của bên khác, màu theme gắn tên (Dracula, Nord...) có license riêng chưa kiểm. Mô phỏng IDE tốn công trên mobile (chỉ thấy vài mốc max-width 480-640px). AGENTS.md trong repo là khối tự sinh của Next, không phải luật dự án.",
+      "license": "MIT",
+      "stars": 1270,
+      "stars_date": "2026-12-18",
+      "verified_ref": "8862ca269bdf06caebef6dc960b168cfe4bc17d1",
+      "verification_level": "code-read",
+      "files_read": [
+        "portfolio.config.ts",
+        "styles/themes.css",
+        "lib/themes.ts",
+        "lib/bootScript.ts",
+        "components/ActivityBar.tsx",
+        "components/CommandPalette.tsx",
+        "app/sitemap.ts",
+        "styles/globals.css",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/itsnitinr/vscode-portfolio/blob/8862ca269bdf06caebef6dc960b168cfe4bc17d1/portfolio.config.ts",
+        "https://github.com/itsnitinr/vscode-portfolio/blob/8862ca269bdf06caebef6dc960b168cfe4bc17d1/styles/themes.css",
+        "https://github.com/itsnitinr/vscode-portfolio/blob/8862ca269bdf06caebef6dc960b168cfe4bc17d1/lib/themes.ts",
+        "https://github.com/itsnitinr/vscode-portfolio/blob/8862ca269bdf06caebef6dc960b168cfe4bc17d1/lib/bootScript.ts",
+        "https://github.com/itsnitinr/vscode-portfolio/blob/8862ca269bdf06caebef6dc960b168cfe4bc17d1/components/ActivityBar.tsx"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-chanhdai-portfolio-panels",
+      "type": "site",
+      "industry": "creative",
+      "name": "chanhdai.com: portfolio Next.js dạng panel kẻ đường với dữ liệu theo tính năng",
+      "repo": "ncdai/chanhdai.com",
+      "url": "https://github.com/ncdai/chanhdai.com",
+      "exemplar_of": "khuôn trang portfolio kiêm blog cá nhân: các panel có đường kẻ viền, dữ liệu mỗi mục (dự án, kinh nghiệm, số liệu) tách thành module riêng, kèm JSON-LD và llms.txt",
+      "why_good": [
+        "AGENTS.md ghi bản đồ thư mục: src/features/ gồm doc, blog, portfolio, sponsor, bookmark; dữ liệu portfolio ở src/features/portfolio/data/ (projects.tsx, experiences.tsx, education.ts, awards.tsx, numbers.ts).",
+        "components/panel.tsx định nghĩa Panel/PanelHeader/PanelTitle bằng data-slot và class 'screen-line-top screen-line-bottom border-x border-x-line': mọi section giống nhau về khung và đường kẻ; title dùng text-3xl tracking-tight text-balance.",
+        "src/styles/globals.css (705 dòng) khai báo @theme inline ánh xạ token ngữ nghĩa (--color-background, --color-line, --color-link, --color-surface, --color-code...) vào biến CSS, thêm @custom-variant supports-timeline-scroll cho hiệu ứng gắn với cuộn có kiểm tra @supports.",
+        "Số liệu động qua numbers.json do một script đồng bộ ghi, numbers.ts ghi chú chỉ sửa bằng pnpm numbers:sync; app/ có sitemap.ts, robots.ts, manifest.webmanifest, nhóm route (llms), (rss), og và src/config/json-ld.ts cho Person."
+      ],
+      "learn": [
+        "Tạo component khung (Panel) dùng data-slot để mọi section nhất quán, thay vì lặp class.",
+        "Tổ chức dữ liệu theo tính năng (features/portfolio/data) tách khỏi component.",
+        "Ánh xạ token ngữ nghĩa qua @theme inline để chuyển sáng/tối.",
+        "Phát nội dung cho máy: JSON-LD Person, RSS, llms, sitemap, robots, OG."
+      ],
+      "apply": "Đọc AGENTS.md, src/features/portfolio/components/panel.tsx, src/styles/globals.css và src/config/json-ld.ts. Dùng khuôn panel + dữ liệu theo tính năng cho portfolio, hồ sơ nghệ sĩ hoặc trang studio nhỏ có blog.",
+      "avoid": "TRADEMARK.md loại trừ khỏi MIT: tên, handle, tên miền chanhdai/ncdai, logo/wordmark (cả SVG), avatar và chân dung; không sao chép các thứ này, chỉ ghi \"Based on\" nếu cần. Có quảng cáo Carbon và dữ liệu nhà tài trợ cần gỡ. Repo kiêm shadcn registry nên lớn, chưa đọc phần registry.",
+      "license": "MIT (kèm TRADEMARK.md loại trừ tài sản thương hiệu)",
+      "stars": 2459,
+      "stars_date": "2026-12-18",
+      "verified_ref": "85c6801fb40b8b00740d3d017a1742b10d375f01",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "TRADEMARK.md",
+        "src/features/portfolio/components/panel.tsx",
+        "src/features/portfolio/data/numbers.ts",
+        "src/features/portfolio/data/projects.tsx",
+        "src/styles/globals.css",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/ncdai/chanhdai.com/blob/85c6801fb40b8b00740d3d017a1742b10d375f01/AGENTS.md",
+        "https://github.com/ncdai/chanhdai.com/blob/85c6801fb40b8b00740d3d017a1742b10d375f01/TRADEMARK.md",
+        "https://github.com/ncdai/chanhdai.com/blob/85c6801fb40b8b00740d3d017a1742b10d375f01/src/features/portfolio/components/panel.tsx",
+        "https://github.com/ncdai/chanhdai.com/blob/85c6801fb40b8b00740d3d017a1742b10d375f01/src/styles/globals.css"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      }
+    },
+    {
+      "id": "site-vivek9patel-ubuntu-desktop-portfolio",
+      "type": "site",
+      "industry": "creative",
+      "name": "vivek9patel.github.io: portfolio mô phỏng desktop Ubuntu bằng Next.js",
+      "repo": "vivek9patel/vivek9patel.github.io",
+      "url": "https://github.com/vivek9patel/vivek9patel.github.io",
+      "exemplar_of": "khuôn trang portfolio trải nghiệm lạ: desktop giả lập với màn khởi động, khóa màn hình, dock, cửa sổ ứng dụng, trong đó các ứng dụng chứa CV/dự án/kỹ năng",
+      "why_good": [
+        "apps.config.js (115 dòng) khai báo mỗi ứng dụng bằng object {id, title, icon, disabled, favourite, desktop_shortcut, screen}; thêm ứng dụng mới chỉ thêm một dòng cấu hình.",
+        "tailwind.config.js định nghĩa bảng màu đặt tên riêng (ub-orange #E95420, ub-lite-abrgn #77216F, ub-drk-abrgn #2C001E, ub-grey #111111) cho nền, chữ (ubt-*) và viền (ubb-orange).",
+        "components/ubuntu.js giữ trạng thái booting_screen, screen_locked, shutDownScreen, bg_image_name và lưu/đọc bằng localStorage (bg-image, booting_screen, shut-down, screen-locked) nên trải nghiệm nhớ lựa chọn; components/screen/desktop.js còn lưu frequentApps và new_folders.",
+        "components/apps/vivek.js chia ứng dụng 'About' thành 5 màn (about, education, skills, projects, resume) và nhớ màn cuối đã xem; components/SEO/Meta.js đặt description, keywords, robots, theme-color #E95420 và itemProp để trang động vẫn có metadata."
+      ],
+      "learn": [
+        "Registry ứng dụng khai báo bằng mảng cấu hình, giao diện sinh từ đó.",
+        "Lưu trạng thái giao diện ở localStorage để người xem quay lại thấy đúng nơi đã dừng.",
+        "Dùng bảng màu đặt tên theo thương hiệu mô phỏng trong Tailwind thay vì mã rời.",
+        "Gói nội dung CV vào một 'ứng dụng' có điều hướng con."
+      ],
+      "apply": "Đọc apps.config.js, components/ubuntu.js, tailwind.config.js và components/apps/vivek.js. Dùng ý tưởng registry + trạng thái nhớ cho portfolio sáng tạo/showcase cần chủ đề trải nghiệm; ít hợp trang cần SEO sâu từng mục.",
+      "avoid": "Không sao chép icon Yaru, hình nền, logo Ubuntu/Chrome/Spotify/VS Code (nhãn hiệu và tài sản bên thứ ba), tên và nội dung tác giả. Mô phỏng desktop khó dùng bằng bàn phím/trình đọc màn hình (chưa kiểm a11y) và nặng trên mobile; mã class component React cũ, Tailwind mode jit đời cũ. License MIT.",
+      "license": "MIT",
+      "stars": 4329,
+      "stars_date": "2026-12-18",
+      "verified_ref": "df42a171d42789a576de91cf83fc48b85dbfbc00",
+      "verification_level": "code-read",
+      "files_read": [
+        "apps.config.js",
+        "tailwind.config.js",
+        "components/ubuntu.js",
+        "components/apps/vivek.js",
+        "components/SEO/Meta.js",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/vivek9patel/vivek9patel.github.io/blob/df42a171d42789a576de91cf83fc48b85dbfbc00/apps.config.js",
+        "https://github.com/vivek9patel/vivek9patel.github.io/blob/df42a171d42789a576de91cf83fc48b85dbfbc00/tailwind.config.js",
+        "https://github.com/vivek9patel/vivek9patel.github.io/blob/df42a171d42789a576de91cf83fc48b85dbfbc00/components/ubuntu.js",
+        "https://github.com/vivek9patel/vivek9patel.github.io/blob/df42a171d42789a576de91cf83fc48b85dbfbc00/components/apps/vivek.js",
+        "https://github.com/vivek9patel/vivek9patel.github.io/blob/df42a171d42789a576de91cf83fc48b85dbfbc00/components/SEO/Meta.js"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-devdocs-api-browser",
+      "type": "site",
+      "industry": "devdocs",
+      "name": "DevDocs (trình duyệt tài liệu API)",
+      "repo": "freeCodeCamp/devdocs",
+      "url": "https://github.com/freeCodeCamp/devdocs",
+      "exemplar_of": "khuôn trang tài liệu lập trình kiểu ứng dụng một trang: header cố định có ô tìm kiếm, sidebar cây tài liệu, vùng nội dung, chủ đề sáng/tối bằng biến CSS",
+      "why_good": [
+        "assets/stylesheets/global/_variables.scss gom token layout vào :root: --headerHeight 3rem, --sidebarWidth 20rem, --sidebarMediumWidth 16rem, --maxWidth 80rem, và thang z-index đặt tên (--contentZ 1 … --hoverZ 5) nên chồng lớp không dùng số tùy tiện.",
+        "Chủ đề tách file: global/_variables-light.scss khai báo html._theme-default với --documentBackground #f3f3f3, --contentBackground #fff, --linkColor #3377c0; _variables-dark.scss khai báo html._theme-dark cùng tên biến, component chỉ dùng var(--...) nên đổi theme không sửa component.",
+        "views/app.erb dựng khung bằng thẻ ngữ nghĩa và ARIA: header role=banner, form role=search, input type=search có aria-label=Search, nút icon đều có aria-label, nav role=navigation, main role=main.",
+        "Mỗi vùng giao diện một file components/_header.scss, _sidebar.scss, _content.scss, _mobile.scss…; trang riêng từng tài liệu nằm trong pages/ (mỗi file một bộ tài liệu), mixin mobile chỉ một mốc max-width: 800px (global/_mixins.scss)."
+      ],
+      "learn": [
+        "Đặt toàn bộ kích thước khung (chiều cao header, độ rộng sidebar, z-index) thành biến tên nghĩa trong một file, mọi component tham chiếu biến.",
+        "Làm theme bằng class trên html + cùng bộ tên biến cho từng theme thay vì nhân đôi selector.",
+        "Dùng sprite SVG <symbol> inline (icon-search, icon-close…) và <use> thay vì font icon để giảm request.",
+        "Với trang tra cứu dày đặc, ưu tiên ô tìm kiếm trong header và danh sách có phím tắt hơn menu nhiều tầng."
+      ],
+      "apply": "Đọc assets/stylesheets/global/_variables*.scss rồi views/app.erb và components/_app.scss, _sidebar.scss. Bắt chước cấu trúc token + khung header/sidebar/content cho kho tài liệu, tra cứu API hoặc wiki nội bộ.",
+      "avoid": "Giấy phép MPL-2.0 (copyleft theo từng file): không chép file nguyên văn vào dự án đóng mà không đọc điều kiện; có thêm file COPYRIGHT. Không sao chép logo, tên DevDocs, icon bộ tài liệu của bên thứ ba trong pages/ và public/. Chỉ đọc cấu trúc SCSS/ERB, chưa chạy ứng dụng nên chưa kiểm hiệu năng tìm kiếm.",
+      "license": "MPL-2.0 (LICENSE ở gốc kho; kèm file COPYRIGHT)",
+      "stars": 39732,
+      "stars_date": "2026-12-18",
+      "verified_ref": "55e9fce9002af50793b0134545e21e28c93c1c64",
+      "verification_level": "code-read",
+      "files_read": [
+        "assets/stylesheets/global/_variables.scss",
+        "assets/stylesheets/global/_variables-light.scss",
+        "assets/stylesheets/global/_variables-dark.scss",
+        "assets/stylesheets/global/_mixins.scss",
+        "assets/stylesheets/components/_app.scss",
+        "assets/stylesheets/components/_sidebar.scss",
+        "views/app.erb"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/freeCodeCamp/devdocs/blob/55e9fce9002af50793b0134545e21e28c93c1c64/assets/stylesheets/global/_variables.scss",
+        "https://github.com/freeCodeCamp/devdocs/blob/55e9fce9002af50793b0134545e21e28c93c1c64/assets/stylesheets/global/_variables-light.scss",
+        "https://github.com/freeCodeCamp/devdocs/blob/55e9fce9002af50793b0134545e21e28c93c1c64/assets/stylesheets/global/_variables-dark.scss",
+        "https://github.com/freeCodeCamp/devdocs/blob/55e9fce9002af50793b0134545e21e28c93c1c64/assets/stylesheets/global/_mixins.scss"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      }
+    },
+    {
+      "id": "site-docsify-core-theme",
+      "type": "site",
+      "industry": "devdocs",
+      "name": "Docsify core theme (tài liệu từ Markdown, không build)",
+      "repo": "docsifyjs/docsify",
+      "url": "https://github.com/docsifyjs/docsify/tree/c424cd544220fe0764e4be8016a011a19a1bef0c/src/themes",
+      "exemplar_of": "khuôn trang tài liệu một file HTML với sidebar, navbar, cover page, token màu sinh từ một màu thương hiệu bằng color-mix và dark mode theo prefers-color-scheme",
+      "why_good": [
+        "src/themes/shared/_vars.css sinh thang màu từ hai đầu vào: --theme-color (#0b85d7) và --color-text; --color-mono-1…9 và --theme-color-1…8 đều là color-mix(in srgb, …) với tỉ lệ 5/10/20/32/50%, nên đổi một biến là cả bảng màu đổi.",
+        "Chữ theo thang modular: --modular-scale: 1.250, mỗi cấp --font-size-l/xl/xxl/xxxl nhân từ cấp dưới bằng calc(), --font-size-s có sàn max(13px, …); font hệ thống system-ui (không tải font).",
+        "_mq.css đặt breakpoint mobile 640px (cũng ghi --_mobile-breakpoint để JS đọc) và @media (prefers-reduced-motion) đưa cả ba biến thời lượng --duration-slow/medium/fast về 0s.",
+        "Dark mode là add-on riêng (addons/core-dark.css); docs/index.html nạp nó hai lần: một lần media=(prefers-color-scheme: dark), một lần disabled để bật tay, mỗi link có data-sheet.",
+        "Thành phần chia file theo vùng: _sidebar.css 317 dòng, _navbar.css 127, _coverpage.css 74, _markdown.css 449, _syntax.css 84; layout đẩy nội dung khi mở sidebar bằng body:has(.sidebar.show) thay vì JS inline."
+      ],
+      "learn": [
+        "Chỉ khai báo vài biến gốc rồi suy ra cả thang sắc độ bằng color-mix để theme đổi nhanh mà vẫn nhất quán.",
+        "Đưa thời lượng animation thành biến và đặt về 0 trong prefers-reduced-motion.",
+        "Tách dark mode thành stylesheet bổ sung nạp theo media query, cho phép bật tay bằng sheet disabled.",
+        "Tách CSS tài liệu theo vai trò: vars, base, app, sidebar, navbar, cover, markdown, syntax, mq."
+      ],
+      "apply": "Đọc src/themes/shared/_vars.css, _mq.css, _app.css rồi docs/index.html. Bắt chước cách sinh thang màu và khung sidebar/content cho trang docs nhỏ không cần bước build.",
+      "avoid": "Không sao chép ảnh/logo trong docs/_media, nội dung tài liệu docsify, mã quảng cáo Carbon/giá trị google-site-verification trong docs/index.html. Dùng cú pháp CSS mới (color-mix, :has, nesting) nên cần trình duyệt hiện đại. Chưa chạy thử trên trình duyệt.",
+      "license": "MIT (LICENSE: Docsify Contributors)",
+      "stars": 31628,
+      "stars_date": "2026-12-18",
+      "verified_ref": "c424cd544220fe0764e4be8016a011a19a1bef0c",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/themes/shared/_vars.css",
+        "src/themes/shared/_mq.css",
+        "src/themes/shared/_app.css",
+        "docs/index.html",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/docsifyjs/docsify/blob/c424cd544220fe0764e4be8016a011a19a1bef0c/src/themes/shared/_vars.css",
+        "https://github.com/docsifyjs/docsify/blob/c424cd544220fe0764e4be8016a011a19a1bef0c/src/themes/shared/_mq.css",
+        "https://github.com/docsifyjs/docsify/blob/c424cd544220fe0764e4be8016a011a19a1bef0c/src/themes/shared/_app.css",
+        "https://github.com/docsifyjs/docsify/blob/c424cd544220fe0764e4be8016a011a19a1bef0c/docs/index.html"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-mkdocs-default-theme",
+      "type": "site",
+      "industry": "devdocs",
+      "name": "MkDocs theme mặc định (template Jinja + Bootstrap)",
+      "repo": "mkdocs/mkdocs",
+      "url": "https://github.com/mkdocs/mkdocs/tree/2862536793b3c67d9d83c33e0dd6d50a791928f8/mkdocs/themes/mkdocs",
+      "exemplar_of": "khuôn template trang tài liệu tĩnh theo khối Jinja (block) với navbar Bootstrap, trước/sau, nút sửa trên repo, chọn chế độ sáng/tối",
+      "why_good": [
+        "base.html chia trang thành block có tên (site_meta, htmltitle, styles, libs, analytics, extrahead, site_nav, search_button, next_prev, repo) nên theme con ghi đè từng phần mà không chép cả file.",
+        "Metadata SEO có điều kiện: meta description chỉ ở trang chủ, <link rel=canonical> khi có canonical_url, <title> dạng 'Trang - Tên site' trừ trang chủ.",
+        "Truy cập: nút toggler có aria-controls/aria-expanded/aria-label, mục đang mở có aria-current=\"page\", liên kết trước/sau dùng rel=\"prev\"/\"next\" và trạng thái disabled khi hết.",
+        "Dark mode qua thuộc tính html data-bs-theme; mkdocs_theme.yml khai báo color_mode: light, user_color_mode_toggle: false, navigation_depth: 2, và js/darkmode.js đổi luôn stylesheet highlight.js sáng/tối (hljs-light/hljs-dark).",
+        "Cấu hình theme nằm trong mkdocs_theme.yml (nav_style, hljs_style, phím tắt shortcuts: search 83, next 78, previous 80), người dùng đổi qua mkdocs.yml không sửa template."
+      ],
+      "learn": [
+        "Dựng layout bằng block có tên và dữ liệu cấu hình tách ra YAML để theme tái dùng được.",
+        "Luôn thêm rel=prev/next, aria-current và canonical trong template điều hướng tài liệu.",
+        "Dark mode bằng một thuộc tính trên <html> và đồng bộ cả stylesheet tô màu cú pháp.",
+        "Chỉ giữ CSS riêng ngắn (base.css 366 dòng) trên nền framework có sẵn."
+      ],
+      "apply": "Đọc mkdocs/themes/mkdocs/base.html, mkdocs_theme.yml, js/darkmode.js, css/base.css. Bắt chước cấu trúc block + cấu hình YAML khi viết theme cho trình sinh tài liệu Jinja/Hugo/Jekyll.",
+      "avoid": "Không chép Bootstrap/FontAwesome đóng gói sẵn (có license riêng) hay logo MkDocs. Mẫu dùng Bootstrap nên giao diện khá mặc định; điều hướng sâu chỉ kiểm bằng đọc mã, chưa chạy. License BSD-2-Clause: giữ thông báo bản quyền.",
+      "license": "BSD-2-Clause (LICENSE: Tom Christie)",
+      "stars": 22612,
+      "stars_date": "2026-12-18",
+      "verified_ref": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+      "verification_level": "code-read",
+      "files_read": [
+        "mkdocs/themes/mkdocs/base.html",
+        "mkdocs/themes/mkdocs/mkdocs_theme.yml",
+        "mkdocs/themes/mkdocs/js/darkmode.js",
+        "mkdocs/themes/mkdocs/css/base.css",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/mkdocs/themes/mkdocs/base.html",
+        "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/mkdocs/themes/mkdocs/mkdocs_theme.yml",
+        "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/mkdocs/themes/mkdocs/js/darkmode.js",
+        "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/mkdocs/themes/mkdocs/css/base.css"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-starlight-docs-layout",
+      "type": "site",
+      "industry": "devdocs",
+      "name": "Starlight (bố cục và token trang tài liệu Astro)",
+      "repo": "withastro/starlight",
+      "url": "https://github.com/withastro/starlight/tree/38ba094af1d8ce0568a3c4ebe75d30bb953e251b/packages/starlight",
+      "exemplar_of": "khuôn trang tài liệu hai cột sidebar + mục lục, bộ token --sl-* có sáng/tối, skip link, ghi đè từng thành phần",
+      "why_good": [
+        "style/props.css (193 dòng) bọc trong @layer starlight.base: thang xám hsl(224, …) 7 bậc (--sl-color-gray-1…6) cùng màu nhấn từ --sl-hue-*, và khối [data-theme='light'] đảo thang xám nên component chỉ dùng --sl-color-text/--sl-color-bg.",
+        "Kích thước khung là biến: --sl-nav-height 3.5rem (4rem từ 50em), --sl-sidebar-width 18.75rem, --sl-content-width 45rem, và z-index đặt tên (--sl-z-index-navbar: 10, --sl-z-index-skiplink: 20).",
+        "components/Page.astro ghép trang từ thành phần nhỏ (SkipLink, Header, Sidebar, PageSidebar, MarkdownContent, Footer…), có nhánh hero cho trang chủ và nhánh PageTitle cho trang thường; chỉ hai mốc 50em và 72em.",
+        "Truy cập: SkipLink.astro là liên kết ẩn clip hiện khi :focus tới #PAGE_TITLE_ID; scroll-padding-top = 1.5rem + chiều cao nav (+ TOC mobile) để neo tiêu đề không bị che.",
+        "Dùng CSS cascade layers (layers.css, @layer starlight.base/core) nên CSS người dùng thắng mà không cần !important."
+      ],
+      "learn": [
+        "Đặt tên token theo vai trò (text, bg-nav, bg-sidebar, hairline) lẫn thang sắc, đảo thang khi đổi theme.",
+        "Chia trang tài liệu thành thành phần ghi đè được; chọn biến thể hero hay tiêu đề trang bằng điều kiện dữ liệu frontmatter.",
+        "Luôn có skip link và scroll-padding-top tính cả thanh điều hướng cố định.",
+        "Dùng @layer để thứ tự ưu tiên CSS của thư viện và người dùng rõ ràng."
+      ],
+      "apply": "Đọc packages/starlight/src/style/props.css, components/Page.astro, SkipLink.astro, layers.css. Bắt chước bộ token và bố cục hai cột khi dựng site docs Astro hoặc framework khác.",
+      "avoid": "Không sao chép logo/biểu tượng Astro, bản dịch trong translations/ hoặc nội dung docs; chỉ đọc mã, chưa chạy dựng site. Starlight là framework nên đừng chép trọn kiến trúc plugin cho site nhỏ.",
+      "license": "MIT (LICENSE: Astro contributors)",
+      "stars": 9757,
+      "stars_date": "2026-12-18",
+      "verified_ref": "38ba094af1d8ce0568a3c4ebe75d30bb953e251b",
+      "verification_level": "code-read",
+      "files_read": [
+        "packages/starlight/src/style/props.css",
+        "packages/starlight/src/components/Page.astro",
+        "packages/starlight/src/components/SkipLink.astro",
+        "packages/starlight/src/style/layers.css"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/withastro/starlight/blob/38ba094af1d8ce0568a3c4ebe75d30bb953e251b/packages/starlight/src/style/props.css",
+        "https://github.com/withastro/starlight/blob/38ba094af1d8ce0568a3c4ebe75d30bb953e251b/packages/starlight/src/components/Page.astro",
+        "https://github.com/withastro/starlight/blob/38ba094af1d8ce0568a3c4ebe75d30bb953e251b/packages/starlight/src/components/SkipLink.astro",
+        "https://github.com/withastro/starlight/blob/38ba094af1d8ce0568a3c4ebe75d30bb953e251b/packages/starlight/src/style/layers.css"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-nextra-docs-theme",
+      "type": "site",
+      "industry": "devdocs",
+      "name": "Nextra docs theme (Next.js + Tailwind)",
+      "repo": "shuding/nextra",
+      "url": "https://github.com/shuding/nextra/tree/d6e80e1dd627b781429a6ee989b15ebba688c8ea/packages/nextra-theme-docs",
+      "exemplar_of": "khuôn trang tài liệu Next.js với sidebar thu gọn, mục lục dính, skip-nav, Tailwind có tiền tố",
+      "why_good": [
+        "style.css (68 dòng) import Tailwind với prefix(x) nên class của theme không đụng class người dùng; một biến --nextra-navbar-height: 64px dùng cho scroll-pt và cho cả chiều cao/top của sidebar.",
+        "components/sidebar.tsx (512 dòng): <aside> sticky với h-[calc(100dvh-var(--nextra-navbar-height))], rộng w-64 khi mở và w-20 khi thu, ẩn dưới md (max-md:hidden), nút thu gọn có aria-expanded/aria-controls.",
+        "layout.tsx kiểm props bằng zod (LayoutPropsSchema.safeParse) rồi ném lỗi rõ, đặt <SkipNavLink /> trước banner và MobileNav ở layout để trang không phải MDX cũng có.",
+        "toc.tsx dùng x:sticky x:top-(--nextra-navbar-height) cho mục lục; style.css có utility nextra-focus (ring-2 + ring-offset) làm trạng thái focus thống nhất và .nextra-border có biến thể contrast-more."
+      ],
+      "learn": [
+        "Tiền tố Tailwind cho thư viện theme để tránh xung đột class.",
+        "Một biến chiều cao navbar dùng cho sticky, scroll padding và chiều cao sidebar.",
+        "Gom focus ring thành một utility dùng chung và thêm biến thể contrast-more.",
+        "Validate cấu hình theme bằng schema ngay khi render."
+      ],
+      "apply": "Đọc packages/nextra-theme-docs/src/style.css, layout.tsx, components/sidebar.tsx, toc.tsx. Bắt chước khi dựng site docs Next.js/Tailwind có sidebar thu gọn.",
+      "avoid": "Không sao chép nội dung/logo trong docs/ và examples/; theme phụ thuộc Next.js và Tailwind v4. Chưa chạy dựng site. License MIT: giữ thông báo bản quyền.",
+      "license": "MIT (LICENSE: Shu Ding)",
+      "stars": 13953,
+      "stars_date": "2026-12-18",
+      "verified_ref": "d6e80e1dd627b781429a6ee989b15ebba688c8ea",
+      "verification_level": "code-read",
+      "files_read": [
+        "packages/nextra-theme-docs/src/style.css",
+        "packages/nextra-theme-docs/src/layout.tsx",
+        "packages/nextra-theme-docs/src/components/sidebar.tsx",
+        "packages/nextra-theme-docs/src/components/toc.tsx"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/shuding/nextra/blob/d6e80e1dd627b781429a6ee989b15ebba688c8ea/packages/nextra-theme-docs/src/style.css",
+        "https://github.com/shuding/nextra/blob/d6e80e1dd627b781429a6ee989b15ebba688c8ea/packages/nextra-theme-docs/src/layout.tsx",
+        "https://github.com/shuding/nextra/blob/d6e80e1dd627b781429a6ee989b15ebba688c8ea/packages/nextra-theme-docs/src/components/sidebar.tsx",
+        "https://github.com/shuding/nextra/blob/d6e80e1dd627b781429a6ee989b15ebba688c8ea/packages/nextra-theme-docs/src/components/toc.tsx"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-ecom-bagisto-nextjs-commerce-storefront",
+      "type": "site",
+      "industry": "ecom",
+      "name": "Bagisto Next.js Commerce (storefront headless)",
+      "repo": "bagisto/nextjs-commerce",
+      "url": "https://github.com/bagisto/nextjs-commerce",
+      "exemplar_of": "khuôn trang thương mại điện tử headless: trang chủ ghép từ các khối do CMS khai báo, thẻ sản phẩm có giá khuyến mãi, thanh toán chia bước",
+      "why_good": [
+        "Trang chủ (src/app/(public)/page.tsx) chỉ lấy GET_THEME_CUSTOMIZATION với revalidate = 3600 rồi bọc Suspense có ThemeSkeleton; RenderThemeCustomization sắp các khối theo sortOrder và switch theo node.type (image_carousel, product_carousel...), nên người quản trị đổi thứ tự section không cần sửa mã.",
+        "globals.css khai báo token bằng @theme của Tailwind 4: màu ngữ nghĩa (--color-primary: #2563eb, --color-danger, --color-success, --color-border), mốc responsive riêng (--breakpoint-xxs 375px ... --breakpoint-xxl: 1470px) và chế độ tối qua .dark đổi --background/--foreground.",
+        "ProductCard.tsx dựng thẻ lặp lại: ảnh tỉ lệ aspect-[353/283] kèm thuộc tính sizes theo viewport, nút yêu thích/so sánh chỉ hiện khi group-hover, nhãn 'As low as'/'Starting at' cho sản phẩm configurable/grouped, giá gốc gạch ngang khi có specialPrice.",
+        "Checkout stepper (components/checkout/stepper/index.tsx) tạo danh sách bước bằng useMemo, tự bỏ bước giao hàng khi isShippingRequired(cart) sai (hàng tải về); bước hoàn tất mới mở nội dung.",
+        "layout.tsx nạp font Outfit qua next/font với display: \"optional\" và biến --font-outfit, thêm SpeculationRules để tải trước trang."
+      ],
+      "learn": [
+        "Dựng trang chủ cửa hàng như danh sách khối dữ liệu (type + options + sortOrder) rồi ánh xạ sang component, kèm skeleton riêng cho từng khối.",
+        "Đặt token màu theo vai trò (primary, danger, success, muted, border, surface-*) ngay trong @theme thay vì mã hex rải rác; thêm mốc breakpoint theo thiết bị thật của cửa hàng.",
+        "Thẻ sản phẩm: ảnh tỉ lệ cố định để tránh nhảy bố cục, hành động phụ ẩn đến khi hover, giá khuyến mãi hiển thị cạnh giá gạch.",
+        "Checkout chia bước là mảng cấu hình, bước nào không áp dụng thì loại khỏi mảng thay vì rẽ nhánh trong JSX."
+      ],
+      "apply": "Đọc src/app/globals.css rồi RenderThemeCustomization.tsx và ProductCard.tsx trước. Dùng khuôn khối-theo-dữ-liệu và token @theme cho cửa hàng headless dùng bất kỳ backend GraphQL nào (Next.js 15+ và Tailwind 4).",
+      "avoid": "Không sao chép logo, ảnh, văn bản thương hiệu Bagisto/Vercel. License MIT (Copyright Vercel, Inc., đọc ở license.md): giữ thông báo bản quyền khi lấy mã. Mã phụ thuộc backend Bagisto GraphQL và HeroUI; layout.tsx có một thẻ span ẩn chứa chuỗi mã hoá (watermark) không rõ mục đích, không nên chép. Chưa chạy, chưa kiểm hiển thị thật.",
+      "license": "MIT (license.md, Copyright 2023 Vercel, Inc.)",
+      "stars": 6556,
+      "stars_date": "2026-12-18",
+      "verified_ref": "6cd5acdf7ae15a160f7b32bdb12e1d9044cf160c",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/app/globals.css",
+        "src/app/layout.tsx",
+        "src/app/(public)/page.tsx",
+        "src/components/home/RenderThemeCustomization.tsx",
+        "src/components/catalog/product/ProductCard.tsx",
+        "src/components/checkout/stepper/index.tsx"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/bagisto/nextjs-commerce/blob/6cd5acdf7ae15a160f7b32bdb12e1d9044cf160c/src/app/globals.css",
+        "https://github.com/bagisto/nextjs-commerce/blob/6cd5acdf7ae15a160f7b32bdb12e1d9044cf160c/src/app/layout.tsx",
+        "https://github.com/bagisto/nextjs-commerce/blob/6cd5acdf7ae15a160f7b32bdb12e1d9044cf160c/src/app/(public)/page.tsx",
+        "https://github.com/bagisto/nextjs-commerce/blob/6cd5acdf7ae15a160f7b32bdb12e1d9044cf160c/src/components/home/RenderThemeCustomization.tsx",
+        "https://github.com/bagisto/nextjs-commerce/blob/6cd5acdf7ae15a160f7b32bdb12e1d9044cf160c/src/components/catalog/product/ProductCard.tsx",
+        "https://github.com/bagisto/nextjs-commerce/blob/6cd5acdf7ae15a160f7b32bdb12e1d9044cf160c/src/components/checkout/stepper/index.tsx"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-ecom-c-shopping-nextjs-storefront",
+      "type": "site",
+      "industry": "ecom",
+      "name": "c-shopping (cửa hàng Next.js kiểu marketplace)",
+      "repo": "huanghanzhilian/c-shopping",
+      "url": "https://github.com/huanghanzhilian/c-shopping",
+      "exemplar_of": "khuôn trang chủ cửa hàng tổng hợp: slider, danh mục, banner xen kẽ, dải cam kết dịch vụ, bộ lọc dạng modal trên di động",
+      "why_good": [
+        "Trang chủ (app/(main)/(client-layout)/page.js, 67 dòng) xếp section theo thứ tự rõ: MainSlider, DiscountSlider, Categories, BannerOne, BestSellsSlider, BannerTwo, MostFavouraiteProducts, trong container space-y-24; dữ liệu slider/banner lấy theo loại 'one'/'two' của danh mục gốc.",
+        "Lớp CSS dùng lại gọn: styles/abstracts/components.css định nghĩa .icon, .flex-center, .text-field__input, .button, .dropdown bằng @apply; tailwind.config.js chỉ thêm một bóng đổ shadow-3xl nên hệ trực quan ít token, dễ đọc.",
+        "ProductCard.jsx đổi bố cục theo màn hình: hàng ngang ở mobile (ảnh 26vw), cột ở sm trở lên, chiều cao thẻ cố định sm:h-[540px] xl:h-[470px], chấm màu tối đa 3 rồi dấu cộng, tiêu đề cắt bằng truncate(…, 70/90).",
+        "Services.jsx là dải 5 cam kết (giao nhanh, hỗ trợ 24/7, trả tiền khi nhận, đổi trả 7 ngày, hàng chính hãng) chỉ hiện từ lg (hidden ... lg:flex); Filter.jsx mở bộ lọc trong Modal effect=\"bottom-to-top\" trên di động.",
+        "DiscountSlider.jsx dùng Swiper với slidesPerView={2} và breakpoint 490 chuyển 3 thẻ."
+      ],
+      "learn": [
+        "Sắp trang chủ cửa hàng: slider chính, ưu đãi, danh mục, banner, bán chạy, được yêu thích; banner có hai kiểu để xen kẽ nhịp.",
+        "Dải cam kết dịch vụ dưới header là mảng {name, icon} đơn giản, ẩn ở mobile để đỡ chật.",
+        "Bộ lọc chuyển thành modal trượt từ dưới lên ở màn nhỏ, còn sidebar ở màn lớn.",
+        "Gom lớp tiện ích dùng nhiều lần vào @layer components thay vì lặp chuỗi class."
+      ],
+      "apply": "Đọc page.js, rồi components/product/ProductCard.jsx và styles/abstracts/components.css. Dùng thứ tự section và thẻ sản phẩm đáp ứng cho cửa hàng nhỏ-vừa dùng Next.js + Tailwind 3.",
+      "avoid": "Không sao chép nội dung tiếng Trung, biểu tượng, ảnh, font Vazir (styles/fonts/vazir.css) hoặc tên thương hiệu. layout.js đặt lang=\"en\" trong khi chữ là tiếng Trung, và nhiều chuỗi/hard-code, ít aria: không bắt chước phần a11y. License MIT (LICENSE đọc được). Chưa chạy hay kiểm hiển thị.",
+      "license": "MIT (LICENSE, Copyright 2024 Jipeng Huang)",
+      "stars": 2412,
+      "stars_date": "2026-12-18",
+      "verified_ref": "e649ac49b82b9f1b46e17129d465d1390b3d7554",
+      "verification_level": "code-read",
+      "files_read": [
+        "app/(main)/(client-layout)/page.js",
+        "tailwind.config.js",
+        "styles/abstracts/base.css",
+        "styles/abstracts/components.css",
+        "components/Services.jsx",
+        "components/product/ProductCard.jsx",
+        "components/sliders/DiscountSlider.jsx",
+        "components/filter/Filter.jsx"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/app/(main)/(client-layout)/page.js",
+        "https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/tailwind.config.js",
+        "https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/styles/abstracts/base.css",
+        "https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/styles/abstracts/components.css",
+        "https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/components/Services.jsx",
+        "https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/components/product/ProductCard.jsx",
+        "https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/components/sliders/DiscountSlider.jsx",
+        "https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/components/filter/Filter.jsx"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-ecom-dotnet-eshop-webapp-storefront",
+      "type": "site",
+      "industry": "ecom",
+      "name": "dotnet/eShop WebApp (cửa hàng AdventureWorks)",
+      "repo": "dotnet/eShop",
+      "url": "https://github.com/dotnet/eShop/tree/main/src/WebApp",
+      "exemplar_of": "khuôn trang cửa hàng thể thao ngoài trời kết xuất phía máy chủ: header + hero theo trang, danh mục có lọc/sắp xếp/phân trang, trạng thái rỗng và skeleton",
+      "why_good": [
+        "app.css khai báo hệ token trong :root: thang trung tính --neutral-0...900, màu thương hiệu --brand-green, lớp ngữ nghĩa --color-surface/ink/muted/line, --radius-sm 8px/--radius-md 12px, thang khoảng cách --space-1..9, --content-max: 120rem và --page-pad: clamp(1rem, 5vw, 10rem).",
+        "Catalog.razor xử lý đủ ba trạng thái: skeleton (role=\"status\", PageSize = 9 thẻ khung), kết quả rỗng (tiêu đề + nút xoá lọc) và danh sách; phân trang là nav aria-label, rel prev/next, aria-current=\"page\", rút gọn số trang bằng dấu ba chấm qua GetPageTokens.",
+        "Ô sắp xếp tự dựng bằng role=\"combobox\"/listbox kèm aria-expanded, aria-controls, aria-selected; lọc và trang lưu trên query string (brand, type, page) nên liên kết chia sẻ được.",
+        "HeaderBar.razor chỉ có một thanh topbar và hero thay tiêu đề/ảnh theo trang qua SectionOutlet; trang giỏ, đơn, thanh toán, chi tiết dùng hero thu gọn (is-compact).",
+        "Chuyển động có kiềm chế: card-tilt.js nghiêng thẻ tối đa MAX = 4 độ chỉ với con trỏ chuẩn (hover: hover) và tắt khi prefers-reduced-motion; app.css bật @view-transition navigation: auto và có khối reduced-motion rút mọi animation về 0.001ms."
+      ],
+      "learn": [
+        "Mọi trang danh sách cần ba trạng thái (đang tải, rỗng có hành động, có dữ liệu) và phân trang truy cập được với aria-current.",
+        "Đặt token theo ba tầng: thang trung tính -> vai trò (surface/ink/line) -> thành phần (accent, ring); đổi giao diện chỉ sửa tầng giữa.",
+        "Một hero dùng chung, đổi nội dung theo trang bằng slot (SectionOutlet) thay vì mỗi trang tự dựng.",
+        "Hiệu ứng nghiêng/đổi trang là tăng cường, luôn có nhánh prefers-reduced-motion và kiểm @supports."
+      ],
+      "apply": "Đọc src/WebApp/wwwroot/css/app.css (token), rồi Catalog.razor và Catalog.razor.css. Dùng cho cửa hàng kết xuất máy chủ (Blazor, Razor, hoặc chuyển ý tưởng sang framework khác) cần danh mục có lọc và phân trang.",
+      "avoid": "Không sao chép ảnh, logo AdventureWorks, font Plus Jakarta Sans đóng gói sẵn hay văn bản thương hiệu. License MIT (.NET Foundation and Contributors): giữ thông báo bản quyền. Mã gắn với Blazor và microservice phía sau; chatbot và phần backend không thuộc phạm vi học ở đây. Chưa chạy.",
+      "license": "MIT (LICENSE, .NET Foundation and Contributors)",
+      "stars": 11078,
+      "stars_date": "2026-12-18",
+      "verified_ref": "f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/WebApp/wwwroot/css/app.css",
+        "src/WebApp/Components/Pages/Catalog/Catalog.razor",
+        "src/WebApp/Components/Pages/Catalog/Catalog.razor.css",
+        "src/WebApp/Components/Layout/HeaderBar.razor",
+        "src/WebApp/wwwroot/js/card-tilt.js",
+        "src/WebApp/Components/Pages/Item/ItemPage.razor"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/dotnet/eShop/blob/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp/wwwroot/css/app.css",
+        "https://github.com/dotnet/eShop/blob/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp/Components/Pages/Catalog/Catalog.razor",
+        "https://github.com/dotnet/eShop/blob/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp/Components/Pages/Catalog/Catalog.razor.css",
+        "https://github.com/dotnet/eShop/blob/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp/Components/Layout/HeaderBar.razor",
+        "https://github.com/dotnet/eShop/blob/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp/wwwroot/js/card-tilt.js",
+        "https://github.com/dotnet/eShop/blob/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp/Components/Pages/Item/ItemPage.razor"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-ecom-mern-ecommerce-scss-storefront",
+      "type": "site",
+      "industry": "ecom",
+      "name": "MERN Ecommerce: bộ SCSS cửa hàng theo từng khối",
+      "repo": "mohamedsamara/mern-ecommerce",
+      "url": "https://github.com/mohamedsamara/mern-ecommerce/tree/7f73dfbd68a27b6945fe7fbf654067004816d09e/client/app/styles/core",
+      "exemplar_of": "khuôn trang cửa hàng online nhiều khối (lưới sản phẩm, giỏ hàng trượt, wishlist, thanh toán) với SCSS tách một file mỗi khối giao diện",
+      "why_good": [
+        "client/app/styles/core/core.scss nạp theo thứ tự variables, mixins, layout, utils rồi tới từng khối (header, footer, cart, product, wishlist, order...): mỗi khối thương mại điện tử có đúng một file _*.scss, dễ tìm và dễ gỡ.",
+        "_variables.scss gom token một chỗ: $primary-color #2962ff, $font-family Poppins, thang chữ $font-size-x-small 12px tới $font-size-x-huge 24px, $layout-max-width 1200px, $layout-transition-speed 0.3s, độ bo $border-radius-default 3px.",
+        "_product.scss dựng lưới thẻ sản phẩm bằng media-breakpoint-up: 2 cột từ md, 3 cột từ lg, 4 cột từ xl với grid-gap 12px; mô tả cắt dòng bằng mixin text-ellipsis(2) định nghĩa ở _mixins.scss.",
+        "_cart.scss làm giỏ hàng mini dạng ngăn kéo: position fixed, right -100% khi đóng, 470px bề rộng và 88% trên màn hình xs; containers/Navigation/index.js đổi class mini-cart-open cùng lớp phủ dark-overflow.",
+        "containers/Homepage/index.js bố cục trang chủ chỉ là hàng carousel banner (banners.json) kẹp hai cột banner, dùng order-lg-1/2/3 để đổi thứ tự cột theo màn hình."
+      ],
+      "learn": [
+        "Tách SCSS theo khối nghiệp vụ (cart, order, wishlist, review...) cùng một file tổng core.scss để thêm tính năng không đụng khối khác.",
+        "Giữ toàn bộ màu, cỡ chữ, bo góc, tốc độ chuyển trong một file biến rồi chỉ tham chiếu biến trong khối.",
+        "Giỏ hàng dạng ngăn kéo cố định bên phải kèm lớp phủ, thu về 88% bề rộng trên mobile.",
+        "Lưới sản phẩm tăng cột theo breakpoint (2/3/4) với gap cố định, thẻ cao bằng nhau bằng height 100% và flex dọc."
+      ],
+      "apply": "Đọc client/app/styles/core/_variables.scss, core.scss rồi _product.scss và _cart.scss. Bắt chước cấu trúc file theo khối và lưới 2/3/4 cột cho cửa hàng nhỏ dùng Bootstrap/reactstrap; thay token bằng bảng màu của thương hiệu mình.",
+      "avoid": "Không sao chép ảnh banner (client/public/images), logo, nội dung mẫu, font Poppins theo license riêng của nó. LICENSE là MIT (Copyright 2019 Mohamed Samara), giữ thông báo bản quyền nếu chép mã. Các thẻ img trong Homepage và nhiều chỗ thiếu thuộc tính alt, đừng bắt chước điểm này. Dùng class component cũ của React và Bootstrap 4 qua reactstrap; chưa kiểm hiển thị thực tế.",
+      "license": "MIT (Copyright 2019 Mohamed Samara)",
+      "stars": 1970,
+      "stars_date": "2026-12-18",
+      "verified_ref": "7f73dfbd68a27b6945fe7fbf654067004816d09e",
+      "verification_level": "code-read",
+      "files_read": [
+        "client/app/styles/core/_variables.scss",
+        "client/app/styles/core/core.scss",
+        "client/app/styles/core/_product.scss",
+        "client/app/styles/core/_cart.scss",
+        "client/app/styles/core/_mixins.scss",
+        "client/app/containers/Homepage/index.js",
+        "client/app/containers/Navigation/index.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/mohamedsamara/mern-ecommerce/blob/7f73dfbd68a27b6945fe7fbf654067004816d09e/client/app/styles/core/_variables.scss",
+        "https://github.com/mohamedsamara/mern-ecommerce/blob/7f73dfbd68a27b6945fe7fbf654067004816d09e/client/app/styles/core/core.scss",
+        "https://github.com/mohamedsamara/mern-ecommerce/blob/7f73dfbd68a27b6945fe7fbf654067004816d09e/client/app/styles/core/_product.scss",
+        "https://github.com/mohamedsamara/mern-ecommerce/blob/7f73dfbd68a27b6945fe7fbf654067004816d09e/client/app/styles/core/_cart.scss",
+        "https://github.com/mohamedsamara/mern-ecommerce/blob/7f73dfbd68a27b6945fe7fbf654067004816d09e/client/app/containers/Homepage/index.js"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-ecom-svelte-commerce-theme-storefront",
+      "type": "site",
+      "industry": "ecom",
+      "name": "Svelte Commerce: storefront theo theme và hợp đồng UX",
+      "repo": "itswadesh/svelte-commerce",
+      "url": "https://github.com/itswadesh/svelte-commerce/tree/b7cce7ab7cb1537839745a9290ecd55b9767f7ca/src/lib/theme",
+      "exemplar_of": "khuôn trang cửa hàng online nhiều theme: token màu bằng biến CSS theo data-theme, thư viện section trang chủ, thẻ sản phẩm có giá theo biến thể, SEO JSON-LD",
+      "why_good": [
+        "src/app.css định nghĩa token HSL ở :root rồi ghi đè theo [data-theme='default'|'wine'|'organic'|'lime'|'noor'] gồm --radius (default 8px, wine 0px) và cặp --font-heading/--font-body: đổi giao diện cả cửa hàng bằng một thuộc tính ở nút gốc.",
+        "src/lib/theme/sections/index.ts là thư viện section (banner, tile-grid, product-grid, newsletter): trang chủ là danh sách loại section kèm tùy chọn, thêm theme không cần thêm component mới.",
+        "DefaultProductCard.svelte tính khoảng giá từ min/max giá các biến thể, lấy một tên hiển thị dùng chung cho chữ, tooltip, alt và nhãn liên kết, tỉ lệ ảnh lấy từ productImageAspectRatio của cửa hàng; comment trong file nêu lỗi đã gặp.",
+        "Phông Inter tự lưu trong app.css với font-display swap, unicode-range tách latin / latin-ext và một file riêng 1KB cho ký hiệu rupee, kèm giải thích đo thời gian ở comment; +layout.svelte preload phông.",
+        "UX_SYSTEM.md (10 mục: bối cảnh, bản đồ mã, hướng sản phẩm, kiến trúc, luật UX, trạng thái, a11y, prompt chủ, mẫu tác vụ trang, định nghĩa xong) là hợp đồng UX cho agent, đặt mục tiêu WCAG 2.2 AA; seo/structured-data.svelte phát JSON-LD."
+      ],
+      "learn": [
+        "Tách token (màu, radius, font) khỏi component bằng biến CSS dưới data-theme để chuyển theme không đụng markup.",
+        "Dựng trang chủ từ danh sách section có kiểu thay vì cố định layout; nội dung theme mặc định nằm trong homepage-content.ts và được dữ liệu cửa hàng ghi đè từng phần.",
+        "Thẻ sản phẩm phải xử lý giá theo biến thể, ảnh thiếu, nhãn và tỉ lệ khung ảnh từ cấu hình, không cứng hóa.",
+        "Viết một file hợp đồng UX cố định cho agent (phạm vi, luật, định nghĩa xong) rồi mỗi tác vụ trang chỉ ghi một hai dòng."
+      ],
+      "apply": "Đọc UX_SYSTEM.md, src/app.css (khối :root và [data-theme]), src/lib/theme/sections/index.ts rồi DefaultProductCard.svelte. Bắt chước cơ chế theme bằng data-theme và thư viện section cho storefront SvelteKit/Tailwind; dùng thẻ sản phẩm làm đối chiếu ca biên giá.",
+      "avoid": "Không sao chép ảnh, logo, nội dung mẫu (jewellery demo arialshop.com/Litekart), tên 'Queens' và 'YsabeauInfant' (comment nói file font bản quyền không có trong repo). Phông Inter theo SIL OFL riêng. Mã phụ thuộc @misiki/kitcommerce-core và backend nên không chạy độc lập; mã dùng Svelte 5 runes và Tailwind 3.4. LICENSE MIT (Svelte Commerce contributors); chưa chạy thử.",
+      "license": "MIT (Copyright 2025 Svelte Commerce contributors)",
+      "stars": 1837,
+      "stars_date": "2026-12-18",
+      "verified_ref": "b7cce7ab7cb1537839745a9290ecd55b9767f7ca",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/app.css",
+        "UX_SYSTEM.md",
+        "tailwind.config.ts",
+        "src/lib/theme/sections/index.ts",
+        "src/lib/theme/default/DefaultProductCard.svelte",
+        "src/lib/theme/default/homepage-content.ts",
+        "src/lib/theme/homepages.ts",
+        "src/routes/(www)/+page.svelte"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/itswadesh/svelte-commerce/blob/b7cce7ab7cb1537839745a9290ecd55b9767f7ca/src/app.css",
+        "https://github.com/itswadesh/svelte-commerce/blob/b7cce7ab7cb1537839745a9290ecd55b9767f7ca/UX_SYSTEM.md",
+        "https://github.com/itswadesh/svelte-commerce/blob/b7cce7ab7cb1537839745a9290ecd55b9767f7ca/src/lib/theme/sections/index.ts",
+        "https://github.com/itswadesh/svelte-commerce/blob/b7cce7ab7cb1537839745a9290ecd55b9767f7ca/src/lib/theme/default/DefaultProductCard.svelte",
+        "https://github.com/itswadesh/svelte-commerce/blob/b7cce7ab7cb1537839745a9290ecd55b9767f7ca/tailwind.config.ts"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-ecom-relivator-nextjs-shop-landing",
+      "type": "site",
+      "industry": "ecom",
+      "name": "Relivator: trang chủ cửa hàng Next.js với Tailwind v4 và oklch",
+      "repo": "reliverse/relivator",
+      "url": "https://github.com/reliverse/relivator/blob/cec98a9cab382d28dfe5b4ed0de444f33c455cb5/src/app/page.tsx",
+      "exemplar_of": "khuôn trang chủ và trang chi tiết sản phẩm cửa hàng Next.js App Router: hero, lưới danh mục, sản phẩm nổi bật, khối thân thiện a11y",
+      "why_good": [
+        "src/app/page.tsx chia trang thành các <section> theo thứ tự: banner, hero (py-24 md:py-32 với lớp lưới nền), Shop by Category, Featured Products (bg-muted/50), rồi các khối còn lại; nhịp đệm đọc từ py-12 md:py-16 lặp lại.",
+        "Lưới danh mục dùng grid-cols-2 md:grid-cols-4 gap-4 md:gap-6; mỗi thẻ là Link với aria-label theo tên danh mục, rounded-2xl, hover:shadow-lg, ảnh có alt theo tên danh mục.",
+        "src/css/globals.css dùng Tailwind v4 (@import \"tailwindcss\", @theme) và toàn bộ token ở dạng oklch (--background, --primary, --muted-foreground, --radius: 0.625rem) cho :root và .dark.",
+        "header/header.tsx sticky top-0 z-40 với bg-background/95 và backdrop-blur, chuyển md:flex / md:hidden giữa menu desktop và mobile.",
+        "products/[id]/page.tsx chia hai cột md:grid-cols-2, nút số lượng có aria-label Decrease/Increase quantity, vùng tồn kho aria-live polite, điểm sao có aria-label Rating x out of 5."
+      ],
+      "learn": [
+        "Trang chủ cửa hàng nên là chuỗi section có tiêu đề h2 + gạch nhấn + đoạn mô tả, xen kẽ nền trắng và bg-muted/50.",
+        "Token oklch theo bộ tên shadcn (background, card, primary, muted, accent, destructive, ring, sidebar) giúp đổi tối/sáng bằng class .dark.",
+        "Điều khiển chỉ có biểu tượng phải có aria-label; thông báo trạng thái đặt trong vùng aria-live.",
+        "Header dính trên cùng mờ nền để giữ ngữ cảnh khi cuộn."
+      ],
+      "apply": "Đọc src/app/page.tsx, src/css/globals.css, src/ui/components/header/header.tsx rồi products/[id]/page.tsx. Bắt chước nhịp section và chi tiết a11y cho trang chủ cửa hàng Tailwind; chuyển token sang bảng màu của dự án.",
+      "avoid": "Không sao chép ảnh, nội dung và nhãn hiệu (banner Ukraine, tên thiết bị, 'Relivator'/'Reliverse'). Trang dựa nhiều vào dữ liệu mẫu cứng trong mã; một số khối là sample. LICENSE MIT (Nazar Kornienko, Reliverse), giữ thông báo bản quyền. Chưa chạy thử, chưa đo hiệu năng.",
+      "license": "MIT (Copyright 2025 Nazar Kornienko, Reliverse)",
+      "stars": 1564,
+      "stars_date": "2026-12-18",
+      "verified_ref": "a1871b006ab09df647b99fc71d3c080acd797e24",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/app/page.tsx",
+        "src/css/globals.css",
+        "src/ui/components/header/header.tsx",
+        "src/app/products/[id]/page.tsx",
+        "src/app/layout.tsx"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/reliverse/relivator/blob/a1871b006ab09df647b99fc71d3c080acd797e24/src/app/page.tsx",
+        "https://github.com/reliverse/relivator/blob/a1871b006ab09df647b99fc71d3c080acd797e24/src/css/globals.css",
+        "https://github.com/reliverse/relivator/blob/a1871b006ab09df647b99fc71d3c080acd797e24/src/ui/components/header/header.tsx",
+        "https://github.com/reliverse/relivator/blob/a1871b006ab09df647b99fc71d3c080acd797e24/src/app/products/[id]/page.tsx"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-ecom-codeigniter-bootstrap-shop-templates",
+      "type": "site",
+      "industry": "ecom",
+      "name": "Ecommerce CodeIgniter Bootstrap: cửa hàng PHP nhiều template",
+      "repo": "kirilkirkov/Ecommerce-CodeIgniter-Bootstrap",
+      "url": "https://github.com/kirilkirkov/Ecommerce-CodeIgniter-Bootstrap/tree/a15c61f7c150f70805514667e2d293d1beaabb7b/application/views/templates/clothesshop",
+      "exemplar_of": "khuôn trang cửa hàng PHP truyền thống nhiều template thay được, trang chủ có carousel, lọc danh mục/thương hiệu, lưới sản phẩm và phân trang",
+      "why_good": [
+        "application/views/templates có 5 template (clothesshop, greenlabel, onepage, redlabel, wind2026), mỗi template cùng bộ trang: home, view_product, shopping_cart, checkout, blog, contacts, vendor; thư mục _parts giữ header/footer.",
+        "clothesshop/home.php xếp trang: carousel sản phẩm nổi bật (col-sm-8) + cột bán chạy (col-sm-4), đường kẻ h-line, nhãn Categories, Brands, rồi lưới 'col-sm-4 col-md-3' và phân trang; bộ lọc có nút xóa và nút thu gọn riêng cho màn hình xs.",
+        "_parts/header.php đặt meta description, keywords và bộ og:title/og:description/og:url/og:type/og:image; dữ liệu đưa qua htmlspecialchars; ảnh carousel có alt lấy từ tên sản phẩm kèm ảnh dự phòng no-image.",
+        "Chữ giao diện đi qua lang('...') (categories, brands, no_products...) nên đa ngôn ngữ chuyển được; trạng thái rỗng dùng khối alert thay vì để trống.",
+        "assets/css/custom.css chỉ 200 dòng, hai điểm gãy max-width 767px và 480px, phần còn lại dựa vào Bootstrap 3."
+      ],
+      "learn": [
+        "Tách template thành thư mục có cùng danh sách file trang để đổi giao diện cửa hàng mà không đổi controller.",
+        "Trang chủ cửa hàng: slider nổi bật + cột bán chạy, sau đó bộ lọc danh mục/thương hiệu, lưới sản phẩm, phân trang.",
+        "Luôn có trạng thái rỗng (không có sản phẩm / không có danh mục con) và ảnh dự phòng.",
+        "Đặt thẻ og: và description ở header dùng chung, escape bằng htmlspecialchars."
+      ],
+      "apply": "Đọc application/views/templates/clothesshop/home.php, _parts/header.php và assets/css/custom.css, so với greenlabel hoặc onepage để thấy cách một bộ trang đổi diện mạo. Bắt chước cấu trúc trang chủ và bộ lọc cho cửa hàng PHP/Bootstrap nhỏ.",
+      "avoid": "Giao diện Bootstrap 3 và jQuery khá cũ, màu hard-code trong CSS, không có token; không bắt chước phần liên kết giới thiệu ẩn của tác giả trong header (id kk-refer-gh). Không sao chép ảnh, logo, chuỗi ngôn ngữ, nội dung mẫu. Không phải toàn bộ template được đọc (chỉ clothesshop). LICENSE MIT (Kiril Kirkov); chưa chạy thử.",
+      "license": "MIT (Copyright 2017 Kiril Kirkov)",
+      "stars": 1439,
+      "stars_date": "2026-12-18",
+      "verified_ref": "ab4665a254206b2d625999786822be54da888e04",
+      "verification_level": "code-read",
+      "files_read": [
+        "application/views/templates/clothesshop/home.php",
+        "application/views/templates/clothesshop/_parts/header.php",
+        "application/views/templates/clothesshop/assets/css/custom.css",
+        "application/config/constants.php"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/kirilkirkov/Ecommerce-CodeIgniter-Bootstrap/blob/ab4665a254206b2d625999786822be54da888e04/application/views/templates/clothesshop/home.php",
+        "https://github.com/kirilkirkov/Ecommerce-CodeIgniter-Bootstrap/blob/ab4665a254206b2d625999786822be54da888e04/application/views/templates/clothesshop/_parts/header.php",
+        "https://github.com/kirilkirkov/Ecommerce-CodeIgniter-Bootstrap/blob/ab4665a254206b2d625999786822be54da888e04/application/views/templates/clothesshop/assets/css/custom.css"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-jobs-jekyll-resume-sections-data",
+      "type": "site",
+      "industry": "jobs",
+      "name": "jglovier/resume-template - CV một trang, dữ liệu YAML, in được",
+      "repo": "jglovier/resume-template",
+      "url": "https://github.com/jglovier/resume-template",
+      "exemplar_of": "khuôn trang hồ sơ xin việc (CV) một trang dựng bằng Jekyll: mỗi mục kinh nghiệm/học vấn/dự án là một file dữ liệu YAML, bật tắt mục bằng cờ cấu hình, có bản in riêng",
+      "why_good": [
+        "_layouts/resume.html dựng toàn trang từ một header rồi chuỗi <section class=\"content-section\"> (kinh nghiệm, học vấn, dự án, kỹ năng...); mỗi mục được bọc bởi cờ resume_section_* trong _config.yml nên bật/tắt không sửa HTML.",
+        "Nội dung tách khỏi giao diện: _data/experience.yml, education.yml, skills.yml... lặp qua site.data.* để sinh thẻ resume-item (tiêu đề công ty, dòng chức danh • thời gian, đoạn tóm tắt).",
+        "Có microdata schema.org: thẻ gốc itemtype Person, itemprop name/jobTitle/image/email, mỗi việc làm là Organization, mỗi trường là CollegeOrUniversity - hữu ích cho SEO hồ sơ cá nhân.",
+        "_sass/_resume.scss có khối @media print: lớp .no-print ẩn avatar/thanh icon, cỡ chữ về 12px, đường viền mục mỏng lại (section_border_thin) - CV in ra giấy gọn.",
+        "_sass/_variables.scss chỉ 20 dòng: $container-width 980px, $body-font-size 13px; mixin section_border (viền trên 4px dưới 2px màu #c7c7c7) tái dùng cho mọi tiêu đề mục."
+      ],
+      "learn": [
+        "CV web = header (tên, chức danh, tóm tắt, nút liên hệ) + các section lặp cùng một khuôn thẻ item; mọi nội dung nằm ở file dữ liệu.",
+        "Dùng cờ cấu hình boolean để bật/tắt từng section thay vì xóa mã.",
+        "Gắn schema.org Person/Organization bằng microdata ngay trong khuôn.",
+        "Thiết kế bản in cùng lúc: lớp no-print/print-only và viền mỏng hơn khi in.",
+        "Nút liên hệ có ba trạng thái (đang tìm việc, không tìm, ẩn) điều khiển từ một khóa cấu hình."
+      ],
+      "apply": "Đọc _layouts/resume.html và _config.yml (khóa resume_*) trước, rồi _sass/_resume.scss phần @media print. Bắt chước cấu trúc section + dữ liệu YAML + cờ bật tắt cho trang hồ sơ cá nhân/ứng viên; có thể đổi sang Astro/Next vẫn giữ khuôn.",
+      "avoid": "Không sao chép ảnh avatar, nội dung nhân vật mẫu trong _data, tên và văn bản mẫu. Thiết kế cũ (font 13px, lớp tuỳ biến theo mixin SCSS) và còn tiêu đề h3 lồng trong p/ul chưa chuẩn HTML; chưa kiểm contrast. License MIT (Copyright 2015 Joel Glovier): giữ thông báo bản quyền khi dùng lại mã.",
+      "license": "MIT",
+      "stars": 1981,
+      "stars_date": "2026-12-18",
+      "verified_ref": "1884d91e36887002cca3d8287cdd634930a6f7be",
+      "verification_level": "code-read",
+      "files_read": [
+        "_layouts/resume.html",
+        "_sass/_resume.scss",
+        "_sass/_variables.scss",
+        "_sass/_mixins.scss",
+        "_data/experience.yml",
+        "_config.yml"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/jglovier/resume-template/blob/1884d91e36887002cca3d8287cdd634930a6f7be/_layouts/resume.html",
+        "https://github.com/jglovier/resume-template/blob/1884d91e36887002cca3d8287cdd634930a6f7be/_sass/_resume.scss",
+        "https://github.com/jglovier/resume-template/blob/1884d91e36887002cca3d8287cdd634930a6f7be/_sass/_variables.scss",
+        "https://github.com/jglovier/resume-template/blob/1884d91e36887002cca3d8287cdd634930a6f7be/_config.yml"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-jobs-modern-resume-theme-sections",
+      "type": "site",
+      "industry": "jobs",
+      "name": "sproogen/modern-resume-theme - CV cấu hình bằng danh sách section",
+      "repo": "sproogen/modern-resume-theme",
+      "url": "https://github.com/sproogen/modern-resume-theme",
+      "exemplar_of": "khuôn trang CV/hồ sơ nghề nghiệp theme Jekyll, trong đó toàn bộ section và bố cục từng dòng (trái/phải/trên) được khai báo bằng danh sách trong _config.yml",
+      "why_good": [
+        "_layouts/default.html lặp qua site.content và chọn include theo tên layout (section-list.html hoặc section-text.html) - thêm kiểu section mới chỉ cần thêm một include.",
+        "_includes/section-list.html dựng mỗi mục thành hàng 2 cột Bootstrap: cột chi tiết col-sm-4 col-md-3 (tiêu đề, chức danh, ngày, link) và cột nội dung col-sm-8 col-md-9, có col-print-12 để in tràn khổ.",
+        "Hướng mỗi hàng chọn bằng lớp layout-left, layout-right, layout-top-right... (modern-resume-theme.scss đảo flex-direction: row-reverse hoặc column) và viền border-weak (dashed 1px #CCCCCC) - một khóa YAML đổi cả bố cục.",
+        "Hỗ trợ chế độ tối bằng lớp body.dark (_sass/dark.scss: nền #222, chữ #e6e6e6, link #477dca) bật bằng khóa darkmode trong _config.yml; mỗi tiêu đề có id slugify để làm neo.",
+        "Có @media print và @media (max-width: 767px) trong modern-resume-theme.scss: căn giữa header trên di động, giảm margin khi in."
+      ],
+      "learn": [
+        "Mô hình section dữ liệu: danh sách {title, layout, content[]} + include theo tên layout, thay cho viết HTML từng mục.",
+        "Điều khiển bố cục từng hàng bằng một từ khóa (left/right/top) ánh xạ sang lớp flex.",
+        "Chế độ tối qua một lớp trên body, giá trị bật ở cấu hình; neo tiêu đề bằng slugify.",
+        "Cột chi tiết hẹp + cột nội dung rộng (4/8, md 3/9) là khuôn đọc CV kiểu dòng thời gian."
+      ],
+      "apply": "Đọc _layouts/default.html, _includes/section-list.html, rồi khối content: trong _config.yml. Bắt chước mô hình section khai báo cho trang CV, hồ sơ năng lực, hoặc trang giới thiệu ứng viên trong dự án tĩnh.",
+      "avoid": "Phụ thuộc Bootstrap 3.3.5 và Font Awesome 5 tải từ CDN, font Roboto qua @import - không sao chép; không dùng lại ảnh, văn bản mẫu. Màu và cỡ chữ phần lớn hard-code (#477dca), chưa có token. License MIT (Copyright 2018 James Grant): giữ thông báo bản quyền.",
+      "license": "MIT",
+      "stars": 2311,
+      "stars_date": "2026-12-18",
+      "verified_ref": "8901c8bcd4713b5a1fafcf0cccb130b840a8519d",
+      "verification_level": "code-read",
+      "files_read": [
+        "_layouts/default.html",
+        "_includes/section-list.html",
+        "_sass/modern-resume-theme.scss",
+        "_sass/dark.scss",
+        "_config.yml"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/sproogen/modern-resume-theme/blob/8901c8bcd4713b5a1fafcf0cccb130b840a8519d/_layouts/default.html",
+        "https://github.com/sproogen/modern-resume-theme/blob/8901c8bcd4713b5a1fafcf0cccb130b840a8519d/_includes/section-list.html",
+        "https://github.com/sproogen/modern-resume-theme/blob/8901c8bcd4713b5a1fafcf0cccb130b840a8519d/_sass/modern-resume-theme.scss",
+        "https://github.com/sproogen/modern-resume-theme/blob/8901c8bcd4713b5a1fafcf0cccb130b840a8519d/_sass/dark.scss"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-jobs-minimal-resume-hero-stats",
+      "type": "site",
+      "industry": "jobs",
+      "name": "murraco/jekyll-theme-minimal-resume - hero + dải số liệu + SEO",
+      "repo": "murraco/jekyll-theme-minimal-resume",
+      "url": "https://github.com/murraco/jekyll-theme-minimal-resume",
+      "exemplar_of": "khuôn trang cá nhân/hồ sơ ứng viên một trang gồm hero có typewriter và huy hiệu 'open to work', dải số liệu, giới thiệu, kèm metadata SEO đầy đủ",
+      "why_good": [
+        "_layouts/default.html xếp thứ tự rõ: header (hero) -> section#about -> {{ content }} -> footer, mỗi phần là một include nên thay đổi độc lập.",
+        "_includes/stats.html + _data/stats.yml: dải số liệu lấy từ dữ liệu (value, count tùy chọn cho hiệu ứng đếm, label); _stats.scss dùng grid repeat(auto-fit, minmax(140px, 1fr)) gap 2rem, số 2.5rem, nhãn 0.75rem uppercase - tự co về lưới 2x2 trên di động.",
+        "Chuyển động có kiềm chế: src/js/app.js đọc matchMedia('(prefers-reduced-motion: reduce)') và chỉ khởi tạo SweetScroll/particles khi người dùng không tắt chuyển động; _header.scss có thêm khối reduced-motion cho animation.",
+        "Truy cập: huy hiệu có aria-label=\"Open to work\", vòng nền hạt aria-hidden, tagline typewriter aria-live=\"polite\", mọi link icon mạng xã hội có aria-label và rel=\"noopener noreferrer\".",
+        "_includes/head.html có title, description cắt 160 ký tự, canonical, Open Graph, Twitter card, theme-color và JSON-LD @type Person; biến SCSS $cut: 768px là breakpoint duy nhất."
+      ],
+      "learn": [
+        "Hero cá nhân: tên + tagline gõ chữ + huy hiệu trạng thái + dải icon, rồi cuộn xuống phần giới thiệu.",
+        "Dải số liệu bằng CSS grid auto-fit minmax thay vì media query cho từng cột.",
+        "Mọi hoạt ảnh trang trí phải qua kiểm prefers-reduced-motion ở cả CSS lẫn JS.",
+        "Một include head chuẩn: canonical + OG + Twitter + JSON-LD Person cho trang cá nhân."
+      ],
+      "apply": "Đọc _includes/head.html, _includes/header.html, _includes/stats.html và src/styles/_stats.scss, src/js/app.js. Bắt chước cho trang portfolio/CV cá nhân và hero kèm số liệu của trang freelancer; thay particle bằng nền tĩnh nếu cần nhẹ.",
+      "avoid": "Không sao chép ảnh, tên, văn bản, số liệu mẫu trong _data/stats.yml; font devicon/fontawesome trong src/fonts và các font Montserrat/Inter có giấy phép riêng - kiểm tra trước khi dùng. Khối stats trong default.html đang bị comment tắt (<!-- -->): cần tự bật. Phụ thuộc particles.js. License MIT (Copyright 2017 Mauricio Urraco): giữ thông báo bản quyền. Chưa kiểm contrast màu.",
+      "license": "MIT",
+      "stars": 554,
+      "stars_date": "2026-12-18",
+      "verified_ref": "21f924a4671a24c8ea03b34ae0bcc35066d96a86",
+      "verification_level": "code-read",
+      "files_read": [
+        "_layouts/default.html",
+        "_includes/head.html",
+        "_includes/header.html",
+        "_includes/stats.html",
+        "_data/stats.yml",
+        "src/styles/_stats.scss",
+        "src/styles/_vars.scss",
+        "src/js/app.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/murraco/jekyll-theme-minimal-resume/blob/21f924a4671a24c8ea03b34ae0bcc35066d96a86/_layouts/default.html",
+        "https://github.com/murraco/jekyll-theme-minimal-resume/blob/21f924a4671a24c8ea03b34ae0bcc35066d96a86/_includes/head.html",
+        "https://github.com/murraco/jekyll-theme-minimal-resume/blob/21f924a4671a24c8ea03b34ae0bcc35066d96a86/_includes/header.html",
+        "https://github.com/murraco/jekyll-theme-minimal-resume/blob/21f924a4671a24c8ea03b34ae0bcc35066d96a86/src/styles/_stats.scss",
+        "https://github.com/murraco/jekyll-theme-minimal-resume/blob/21f924a4671a24c8ea03b34ae0bcc35066d96a86/src/js/app.js"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-jobs-ztm-developer-board",
+      "type": "site",
+      "industry": "jobs",
+      "name": "zero-to-mastery/ZtM-Job-Board - bảng lập trình viên sẵn sàng nhận việc",
+      "repo": "zero-to-mastery/ZtM-Job-Board",
+      "url": "https://github.com/zero-to-mastery/ZtM-Job-Board",
+      "exemplar_of": "khuôn trang cổng/bảng ứng viên cho nhà tuyển dụng: lưới thẻ hồ sơ, bộ lọc nhiều chiều lưu trên URL, command palette, so sánh hồ sơ, bản đồ, giao diện sáng/tối",
+      "why_good": [
+        "src/util/profileQueryState.ts khai báo trạng thái lọc bằng nuqs (search->q, countries->country, jobTitles->role, skills->skill, sort có enum default/name-asc/name-desc): kết quả lọc chia sẻ được qua URL.",
+        "src/components/Card.tsx (227 dòng) xử lý thẻ hồ sơ: ảnh có alt, loading=\"lazy\", fallback SVG aria-hidden khi ảnh lỗi, nút Compare với aria-pressed và aria-label theo tên người.",
+        "src/components/CommandPalette.tsx dùng role=dialog + aria-modal, ô nhập role=combobox với aria-activedescendant, danh sách role=listbox/option; ProfileFilters gắn aria-keyshortcuts=\"Meta+K Control+K\".",
+        "src/index.scss định nghĩa biến CSS theo chủ đề (--color-page-bg #eeeeee, --color-surface, --color-text, --color-focus #1565c0...) kèm $color--primary #2196f3; src/util/theme.ts lưu lựa chọn ở localStorage rồi mới theo prefers-color-scheme.",
+        "Có test cho gần như mọi util và component (Card.test.tsx, CommandPalette.test.tsx, filterProfiles.test.ts, theme.test.ts) và khối @media (prefers-reduced-motion: reduce) trong index.scss."
+      ],
+      "learn": [
+        "Bộ lọc của bảng ứng viên/việc làm nên đồng bộ vào query string với khóa ngắn và enum sắp xếp.",
+        "Thẻ hồ sơ: ảnh lazy + fallback, mọi nút trạng thái dùng aria-pressed/aria-label có tên đối tượng.",
+        "Command palette đúng mẫu ARIA combobox/listbox, có phím tắt khai báo bằng aria-keyshortcuts.",
+        "Giao diện sáng/tối bằng biến CSS ngữ nghĩa, ưu tiên lựa chọn đã lưu hơn cài đặt hệ thống."
+      ],
+      "apply": "Đọc src/util/profileQueryState.ts, src/components/Card.tsx, src/components/CommandPalette.tsx, rồi biến CSS đầu src/index.scss. Bắt chước cho cổng việc làm, danh bạ nhân sự, danh sách chuyên gia hoặc mọi trang thẻ + bộ lọc.",
+      "avoid": "Không sao chép ảnh/hồ sơ thành viên trong Submissions và public (dữ liệu cá nhân của người thật), logo và nhãn hiệu Zero To Mastery. Dùng tachyons cũ kèm SCSS biên dịch riêng. Chưa chạy được test để kiểm. License MIT (Copyright 2019 ZtM-Job-Board): giữ thông báo bản quyền.",
+      "license": "MIT",
+      "stars": 1178,
+      "stars_date": "2026-12-18",
+      "verified_ref": "f3052a19834ed99efef4aa8938b4d04a22d53e7c",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/util/profileQueryState.ts",
+        "src/components/Card.tsx",
+        "src/components/CommandPalette.tsx",
+        "src/components/ProfileFilters.tsx",
+        "src/index.scss",
+        "src/util/theme.ts",
+        "package.json"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/zero-to-mastery/ZtM-Job-Board/blob/f3052a19834ed99efef4aa8938b4d04a22d53e7c/src/util/profileQueryState.ts",
+        "https://github.com/zero-to-mastery/ZtM-Job-Board/blob/f3052a19834ed99efef4aa8938b4d04a22d53e7c/src/components/Card.tsx",
+        "https://github.com/zero-to-mastery/ZtM-Job-Board/blob/f3052a19834ed99efef4aa8938b4d04a22d53e7c/src/components/CommandPalette.tsx",
+        "https://github.com/zero-to-mastery/ZtM-Job-Board/blob/f3052a19834ed99efef4aa8938b4d04a22d53e7c/src/index.scss",
+        "https://github.com/zero-to-mastery/ZtM-Job-Board/blob/f3052a19834ed99efef4aa8938b4d04a22d53e7c/src/util/theme.ts"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-pinkary-social-links-network",
+      "type": "site",
+      "industry": "marketplace",
+      "name": "Pinkary: mạng xã hội liên kết, layout ba cột Tailwind 4 + Blade",
+      "repo": "pinkary-project/pinkary.com",
+      "url": "https://github.com/pinkary-project/pinkary.com/tree/af6bbd8447479e8562f2e2156641cf9d71c3e5b9/resources/views",
+      "exemplar_of": "khuôn trang cộng đồng/chợ kết nối người dùng kiểu ba cột (thanh trái cố định, dòng nội dung, cột gợi ý phải) có chế độ tối và thanh điều hướng đáy trên di động.",
+      "why_good": [
+        "resources/views/layouts/app.blade.php (320 dòng) dựng khung bằng lưới `lg:grid-cols-[18rem_minmax(0,1fr)_22.5rem]` và chỉ đổi sang hai cột khi trang không cần cột phải; cột nội dung dùng `minmax(0,1fr)` để không tràn.",
+        "resources/css/app.css khai báo token ngay trong CSS (Tailwind 4): `--font-mona`, `--breakpoint-xsm: 467px`, `@custom-variant dark` theo lớp `.dark`, nên chế độ tối điều khiển bằng class chứ không theo hệ điều hành.",
+        "resources/views/components/badge.blade.php chỉ 5 dòng: chuỗi class mặc định nằm trong `@php`, rồi `$attributes->merge` cho phép nơi gọi ghi đè; đây là cách dựng thành phần Blade nhỏ gọn.",
+        "resources/views/layouts/components/head.blade.php (193 dòng) gom toàn bộ meta: description, canonical, theme-color, og:* và nhánh `og:type` = profile riêng cho trang hồ sơ người dùng.",
+        "layouts/navigation.blade.php (392 dòng) thêm thanh điều hướng đáy `lg:hidden` có `pb-[max(0.65rem,env(safe-area-inset-bottom))]` để tránh vùng chữ nhật tai thỏ trên iPhone."
+      ],
+      "learn": [
+        "Tính biến thể bố cục (có/không cột phải) trong khối @php ở đầu layout bằng `routeIs`, rồi nối chuỗi class lưới, thay vì nhân bản layout.",
+        "Dùng `minmax(0,1fr)` cho cột co giãn của lưới để nội dung dài (code, link) không đẩy vỡ trang.",
+        "Di động: thanh tab dưới cố định cộng `env(safe-area-inset-bottom)`; máy tính: thanh bên trái `lg:sticky lg:h-screen`.",
+        "Đặt token (font, breakpoint, variant dark) ở đầu app.css bằng @theme/@custom-variant của Tailwind 4 thay cho tailwind.config.js.",
+        "Meta head tập trung một partial, nhánh og:type theo loại trang (profile/website)."
+      ],
+      "apply": "Đọc layouts/app.blade.php rồi layouts/components/head.blade.php và resources/css/app.css. Bắt chước cách chọn lưới theo trang và partial head cho dự án cộng đồng, mạng xã hội, hoặc trang kết nối người mua/bán dựng bằng Laravel + Tailwind.",
+      "avoid": "Giấy phép AGPL-3.0: chép mã vào sản phẩm đóng sẽ kéo theo nghĩa vụ mở nguồn; chỉ học khuôn, tự viết lại. Không sao chép logo, tên Pinkary, văn bản brand, font Mona Sans, ảnh hay nội dung mẫu. Chưa chạy site nên không kiểm được hiển thị thật; chuỗi class Tailwind rất dài trong Blade (form tìm kiếm lặp hai lần ở app.blade.php) là điểm nên tránh, nên tách component.",
+      "license": "AGPL-3.0 (GNU Affero General Public License v3, đọc ở LICENSE)",
+      "stars": 1540,
+      "stars_date": "2026-12-18",
+      "verified_ref": "af6bbd8447479e8562f2e2156641cf9d71c3e5b9",
+      "verification_level": "code-read",
+      "files_read": [
+        "resources/css/app.css",
+        "resources/views/layouts/app.blade.php",
+        "resources/views/components/badge.blade.php",
+        "resources/views/layouts/components/head.blade.php",
+        "resources/views/layouts/navigation.blade.php"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/pinkary-project/pinkary.com/blob/af6bbd8447479e8562f2e2156641cf9d71c3e5b9/resources/css/app.css",
+        "https://github.com/pinkary-project/pinkary.com/blob/af6bbd8447479e8562f2e2156641cf9d71c3e5b9/resources/views/layouts/app.blade.php",
+        "https://github.com/pinkary-project/pinkary.com/blob/af6bbd8447479e8562f2e2156641cf9d71c3e5b9/resources/views/components/badge.blade.php",
+        "https://github.com/pinkary-project/pinkary.com/blob/af6bbd8447479e8562f2e2156641cf9d71c3e5b9/resources/views/layouts/components/head.blade.php"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      }
+    },
+    {
+      "id": "site-alfio-event-ticket-storefront",
+      "type": "site",
+      "industry": "marketplace",
+      "name": "alf.io: trang bán vé sự kiện (Angular + Bootstrap 5)",
+      "repo": "alfio-event/alf.io",
+      "url": "https://github.com/alfio-event/alf.io/tree/5d3e02f175979a3b5d6523a05c2202a69dafd186/frontend/public/src/app",
+      "exemplar_of": "khuôn trang bán vé/đặt chỗ sự kiện: danh sách sự kiện, trang chi tiết với chọn loại vé, thẻ vé có giá và bộ chọn số lượng, danh sách chờ khi hết vé.",
+      "why_good": [
+        "frontend/public/src/app/home/home.component.html (42 dòng) dựng trang chủ chỉ bằng `container-xl`, lưới `row` + `col-md-5` lặp `app-basic-event-info`, nút 'xem tất cả' có điều kiện và trạng thái rỗng `event-list.no-events`.",
+        "item-card/item-card.html + item-card.scss (26 và 48 dòng) dùng nội dung chiếu `ng-content select=\".item-price\"` v.v. và `order` của flexbox, có `make-col(2)` cho ô số lượng trên md trở lên; dưới sm thì xếp cột dọc; một thẻ vé gồm tiêu đề, giai đoạn bán, giá, số lượng, mô tả.",
+        "event-display.component.html (231 dòng) đặt khu 'tickets' có huy hiệu `badge text-bg-warning` hiện số vé còn, `role=\"alert\"` cho lỗi, và biểu mẫu danh sách chờ với `aria-required=\"true\"` kèm `<label for>` đầy đủ.",
+        "styles.scss (287 dòng) ghi đè biến Bootstrap như `$card-spacer-y: 1.25rem`, `$theme-colors` map-merge; nhãn lấy theo i18n qua pipe `translate`, nên một bản dựng phục vụ nhiều ngôn ngữ."
+      ],
+      "learn": [
+        "Thẻ sản phẩm/vé chia khe nội dung rõ (title, badges, price, qty selector, info) và đổi thứ tự bằng `order` thay vì viết hai bản desktop/mobile.",
+        "Trạng thái nghiệp vụ hiển thị bằng alert có màu ngữ nghĩa (danger/success/warning) + `role=\"alert\"`: hết vé, giảm giá động, chờ.",
+        "Luồng hết vé không dừng: chuyển thành biểu mẫu danh sách chờ có trường bắt buộc đánh dấu `aria-required`.",
+        "Tuỳ biến giao diện bằng biến SCSS của Bootstrap (map-merge theme-colors) để đổi thương hiệu mà không viết lại component."
+      ],
+      "apply": "Đọc home.component.html, item-card.html/.scss rồi event-display.component.html. Dùng khuôn cho trang đặt vé, đặt chỗ khóa học/hội thảo hoặc chợ nhỏ có số lượng tồn; gắn khuôn thẻ vé cho bất kỳ danh mục có giá và số lượng.",
+      "avoid": "GPL-3.0: không đưa mã vào sản phẩm đóng; chỉ học khuôn. Không sao chép logo, ảnh, văn bản i18n của alf.io. Mã gắn với Angular cũ (ngIf/ngFor) và Bootstrap, cần chuyển nếu dùng stack khác. Chưa kiểm hiển thị thực, chưa đọc luồng thanh toán.",
+      "license": "GPL-3.0 (GNU General Public License v3)",
+      "stars": 1638,
+      "stars_date": "2026-12-18",
+      "verified_ref": "5d3e02f175979a3b5d6523a05c2202a69dafd186",
+      "verification_level": "code-read",
+      "files_read": [
+        "frontend/public/src/app/home/home.component.html",
+        "frontend/public/src/app/item-card/item-card.html",
+        "frontend/public/src/app/item-card/item-card.scss",
+        "frontend/public/src/app/event-display/event-display.component.html",
+        "frontend/public/src/styles.scss"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/alfio-event/alf.io/blob/5d3e02f175979a3b5d6523a05c2202a69dafd186/frontend/public/src/app/home/home.component.html",
+        "https://github.com/alfio-event/alf.io/blob/5d3e02f175979a3b5d6523a05c2202a69dafd186/frontend/public/src/app/item-card/item-card.html",
+        "https://github.com/alfio-event/alf.io/blob/5d3e02f175979a3b5d6523a05c2202a69dafd186/frontend/public/src/app/item-card/item-card.scss",
+        "https://github.com/alfio-event/alf.io/blob/5d3e02f175979a3b5d6523a05c2202a69dafd186/frontend/public/src/app/event-display/event-display.component.html",
+        "https://github.com/alfio-event/alf.io/blob/5d3e02f175979a3b5d6523a05c2202a69dafd186/frontend/public/src/styles.scss"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      }
+    },
+    {
+      "id": "site-paopao-ce-vue-community-feed",
+      "type": "site",
+      "industry": "marketplace",
+      "name": "PaoPao-CE: giao diện cộng đồng Vue 3 + Naive UI",
+      "repo": "rocboss/paopao-ce",
+      "url": "https://github.com/rocboss/paopao-ce/tree/0b35d12b74c0379e4a1e6a769bd085342c5712b7/web/src",
+      "exemplar_of": "khuôn trang dòng bài viết cộng đồng nhỏ: thanh bên, dòng bài cuộn vô hạn, khung xương khi tải, chế độ tối và chế độ di động.",
+      "why_good": [
+        "web/src/App.vue (74 dòng) bọc toàn bộ bằng `n-config-provider :theme=\"iTheme\"` với `darkTheme` tính từ store; lớp `dark` và `mobile` gắn vào `app-container` để CSS có thể đổi theo.",
+        "App.vue chỉ hiện `sidebar` khi `desktopModelShow` và đặt `router-view` có `keep-alive` theo `$route.meta.keepAlive`, giữ vị trí cuộn của danh sách.",
+        "components/post-skeleton.vue (41 dòng) dùng `n-skeleton circle` + `n-skeleton text :repeat=\"3\"`, cột avatar 42px, nội dung `calc(100% - 42px)`; infinite-load-more.vue (55 dòng) bọc v3-infinite-loading với chữ hoàn tất/lỗi.",
+        "components/sidebar.vue (431 dòng) chuyển bố cục ở `@media screen and (max-width: 821px)`; post-item.vue (445 dòng) hiện thẻ trạng thái (ghim, riêng tư, bạn bè) bằng `n-tag` có màu ngữ nghĩa."
+      ],
+      "learn": [
+        "Một nơi duy nhất quyết định chủ đề sáng/tối (config-provider) và đồng bộ lớp `.dark` để phần CSS tự viết theo kịp.",
+        "Dòng bài: thành phần skeleton cùng kích thước với thẻ thật và thành phần tải thêm riêng nhận `totalPage`, `noMore`.",
+        "Cờ `desktopModelShow` từ store điều khiển cả sidebar lẫn tham số isMobile của thành phần con, thay vì mỗi nơi tự đo màn hình.",
+        "Nhãn trạng thái bài dùng thẻ nhỏ có màu theo ý nghĩa thay vì chữ thường."
+      ],
+      "apply": "Đọc App.vue, post-item.vue, post-skeleton.vue và infinite-load-more.vue. Dùng làm khuôn cho diễn đàn, mạng xã hội nội bộ, dòng đăng tin của chợ nhỏ bằng Vue 3 + Naive UI.",
+      "avoid": "Phần lớn chữ giao diện là tiếng Trung và bị mã hoá cứng trong component (ví dụ chữ ghim, riêng tư), không có i18n: đừng bắt chước điểm này. Không sao chép logo.png, tên PaoPao hay ảnh. MIT: giữ thông báo bản quyền nếu chép mã. Chưa đọc router, store và luồng đăng nhập; chưa chạy site.",
+      "license": "MIT",
+      "stars": 4509,
+      "stars_date": "2026-12-18",
+      "verified_ref": "0b35d12b74c0379e4a1e6a769bd085342c5712b7",
+      "verification_level": "code-read",
+      "files_read": [
+        "web/src/App.vue",
+        "web/src/components/post-item.vue",
+        "web/src/components/post-skeleton.vue",
+        "web/src/components/infinite-load-more.vue",
+        "web/src/components/sidebar.vue"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/rocboss/paopao-ce/blob/0b35d12b74c0379e4a1e6a769bd085342c5712b7/web/src/App.vue",
+        "https://github.com/rocboss/paopao-ce/blob/0b35d12b74c0379e4a1e6a769bd085342c5712b7/web/src/components/post-item.vue",
+        "https://github.com/rocboss/paopao-ce/blob/0b35d12b74c0379e4a1e6a769bd085342c5712b7/web/src/components/post-skeleton.vue",
+        "https://github.com/rocboss/paopao-ce/blob/0b35d12b74c0379e4a1e6a769bd085342c5712b7/web/src/components/infinite-load-more.vue"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-apache-answer-qa-bootstrap-ui",
+      "type": "site",
+      "industry": "marketplace",
+      "name": "Apache Answer: giao diện hỏi đáp React + Bootstrap 5 có chủ đề",
+      "repo": "apache/answer",
+      "url": "https://github.com/apache/answer/tree/dc6589fbe1517b69c7624faa92dfa13555aaee41/ui/src",
+      "exemplar_of": "khuôn trang hỏi đáp/cộng đồng trợ giúp: danh sách câu hỏi có sắp xếp, thẻ tag, phân trang, skeleton, chủ đề sáng/tối và meta SEO theo trang.",
+      "why_good": [
+        "ui/src/common/color.scss khai báo token riêng `--an-*` (ví dụ `--an-side-nav-link: rgba(0, 0, 0, 0.65)`) và bản đảo trong khối `[data-bs-theme='dark']`, nên tối/sáng chỉ là đổi một thuộc tính trên html.",
+        "ui/src/common/_variable.scss rất nhỏ: chỉ vài biến Bootstrap (`$blue: #0033ff`, `$enable-negative-margins: true`, `$enable-smooth-scroll: false`) trước khi index.scss nhập `bootstrap/scss/bootstrap`; thương hiệu đổi ở một chỗ.",
+        "components/QuestionList/index.tsx (234 dòng) dựng danh sách bằng `ListGroup`, `text-truncate-2` cho đoạn trích, dropdown sắp xếp, skeleton khi `isSkeletonShow`, tag trong `question-tags`.",
+        "components/PageTags/index.tsx (122 dòng) dùng react-helmet-async đặt title, description, `og:type`, `og:title`, `og:site_name`, `og:url`, `og:image` theo từng trang."
+      ],
+      "learn": [
+        "Tạo bảng token ngữ nghĩa riêng đặt tên theo vai trò, rồi đảo giá trị trong chủ đề tối; component chỉ đọc `var(--an-...)`.",
+        "Ghi đè biến Bootstrap ở một partial nhỏ rồi mới import khung, giữ nguyên node_modules.",
+        "Đặt thành phần PageTags dùng chung để mọi route có meta/OG nhất quán.",
+        "Danh sách câu hỏi: tiêu đề, trích đoạn cắt hai dòng, tag, thống kê, có skeleton và pin ở đầu danh sách."
+      ],
+      "apply": "Đọc common/color.scss, common/_variable.scss, components/QuestionList/index.tsx, components/PageTags/index.tsx. Dùng cho trung tâm trợ giúp, diễn đàn hỏi đáp hoặc cộng đồng người bán/người mua cần chủ đề sáng/tối dựa trên Bootstrap.",
+      "avoid": "Apache-2.0 có yêu cầu giữ thông báo bản quyền và NOTICE nếu sao chép. Không sao chép logo/tên Apache Answer, bộ chuỗi i18n hay ảnh. Giao diện đã gắn nhiều plugin và hệ phân quyền; chưa đọc phần quản trị và trình soạn thảo. Chưa chạy giao diện.",
+      "license": "Apache-2.0",
+      "stars": 15732,
+      "stars_date": "2026-12-18",
+      "verified_ref": "dc6589fbe1517b69c7624faa92dfa13555aaee41",
+      "verification_level": "code-read",
+      "files_read": [
+        "ui/src/index.scss",
+        "ui/src/common/_variable.scss",
+        "ui/src/common/color.scss",
+        "ui/src/components/QuestionList/index.tsx",
+        "ui/src/components/PageTags/index.tsx"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/apache/answer/blob/dc6589fbe1517b69c7624faa92dfa13555aaee41/ui/src/index.scss",
+        "https://github.com/apache/answer/blob/dc6589fbe1517b69c7624faa92dfa13555aaee41/ui/src/common/_variable.scss",
+        "https://github.com/apache/answer/blob/dc6589fbe1517b69c7624faa92dfa13555aaee41/ui/src/common/color.scss",
+        "https://github.com/apache/answer/blob/dc6589fbe1517b69c7624faa92dfa13555aaee41/ui/src/components/QuestionList/index.tsx",
+        "https://github.com/apache/answer/blob/dc6589fbe1517b69c7624faa92dfa13555aaee41/ui/src/components/PageTags/index.tsx"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-kun-galgame-nuxt-tailwind4-forum",
+      "type": "site",
+      "industry": "marketplace",
+      "name": "Kun Galgame Forum: diễn đàn Nuxt 4 với token bo góc và sidebar theo con trỏ",
+      "repo": "KunMoe/kun-galgame-forum",
+      "url": "https://github.com/KunMoe/kun-galgame-forum/tree/5ce3d0e748bf1ae44a69eb16d51b960b0e7e5572/apps/web/app",
+      "exemplar_of": "khuôn trang cộng đồng/danh mục nội dung bằng Nuxt 4 + Tailwind 4: layout một cột có thanh rail trái chỉ cho thiết bị chuột, lưới thẻ skeleton, núm điều chỉnh bo góc toàn cục.",
+      "why_good": [
+        "apps/web/app/styles/tailwindcss.css khai báo `@custom-variant desktop-nav` chỉ bật khi `(min-width: 1024px) and (hover: hover) and (pointer: fine)`, vì thanh rail mở bằng hover; máy cảm ứng, kể cả iPad ngang, nhận menu hamburger. Ghi chú trong file nêu rõ lý do.",
+        "Cùng file đặt `--kun-radius-scale: 1` và dẫn xuất `--radius-sm`...`--radius-3xl` bằng `calc(... * var(--kun-radius-scale))`, nên một biến đổi bo góc toàn trang (0 = vuông).",
+        "layouts/default.vue: rail ẩn bằng `desktop-nav:block hidden`, nội dung chừa `desktop-nav:ml-[104px]` (rail rộng 80px cộng khoảng cách), vùng chính `max-w-7xl`.",
+        "components/galgame/EntityGridSkeleton.vue đặt `aria-hidden=\"true\"` và lưới `grid-cols-2 ... lg:grid-cols-3 xl:grid-cols-4` cho 12 thẻ giả; styles/tailwindcss.css còn đặt `overflow-y: scroll` + `scrollbar-gutter: stable` để nội dung không nhảy ngang."
+      ],
+      "learn": [
+        "Định nghĩa breakpoint theo khả năng thiết bị (hover + pointer) bằng custom variant thay vì chỉ dùng bề rộng.",
+        "Một biến nhân (`--kun-radius-scale`) điều khiển mọi radius để làm tùy chọn người dùng.",
+        "Giữ gutter cuộn ổn định để layout căn giữa không nhảy khi trang đổi từ cuộn sang không cuộn.",
+        "Skeleton cho lưới dùng cùng số cột như lưới thật và ẩn khỏi trình đọc màn hình."
+      ],
+      "apply": "Đọc styles/tailwindcss.css (chú thích dài giải thích lý do), layouts/default.vue, EntityGridSkeleton.vue. Dùng cho diễn đàn/danh mục chợ cần bố cục chạm khác chuột và tùy chọn bo góc.",
+      "avoid": "AGPL-3.0: chép mã sẽ kéo nghĩa vụ mở nguồn; chỉ học khuôn. Không sao chép mascot, ảnh nền (kohaku.webp, winter/sd.webp), tên thương hiệu, nội dung galgame; chữ giao diện không phải tiếng Việt. Token phụ thuộc gói @kungal/ui-tokens đã không đọc. Chưa chạy site.",
+      "license": "AGPL-3.0 (GNU Affero General Public License v3)",
+      "stars": 2431,
+      "stars_date": "2026-12-18",
+      "verified_ref": "5ce3d0e748bf1ae44a69eb16d51b960b0e7e5572",
+      "verification_level": "code-read",
+      "files_read": [
+        "apps/web/app/styles/tailwindcss.css",
+        "apps/web/app/layouts/default.vue",
+        "apps/web/app/components/galgame/EntityGridSkeleton.vue"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/KunMoe/kun-galgame-forum/blob/5ce3d0e748bf1ae44a69eb16d51b960b0e7e5572/apps/web/app/styles/tailwindcss.css",
+        "https://github.com/KunMoe/kun-galgame-forum/blob/5ce3d0e748bf1ae44a69eb16d51b960b0e7e5572/apps/web/app/layouts/default.vue",
+        "https://github.com/KunMoe/kun-galgame-forum/blob/5ce3d0e748bf1ae44a69eb16d51b960b0e7e5572/apps/web/app/components/galgame/EntityGridSkeleton.vue"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      }
+    },
+    {
+      "id": "site-media-hugo-papermod-blog",
+      "type": "site",
+      "industry": "media",
+      "name": "Hugo PaperMod (blog tối giản, nhanh)",
+      "repo": "adityatelange/hugo-PaperMod",
+      "url": "https://github.com/adityatelange/hugo-PaperMod",
+      "exemplar_of": "khuôn trang blog/tạp chí cá nhân một cột bằng Hugo: danh sách bài, trang chủ dạng hồ sơ, tối/sáng, SEO đầy đủ",
+      "why_good": [
+        "assets/css/core/theme-vars.css gom toàn bộ token vào :root (--gap 24px, --main-width 720px, --nav-width 1024px, --radius 8px, bảng --theme/--entry/--primary/--secondary/--tertiary/--border) và ghi đè đúng một khối :root[data-theme=\"dark\"].",
+        "assets/css/core/zmedia.css chỉ có một mốc 768px (đổi --gap thành 14px) cộng khối prefers-reduced-motion tắt transform: responsive gọn, chuyển động có kiềm chế.",
+        "layouts/_partials/header.html dùng nút đổi giao diện có aria-label, accesskey t và phím tắt Alt+H cho logo; head.html có noscript và đọc localStorage để đặt data-theme trước khi vẽ, tránh nháy.",
+        "layouts/_partials/templates/schema_json.html sinh BreadcrumbList cùng opengraph.html và twitter_cards.html: SEO tách thành partial riêng, dễ bật tắt."
+      ],
+      "learn": [
+        "Đặt mọi kích thước bố cục thành biến (chiều rộng nội dung 720px, thanh điều hướng 1024px) rồi chỉ ghi đè biến ở media query.",
+        "Một danh sách bài = một thẻ .post-entry; bài đầu trang chủ có biến thể .first-entry, có thể thay bằng home_info hoặc profile mode.",
+        "Chia CSS theo thành phần (header, footer, archive, post-single, search...) rồi gộp bằng assets/css/extended để người dùng thêm riêng.",
+        "Tách SEO/JSON-LD/OG thành partial nhỏ để dự án khác sao chép từng cái."
+      ],
+      "apply": "Đọc assets/css/core/theme-vars.css rồi layouts/_partials/header.html và head.html. Bắt chước bảng token sáng/tối và đoạn script đặt data-theme trước khi vẽ cho blog hoặc trang tin một cột.",
+      "avoid": "Không chép ảnh, logo, văn bản mẫu của demo. License MIT (giữ thông báo bản quyền). Chưa kiểm hiển thị thực trên trình duyệt, chỉ đọc mã.",
+      "license": "MIT",
+      "stars": 14095,
+      "stars_date": "2026-12-18",
+      "verified_ref": "e7295f36c2a2746245332ee57c06ff99afb64e98",
+      "verification_level": "code-read",
+      "files_read": [
+        "assets/css/core/theme-vars.css",
+        "assets/css/core/zmedia.css",
+        "layouts/_partials/header.html",
+        "layouts/_partials/head.html",
+        "layouts/_partials/templates/schema_json.html",
+        "layouts/list.html"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/adityatelange/hugo-PaperMod/blob/e7295f36c2a2746245332ee57c06ff99afb64e98/assets/css/core/theme-vars.css",
+        "https://github.com/adityatelange/hugo-PaperMod/blob/e7295f36c2a2746245332ee57c06ff99afb64e98/assets/css/core/zmedia.css",
+        "https://github.com/adityatelange/hugo-PaperMod/blob/e7295f36c2a2746245332ee57c06ff99afb64e98/layouts/_partials/header.html",
+        "https://github.com/adityatelange/hugo-PaperMod/blob/e7295f36c2a2746245332ee57c06ff99afb64e98/layouts/_partials/head.html"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-media-astro-paper-blog",
+      "type": "site",
+      "industry": "media",
+      "name": "AstroPaper (blog Astro truy cập được, SEO)",
+      "repo": "satnaing/astro-paper",
+      "url": "https://github.com/satnaing/astro-paper",
+      "exemplar_of": "khuôn trang blog kỹ thuật Astro + Tailwind v4: content collection có schema, token màu sáng/tối, skip link, OG động",
+      "why_good": [
+        "src/styles/theme.css đăng ký token qua @theme inline (--color-background, --color-accent, --color-muted...) rồi gán giá trị riêng cho [data-theme=\"light\"] (accent #006cac) và [data-theme=\"dark\"] (accent #ff6b01): 7 biến cho mỗi giao diện.",
+        "src/content.config.ts định nghĩa collection posts bằng zod (pubDatetime, modDatetime, featured, draft, tags mặc định [\"others\"], ogImage, canonicalURL): khung nội dung kiểm kiểu ngay lúc build.",
+        "src/styles/global.css cho mọi a/button/#main-content outline dashed khi focus-visible; Header.astro có skip-to-content, aria-expanded và aria-controls cho menu di động.",
+        "src/layouts/Layout.astro có rel=canonical, og:*, twitter:* và script nội tuyến đặt data-theme trước khi vẽ."
+      ],
+      "learn": [
+        "Dùng content collection + schema để ép frontmatter đúng (ngày, tag mặc định, cờ draft).",
+        "Token ngữ nghĩa (background/foreground/accent/muted/border) đổi qua một thuộc tính data-theme, không viết lại class cho tối.",
+        "Mỗi thành phần lặp (Card, Datetime, Tag, Pagination) một file .astro nhỏ; thẻ bài viết chỉ gồm tiêu đề dạng liên kết, ngày, mô tả.",
+        "Gắn focus-visible rõ cho mọi phần tử tương tác ngay ở lớp base."
+      ],
+      "apply": "Đọc src/styles/theme.css, src/content.config.ts rồi src/layouts/Layout.astro. Bắt chước schema nội dung và bộ token 7 biến cho blog, trang tài liệu hoặc trang tin nhỏ.",
+      "avoid": "Không chép logo, ảnh, văn bản demo; phông Google Sans Code phải tự kiểm license. MIT (giữ ghi bản quyền). Chưa chạy build để xem hiển thị.",
+      "license": "MIT",
+      "stars": 5259,
+      "stars_date": "2026-12-18",
+      "verified_ref": "217c4e3362aa481951a6e1cc8ebde4a468f1074c",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/styles/theme.css",
+        "src/styles/global.css",
+        "src/content.config.ts",
+        "src/layouts/Layout.astro",
+        "src/components/Card.astro",
+        "src/components/Header.astro"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/satnaing/astro-paper/blob/217c4e3362aa481951a6e1cc8ebde4a468f1074c/src/styles/theme.css",
+        "https://github.com/satnaing/astro-paper/blob/217c4e3362aa481951a6e1cc8ebde4a468f1074c/src/styles/global.css",
+        "https://github.com/satnaing/astro-paper/blob/217c4e3362aa481951a6e1cc8ebde4a468f1074c/src/content.config.ts",
+        "https://github.com/satnaing/astro-paper/blob/217c4e3362aa481951a6e1cc8ebde4a468f1074c/src/layouts/Layout.astro",
+        "https://github.com/satnaing/astro-paper/blob/217c4e3362aa481951a6e1cc8ebde4a468f1074c/src/components/Header.astro"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-media-fuwari-blog-sidebar",
+      "type": "site",
+      "industry": "media",
+      "name": "Fuwari (blog Astro lưới sidebar, màu theo hue)",
+      "repo": "saicaca/fuwari",
+      "url": "https://github.com/saicaca/fuwari",
+      "exemplar_of": "khuôn trang blog có sidebar hồ sơ/danh mục/tag và bảng màu sinh từ một góc hue (oklch)",
+      "why_good": [
+        "src/styles/variables.styl sinh cả bảng màu từ một biến --hue bằng oklch (vd --page-bg: oklch(0.95 0.01 var(--hue)) cho sáng và oklch(0.16 0.014 var(--hue)) cho tối): đổi một số là đổi cả theme.",
+        "src/config.ts có themeColor.hue 250 (kèm chú thích red 0, teal 200, cyan 250, pink 345), banner, toc.depth 2, navBarConfig: cấu hình tập trung một file.",
+        "src/layouts/MainGridLayout.astro dựng lưới grid-cols-[17.5rem_auto]: sidebar rộng 17.5rem trên lg, xuống hàng và trải 2 cột ở màn hình nhỏ; mục lục bên phải chỉ hiện từ lg.",
+        "Component tách theo vai: widget/ (Profile, Categories, Tags, TOC, SideBar), control/ (Pagination, ButtonTag, BackToTop), PostCard.astro."
+      ],
+      "learn": [
+        "Dùng một biến hue + oklch để người dùng tự chọn màu chủ đạo mà vẫn giữ tương phản.",
+        "Đặt toàn bộ cấu hình trang (tiêu đề, banner, nav, profile) trong src/config.ts có kiểu.",
+        "Dựng bố cục sidebar + nội dung bằng grid hai cột cố định, đổi thứ tự bằng row-start theo breakpoint.",
+        "Widget sidebar bọc chung bằng WidgetLayout để đồng nhất thẻ."
+      ],
+      "apply": "Đọc src/styles/variables.styl, src/config.ts rồi src/layouts/MainGridLayout.astro. Dùng cho blog/tạp chí cần sidebar và đổi màu thương hiệu nhanh.",
+      "avoid": "Không chép avatar, banner demo (demo-avatar.png, demo-banner.png), văn bản lorem. MIT. Chưa kiểm khả năng truy cập (chưa thấy skip link) và chưa chạy build.",
+      "license": "MIT",
+      "stars": 5222,
+      "stars_date": "2026-12-18",
+      "verified_ref": "6d39b0dec41282e7852e23e032998a5789abee28",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/styles/variables.styl",
+        "src/config.ts",
+        "src/layouts/MainGridLayout.astro",
+        "src/components/PostCard.astro",
+        "src/components/widget/SideBar.astro"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/saicaca/fuwari/blob/6d39b0dec41282e7852e23e032998a5789abee28/src/styles/variables.styl",
+        "https://github.com/saicaca/fuwari/blob/6d39b0dec41282e7852e23e032998a5789abee28/src/config.ts",
+        "https://github.com/saicaca/fuwari/blob/6d39b0dec41282e7852e23e032998a5789abee28/src/layouts/MainGridLayout.astro",
+        "https://github.com/saicaca/fuwari/blob/6d39b0dec41282e7852e23e032998a5789abee28/src/components/widget/SideBar.astro"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-media-casper-ghost-publication",
+      "type": "site",
+      "industry": "media",
+      "name": "Casper (theme Ghost cho tờ báo/newsletter)",
+      "repo": "TryGhost/Casper",
+      "url": "https://github.com/TryGhost/Casper",
+      "exemplar_of": "khuôn trang tạp chí/newsletter: thẻ bài có ảnh responsive, ba kiểu feed, tùy chọn bố cục ngay trong theme",
+      "why_good": [
+        "partials/post-card.hbs là một thẻ duy nhất đổi hình dạng theo @custom.feed_layout (Classic, Grid, List) bằng class post-card-large/dynamic/keep-ratio, không nhân bản template.",
+        "Cùng file có ảnh srcset 4 cỡ (300w/600w/1000w/2000w), sizes=\"(max-width: 1000px) 400px, 800px\", loading=\"lazy\", alt lấy feature_image_alt hoặc tiêu đề; ngày dùng <time datetime>.",
+        "package.json mục config.custom khai báo lựa chọn cho chủ site: navigation_layout, title_font (sans/serif), color_scheme (Light/Dark/Auto), header_style, post_image_style.",
+        "assets/css/screen.css khai báo token trong :root (--color-darkgrey #15171A, --color-darkmode #151719, --font-sans, --font-serif Georgia) và các mốc 767/991px; default.hbs đặt nút tìm kiếm và menu có aria-label."
+      ],
+      "learn": [
+        "Cho phép đổi bố cục qua tùy chọn theme thay vì sửa mã: một thẻ, nhiều biến thể bằng class.",
+        "Luôn cấp srcset nhiều cỡ và sizes cho ảnh bìa bài viết, lazy load.",
+        "Gắn nhãn khóa bài (members/paid) ngay trên thẻ như dữ liệu của template.",
+        "Phông chữ đóng gói thành hai lựa chọn (sans hiện đại, serif thanh lịch)."
+      ],
+      "apply": "Đọc partials/post-card.hbs, phần config.custom của package.json rồi assets/css/screen.css. Dùng khuôn thẻ + tùy chọn bố cục cho trang báo, newsletter hay blog doanh nghiệp.",
+      "avoid": "Gắn với nền tảng Ghost (cú pháp Handlebars và helper như {{img_url}}). Không chép ảnh/ logo/ biểu tượng Ghost; MIT (giữ ghi bản quyền Ghost Foundation). Chưa chạy trong Ghost thật.",
+      "license": "MIT",
+      "stars": 2582,
+      "stars_date": "2026-12-18",
+      "verified_ref": "45e8582db1e1e2ccf918de7418d38ba7871e99ba",
+      "verification_level": "code-read",
+      "files_read": [
+        "partials/post-card.hbs",
+        "package.json",
+        "assets/css/screen.css",
+        "default.hbs",
+        "index.hbs"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/TryGhost/Casper/blob/45e8582db1e1e2ccf918de7418d38ba7871e99ba/partials/post-card.hbs",
+        "https://github.com/TryGhost/Casper/blob/45e8582db1e1e2ccf918de7418d38ba7871e99ba/package.json",
+        "https://github.com/TryGhost/Casper/blob/45e8582db1e1e2ccf918de7418d38ba7871e99ba/assets/css/screen.css",
+        "https://github.com/TryGhost/Casper/blob/45e8582db1e1e2ccf918de7418d38ba7871e99ba/default.hbs"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-media-tailwind-nextjs-blog",
+      "type": "site",
+      "industry": "media",
+      "name": "Tailwind Next.js Starter Blog",
+      "repo": "timlrx/tailwind-nextjs-starter-blog",
+      "url": "https://github.com/timlrx/tailwind-nextjs-starter-blog",
+      "exemplar_of": "khuôn trang blog Next.js App Router: danh sách bài chia lưới ngày + nội dung, tag, dự án, dữ liệu cấu hình trong data/",
+      "why_good": [
+        "app/Main.tsx dựng danh sách bài (MAX_DISPLAY = 5) bằng <ul divide-y>: mỗi <article> chia xl:grid-cols-4, cột ngày dùng <dl><dt class=\"sr-only\">Published on</dt> và <time dateTime>, nút đọc tiếp có aria-label chứa tiêu đề.",
+        "components/SectionContainer.tsx giới hạn bề rộng mx-auto max-w-3xl, lên xl:max-w-5xl: một lớp bọc duy nhất cho mọi trang.",
+        "css/tailwind.css định nghĩa thang màu primary-50 đến 950 và gray bằng oklch trong @theme, kèm custom-variant dark theo class.",
+        "contentlayer.config.ts định kiểu tài liệu (title bắt buộc, summary, draft, layout) và lọc bài draft khi production; data/headerNavLinks.ts và projectsData.ts giữ nội dung ngoài mã giao diện."
+      ],
+      "learn": [
+        "Tách nội dung/cấu hình (data/siteMetadata.js, headerNavLinks.ts, projectsData.ts) khỏi component.",
+        "Dùng <dl>/<dt sr-only> cho siêu dữ liệu ngày để vừa gọn mắt vừa có ngữ nghĩa.",
+        "Hai chiều rộng: max-w-3xl mặc định, xl:max-w-5xl; lưới 4 cột ngày/nội dung chỉ bật từ xl.",
+        "Có sẵn trang projects, tags, about: bộ khung trang đủ cho blog cá nhân."
+      ],
+      "apply": "Đọc app/Main.tsx, components/SectionContainer.tsx, css/tailwind.css và contentlayer.config.ts. Dùng làm khung blog hoặc trang tin gọn cho site nội dung.",
+      "avoid": "Không chép logo, ảnh, bài mẫu trong data/blog. Thư viện pliny và contentlayer là phụ thuộc phải tự đánh giá. MIT. Chưa chạy build.",
+      "license": "MIT",
+      "stars": 10546,
+      "stars_date": "2026-12-18",
+      "verified_ref": "b45bef66b40c63b6f57c15ee8cd090682238df4c",
+      "verification_level": "code-read",
+      "files_read": [
+        "app/Main.tsx",
+        "components/SectionContainer.tsx",
+        "css/tailwind.css",
+        "contentlayer.config.ts",
+        "data/headerNavLinks.ts",
+        "layouts/PostLayout.tsx"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/timlrx/tailwind-nextjs-starter-blog/blob/b45bef66b40c63b6f57c15ee8cd090682238df4c/app/Main.tsx",
+        "https://github.com/timlrx/tailwind-nextjs-starter-blog/blob/b45bef66b40c63b6f57c15ee8cd090682238df4c/components/SectionContainer.tsx",
+        "https://github.com/timlrx/tailwind-nextjs-starter-blog/blob/b45bef66b40c63b6f57c15ee8cd090682238df4c/css/tailwind.css",
+        "https://github.com/timlrx/tailwind-nextjs-starter-blog/blob/b45bef66b40c63b6f57c15ee8cd090682238df4c/contentlayer.config.ts"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-media-minimal-mistakes-jekyll",
+      "type": "site",
+      "industry": "media",
+      "name": "Minimal Mistakes (theme Jekyll: splash, feature row, skin)",
+      "repo": "mmistakes/minimal-mistakes",
+      "url": "https://github.com/mmistakes/minimal-mistakes",
+      "exemplar_of": "khuôn trang tạp chí/portfolio Jekyll nhiều layout (home, single, splash, archive) với skin, feature row và SEO",
+      "why_good": [
+        "_sass/minimal-mistakes/_variables.scss khai báo mốc responsive bằng biến SCSS ($small 600px, $medium 768px, $medium-wide 900px, $large 1024px, $x-large 1280px, $max-width = $x-large) kèm bộ font stack hệ thống.",
+        "_layouts/ có 13 layout (home, single, splash, archive, categories, tags, search...); splash.html bọc hero (page__hero.html) và nội dung trong <article itemtype=\"https://schema.org/CreativeWork\">.",
+        "_includes/seo.html sinh canonical, og:title, og:url và twitter:card (summary_large_image khi có ảnh); skip-links.html cho ba liên kết nhảy (điều hướng, nội dung, chân trang).",
+        "_sass/minimal-mistakes/skins/ chứa 12 skin (default, dark, air, mint, neon, catppuccin_mocha...) nên đổi diện mạo bằng một dòng cấu hình."
+      ],
+      "learn": [
+        "Đổi diện mạo bằng skin SCSS thay vì sửa component.",
+        "Trang chủ giới thiệu dựng từ frontmatter (feature_row với type center/left/right) chứ không viết HTML tay.",
+        "Đặt mốc breakpoint thành biến và dùng mixin, không số rời.",
+        "Kèm skip link và microdata schema.org ngay ở layout."
+      ],
+      "apply": "Đọc _sass/minimal-mistakes/_variables.scss, _layouts/splash.html, _includes/seo.html rồi docs/_pages/splash-page.md. Dùng cho trang giới thiệu/blog/portfolio chạy GitHub Pages.",
+      "avoid": "Không chép ảnh, avatar, văn bản demo; font và icon Font Awesome có license riêng. MIT. Kiến trúc Jekyll/Sass cũ, chưa kiểm hiển thị.",
+      "license": "MIT",
+      "stars": 13617,
+      "stars_date": "2026-12-18",
+      "verified_ref": "fc49a0a119f2d447665f4f2f5a6c3d0ca8e13b14",
+      "verification_level": "code-read",
+      "files_read": [
+        "_sass/minimal-mistakes/_variables.scss",
+        "_layouts/splash.html",
+        "_includes/seo.html",
+        "_includes/skip-links.html",
+        "_includes/archive-single.html",
+        "docs/_pages/splash-page.md"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/mmistakes/minimal-mistakes/blob/fc49a0a119f2d447665f4f2f5a6c3d0ca8e13b14/_sass/minimal-mistakes/_variables.scss",
+        "https://github.com/mmistakes/minimal-mistakes/blob/fc49a0a119f2d447665f4f2f5a6c3d0ca8e13b14/_layouts/splash.html",
+        "https://github.com/mmistakes/minimal-mistakes/blob/fc49a0a119f2d447665f4f2f5a6c3d0ca8e13b14/_includes/seo.html",
+        "https://github.com/mmistakes/minimal-mistakes/blob/fc49a0a119f2d447665f4f2f5a6c3d0ca8e13b14/_includes/skip-links.html"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-media-hugo-theme-terminal",
+      "type": "site",
+      "industry": "media",
+      "name": "Hugo Terminal (blog phong cách dòng lệnh)",
+      "repo": "panr/hugo-theme-terminal",
+      "url": "https://github.com/panr/hugo-theme-terminal",
+      "exemplar_of": "khuôn trang blog/portfolio kỹ thuật phong cách terminal: một họ chữ monospace, bảng màu 3 biến, bố cục cột đơn",
+      "why_good": [
+        "assets/css/main.css mở đầu bằng 6 biến (--background #1a170f, --foreground #eceae5, --accent #eec35e, --font-size 1rem, --line-height 1.54em, --radius 0): cả giao diện đổi bằng vài biến.",
+        "Toàn trang dùng một họ monospace (Fira Code, Monaco, Consolas) và tiêu đề tính theo calc(var(--font-size) * 1.45/1.35/1.15): thang chữ suy từ một cỡ gốc.",
+        "Chỉ một mốc responsive 684px lặp ở main.css, menu.css, post.css; CSS chia theo vai (header, menu, post, pagination, terms) và có khối @media print.",
+        "layouts/_default/baseof.html chỉ 27 dòng với block title/main/footer và class container tùy chọn full/center qua tham số."
+      ],
+      "learn": [
+        "Chọn một họ chữ duy nhất và một màu nhấn để tạo bản sắc, kiểm soát bằng biến.",
+        "Dùng calc từ một --font-size gốc thay vì liệt kê cỡ chữ.",
+        "Giữ baseof ngắn, đẩy phần còn lại sang partial đặt tên theo vai.",
+        "Thêm @media print cho trang đọc."
+      ],
+      "apply": "Đọc assets/css/main.css (50 dòng đầu), menu.css rồi layouts/_default/baseof.html. Dùng cho blog kỹ thuật, trang CV/portfolio dev, tài liệu cá nhân.",
+      "avoid": "Phong cách terminal chỉ hợp độc giả kỹ thuật; không chép logo/chữ demo, phông Fira Code có license riêng (OFL). MIT. Chưa kiểm tương phản màu số đo.",
+      "license": "MIT",
+      "stars": 2840,
+      "stars_date": "2026-12-18",
+      "verified_ref": "8ef994c0e0303861b1204d1248541af06c9bfea6",
+      "verification_level": "code-read",
+      "files_read": [
+        "assets/css/main.css",
+        "assets/css/menu.css",
+        "layouts/_default/baseof.html",
+        "layouts/_default/index.html",
+        "layouts/partials/menu.html"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/panr/hugo-theme-terminal/blob/8ef994c0e0303861b1204d1248541af06c9bfea6/assets/css/main.css",
+        "https://github.com/panr/hugo-theme-terminal/blob/8ef994c0e0303861b1204d1248541af06c9bfea6/assets/css/menu.css",
+        "https://github.com/panr/hugo-theme-terminal/blob/8ef994c0e0303861b1204d1248541af06c9bfea6/layouts/_default/baseof.html",
+        "https://github.com/panr/hugo-theme-terminal/blob/8ef994c0e0303861b1204d1248541af06c9bfea6/layouts/_default/index.html"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-eleventy-base-blog",
+      "type": "site",
+      "industry": "media",
+      "name": "Eleventy Base Blog (blog tối giản, CSS nội tuyến)",
+      "repo": "11ty/eleventy-base-blog",
+      "url": "https://github.com/11ty/eleventy-base-blog",
+      "exemplar_of": "khuôn trang tạp chí/blog cá nhân tối giản dựng bằng static site generator: layout nền, danh sách bài, phân trang thẻ, RSS, a11y cơ bản",
+      "why_good": [
+        "_includes/layouts/base.njk có skip link `#skip-link` ẩn bằng `.visually-hidden`, `<nav>` có h2 ẩn và `aria-current=\"page\"` cho mục đang xem: a11y nằm ngay trong khung nền.",
+        "css/index.css dùng biến `--background-color`, `--text-color`, `--text-color-link` và ghi đè trong `@media (prefers-color-scheme: dark)` (nền `#15202b`), không cần JS để đổi giao diện tối.",
+        "_includes/postslist.njk chỉ 8 dòng: một `<ol reversed>` dùng biến CSS `--postlist-index` để đánh số ngược, mỗi mục có `<time datetime>`; cấu trúc danh sách tái dùng ở trang chủ, tags và blog.",
+        "_data/metadata.js (11 dòng) gom title/url/language/description/author một chỗ; content/blog/blog.11tydata.js gán `tags: posts` và layout cho cả thư mục, nên bài mới chỉ cần frontmatter.",
+        "base.njk nhúng CSS vào `<style>` qua bundle plugin để trang không chặn render bằng file CSS ngoài."
+      ],
+      "learn": [
+        "Bố cục trang nội dung: header (tên site + nav) / `<main id=\"main\">` / footer; chỉ một cột `max-width: 40em`.",
+        "Dữ liệu site ở `_data/`, mặc định thư mục bằng file `*.11tydata.js`, bài chỉ giữ frontmatter.",
+        "Dark mode bằng biến CSS + `prefers-color-scheme`, nâng cấp được thành toggle sau.",
+        "Danh sách bài = một partial nhỏ có `<time datetime>` và đánh số bằng biến CSS."
+      ],
+      "apply": "Đọc _includes/layouts/base.njk, rồi _includes/postslist.njk và css/index.css. Bắt chước skip link, hệ biến màu hai chế độ và việc tách dữ liệu site vào _data khi dựng blog/tin tức/trang tạp chí cá nhân.",
+      "avoid": "Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu. License MIT (Zach Leatherman, 2017-2024). Giao diện cố ý rất trần (một cột, không lưới thẻ, không hero); không phải mẫu cho trang tin nhiều khối. Chưa chạy build.",
+      "license": "MIT",
+      "stars": 1548,
+      "stars_date": "2026-12-18",
+      "verified_ref": "8c6a4447437df8690ba194341a4d8ce056b8656e",
+      "verification_level": "code-read",
+      "files_read": [
+        "_includes/layouts/base.njk",
+        "_includes/postslist.njk",
+        "css/index.css",
+        "_data/metadata.js",
+        "content/blog/blog.11tydata.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/11ty/eleventy-base-blog/blob/8c6a4447437df8690ba194341a4d8ce056b8656e/_includes/layouts/base.njk",
+        "https://github.com/11ty/eleventy-base-blog/blob/8c6a4447437df8690ba194341a4d8ce056b8656e/_includes/postslist.njk",
+        "https://github.com/11ty/eleventy-base-blog/blob/8c6a4447437df8690ba194341a4d8ce056b8656e/css/index.css",
+        "https://github.com/11ty/eleventy-base-blog/blob/8c6a4447437df8690ba194341a4d8ce056b8656e/_data/metadata.js",
+        "https://github.com/11ty/eleventy-base-blog/blob/8c6a4447437df8690ba194341a4d8ce056b8656e/content/blog/blog.11tydata.js"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-hugo-bearblog",
+      "type": "site",
+      "industry": "media",
+      "name": "Hugo Bear Blog (blog siêu nhẹ, SEO đầy đủ)",
+      "repo": "janraasch/hugo-bearblog",
+      "url": "https://github.com/janraasch/hugo-bearblog",
+      "exemplar_of": "khuôn trang blog văn bản thuần siêu nhẹ: baseof 1 trang CSS nội tuyến, partial SEO/OG/schema, dark mode theo hệ điều hành",
+      "why_good": [
+        "layouts/_default/baseof.html tách rõ head/header/main/footer và có hai điểm mở rộng `custom_head.html`, `custom_body.html` để người dùng ghi đè mà không sửa theme.",
+        "layouts/partials/seo_tags.html (12 dòng) gom meta title/description/keywords và gọi `_internal/opengraph.html`, `twitter_cards.html`, `schema.html` của Hugo: SEO đủ bộ chỉ bằng ba lời gọi.",
+        "layouts/partials/style.html (159 dòng) đặt toàn bộ CSS nội tuyến với `--width: 720px`, `--font-main: Verdana, sans-serif`, bảng biến màu và bản tối `--background-color: #01242e` trong `prefers-color-scheme: dark`."
+      ],
+      "learn": [
+        "Một file style.html làm toàn bộ CSS: không build step, không request CSS ngoài.",
+        "Chốt 6-7 biến màu (nền, heading, text, link, visited, blockquote) và đảo lại cho dark mode.",
+        "Luôn chừa partial rỗng cho người dùng chèn head/body.",
+        "SEO dùng template nội bộ của generator thay vì tự viết thẻ."
+      ],
+      "apply": "Đọc layouts/_default/baseof.html, partials/seo_tags.html rồi partials/style.html. Dùng khi cần blog/trang ghi chú tải nhanh dưới 1 file CSS.",
+      "avoid": "Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu. License MIT (Jan Raasch, 2020). Thiết kế cố ý không có ảnh bìa, lưới thẻ hay sidebar nên không hợp trang tin nhiều khối. Chưa chạy hugo build.",
+      "license": "MIT",
+      "stars": 1541,
+      "stars_date": "2026-12-18",
+      "verified_ref": "9538d3418914b2a834e0a93c588a26590d6b9ffa",
+      "verification_level": "code-read",
+      "files_read": [
+        "layouts/_default/baseof.html",
+        "layouts/partials/seo_tags.html",
+        "layouts/partials/style.html"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/janraasch/hugo-bearblog/blob/9538d3418914b2a834e0a93c588a26590d6b9ffa/layouts/_default/baseof.html",
+        "https://github.com/janraasch/hugo-bearblog/blob/9538d3418914b2a834e0a93c588a26590d6b9ffa/layouts/partials/seo_tags.html",
+        "https://github.com/janraasch/hugo-bearblog/blob/9538d3418914b2a834e0a93c588a26590d6b9ffa/layouts/partials/style.html"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-ghost-liebling",
+      "type": "site",
+      "industry": "media",
+      "name": "Liebling (theme Ghost: tạp chí/newsletter)",
+      "repo": "eddiesigner/liebling",
+      "url": "https://github.com/eddiesigner/liebling",
+      "exemplar_of": "khuôn trang tạp chí/newsletter: hero + slider bài nổi bật + lưới thẻ bài viết, dark mode, đăng ký email",
+      "why_good": [
+        "index.hbs dựng trang chủ theo thứ tự: header, hero (ảnh bìa + tiêu đề + nút Subscribe `m-button filled`), slider bài nổi bật (`filter=\"featured:true\"`, `limit=\"5\"`), rồi lưới bài; CSS riêng từng trang `home.css`, `listing.css` được preload.",
+        "src/sass/components/articles/_article-card.scss: thẻ bài cao 400px, hover `translateY(-5px)` + bóng, 1 cột mobile, 2 cột từ medium (`calc(100%/2 - 20px)`), 3 cột từ large; mixin breakpoint ở src/sass/common/_mixins.scss (35.5rem/48rem/64rem/80rem/90rem).",
+        "src/sass/common/_themes.scss khai báo cặp `[data-theme=\"light\"]`/`[data-theme=\"dark\"]` với hơn 20 biến ngữ nghĩa (`--background-color`, `--titles-color`, `--article-shadow-hover`...): đổi theme không động vào SCSS thành phần.",
+        "package.json `config.image_sizes` định nghĩa xxs 30 / xs 100 / s 300 / m 600 / l 1000 / xl 2000 px, và index.hbs đổi ảnh nền sang cỡ `m` dưới 768px: ảnh responsive theo dữ liệu.",
+        "package.json `custom` (dark_mode_logo, use_custom_cta, disable_fade_animation...) để chủ site bật tắt tính năng mà không sửa mã."
+      ],
+      "learn": [
+        "Trang tạp chí = hero ngắn + slider nổi bật + lưới thẻ 1/2/3 cột; mỗi thẻ có ảnh, tác giả, tag.",
+        "Đặt tên BEM-lite `m-article-card__picture`, `l-grid`, tách module `m-` và layout `l-`.",
+        "Cung cấp thang cỡ ảnh cố định và chọn theo breakpoint thay vì một ảnh lớn.",
+        "Cờ tính năng trong cấu hình theme (CTA tùy biến, tắt animation)."
+      ],
+      "apply": "Đọc index.hbs, partials/loop.hbs, src/sass/components/articles/_article-card.scss và common/_themes.scss. Bắt chước khung lưới thẻ + biến theme cho site tin tức, blog, newsletter.",
+      "avoid": "Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu. License MIT (Eduardo Gómez, 2018-2019). Phụ thuộc cú pháp Handlebars/Ghost nên chỉ chuyển ý tưởng sang framework khác; slider dùng thư viện Swiper bên ngoài. Chưa chạy trên Ghost.",
+      "license": "MIT",
+      "stars": 1310,
+      "stars_date": "2026-12-18",
+      "verified_ref": "5aaee33103878bd8480b658f26eee9a6ef950315",
+      "verification_level": "code-read",
+      "files_read": [
+        "index.hbs",
+        "partials/loop.hbs",
+        "src/sass/components/articles/_article-card.scss",
+        "src/sass/common/_themes.scss",
+        "src/sass/common/_mixins.scss",
+        "package.json"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/eddiesigner/liebling/blob/5aaee33103878bd8480b658f26eee9a6ef950315/index.hbs",
+        "https://github.com/eddiesigner/liebling/blob/5aaee33103878bd8480b658f26eee9a6ef950315/partials/loop.hbs",
+        "https://github.com/eddiesigner/liebling/blob/5aaee33103878bd8480b658f26eee9a6ef950315/src/sass/components/articles/_article-card.scss",
+        "https://github.com/eddiesigner/liebling/blob/5aaee33103878bd8480b658f26eee9a6ef950315/src/sass/common/_themes.scss",
+        "https://github.com/eddiesigner/liebling/blob/5aaee33103878bd8480b658f26eee9a6ef950315/src/sass/common/_mixins.scss",
+        "https://github.com/eddiesigner/liebling/blob/5aaee33103878bd8480b658f26eee9a6ef950315/package.json"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-jekyll-chalk",
+      "type": "site",
+      "industry": "media",
+      "name": "Chalk (Jekyll blog theme: danh sách bài + scroll-appear)",
+      "repo": "nielsenramon/chalk",
+      "url": "https://github.com/nielsenramon/chalk",
+      "exemplar_of": "khuôn trang blog biên tập một cột: danh sách bài kèm mô tả, đổi theme sáng/tối bằng hai stylesheet, hiệu ứng hiện dần khi cuộn",
+      "why_good": [
+        "index.html chỉ là một `<ul class=\"article-list\">` lặp `paginator.posts`, mỗi mục có tiêu đề + icon mũi tên SVG, mô tả (ưu tiên `post.description`, rơi về `excerpt`) và `article/info-footer.html`.",
+        "_includes/head.html phát đủ `og:*` và `twitter:*`, ảnh social lấy từ `page.thumb_image` hoặc og-image mặc định: SEO nằm ở một partial duy nhất.",
+        "_assets/stylesheets/light.scss và dark.scss là hai bộ biến riêng (thang xám `$gray-darkest: #121111` rồi `lighten`), nạp cả hai ở head, bật tắt qua `dark.disabled` trong themetoggle.js và lưu `localStorage`.",
+        "_assets/stylesheets/_variables.scss chốt `$max-width: 650px`, `$columns: 12`, `$gutter: 20px`, `$base-line-height: 1.8`, font Lato + Cormorant Garamond; _scrollappear.scss dùng `.appear`/`.appeared` với `transition: opacity 0.5s`.",
+        "_config.yml có cờ `scrollappear_enabled`, `theme_toggle`, `local_fonts`, `paginate: 25` để bật tắt hiệu ứng mà không sửa layout."
+      ],
+      "learn": [
+        "Cột đọc 650px, line-height 1.8, hai font (sans + serif) tạo giọng biên tập.",
+        "Theme sáng/tối = hai file SCSS biến, nạp stylesheet và tắt một cái.",
+        "Hiện dần khi cuộn là hai lớp CSS + một plugin 30 dòng, chỉ bật bằng cờ cấu hình.",
+        "Danh sách bài dùng mô tả viết tay trước, tự cắt trích đoạn sau."
+      ],
+      "apply": "Đọc index.html, _includes/head.html, _assets/stylesheets/_variables.scss và light.scss. Dùng cho blog/trang ghi chú cần giọng chữ biên tập, ít khối, có đổi theme.",
+      "avoid": "Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu. License MIT (Nielsen Ramon, 2017). Dùng jQuery và bộ build gem jekyll-assets cũ; tránh sao chép các phụ thuộc cũ này. Chưa chạy Jekyll.",
+      "license": "MIT",
+      "stars": 1282,
+      "stars_date": "2026-12-18",
+      "verified_ref": "960d99faa3e9ce5bee7854623807408b04e6da79",
+      "verification_level": "code-read",
+      "files_read": [
+        "index.html",
+        "_includes/head.html",
+        "_assets/stylesheets/_variables.scss",
+        "_assets/stylesheets/light.scss",
+        "_assets/stylesheets/modules/_scrollappear.scss",
+        "_assets/javascripts/themetoggle.js",
+        "_config.yml"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/index.html",
+        "https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/_includes/head.html",
+        "https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/_assets/stylesheets/_variables.scss",
+        "https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/_assets/stylesheets/light.scss",
+        "https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/_assets/stylesheets/modules/_scrollappear.scss",
+        "https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/_assets/javascripts/themetoggle.js",
+        "https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/_config.yml"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-astro-accessible-starter",
+      "type": "site",
+      "industry": "media",
+      "name": "Accessible Astro Starter (khuôn site WCAG)",
+      "repo": "incluud/accessible-astro-starter",
+      "url": "https://github.com/incluud/accessible-astro-starter",
+      "exemplar_of": "khuôn trang tạp chí/portfolio nội dung đạt chuẩn truy cập: skip link, landmark, nav có aria, bảng màu oklch tạo từ màu thương hiệu, light-dark()",
+      "why_good": [
+        "src/assets/scss/base/_root.scss sinh palette từ 4 màu gốc (`--brand-primary` ...) bằng `oklch(from var(--brand-primary) 90% c h)` các nấc 100-500, rồi gán `light-dark(...)` cho `--foreground-color`, `--background-color`, `--link-color`: đổi thương hiệu bằng 4 giá trị.",
+        "src/layouts/DefaultLayout.astro nhận props title/description/image/type, xuất canonical + Open Graph + Twitter qua `astro-seo`, bọc `<main id=\"main-content\">` và dùng `ClientRouter` cho chuyển trang.",
+        "src/components/Header.astro nạp `SkipLink`, `HighContrast`, `ReducedMotion`; Navigation.astro (435 dòng) có hai `<nav aria-label>` desktop/mobile, `aria-current=\"page\"` và `aria-expanded` cho dropdown, hoạt ảnh chỉ trong `@media (prefers-reduced-motion: no-preference)`.",
+        "src/assets/scss/base/_breakpoint.scss có map `xs 320, s 480, m 768, l 1024, xl 1280, 2xl 1536` và `nav: 1050px` riêng để chuyển menu.",
+        "src/content.config.ts định nghĩa collection `projects` bằng glob + schema zod (title, author, description, tags), nội dung ở src/content/projects/*.mdx."
+      ],
+      "learn": [
+        "Truy cập là mặc định: skip link, landmark, aria-current/expanded, tôn trọng reduced-motion.",
+        "Một màu thương hiệu -> cả thang màu bằng oklch relative color; chế độ sáng/tối bằng `light-dark()`.",
+        "Có breakpoint riêng cho điểm gập menu (1050px) tách khỏi lưới.",
+        "Nội dung dựng bằng collection có schema để lỗi frontmatter bị bắt lúc build."
+      ],
+      "apply": "Đọc src/assets/scss/base/_root.scss, src/layouts/DefaultLayout.astro rồi src/components/Navigation.astro. Bắt chước khi dựng site tạp chí/portfolio cần WCAG.",
+      "avoid": "Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu. License MIT (Incluud / Mark Teekman, 2021-2025). Một phần thành phần đến từ gói accessible-astro-components bên ngoài; kiểm theo phiên bản Astro trong repo. Font trong public/fonts có OFL riêng. Chưa chạy a11y-scan.",
+      "license": "MIT",
+      "stars": 1201,
+      "stars_date": "2026-12-18",
+      "verified_ref": "3d841cce6f725cb6367258cb1953b765f0e5050a",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/assets/scss/base/_root.scss",
+        "src/assets/scss/base/_breakpoint.scss",
+        "src/layouts/DefaultLayout.astro",
+        "src/components/Header.astro",
+        "src/components/Navigation.astro",
+        "src/content.config.ts"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/incluud/accessible-astro-starter/blob/3d841cce6f725cb6367258cb1953b765f0e5050a/src/assets/scss/base/_root.scss",
+        "https://github.com/incluud/accessible-astro-starter/blob/3d841cce6f725cb6367258cb1953b765f0e5050a/src/assets/scss/base/_breakpoint.scss",
+        "https://github.com/incluud/accessible-astro-starter/blob/3d841cce6f725cb6367258cb1953b765f0e5050a/src/layouts/DefaultLayout.astro",
+        "https://github.com/incluud/accessible-astro-starter/blob/3d841cce6f725cb6367258cb1953b765f0e5050a/src/components/Header.astro",
+        "https://github.com/incluud/accessible-astro-starter/blob/3d841cce6f725cb6367258cb1953b765f0e5050a/src/components/Navigation.astro",
+        "https://github.com/incluud/accessible-astro-starter/blob/3d841cce6f725cb6367258cb1953b765f0e5050a/src/content.config.ts"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-hugo-mainroad",
+      "type": "site",
+      "industry": "media",
+      "name": "Mainroad (Hugo: tạp chí có sidebar widget)",
+      "repo": "Vimux/Mainroad",
+      "url": "https://github.com/Vimux/Mainroad",
+      "exemplar_of": "khuôn trang tạp chí/tin tức có hai cột: danh sách bài có ảnh thu nhỏ, sidebar gồm widget cấu hình được",
+      "why_good": [
+        "layouts/_default/baseof.html bọc `.container--outer` > `.wrapper.flex` > `.primary` + `sidebar.html`; assets/css/style.css đặt `.container` max-width 1080px, `.primary` flex-basis 65.83% và `.sidebar` 31.66%.",
+        "layouts/partials/sidebar.html chọn vị trí sidebar (`left`) theo loại trang home/single/list rồi lặp danh sách widget từ cấu hình; mỗi widget là một file trong layouts/partials/widgets/ (recent, taglist, categories, search, social...).",
+        "layouts/_default/summary.html + partials/post_thumbnail.html: thẻ bài `list__item` có thumbnail tùy chọn (chuỗi hoặc map `src`/`visibility`), `alt` lấy từ tiêu đề bài, đọc tiếp bằng nút `btn`.",
+        "assets/css/style.css thu gọn theo ba mốc `max-width` 1475px, 900px, 767px (sidebar xuống dưới) và 620px.",
+        "Thư mục i18n/ có hàng chục file ngôn ngữ (ru, zh-cn, fi, de, ja...) cho nhãn giao diện."
+      ],
+      "learn": [
+        "Tạp chí hai cột = flex 65.83% / 31.66%, sidebar có thể ở trái, ẩn theo loại trang.",
+        "Widget là partial độc lập, danh sách bật tắt nằm trong cấu hình.",
+        "Thẻ danh sách có ảnh thumbnail tùy chọn theo vị trí hiển thị.",
+        "Nhãn UI nằm ở i18n, không hard-code trong layout."
+      ],
+      "apply": "Đọc layouts/_default/baseof.html, partials/sidebar.html, summary.html rồi assets/css/style.css. Dùng cho site tin tức/blog nhiều chuyên mục cần cột phụ.",
+      "avoid": "Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu. License GPL-2.0 (đã đọc LICENSE.md): mã dẫn xuất phải giữ GPL, chỉ học cấu trúc rồi viết lại; theme gốc cũng dựa trên theme WordPress MH Magazine lite. Thiết kế dùng font Google Open Sans theo mặc định. Chưa chạy hugo.",
+      "license": "GPL-2.0",
+      "stars": 1047,
+      "stars_date": "2026-12-18",
+      "verified_ref": "13e04b3694ea2d20a68cfbfaea42a8c565079809",
+      "verification_level": "code-read",
+      "files_read": [
+        "layouts/_default/baseof.html",
+        "layouts/partials/sidebar.html",
+        "layouts/_default/summary.html",
+        "layouts/partials/post_thumbnail.html",
+        "layouts/partials/widgets/recent.html",
+        "assets/css/style.css"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/Vimux/Mainroad/blob/13e04b3694ea2d20a68cfbfaea42a8c565079809/layouts/_default/baseof.html",
+        "https://github.com/Vimux/Mainroad/blob/13e04b3694ea2d20a68cfbfaea42a8c565079809/layouts/partials/sidebar.html",
+        "https://github.com/Vimux/Mainroad/blob/13e04b3694ea2d20a68cfbfaea42a8c565079809/layouts/_default/summary.html",
+        "https://github.com/Vimux/Mainroad/blob/13e04b3694ea2d20a68cfbfaea42a8c565079809/layouts/partials/post_thumbnail.html",
+        "https://github.com/Vimux/Mainroad/blob/13e04b3694ea2d20a68cfbfaea42a8c565079809/layouts/partials/widgets/recent.html",
+        "https://github.com/Vimux/Mainroad/blob/13e04b3694ea2d20a68cfbfaea42a8c565079809/assets/css/style.css"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      }
+    },
+    {
+      "id": "site-jekyll-klise",
+      "type": "site",
+      "industry": "media",
+      "name": "Klisé (Jekyll tối giản, dark mode, JSON-LD)",
+      "repo": "piharpi/jekyll-klise",
+      "url": "https://github.com/piharpi/jekyll-klise",
+      "exemplar_of": "khuôn trang blog cá nhân/biên tập tối giản: đổi theme không nháy, nav CSS-only, JSON-LD BlogPosting, lightbox ảnh",
+      "why_good": [
+        "_layouts/default.html chạy script nội tuyến đặt `data-theme` TRƯỚC khi vẽ (đọc localStorage hoặc `prefers-color-scheme`) và gắn class `notransition` rồi gỡ sau 75ms: không nháy sáng khi tải.",
+        "assets/js/main.js ngắn: toggle theme lưu localStorage, lắng nghe thay đổi `prefers-color-scheme` cho tới khi người dùng chọn, làm mờ nội dung khi mở menu qua checkbox `#menu-trigger`.",
+        "_includes/schema.html phát JSON-LD `BlogPosting` cho bài (headline, datePublished, dateModified, image) và `WebSite` cho trang khác, mô tả cắt 200 ký tự.",
+        "_sass/klise/_dark.scss gom toàn bộ ghi đè `body[data-theme=\"dark\"]` ở một file, tách khỏi _base/_layout/_post.",
+        "_layouts/default.html có `<main aria-label=\"Content\">` và hỗ trợ `dir` từ `page.direction` (bài mẫu tiếng Ả Rập)."
+      ],
+      "learn": [
+        "Đặt theme trước khi render để tránh flash, dùng class tắt transition tạm thời.",
+        "Dark mode = một file SASS ghi đè theo `data-theme`, mặc định theo hệ điều hành.",
+        "JSON-LD chọn kiểu theo loại trang trong một include.",
+        "Hỗ trợ RTL qua biến `direction` ở layout."
+      ],
+      "apply": "Đọc _layouts/default.html, assets/js/main.js, _includes/schema.html rồi _sass/klise/_dark.scss. Dùng cho blog cá nhân/ghi chú cần dark mode sạch và SEO có cấu trúc.",
+      "avoid": "Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu. License MIT (Mahendrata Harpi, 2019). File _fonts.scss nhúng dữ liệu font lớn (khoảng 22 KB): không sao chép font. Chưa chạy Jekyll.",
+      "license": "MIT",
+      "stars": 1062,
+      "stars_date": "2026-12-18",
+      "verified_ref": "35f18a3bdf1250273968c617cb01dae2ba3cff8c",
+      "verification_level": "code-read",
+      "files_read": [
+        "_layouts/default.html",
+        "assets/js/main.js",
+        "_includes/schema.html",
+        "_sass/klise/_dark.scss",
+        "_sass/klise/_base.scss"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/piharpi/jekyll-klise/blob/35f18a3bdf1250273968c617cb01dae2ba3cff8c/_layouts/default.html",
+        "https://github.com/piharpi/jekyll-klise/blob/35f18a3bdf1250273968c617cb01dae2ba3cff8c/assets/js/main.js",
+        "https://github.com/piharpi/jekyll-klise/blob/35f18a3bdf1250273968c617cb01dae2ba3cff8c/_includes/schema.html",
+        "https://github.com/piharpi/jekyll-klise/blob/35f18a3bdf1250273968c617cb01dae2ba3cff8c/_sass/klise/_dark.scss",
+        "https://github.com/piharpi/jekyll-klise/blob/35f18a3bdf1250273968c617cb01dae2ba3cff8c/_sass/klise/_base.scss"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-saas-astrowind-widgets",
+      "type": "site",
+      "industry": "saas",
+      "name": "AstroWind (landing SaaS dựng bằng widget Astro + Tailwind 4)",
+      "repo": "arthelokyo/astrowind",
+      "url": "https://github.com/arthelokyo/astrowind",
+      "exemplar_of": "khuôn trang SaaS/startup nhiều section ghép từ widget chỉ cần props (hero, bento, tích hợp, bước, giá, FAQ) có chế độ tối và SEO sẵn.",
+      "why_good": [
+        "src/pages/homes/saas.astro chỉ import widget (Hero2, Bento, Integrations, Steps2, Content, Pricing, FAQs) rồi truyền props: trang là danh sách section khai báo, đổi thứ tự không đụng mã thành phần.",
+        "src/components/CustomStyles.astro gom màu/chữ vào biến --aw-color-primary, --aw-color-text-muted, --aw-color-bg-page (có bản .dark riêng); tailwind.css ánh xạ sang --color-primary... bằng @theme nên đổi thương hiệu chỉ sửa một file.",
+        "WidgetWrapper.astro đặt khung chung cho mọi section: max-w-7xl, px-4 md:px-6, py-12 md:py-16 lg:py-20, scroll-mt-[72px] cho neo, hiệu ứng vào bằng motion-safe:md:intersect:animate-fade nên tôn trọng giảm chuyển động.",
+        "Pricing.astro nhận giá dạng số hoặc {monthly, yearly}; chỉ khi có giá kép mới hiện nút chuyển tháng/năm (role=group, aria-pressed), cả hai giá đều render sẵn và CSS ẩn/hiện nên chạy được không JS.",
+        "src/config.yaml tách metadata mặc định (title.template '%s — AstroWind', openGraph 1200x628, twitter summary_large_image) khỏi mã trang."
+      ],
+      "learn": [
+        "Dựng landing như mảng widget độc lập: mỗi section nhận title/subtitle/tagline/items qua props hoặc slot, bọc cùng một WidgetWrapper để nhịp dọc đồng đều.",
+        "Chia token hai tầng: biến thương hiệu --aw-* trong một component style, rồi map vào theme Tailwind; dark mode đổi giá trị biến chứ không viết lại lớp.",
+        "Làm công tắc tháng/năm theo kiểu tăng cường dần: render cả hai giá, dùng data-active + CSS để hiện giá đang chọn.",
+        "Đặt cấu hình site (tên, SEO, bật/tắt blog) vào một file YAML cho agent sửa thay vì rải trong trang."
+      ],
+      "apply": "Đọc src/pages/homes/saas.astro, rồi WidgetWrapper.astro, Pricing.astro và CustomStyles.astro. Bắt chước thứ tự hero, bento tính năng, tích hợp, bước, giá, FAQ cho trang SaaS và khuôn widget-có-props cho mọi website marketing nhiều trang.",
+      "avoid": "Không chép ảnh Unsplash, logo/nhãn AstroWind hay chữ quảng cáo trong trang demo. License MIT (Copyright onWidget): giữ thông báo bản quyền nếu chép mã. Chưa chạy build; Astro v7 và Tailwind v4 theo README/package nên kiểm phiên bản khi áp dụng.",
+      "license": "MIT (LICENSE.md, Copyright 2023 onWidget)",
+      "stars": 6204,
+      "stars_date": "2026-12-18",
+      "verified_ref": "14e1a691f80548dcc36370847b1a02c0d0b12821",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/pages/homes/saas.astro",
+        "src/components/ui/WidgetWrapper.astro",
+        "src/components/widgets/Pricing.astro",
+        "src/components/CustomStyles.astro",
+        "src/assets/styles/tailwind.css",
+        "src/config.yaml",
+        "LICENSE.md"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/arthelokyo/astrowind/blob/14e1a691f80548dcc36370847b1a02c0d0b12821/src/pages/homes/saas.astro",
+        "https://github.com/arthelokyo/astrowind/blob/14e1a691f80548dcc36370847b1a02c0d0b12821/src/components/ui/WidgetWrapper.astro",
+        "https://github.com/arthelokyo/astrowind/blob/14e1a691f80548dcc36370847b1a02c0d0b12821/src/components/widgets/Pricing.astro",
+        "https://github.com/arthelokyo/astrowind/blob/14e1a691f80548dcc36370847b1a02c0d0b12821/src/components/CustomStyles.astro"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-saas-nextjs-landing-starter-minimal",
+      "type": "site",
+      "industry": "saas",
+      "name": "Next.js Landing Page Starter (landing một trang tối giản)",
+      "repo": "ixartz/Next-JS-Landing-Page-Starter-Template",
+      "url": "https://github.com/ixartz/Next-JS-Landing-Page-Starter-Template",
+      "exemplar_of": "khuôn trang landing sản phẩm một trang tối giản: hero, logo đối tác, hàng tính năng ảnh trái/phải đan xen, banner CTA, footer.",
+      "why_good": [
+        "src/templates/Base.tsx là toàn bộ trang: Meta, Hero, Sponsors, VerticalFeatures, Banner, Footer; mỗi section một file trong src/templates nên dễ thêm/bớt.",
+        "src/layout/Section.tsx đặt nhịp chung: mx-auto max-w-screen-lg px-3 py-16 và tiêu đề căn giữa (text-4xl font-bold) kèm mô tả text-xl.",
+        "src/feature/VerticalFeatureRow.tsx đảo hàng ảnh/chữ bằng cờ reverse (flex-row-reverse), chia 50/50 từ breakpoint sm, ảnh luôn có prop imageAlt bắt buộc.",
+        "tailwind.config.js định thang màu primary 100-900 (primary-500 #03A9F4) và cỡ chữ 6xl 4rem; Button.tsx chỉ có hai kích cỡ (btn-base/btn-xl) và một biến thể màu.",
+        "src/layout/Meta.tsx gom charset, viewport, favicon 16/32, apple-touch-icon và next-seo (title, description, openGraph locale) từ AppConfig."
+      ],
+      "learn": [
+        "Giữ landing nhỏ: một file ghép section + mỗi section một thành phần thuần props, nội dung cấu hình ở AppConfig.",
+        "Dùng một bọc Section (rộng tối đa, padding dọc, khối tiêu đề tùy chọn) cho mọi section để nhịp nhất quán.",
+        "Hàng tính năng đan xen trái/phải bằng một cờ boolean thay vì hai thành phần.",
+        "Màu thương hiệu là thang 9 bậc trong Tailwind config; nút dùng bậc 500 và hover 600."
+      ],
+      "apply": "Đọc src/templates/Base.tsx, src/layout/Section.tsx, src/feature/VerticalFeatureRow.tsx, tailwind.config.js. Dùng làm khung nhanh cho landing sản phẩm/dịch vụ nhỏ; chỉ thêm section khi có nội dung thật.",
+      "avoid": "Không chép chữ lorem, logo, ảnh hay nội dung thương hiệu của tác giả. License MIT (Copyright Rem W.). Rất tối giản: không có bảng giá, FAQ, dark mode, i18n; Next.js pages router kiểu cũ và styled-jsx trong Button nên không bắt chước khi dùng App Router.",
+      "license": "MIT (LICENSE, Copyright 2026 Rem W.)",
+      "stars": 2140,
+      "stars_date": "2026-12-18",
+      "verified_ref": "cd6694e6c69efad1128c1ed732188389182789df",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/templates/Base.tsx",
+        "src/layout/Section.tsx",
+        "src/feature/VerticalFeatureRow.tsx",
+        "src/button/Button.tsx",
+        "src/layout/Meta.tsx",
+        "src/hero/HeroOneButton.tsx",
+        "src/cta/CTABanner.tsx",
+        "tailwind.config.js",
+        "src/utils/AppConfig.ts"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/ixartz/Next-JS-Landing-Page-Starter-Template/blob/cd6694e6c69efad1128c1ed732188389182789df/src/templates/Base.tsx",
+        "https://github.com/ixartz/Next-JS-Landing-Page-Starter-Template/blob/cd6694e6c69efad1128c1ed732188389182789df/src/layout/Section.tsx",
+        "https://github.com/ixartz/Next-JS-Landing-Page-Starter-Template/blob/cd6694e6c69efad1128c1ed732188389182789df/src/feature/VerticalFeatureRow.tsx",
+        "https://github.com/ixartz/Next-JS-Landing-Page-Starter-Template/blob/cd6694e6c69efad1128c1ed732188389182789df/tailwind.config.js"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-saas-stripe-starter-grid-marketing",
+      "type": "site",
+      "industry": "saas",
+      "name": "next-saas-stripe-starter (marketing lưới rail + trang giá có Stripe)",
+      "repo": "mickasmt/next-saas-stripe-starter",
+      "url": "https://github.com/mickasmt/next-saas-stripe-starter",
+      "exemplar_of": "khuôn trang marketing SaaS dạng giấy kẻ ô với thanh dọc (rail) và trang giá chuyển tháng/năm, giá lấy từ nhà thanh toán.",
+      "why_good": [
+        "app/(marketing)/page.tsx chỉ ghép HeroStarter, StackMarquee, ModulesShowcase, WhyModular, ClosingCta; route group (marketing)/(app)/(auth)/(docs) tách bố cục từng vùng.",
+        "components/marketing/grid-section.tsx là một băng toàn bề rộng giới hạn max-w-grid-width (--container-grid-width: 1080px trong app/globals.css) với hai rail border-x và lưới nền mờ dần bằng mask-[linear-gradient].",
+        "components/marketing/pricing/data.ts chỉ chứa nội dung gói (key, features, highlighted); giá không đặt ở đây mà đọc từ Stripe, pricing-plans.tsx ẩn gói trả phí chưa có price.",
+        "app/globals.css dùng token oklch (--background: oklch(1 0 0), --radius: 0.625rem) kèm bản .dark, và scale bán kính --radius-sm...--radius-4xl tính từ một --radius.",
+        "components/marketing/reveal.tsx dùng IntersectionObserver (threshold 0.15) rồi chỉ gắn data-revealed một lần; nếu trình duyệt không hỗ trợ thì hiện thẳng."
+      ],
+      "learn": [
+        "Tách dữ liệu gói (đặc tính, nhãn nút) khỏi giá thật; giá lấy từ nguồn thanh toán để không lệch.",
+        "Dựng nhịp trang bằng một thành phần băng/rail dùng lại, chỉ tham số lines/background thay đổi.",
+        "Chia route group theo vùng: marketing, app, auth, docs, mỗi vùng một layout riêng.",
+        "Chuyển động vào bằng một thành phần Reveal bọc ngoài, quan sát một lần, có lùi an toàn."
+      ],
+      "apply": "Đọc app/(marketing)/page.tsx, grid-section.tsx, pricing/data.ts, pricing-plans.tsx, reveal.tsx và app/globals.css. Dùng khi dựng site SaaS cần trang giá thanh toán thật và giao diện kiểu lưới tối giản.",
+      "avoid": "Không chép logo, tên 'Satoshi' nếu không có giấy phép font, ảnh hay chữ quảng cáo; hơi nhiều nội dung Pro/placeholder TODO trong repo. License MIT, tên tác giả giữ trong LICENSE.md. Chưa kiểm hiển thị thực tế; chỉ đọc mã.",
+      "license": "MIT (LICENSE.md, Copyright 2023 mickasmt)",
+      "stars": 3020,
+      "stars_date": "2026-12-18",
+      "verified_ref": "c6df229ae73c207e87356d5e592779c511a9b56d",
+      "verification_level": "code-read",
+      "files_read": [
+        "app/(marketing)/page.tsx",
+        "components/marketing/grid-section.tsx",
+        "components/marketing/pricing/data.ts",
+        "components/marketing/pricing/pricing-plans.tsx",
+        "components/marketing/reveal.tsx",
+        "app/globals.css",
+        "config/nav.ts"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/mickasmt/next-saas-stripe-starter/blob/c6df229ae73c207e87356d5e592779c511a9b56d/app/(marketing)/page.tsx",
+        "https://github.com/mickasmt/next-saas-stripe-starter/blob/c6df229ae73c207e87356d5e592779c511a9b56d/components/marketing/grid-section.tsx",
+        "https://github.com/mickasmt/next-saas-stripe-starter/blob/c6df229ae73c207e87356d5e592779c511a9b56d/components/marketing/pricing/data.ts",
+        "https://github.com/mickasmt/next-saas-stripe-starter/blob/c6df229ae73c207e87356d5e592779c511a9b56d/components/marketing/reveal.tsx",
+        "https://github.com/mickasmt/next-saas-stripe-starter/blob/c6df229ae73c207e87356d5e592779c511a9b56d/app/globals.css"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-saas-cmsaasstarter-daisyui",
+      "type": "site",
+      "industry": "saas",
+      "name": "CMSaasStarter (SvelteKit + DaisyUI: bảng giá và blog nhẹ)",
+      "repo": "scosman/CMSaasStarter",
+      "url": "https://github.com/scosman/CMSaasStarter",
+      "exemplar_of": "khuôn trang SaaS nhẹ bằng SvelteKit: navbar daisyUI, bảng giá điều khiển bằng dữ liệu, blog danh sách khai báo trong một file.",
+      "why_good": [
+        "src/app.css khai báo theme daisyUI tùy biến 'saasstartertheme' (--color-primary #180042, --color-accent #db2777) và tắt toàn bộ theme khác bằng themes: false, nên toàn site đổi màu từ một chỗ.",
+        "src/routes/(marketing)/pricing/pricing_plans.ts là mảng dữ liệu (id, price, priceIntervalName, features, stripe_price_id); pricing_module.svelte chỉ lặp qua mảng và nhận highlightedPlanId, currentPlanId, callToAction làm props.",
+        "pricing_module.svelte xử lý ba trạng thái nút: gói hiện tại (Current Plan, không bấm được), gói khác (link subscribe) và gói free, dùng chung một thẻ card min-w-[260px] max-w-[310px].",
+        "src/routes/(marketing)/+layout.svelte: navbar có menu ngang từ sm và dropdown tay cầm cho di động, kèm aria-label cho nút tìm kiếm.",
+        "blog/posts.ts là danh sách bài (title, description, link, date) có ngày YYYY-MM-DD và parsedDate, chỉ thêm một dòng cho mỗi trang."
+      ],
+      "learn": [
+        "Cho bảng giá điều khiển bằng mảng dữ liệu và một module hiển thị nhận trạng thái gói qua props.",
+        "Đặt theme một nơi (app.css) thay vì rải màu trong từng trang.",
+        "Với site nhỏ, danh sách blog có thể là một mảng cộng thêm route cho mỗi bài, kèm rss.xml."
+      ],
+      "apply": "Đọc src/app.css, pricing/pricing_plans.ts, pricing/pricing_module.svelte và (marketing)/+layout.svelte. Dùng cho site SaaS nhỏ cần bảng giá có trạng thái gói hiện tại và theme daisyUI.",
+      "avoid": "Không chép logo, tên và nội dung demo. License MIT. Giao diện khá đơn giản; chưa đọc trang landing +page.svelte và phần account kỹ; ID giá Stripe trong repo là dữ liệu demo, không dùng.",
+      "license": "MIT (LICENSE, Copyright 2023 Steve Cosman)",
+      "stars": 2374,
+      "stars_date": "2026-12-18",
+      "verified_ref": "2e61406c0764585031b40e657ebebf50187c8429",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/app.css",
+        "src/routes/(marketing)/pricing/pricing_plans.ts",
+        "src/routes/(marketing)/pricing/pricing_module.svelte",
+        "src/routes/(marketing)/+layout.svelte",
+        "src/routes/(marketing)/blog/posts.ts",
+        "src/config.ts"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/scosman/CMSaasStarter/blob/2e61406c0764585031b40e657ebebf50187c8429/src/app.css",
+        "https://github.com/scosman/CMSaasStarter/blob/2e61406c0764585031b40e657ebebf50187c8429/src/routes/(marketing)/pricing/pricing_plans.ts",
+        "https://github.com/scosman/CMSaasStarter/blob/2e61406c0764585031b40e657ebebf50187c8429/src/routes/(marketing)/pricing/pricing_module.svelte",
+        "https://github.com/scosman/CMSaasStarter/blob/2e61406c0764585031b40e657ebebf50187c8429/src/routes/(marketing)/+layout.svelte"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-saas-nextjs-saas-starter-vercel",
+      "type": "site",
+      "industry": "saas",
+      "name": "Next.js SaaS Starter (Vercel): landing kèm terminal động và trang giá Stripe",
+      "repo": "nextjs/saas-starter",
+      "url": "https://github.com/nextjs/saas-starter",
+      "exemplar_of": "khuôn trang chủ SaaS dev-tool: hero hai cột kèm khung terminal, ba cột tính năng, CTA và trang giá hai gói.",
+      "why_good": [
+        "app/(dashboard)/page.tsx đi theo chuỗi hero (lưới lg:grid-cols-12, chữ col-span-6, terminal col-span-6), hàng tính năng lg:grid-cols-3, rồi khối CTA bg-gray-50.",
+        "app/(dashboard)/terminal.tsx là thành phần client: 6 bước lệnh hiện lần lượt mỗi 500ms bằng setTimeout, nút copy có aria-label 'Copy to clipboard'.",
+        "app/(dashboard)/pricing/page.tsx đặt revalidate = 3600 và đọc giá/sản phẩm từ Stripe qua Promise.all; thẻ giá chỉ có hai cột max-w-xl, mỗi gói có trialDays.",
+        "app/globals.css đặt font Manrope và token shadcn dạng hsl(var(--...)) cộng --radius 0.5rem, có khối tương thích viền Tailwind v4."
+      ],
+      "learn": [
+        "Hero dev-tool: một bên lời hứa + một nút, bên kia là mô phỏng terminal (cài đặt) thay cho ảnh sản phẩm.",
+        "Làm trang giá chỉ với hai gói, dữ liệu từ Stripe, cache theo giờ.",
+        "Chỉ ba lợi ích dạng icon + tiêu đề + một câu mô tả, không quá tải."
+      ],
+      "apply": "Đọc app/(dashboard)/page.tsx, terminal.tsx và pricing/page.tsx. Dùng cho landing công cụ lập trình/SaaS kỹ thuật cần trang chủ ngắn.",
+      "avoid": "Không chép logo Next.js/Vercel hay chữ demo. License MIT (Copyright 2025 Vercel). Chữ trên trang là demo; màu cam và bố cục khá mặc định. Chỉ đọc mã, chưa dựng.",
+      "license": "MIT (LICENSE, Copyright 2025 Vercel)",
+      "stars": 16299,
+      "stars_date": "2026-12-18",
+      "verified_ref": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "verification_level": "code-read",
+      "files_read": [
+        "app/(dashboard)/page.tsx",
+        "app/(dashboard)/terminal.tsx",
+        "app/(dashboard)/pricing/page.tsx",
+        "app/(dashboard)/layout.tsx",
+        "app/globals.css"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/app/(dashboard)/page.tsx",
+        "https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/app/(dashboard)/terminal.tsx",
+        "https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/app/(dashboard)/pricing/page.tsx",
+        "https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/app/globals.css"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-saas-boilerplate-i18n-landing",
+      "type": "site",
+      "industry": "saas",
+      "name": "SaaS-Boilerplate (landing đa ngôn ngữ, giá lấy từ dữ liệu gói)",
+      "repo": "ixartz/SaaS-Boilerplate",
+      "url": "https://github.com/ixartz/SaaS-Boilerplate",
+      "exemplar_of": "khuôn trang SaaS đa ngôn ngữ: Navbar, Hero, Sponsors, Features, Pricing, FAQ, CTA, Footer với chữ nằm hết trong file locale.",
+      "why_good": [
+        "src/app/[locale]/(marketing)/page.tsx ghép 9 section theo thứ tự DemoBanner, Navbar, Hero, Sponsors, Features, Pricing, FAQ, CTA, Footer và sinh metadata từ namespace Index bằng getTranslations.",
+        "src/locales/en.json chứa mọi chữ hiển thị theo namespace (Hero, Pricing, PricingCard, PricingFeatures); thành phần chỉ gọi useTranslations nên thêm ngôn ngữ là thêm file (có fr.json).",
+        "src/utils/PricingPlans.ts định nghĩa gói bằng hằng PLAN_NAME và limits (teamMember, website, storage, transfer); PricingCard.tsx dựng thẻ từ plan, Pricing.tsx lưới @xl:grid-cols-2 @4xl:grid-cols-3 dùng container query.",
+        "src/styles/global.css dùng token shadcn oklch (--radius 0.625rem) và bản .dark, cùng custom-variant dark."
+      ],
+      "learn": [
+        "Tách hoàn toàn chữ khỏi thành phần bằng i18n theo namespace, mỗi section một namespace.",
+        "Mô hình gói là dữ liệu có limits, thẻ giá suy ra danh sách tính năng từ limits.",
+        "Dùng container query (@xl, @4xl) cho lưới giá để thích ứng theo khung chứa."
+      ],
+      "apply": "Đọc src/app/[locale]/(marketing)/page.tsx, src/templates/Pricing.tsx, src/features/billing/PricingCard.tsx, src/utils/PricingPlans.ts và src/locales/en.json. Dùng khi dựng landing SaaS nhiều thị trường.",
+      "avoid": "Không chép tên, nội dung quảng bá, hình/logo nhà tài trợ. License MIT (Copyright Remi W.). Giao diện mặc định shadcn khá trung tính; chưa đọc Hero.tsx và FAQ.tsx chi tiết.",
+      "license": "MIT (LICENSE, Copyright 2026 Remi W.)",
+      "stars": 7505,
+      "stars_date": "2026-12-18",
+      "verified_ref": "e3952a7ed5b0ef172ac4363c4644b8c334d1094b",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/app/[locale]/(marketing)/page.tsx",
+        "src/templates/Pricing.tsx",
+        "src/features/billing/PricingCard.tsx",
+        "src/utils/PricingPlans.ts",
+        "src/locales/en.json",
+        "src/templates/Features.tsx",
+        "src/styles/global.css"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/ixartz/SaaS-Boilerplate/blob/e3952a7ed5b0ef172ac4363c4644b8c334d1094b/src/app/[locale]/(marketing)/page.tsx",
+        "https://github.com/ixartz/SaaS-Boilerplate/blob/e3952a7ed5b0ef172ac4363c4644b8c334d1094b/src/templates/Pricing.tsx",
+        "https://github.com/ixartz/SaaS-Boilerplate/blob/e3952a7ed5b0ef172ac4363c4644b8c334d1094b/src/features/billing/PricingCard.tsx",
+        "https://github.com/ixartz/SaaS-Boilerplate/blob/e3952a7ed5b0ef172ac4363c4644b8c334d1094b/src/utils/PricingPlans.ts",
+        "https://github.com/ixartz/SaaS-Boilerplate/blob/e3952a7ed5b0ef172ac4363c4644b8c334d1094b/src/locales/en.json"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-saas-open-saas-landing-content",
+      "type": "site",
+      "industry": "saas",
+      "name": "Open SaaS (landing tách nội dung, lưới tính năng bento, FAQ accordion, JSON-LD)",
+      "repo": "wasp-lang/open-saas",
+      "url": "https://github.com/wasp-lang/open-saas",
+      "exemplar_of": "khuôn landing SaaS nội dung điều khiển bằng một file dữ liệu, lưới tính năng kích cỡ nhỏ/vừa/lớn và dữ liệu có cấu trúc cho SEO.",
+      "why_good": [
+        "template/app/src/landing-page/LandingPage.tsx chỉ ghép SchemaMarkup, Hero, ExamplesCarousel, AIReady, FeaturesGrid, Testimonials, FAQ, Footer, mọi dữ liệu đến từ contentSections.tsx (features, faqs, testimonials, footerNavigation).",
+        "components/FeaturesGrid.tsx dùng lưới grid-cols-2 md:grid-cols-4 lg:grid-cols-6 và bảng size small/medium/large ánh xạ col-span-1 / col-span-2 / col-span-2 row-span-2, mỗi tính năng khai báo size trong dữ liệu.",
+        "components/SchemaMarkup.tsx nhúng JSON-LD (SoftwareApplication + WebSite với @graph) để hỗ trợ SEO.",
+        "components/FAQ.tsx dùng Accordion type=\"single\" collapsible với hover/transition, câu trả lời có thể kèm link href.",
+        "client/Main.css khai báo token màu hsl(var(--...)) gồm cả success, warning, card-accent và breakpoint tùy chỉnh (--breakpoint-2xsm: 375px, 3xl: 2000px)."
+      ],
+      "learn": [
+        "Tách nội dung landing ra một file dữ liệu có kiểu, trang chỉ truyền mảng cho thành phần.",
+        "Bento: khai báo kích cỡ ô trong dữ liệu rồi ánh xạ sang class span.",
+        "Thêm JSON-LD SoftwareApplication vào landing để công cụ tìm kiếm/AI hiểu sản phẩm.",
+        "Mở rộng breakpoint theo nhu cầu (2xsm, 3xl) trong @theme."
+      ],
+      "apply": "Đọc template/app/src/landing-page/LandingPage.tsx, contentSections.tsx, components/FeaturesGrid.tsx, SchemaMarkup.tsx, FAQ.tsx. Dùng khi cần landing mà người không code sửa nội dung bằng file dữ liệu.",
+      "avoid": "Không chép ảnh ví dụ khách hàng, avatar, logo (Prisma/React/Salesforce) hay chữ demo. License MIT (Copyright wasp-lang). Chưa đọc Hero/Orbit; framework Wasp là điều kiện riêng của repo; đã có hồ sơ open-saas trong catalog, mẫu này chỉ nói phần landing.",
+      "license": "MIT (LICENSE, Copyright 2023 wasp-lang)",
+      "stars": 16614,
+      "stars_date": "2026-12-18",
+      "verified_ref": "147f8683acd30a21deaacefe94327436ea3f02d8",
+      "verification_level": "code-read",
+      "files_read": [
+        "template/app/src/landing-page/LandingPage.tsx",
+        "template/app/src/landing-page/contentSections.tsx",
+        "template/app/src/landing-page/components/FeaturesGrid.tsx",
+        "template/app/src/landing-page/components/SchemaMarkup.tsx",
+        "template/app/src/landing-page/components/FAQ.tsx",
+        "template/app/src/client/Main.css"
+      ],
+      "catalog_id": "open-saas",
+      "sources": [
+        "https://github.com/wasp-lang/open-saas/blob/147f8683acd30a21deaacefe94327436ea3f02d8/template/app/src/landing-page/LandingPage.tsx",
+        "https://github.com/wasp-lang/open-saas/blob/147f8683acd30a21deaacefe94327436ea3f02d8/template/app/src/landing-page/contentSections.tsx",
+        "https://github.com/wasp-lang/open-saas/blob/147f8683acd30a21deaacefe94327436ea3f02d8/template/app/src/landing-page/components/FeaturesGrid.tsx",
+        "https://github.com/wasp-lang/open-saas/blob/147f8683acd30a21deaacefe94327436ea3f02d8/template/app/src/landing-page/components/SchemaMarkup.tsx",
+        "https://github.com/wasp-lang/open-saas/blob/147f8683acd30a21deaacefe94327436ea3f02d8/template/app/src/landing-page/components/FAQ.tsx"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-saas-shadcn-landing-page-leomirandaa",
+      "type": "site",
+      "industry": "saas",
+      "name": "shadcn-landing-page (leoMirandaa) - landing SaaS một trang",
+      "repo": "leoMirandaa/shadcn-landing-page",
+      "url": "https://github.com/leoMirandaa/shadcn-landing-page",
+      "exemplar_of": "khuôn trang chủ SaaS một trang dùng shadcn/ui: thanh điều hướng neo, hero hai cột, chuỗi section theo thứ tự cố định, bảng giá ba gói, FAQ",
+      "why_good": [
+        "src/App.tsx ghép trang chỉ bằng danh sách section theo thứ tự: Navbar, Hero, Sponsors, About, HowItWorks, Features, Services, Cta, Testimonials, Team, Pricing, Newsletter, FAQ, Footer, ScrollToTop; mỗi section là một file riêng trong src/components nên thêm/bớt section rất rẻ.",
+        "Token màu đi qua biến CSS HSL (tailwind.config.js ánh xạ primary, secondary, muted, accent, card... sang hsl(var(--...))) và bán kính qua --radius (lg = var(--radius), md = radius - 2px) nên đổi thương hiệu/dark mode chỉ cần sửa biến.",
+        "Pricing.tsx tách dữ liệu (mảng pricingList 3 gói Free/Premium/Enterprise, cờ popular bằng enum PopularPlanType) khỏi bố cục lưới grid md:grid-cols-2 lg:grid-cols-3 gap-8; gói nổi bật chỉ khác bóng đổ và Badge 'Most popular'.",
+        "Navbar.tsx dùng routeList các neo #features/#testimonials/#pricing/#faq, header sticky top-0 z-40 cao h-14, menu di động bằng Sheet; index.css đặt scroll-behavior smooth cho điều hướng neo.",
+        "Hero.tsx: lưới lg:grid-cols-2, tiêu đề text-5xl md:text-6xl, chữ nhấn bằng bg-gradient-to-r + bg-clip-text, phụ đề text-muted-foreground; hiệu ứng nền .shadow trong index.css có biến thể theo breakpoint 1024px và 768px."
+      ],
+      "learn": [
+        "Dựng landing SaaS bằng một mảng section có thứ tự cố định (hero, logo đối tác, lợi ích, tính năng, quy trình, CTA, chứng thực, giá, bản tin, FAQ, footer), mỗi section một component.",
+        "Giữ dữ liệu gói giá/tính năng thành mảng có kiểu ở đầu file component, UI chỉ map qua mảng.",
+        "Đặt màu thương hiệu thành biến CSS HSL + ánh xạ vào Tailwind theme để hỗ trợ dark mode (darkMode: class) mà không đổi class từng nơi.",
+        "Dùng neo #id + scroll-behavior smooth cho điều hướng một trang và container với padding 1.5rem, trần 1400px ở 2xl."
+      ],
+      "apply": "Đọc src/App.tsx rồi src/components/Pricing.tsx và Hero.tsx; bắt chước thứ tự section, cách tách dữ liệu gói giá và ánh xạ token trong tailwind.config.js. Dùng cho trang giới thiệu SaaS/ứng dụng mới trên Vite hoặc Next.",
+      "avoid": "Không sao chép logo, icon (Icons.tsx), ảnh, văn bản Lorem ipsum hay tên thương hiệu trong demo. MIT (Copyright 2024 Leopoldo Miranda) yêu cầu giữ thông báo bản quyền khi dùng lại mã. Chưa kiểm khả năng truy cập chi tiết (aria/focus) ngoài các primitive shadcn; index.html chỉ có meta cơ bản và OG tĩnh, không có SEO theo trang.",
+      "license": "MIT (LICENSE: Copyright (c) 2024 Leopoldo Miranda)",
+      "stars": 1988,
+      "stars_date": "2026-12-18",
+      "verified_ref": "ae3716dbce5c8a26815222bb743994b5717938f1",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/App.tsx",
+        "src/components/Pricing.tsx",
+        "src/components/Hero.tsx",
+        "src/components/Navbar.tsx",
+        "tailwind.config.js",
+        "src/index.css",
+        "index.html",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/leoMirandaa/shadcn-landing-page/blob/ae3716dbce5c8a26815222bb743994b5717938f1/src/App.tsx",
+        "https://github.com/leoMirandaa/shadcn-landing-page/blob/ae3716dbce5c8a26815222bb743994b5717938f1/src/components/Pricing.tsx",
+        "https://github.com/leoMirandaa/shadcn-landing-page/blob/ae3716dbce5c8a26815222bb743994b5717938f1/tailwind.config.js"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-saas-next-saas-starter-blazity",
+      "type": "site",
+      "industry": "saas",
+      "name": "next-saas-starter (Blazity) - landing SaaS nhiều trang với styled-components",
+      "repo": "Blazity/next-saas-starter",
+      "url": "https://github.com/Blazity/next-saas-starter",
+      "exemplar_of": "khuôn trang SaaS nhiều trang (home, pricing, features, blog, contact) với theme sáng/tối bằng biến RGB và responsive bằng helper media()",
+      "why_good": [
+        "components/GlobalStyles.tsx định nghĩa hai lớp theme .next-light-theme và .next-dark-theme bằng các biến dạng bộ ba RGB (--background, --primary: 22,115,255, --cardBackground, --navbarBackground, --errorColor...) để dùng rgb(var(--primary)) kèm độ trong suốt tuỳ ý.",
+        "Cỡ chữ gốc dùng html { font-size: 62.5% } rồi giảm còn 60%, 55%, 50% theo màn hình nên toàn bộ kích thước viết theo rem dễ nhẩm (Hero.tsx: tiêu đề 7.2rem, còn 4.6rem ở <=tablet).",
+        "Responsive qua helper media('<=desktop') / media('<=tablet') (utils/media.ts bọc css-in-js-media, ngưỡng mặc định tablet 768, desktop 1024) thay vì nhét media query rải rác.",
+        "Thành phần lặp lại có API nhỏ: Button.tsx (prop transparent, hover scale 1.025), PricingCard.tsx (prop isOutlined làm thẻ nổi bật bằng scale 1.1 và var(--shadow-lg)), AutofitGrid, SectionTitle; views/PricingPage/PricingTablesSection.tsx ghép ba gói free/Starter/Premium từ chúng.",
+        "Mỗi trang tách thư mục views/HomePage (Hero, Partners, Features, FeaturesGallery, Testimonials, ScrollableBlogPosts, Cta) và views/PricingPage (FaqSection, PricingTablesSection); pages/index.tsx đặt <title> từ EnvVars.SITE_NAME + meta description; bài blog có StructuredDataHead và OpenGraphHead riêng."
+      ],
+      "learn": [
+        "Theme sáng/tối bằng biến RGB tách kênh để dùng rgb(var(--x) / alpha) và đổi toàn trang bằng một class gốc.",
+        "Đặt html font-size 62.5% với bậc giảm theo breakpoint rồi viết mọi khoảng cách bằng rem.",
+        "Gói giá là một thẻ có prop nổi bật (isOutlined) nhận giá làm children; trang giá chỉ là danh sách thẻ trong lưới tự co.",
+        "Tách view theo trang (views/<Trang>/<Section>.tsx) và giữ pages/ mỏng chỉ lấy dữ liệu + ghép view, kèm head riêng cho SEO bài viết (OpenGraph + structured data)."
+      ],
+      "apply": "Đọc components/GlobalStyles.tsx, components/Button.tsx, components/PricingCard.tsx rồi views/HomePage/Hero.tsx. Bắt chước hệ biến theme, helper media và cấu trúc views/ khi dựng site SaaS bằng Next pages router + CSS-in-JS.",
+      "avoid": "Không sao chép các SVG minh hoạ lớn (HeroIllustation.tsx, NotFoundIllustration.tsx), logo, font Poppins theo điều khoản riêng, văn bản Lorem ipsum. MIT (Copyright 2021 Blazity) yêu cầu giữ thông báo bản quyền. styled-components và Pages Router là cách cũ; chưa kiểm khả năng chạy với Next/React phiên bản hiện tại và chưa kiểm a11y chi tiết.",
+      "license": "MIT (LICENSE: Copyright (c) 2021 Blazity)",
+      "stars": 1706,
+      "stars_date": "2026-12-18",
+      "verified_ref": "502d8f519dc1f55486cfe942026cd06d4ae2ad3e",
+      "verification_level": "code-read",
+      "files_read": [
+        "components/GlobalStyles.tsx",
+        "components/Button.tsx",
+        "components/PricingCard.tsx",
+        "views/HomePage/Hero.tsx",
+        "views/PricingPage/PricingTablesSection.tsx",
+        "pages/index.tsx",
+        "utils/media.ts",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/Blazity/next-saas-starter/blob/502d8f519dc1f55486cfe942026cd06d4ae2ad3e/components/GlobalStyles.tsx",
+        "https://github.com/Blazity/next-saas-starter/blob/502d8f519dc1f55486cfe942026cd06d4ae2ad3e/components/PricingCard.tsx",
+        "https://github.com/Blazity/next-saas-starter/blob/502d8f519dc1f55486cfe942026cd06d4ae2ad3e/views/HomePage/Hero.tsx"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-saas-startup-nextjs-nextjstemplates",
+      "type": "site",
+      "industry": "saas",
+      "name": "startup-nextjs (NextJSTemplates) - template startup/SaaS Next.js App Router, Tailwind v4",
+      "repo": "NextJSTemplates/startup-nextjs",
+      "url": "https://github.com/NextJSTemplates/startup-nextjs",
+      "exemplar_of": "khuôn trang chủ startup/SaaS nhiều trang (blog, đăng nhập, liên hệ) với token Tailwind v4 khai báo trong @theme và dữ liệu section tách sang file data",
+      "why_good": [
+        "src/styles/index.css dùng @theme của Tailwind v4: breakpoint tự đặt (xs 450, sm 575, md 768, lg 992, xl 1200, 2xl 1400) và bảng màu có tên theo vai trò (--color-primary: #4a6cf7, --color-dark, --color-body-color, --color-stroke-stroke) cùng bộ bóng (--shadow-one/two/three, --shadow-btn...).",
+        "src/app/page.tsx ghép trang theo thứ tự ScrollUp, Hero, Features, Video, Brands, AboutSectionOne, AboutSectionTwo, Testimonials, Pricing, Blog, Contact và khai báo export const metadata (title, description) theo App Router.",
+        "Nội dung lặp tách khỏi bố cục: Features/featuresData.tsx, Brands/brandsData.tsx, Blog/blogData.tsx, Header/menuData.tsx với kiểu ở src/types (feature.ts, brand.ts, blog.ts, menu.ts, testimonial.ts).",
+        "Thành phần dùng lại: Common/SectionTitle.tsx (prop title, paragraph, width, center, mb) cho mọi section, Pricing/PricingBox.tsx nhận price, duration, packageName, subtitle và children là danh sách tính năng (OfferList).",
+        "src/app/layout.tsx nạp font Inter qua next/font/google, bọc Providers (theme sáng/tối với class .dark), đặt Header/Footer/ScrollToTop một lần ở layout."
+      ],
+      "learn": [
+        "Khai báo breakpoint, màu theo vai trò và bóng trong @theme của Tailwind v4 thay vì tailwind.config.",
+        "Mỗi section lấy dữ liệu từ file *Data.tsx có kiểu; đổi nội dung không đụng bố cục.",
+        "Một component SectionTitle dùng chung giữ nhịp tiêu đề (3xl/4xl/45px) cho cả trang.",
+        "Bộ trang đi kèm kinh điển cho SaaS: about, blog, blog-details, blog-sidebar, contact, signin, signup, error."
+      ],
+      "apply": "Đọc src/styles/index.css, src/app/page.tsx, rồi src/components/Pricing/PricingBox.tsx và Features/featuresData.tsx. Bắt chước cách khai báo token @theme và tách dữ liệu section cho site SaaS dùng Next App Router.",
+      "avoid": "Không sao chép các SVG lớn nhúng trong featuresData.tsx/PricingBox.tsx, logo, ảnh và văn bản Lorem ipsum; MIT (Copyright 2023 Next.js Templates) yêu cầu giữ thông báo bản quyền. Màu body-color #788293 trên nền sáng chưa kiểm tương phản; layout.tsx có 'use client' ở gốc nên mất lợi thế metadata/server component; không thấy alt/aria chi tiết ở các file đã đọc.",
+      "license": "MIT (LICENSE: Copyright (c) 2023 Next.js Templates)",
+      "stars": 1690,
+      "stars_date": "2026-12-18",
+      "verified_ref": "857b08bd0b281f4fe40e29c1fc6cb4687e391235",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/styles/index.css",
+        "src/app/page.tsx",
+        "src/app/layout.tsx",
+        "src/components/Pricing/PricingBox.tsx",
+        "src/components/Features/featuresData.tsx",
+        "src/components/Common/SectionTitle.tsx",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/NextJSTemplates/startup-nextjs/blob/857b08bd0b281f4fe40e29c1fc6cb4687e391235/src/styles/index.css",
+        "https://github.com/NextJSTemplates/startup-nextjs/blob/857b08bd0b281f4fe40e29c1fc6cb4687e391235/src/app/page.tsx",
+        "https://github.com/NextJSTemplates/startup-nextjs/blob/857b08bd0b281f4fe40e29c1fc6cb4687e391235/src/components/Common/SectionTitle.tsx"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-saas-screwfast-astro",
+      "type": "site",
+      "industry": "saas",
+      "name": "ScrewFast - template Astro + Tailwind v4 (landing, blog, sản phẩm, docs, đa ngôn ngữ)",
+      "repo": "mearashadowfax/ScrewFast",
+      "url": "https://github.com/mearashadowfax/ScrewFast",
+      "exemplar_of": "khuôn website giới thiệu sản phẩm/dịch vụ dạng nhiều trang trên Astro: bộ section tách theo nhóm, nội dung ở content collection và bảng copy i18n en/fr, SEO đầy đủ",
+      "why_good": [
+        "src/components chia theo nhóm: sections/ (landing, features, pricing, testimonials, navbar&footer, misc) và ui/ (buttons, cards, blocks, forms, links, avatars); src/views có một HomeView/ProductView/BlogPostView... cho mỗi tuyến và pages/ chỉ là vỏ mỏng, theo AI_GUIDE.md.",
+        "src/content.config.ts định nghĩa collection products bằng zod (title, description, main.imgCard/imgMain với image(), tabs, descriptionList, specifications, tableData tuỳ chọn) nên frontmatter được kiểm kiểu lúc build.",
+        "src/components/Meta.astro phát canonical, các thẻ alternate hreflang, og:locale/og:image 1200x600 và JSON-LD từ buildPageMetadata() trong src/utils/metadata.ts; src/middleware.ts gắn locale và bảng copy (en.ts định nghĩa kiểu, fr.ts phải khớp) vào Astro.locals.",
+        "src/assets/styles/global.css khai báo @theme của Tailwind v4 với thang màu OKLCH (gray-50..950, indigo-50..) và nạp plugin forms/typography; dữ liệu giá nằm ở src/data_files/pricing.json (starterKit, professionalToolbox: price, cents, billingFrequency, features) có bản fr/.",
+        "AI_GUIDE.md ghi bảng alias đường dẫn (@components, @data, @views, @utils...) và luật 'không parse /fr từ pathname' dành cho agent, một khuôn tài liệu hoá cấu trúc cho AI."
+      ],
+      "learn": [
+        "Tách sections/ (khối trang) và ui/ (nguyên tử) rồi dùng views/ theo tuyến để cùng một giao diện phục vụ nhiều locale.",
+        "Gom mọi chuỗi giao diện vào bảng copy có kiểu (en.ts là nguồn kiểu, fr.ts phải khớp, astro check bắt thiếu).",
+        "Dùng content collection có schema zod cho sản phẩm/blog/insight thay vì frontmatter tự do.",
+        "Sinh toàn bộ <head> (canonical, hreflang, OG, JSON-LD) từ một hàm buildPageMetadata rồi một component Meta."
+      ],
+      "apply": "Đọc AI_GUIDE.md, src/content.config.ts, src/components/Meta.astro, src/utils/metadata.ts, src/assets/styles/global.css. Bắt chước tổ chức thư mục, schema collection và chuỗi SEO/i18n khi dựng site marketing nhiều trang bằng Astro.",
+      "avoid": "Không sao chép logo/BrandLogo.astro, ảnh Unsplash, tên thương hiệu ScrewFast và nội dung demo; MIT (Copyright 2024 Emil Gulamov) yêu cầu giữ thông báo bản quyền. Có dùng Preline UI, Starlight, Lenis, GSAP với license riêng, cần kiểm từng cái. Chưa kiểm chạy được/hiển thị thực tế và chưa kiểm a11y từng component.",
+      "license": "MIT (LICENSE: Copyright (c) 2024 Emil Gulamov)",
+      "stars": 1457,
+      "stars_date": "2026-12-18",
+      "verified_ref": "66e199055d03043a1757184ccff6872698a385d0",
+      "verification_level": "code-read",
+      "files_read": [
+        "AI_GUIDE.md",
+        "src/content.config.ts",
+        "src/components/Meta.astro",
+        "src/utils/metadata.ts",
+        "src/middleware.ts",
+        "src/assets/styles/global.css",
+        "src/data_files/pricing.json",
+        "astro.config.mjs",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/mearashadowfax/ScrewFast/blob/66e199055d03043a1757184ccff6872698a385d0/AI_GUIDE.md",
+        "https://github.com/mearashadowfax/ScrewFast/blob/66e199055d03043a1757184ccff6872698a385d0/src/content.config.ts",
+        "https://github.com/mearashadowfax/ScrewFast/blob/66e199055d03043a1757184ccff6872698a385d0/src/components/Meta.astro",
+        "https://github.com/mearashadowfax/ScrewFast/blob/66e199055d03043a1757184ccff6872698a385d0/src/assets/styles/global.css"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
     }
   ]
 }

@@ -117,6 +117,29 @@ class Exemplars(unittest.TestCase):
             self.assertTrue(res, t)
             self.assertTrue(all(e["type"] == t for e in res))
 
+    def test_industry_filter_only_for_site(self):
+        sites = LIB.exemplars(type="site", limit=None)
+        self.assertTrue(sites)
+        for ind in sorted({e["industry"] for e in sites}):
+            res = LIB.exemplars(industry=ind, limit=None)
+            self.assertTrue(res, ind)
+            self.assertTrue(
+                all(e["type"] == "site" and e["industry"] == ind for e in res)
+            )
+        self.assertEqual(LIB.exemplars(industry="khong-co-nganh", limit=None), [])
+        code, out, _ = run(
+            "--json",
+            "exemplars",
+            "--type",
+            "site",
+            "--industry",
+            sites[0]["industry"],
+            "--limit",
+            "1",
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)[0]["industry"], sites[0]["industry"])
+
     def test_reuse_filter(self):
         res = LIB.exemplars(reuse="permissive", limit=None)
         self.assertTrue(res)

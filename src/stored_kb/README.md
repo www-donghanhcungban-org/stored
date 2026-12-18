@@ -10,7 +10,7 @@ pip install "git+https://github.com/www-donghanhcungban-org/stored.git"
 
 Dữ liệu được đóng gói kèm thư viện và đúng với bản kho lúc cài; muốn dữ liệu mới thì cài lại.
 
-Thư viện có hai lớp dữ liệu: **hồ sơ nên dùng** (`search`, chấm từ 6 điểm) và **mẫu hay, đẹp, nổi tiếng để bắt chước** (`exemplars`: 17 hạng mục như giao diện, chỉ dẫn/skill cho agent, mã dự án, chuyển động, tài liệu, API, CI/CD, test, dữ liệu, bảo mật, a11y, CLI, CSDL, mobile, game, quan sát, giáo trình; mỗi mẫu có vì sao hay, học được gì, cách áp dụng và điều không được sao chép).
+Thư viện có hai lớp dữ liệu: **hồ sơ nên dùng** (`search`, chấm từ 6 điểm) và **mẫu hay, đẹp, nổi tiếng để bắt chước** (`exemplars`: 17 hạng mục như giao diện, chỉ dẫn/skill cho agent, mã dự án, chuyển động, tài liệu, API, CI/CD, test, dữ liệu, bảo mật, a11y, CLI, CSDL, mobile, game, quan sát, giáo trình, cùng website đẹp theo ngành nghề lọc bằng `industry`; mỗi mẫu có vì sao hay, học được gì, cách áp dụng và điều không được sao chép).
 
 ## Dùng trong mã
 
