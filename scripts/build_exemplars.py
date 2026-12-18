@@ -79,7 +79,7 @@ def validate(data, catalog_ids):
             errs.append(f"{w}: verification_level phải là code-read hoặc docs-read")
         if not str(e.get("url", "")).startswith("https://"):
             errs.append(f"{w}: url phải bắt đầu bằng https://")
-        for k, lo, hi in (("why_good", 2, 4), ("learn", 2, 5)):
+        for k, lo, hi in (("why_good", 2, 5), ("learn", 2, 5)):
             v = e.get(k)
             if (
                 not isinstance(v, list)
@@ -138,6 +138,14 @@ def validate(data, catalog_ids):
     return errs
 
 
+def esc(text):
+    """Thoát _ và * ngoài đoạn `mã` để Markdown không hiểu nhầm là nhấn mạnh."""
+    parts = str(text).split("`")
+    for i in range(0, len(parts), 2):
+        parts[i] = parts[i].replace("\\", "\\\\").replace("_", "\\_").replace("*", "\\*")
+    return "`".join(parts)
+
+
 def cell(text):
     return (
         str(text)
@@ -177,7 +185,7 @@ def render(data, catalog_pf):
             link = catalog_pf.get(e.get("catalog_id") or "")
             sp = e["score_parts"]
             lines.append(f"## {e['name']} ({score(e)}/10)\n")
-            lines.append(f"**Là khuôn chuẩn cho:** {e['exemplar_of']}\n")
+            lines.append(f"**Là khuôn chuẩn cho:** {esc(e['exemplar_of'])}\n")
             meta = [f"[liên kết]({e['url']})"]
             if e.get("repo"):
                 meta.append(f"`{e['repo']}`")
@@ -193,11 +201,11 @@ def render(data, catalog_pf):
                     f"Hồ sơ đầy đủ trong kho: [{e['catalog_id']}](../{link}).\n"
                 )
             lines.append("**Vì sao hay:**\n")
-            lines += [f"- {x}" for x in e["why_good"]]
+            lines += [f"- {esc(x)}" for x in e["why_good"]]
             lines.append("\n**Học được:**\n")
-            lines += [f"- {x}" for x in e["learn"]]
-            lines.append(f"\n**Cách áp dụng:** {e['apply']}\n")
-            lines.append(f"**Tránh/giới hạn:** {e['avoid']}\n")
+            lines += [f"- {esc(x)}" for x in e["learn"]]
+            lines.append(f"\n**Cách áp dụng:** {esc(e['apply'])}\n")
+            lines.append(f"**Tránh/giới hạn:** {esc(e['avoid'])}\n")
             lines.append(
                 f"Điểm: nổi tiếng {sp['fame']}/3 · chất lượng {sp['quality']}/3 · áp dụng được {sp['transfer']}/2 · quyền dùng {sp['rights']}/2. "
                 f"Đã đọc: {', '.join('`' + f + '`' for f in e['files_read'])}.\n"

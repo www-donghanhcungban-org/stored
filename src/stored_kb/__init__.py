@@ -3,4 +3,4 @@
 from .core import Item, Library, load
 
 __all__ = ["Item", "Library", "load", "__version__"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

@@ -10,6 +10,8 @@ pip install "git+https://github.com/www-donghanhcungban-org/stored.git"
 
 Dữ liệu được đóng gói kèm thư viện và đúng với bản kho lúc cài; muốn dữ liệu mới thì cài lại.
 
+Thư viện có hai lớp dữ liệu: **hồ sơ nên dùng** (`search`, chấm từ 6 điểm) và **mẫu hay, đẹp, nổi tiếng để bắt chước** (`exemplars`: giao diện, chỉ dẫn/skill cho agent, mã dự án, chuyển động; mỗi mẫu có vì sao hay, học được gì, cách áp dụng và điều không được sao chép).
+
 ## Dùng trong mã
 
 ```python
@@ -21,9 +23,14 @@ for it in lib.search("memory", group="ai-agents", min_score=8, reuse="permissive
 
 print(lib.compare(["langgraph", "pydanticai"]))
 print(lib.checklist("langgraph"))
+
+# mẫu để bắt chước: type = ui | prompt | code | motion
+for e in lib.exemplars("spring", type="motion", reuse="permissive"):
+    print(e["score"], e["name"], e["learn"][0])
 ```
 
 - `search(query, group=, category=, min_score=6, reuse="any"|"open"|"permissive", min_evidence=0|3|4, exclude_flagged=False, limit=20)`: mọi từ khóa phải khớp; không phân biệt dấu tiếng Việt.
+- `exemplars(query="", type=None, min_score=6, reuse="any", limit=20)`: mẫu tham khảo (dict có `why_good`, `learn`, `apply`, `avoid`, `license`, `verified_ref`, `sources`, `score`); `reuse="permissive"` loại mẫu có license riêng hoặc có điều kiện.
 - `get(id)`, `groups()`, `categories(group=None)`, `compare(ids)`, `checklist(id)`.
 - Mỗi mục có `score`, `breakdown` (applicability, evidence, rights, risk), `flags`, `license`, `verified_ref`, `profile_url`.
 
@@ -34,6 +41,8 @@ python -m stored_kb search "browser agent" --reuse permissive --min-evidence 3
 python -m stored_kb show langgraph
 python -m stored_kb --json compare langgraph pydanticai
 python -m stored_kb checklist langgraph
+python -m stored_kb exemplars --type motion --reuse permissive
+python -m stored_kb exemplar react-spring-physics
 ```
 
 ## Giới hạn

@@ -61,11 +61,58 @@ class Item:
 
 
 class Library:
-    def __init__(self, data: dict):
+    def __init__(self, data: dict, exemplars: Optional[dict] = None):
         self.meta: dict = data["meta"]
         self.items: list[Item] = [Item(i) for i in data["items"]]
         self._by_id = {i.raw["id"]: i for i in self.items}
         self._hay = {i.raw["id"]: i.haystack() for i in self.items}
+        ex = exemplars or {"meta": {}, "items": []}
+        self.exemplar_meta: dict = ex["meta"]
+        self._exemplars: list[dict] = ex["items"]
+
+    def exemplars(
+        self,
+        query: str = "",
+        *,
+        type: STR_OR_LIST = None,
+        min_score: int = 6,
+        reuse: str = "any",
+        limit: Optional[int] = 20,
+    ) -> list[dict]:
+        """Mẫu hay, đẹp, nổi tiếng để bắt chước (khác `search`: đó là công cụ nên dùng).
+
+        type: 'ui' | 'prompt' | 'code' | 'motion' (hoặc danh sách). reuse như ở `search`, tính theo điểm quyền dùng của mẫu.
+        Mỗi mẫu là dict có why_good, learn, apply, avoid, license, verified_ref, sources, score.
+        """
+        if reuse not in REUSE_MIN:
+            raise ValueError(f"reuse phải là một trong {sorted(REUSE_MIN)}")
+        types = _as_set(type)
+        tokens = fold(query).split()
+        scored = []
+        for e in self._exemplars:
+            if e["score"] < min_score or e["score_parts"]["rights"] < REUSE_MIN[reuse]:
+                continue
+            if types and e["type"] not in types:
+                continue
+            rel = 0
+            if tokens:
+                name = fold(e["name"] + " " + (e.get("repo") or "") + " " + e["id"])
+                body = fold(
+                    " ".join(
+                        [e["exemplar_of"], e["apply"], *e["why_good"], *e["learn"]]
+                    )
+                )
+                hits = 0
+                for t in tokens:
+                    w = 5 * (t in name) + (t in body)
+                    hits += bool(w)
+                    rel += w
+                if hits < len(tokens):
+                    continue
+            scored.append((rel, e["score"], e["stars"], e))
+        scored.sort(key=lambda x: (-x[0], -x[1], -x[2], x[3]["name"].lower()))
+        out = [x[3] for x in scored]
+        return out if limit is None else out[:limit]
 
     def get(self, item_id: str) -> Item:
         try:
@@ -205,4 +252,6 @@ def load() -> Library:
         .joinpath("data/adoption.json")
         .read_text(encoding="utf-8")
     )
-    return Library(json.loads(text))
+    ex = resources.files("stored_kb").joinpath("data/exemplars.json")
+    exemplars = json.loads(ex.read_text(encoding="utf-8")) if ex.is_file() else None
+    return Library(json.loads(text), exemplars)
