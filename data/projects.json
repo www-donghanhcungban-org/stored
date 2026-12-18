@@ -1,6 +1,6 @@
 {
   "meta": {
-    "snapshot_date": "2026-12-14",
+    "snapshot_date": "2026-12-15",
     "note": "Ngày snapshot là ngày tập hợp catalog, không phải ngày kiểm mọi hồ sơ. last_verified_at/verified_ref/verification_level/sources chỉ cập nhật cho phạm vi thực sự đã đọc. stars là snapshot có ngày/nguồn trong từng hồ sơ và không đại diện chất lượng. Đợt Anh Kỹ Sư AI 2026-11-23 bao phủ 1.295 link, thêm 691 hồ sơ, đối chiếu 4 repo đổi tên; 600 repo đã có giữ phạm vi cũ. Xem METHOD.md, SOURCES.md và data/collections/anhkysuai-kho.json. Ngày 2026-11-24 loại bốn hồ sơ chưa đọc lại được khỏi catalog; xem ghi chú đầu các chuyên mục 02, 12, 23.",
     "categories": [
       "coding-agent",
@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2804,
+    "count": 2806,
     "schema_version": 2
   },
   "projects": [
@@ -63599,6 +63599,50 @@
         "https://github.com/DEEIX-AI/cpui/blob/1433f45d7625eae81d90d4d7a5ff74f3b9cfa1a9/CHANGELOG.md"
       ],
       "subcategory": "tui-native-gui"
+    },
+    {
+      "name": "karpathy/nn-zero-to-hero",
+      "repo": "karpathy/nn-zero-to-hero",
+      "category": "learning",
+      "subcategory": "llm-genai-course",
+      "license": "MIT",
+      "stars": 26520,
+      "open_source": true,
+      "notes": "Loạt video YouTube của Andrej Karpathy dạy xây và huấn luyện mạng nơ-ron từ gốc (micrograd, makemore 5 phần, GPT, tokenizer); repo chỉ giữ mô tả và notebook (7 notebook cho bài 1 đến 6; bài 7 và 8 chỉ có link video, minBPE, Colab). 12 commit, commit cuối 2024-02-20, README ghi 'Ongoing...', không CI; bài tập nằm ở mô tả video (theo README, chưa xác minh); khóa kế tiếp LLM101n của Eureka Labs theo kết quả tìm web có repo archived, chưa mở. ★ 15/12/2026: 26.520, 3.840 fork (GitHub search API); mục 08. code-read; đọc README, LICENSE, cây thư mục, git log, chưa xem video, chưa chạy notebook. Kiểm 2026-12-15; commit 73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde.",
+      "section": "08",
+      "id": "nn-zero-to-hero",
+      "profile_path": "08-awesome-lists-learning/README.md",
+      "profile_anchor": "08-awesome-lists-learning/README.md#ch-nn-zero-to-hero",
+      "last_verified_at": "2026-12-15",
+      "verified_ref": "73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/karpathy/nn-zero-to-hero/blob/73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde/README.md",
+        "https://github.com/karpathy/nn-zero-to-hero/blob/73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde/LICENSE",
+        "https://github.com/karpathy/nn-zero-to-hero/tree/73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde/lectures"
+      ]
+    },
+    {
+      "name": "Claude Academy",
+      "repo": null,
+      "url": "https://academy.claude.com/",
+      "category": "learning",
+      "subcategory": "llm-genai-course",
+      "license": "proprietary",
+      "stars": null,
+      "open_source": false,
+      "notes": "Trang học chính thức của Anthropic (GA 20/8/2026, thay trang khóa học cũ; anthropic.com/learn chuyển hướng về đây): khóa học, hướng dẫn nhanh, huy hiệu hoàn thành. Nhóm Build with Claude: Claude Code 101, Claude Code in action, Claude Platform 101, Building with the Claude API (67 bài, 9 giờ), Intro to MCP, MCP advanced, Tool use, Intro to evals, agent skills, subagents. Duyệt không cần đăng nhập, đăng nhập bằng tài khoản Claude để lưu tiến độ và nhận huy hiệu; trang ghi 'Free AI education from Anthropic'. Nội dung đóng, không có license nội dung nêu rõ; số khóa theo bài ngoài 22 đến 28 (chưa xác minh); chứng nhận trả phí Pearson VUE và yêu cầu gói trả phí của một số khóa chỉ theo bài ngoài (chưa xác minh). docs-read; đọc trang chủ, trang Build with Claude, changelog chính thức, chưa đăng nhập, chưa học khóa nào. Kiểm 2026-12-15; mục 08.",
+      "section": "08",
+      "id": "claude-academy",
+      "profile_path": "08-awesome-lists-learning/README.md",
+      "verification_level": "docs-read",
+      "last_verified_at": "2026-12-15",
+      "sources": [
+        "https://academy.claude.com/",
+        "https://academy.claude.com/collections/build-with-claude",
+        "https://claude.com/changelog/claude-academy"
+      ],
+      "profile_anchor": "08-awesome-lists-learning/README.md#ch-claude-academy"
     }
   ]
 }
