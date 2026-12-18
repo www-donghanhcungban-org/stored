@@ -6,7 +6,7 @@
 # Autopilot đang chạy mà lint/test rỗng hay no-op (true, :, echo …) = cổng ĐỎ (ADR-0011); CI mẫu đỏ tới khi có lệnh thật.
 lint: python3 -I scripts/check_catalog.py && python3 -I scripts/build_catalog_views.py --check && python3 -I scripts/build_adoption.py --check
 typecheck: ""
-test: python3 -I scripts/test_check_catalog.py && python3 -I scripts/test_build_adoption.py
+test: python3 -I scripts/test_check_catalog.py && python3 -I scripts/test_build_adoption.py && python3 -I scripts/test_stored_kb.py
 build: ""
 format: ""
 setup: "" # cài phụ thuộc trước mỗi job CI (npm ci · pip install …); trống = bỏ qua

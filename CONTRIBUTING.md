@@ -20,9 +20,10 @@ python3 -I scripts/test_check_catalog.py
 python3 -I scripts/build_catalog_views.py --check
 python3 -I scripts/build_adoption.py --check
 python3 -I scripts/test_build_adoption.py
+python3 -I scripts/test_stored_kb.py
 npx --yes markdownlint-cli2 '**/*.md'
 ```
 
-Các kiểm trên chạy trên chính kho; không cần cài/chạy code của dự án được khảo sát. Không đặt app, skill, plugin hoặc demo thực thi trong kho. Các vấn đề của repo ngoài được mô tả như dữ kiện nghiên cứu; việc sửa thuộc repo đó.
+Các kiểm trên chạy trên chính kho; không cần cài/chạy code của dự án được khảo sát. Không đặt app, skill, plugin hoặc demo thực thi của dự án được khảo sát trong kho; ngoại lệ duy nhất là thư viện tra cứu `src/stored_kb` của chính kho (chỉ đọc dữ liệu kho, không phụ thuộc ngoài, có test trong CI). Các vấn đề của repo ngoài được mô tả như dữ kiện nghiên cứu; việc sửa thuộc repo đó.
 
 Nội dung tự biên soạn và script của kho phát hành theo giấy phép MIT (xem [LICENSE](LICENSE) và [NOTICE](NOTICE)); đóng góp được gộp vào kho theo cùng giấy phép. Không suy giấy phép của dự án được dẫn sang nội dung của kho, và MIT của kho không cấp quyền gì với dự án, tài liệu, ảnh hay nhãn hiệu của bên khác.

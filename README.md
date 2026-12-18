@@ -608,7 +608,25 @@ Mục 12 §3m có thêm phần cập nhật tại `d05123a` (12 commit từ lầ
 3. Thêm dự án mới theo [TEMPLATE.md](TEMPLATE.md); luôn ghi ngày và nguồn cho số sao.
    Khi gửi link mới, kho được cập nhật theo [WORKFLOW.md](WORKFLOW.md) (đọc nguồn gốc, tác giả, nguồn ngoài, dự án tương tự, phân tích, ghi vào kho).
 4. Mọi nhận định "nổi tiếng/dẫn đầu" đều gắn mốc thời gian 10/2026 – cần cập nhật định kỳ (gợi ý: mỗi quý).
-5. Agent cần tìm skill/công cụ để áp dụng vào dự án của mình: dùng [adoption/](adoption/README.md), lớp chắt lọc chấm điểm 1-10 và chỉ giữ hồ sơ từ 6 điểm ([thang điểm](adoption/RUBRIC.md), dữ liệu máy đọc `adoption/adoption.json`).
+5. Agent cần tìm skill/công cụ để áp dụng vào dự án của mình: dùng [adoption/](adoption/README.md), lớp chắt lọc chấm điểm 1-10 và chỉ giữ hồ sơ từ 6 điểm ([thang điểm](adoption/RUBRIC.md)), hoặc tra bằng [thư viện `stored_kb`](#thư-viện-stored_kb).
+
+## Thư viện `stored_kb`
+
+Gói Python không phụ thuộc, đóng gói kèm dữ liệu của [adoption/](adoption/README.md) để agent tra trực tiếp trong mã hoặc dòng lệnh: tìm theo từ khóa (không phân biệt dấu), lọc theo nhóm, danh mục, điểm, quyền tái dùng và mức bằng chứng, so sánh hồ sơ và lập danh sách kiểm trước khi áp dụng.
+
+```bash
+pip install "git+https://github.com/www-donghanhcungban-org/stored.git"
+stored-kb search "browser agent" --reuse permissive --min-evidence 3
+```
+
+```python
+from stored_kb import load
+
+lib = load()
+best = lib.search("memory", group="ai-agents", min_score=8, limit=5)
+```
+
+Chi tiết API và giới hạn: [src/stored_kb/README.md](src/stored_kb/README.md). Thư viện chỉ đọc dữ liệu của kho, không tải hay chạy mã của dự án được liệt kê.
 
 ## ⚠️ Lưu ý về độ tin cậy
 

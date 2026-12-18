@@ -13,6 +13,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 THRESHOLD = 6
+DATA_PATH = "src/stored_kb/data/adoption.json"
+REPO_BLOB = "https://github.com/www-donghanhcungban-org/stored/blob/main/"
 RUBRIC_VERSION = "v1"
 HEADER = "<!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->\n\n"
 LEVEL_VI = {
@@ -271,6 +273,8 @@ def build(root):
                 "verified_ref": p.get("verified_ref"),
                 "last_verified_at": p.get("last_verified_at"),
                 "profile": p.get("profile_anchor") or p.get("profile_path"),
+                "profile_url": REPO_BLOB
+                + (p.get("profile_anchor") or p.get("profile_path")),
                 "summary": summary(p.get("notes")),
             }
         )
@@ -286,7 +290,7 @@ def build(root):
         "kept": len(items),
         "score_distribution": {str(k): dist[k] for k in sorted(dist, reverse=True)},
     }
-    files["adoption/adoption.json"] = (
+    files[DATA_PATH] = (
         json.dumps({"meta": meta, "items": items}, ensure_ascii=False, indent=2) + "\n"
     )
 
@@ -342,7 +346,7 @@ Lớp chắt lọc trên [catalog](../catalog/README.md): chấm {total} hồ s�
 
 ## Cách agent dùng
 
-1. Lọc `adoption.json` theo `group`, `category` hoặc `use_for` khớp tác vụ; sắp theo `score`. Mỗi mục có `profile` dẫn về hồ sơ gốc (bằng chứng, giới hạn, phương án thay thế) và `verified_ref` để ghim đúng bản đã đọc.
+1. Dùng thư viện Python [`stored_kb`](../README.md#thư-viện-stored_kb) (`python -m stored_kb search "tác vụ"`) hoặc lọc trực tiếp `src/stored_kb/data/adoption.json` theo `group`, `category` hoặc `use_for` khớp tác vụ; sắp theo `score`. Mỗi mục có `profile` dẫn về hồ sơ gốc (bằng chứng, giới hạn, phương án thay thế) và `verified_ref` để ghim đúng bản đã đọc.
 2. Chọn 2-3 ứng viên cùng loại, đọc hồ sơ gốc, so sánh theo bối cảnh dự án của bạn (stack, license, dữ liệu rời máy).
 3. Làm danh sách kiểm bên dưới, thử ở phạm vi nhỏ và có đường gỡ.
 4. Gặp sai lệch so với hồ sơ (bản mới, license đổi, mô tả không khớp): ghi nhận theo [CONTRIBUTING.md](../CONTRIBUTING.md) thay vì sửa lặng lẽ.
@@ -350,7 +354,7 @@ Lớp chắt lọc trên [catalog](../catalog/README.md): chấm {total} hồ s�
 ## Kiểm trước khi áp dụng
 
 - Ghim phiên bản (tag/SHA); so với `verified_ref` của hồ sơ để biết mã đã đổi bao nhiêu kể từ lần đọc.
-- Đọc LICENSE thật. Cột `rights` trong `adoption.json` chỉ là phân loại thô theo chuỗi license của hồ sơ; code, model, dữ liệu, font có thể khác nhau.
+- Đọc LICENSE thật. Cột `rights` trong dữ liệu chỉ là phân loại thô theo chuỗi license của hồ sơ; code, model, dữ liệu, font có thể khác nhau.
 - Ghi lại dữ liệu rời máy (telemetry, API bên thứ ba) và quyền tool/hook mà mục đó đòi.
 - Với skill/plugin/hook: cài ở phạm vi dự án, chạy trong sandbox hoặc nhánh riêng, có phép đo trước/sau và đường gỡ.
 - Điểm `evidence` bằng 0 nghĩa là mới đọc tài liệu: coi các tuyên bố hiệu năng là chưa kiểm.
@@ -365,7 +369,7 @@ Lớp chắt lọc trên [catalog](../catalog/README.md): chấm {total} hồ s�
 |---|---|
 {dl}
 
-Xem [TOP.md](TOP.md) cho các mục từ 8 điểm. Dữ liệu máy đọc: [adoption.json](adoption.json).
+Xem [TOP.md](TOP.md) cho các mục từ 8 điểm. Dữ liệu máy đọc: [adoption.json](../src/stored_kb/data/adoption.json); thư viện truy vấn: [stored_kb](../README.md#thư-viện-stored_kb).
 """
     )
     files["adoption/TOP.md"] = (

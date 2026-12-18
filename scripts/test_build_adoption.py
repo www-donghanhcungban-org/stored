@@ -102,7 +102,7 @@ class Score(unittest.TestCase):
 
 class Generated(unittest.TestCase):
     def test_only_threshold_and_up(self):
-        data = json.loads((ROOT / "adoption/adoption.json").read_text(encoding="utf-8"))
+        data = json.loads((ROOT / b.DATA_PATH).read_text(encoding="utf-8"))
         self.assertTrue(data["items"])
         self.assertTrue(all(b.THRESHOLD <= i["score"] <= 10 for i in data["items"]))
         self.assertEqual(data["meta"]["kept"], len(data["items"]))

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stored-kb"
+version = "0.1.0"
+description = "Tra cứu kho áp dụng (hồ sơ skill/công cụ/giao thức chấm 1-10, giữ từ 6 điểm) của kho stored cho AI agent"
+readme = "src/stored_kb/README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+stored-kb = "stored_kb.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+stored_kb = ["data/*.json"]
