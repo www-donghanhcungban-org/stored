@@ -18,6 +18,8 @@ Kiểm trước PR:
 python3 -I scripts/check_catalog.py
 python3 -I scripts/test_check_catalog.py
 python3 -I scripts/build_catalog_views.py --check
+python3 -I scripts/build_adoption.py --check
+python3 -I scripts/test_build_adoption.py
 npx --yes markdownlint-cli2 '**/*.md'
 ```
 
