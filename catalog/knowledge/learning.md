@@ -2,9 +2,9 @@
 
 # learning — Học tập, tài liệu & tri thức
 
-[← Mục lục catalog](../README.md) · 167 hồ sơ.
+[← Mục lục catalog](../README.md) · 169 hồ sơ.
 
-## Khóa học LLM/GenAI & deep learning (`llm-genai-course`, 36)
+## Khóa học LLM/GenAI & deep learning (`llm-genai-course`, 38)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -31,6 +31,7 @@
 | [Awesome Generative AI Guide](../../08-awesome-lists-learning/README.md#ch-awesome-generative-ai-guide) | `aishwaryanr/awesome-generative-ai-guide` | MIT | 30.379 | đọc tài liệu 2026-11-23 | 08 | Lộ trình + ~116 khoá ngoài + khoá tự soạn + ngân hàng câu hỏi phỏng vấn; |
 | [cs249r_book](../../08-awesome-lists-learning/README.md#6c512-học-ai--machine-learning) | `harvard-edge/cs249r_book` | Đa giấy phép | 30.242 | đọc tài liệu 2026-11-18 | 08 | Giáo trình Machine Learning Systems của Harvard gồm bộ sách nhiều tập, TinyTorch, lab, bộ kit phần cứng, MLSys·im và StaffML trong một repo. |
 | [Dive into Deep Learning](../../08-awesome-lists-learning/README.md#learning-prerequisites-evidence) | `d2l-ai/d2l-en` | CC-BY-SA-4.0 (docs); modified MIT (sample code) | 29.986 | đọc mã 2026-11-02 | 08 | Sách tương tác nền tensor/autograd/toán và deep learning; |
+| [karpathy/nn-zero-to-hero](../../08-awesome-lists-learning/README.md#ch-nn-zero-to-hero) | `karpathy/nn-zero-to-hero` | MIT | 26.520 | đọc mã 2026-12-15 | 08 | Loạt video YouTube của Andrej Karpathy dạy xây và huấn luyện mạng nơ-ron từ gốc (micrograd, makemore 5 phần, GPT, tokenizer); |
 | [fastbook](../../08-awesome-lists-learning/README.md#6c519-sách-khóa-học--lộ-trình) | `fastai/fastbook` | GPL v3 cho mã | 25.495 | đọc tài liệu 2026-11-18 | 08 | Bộ notebook Jupyter nhập môn học sâu với fastai và PyTorch, là nền của khoá học course.fast.ai và sách Deep Learning for Coders. |
 | [llm-action](../../08-awesome-lists-learning/README.md#6c512-học-ai--machine-learning) | `liguodongiot/llm-action` | Apache License 2.0 | 25.290 | đọc tài liệu 2026-11-18 | 08 | Tập hợp bài viết và mã thực hành tiếng Trung về huấn luyện, tinh chỉnh, suy luận, nén, đánh giá, hạ tầng AI và LLMOps cho LLM. |
 | [CV](../../08-awesome-lists-learning/README.md#anhkysuai-2026-11-23-accumulatemore-cv) | `AccumulateMore/CV` | — | 24.337 | đọc tài liệu 2026-11-23 | 08 | Bộ ghi chú tiếng Trung từ các khóa deep learning, PyTorch, NLP và agent. |
@@ -44,6 +45,7 @@
 | [Hugging Face Course](../../08-awesome-lists-learning/README.md#ch-hugging-face-course) | `huggingface/course` | Apache-2.0 | 4.383 | đọc tài liệu 2026-11-23 | 08 | Khoá chính chủ HF 13 chương (tới fine-tune LLM, reasoning model); |
 | [CS336 Assignment 1 (Basics)](../../08-awesome-lists-learning/README.md#ch-cs336-assignment-1-basics) | `stanford-cs336/assignment1-basics` | MIT | 3.220 | đọc tài liệu 2026-11-23 | 08 | Bài tập LM from scratch (BPE, Transformer, AdamW) chấm bằng 48 test pytest + 15 snapshot (14 .npz + 1 .pkl); |
 | [LLM Evaluation Guidebook](../../08-awesome-lists-learning/README.md#ch-llm-evaluation-guidebook) | `huggingface/evaluation-guidebook` | CC-BY-NC-SA-4.0 | 2.167 | đọc tài liệu 2026-11-23 | 08 | Nền tảng đánh giá LLM (benchmark tự động, LLM-as-judge, người chấm, troubleshooting); |
+| [Claude Academy](../../08-awesome-lists-learning/README.md#ch-claude-academy) |  | proprietary | — | đọc tài liệu 2026-12-15 | 08 | Trang học chính thức của Anthropic (GA 20/8/2026, thay trang khóa học cũ; |
 
 ## Khóa học/hướng dẫn agent & Claude Code (`agent-course`, 15)
 
