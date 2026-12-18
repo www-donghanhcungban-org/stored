@@ -2,13 +2,13 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2806,
-    "source_snapshot_date": "2026-12-17",
-    "kept": 1038,
+    "source_count": 2807,
+    "source_snapshot_date": "2026-12-18",
+    "kept": 1039,
     "score_distribution": {
       "9": 215,
       "8": 192,
-      "7": 142,
+      "7": 143,
       "6": 489,
       "5": 796,
       "4": 543,
@@ -11105,6 +11105,33 @@
       "profile": "06-ui-ux-design/README.md#7ze-kiểm-ảnh-bộ-skill-figma-cho-claude-telos-academy-11-skill-từ-figma-use-tới-cc-figma-tokens-ảnh-người-dùng-gửi-đọc-mã-16112026",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/06-ui-ux-design/README.md#7ze-kiểm-ảnh-bộ-skill-figma-cho-claude-telos-academy-11-skill-từ-figma-use-tới-cc-figma-tokens-ảnh-người-dùng-gửi-đọc-mã-16112026",
       "summary": "3 skill Figma của Chris Goebel: audit-design-system (thiếu component dùng chung, override cục bộ, token chưa gắn), fix-design-system-finding, apply-d…"
+    },
+    {
+      "id": "stringers",
+      "name": "komako-workshop/stringers",
+      "repo": "komako-workshop/stringers",
+      "url": null,
+      "group": "design-media",
+      "category": "design-skill",
+      "use_for": "skill thiết kế UI/UX cho agent",
+      "score": 7,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 3,
+        "rights": 1,
+        "risk": 0
+      },
+      "flags": [
+        "có điểm ghi (chưa xác minh)"
+      ],
+      "caps": [],
+      "license": "MIT (repo; dữ liệu và dịch vụ stringers.io tách riêng)",
+      "verification_level": "code-read",
+      "verified_ref": "a15c61f7c150f70805514667e2d293d1beaabb7b",
+      "last_verified_at": "2026-12-18",
+      "profile": "06-ui-ux-design/README.md#ch-stringers",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/06-ui-ux-design/README.md#ch-stringers",
+      "summary": "Skill/plugin 9 mảng cho app di động indie (phong cách UI iOS, chuyển động, paywall, quảng cáo, ASO, preflight, kỹ năng thiết kế, playbook, dữ liệu 52…"
     },
     {
       "id": "rad-spacing",
