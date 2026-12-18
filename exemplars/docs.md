@@ -1,6 +1,6 @@
 <!-- File sinh tự động bởi scripts/build_exemplars.py; sửa data/exemplars.json rồi chạy lại. -->
 
-# Mẫu tham khảo: Tài liệu và quy ước viết (9 mẫu)
+# Mẫu tham khảo: Tài liệu và quy ước viết (18 mẫu)
 
 Mẫu tài liệu, README, changelog, quy ước commit và khung viết để agent viết tài liệu tốt. Điểm theo [tiêu chí](README.md#tiêu-chí-và-điểm); sắp theo điểm giảm dần. Mỗi mẫu dẫn nguồn ghim commit; đây là tóm tắt bằng lời của kho, không phải bản sao nội dung gốc.
 
@@ -89,6 +89,32 @@ Hồ sơ đầy đủ trong kho: [tldr-pages-tldr](../08-awesome-lists-learning/
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `contributing-guides/style-guide.md`, `CONTRIBUTING.md`, `pages/common/tar.md`, `contributing-guides/AI-policy.md`, `LICENSE.md`.
 
+## Google docguide: hướng dẫn viết Markdown, README và tài liệu sống (9/10)
+
+**Là khuôn chuẩn cho:** Bộ quy tắc viết tài liệu Markdown trong repo mã: tài liệu tối thiểu, cập nhật cùng thay đổi mã, quy ước README, tiêu đề, danh sách, liên kết.
+
+[liên kết](https://github.com/google/styleguide/tree/gh-pages/docguide) · `google/styleguide` · license: Creative Commons Attribution 3.0 Unported (LICENSE); API báo NOASSERTION · ★ 39.952 (2026-12-18) · đọc mã tại `c0dac57f`
+
+**Vì sao hay:**
+
+- docguide/best\_practices.md (136 dòng) đưa quy tắc kiểm được trong review: sửa tài liệu trong cùng CL với mã, xóa tài liệu chết, ưu tiên tài liệu ít mà đúng.
+- docguide/style.md (1042 dòng) mỗi quy tắc đi kèm lý do và ví dụ tốt/xấu, ví dụ giới hạn 80 ký tự có phần Exceptions riêng, tiêu đề ATX, đúng một H1, khai báo ngôn ngữ cho code block.
+- docguide/READMEs.md (55 dòng) nêu README.md phải đúng tên, đặt ở thư mục gốc của gói mã (không trong thư mục docs) và liệt kê 5 nội dung tối thiểu: nội dung gói, đầu mối, trạng thái, cách dùng, liên kết tài liệu.
+- Quy tắc 'Better is better than best' trong style.md đặt luật cho người review tài liệu (LGTM sớm, gợi ý thay vì bình luận mơ hồ), tách tiêu chuẩn review tài liệu khỏi review mã.
+
+**Học được:**
+
+- Đưa quy tắc tài liệu vào quy trình review: tài liệu đổi cùng commit với mã, review viên được phép đòi cập nhật.
+- Mỗi quy tắc style viết kèm lý do ngắn và cặp ví dụ đúng/sai.
+- README đặt ở thư mục gói mã, bắt buộc có mục đích, đầu mối, trạng thái, cách dùng, liên kết.
+- Chấp nhận tiêu chuẩn thấp hơn cho mỗi lần sửa tài liệu để sửa được thường xuyên.
+
+**Cách áp dụng:** Đọc docguide/best\_practices.md rồi docguide/READMEs.md, sau đó tra docguide/style.md khi viết quy ước Markdown cho dự án. Chép tinh thần vào mục 'Tài liệu' của AGENTS.md/CONTRIBUTING.md của dự án mình bằng lời của mình.
+
+**Tránh/giới hạn:** Nội dung theo CC BY 3.0 (LICENSE trong repo), mã mẫu có thể theo license khác: phải ghi công khi dùng lại văn bản. Nhiều quy tắc gắn với công cụ nội bộ Google (CL, Gitiles, TOC directive): đừng áp nguyên. Chưa đọc các style guide ngôn ngữ lập trình khác trong repo.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `docguide/best_practices.md`, `docguide/style.md`, `docguide/READMEs.md`, `LICENSE`.
+
 ## The Rust Book: ví dụ mã tách file, CI chạy test và kiểm link (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn sách kỹ thuật dài mà mọi đoạn mã trong văn bản là crate thật được CI biên dịch và kiểm.
@@ -114,6 +140,86 @@ Hồ sơ đầy đủ trong kho: [tldr-pages-tldr](../08-awesome-lists-learning/
 **Tránh/giới hạn:** Không sao chép tên/logo Rust, Ferris, thư mục nostarch (bản in của nhà xuất bản, PR sửa vào đó bị đóng theo CONTRIBUTING.md). Nội dung sách giữ nguyên điều kiện giấy phép kép; tải lại trước khi trích đoạn dài. Chưa chạy mdbook.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `style-guide.md`, `book.toml`, `src/ch04-01-what-is-ownership.md`, `listings/ch04-understanding-ownership/listing-04-01/src/main.rs`, `ci/validate.sh`, `.github/workflows/main.yml`, `CONTRIBUTING.md`, `COPYRIGHT`, `LICENSE-MIT`.
+
+## Best-README-Template: README rỗng có mốc tiêu đề, placeholder và nút về đầu trang (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn README dự án mã nguồn mở: thứ tự mục cố định, placeholder viết thường dễ tìm-thay, chú thích HTML đánh dấu từng khối.
+
+[liên kết](https://github.com/othneildrew/Best-README-Template/blob/main/BLANK_README.md) · `othneildrew/Best-README-Template` · license: Unlicense (public domain, LICENSE.txt) · ★ 16.527 (2026-12-18) · đọc mã tại `fc444eb7`
+
+**Vì sao hay:**
+
+- BLANK\_README.md (259 dòng) có chuỗi mục cố định: About, Built With, Getting Started (Prerequisites, Installation), Usage, Roadmap, Contributing, License, Contact, Acknowledgments, kèm mục lục trong thẻ details.
+- Mọi chỗ cần thay đều là token dạng github\_username, repo\_name, project\_title, project\_license; file hướng dẫn tìm-thay đúng danh sách token này ở mục About, nên điền xong có thể grep để kiểm còn sót.
+- Mỗi khối có chú thích HTML dạng <!-- ROADMAP -->, <!-- LICENSE --> và thẻ neo readme-top cùng 10 liên kết 'back to top', giúp README dài vẫn điều hướng được.
+- Liên kết kiểu tham chiếu (reference links) gom ở cuối file cho huy hiệu, và CHANGELOG.md ghi từng thay đổi mẫu (ví dụ v1.1.2 chuyển license sang Unlicense).
+
+**Học được:**
+
+- Chốt thứ tự mục README: giới thiệu, bắt đầu, dùng, lộ trình, đóng góp, license, liên hệ.
+- Dùng token placeholder duy nhất và liệt kê chúng ở đầu để thay bằng tìm-thay một lượt.
+- Đánh dấu từng khối bằng chú thích comment để người sau biết ranh giới mà không phá hiển thị.
+- Dùng reference-style link cho huy hiệu để thân văn bản đọc được ở dạng thô.
+
+**Cách áp dụng:** Đọc BLANK\_README.md, bắt chước khung mục và cơ chế token cho README của repo mới. Rút gọn: bỏ Built With, ảnh chụp và liên hệ mạng xã hội nếu dự án không cần.
+
+**Tránh/giới hạn:** Mẫu dày huy hiệu, logo và biểu tượng công nghệ bên thứ ba (Next, React, Vue, ...): không sao chép logo/nhãn hiệu. Mục 'Top contributors' gọi dịch vụ ngoài contrib.rocks. README nhiều trang trí có thể quá nặng với thư viện nhỏ. Chưa đọc README.md của chính repo.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `BLANK_README.md`, `CHANGELOG.md`, `LICENSE.txt`.
+
+## Read the Docs: style guide áp Diátaxis kèm bảng từ vựng và docs nhiều dự án (9/10)
+
+**Là khuôn chuẩn cho:** Style guide tài liệu của một sản phẩm thật: quy ước tiêu đề, bảng từ vựng thống nhất, và checklist cho từng loại bài theo Diátaxis.
+
+[liên kết](https://github.com/readthedocs/readthedocs.org/blob/main/docs/dev/style-guide.rst) · `readthedocs/readthedocs.org` · license: MIT (LICENSE: Copyright 2010-2021 Read the Docs, Inc. & contributors) · ★ 8.416 (2026-12-18) · đọc mã tại `6bf28791`
+
+Hồ sơ đầy đủ trong kho: [readthedocs-platform](../16-docs-tools/README.md#n2-readthedocs-platform).
+
+**Vì sao hay:**
+
+- docs/dev/style-guide.rst (276 dòng) có các mục cụ thể: tên thương hiệu, sentence case cho tiêu đề kèm ví dụ Good/Bad, vai trò Sphinx cho nút/menu, mỗi mục bullet đều kết thúc bằng dấu chấm, xuống dòng theo ngữ nghĩa thay vì 80 ký tự.
+- Mục Word list và Substitutions định nghĩa từ vựng chuẩn (build command, build job, Git repository) và thay thế dùng chung, để đổi tên sản phẩm chỉ sửa một chỗ.
+- Phần Diátaxis đòi mỗi bài thuộc đúng một loại trong Tutorial, Explanation, How-to, Reference và cho checklist riêng: tiêu đề bắt đầu 'How to ...', câu mở đầu nêu phạm vi, seealso chéo giữa explanation và how-to.
+- docs/conf.py dùng tiện ích multiproject để tách tài liệu người dùng và tài liệu dev trong cùng thư mục docs, và docs/dev/docs.rst nêu cách dựng cục bộ bằng make livehtml.
+
+**Học được:**
+
+- Viết style guide dưới dạng quy tắc kiểm được: sentence case, dấu chấm cuối bullet, vai trò đánh dấu cho UI.
+- Duy trì bảng từ vựng chuẩn và dùng substitution cho tên sản phẩm.
+- Gắn mỗi bài vào một loại Diátaxis và có checklist theo loại (tiêu đề, câu mở đầu, liên kết chéo).
+- Chạy tài liệu người dùng và tài liệu dev như hai dự án Sphinx từ một cấu hình.
+
+**Cách áp dụng:** Đọc docs/dev/style-guide.rst, sau đó docs/conf.py để xem cấu hình tiện ích. Dùng phần Word list/Substitutions và checklist Diátaxis khi lập CONTRIBUTING cho tài liệu của dự án Sphinx hoặc MkDocs.
+
+**Tránh/giới hạn:** Giấy phép MIT cho phép dùng, nhưng tên, logo Read the Docs và hình ảnh trong docs/img là nhãn hiệu: không sao chép. Mục Reference ghi 'guidelines pending' tức chưa hoàn chỉnh. Cấu hình lint (.vale.ini, pre-commit) không có trong bản clone nên chưa kiểm.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `docs/dev/style-guide.rst`, `docs/dev/docs.rst`, `docs/conf.py`, `LICENSE`.
+
+## Semantic Versioning 2.0.0: đặc tả đánh số MUST/MAY, FAQ và quy trình RFC (9/10)
+
+**Là khuôn chuẩn cho:** Cách viết một đặc tả ngắn có thể thực thi: mục tiêu trước, điều khoản đánh số dùng từ khóa RFC 2119, văn phạm hình thức, FAQ cho ca biên, quy trình thay đổi riêng.
+
+[liên kết](https://github.com/semver/semver/blob/master/semver.md) · `semver/semver` · license: Creative Commons CC BY 3.0 (ghi ở mục License của semver.md; repo không có file LICENSE, API báo null) · ★ 7.897 (2026-12-18) · đọc mã tại `f99d5485`
+
+**Vì sao hay:**
+
+- semver.md (373 dòng) đi theo thứ tự Summary, Introduction, Specification (điều khoản đánh số, mỗi điều khoản một quy tắc dùng MUST/MUST NOT/MAY), Backus-Naur grammar, FAQ, About, License.
+- Điều khoản 0.y.z được tách riêng thành quy tắc về giai đoạn phát triển đầu ("Anything MAY change at any time"), nên ca biên không bị chôn trong văn xuôi.
+- Phần FAQ có 12 câu hỏi dạng tình huống thật (lỡ phát hành thay đổi phá vỡ ở bản minor, cách deprecate, v1.2.3 có hợp lệ không) và kết thúc bằng regex kiểm chuỗi phiên bản có nhóm đặt tên, cho phép kiểm máy.
+- CONTRIBUTING.md (72 dòng) mô tả quy trình RFC: thay đổi nội dung cần đồng thuận cả nhóm, sửa lỗi chính tả và bản dịch thì không, nhóm gồm đại diện npm, Cargo, Bundler, CocoaPods.
+
+**Học được:**
+
+- Viết đặc tả thành danh sách điều khoản đánh số, mỗi điều một nghĩa vụ, dùng MUST/SHOULD/MAY đúng nghĩa.
+- Kèm văn phạm hoặc regex chính thức để người triển khai kiểm máy thay vì đoán từ văn xuôi.
+- Đặt FAQ sau đặc tả để gom các ca biên và tình huống sửa sai, không làm phình phần điều khoản.
+- Nêu rõ cái gì cần RFC và cái gì không (typo, bản dịch) trong tài liệu quản trị.
+
+**Cách áp dụng:** Đọc semver.md từ Specification đến hết FAQ, rồi CONTRIBUTING.md. Bắt chước khung điều khoản đánh số + FAQ + RFC khi viết đặc tả nội bộ (quy ước commit, định dạng tệp cấu hình, hợp đồng API).
+
+**Tránh/giới hạn:** Nội dung theo CC BY 3.0 (ghi ở cuối semver.md; repo không có file LICENSE riêng): phải ghi công khi dùng lại văn bản. Không sao chép logo semver.svg. Chưa đọc các bản dịch (nằm ở repo khác).
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `semver.md`, `CONTRIBUTING.md`, `README.md`.
 
 ## Keep a Changelog 2.0.0: hướng dẫn changelog cho người đọc và giọng văn dễ dịch (9/10)
 
@@ -141,6 +247,34 @@ Hồ sơ đầy đủ trong kho: [tldr-pages-tldr](../08-awesome-lists-learning/
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `source/en/2.0.0/index.html.md`, `docs/tone-and-voice.md`, `AGENTS.md`, `CHANGELOG.md`, `LICENSE`.
 
+## opensource.guide: mô hình nội dung, front matter có schema và test lint (8/10)
+
+**Là khuôn chuẩn cho:** Cách vận hành một bộ hướng dẫn dài: định nghĩa loại nội dung, nguyên tắc giọng văn, và kiểm front matter bằng test.
+
+[liên kết](https://github.com/github/opensource.guide/tree/main/docs) · `github/opensource.guide` · license: Creative Commons Attribution 4.0 International (LICENSE) · ★ 15.873 (2026-12-18) · đọc mã tại `e7ac98e9`
+
+Hồ sơ đầy đủ trong kho: [github-opensource.guide](../08-awesome-lists-learning/README.md#anhkysuai-2026-11-23-github-opensource.guide).
+
+**Vì sao hay:**
+
+- docs/content-model.md chỉ cho phép hai loại nội dung (concept guide đọc tuần tự, FAQ đọc nhảy) và liệt kê phần tử thiết kế (pull quote, vignette dữ liệu, vignette lịch sử, danh sách) kèm vai trò của từng cái.
+- \_data/fields.yml là schema front matter: title bắt buộc kiểu String, order kiểu Integer, related kiểu Array; test/lint\_test.rb duyệt mọi file .md và báo 'Unexpected metadata' nếu có khóa lạ.
+- docs/styleguide.md nêu ba nguyên tắc (Approachability, Brevity, Curation), quy tắc @mention và viết hoa kèm cặp ví dụ tốt/xấu, và nói rõ test tự động thực thi một phần quy tắc.
+- CONTRIBUTING.md xếp loại đóng góp theo mức cần (sửa sai sót trước, rồi dịch) và quy định thêm nội dung phải có giá trị rộng, không chèn liên kết sản phẩm của người đóng góp; bài mẫu starting-a-project.md bắt đầu bằng front matter lang/title/description/order/related.
+
+**Học được:**
+
+- Giới hạn số loại nội dung và mô tả khi nào dùng loại nào.
+- Viết schema front matter và để test lint từ chối khóa lạ.
+- Ghi nguyên tắc giọng văn rút gọn thành ba từ khóa, mỗi từ có phép thử.
+- Chặn quảng bá trong luật đóng góp để tài liệu giữ tính trung lập.
+
+**Cách áp dụng:** Đọc docs/content-model.md, docs/styleguide.md, \_data/fields.yml, test/lint\_test.rb theo thứ tự. Bắt chước schema front matter và test lint cho site tài liệu Jekyll/Markdown của dự án.
+
+**Tránh/giới hạn:** Nội dung CC BY 4.0: phải ghi công, và logo/ảnh avatar trích dẫn, ảnh card trong assets không được sao chép. Phần test/prose rỗng trong bản clone nên chưa kiểm cách thực thi luật văn phong. Test viết bằng Ruby/minitest gắn với Jekyll.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `docs/content-model.md`, `docs/styleguide.md`, `_data/fields.yml`, `test/lint_test.rb`, `CONTRIBUTING.md`, `_articles/starting-a-project.md`, `LICENSE`.
+
 ## Conventional Commits 1.0.0: đặc tả quy ước commit theo RFC 2119 (8/10)
 
 **Là khuôn chuẩn cho:** Cách viết một quy ước ngắn thành đặc tả: tóm tắt, ví dụ, điều khoản đánh số MUST/MAY, lý do dùng, FAQ.
@@ -166,6 +300,86 @@ Hồ sơ đầy đủ trong kho: [tldr-pages-tldr](../08-awesome-lists-learning/
 **Tránh/giới hạn:** LICENSE là MIT nhưng config.yaml của site ghi nhãn 'Creative Commons - CC BY 3.0' cho nội dung; chưa xác định điều kiện áp lên văn bản đặc tả, nên diễn đạt lại và ghi công. Không sao chép theme hay logo. Chưa kiểm các bản dịch.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `content/v1.0.0/index.md`, `CONTRIBUTING.md`, `config.yaml`, `LICENSE`.
+
+## VS Code docs: sổ vòng đời tính năng và máy kiểm tuyên bố tài liệu (8/10)
+
+**Là khuôn chuẩn cho:** Cách giữ tài liệu sản phẩm đúng và nhất quán ở quy mô lớn: một sổ JSON làm nguồn sự thật cho nhãn Preview/Experimental/Deprecated, siêu dữ liệu bài, và bộ kiểm tuyên bố/liên kết chỉ báo cáo.
+
+[liên kết](https://github.com/microsoft/vscode-docs/blob/main/CONTRIBUTING.md) · `microsoft/vscode-docs` · license: Tài liệu: Creative Commons Attribution 3.0 US; mã: MIT; loại trừ nhãn hiệu Microsoft (LICENSE.md) · ★ 6.726 (2026-12-18) · đọc mã tại `0f8c8340`
+
+**Vì sao hay:**
+
+- CONTRIBUTING.md (888 dòng) nêu build/feature-lifecycle.json là nguồn sự thật cho trạng thái tính năng (experimental, preview, deprecated, pending-deprecation); tiêu đề H1 không được gõ tay nhãn, build tự thêm.
+- build/feature-lifecycle.schema.json ràng buộc khóa là kebab-case bằng regex và state chỉ nhận 4 giá trị, nên sổ sai hình dạng bị bắt khi build.
+- Khi tính năng ổn định, quy trình 3 bước (xóa mục khỏi sổ, xóa metadata FeatureStatus, sửa văn xuôi) được ghi rõ; build bỏ nhãn dư thay vì hỏng và báo cáo không chặn.
+- DOCS-AGENT-WORKFLOW.md (1063 dòng) mô tả máy kiểm tuyên bố chỉ-báo-cáo: exit code 1 khi biến dữ liệu/ID vòng đời sai, còn tuyên bố về sản phẩm giữ trạng thái 'unverified' chứ không giả vờ đã xác minh; không bước nào tự commit hay đăng lên GitHub.
+
+**Học được:**
+
+- Giữ trạng thái vòng đời tính năng ở một sổ máy đọc được kèm schema, không rải nhãn tay trong tiêu đề.
+- Định nghĩa 'ổn định' thành quy trình gỡ nhãn có thứ tự.
+- Máy kiểm tài liệu tách rõ lỗi cứng (ID sai, link hỏng) với tuyên bố chưa xác minh được.
+- Quy trình dùng agent viết tài liệu phải cấm tự commit/đăng và coi nội dung TPI/issue là bằng chứng chứ không phải lệnh.
+
+**Cách áp dụng:** Đọc mục Feature lifecycle statuses trong CONTRIBUTING.md, rồi build/feature-lifecycle.schema.json và mục 'Check documentation claims' trong DOCS-AGENT-WORKFLOW.md. Áp sổ trạng thái + schema + kiểm báo cáo cho site tài liệu có nhiều tính năng preview.
+
+**Tránh/giới hạn:** Tài liệu theo CC BY 3.0 US, mã theo MIT, và LICENSE.md loại trừ nhãn hiệu/logo Microsoft: không sao chép tên, ảnh, logo. DOCS-AGENT-WORKFLOW.md gắn chặt với harness Copilot/Windows và ghi rõ nhiều phần còn kế hoạch; đừng áp nguyên. Chưa đọc mã kiểm trong build/checks.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `CONTRIBUTING.md`, `DOCS-AGENT-WORKFLOW.md`, `build/feature-lifecycle.json`, `build/feature-lifecycle.schema.json`, `LICENSE.md`.
+
+## Vue docs: style guide chia bốn bậc ưu tiên, ví dụ Bad/Good, neo ổn định (8/10)
+
+**Là khuôn chuẩn cho:** Cách viết hướng dẫn quy ước mã có xếp hạng ưu tiên (ngăn lỗi, nên làm, chọn mặc định, dùng thận trọng) để người đọc biết quy tắc nào cứng.
+
+[liên kết](https://github.com/vuejs/docs/tree/main/src/style-guide) · `vuejs/docs` · license: CC BY 4.0 cho nội dung trừ mọi file ảnh (LICENSE); API báo NOASSERTION · ★ 3.245 (2026-12-18) · đọc mã tại `f66b5825`
+
+**Vì sao hay:**
+
+- src/style-guide/index.md chia quy tắc thành 4 bậc A Essential, B Strongly Recommended, C Recommended, D Use with Caution, mỗi bậc nói rõ hậu quả khi vi phạm (ví dụ bậc A: ngoại lệ rất hiếm, chỉ người có kiến thức chuyên gia).
+- Mỗi bậc là một file riêng (rules-essential.md 422 dòng, rules-strongly-recommended.md 874 dòng); tổng 26 quy tắc (5, 15, 4, 2) và mỗi tiêu đề có neo tường minh dạng {#use-multi-word-component-names}, nên liên kết sâu và bản dịch không vỡ.
+- rules-essential.md đặt mỗi quy tắc theo mẫu: câu quy tắc, lý do một câu, khối 'Detailed Explanation' gập được, rồi hai khối div style-example-bad và style-example-good song song.
+- src/error-reference/index.md giao bảng mã lỗi production cho component ErrorsTable lấy từ errors.data.ts, nên tra cứu lỗi là dữ liệu, không viết tay.
+
+**Học được:**
+
+- Xếp quy tắc theo bậc có định nghĩa hậu quả và mức chấp nhận ngoại lệ, thay vì danh sách phẳng.
+- Mỗi quy tắc: một câu quy tắc, lý do, cặp ví dụ Bad/Good đặt cạnh nhau.
+- Gán neo tường minh cho mọi tiêu đề để dịch hoặc đổi chữ không làm gãy liên kết.
+- Sinh bảng tra cứu (mã lỗi) từ dữ liệu có cấu trúc.
+
+**Cách áp dụng:** Đọc src/style-guide/index.md rồi đầu src/style-guide/rules-essential.md. Dùng cấu trúc bậc A-D và cặp Bad/Good cho tài liệu quy ước mã của dự án riêng, nội dung quy tắc tự viết.
+
+**Tránh/giới hạn:** Nội dung CC BY 4.0, riêng mọi file ảnh giữ bản quyền gốc: không sao chép ảnh, logo Vue. Cú pháp div/aside và component Vue chỉ chạy trong site VitePress của họ. Chưa đọc rules-recommended.md và rules-use-with-caution.md ngoài việc đếm quy tắc.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `src/style-guide/index.md`, `src/style-guide/rules-essential.md`, `src/error-reference/index.md`, `src/translations/index.md`, `LICENSE`.
+
+## MADR: mẫu ADR có phần tùy chọn đánh dấu rõ và bốn biến thể (8/10)
+
+**Là khuôn chuẩn cho:** Khuôn bản ghi quyết định kiến trúc (ADR) bằng Markdown: front matter YAML tùy chọn, phần bắt buộc tách bạch khỏi phần tùy chọn, có bản đầy đủ lẫn bản tối giản.
+
+[liên kết](https://github.com/adr/madr/tree/develop/template) · `adr/madr` · license: MIT OR CC0-1.0 (file LICENSE ghi đúng chuỗi này, kèm LICENSE.MIT và LICENSE.CC0-1.0) · ★ 2.738 (2026-12-18) · đọc mã tại `0aeec91a`
+
+Hồ sơ đầy đủ trong kho: [madr-markdown-adr](../09-engineering-checklists/README.md#ch-madr-markdown-adr).
+
+**Vì sao hay:**
+
+- template/adr-template.md (81 dòng) đặt 7 chú thích "This is an optional element. Feel free to remove" ngay trên từng phần không bắt buộc (Decision Drivers, Consequences, Confirmation, Pros and Cons, More Information), nên người viết biết ngay phần nào được bỏ.
+- Front matter dùng khóa nhỏ: status (liệt kê sẵn proposed/rejected/accepted/deprecated/superseded by ADR-0123), date, decision-makers, consulted, informed; nhờ đó trạng thái đọc được bằng máy mà vẫn nằm trong file Markdown.
+- template/README.md liệt kê 4 biến thể (đầy đủ, minimal, bare, bare-minimal) kèm một dòng nói khi nào dùng; adr-template-minimal.md chỉ giữ Context, Considered Options, Decision Outcome, Consequences.
+- CHANGELOG.md ghi từng đổi tên có lý do và liên kết issue (ví dụ đổi Validation thành Confirmation, Deciders thành decision-makers), cho thấy khuôn được giữ như một đặc tả có phiên bản.
+
+**Học được:**
+
+- Mỗi phần tùy chọn của mẫu tài liệu phải có chú thích 'tùy chọn' ngay trên tiêu đề để người điền được phép xóa.
+- Cho sẵn tập giá trị trạng thái (proposed, accepted, deprecated, superseded by ...) trong front matter thay vì để người viết tự đặt.
+- Phát hành nhiều độ dày của cùng một mẫu (đầy đủ, tối giản, rỗng) thay vì một mẫu cho mọi đội.
+- Tách phần Decision Outcome (chọn gì, vì sao) khỏi Pros and Cons chi tiết của từng phương án.
+
+**Cách áp dụng:** Đọc template/adr-template.md rồi template/README.md trước. Dùng bản minimal cho docs/adr/ của dự án nhỏ, bản đầy đủ cho quyết định kiến trúc lớn; giữ cách đánh dấu phần tùy chọn khi tự viết mẫu cho loại tài liệu khác (RFC, post-mortem).
+
+**Tránh/giới hạn:** Giấy phép kép MIT OR CC0-1.0 cho phép dùng tự do nhưng nên giữ ghi công tên MADR khi dùng nguyên mẫu. Chưa đọc thư mục template/i18n và công cụ trong docs/. Không phải hệ thống quản lý ADR (đánh số, mục lục) mà chỉ là khuôn nội dung.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `template/adr-template.md`, `template/adr-template-minimal.md`, `template/README.md`, `CHANGELOG.md`, `LICENSE`.
 
 ## Excalibur: STYLEGUIDE + CHANGELOG Unreleased + test visual (8/10)
 
@@ -193,6 +407,32 @@ Hồ sơ đầy đủ trong kho: [tldr-pages-tldr](../08-awesome-lists-learning/
 **Tránh/giới hạn:** Chỉ đọc, chưa chạy test. Chưa đọc thư mục src/spec nên chưa kiểm cách test ảnh hoạt động. Nội dung CHANGELOG có thể đã đổi; số issue tham chiếu theo SHA này. Logo, tài sản trong assets/ và site/ là nhãn hiệu/tài sản riêng, không sao chép.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE.md`, `STYLEGUIDE.md`, `CHANGELOG.md`, `vitest.config.ts`.
+
+## arc42: mẫu tài liệu kiến trúc 12 mục, hướng dẫn nằm trong khối bật/tắt (8/10)
+
+**Là khuôn chuẩn cho:** Khuôn tài liệu kiến trúc phần mềm 12 mục cố định, mỗi mục kèm hướng dẫn Content/Motivation/Form có thể bật hoặc tắt khi dựng.
+
+[liên kết](https://github.com/arc42/arc42-template/tree/main/EN/adoc) · `arc42/arc42-template` · license: Creative Commons Attribution-ShareAlike 4.0 International (LICENSE.txt); API báo NOASSERTION · ★ 1.350 (2026-12-18) · đọc mã tại `b0620339`
+
+**Vì sao hay:**
+
+- EN/adoc có 12 file đánh số 01 đến 12 (bối cảnh và mục tiêu, ràng buộc, phạm vi, chiến lược, khối xây dựng, runtime, triển khai, khái niệm xuyên suốt, quyết định, chất lượng, rủi ro, thuật ngữ), mỗi mục một file nên ghép/bỏ từng mục dễ.
+- Hướng dẫn nằm trong khối ifdef::arc42help[] ... endif; config.adoc bật bằng thuộc tính :arc42help:, vì vậy gỡ một dòng là ra tài liệu sạch không còn lời dặn.
+- Mỗi khối trợ giúp theo bộ ba .Content / .Motivation / .Form (ví dụ 10\_quality\_requirements.adoc đòi yêu cầu chất lượng 'cụ thể và đo được') kèm liên kết sang docs.arc42.org.
+- 09\_architecture\_decisions.adoc (37 dòng) chỉ cách dùng ADR, bảng hoặc mục riêng cho quyết định và dặn tránh lặp với mục 4, nên mẫu này nối trực tiếp với thực hành ADR.
+
+**Học được:**
+
+- Tách tài liệu lớn thành file theo mục đánh số, mỗi mục một mục đích.
+- Đặt hướng dẫn điền mẫu vào khối điều kiện để xuất bản bản sạch bằng một cờ.
+- Mỗi mục có ba câu hỏi: chứa gì, vì sao cần, viết dưới hình thức nào.
+- Dặn tránh trùng lặp giữa các mục bằng tham chiếu chéo.
+
+**Cách áp dụng:** Đọc EN/adoc/config.adoc, 01\_introduction\_and\_goals.adoc, rồi 09\_architecture\_decisions.adoc và 10\_quality\_requirements.adoc. Khi dự án M/L cần tài liệu kiến trúc, bám 12 mục này, viết lại phần hướng dẫn bằng lời riêng.
+
+**Tránh/giới hạn:** CC BY-SA 4.0 có điều khoản chia sẻ tương tự: tài liệu phái sinh công bố ra ngoài tổ chức phải dùng cùng license, và phải ghi công arc42. Không sao chép logo/tên thương hiệu arc42. Chưa đọc các bản dịch và định dạng other-formats; chỉ đọc bản EN/adoc.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `EN/adoc/config.adoc`, `EN/adoc/01_introduction_and_goals.adoc`, `EN/adoc/09_architecture_decisions.adoc`, `EN/adoc/10_quality_requirements.adoc`, `LICENSE.txt`.
 
 ## Diátaxis: bốn loại tài liệu và la bàn phân loại (7/10)
 

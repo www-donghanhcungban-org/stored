@@ -1,8 +1,148 @@
 <!-- File sinh tự động bởi scripts/build_exemplars.py; sửa data/exemplars.json rồi chạy lại. -->
 
-# Mẫu tham khảo: Học tập và giáo trình (3 mẫu)
+# Mẫu tham khảo: Học tập và giáo trình (15 mẫu)
 
 Mẫu giáo trình, bài tập thực hành có cấu trúc để agent dựng tài liệu học. Điểm theo [tiêu chí](README.md#tiêu-chí-và-điểm); sắp theo điểm giảm dần. Mỗi mẫu dẫn nguồn ghim commit; đây là tóm tắt bằng lời của kho, không phải bản sao nội dung gốc.
+
+## TheAlgorithms/Python: mỗi hàm một doctest, luật đóng góp do máy cưỡng chế (10/10)
+
+**Là khuôn chuẩn cho:** Khuôn kho thuật toán giáo dục mà mỗi file là một bài học tự kiểm: type hint đầy đủ, doctest chạy được và luật PR do CI cùng bot cưỡng chế.
+
+[liên kết](https://github.com/TheAlgorithms/Python) · `TheAlgorithms/Python` · license: MIT (LICENSE.md, Copyright TheAlgorithms and contributors) · ★ 226.864 (2026-12-18) · đọc mã tại `9059f70e`
+
+Hồ sơ đầy đủ trong kho: [python](../08-awesome-lists-learning/README.md#6c521-thuật-toán--phỏng-vấn).
+
+**Vì sao hay:**
+
+- AGENTS.md (62 dòng) nói rõ kho ưu tiên sự rõ ràng hơn tối ưu, mỗi hàm cần ít nhất một doctest, mọi tham số và giá trị trả về có type hint, và bot algorithms-keeper đóng PR không tick ô nào.
+- pyproject.toml đặt --doctest-modules trong addopts của pytest, nên doctest trong docstring chạy như test thường mà không cần thư mục test riêng.
+- searches/binary\_search.py: docstring có :param/:return và các ví dụ ca biên (danh sách rỗng, phần tử trùng lặp, lo/hi tuỳ chỉnh), kèm link tài liệu chuẩn của bisect.
+- Một workflow riêng (directory\_writer.yml) chạy scripts/build\_directory\_md.py để sinh DIRECTORY.md (1686 dòng) thay vì viết tay mục lục.
+
+**Học được:**
+
+- Viết ví dụ thành doctest trong docstring: người học đọc được và CI chạy được cùng một nội dung.
+- Mỗi file thuật toán gồm mô tả, tham số, ví dụ ca biên và link tham khảo; tên file chữ thường gạch dưới.
+- Mục lục sinh bằng script trong CI, không sửa tay.
+- Một PR một thuật toán; không đổi code và doctest trong cùng PR.
+
+**Cách áp dụng:** Đọc AGENTS.md rồi pyproject.toml (addopts của pytest, lint.select của ruff), sau đó searches/binary\_search.py làm khuôn từng file. Dùng khi dựng kho thuật toán, bài tập hay ví dụ code có nhiều người đóng góp.
+
+**Tránh/giới hạn:** Là kho giáo dục: không tối ưu hiệu năng, chất lượng từng file không đồng đều vì hàng nghìn file; không chép tên và logo tổ chức. Chưa kiểm hành vi của bot algorithms-keeper (nằm ngoài kho).
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `pyproject.toml`, `searches/binary_search.py`, `.github/workflows/directory_writer.yml`.
+
+## ossu/computer-science: giáo trình tự học dạng bảng khoá, thời lượng, tiền đề và trang khoá riêng (10/10)
+
+**Là khuôn chuẩn cho:** Khuôn lộ trình tự học dài hạn gồm các khoá miễn phí có sẵn, mỗi khoá ghi thời lượng, cường độ, tiền đề và đối chiếu với chuẩn chương trình.
+
+[liên kết](https://github.com/ossu/computer-science) · `ossu/computer-science` · license: MIT (LICENSE, Copyright 2015-2023 Open Source Society University) · ★ 213.706 (2026-12-18) · đọc mã tại `17275e47`
+
+Hồ sơ đầy đủ trong kho: [computer-science](../08-awesome-lists-learning/README.md#6c519-sách-khóa-học--lộ-trình).
+
+**Vì sao hay:**
+
+- README.md (453 dòng) trình bày bảng Courses | Duration | Effort | Prerequisites | Discussion cho từng nhóm, cùng mục Process: nên học Core CS theo thứ tự, Advanced CS là tự chọn theo chuyên đề.
+- Có mục Duration (khoảng 2 năm với 20 giờ mỗi tuần) và Cost (nhiều khoá miễn phí, có thể tốn phí chấm bài) nói thẳng chi phí.
+- coursepages/ostep/README.md đưa hai hướng Base (khoảng 80 giờ, 8 tuần) và Extended (hơn 200 giờ), liệt kê link sách, bài tập, kho nghiệm.
+- CURRICULAR\_GUIDELINES.md đối chiếu lộ trình với báo cáo CS2013 của ACM/IEEE và ghi rằng khuyến nghị vẫn được đánh giá theo CS2013 dù CS2023 đã ra.
+
+**Học được:**
+
+- Mỗi khoá trong lộ trình có thời lượng, cường độ và tiền đề rõ để người học tự lập kế hoạch.
+- Cho hai mức Base và Extended cho khoá cần độ sâu khác nhau.
+- Đối chiếu lộ trình với một chuẩn ngoài và nói rõ phiên bản chuẩn đang dùng.
+- Nói rõ chi phí và chính sách nội dung (không đăng bài giải nếu khoá cấm).
+
+**Cách áp dụng:** Đọc README.md (phần Process, Duration, bảng Core CS), coursepages/ostep/README.md và CURRICULAR\_GUIDELINES.md. Dùng khi soạn lộ trình học hay chương trình đào tạo tự học.
+
+**Tránh/giới hạn:** Repo chỉ trỏ tới khoá của bên thứ ba; mỗi khoá có license và điều khoản riêng, không chép nội dung khoá. Link ngoài có thể chết, chưa kiểm. Giấy phép MIT áp lên phần tài liệu của OSSU, không áp lên khoá được liên kết.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `README.md`, `coursepages/ostep/README.md`, `CURRICULAR_GUIDELINES.md`.
+
+## trekhleb/javascript-algorithms: bộ ba README, mã, test mỗi thuật toán và ngưỡng coverage (10/10)
+
+**Là khuôn chuẩn cho:** Khuôn thư mục một thuật toán gồm README giải thích, file cài đặt có chú thích từng bước và test, được khoá bằng ngưỡng coverage trong jest.
+
+[liên kết](https://github.com/trekhleb/javascript-algorithms) · `trekhleb/javascript-algorithms` · license: MIT (LICENSE) · ★ 196.782 (2026-12-18) · đọc mã tại `85293e3e`
+
+Hồ sơ đầy đủ trong kho: [javascript-algorithms](../08-awesome-lists-learning/README.md#6c521-thuật-toán--phỏng-vấn).
+
+**Vì sao hay:**
+
+- src/algorithms/search/binary-search có đúng ba phần: README.md (định nghĩa, độ phức tạp O(log(n)), tham khảo), binarySearch.js và \_\_test\_\_/binarySearch.test.js.
+- binarySearch.js chú thích gần như từng dòng bằng ngôn ngữ thường và dùng Comparator chung để cùng hàm chạy cho số lẫn đối tượng.
+- binarySearch.test.js kiểm mảng rỗng, một phần tử, hai đầu mảng, giá trị không có, và mảng đối tượng có comparator.
+- jest.config.js đặt coverageThreshold toàn cục: statements 100, branches 95, functions 100, lines 100; README gắn nhãn B (Beginner) hoặc A (Advanced) cho từng mục.
+
+**Học được:**
+
+- Mỗi khái niệm một thư mục tự chứa: README lý thuyết, mã, thư mục test.
+- Chú thích mã theo mạch suy nghĩ của người học, không chỉ mô tả cú pháp.
+- Đặt ngưỡng coverage cao cho kho học để ví dụ không chứa nhánh chưa kiểm.
+- Gắn nhãn độ khó cạnh mỗi mục trong mục lục.
+
+**Cách áp dụng:** Đọc src/algorithms/search/binary-search (3 file), rồi jest.config.js và README gốc phần nhãn B/A. Áp dụng cho kho ví dụ hoặc giáo trình lập trình bằng JS/TS.
+
+**Tránh/giới hạn:** README gốc có hàng chục bản dịch tự duy trì không đồng bộ; một số README thuật toán chỉ chép định nghĩa Wikipedia, đừng bắt chước phần đó. Ảnh trong assets và link video là của bên thứ ba.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/algorithms/search/binary-search/binarySearch.js`, `src/algorithms/search/binary-search/__test__/binarySearch.test.js`, `src/algorithms/search/binary-search/README.md`, `jest.config.js`, `README.md`.
+
+## Web-Dev-For-Beginners: manifest bài học điều khiển CI và thư mục your-work/solution (10/10)
+
+**Là khuôn chuẩn cho:** Khuôn giáo trình lập trình theo dự án trong đó một file manifest quyết định mỗi bài chạy kiểm tra nào, và AGENTS.md dặn agent sửa nguồn thật thay vì bản dịch sinh tự động.
+
+[liên kết](https://github.com/microsoft/Web-Dev-For-Beginners) · `microsoft/Web-Dev-For-Beginners` · license: MIT (LICENSE, Copyright Microsoft Corporation) · ★ 97.340 (2026-12-18) · đọc mã tại `7e700814`
+
+Hồ sơ đầy đủ trong kho: [web-dev-for-beginners](../08-awesome-lists-learning/README.md#6c519-sách-khóa-học--lộ-trình).
+
+**Vì sao hay:**
+
+- tests/lessons.json (44 dòng) liệt kê mỗi bài với id, path, type (content, static, extension, node-api, python...) và spec; workflow lesson-ci.yml đọc file này để chọn bước chạy.
+- tests/README.md mục Add a test for a new lesson kèm bảng type -> bước cài, lint, build, unit test, test trình duyệt; bài thuần nội dung chỉ chạy lint markdown và kiểm link.
+- AGENTS.md (33 dòng): chỉ sửa bản tiếng Anh, không sửa translations/ sinh tự động, thư mục your-work/ có thể cố ý chưa hoàn chỉnh, không commit khoá, dùng echo server cục bộ thay gọi LLM thật.
+- lesson-template/README.md cố định khung bài: video, câu hỏi trước bài, Topic, Knowledge Check, Challenge, Post-lecture quiz, Review & Self Study và assignment.md.
+
+**Học được:**
+
+- Khai báo bài học trong một manifest máy đọc được và để CI suy ra việc cần chạy từ đó.
+- Chia mỗi dự án thành starter, your-work (chưa xong) và solution để người học có đường tự làm.
+- Cho bài tập AI dùng echo server cục bộ để học và test không cần khoá, gọi thật chỉ khi chọn.
+- AGENTS.md ghi rõ phần nào sinh tự động không được sửa tay.
+
+**Cách áp dụng:** Đọc AGENTS.md, tests/lessons.json rồi tests/README.md; sao chép cấu trúc manifest cho khoá học nhiều dự án con. Dùng lesson-template làm khung bài mới.
+
+**Tránh/giới hạn:** Repo rất lớn (hàng nghìn file dịch, ảnh); không sao chép sketchnote, ảnh, logo Microsoft hay nhãn hiệu. Chưa chạy workflow nên chưa kiểm cách lesson-ci.yml dùng manifest ngoài mô tả trong README.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `tests/lessons.json`, `tests/README.md`, `lesson-template/README.md`.
+
+## AI-For-Beginners: AGENTS.md nhãn bằng chứng chạy notebook và quy tắc mô hình còn hỗ trợ (10/10)
+
+**Là khuôn chuẩn cho:** Khuôn AGENTS.md cho giáo trình có notebook: mọi kiểm tra phải gắn một trong bốn nhãn bằng chứng, và có bộ chạy notebook lưu báo cáo tái lập được.
+
+[liên kết](https://github.com/microsoft/AI-For-Beginners) · `microsoft/AI-For-Beginners` · license: MIT (LICENSE, Copyright Microsoft Corporation) · ★ 72.002 (2026-12-18) · đọc mã tại `46ee499a`
+
+Hồ sơ đầy đủ trong kho: [ai-for-beginners](../08-awesome-lists-learning/README.md#6c512-học-ai--machine-learning).
+
+**Vì sao hay:**
+
+- AGENTS.md (238 dòng) định nghĩa bốn nhãn EXECUTED-FULL, EXECUTED-SMOKE, STATIC-ONLY, NOT RUN, mỗi nhãn có định nghĩa riêng và cấm trình bày nhãn này như nhãn khác.
+- Cùng file cấm mô hình đã deprecated/legacy/preview trong mẫu và bài tập, kèm ngày xem lại cuối (2026-12-12) và luật: nguồn có ngày mới hơn thì thắng.
+- etc/notebook-tests/README.md mô tả runner chạy notebook với kernel mới, lưu bản đã chạy cùng báo cáo JSON ra ngoài thư mục nguồn, và notebook thiếu thì lỗi rõ ràng thay vì bị bỏ qua.
+- study\_guide.md có bảng chọn lộ trình theo người học (người mới, ít thời gian, đã biết ML, không GPU, chọn TF hay PyTorch).
+
+**Học được:**
+
+- Bắt agent ghi nhãn cho mọi kiểm tra: chạy đủ, chạy mẫu, chỉ đọc, hay chưa chạy.
+- Ghi ngày xem xét cuối và quy tắc nguồn mới thắng cho tài liệu có phụ thuộc dịch vụ thay đổi.
+- Lưu đầu ra notebook ở thư mục bằng chứng ngoài nguồn kèm revision và môi trường.
+- Viết study guide theo tình huống người học thay vì chỉ liệt kê bài.
+
+**Cách áp dụng:** Đọc phần Evidence và Models must be current trong AGENTS.md, rồi etc/notebook-tests/README.md. Áp dụng cho khoá học hay kho notebook cần chứng minh ví dụ còn chạy.
+
+**Tránh/giới hạn:** Quy tắc mô hình có ngày nên sẽ lỗi thời; không chép tên mô hình cụ thể. Chưa chạy run\_notebooks.py. Không dùng sketchnote hay ảnh Microsoft.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `study_guide.md`, `etc/notebook-tests/README.md`.
 
 ## Rustlings: bài tập lỗi biên dịch + lời giải có chú thích + info.toml (10/10)
 
@@ -32,6 +172,34 @@ Hồ sơ đầy đủ trong kho: [rust-lang-rustlings](../08-awesome-lists-learn
 **Tránh/giới hạn:** Một số bài chuyển thể từ tác giả khác (README 06\_move\_semantics ghi nguồn pnkfelix): giữ ghi công. Tên/logo Rust và hình cua là nhãn hiệu, không sao chép. Chưa chạy công cụ hoặc test.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `CONTRIBUTING.md`, `info.toml`, `exercises/06_move_semantics/move_semantics2.rs`, `solutions/06_move_semantics/move_semantics2.rs`, `exercises/06_move_semantics/README.md`, `tests/integration_tests.rs`.
+
+## donnemartin/system-design-primer: quy trình bốn bước và lời giải mẫu có tính toán công suất (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn dạy thiết kế hệ thống: một quy trình bốn bước cố định áp lên từng bài giải mẫu, có ước lượng số liệu bằng tay.
+
+[liên kết](https://github.com/donnemartin/system-design-primer) · `donnemartin/system-design-primer` · license: CC BY 4.0 (LICENSE.txt) · ★ 380.747 (2026-12-18) · đọc mã tại `ae9bbd7b`
+
+Hồ sơ đầy đủ trong kho: [system-design-primer](../08-awesome-lists-learning/README.md#ch-system-design-primer).
+
+**Vì sao hay:**
+
+- README.md (1839 dòng) định nghĩa Step 1 phạm vi, ràng buộc, giả định; Step 2 thiết kế mức cao; Step 3 thành phần lõi; Step 4 mở rộng, với danh sách câu hỏi cần hỏi lại.
+- solutions/system\_design/pastebin/README.md theo đúng bốn bước, tách use case trong và ngoài phạm vi, rồi mục Additional talking points.
+- Phần Calculate usage tính từ số cụ thể: mỗi paste khoảng 1.27 KB, 12.7 GB mỗi tháng, 4 lần ghi và 40 lần đọc mỗi giây, kèm bảng quy đổi (1 request mỗi giây là 2.5 triệu mỗi tháng).
+- LICENSE.txt ghi CC BY 4.0 và nói quyền của tác giả cá nhân, không thuộc công ty chủ quản.
+
+**Học được:**
+
+- Áp cùng một khung bốn bước cho mọi bài thiết kế để so sánh được.
+- Luôn ước lượng dung lượng và lưu lượng từ giả định ghi rõ.
+- Tách use case trong và ngoài phạm vi trước khi vẽ.
+- Cuối mỗi lời giải liệt kê điểm có thể bàn thêm (cache, bất đồng bộ, bảo mật).
+
+**Cách áp dụng:** Đọc README.md phần bốn bước, rồi solutions/system\_design/pastebin/README.md làm khuôn một bài giải. Dùng khi soạn tài liệu ôn thiết kế hệ thống hay ADR có ước lượng.
+
+**Tránh/giới hạn:** Giấy phép CC BY 4.0 theo LICENSE.txt (API ghi NOASSERTION): phải ghi công; không sao chép hình trong images. Một số con số và công nghệ trong lời giải đã cũ, chưa kiểm.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `README.md`, `solutions/system_design/pastebin/README.md`, `LICENSE.txt`.
 
 ## Generative AI for Beginners: cấu trúc bài học + AGENTS.md cho giáo trình (9/10)
 
@@ -90,3 +258,165 @@ Hồ sơ đầy đủ trong kho: [ml-for-beginners](../08-awesome-lists-learning
 **Tránh/giới hạn:** Không sao chép sketchnote (tác giả ngoài, ví dụ Tomomi Imura) và hình ảnh. quiz-app có LICENSE riêng (MIT, Copyright 2020 Arpan Adhikari). Dữ liệu bài có thể lệ thuộc nguồn ngoài (Kaggle) với điều kiện riêng. Số kiểm kê trong REVIEW\_REPORT.md là tuyên bố của repo → chưa tự đo. Không đọc thư mục translations theo luật của AGENTS.md; chưa chạy test.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `AGENTS.md`, `for-teachers.md`, `2-Regression/1-Tools/README.md`, `quiz-app/tests/quizzes.test.mjs`, `REVIEW_REPORT.md`.
+
+## d2l-ai/d2l-en: sách tương tác viết bằng Markdown chạy được, một nguồn nhiều framework (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn sách giáo khoa lập trình mà mỗi mục là file Markdown thực thi được, một mã nguồn nhiều framework, kèm style guide thống nhất thuật ngữ.
+
+[liên kết](https://github.com/d2l-ai/d2l-en) · `d2l-ai/d2l-en` · license: CC BY-SA 4.0 cho văn bản (LICENSE) và MIT-0 cho mã mẫu (LICENSE-SAMPLECODE; config.ini ghi CC-BY-SA-4.0 and MIT-0) · ★ 30.202 (2026-12-18) · đọc mã tại `23d7a5ae`
+
+Hồ sơ đầy đủ trong kho: [dive-into-deep-learning](../08-awesome-lists-learning/README.md#learning-prerequisites-evidence).
+
+**Vì sao hay:**
+
+- chapter\_linear-regression/linear-regression-scratch.md dùng khối %%tab mxnet, pytorch, tensorflow, jax cho cùng một đoạn và đầu file có tab.interact\_select để chọn framework.
+- STYLE\_GUIDE.md (183 dòng) quy định mỗi mục nhất quán cấu trúc (Summary, Exercises), thuật ngữ cố định (function không phải method, weight, bias, label) và cách ghi tham chiếu, hình, URL.
+- config.ini (223 dòng) khai báo notebooks = \*.md \*/\*.md, danh sách resources, các file loại trừ khỏi build, và bản quyền Licensed under CC-BY-SA-4.0 and MIT-0.
+- Mục có :label:, :numref:, ## Exercises và liên kết thảo luận; STYLE\_GUIDE.md mục Edit and Test Code in One Framework nói cách kích hoạt từng framework khi sửa.
+
+**Học được:**
+
+- Viết bài thành Markdown chạy được thành notebook, một nguồn cho nhiều framework.
+- Chốt thuật ngữ và cấu trúc mục (Summary, Exercises) trong style guide.
+- Dùng nhãn và numref để tham chiếu chéo thay vì số cố định.
+- Cho phép sửa với một framework rồi kích hoạt lại tất cả trước khi đẩy.
+
+**Cách áp dụng:** Đọc STYLE\_GUIDE.md, config.ini rồi một mục mẫu như chapter\_linear-regression/linear-regression-scratch.md. Áp dụng khi viết sách hay khoá học có mã chạy được cho nhiều thư viện.
+
+**Tránh/giới hạn:** Văn bản CC BY-SA 4.0 (ghi công, chia sẻ tương tự); mã mẫu theo LICENSE-SAMPLECODE kiểu MIT-0. Không sao chép hình trong img hay nội dung chương. Cần công cụ d2lbook, chưa chạy build. Repo lần đẩy cuối 2024-08.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `STYLE_GUIDE.md`, `config.ini`, `chapter_linear-regression/linear-regression-scratch.md`, `LICENSE`.
+
+## karpathy/nn-zero-to-hero: notebook theo bài giảng, mỗi bước đối chiếu gradient tự viết với autograd (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn dạy mạng nơ-ron bằng cách tự viết từ đầu rồi đối chiếu từng đạo hàm với kết quả của framework.
+
+[liên kết](https://github.com/karpathy/nn-zero-to-hero) · `karpathy/nn-zero-to-hero` · license: MIT (LICENSE, Copyright 2022 Andrej Karpathy) · ★ 26.577 (2026-12-18) · đọc mã tại `73c3fcc7`
+
+Hồ sơ đầy đủ trong kho: [nn-zero-to-hero](../08-awesome-lists-learning/README.md#ch-nn-zero-to-hero).
+
+**Vì sao hay:**
+
+- README.md liệt kê từng bài kèm video, thư mục notebook và repo mã đi kèm (micrograd, makemore), nói rõ kiến thức đầu vào và mỗi bài có bộ bài tập trong mô tả video.
+- makemore\_part4\_backprop.ipynb định nghĩa hàm cmp(s, dt, t) in ra exact, approximate và maxdiff so với t.grad của PyTorch, rồi dùng nó sau mỗi dòng đạo hàm tay.
+- Cùng notebook có bốn bài tập tăng dần: backprop thủ công toàn bộ, cross\_entropy gộp một bước, batchnorm gộp một bước, ráp lại thành mô hình hoàn chỉnh.
+- Series đi từ micrograd tới makemore 5 phần, mỗi phần một notebook nối tiếp phần trước.
+
+**Học được:**
+
+- Viết lại thành phần từ đầu, sau mỗi bước đối chiếu bằng hàm so sánh số (maxdiff) với bản chuẩn.
+- Chia bài giảng thành notebook nối tiếp, phần sau mở rộng cùng một mô hình.
+- Đặt bài tập cuối bài là bản gộp hiệu quả của phần vừa viết thủ công.
+- Nêu kiến thức đầu vào ngay đầu mỗi bài.
+
+**Cách áp dụng:** Đọc README.md rồi lectures/makemore/makemore\_part4\_backprop.ipynb, tìm hàm cmp và bốn Exercise. Áp dụng cho bài dạy thuật toán có đạo hàm hay đối chiếu với thư viện chuẩn.
+
+**Tránh/giới hạn:** Notebook gắn với video YouTube, thiếu video thì khó theo; bài tập không có đáp án trong repo. Chưa chạy notebook. Nội dung video không có trong kho.
+
+Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `README.md`, `lectures/makemore/makemore_part4_backprop.ipynb`, `lectures/makemore/makemore_part1_bigrams.ipynb`.
+
+## huggingface/deep-rl-class: mỗi unit có quiz giải thích từng đáp án và hands-on có ngưỡng đạt (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn khoá học theo unit: lý thuyết, quiz tự kiểm, hands-on notebook có tiêu chí đạt đo được, glossary do cộng đồng góp.
+
+[liên kết](https://github.com/huggingface/deep-rl-class) · `huggingface/deep-rl-class` · license: Apache-2.0 (LICENSE.md) · ★ 5.119 (2026-12-18) · đọc mã tại `dbc53d83`
+
+**Vì sao hay:**
+
+- units/en/\_toctree.yml (260 dòng) khai báo thứ tự mọi unit; mỗi unit gồm introduction, các mục nội dung, glossary, quiz, hands-on, summary, conclusion, additional-readings (xem unit1).
+- quiz.mdx mở bằng lý do sư phạm (tránh ảo giác thành thạo) và dùng component Question với từng lựa chọn có trường explain, đáp án đúng đánh dấu correct: true.
+- hands-on.mdx đặt tiêu chí cụ thể: đẩy mô hình lên Hub và đạt kết quả từ 200, tính bằng mean\_reward trừ độ lệch chuẩn, có bảng xếp hạng công khai.
+- glossary.mdx ghi rõ là glossary do cộng đồng tạo và mời đóng góp, mỗi thuật ngữ một định nghĩa ngắn.
+
+**Học được:**
+
+- Mỗi unit kết thúc bằng quiz mà đáp án sai cũng có lời giải thích.
+- Đặt tiêu chí hoàn thành là con số kiểm được chứ không chỉ chạy xong notebook.
+- Để glossary theo từng unit, ngắn, cho cộng đồng bổ sung.
+- Dùng file mục lục duy nhất làm nguồn thứ tự bài.
+
+**Cách áp dụng:** Đọc units/en/unit1/quiz.mdx, hands-on.mdx và \_toctree.yml. Áp dụng khi thiết kế khoá học có bài thực hành chấm tự động hoặc bảng xếp hạng.
+
+**Tránh/giới hạn:** Hands-on gắn với Hugging Face Hub, Discord và Colab của bên thứ ba; ảnh nằm ở dataset ngoài, không sao chép. Chưa chạy notebook trong notebooks/.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `units/en/_toctree.yml`, `units/en/unit1/quiz.mdx`, `units/en/unit1/hands-on.mdx`, `units/en/unit1/glossary.mdx`.
+
+## huggingface/course: một nguồn MDX sinh notebook và kiểm bản dịch thiếu mục (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn kho khoá học nhiều ngôn ngữ: kiểm bản dịch bằng script so mục lục, và sinh notebook trực tiếp từ MDX thay vì duy trì hai bản.
+
+[liên kết](https://github.com/huggingface/course) · `huggingface/course` · license: Apache-2.0 (LICENSE) · ★ 4.457 (2026-12-18) · đọc mã tại `8b893f0e`
+
+Hồ sơ đầy đủ trong kho: [hugging-face-course](../08-awesome-lists-learning/README.md#ch-hugging-face-course).
+
+**Vì sao hay:**
+
+- utils/validate\_translation.py đọc \_toctree.yml của en và của ngôn ngữ chỉ định rồi in danh sách section còn thiếu (Missing sections) hoặc báo đủ.
+- utils/generate\_notebooks.py tách khối mã trong MDX (regex cho khối python, khối out) và tách phiên bản pt/tf theo cú pháp điều kiện framework để tạo notebook; ngôn ngữ fr bị loại vì notebook làm tay.
+- Makefile chỉ có hai đích: quality chạy utils/code\_formatter.py --check\_only và style tự định dạng mã trong tài liệu; quality.yml chạy đích này trên mỗi PR.
+- quality.yml đặt permissions rỗng ở cấp workflow và chỉ cấp contents: read cho job.
+
+**Học được:**
+
+- Giữ một nguồn duy nhất (MDX) rồi sinh notebook bằng script.
+- Kiểm bản dịch bằng so sánh mục lục với bản gốc và in phần thiếu.
+- Định dạng mã trong tài liệu bằng công cụ và kiểm trong CI.
+- Workflow giáo trình cũng nên khai báo quyền tối thiểu.
+
+**Cách áp dụng:** Đọc utils/validate\_translation.py và utils/generate\_notebooks.py rồi Makefile và quality.yml. Dùng cho giáo trình có nhiều bản dịch hoặc có notebook đi kèm.
+
+**Tránh/giới hạn:** Script phụ thuộc cú pháp riêng của doc-builder (điều kiện framework); không chạy được ngoài hệ đó. Workflow quality.yml dùng Python 3.8 đã cũ. Chưa chạy các script.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `utils/validate_translation.py`, `utils/generate_notebooks.py`, `Makefile`, `.github/workflows/quality.yml`.
+
+## jlevy/the-art-of-command-line: một trang cô đọng với phạm vi rõ và quy tắc dịch có người duy trì (8/10)
+
+**Là khuôn chuẩn cho:** Khuôn tài liệu học một công cụ (dòng lệnh) cô đọng trong một trang: nêu phạm vi, ba mục tiêu và cách chia mục từ cơ bản đến hiếm dùng.
+
+[liên kết](https://github.com/jlevy/the-art-of-command-line) · `jlevy/the-art-of-command-line` · license: CC BY-SA 4.0 (mục License trong README.md; không có file LICENSE) · ★ 162.974 (2026-12-18) · đọc mã tại `6b50745d`
+
+**Vì sao hay:**
+
+- README.md (624 dòng) mở bằng mục Meta nêu ba mục tiêu breadth, specificity, brevity và nói nội dung chỉ trỏ tới cái cần tra thêm, người đọc tự tìm tiếp.
+- Các mục xếp từ Basics, Everyday use, Processing files and data, System debugging, One-liners tới Obscure but useful, rồi macOS only và Windows only tách riêng.
+- Mẹo cụ thể có phím và lệnh nguyên văn, ví dụ ctrl-r tìm lịch sử, và khuyến nghị set -euo pipefail cho script.
+- CONTRIBUTING.md ghi mỗi bản dịch cần một người duy trì và đặt tên README-xx.md theo thẻ ngôn ngữ IETF.
+
+**Học được:**
+
+- Nêu phạm vi và nguyên tắc chọn mục ngay đầu tài liệu.
+- Mỗi mẹo kèm lệnh hay phím cụ thể cho trường hợp thường gặp nhất.
+- Tách nội dung riêng hệ điều hành thành mục cuối thay vì rải khắp.
+- Chỉ nhận bản dịch khi có người nhận duy trì.
+
+**Cách áp dụng:** Đọc mục Meta, Basics và One-liners trong README.md, rồi CONTRIBUTING.md. Dùng để viết cheat sheet hay hướng dẫn nhập môn cho một công cụ.
+
+**Tránh/giới hạn:** Giấy phép CC BY-SA 4.0 (ghi trong README; repo không có file LICENSE): bản phái sinh phải ghi công và chia sẻ tương tự. Hình cowsay.png không sao chép. Mẹo có thể lỗi thời theo bản công cụ, chưa kiểm từng lệnh.
+
+Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `README.md`, `CONTRIBUTING.md`.
+
+## TheOdinProject/curriculum: hướng dẫn bố cục bài học và luật markdownlint tự viết (7/10)
+
+**Là khuôn chuẩn cho:** Khuôn viết bài học Markdown thống nhất: bố cục bài, dự án và hướng dẫn được mô tả bằng mẫu, và các luật bố cục được lint bằng máy.
+
+[liên kết](https://github.com/TheOdinProject/curriculum) · `TheOdinProject/curriculum` · license: CC BY-NC-SA 4.0 cho nội dung (license.md); package.json ghi CC BY-NC-SA 4.0; kèm điều khoản sử dụng riêng · ★ 13.362 (2026-12-18) · đọc mã tại `821dca6e`
+
+**Vì sao hay:**
+
+- LAYOUT\_STYLE\_GUIDE.md (683 dòng) định nghĩa ba bố cục: lesson, project, guide; bài gồm Introduction, Lesson overview, Assignment, Additional resources, kèm điều kiện bỏ mục rỗng.
+- Hướng dẫn đặt giới hạn cụ thể: lesson overview nên không quá 7 mục, assignment nên 3-5 mục, mỗi mục giao việc phải nói vì sao có và hướng dẫn cụ thể.
+- Thư mục markdownlint/ chứa 13 luật TOP001 đến TOP013 (ví dụ TOP004\_lessonHeadings, TOP009\_lessonOverviewItemsSentenceStructure), package.json có script lint bằng markdownlint-cli2.
+- templates/lesson-template.md kèm lesson-example.md, project-template.md, project-example.md làm điểm khởi đầu.
+
+**Học được:**
+
+- Viết hướng dẫn bố cục kèm mẫu để người đóng góp điền chỗ trống.
+- Biến luật bố cục thành luật lint tuỳ biến thay vì chỉ để trong tài liệu.
+- Đặt giới hạn số mục để bài ngắn và có trọng tâm.
+- Mỗi mục giao việc phải kèm lý do và chỉ dẫn phần cần đọc.
+
+**Cách áp dụng:** Đọc LAYOUT\_STYLE\_GUIDE.md, templates/lesson-template.md rồi thư mục markdownlint/ và script lint trong package.json. Áp dụng khi nhiều người viết bài học cho cùng một khoá.
+
+**Tránh/giới hạn:** Giấy phép CC BY-NC-SA 4.0: phi thương mại, phải ghi công và chia sẻ tương tự; điều khoản sử dụng riêng của The Odin Project. Chỉ học cách làm, không chép nội dung bài, không dùng tên và logo. Chưa chạy markdownlint.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `LAYOUT_STYLE_GUIDE.md`, `templates/lesson-template.md`, `package.json`, `license.md`.
