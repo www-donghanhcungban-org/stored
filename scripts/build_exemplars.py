@@ -84,6 +84,48 @@ TYPES = {
         "Học tập và giáo trình",
         "giáo trình, bài tập thực hành có cấu trúc để agent dựng tài liệu học",
     ),
+    "site": (
+        "Website theo ngành",
+        "website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn mở để đọc bố cục, thành phần và cách dựng",
+    ),
+}
+# Ngành của loại `site` (khóa `industry`): mỗi ngành sinh một file exemplars/site-<ngành>.md.
+INDUSTRIES = {
+    "fnb": "Ăn uống, nhà hàng, quán cà phê",
+    "health": "Y tế, phòng khám, nha khoa",
+    "edu": "Giáo dục, trường học, khoá học",
+    "english": "Trung tâm tiếng Anh, ngoại ngữ",
+    "realestate": "Bất động sản",
+    "interior": "Nội thất, kiến trúc, xây dựng",
+    "finance": "Luật, tài chính, ngân hàng, bảo hiểm",
+    "ecom": "Thương mại điện tử, bán lẻ",
+    "fashion": "Thời trang",
+    "showcase": "Trưng bày sản phẩm",
+    "company": "Giới thiệu công ty, doanh nghiệp",
+    "travel": "Du lịch, khách sạn, lưu trú",
+    "saas": "SaaS, startup, landing sản phẩm",
+    "creative": "Portfolio, agency, nhiếp ảnh, thiết kế",
+    "nonprofit": "Phi lợi nhuận, tổ chức, cộng đồng",
+    "events": "Sự kiện, hội nghị, giải trí",
+    "media": "Tin tức, blog, tạp chí, podcast",
+    "gov": "Chính phủ, dịch vụ công",
+    "religion": "Tôn giáo, đức tin",
+    "sport": "Thể thao, fitness",
+    "music": "Âm nhạc, nghệ sĩ",
+    "game": "Trò chơi, esports",
+    "agri": "Nông nghiệp, môi trường, năng lượng sạch",
+    "logistics": "Vận tải, logistics, ô tô",
+    "industry": "Sản xuất, công nghiệp, B2B",
+    "beauty": "Làm đẹp, spa, salon, mỹ phẩm",
+    "pets": "Thú cưng, thú y",
+    "wedding": "Cưới hỏi, sự kiện cá nhân",
+    "jobs": "Tuyển dụng, việc làm, CV",
+    "science": "Khoa học, nghiên cứu, dược",
+    "devdocs": "Tài liệu lập trình, dev tools, AI",
+    "crypto": "Tiền mã hoá, web3",
+    "culture": "Văn hoá, bảo tàng, thư viện",
+    "local": "Dịch vụ địa phương, doanh nghiệp nhỏ",
+    "marketplace": "Sàn giao dịch, đặt lịch, cộng đồng",
 }
 PARTS = {"fame": 3, "quality": 3, "transfer": 2, "rights": 2}
 STR_KEYS = [
@@ -127,6 +169,11 @@ def validate(data, catalog_ids):
             errs.append(f"{w}: id phải là slug chữ thường gạch ngang")
         if e.get("type") not in TYPES:
             errs.append(f"{w}: type phải thuộc {sorted(TYPES)}")
+        if e.get("type") == "site":
+            if e.get("industry") not in INDUSTRIES:
+                errs.append(f"{w}: type site cần industry thuộc {sorted(INDUSTRIES)}")
+        elif "industry" in e:
+            errs.append(f"{w}: industry chỉ dùng cho type site")
         if e.get("verification_level") not in LEVEL_VI:
             errs.append(f"{w}: verification_level phải là code-read hoặc docs-read")
         if not str(e.get("url", "")).startswith("https://"):
@@ -215,7 +262,16 @@ def render(data, catalog_pf):
     items = sorted(
         data["items"], key=lambda e: (-score(e), -e["stars"], e["name"].lower())
     )
-    by_type = {t: [e for e in items if e["type"] == t] for t in TYPES}
+    groups = []  # (khóa file, tiêu đề, mô tả, mẫu)
+    for t, (title, desc) in TYPES.items():
+        if t == "site":
+            for ind, iname in INDUSTRIES.items():
+                rows = [
+                    e for e in items if e["type"] == "site" and e["industry"] == ind
+                ]
+                groups.append((f"site-{ind}", f"Website ngành {iname}", desc, rows))
+        else:
+            groups.append((t, title, desc, [e for e in items if e["type"] == t]))
     out = {}
     pkg = {
         "meta": {
@@ -226,10 +282,9 @@ def render(data, catalog_pf):
         "items": [dict(e, score=score(e)) for e in items],
     }
     out[PKG] = json.dumps(pkg, ensure_ascii=False, indent=2) + "\n"
-    for t, rows in by_type.items():
+    for t, title, desc, rows in groups:
         if not rows:
             continue
-        title, desc = TYPES[t]
         lines = [
             HEADER + f"# Mẫu tham khảo: {title} ({len(rows)} mẫu)\n",
             f"Mẫu {desc}. Điểm theo [tiêu chí](README.md#tiêu-chí-và-điểm); sắp theo điểm giảm dần. Mỗi mẫu dẫn nguồn ghim commit; "
@@ -266,8 +321,8 @@ def render(data, catalog_pf):
             )
         out[f"exemplars/{t}.md"] = "\n".join(lines)
     rows = "\n".join(
-        f"| [{TYPES[t][0]}]({t}.md) | {len(r)} | {', '.join(cell(e['name']) for e in r[:4])} |"
-        for t, r in by_type.items()
+        f"| [{title}]({t}.md) | {len(r)} | {', '.join(cell(e['name']) for e in r[:4])} |"
+        for t, title, _desc, r in groups
         if r
     )
     out["exemplars/README.md"] = (
