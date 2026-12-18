@@ -2,19 +2,19 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2804,
-    "source_snapshot_date": "2026-12-14",
+    "source_count": 2806,
+    "source_snapshot_date": "2026-12-17",
     "kept": 1038,
     "score_distribution": {
       "9": 215,
       "8": 192,
       "7": 142,
       "6": 489,
-      "5": 794,
-      "4": 544,
+      "5": 796,
+      "4": 543,
       "3": 226,
       "2": 147,
-      "1": 55
+      "1": 56
     }
   },
   "items": [
