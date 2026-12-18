@@ -21524,6 +21524,1990 @@
         "transfer": 2,
         "rights": 2
       }
+    },
+    {
+      "id": "site-fashion-kuzma-fashion-shop-react",
+      "type": "site",
+      "industry": "fashion",
+      "name": "Fashion-eCommerce-Shop-in-React: cửa hàng thời trang React + Tailwind với banner ảnh lớn và lưới sản phẩm tối giản",
+      "repo": "Kuzma02/Fashion-eCommerce-Shop-in-React",
+      "url": "https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React",
+      "exemplar_of": "khuôn shop thời trang đơn giản: banner ảnh toàn khung có hai nút kêu gọi, lưới bộ sưu tập theo danh mục, thẻ sản phẩm một cột chữ căn giữa",
+      "why_good": [
+        "pages/Landing.tsx chỉ ghép ba khối Banner, HomeCollectionSection, CategoriesSection nên trang chủ đọc được trong một màn hình mã.",
+        "components/Banner.tsx dùng ảnh nền cùng tiêu đề trắng 'Discover the Best Fashion Collection' và hai nút (Shop Now nền trắng, See Collection viền trắng), có biến thể cỡ chữ cho max-sm và dưới 400px.",
+        "components/ProductItem.tsx: ảnh, tên, danh mục màu nâu secondaryBrown (#8A8475 khai báo trong tailwind.config.js), giá đậm, hai nút xếp dọc; mọi thẻ cùng một khung nên lưới đều.",
+        "features/cart/cartSlice.tsx (Redux Toolkit) gộp dòng trùng id bằng cách cộng quantity rồi tính lại subtotal; ShopFilterAndSort.tsx có sắp theo popularity, giá tăng/giảm; dữ liệu mẫu ở src/data/db.json."
+      ],
+      "learn": [
+        "Một token màu trung tính ấm (nâu xám) cho phụ đề danh mục làm giao diện thời trang dịu, ít màu.",
+        "Banner hai nút (chính/viền) là mẫu kêu gọi gọn cho trang bán quần áo.",
+        "Tách trang (pages/), thành phần (components/), trạng thái (features/) theo cỡ nhỏ, dễ thay dữ liệu db.json bằng API."
+      ],
+      "apply": "Đọc components/Banner.tsx, ProductItem.tsx và features/cart/cartSlice.tsx. Dùng làm điểm khởi đầu cho shop thời trang nhỏ cần giao diện sạch; thay ảnh, màu và chữ.",
+      "avoid": "Repo mang tính bài thực hành: nhiều class kích thước cố định theo px (w-[400px], leading-[72px]) nên co giãn thô; ảnh trong public/assets và tên thương hiệu mẫu cần thay, không sao chép asset gốc. Chưa đọc trang Checkout/Auth.",
+      "license": "MIT",
+      "stars": 102,
+      "stars_date": "2026-12-18",
+      "verified_ref": "b3e363dafda6864f4347ef57ab8b23133e5ac5fc",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "src/pages/Landing.tsx",
+        "src/components/Banner.tsx",
+        "src/components/ProductItem.tsx",
+        "src/components/CategoriesSection.tsx",
+        "src/features/cart/cartSlice.tsx",
+        "src/components/ShopFilterAndSort.tsx",
+        "tailwind.config.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/src/pages/Landing.tsx",
+        "https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/src/components/Banner.tsx",
+        "https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/src/components/ProductItem.tsx",
+        "https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/src/components/CategoriesSection.tsx",
+        "https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/src/features/cart/cartSlice.tsx",
+        "https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/src/components/ShopFilterAndSort.tsx",
+        "https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/tailwind.config.js"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 2,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-fashion-haru-fashion-nextjs",
+      "type": "site",
+      "industry": "fashion",
+      "name": "haru-fashion: shop thời trang Next.js + Tailwind với slideshow ba kích cỡ ảnh, thẻ sản phẩm đổi ảnh khi rê chuột và đa ngôn ngữ",
+      "repo": "satnaing/haru-fashion",
+      "url": "https://github.com/satnaing/haru-fashion",
+      "exemplar_of": "khuôn trang chủ shop thời trang: slideshow hero, lưới banner danh mục, mục bán chạy, thẻ sản phẩm có yêu thích, giỏ hàng và wishlist bằng context",
+      "why_good": [
+        "pages/index.tsx dựng trang chủ theo khối có chú thích: Header, Carousel, lưới 'New Arrivals / Women / Men' bằng OverlayContainer, 'Best Selling' lưới 2-4 cột, nút 'see more' tải thêm 10 sản phẩm qua API.",
+        "components/HeroSection/Slideshow.tsx dùng Swiper (autoplay 5 giây, loop) với mỗi slide có ba ảnh image/imageTablet/imageMobile, tiêu đề chia hai dòng titleUp/titleDown và cờ rightText để đổi bên chữ.",
+        "components/Card/Card.tsx giữ hai ảnh img1/img2 để đổi khi rê chuột và nút trái tim gắn WishlistProvider; giỏ hàng/wishlist tách context + reducer riêng (context/cart, context/wishlist).",
+        "tailwind.config.js khai báo thang xám gray100..gray500, màu nhấn đỏ/vàng/xanh, breakpoint sm 576 đến xl 1280 và phông Jost; chữ giao diện qua next-intl (messages/common/en.json, my.json)."
+      ],
+      "learn": [
+        "Chuẩn bị ảnh hero theo ba kích cỡ (desktop/tablet/mobile) thay vì co một ảnh.",
+        "Thẻ sản phẩm đổi ảnh thứ hai khi rê chuột là chi tiết đặc trưng cửa hàng thời trang.",
+        "Tách cart/wishlist thành context + reducer, chuỗi giao diện ra file messages để đa ngôn ngữ."
+      ],
+      "apply": "Đọc pages/index.tsx, components/HeroSection/Slideshow.tsx, components/Card/Card.tsx và tailwind.config.js. Dùng cấu trúc trang chủ và slideshow cho shop quần áo; thay API, ảnh và chuỗi.",
+      "avoid": "Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức, không sao chép mã, nội dung hay asset. Repo gọi backend riêng (biến NEXT_PUBLIC_PROD_BACKEND_URL) nên cần tự dựng API; Next/Tailwind bản cũ (purge, swiper/core); ảnh trong public/bg-img là tài sản của tác giả.",
+      "license": "Không có LICENSE",
+      "stars": 174,
+      "stars_date": "2026-12-18",
+      "verified_ref": "672e10cc499a938221716941de7460f2a7a4aef5",
+      "verification_level": "code-read",
+      "files_read": [
+        "pages/index.tsx",
+        "components/HeroSection/Slideshow.tsx",
+        "components/Card/Card.tsx",
+        "tailwind.config.js",
+        "messages/common/en.json"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/satnaing/haru-fashion/blob/672e10cc499a938221716941de7460f2a7a4aef5/pages/index.tsx",
+        "https://github.com/satnaing/haru-fashion/blob/672e10cc499a938221716941de7460f2a7a4aef5/components/HeroSection/Slideshow.tsx",
+        "https://github.com/satnaing/haru-fashion/blob/672e10cc499a938221716941de7460f2a7a4aef5/components/Card/Card.tsx",
+        "https://github.com/satnaing/haru-fashion/blob/672e10cc499a938221716941de7460f2a7a4aef5/tailwind.config.js",
+        "https://github.com/satnaing/haru-fashion/blob/672e10cc499a938221716941de7460f2a7a4aef5/messages/common/en.json"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-fashion-wibe-studio-gsap",
+      "type": "site",
+      "industry": "fashion",
+      "name": "wibe-studio: landing studio thời trang cuộn mượt Locomotive Scroll + GSAP ScrollTrigger, cuộn ngang ghim cho mục Shop",
+      "repo": "codebucks27/wibe-studio",
+      "url": "https://github.com/codebucks27/wibe-studio",
+      "exemplar_of": "khuôn landing thương hiệu thời trang một trang tối: loader, video bìa, marquee chữ, ảnh New Arrival trong khung, mục shop cuộn ngang",
+      "why_good": [
+        "App.jsx bọc toàn trang bằng LocomotiveScrollProvider (smooth bật cả tablet/smartphone), có Loader hiển thị 3 giây rồi mới hiện nội dung, ghép các section Home, About, Shop, NewArrival, Marquee, Footer.",
+        "components/ScrollTriggerProxy.js và useLocoScroll.js đồng bộ Locomotive Scroll với GSAP ScrollTrigger qua scrollerProxy, tắt smooth trên mobile trong hook.",
+        "sections/Shop.jsx tính pinWrapWidth rồi dùng ScrollTrigger với pin: true, scrub: 1 để cuộn dọc thành chạy ngang; NewArrival.jsx dùng lớp Overlay với box-shadow 0 0 0 5vw tạo khung cửa sổ trên ảnh.",
+        "styles/Themes.js định nghĩa theme light/dark bằng styled-components (body, text, thang cỡ chữ fontxs..fontBig, navHeight 5rem), toàn bộ section dùng props.theme."
+      ],
+      "learn": [
+        "Dùng scroll mượt + ScrollTrigger cho landing thời trang kể chuyện bằng ảnh lớn.",
+        "Một file theme chứa token cỡ chữ và màu cho cả light/dark.",
+        "Cuộn ngang ghim giúp xem nhiều mẫu mà không cần carousel."
+      ],
+      "apply": "Đọc App.jsx, components/useLocoScroll.js, sections/Shop.jsx và sections/NewArrival.jsx. Dùng ý tưởng cuộn ngang ghim và khung overlay cho lookbook/landing bộ sưu tập; cần kiểm tra hiệu năng và giảm chuyển động.",
+      "avoid": "Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức, không sao chép mã, nội dung hay asset. Là bản dựng theo video hướng dẫn; ảnh và video thuộc tác giả; Locomotive Scroll bản cũ (v4) ảnh hưởng truy cập bàn phím/tìm kiếm trong trang, chưa có tùy chọn prefers-reduced-motion.",
+      "license": "Không có LICENSE",
+      "stars": 248,
+      "stars_date": "2026-12-18",
+      "verified_ref": "1d3c35fc515c60e761f6ec1125365062562f09fd",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/App.jsx",
+        "src/components/useLocoScroll.js",
+        "src/sections/Shop.jsx",
+        "src/sections/NewArrival.jsx",
+        "src/sections/Home.jsx",
+        "src/sections/Marquee.jsx",
+        "src/styles/Themes.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/App.jsx",
+        "https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/components/useLocoScroll.js",
+        "https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/sections/Shop.jsx",
+        "https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/sections/NewArrival.jsx",
+        "https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/sections/Home.jsx",
+        "https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/sections/Marquee.jsx",
+        "https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/styles/Themes.js"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-fashion-rumusha-headless-shopify",
+      "type": "site",
+      "industry": "fashion",
+      "name": "clothing-store (Rumusha): cửa hàng quần áo Next.js headless Shopify với video hero, slider tùy biến và hiệu ứng reveal",
+      "repo": "rashidshamloo/clothing-store",
+      "url": "https://github.com/rashidshamloo/clothing-store",
+      "exemplar_of": "khuôn shop thời trang headless: dữ liệu sản phẩm/menu/trang từ Shopify Storefront GraphQL, trang chủ ghép nhiều section tải động",
+      "why_good": [
+        "README nêu thiết kế Figma/Behance rồi hiện thực, Shopify chạy headless, truy vấn GraphQL ở server component và server action có cache, thêm truy vấn riêng cho mục Best Seller.",
+        "src/app/page.tsx ghép HomeVideo, Discounts, BestSellers, Promotions, NewArrivals, AboutUs; các section dưới hero nạp bằng next/dynamic kèm component Loading, kèm metadata OpenGraph; route có sitemap.ts, robots.ts, opengraph-image.tsx.",
+        "components/sections/HomeVideo.tsx là video hero muted/loop/autoPlay (webm + mp4, preload) phủ toàn khung kèm logo góc dưới; components/product/ProductCard.tsx đổi ảnh theo biến thể màu bằng Framer Motion.",
+        "src/settings/colors.ts ánh xạ tên màu biến thể Shopify (Off White, Moca, Dark Brown, Navy...) sang mã hex để hiện chấm màu; lib/shopify/queries và fragments tách riêng truy vấn, mutation giỏ hàng."
+      ],
+      "learn": [
+        "Video hero ngắn là cách mở đầu mạnh cho thương hiệu quần áo.",
+        "Biến thể màu hiển thị bằng bảng ánh xạ tên màu sang hex, đổi ảnh theo biến thể.",
+        "Tách lib/shopify (queries, fragments, mutations, types) khỏi giao diện."
+      ],
+      "apply": "Đọc src/app/page.tsx, components/sections/HomeVideo.tsx, components/product/ProductCard.tsx, src/settings/colors.ts và lib/shopify/queries/product.ts. Dùng làm tham chiếu kiến trúc headless Shopify cho shop thời trang.",
+      "avoid": "GPL-3.0 (copyleft): dùng lại mã đòi phát hành mã dẫn xuất cùng giấy phép; không dùng cho dự án đóng. Thương hiệu Rumusha, logo, video clothing-shoot.webm và ảnh là sản phẩm của tác giả, không sao chép; cần tài khoản Shopify và biến môi trường riêng.",
+      "license": "GPL-3.0",
+      "stars": 65,
+      "stars_date": "2026-12-18",
+      "verified_ref": "d6a564245f51dc5aa981efab7a4b4070d3080823",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "README.md",
+        "src/app/page.tsx",
+        "src/components/sections/HomeVideo.tsx",
+        "src/components/product/ProductCard.tsx",
+        "src/settings/colors.ts",
+        "src/lib/shopify/queries/product.ts"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/rashidshamloo/clothing-store/blob/d6a564245f51dc5aa981efab7a4b4070d3080823/README.md",
+        "https://github.com/rashidshamloo/clothing-store/blob/d6a564245f51dc5aa981efab7a4b4070d3080823/src/app/page.tsx",
+        "https://github.com/rashidshamloo/clothing-store/blob/d6a564245f51dc5aa981efab7a4b4070d3080823/src/components/sections/HomeVideo.tsx",
+        "https://github.com/rashidshamloo/clothing-store/blob/d6a564245f51dc5aa981efab7a4b4070d3080823/src/components/product/ProductCard.tsx",
+        "https://github.com/rashidshamloo/clothing-store/blob/d6a564245f51dc5aa981efab7a4b4070d3080823/src/settings/colors.ts",
+        "https://github.com/rashidshamloo/clothing-store/blob/d6a564245f51dc5aa981efab7a4b4070d3080823/src/lib/shopify/queries/product.ts"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      }
+    },
+    {
+      "id": "site-fashion-fashe-shopify-theme",
+      "type": "site",
+      "industry": "fashion",
+      "name": "Fashe: theme Shopify Online Store 2.0 cho thời trang, một file CSS, không phụ thuộc, token thiết kế sinh từ cài đặt theme",
+      "repo": "ColorlibHQ/Fashe",
+      "url": "https://github.com/ColorlibHQ/Fashe",
+      "exemplar_of": "khuôn theme cửa hàng thời trang/phụ kiện: section hero ảnh hoặc video, bộ sưu tập nổi bật dạng lưới/carousel, thẻ sản phẩm tỉ lệ ảnh cấu hình được",
+      "why_good": [
+        "README mô tả theme dựng lại 2026 trên Online Store 2.0 theme blocks, không jQuery, không CSS framework, một stylesheet (assets/base.css) và một ES module (assets/theme.js); cây có sections/, blocks/, snippets/, templates/, locales/.",
+        "snippets/theme-styles.liquid khai báo font heading/body (font_face, font_modify bold/italic) và màu theo color_schemes từ cài đặt, còn assets/base.css chỉ dùng biến (font-size theo --text-h1.., text-wrap: balance, màu rgb(var(--color-text))).",
+        "sections/hero.liquid nhận video hoặc ảnh (image_tag với widths 750..3000, fetchpriority high), chiều cao --banner-height theo vh, độ mờ lớp phủ và vị trí nội dung left/center/right đều là setting.",
+        "sections/featured-collection.liquid hỗ trợ layout lưới hoặc carousel, số cột desktop/mobile cấu hình, và vẫn dựng khung thẻ placeholder khi chưa có sản phẩm; snippets/product-card.liquid chọn tỉ lệ ảnh square/portrait/tall từ settings.card_image_ratio."
+      ],
+      "learn": [
+        "Mọi giá trị hình ảnh (tỉ lệ, chiều cao, lớp phủ, cột) là setting để thương gia đổi mà không sửa CSS.",
+        "Thẻ trống (placeholder) giúp xem bố cục trong trình chỉnh theme khi chưa có dữ liệu.",
+        "Ảnh responsive đủ srcset/sizes, ảnh hero ưu tiên tải."
+      ],
+      "apply": "Đọc sections/hero.liquid, sections/featured-collection.liquid, snippets/product-card.liquid, snippets/theme-styles.liquid và assets/base.css. Dùng làm khung cho theme/trang shop thời trang cần cấu hình bằng setting.",
+      "avoid": "Repo KHÔNG có LICENSE (README tự ghi chưa nêu điều khoản và dặn không giả định MIT): chỉ tham khảo bố cục, không sao chép mã, nội dung hay asset; cần hỏi tác giả nếu muốn dùng lại.",
+      "license": "Không có LICENSE",
+      "stars": 50,
+      "stars_date": "2026-12-18",
+      "verified_ref": "9306b1a21648abce218f74f75e95b93ee2bbf77a",
+      "verification_level": "code-read",
+      "files_read": [
+        "README.md",
+        "sections/hero.liquid",
+        "sections/featured-collection.liquid",
+        "snippets/product-card.liquid",
+        "snippets/theme-styles.liquid",
+        "assets/base.css"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/ColorlibHQ/Fashe/blob/9306b1a21648abce218f74f75e95b93ee2bbf77a/README.md",
+        "https://github.com/ColorlibHQ/Fashe/blob/9306b1a21648abce218f74f75e95b93ee2bbf77a/sections/hero.liquid",
+        "https://github.com/ColorlibHQ/Fashe/blob/9306b1a21648abce218f74f75e95b93ee2bbf77a/sections/featured-collection.liquid",
+        "https://github.com/ColorlibHQ/Fashe/blob/9306b1a21648abce218f74f75e95b93ee2bbf77a/snippets/product-card.liquid",
+        "https://github.com/ColorlibHQ/Fashe/blob/9306b1a21648abce218f74f75e95b93ee2bbf77a/snippets/theme-styles.liquid",
+        "https://github.com/ColorlibHQ/Fashe/blob/9306b1a21648abce218f74f75e95b93ee2bbf77a/assets/base.css"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-company-react-landing-template-company",
+      "type": "site",
+      "industry": "company",
+      "name": "React-Landing-Page-Template: landing một trang cho công ty/startup, toàn bộ nội dung nằm trong một data.json",
+      "repo": "issaafalkattan/React-Landing-Page-Template",
+      "url": "https://github.com/issaafalkattan/React-Landing-Page-Template",
+      "exemplar_of": "khuôn trang giới thiệu công ty một trang: header hero, features, about, services, gallery, testimonials, team, contact, nội dung tách khỏi giao diện",
+      "why_good": [
+        "src/App.jsx nạp data/data.json một lần rồi truyền từng khóa (Header, Features, About, Services, Gallery, Testimonials, Team, Contact) xuống component cùng tên; thứ tự section là danh sách đọc thẳng.",
+        "components/header.jsx là hero có lớp overlay trên ảnh nền, tiêu đề, đoạn mô tả và nút 'Learn More' cuộn tới #features; điều hướng cuộn mượt bằng smooth-scroll (speed 1000).",
+        "data/data.json chứa chữ cho từng khối (About có hai danh sách Why/Why2, Gallery theo mục), người dùng đổi nội dung mà không đụng component.",
+        "public/css/style.css và bootstrap tĩnh; cấu trúc đơn giản, không router, phù hợp đưa lên GitHub Pages (_config.yml, gh-pages)."
+      ],
+      "learn": [
+        "Tách nội dung ra JSON giúp công ty tự sửa chữ/ảnh.",
+        "Thứ tự section chuẩn của trang giới thiệu: hero, điểm mạnh, giới thiệu, dịch vụ, thư viện, cảm nhận khách, đội ngũ, liên hệ.",
+        "Một trang, neo nội dung, cuộn mượt là đủ cho công ty nhỏ."
+      ],
+      "apply": "Đọc src/App.jsx, src/components/header.jsx, src/data/data.json. Dùng cho trang giới thiệu công ty nhỏ cần nhanh; nên thay jQuery/Bootstrap 3 cũ.",
+      "avoid": "Giao diện dựa Bootstrap 3 và jQuery 1.11 cũ, nội dung mẫu là Lorem ipsum; thay toàn bộ ảnh và logo, không sao chép asset gốc.",
+      "license": "MIT",
+      "stars": 1647,
+      "stars_date": "2026-12-18",
+      "verified_ref": "25b0a543b9d676d85218eb8decf7b20d51008dfb",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "src/App.jsx",
+        "src/components/header.jsx",
+        "src/data/data.json",
+        "public/css/style.css"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/issaafalkattan/React-Landing-Page-Template/blob/25b0a543b9d676d85218eb8decf7b20d51008dfb/src/App.jsx",
+        "https://github.com/issaafalkattan/React-Landing-Page-Template/blob/25b0a543b9d676d85218eb8decf7b20d51008dfb/src/components/header.jsx",
+        "https://github.com/issaafalkattan/React-Landing-Page-Template/blob/25b0a543b9d676d85218eb8decf7b20d51008dfb/src/data/data.json",
+        "https://github.com/issaafalkattan/React-Landing-Page-Template/blob/25b0a543b9d676d85218eb8decf7b20d51008dfb/public/css/style.css"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-company-kudos-vue-quasar-company",
+      "type": "site",
+      "industry": "company",
+      "name": "vue-quasar-company-profile-website (Kudos): hồ sơ công ty một trang Vue + Quasar với carousel hero và đổi màu chủ đạo",
+      "repo": "mayank091193/vue-quasar-company-profile-website",
+      "url": "https://github.com/mayank091193/vue-quasar-company-profile-website",
+      "exemplar_of": "khuôn hồ sơ công ty một trang: thanh tab neo (Portfolio, About Us, Services, Testimonial, Team, Pricing, News), hero carousel tự chạy, chọn màu chủ đạo",
+      "why_good": [
+        "pages/Index.vue (967 dòng) gom toàn bộ khối trang; q-header có tab neo gọi scrollToElement tới id từng mục và q-tab nhận màu từ biến theme_color.",
+        "Hero dùng q-carousel autoplay, swipeable, infinite với lớp phủ rgba(0,0,0,0.68) và hai hiệu ứng animation_1/animation_2 cho tiêu đề và nút.",
+        "Nút color_lens mở q-color để đổi theme_color trực tiếp, mọi nút/viền dùng :style theo màu đó.",
+        "Có i18n (boot/i18n.js, src/i18n/en-us), quasar.variables.sass khai báo $primary, $dark, $positive...; README ghi bản demo Netlify."
+      ],
+      "learn": [
+        "Chọn một màu thương hiệu và nối nó vào mọi điểm nhấn là cách nhanh để trang công ty đồng bộ.",
+        "Tab neo cố định đầu trang cho một trang dài.",
+        "Hero overlay tối để chữ trắng đọc được trên mọi ảnh."
+      ],
+      "apply": "Đọc src/pages/Index.vue, src/layouts/MainLayout.vue, src/css/quasar.variables.sass. Dùng làm tham chiếu bố cục hồ sơ công ty một trang trên Quasar.",
+      "avoid": "Một file Index.vue quá dài, nhiều style nội tuyến và !important nên khó bảo trì, nên tách component trước khi dùng; nội dung mẫu và ảnh trong statics/images thay mới, không sao chép asset gốc.",
+      "license": "MIT",
+      "stars": 223,
+      "stars_date": "2026-12-18",
+      "verified_ref": "2cf4fa2b4712a40102326ae82bf0425d18e304b0",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "README.md",
+        "src/pages/Index.vue",
+        "src/layouts/MainLayout.vue",
+        "src/css/quasar.variables.sass",
+        "src/i18n/en-us/index.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/mayank091193/vue-quasar-company-profile-website/blob/2cf4fa2b4712a40102326ae82bf0425d18e304b0/README.md",
+        "https://github.com/mayank091193/vue-quasar-company-profile-website/blob/2cf4fa2b4712a40102326ae82bf0425d18e304b0/src/pages/Index.vue",
+        "https://github.com/mayank091193/vue-quasar-company-profile-website/blob/2cf4fa2b4712a40102326ae82bf0425d18e304b0/src/layouts/MainLayout.vue",
+        "https://github.com/mayank091193/vue-quasar-company-profile-website/blob/2cf4fa2b4712a40102326ae82bf0425d18e304b0/src/css/quasar.variables.sass",
+        "https://github.com/mayank091193/vue-quasar-company-profile-website/blob/2cf4fa2b4712a40102326ae82bf0425d18e304b0/src/i18n/en-us/index.js"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 2,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-company-collosal-company-profile",
+      "type": "site",
+      "industry": "company",
+      "name": "Collosal: hồ sơ công ty phần mềm Next.js + Tailwind nền tối, thiết kế atomic với 15 trang",
+      "repo": "rei1406/collosal",
+      "url": "https://github.com/rei1406/collosal",
+      "exemplar_of": "khuôn website công ty dịch vụ phần mềm nhiều trang: hero có huy hiệu, ba bước Design/Develop/Ship, bảng giá, dự án, blog, FAQ, báo giá, điều khoản",
+      "why_good": [
+        "README nêu đây là website công ty giả định (phát triển, thiết kế, bảo trì ứng dụng), 15 trang theo thiết kế Figma của người khác, nội dung tĩnh; pages/ có about, blog, contact, faq, how-we-work, pricing, project, quote, service, term-of-service.",
+        "components/ chia atoms (Button, Text, Tag, NavLink...), molecules (FeatureCard, PricingCard, ProjectCard, TeamCard, TestimonialCard, FaqListItem...), organisms (NavBar, Footer, CallOut, FaqList, LogoList, StatisticList...), templates (PageTemplate, Container).",
+        "components/templates/PageTemplate gói NavBar, nền mờ, CallOut và Footer cho mọi trang và đặt title; NavBar đổi absolute sang fixed khi cuộn quá 150px, khóa cuộn body khi mở menu mobile.",
+        "tailwind.config.js khai báo màu thương hiệu (primary #6016FC, dark #0B0B22, cardDark, badge #16FCD2, error), breakpoint đến 4xl và darkMode 'media'; trang chủ dùng data-aos fade-up cho từng khối."
+      ],
+      "learn": [
+        "Atomic design cho website công ty giúp 15 trang dùng chung khối.",
+        "Trang giới thiệu quy trình làm việc, bảng giá, FAQ, form báo giá là bộ trang nên có.",
+        "Template trang bọc một lần cho điều hướng, kêu gọi hành động cuối trang và chân trang."
+      ],
+      "apply": "Đọc pages/index.tsx, components/templates/PageTemplate/index.tsx, components/organisms/NavBar/index.tsx, components/molecules/Card/FeatureCard/index.tsx và tailwind.config.js. Dùng làm tham chiếu cấu trúc site công ty nhiều trang.",
+      "avoid": "Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức, không sao chép mã, nội dung hay asset. Thiết kế UI gốc là của Muhamad Nauval Azhar (Figma Community), mã của Eko Susilo: cả hai bên đều không cấp quyền; Next.js/Tailwind bản cũ; nội dung giả định.",
+      "license": "Không có LICENSE",
+      "stars": 128,
+      "stars_date": "2026-12-18",
+      "verified_ref": "798e7a0568089b491c9045f2d999f6de6b16778c",
+      "verification_level": "code-read",
+      "files_read": [
+        "README.md",
+        "pages/index.tsx",
+        "components/templates/PageTemplate/index.tsx",
+        "components/organisms/NavBar/index.tsx",
+        "components/molecules/Card/FeatureCard/index.tsx",
+        "tailwind.config.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/rei1406/collosal/blob/798e7a0568089b491c9045f2d999f6de6b16778c/README.md",
+        "https://github.com/rei1406/collosal/blob/798e7a0568089b491c9045f2d999f6de6b16778c/pages/index.tsx",
+        "https://github.com/rei1406/collosal/blob/798e7a0568089b491c9045f2d999f6de6b16778c/components/templates/PageTemplate/index.tsx",
+        "https://github.com/rei1406/collosal/blob/798e7a0568089b491c9045f2d999f6de6b16778c/components/organisms/NavBar/index.tsx",
+        "https://github.com/rei1406/collosal/blob/798e7a0568089b491c9045f2d999f6de6b16778c/components/molecules/Card/FeatureCard/index.tsx",
+        "https://github.com/rei1406/collosal/blob/798e7a0568089b491c9045f2d999f6de6b16778c/tailwind.config.js"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-company-astro-theme-stone-business",
+      "type": "site",
+      "industry": "company",
+      "name": "astro-theme-stone: theme Astro + Tailwind cho doanh nghiệp, một tông màu stone, sáng/tối, năm trang chuẩn",
+      "repo": "m6v3l9/astro-theme-stone",
+      "url": "https://github.com/m6v3l9/astro-theme-stone",
+      "exemplar_of": "khuôn website doanh nghiệp tối giản: trang chủ (Hero, Services, Expertise, About, Testimonials, Cta), About (Mission, Values, Team), Pricing (Faq), Contact",
+      "why_good": [
+        "pages/index.astro chỉ ghép sáu component trong components/home; các trang about, pricing, contact có thư mục component riêng, thêm trang styleguide.astro và privacy.astro.",
+        "components/home/Services.astro giữ mảng services ở frontmatter rồi map ra thẻ bo góc bg-primary-500/10, có biến thể dark:.",
+        "tailwind.config.cjs đặt màu chính là dải colors.stone (primary-50..950), phông Inter và thang cỡ chữ có line-height đi kèm; darkMode 'class' bật bằng Alpine store theme.",
+        "layouts/Layout.astro nạp @fontsource/inter, ViewTransitions, đặt bg-primary-50 / dark:bg-primary-950 trên body và chống nhấp nháy bằng x-cloak."
+      ],
+      "learn": [
+        "Một dải màu trung tính duy nhất, đổi sáng/tối bằng cặp primary-50/950.",
+        "Dữ liệu mảng ở frontmatter từng component là cách đơn giản để đổi nội dung.",
+        "Có sẵn bộ trang công ty chuẩn: giới thiệu, dịch vụ, giá, liên hệ, quyền riêng tư."
+      ],
+      "apply": "Đọc src/pages/index.astro, src/components/home/Services.astro, tailwind.config.cjs và src/layouts/Layout.astro. Dùng làm khung website công ty nhỏ tĩnh, nhanh.",
+      "avoid": "Nội dung Lorem ipsum, hình ảnh ít, thay mới và không sao chép asset gốc; Tailwind v3 và ViewTransitions thử nghiệm bản cũ; chưa có tìm kiếm/blog; kiểm tra tương phản chữ primary-950/70 trên nền sáng trước khi dùng.",
+      "license": "MIT",
+      "stars": 267,
+      "stars_date": "2026-12-18",
+      "verified_ref": "0fafbf273e2e021f9227c6ba86c1b68d5b1c3935",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "README.md",
+        "src/pages/index.astro",
+        "src/components/home/Services.astro",
+        "tailwind.config.cjs",
+        "src/layouts/Layout.astro"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/m6v3l9/astro-theme-stone/blob/0fafbf273e2e021f9227c6ba86c1b68d5b1c3935/README.md",
+        "https://github.com/m6v3l9/astro-theme-stone/blob/0fafbf273e2e021f9227c6ba86c1b68d5b1c3935/src/pages/index.astro",
+        "https://github.com/m6v3l9/astro-theme-stone/blob/0fafbf273e2e021f9227c6ba86c1b68d5b1c3935/src/components/home/Services.astro",
+        "https://github.com/m6v3l9/astro-theme-stone/blob/0fafbf273e2e021f9227c6ba86c1b68d5b1c3935/tailwind.config.cjs",
+        "https://github.com/m6v3l9/astro-theme-stone/blob/0fafbf273e2e021f9227c6ba86c1b68d5b1c3935/src/layouts/Layout.astro"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-company-odyssey-astro-business",
+      "type": "site",
+      "industry": "company",
+      "name": "odyssey-theme: theme Astro cho website doanh nghiệp, token giao diện bằng biến CSS và bộ chuyển theme có sẵn",
+      "repo": "treefarmstudio/odyssey-theme",
+      "url": "https://github.com/treefarmstudio/odyssey-theme",
+      "exemplar_of": "khuôn website marketing của công ty: hero văn bản + ảnh, section thẻ, trang landing, blog có tag, trang About/Contact/Legal, cấu hình nav/footer tách file",
+      "why_good": [
+        "README nêu theme cho website marketing doanh nghiệp/startup: điểm Lighthouse tuyệt đối, blog đầy đủ có tag, nút/hình/nền/bề mặt đều theme được, có component đổi theme.",
+        "src/config/settings.js, nav.js, footer.js gom tên thương hiệu, URL, danh sách menu; pages/company có about, contact, legal; pages/landing-pages có landing-1 và landing-2.",
+        "src/styles/theme.css khai báo token --theme-primary, --theme-bg, --theme-surface-1/2, --theme-shape-radius, --theme-button-border-radius, --section-margin, --container-max-width cùng cặp phông serif/sans; mỗi [data-theme] ghi đè bộ token.",
+        "components/sections (HomeHeroSection, CtaCardSection, CustomerQuoteSection, StickyTextImageSection, ThreeColumnTextSection...) và components/core (Header, Nav, Footer, SkipLink) tách lớp nên ghép trang bằng section."
+      ],
+      "learn": [
+        "Dùng token bề mặt (surface-1/2) và bán kính chung để đổi cả phong cách chỉ bằng vài dòng CSS.",
+        "Có SkipLink, blog tag, form liên hệ đi kèm.",
+        "Tách cấu hình thương hiệu/menu khỏi component."
+      ],
+      "apply": "Đọc src/config/settings.js, src/config/nav.js, src/styles/theme.css, src/components/sections/heros/HomeHeroSection.astro. Dùng làm khung website marketing công ty; thay tên, ảnh, nội dung.",
+      "avoid": "Hero đang quảng cáo theme và có Plug (showPlug) cần tắt; ảnh trong public/assets/images là tài sản tác giả, thay mới, không sao chép; chưa đọc phần blog/MDX chi tiết.",
+      "license": "MIT",
+      "stars": 792,
+      "stars_date": "2026-12-18",
+      "verified_ref": "d191e5715a2519e25be4629b933189c421b30a1a",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "README.md",
+        "src/config/settings.js",
+        "src/config/nav.js",
+        "src/styles/theme.css",
+        "src/components/sections/heros/HomeHeroSection.astro"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/treefarmstudio/odyssey-theme/blob/d191e5715a2519e25be4629b933189c421b30a1a/README.md",
+        "https://github.com/treefarmstudio/odyssey-theme/blob/d191e5715a2519e25be4629b933189c421b30a1a/src/config/settings.js",
+        "https://github.com/treefarmstudio/odyssey-theme/blob/d191e5715a2519e25be4629b933189c421b30a1a/src/config/nav.js",
+        "https://github.com/treefarmstudio/odyssey-theme/blob/d191e5715a2519e25be4629b933189c421b30a1a/src/styles/theme.css",
+        "https://github.com/treefarmstudio/odyssey-theme/blob/d191e5715a2519e25be4629b933189c421b30a1a/src/components/sections/heros/HomeHeroSection.astro"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-company-navigator-hugo-business",
+      "type": "site",
+      "industry": "company",
+      "name": "navigator-hugo: theme Hugo cho công ty/doanh nghiệp, mỗi khối trang chủ là partial dữ liệu theo YAML, hai ngôn ngữ en/fr",
+      "repo": "themefisher/navigator-hugo",
+      "url": "https://github.com/themefisher/navigator-hugo",
+      "exemplar_of": "khuôn trang công ty nhiều khối trên Hugo: hero, về chúng tôi, tính năng, quy trình làm việc, portfolio, đội ngũ, bảng giá, cảm nhận, blog, liên hệ",
+      "why_good": [
+        "layouts/index.html chỉ gọi lần lượt các partial hero, about-sm, feature, about, workingprocess, portfolio, team, pricing, testimonial, blog, contact; thêm trang list riêng cho about, contact, portfolio, service.",
+        "exampleSite/data/en/*.yml (about, clients, feature, philosophy, portfolio, pricing, service, team, testimonial, workingprocess) chứa chữ từng khối với cờ enable; có thư mục fr song song.",
+        "exampleSite/config/_default/params.toml gom logo, menufixed, nội dung chân trang, form liên hệ (sendmail.php/Formspree) và mailchimp; i18n/en.toml, fr.toml cho chuỗi giao diện.",
+        "assets/css/style.css và assets/js/script.js xử lý giao diện; theme.toml khai báo siêu dữ liệu để dùng làm theme Hugo."
+      ],
+      "learn": [
+        "Mỗi khối có cờ enable trong dữ liệu để bật/tắt mà không sửa layout.",
+        "Tách dữ liệu theo ngôn ngữ giúp nhân bản site đa ngữ.",
+        "Một trang chủ gồm mười một khối là mẫu bố cục site công ty dịch vụ."
+      ],
+      "apply": "Đọc layouts/index.html, exampleSite/data/en/service.yml, exampleSite/config/_default/params.toml và assets/css/style.css. Dùng cho site công ty tĩnh bằng Hugo.",
+      "avoid": "Thư mục exampleSite/public chứa bản dựng sẵn làm repo nặng (hơn 400 tệp); nội dung mẫu Lorem ipsum, ảnh trong static/images thay mới, không sao chép asset gốc; form liên hệ cần PHP/dịch vụ ngoài; chưa kiểm tra a11y.",
+      "license": "MIT",
+      "stars": 164,
+      "stars_date": "2026-12-18",
+      "verified_ref": "d32ca1ea2339c02432d5f4d37995174a26d0b70d",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "layouts/index.html",
+        "exampleSite/data/en/service.yml",
+        "exampleSite/config/_default/params.toml",
+        "assets/css/style.css"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/themefisher/navigator-hugo/blob/d32ca1ea2339c02432d5f4d37995174a26d0b70d/layouts/index.html",
+        "https://github.com/themefisher/navigator-hugo/blob/d32ca1ea2339c02432d5f4d37995174a26d0b70d/exampleSite/data/en/service.yml",
+        "https://github.com/themefisher/navigator-hugo/blob/d32ca1ea2339c02432d5f4d37995174a26d0b70d/exampleSite/config/_default/params.toml",
+        "https://github.com/themefisher/navigator-hugo/blob/d32ca1ea2339c02432d5f4d37995174a26d0b70d/assets/css/style.css"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-interior-woodex-furniture-shop",
+      "type": "site",
+      "industry": "interior",
+      "name": "Woodex: trang bán đồ nội thất HTML/CSS/JS thuần với token thiết kế và bộ lọc sản phẩm bằng data-attribute",
+      "repo": "codewithsadee/woodex",
+      "url": "https://github.com/codewithsadee/woodex",
+      "exemplar_of": "khuôn trang cửa hàng nội thất một trang: header đổi trạng thái khi cuộn, sidebar ngôn ngữ/tiền tệ, hero nhiều ảnh sản phẩm, lọc danh mục không cần framework",
+      "why_good": [
+        "style-guide.md liệt kê token: bảng màu hsl (tan-crayola làm màu nhấn ấm), cặp font Roboto + Mr De Haviland (chữ viết tay cho điểm nhấn), thang cỡ chữ --fs-1..6, --section-padding, --transition-1/2 và hai đường cong --cubic-in/--cubic-out.",
+        "assets/css/style.css khai báo toàn bộ token ở :root, có lớp tiện ích .img-holder (aspect-ratio theo --width/--height) + .img-cover (object-fit) để mọi ảnh sản phẩm cùng tỉ lệ, không nhảy bố cục.",
+        "assets/js/script.js ngắn (khoảng 80 dòng): hàm addEventOnElem dùng chung, bật class active cho header và nút lên đầu trang khi scrollY > 100, bộ lọc sản phẩm chỉ đổi thuộc tính data-filter trên khung chứa để CSS lọc.",
+        "index.html có preload 5 ảnh hero, thẻ meta title/description, preconnect Google Fonts, nút header có aria-label (user, favorite list, cart, open menu)."
+      ],
+      "learn": [
+        "Gom token thiết kế vào một file style-guide.md và :root để mọi trang đồng nhất.",
+        "Dùng cặp aspect-ratio + object-fit cho khung ảnh sản phẩm để lưới không giật khi ảnh tải.",
+        "Lọc danh mục bằng data-attribute + CSS thay vì dựng lại DOM: nhẹ, dễ đọc.",
+        "Preload ảnh hero và đặt aria-label cho nút chỉ có icon."
+      ],
+      "apply": "Đọc style-guide.md, assets/css/style.css (phần :root và REUSED STYLE), assets/js/script.js. Dùng cho trang cửa hàng/showroom nội thất nhỏ hoặc trang giới thiệu bộ sưu tập đồ gỗ cần dựng nhanh không build.",
+      "avoid": "Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách làm, không sao chép mã, nội dung hay asset. Ảnh sản phẩm, tên Woodex và dòng bản quyền codewithsadee là của tác giả. Chỉ là mẫu HTML tĩnh: giỏ hàng/yêu thích chỉ là nút giao diện, không có logic mua hàng.",
+      "license": "Không có (repo không có LICENSE)",
+      "stars": 184,
+      "stars_date": "2026-12-18",
+      "verified_ref": "5e03c9c76d6669d24a3600b2767ebe67739ee77c",
+      "verification_level": "code-read",
+      "files_read": [
+        "style-guide.md",
+        "assets/css/style.css",
+        "assets/js/script.js",
+        "index.html"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/codewithsadee/woodex/blob/5e03c9c76d6669d24a3600b2767ebe67739ee77c/style-guide.md",
+        "https://github.com/codewithsadee/woodex/blob/5e03c9c76d6669d24a3600b2767ebe67739ee77c/assets/css/style.css",
+        "https://github.com/codewithsadee/woodex/blob/5e03c9c76d6669d24a3600b2767ebe67739ee77c/assets/js/script.js",
+        "https://github.com/codewithsadee/woodex/blob/5e03c9c76d6669d24a3600b2767ebe67739ee77c/index.html"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-interior-rafael-interior-landing",
+      "type": "site",
+      "industry": "interior",
+      "name": "interior-design-website: landing studio nội thất Next.js + Chakra UI, lưới dự án so le",
+      "repo": "RafaelGoulartB/interior-design-website",
+      "url": "https://github.com/RafaelGoulartB/interior-design-website",
+      "exemplar_of": "khuôn landing một trang cho studio thiết kế nội thất: thứ tự section rõ (nav, header, dream home, about, service, giám đốc sáng tạo, dự án, footer) và lưới ảnh dự án đổi cột theo breakpoint",
+      "why_good": [
+        "pages/index.tsx ghép trang chỉ bằng thứ tự component: Nav, Header, DreamHome, About, Service, CreativeDirector, OurProject, Footer; mỗi section một file trong components/.",
+        "components/our-projects.tsx dựng lưới 3 cột 6 ảnh, mỗi ảnh đổi gridColumn theo mảng breakpoint ('1 / 3' rồi '2 / 4') để tạo hàng so le trên màn hình nhỏ và về 'auto' ở màn hình lớn.",
+        "styles/theme.ts mở rộng theme Chakra: breakpoints 360/768/1024/1440px, font Mukta, màu cam nhấn 500 là #FBA442, cỡ chữ 5xl/6xl.",
+        "Có LICENSE MIT; repo nhỏ (30 file) nên đọc hết trong vài phút."
+      ],
+      "learn": [
+        "Trang landing nội thất nên là chuỗi section ngắn, mỗi section một component.",
+        "Dùng giá trị theo breakpoint trực tiếp trên thuộc tính layout để lưới ảnh co giãn không cần CSS riêng.",
+        "Tập trung một màu nhấn ấm trong theme thay vì rải mã màu."
+      ],
+      "apply": "Đọc pages/index.tsx, components/our-projects.tsx, styles/theme.ts. Dùng làm xương sống landing cho studio nội thất/kiến trúc nhỏ rồi thay lưới ảnh bằng dữ liệu dự án thật.",
+      "avoid": "Dùng @chakra-ui/core bản cũ (trước v1) nên khó nâng cấp, nên chỉ lấy cấu trúc section chứ không lấy phụ thuộc. Văn bản còn là Lorem Ipsum, ảnh /grid/*.png là tài sản của tác giả: không sao chép ảnh và nội dung, tự thay bằng dự án thật.",
+      "license": "MIT",
+      "stars": 88,
+      "stars_date": "2026-12-18",
+      "verified_ref": "e7383dbe2f3f169968c1e4e727443b55756f0e92",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "styles/theme.ts",
+        "components/our-projects.tsx",
+        "pages/index.tsx"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/RafaelGoulartB/interior-design-website/blob/e7383dbe2f3f169968c1e4e727443b55756f0e92/styles/theme.ts",
+        "https://github.com/RafaelGoulartB/interior-design-website/blob/e7383dbe2f3f169968c1e4e727443b55756f0e92/components/our-projects.tsx",
+        "https://github.com/RafaelGoulartB/interior-design-website/blob/e7383dbe2f3f169968c1e4e727443b55756f0e92/pages/index.tsx",
+        "https://github.com/RafaelGoulartB/interior-design-website/blob/e7383dbe2f3f169968c1e4e727443b55756f0e92/LICENSE"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 2,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-interior-ionandrei-plant-decor",
+      "type": "site",
+      "industry": "interior",
+      "name": "interior-design (ionandrei44): landing cây trang trí nội thất React + Tailwind + Framer Motion",
+      "repo": "ionandrei44/interior-design",
+      "url": "https://github.com/ionandrei44/interior-design",
+      "exemplar_of": "khuôn landing sản phẩm trang trí nhà (cây nội thất): nội dung tách ra data.js, một component FadeIn dùng chung cho mọi hiệu ứng xuất hiện khi cuộn",
+      "why_good": [
+        "src/data.js chứa toàn bộ chữ và dữ liệu (heroTitle, services, products có title/price/img, careList...): sửa nội dung không đụng component.",
+        "src/components/FadeIn.jsx dùng useInView({once:true}) + useAnimation của framer-motion, nhận props delay/direction/fullWidth/padding; hướng right/left/up/down quyết định x/y ban đầu, mọi section gọi cùng một hiệu ứng.",
+        "src/views/Products.jsx dựng thẻ sản phẩm bo tròn: ảnh cây nhô lên khỏi thẻ nền (absolute -top-[120px]), khối trắng chứa tên, sao, giá và nút +; thẻ vào cảnh lệch nhịp (delay (i+1)*0.2).",
+        "tailwind.config.js định nghĩa màu ngữ nghĩa (fontBlack, fontGray, overlay) và thêm breakpoint xs/md/xl/2xl."
+      ],
+      "learn": [
+        "Tách nội dung ra file dữ liệu để chủ site tự sửa.",
+        "Một wrapper animation dùng lại ở mọi section thay vì lặp cấu hình motion.",
+        "Ảnh sản phẩm nhô khỏi thẻ tạo chiều sâu mà chỉ cần CSS absolute."
+      ],
+      "apply": "Đọc src/data.js, src/components/FadeIn.jsx, src/views/Products.jsx. Dùng cho landing cửa hàng đồ trang trí, cây cảnh hoặc phụ kiện nội thất cỡ nhỏ.",
+      "avoid": "Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách làm, không sao chép mã, nội dung hay asset. Tên thương hiệu, văn bản và các icon SVG trong src/assets là của tác giả. Repo là demo nhỏ: không có giỏ hàng, không có SEO/metadata đáng kể.",
+      "license": "Không có (repo không có LICENSE)",
+      "stars": 55,
+      "stars_date": "2026-12-18",
+      "verified_ref": "bddba8a39571fcb69acaaa32f7266255a9a224b4",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/data.js",
+        "src/components/FadeIn.jsx",
+        "src/views/Products.jsx",
+        "tailwind.config.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/ionandrei44/interior-design/blob/bddba8a39571fcb69acaaa32f7266255a9a224b4/src/data.js",
+        "https://github.com/ionandrei44/interior-design/blob/bddba8a39571fcb69acaaa32f7266255a9a224b4/src/components/FadeIn.jsx",
+        "https://github.com/ionandrei44/interior-design/blob/bddba8a39571fcb69acaaa32f7266255a9a224b4/src/views/Products.jsx",
+        "https://github.com/ionandrei44/interior-design/blob/bddba8a39571fcb69acaaa32f7266255a9a224b4/tailwind.config.js"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-showcase-macbook-gsap-viewer",
+      "type": "site",
+      "industry": "showcase",
+      "name": "gsap_macbook_landing: landing sản phẩm với bộ xem 3D đổi màu/kích cỡ và section ghim khi cuộn",
+      "repo": "adrianhajdin/gsap_macbook_landing",
+      "url": "https://github.com/adrianhajdin/gsap_macbook_landing",
+      "exemplar_of": "khuôn trang giới thiệu sản phẩm điện tử kiểu 'Take a closer look': viewer 3D react-three-fiber có chọn màu/cỡ, chuyển model bằng GSAP, section ghim theo cuộn",
+      "why_good": [
+        "src/components/ProductViewer.jsx: Canvas của react-three-fiber với StudioLights, hai nhóm điều khiển (màu: hai chấm; cỡ: 14\"/16\") đọc/ghi trạng thái từ store, đổi scale theo useMediaQuery cho di động.",
+        "src/components/three/ModelSwitcher.jsx: hai model trong PresentationControls (snap), khi đổi cỡ thì dùng gsap.to trượt vị trí x ±5 và mờ dần opacity của mọi mesh qua group.traverse, hằng số ANIMATION_DURATION/OFFSET_DISTANCE đặt tên rõ.",
+        "src/store/index.js: kho zustand rất gọn (color, scale, texture, reset) là nguồn sự thật duy nhất cho tuỳ chọn sản phẩm.",
+        "src/components/Showcase.jsx: gsap.timeline với scrollTrigger {start:'top top', end:'bottom top', scrub:true, pin:true}, chỉ bật khi không phải tablet (điều kiện useMediaQuery), mask logo phóng to rồi hiện nội dung."
+      ],
+      "learn": [
+        "Gom tuỳ chọn sản phẩm (màu, cỡ) vào một store nhỏ, UI và canvas cùng đọc.",
+        "Chuyển giữa hai biến thể bằng cách đẩy ngang + mờ thay vì tải lại model.",
+        "Tắt hiệu ứng ghim trên thiết bị nhỏ để giữ cuộn mượt."
+      ],
+      "apply": "Đọc ProductViewer.jsx, ModelSwitcher.jsx, store/index.js, Showcase.jsx. Dùng cho trang giới thiệu thiết bị/đồ dùng có vài biến thể màu-cỡ cần xem 3D.",
+      "avoid": "Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách làm, không sao chép mã, nội dung hay asset. Nội dung và hình ảnh mô phỏng sản phẩm Apple (tên, văn án, video, model, logo) thuộc bên thứ ba: tự thay bằng sản phẩm và model có quyền dùng.",
+      "license": "Không có (repo không có LICENSE)",
+      "stars": 220,
+      "stars_date": "2026-12-18",
+      "verified_ref": "5312059f07a5311503927158f87c984962b40f44",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/components/ProductViewer.jsx",
+        "src/components/three/ModelSwitcher.jsx",
+        "src/store/index.js",
+        "src/components/Showcase.jsx"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/adrianhajdin/gsap_macbook_landing/blob/5312059f07a5311503927158f87c984962b40f44/src/components/ProductViewer.jsx",
+        "https://github.com/adrianhajdin/gsap_macbook_landing/blob/5312059f07a5311503927158f87c984962b40f44/src/components/three/ModelSwitcher.jsx",
+        "https://github.com/adrianhajdin/gsap_macbook_landing/blob/5312059f07a5311503927158f87c984962b40f44/src/store/index.js",
+        "https://github.com/adrianhajdin/gsap_macbook_landing/blob/5312059f07a5311503927158f87c984962b40f44/src/components/Showcase.jsx"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-showcase-apple-clone-iphone",
+      "type": "site",
+      "industry": "showcase",
+      "name": "apple-clone (sanidhyy): trang sản phẩm iPhone dùng nhiều khung 3D chung một Canvas, carousel video và GSAP",
+      "repo": "sanidhyy/apple-clone",
+      "url": "https://github.com/sanidhyy/apple-clone",
+      "exemplar_of": "khuôn trang sản phẩm một model có hai cỡ: mỗi khung 3D là một <View> drei, helper GSAP dùng lại, carousel video có thanh tiến độ",
+      "why_good": [
+        "src/components/ModelView.jsx dùng View của drei cho mỗi khung: ambientLight, PerspectiveCamera, OrbitControls tắt zoom/pan (rotateSpeed 0.4) và Suspense với Loader, nhận gsapType làm id và size để dựng hai cỡ từ cùng một component.",
+        "src/utils/animations.js: animateWithGsap(target, animationProps, scrollProps) gói scrollTrigger mặc định (toggleActions restart/reverse, start 'top 85%'), animateWithGsapTimeline xoay model và chuyển hai khung bằng cùng một timeline.",
+        "src/components/VideoCarousel.jsx quản lý trạng thái video (isEnd, startPlay, videoId, isPlaying) bằng useState, trượt #slider bằng gsap và vẽ thanh tiến độ theo anim.progress().",
+        "Có LICENSE MIT, cấu hình Tailwind, netlify.toml và workflow cập nhật README."
+      ],
+      "learn": [
+        "Dùng View để có nhiều khung 3D độc lập chạy trên một WebGL context.",
+        "Bọc GSAP + ScrollTrigger vào helper có tham số mặc định thay vì lặp ở từng section.",
+        "Tách trạng thái phát video khỏi phần hiển thị carousel."
+      ],
+      "apply": "Đọc ModelView.jsx, utils/animations.js, VideoCarousel.jsx, LICENSE. Dùng cho trang giới thiệu một sản phẩm có biến thể (hai cỡ/hai màu) và vài video minh hoạ.",
+      "avoid": "Nội dung, tên, hình, video và mô hình theo hãng Apple là tài sản bên thứ ba dù mã là MIT: không sao chép văn án/ảnh/model, thay bằng sản phẩm của mình.",
+      "license": "MIT",
+      "stars": 173,
+      "stars_date": "2026-12-18",
+      "verified_ref": "5acb5180996fd04387db71d4cbcddc0b0b9ed91f",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "src/components/ModelView.jsx",
+        "src/utils/animations.js",
+        "src/components/VideoCarousel.jsx"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/sanidhyy/apple-clone/blob/5acb5180996fd04387db71d4cbcddc0b0b9ed91f/src/components/ModelView.jsx",
+        "https://github.com/sanidhyy/apple-clone/blob/5acb5180996fd04387db71d4cbcddc0b0b9ed91f/src/utils/animations.js",
+        "https://github.com/sanidhyy/apple-clone/blob/5acb5180996fd04387db71d4cbcddc0b0b9ed91f/src/components/VideoCarousel.jsx",
+        "https://github.com/sanidhyy/apple-clone/blob/5acb5180996fd04387db71d4cbcddc0b0b9ed91f/LICENSE"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-showcase-webgi-drill-scroll",
+      "type": "site",
+      "industry": "showcase",
+      "name": "drill-webgi-tutorial: trang cuộn điều khiển camera quanh model 3D sản phẩm bằng GSAP + Lenis + WEBGi",
+      "repo": "ektogamat/drill-webgi-tutorial",
+      "url": "https://github.com/ektogamat/drill-webgi-tutorial",
+      "exemplar_of": "khuôn landing sản phẩm thuần TypeScript (không framework UI): camera 3D bay qua các section khi cuộn, có màn hình tải và chế độ tuỳ biến",
+      "why_good": [
+        "src/index.ts: Lenis cuộn mượt (dừng lúc tải, start khi tải xong), ViewerApp gắn lần lượt các plugin dựng hình (Tonemap, SSR, SSAO, Bloom, GammaCorrection), nạp ./assets/drill3.glb và lấy vật liệu theo tên.",
+        "Thanh tiến độ tải dựa trên sự kiện onProgress của importer (scaleX theo tỉ lệ), onLoad thì trượt .loader đi rồi mở overflowY và lenis.start().",
+        "Ánh xạ cuộn sang camera: gsap.timeline có các bước tween position/target với scrollTrigger {trigger, start:'top bottom', end:'top top', scrub:true}; có nhánh riêng cho mobile (mobileAndTabletCheck) đặt lại vị trí và fov.",
+        "Readme.md ghi rõ quy trình làm (chọn model, xuất ảnh bằng WEBGi editor, dựng HTML/CSS, thêm ScrollTrigger) và index.html có og/twitter meta đầy đủ cho trang sản phẩm."
+      ],
+      "learn": [
+        "Gắn camera vào cuộn bằng timeline có scrub thay vì animation tự chạy.",
+        "Khoá cuộn cho tới khi tài nguyên 3D tải xong, có thanh tiến độ.",
+        "Chuẩn bị riêng thông số camera cho thiết bị di động."
+      ],
+      "apply": "Đọc src/index.ts, Readme.md, index.html. Dùng cho landing một sản phẩm thật (dụng cụ, đồ gia dụng) cần kể chuyện theo cuộn.",
+      "avoid": "Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách làm, không sao chép mã, nội dung hay asset. Chạy được cần thư viện webgi (engine của bên khác, điều khoản riêng chưa xác minh) và file drill3.glb, tên tác giả trong tiêu đề: không dùng lại các thứ đó.",
+      "license": "Không có (repo không có LICENSE)",
+      "stars": 198,
+      "stars_date": "2026-12-18",
+      "verified_ref": "3c77f76bdfb75c5926f0f7c7d668c3b38ded5110",
+      "verification_level": "code-read",
+      "files_read": [
+        "Readme.md",
+        "src/index.ts",
+        "index.html"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/ektogamat/drill-webgi-tutorial/blob/3c77f76bdfb75c5926f0f7c7d668c3b38ded5110/Readme.md",
+        "https://github.com/ektogamat/drill-webgi-tutorial/blob/3c77f76bdfb75c5926f0f7c7d668c3b38ded5110/src/index.ts",
+        "https://github.com/ektogamat/drill-webgi-tutorial/blob/3c77f76bdfb75c5926f0f7c7d668c3b38ded5110/index.html"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-showcase-adidas-shirt-3d-scroll",
+      "type": "site",
+      "industry": "showcase",
+      "name": "awwwards-adidas: landing áo thun Next.js với một Canvas cố định, các khung View theo section và route từng mẫu",
+      "repo": "Ali-Sanati/awwwards-adidas",
+      "url": "https://github.com/Ali-Sanati/awwwards-adidas",
+      "exemplar_of": "khuôn trang sản phẩm quần áo 3D kiểu Awwwards: một Canvas fixed phủ toàn trang, mỗi section có View riêng, route động /shirts/[slug] chọn biến thể",
+      "why_good": [
+        "components/ViewCanvas.tsx: Canvas position fixed inset 0, eventSource lấy từ document.body (eventPrefix 'client') để vẫn bắt chuột trên nội dung HTML, Suspense với LoadingSkeleton, View.Port và AssetsPreload.",
+        "components/Scene.tsx: ba section (first, second nằm sau với -z-10, third ở top-[500vh]) mỗi section một View, model chọn theo shirtType (white/gray/sport), đăng ký ScrollTrigger.",
+        "lib/patchThreeLoadingManager.ts bọc onStart/onLoad/onProgress/onError của DefaultLoadingManager bằng setTimeout để tránh cập nhật state trong lúc render.",
+        "app/shirts/[slug]/page.tsx dùng useParams, notFound() khi thiếu slug và truyền shirtType xuống Scene và ScrollIndicator."
+      ],
+      "learn": [
+        "Một canvas toàn cục + View theo section tránh tạo nhiều WebGL context.",
+        "Route động theo biến thể sản phẩm, cùng bộ cảnh.",
+        "Hoãn callback của loading manager để tránh cảnh báo cập nhật khi render."
+      ],
+      "apply": "Đọc ViewCanvas.tsx, Scene.tsx, lib/patchThreeLoadingManager.ts, app/shirts/[slug]/page.tsx. Dùng cho trang trưng bày một dòng sản phẩm có nhiều mẫu và cuộn kể chuyện.",
+      "avoid": "Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách làm, không sao chép mã, nội dung hay asset. Tên, logo và hình mô phỏng thương hiệu Adidas là nhãn hiệu bên thứ ba; model áo, texture, nhạc là tài sản của tác giả/bên khác. Trang dùng nhiều section vị trí tuyệt đối theo vh, dễ vỡ ở màn hình lạ.",
+      "license": "Không có (repo không có LICENSE)",
+      "stars": 63,
+      "stars_date": "2026-12-18",
+      "verified_ref": "5723cd28590eb021e2573b06d853fc24f25df3ca",
+      "verification_level": "code-read",
+      "files_read": [
+        "components/ViewCanvas.tsx",
+        "components/Scene.tsx",
+        "lib/patchThreeLoadingManager.ts",
+        "app/shirts/[slug]/page.tsx"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/Ali-Sanati/awwwards-adidas/blob/5723cd28590eb021e2573b06d853fc24f25df3ca/components/ViewCanvas.tsx",
+        "https://github.com/Ali-Sanati/awwwards-adidas/blob/5723cd28590eb021e2573b06d853fc24f25df3ca/components/Scene.tsx",
+        "https://github.com/Ali-Sanati/awwwards-adidas/blob/5723cd28590eb021e2573b06d853fc24f25df3ca/lib/patchThreeLoadingManager.ts",
+        "https://github.com/Ali-Sanati/awwwards-adidas/blob/5723cd28590eb021e2573b06d853fc24f25df3ca/app/shirts/[slug]/page.tsx"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-showcase-fizzifresh-prismic-slices",
+      "type": "site",
+      "industry": "showcase",
+      "name": "fizzifresh: landing sản phẩm đồ uống Next.js + Prismic slice, lon 3D bay theo cuộn và dự phòng khi không có WebGL",
+      "repo": "TheNeovimmer/fizzifresh",
+      "url": "https://github.com/TheNeovimmer/fizzifresh",
+      "exemplar_of": "khuôn landing sản phẩm quản trị nội dung bằng slice (Hero, AlternatingText, BigText, Carousel, SkyDive) kết hợp cảnh 3D theo cuộn",
+      "why_good": [
+        "src/slices/* mỗi slice có index.tsx, model.json, mocks.json và (nếu có 3D) Scene.tsx: nội dung sửa trong Prismic, cảnh tách khỏi thành phần chữ.",
+        "src/components/ViewCanvas.tsx kiểm tra WebGL (webgl2/webgl/experimental-webgl) rồi mới render Canvas, Canvas fixed, pointerEvents none, dpr [1, 1.5]; không có GPU thì trang vẫn dùng được, kèm drei Loader tải động.",
+        "src/slices/Hero/Scene.tsx: nhiều lon với ref riêng, timeline mở màn (back.out) chỉ chạy khi scrollY < 20, rồi timeline cuộn scrub 1.5 xoay nhóm lon và dời từng lon.",
+        "src/components/SodaCan.tsx: useGLTF.preload, ba mesh dùng chung vật liệu kim loại tái dùng, nhãn đổi theo thuộc tính flavor từ bản đồ flavorTextures."
+      ],
+      "learn": [
+        "Chia trang thành slice có model + mock để người không code sửa nội dung.",
+        "Kiểm tra WebGL trước khi dựng 3D và cho trang chạy được khi không có.",
+        "Đổi biến thể sản phẩm bằng một thuộc tính (flavor) cắm vào texture nhãn."
+      ],
+      "apply": "Đọc ViewCanvas.tsx, Hero/Scene.tsx, SodaCan.tsx, slices/SkyDive/index.tsx, LICENSE. Dùng cho landing đồ uống/mỹ phẩm/đóng gói có nhiều vị hoặc màu.",
+      "avoid": "Mã MIT, nhưng tên Fizzi, nhãn lon (public/labels), model Soda-can.gltf và nội dung Prismic là của tác giả khác: không sao chép và đừng giữ thương hiệu. Cần Prismic (dịch vụ ngoài) để chạy đầy đủ.",
+      "license": "MIT",
+      "stars": 69,
+      "stars_date": "2026-12-18",
+      "verified_ref": "09365dd245c0e9cb17998614a3ec9d4f8458bad1",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "src/components/ViewCanvas.tsx",
+        "src/slices/Hero/Scene.tsx",
+        "src/components/SodaCan.tsx",
+        "src/slices/SkyDive/index.tsx"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/TheNeovimmer/fizzifresh/blob/09365dd245c0e9cb17998614a3ec9d4f8458bad1/src/components/ViewCanvas.tsx",
+        "https://github.com/TheNeovimmer/fizzifresh/blob/09365dd245c0e9cb17998614a3ec9d4f8458bad1/src/slices/Hero/Scene.tsx",
+        "https://github.com/TheNeovimmer/fizzifresh/blob/09365dd245c0e9cb17998614a3ec9d4f8458bad1/src/components/SodaCan.tsx",
+        "https://github.com/TheNeovimmer/fizzifresh/blob/09365dd245c0e9cb17998614a3ec9d4f8458bad1/src/slices/SkyDive/index.tsx",
+        "https://github.com/TheNeovimmer/fizzifresh/blob/09365dd245c0e9cb17998614a3ec9d4f8458bad1/LICENSE"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-showcase-clothing-3d-configurator",
+      "type": "site",
+      "industry": "showcase",
+      "name": "3D-Clothing-Configurator: tuỳ biến áo 3D (màu, logo, chữ, texture) với valtio và react-three-fiber",
+      "repo": "afilahkle/3D-Clothing-Configurator",
+      "url": "https://github.com/afilahkle/3D-Clothing-Configurator",
+      "exemplar_of": "khuôn bộ cấu hình sản phẩm 3D: trạng thái tuỳ chọn trong một store, model cập nhật tức thì, bảng tab chọn màu/logo/texture/tải file",
+      "why_good": [
+        "src/store/index.js: proxy valtio chứa toàn bộ tuỳ chọn (color, bật/tắt logo trước/sau, vị trí/tỉ lệ decal, chữ, font, cỡ chữ, màu chữ).",
+        "src/canvas/Shirt.jsx: useSnapshot, easing.dampC (maath) làm màu vật liệu chuyển mượt theo useFrame, Decal của drei cho logo/texture, tạo CanvasTexture từ chữ người dùng nhập.",
+        "src/canvas/CameraRig.jsx đặt vị trí camera theo breakpoint (<=1260 và <=600) để model không lệch trên màn nhỏ.",
+        "src/pages/Customizer.jsx: switch theo activeEditorTab dựng ColorPicker/FilePicker/LogoControls/TextControls/TextureLogoPicker, handleDecals ghi vào store."
+      ],
+      "learn": [
+        "Một store trung tâm cho mọi tuỳ chọn, UI và canvas cùng nghe.",
+        "Chuyển màu bằng damping thay vì đổi tức thì.",
+        "Cho khách tải ảnh/nhập chữ và dựng thành decal."
+      ],
+      "apply": "Đọc store/index.js, canvas/Shirt.jsx, canvas/CameraRig.jsx, pages/Customizer.jsx. Dùng cho trang tuỳ biến sản phẩm (áo, cốc, vỏ ốp) trước khi đặt hàng.",
+      "avoid": "Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách làm, không sao chép mã, nội dung hay asset. Model shirt.glb, ảnh texture và logo mẫu thuộc tác giả/nguồn khác.",
+      "license": "Không có (repo không có LICENSE)",
+      "stars": 89,
+      "stars_date": "2026-12-18",
+      "verified_ref": "bae45842ad70a07fd39e3d7149c7348ecd2a8ef4",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/store/index.js",
+        "src/canvas/Shirt.jsx",
+        "src/canvas/CameraRig.jsx",
+        "src/pages/Customizer.jsx"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/afilahkle/3D-Clothing-Configurator/blob/bae45842ad70a07fd39e3d7149c7348ecd2a8ef4/src/store/index.js",
+        "https://github.com/afilahkle/3D-Clothing-Configurator/blob/bae45842ad70a07fd39e3d7149c7348ecd2a8ef4/src/canvas/Shirt.jsx",
+        "https://github.com/afilahkle/3D-Clothing-Configurator/blob/bae45842ad70a07fd39e3d7149c7348ecd2a8ef4/src/canvas/CameraRig.jsx",
+        "https://github.com/afilahkle/3D-Clothing-Configurator/blob/bae45842ad70a07fd39e3d7149c7348ecd2a8ef4/src/pages/Customizer.jsx"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-showcase-iphone-color-scroll",
+      "type": "site",
+      "industry": "showcase",
+      "name": "3D-Landing-page-for-Apple-iPhone: landing điện thoại có chọn màu đồng bộ nền section và camera 3D theo cuộn",
+      "repo": "codebucks27/3D-Landing-page-for-Apple-iPhone",
+      "url": "https://github.com/codebucks27/3D-Landing-page-for-Apple-iPhone",
+      "exemplar_of": "khuôn landing sản phẩm theo từng section (thiết kế, màn hình, camera, pin, màu, giá) với context màu đổi vật liệu model và nền",
+      "why_good": [
+        "src/context/ColorContext.js: một context giữ currentColor {color, text, rgbColor} và changeColorContext vừa đặt màu vật liệu Body trên model glTF vừa cập nhật state.",
+        "src/sections/ColorSection.js: section ghim bằng gsap ScrollTrigger (end += offsetWidth+1000), hai nửa nền đổi rgba theo màu hiện tại (độ đục 0.8 và 0.4), tên màu xoay dọc bằng CSS, ẩn nửa phải trên di động.",
+        "src/components/Scene.js: gsap.matchMedia tách điều kiện desktop/mobile, một timeline scrub gắn camera và xoay scene qua nhiều mốc đặt tên (key1, key2, key3), điều chỉnh fov theo chiều rộng cửa sổ.",
+        "pleaseReadThis.txt dặn kiểm giấy phép tài nguyên trước khi dùng thương mại và ghi nguồn model Sketchfab CC-BY-4.0."
+      ],
+      "learn": [
+        "Một context màu để canvas và nền section luôn đồng bộ.",
+        "Dùng matchMedia cho cấu hình cuộn khác nhau giữa desktop và mobile.",
+        "Ghi nguồn và giấy phép của model 3D ngay trong repo."
+      ],
+      "apply": "Đọc ColorContext.js, ColorSection.js, components/Scene.js, pleaseReadThis.txt. Dùng cho landing thiết bị có nhiều màu và vài section kể chuyện.",
+      "avoid": "Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách làm, không sao chép mã, nội dung hay asset. Model iPhone 13 Pro Max của DatSketch theo CC-BY-4.0 (phải ghi công), tên và nội dung Apple là nhãn hiệu: không dùng lại. Còn mã isMobile viết thiếu dấu ngoặc ở media query, đừng chép nguyên.",
+      "license": "Không có (repo không có LICENSE)",
+      "stars": 111,
+      "stars_date": "2026-12-18",
+      "verified_ref": "d778d6596609b0d8967297b2e2242cd50e679c51",
+      "verification_level": "code-read",
+      "files_read": [
+        "pleaseReadThis.txt",
+        "src/sections/ColorSection.js",
+        "src/context/ColorContext.js",
+        "src/components/Scene.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/codebucks27/3D-Landing-page-for-Apple-iPhone/blob/d778d6596609b0d8967297b2e2242cd50e679c51/pleaseReadThis.txt",
+        "https://github.com/codebucks27/3D-Landing-page-for-Apple-iPhone/blob/d778d6596609b0d8967297b2e2242cd50e679c51/src/sections/ColorSection.js",
+        "https://github.com/codebucks27/3D-Landing-page-for-Apple-iPhone/blob/d778d6596609b0d8967297b2e2242cd50e679c51/src/context/ColorContext.js",
+        "https://github.com/codebucks27/3D-Landing-page-for-Apple-iPhone/blob/d778d6596609b0d8967297b2e2242cd50e679c51/src/components/Scene.js"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-fnb-grilli-fine-dining-one-page",
+      "type": "site",
+      "industry": "fnb",
+      "name": "Grilli: trang một trang cho nhà hàng, nền tối, vàng kim và chữ Forum",
+      "repo": "codewithsadee/grilli",
+      "url": "https://github.com/codewithsadee/grilli",
+      "exemplar_of": "khuôn landing nhà hàng cao cấp một trang: hero slider, dịch vụ, món đặc biệt, thực đơn, đánh giá, đặt bàn, sự kiện",
+      "why_good": [
+        "index.html chia thành các section có aria-label/aria-labelledby (hero, service, about, special-dish, menu, testi, reservation, features, event): thứ tự kể chuyện chuẩn của trang nhà hàng, kết bằng form Online Reservation (tên, điện thoại, số người, ngày giờ).",
+        "assets/css/style.css (2142 dòng) mở bằng khối :root có tên token: màu (--gold-crayola, --smoky-black-1..3, --eerie-black-*), gradient, cỡ chữ theo vai (--fontSize-display-1, headline, title, body, label) dùng calc(rem + vw) để chữ co giãn không cần nhiều media query.",
+        "style-guide.md liệt kê riêng màu, gradient, kiểu chữ (Forum cho tiêu đề, DM Sans cho thân) làm tài liệu thiết kế đi kèm mã.",
+        "assets/js/script.js 169 dòng vanilla JS: preloader gắn class khi load, header ẩn khi cuộn xuống và hiện khi cuộn lên, hero slider tự chạy 7 giây và dừng khi rê chuột vào nút, parallax theo chuột qua data-parallax-speed; hook DOM đều dùng thuộc tính data-*."
+      ],
+      "learn": [
+        "Dùng thang token (màu, cỡ chữ theo vai, line-height) khai ở :root và một style-guide ngắn làm nguồn thiết kế.",
+        "Header tự ẩn khi cuộn xuống, hiện khi cuộn lên; preloader gắn theo sự kiện load.",
+        "Chọn phần tử bằng thuộc tính data-* thay cho class kiểu dáng để tách JS khỏi CSS.",
+        "Thứ tự section cho nhà hàng: hero, dịch vụ, giới thiệu, món nổi bật, thực đơn, đánh giá, đặt bàn."
+      ],
+      "apply": "Đọc index.html, assets/css/style.css (khối :root), style-guide.md và assets/js/script.js. Dùng khuôn một trang tối kèm tông vàng cho nhà hàng, quán bar, quán cà phê cao cấp cần trang giới thiệu kèm biểu mẫu đặt bàn.",
+      "avoid": "Form đặt bàn chỉ là HTML (action rỗng), chưa có xử lý phía máy chủ nên phải tự nối API. Ảnh, tên Grilli, logo và nội dung mẫu là tài sản của tác giả, không sao chép chúng; chỉ học cấu trúc và token. Còn tệp Thumbs.db thừa trong repo; script.js không kiểm null nên bỏ phần tử HTML là lỗi.",
+      "license": "MIT",
+      "stars": 585,
+      "stars_date": "2026-12-18",
+      "verified_ref": "87881dc560cf50c908471b90db95adffe1c0a866",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "README.md",
+        "style-guide.md",
+        "index.html",
+        "assets/css/style.css",
+        "assets/js/script.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/codewithsadee/grilli/blob/87881dc560cf50c908471b90db95adffe1c0a866/index.html",
+        "https://github.com/codewithsadee/grilli/blob/87881dc560cf50c908471b90db95adffe1c0a866/assets/css/style.css",
+        "https://github.com/codewithsadee/grilli/blob/87881dc560cf50c908471b90db95adffe1c0a866/style-guide.md",
+        "https://github.com/codewithsadee/grilli/blob/87881dc560cf50c908471b90db95adffe1c0a866/assets/js/script.js"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-fnb-nextorders-food-delivery-storefront",
+      "type": "site",
+      "industry": "fnb",
+      "name": "nextorders/food: website đặt món giao hàng Nuxt, giao diện tách khỏi backend qua food-schema",
+      "repo": "nextorders/food",
+      "url": "https://github.com/nextorders/food",
+      "exemplar_of": "khuôn website tự bán đồ ăn cho nhà hàng nhỏ và chuỗi: danh mục, thẻ món, giỏ hàng cố định, giao hoặc tự đến lấy, đa ngôn ngữ, đa thành phố",
+      "why_good": [
+        "README.md nêu rõ kiến trúc: web-app (cửa hàng) tách khỏi backend của chủ quán, nối nhau bằng packages/food-schema (kiểu và schema dùng chung); apps/essence là backend ví dụ, apps/web-app-selector là màn chọn thành phố. Nêu mục tiêu PageSpeed 100, SSR đa trang, 11+ ngôn ngữ.",
+        "apps/web-app/app/layouts/default.vue dựng bố cục ba cột cố định: thanh điều hướng bên trái (màn lớn), vùng nội dung cuộn ở giữa, giỏ hàng luôn hiện ở bên phải từ xl; màn nhỏ dùng USlideover cho menu.",
+        "components/product/Card.vue và CategoryBlock.vue: thẻ món ảnh vuông có huy hiệu, giá 'từ' khi có nhiều biến thể, nút thêm hoặc bộ đếm khi đã trong giỏ, lưới 2 đến 4 cột, chỉ ảnh đầu trang tải ngay còn lại lazy.",
+        "Cart/DeliveryMethodSwitch.vue (tab giao hàng hoặc tự lấy, tự vô hiệu khi kênh không khả dụng) và modal/DeliverySchedule.vue (lịch từng ngày, tô ngày hiện tại) lấy dữ liệu từ channel store."
+      ],
+      "learn": [
+        "Tách giao diện cửa hàng khỏi dữ liệu bằng schema kiểu chung để thay backend mà không sửa UI.",
+        "Giỏ hàng cố định ở cột phải trên desktop để giảm bước chuyển trang khi đặt món.",
+        "Trạng thái kênh (giao, lấy, bảo trì, giờ làm việc) lấy từ store và điều khiển UI, thay cho đoạn cứng trong component.",
+        "Chỉ tải ngay ảnh của khối đầu, các khối sau lazy để giữ điểm tốc độ."
+      ],
+      "apply": "Đọc README.md, apps/web-app/app/layouts/default.vue, components/product/Card.vue, CategoryBlock.vue và Cart/DeliveryMethodSwitch.vue. Dùng khuôn cửa hàng đặt món cho quán ăn, tiệm bánh, quán cà phê có giao hàng và nhận tại quán.",
+      "avoid": "Repo là monorepo pnpm (Nuxt, Nuxt UI, Pinia) nên nặng với quán nhỏ; web-app cần backend tuân food-schema, chưa đọc packages/food-schema hay apps/essence. app.config.ts còn tên dự án nextorders/food: đổi thương hiệu, không sao chép tên, logo hay ảnh của họ.",
+      "license": "MIT",
+      "stars": 95,
+      "stars_date": "2026-12-18",
+      "verified_ref": "ea6da5b17a07e5a43e1fd22972a37ab2fc3c016e",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "README.md",
+        "apps/web-app/app/app.config.ts",
+        "apps/web-app/app/layouts/default.vue",
+        "apps/web-app/app/pages/index.vue",
+        "apps/web-app/app/components/product/Card.vue",
+        "apps/web-app/app/components/CategoryBlock.vue",
+        "apps/web-app/app/components/Cart/DeliveryMethodSwitch.vue",
+        "apps/web-app/app/components/modal/DeliverySchedule.vue"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/nextorders/food/blob/ea6da5b17a07e5a43e1fd22972a37ab2fc3c016e/README.md",
+        "https://github.com/nextorders/food/blob/ea6da5b17a07e5a43e1fd22972a37ab2fc3c016e/apps/web-app/app/layouts/default.vue",
+        "https://github.com/nextorders/food/blob/ea6da5b17a07e5a43e1fd22972a37ab2fc3c016e/apps/web-app/app/components/product/Card.vue",
+        "https://github.com/nextorders/food/blob/ea6da5b17a07e5a43e1fd22972a37ab2fc3c016e/apps/web-app/app/components/CategoryBlock.vue",
+        "https://github.com/nextorders/food/blob/ea6da5b17a07e5a43e1fd22972a37ab2fc3c016e/apps/web-app/app/components/Cart/DeliveryMethodSwitch.vue",
+        "https://github.com/nextorders/food/blob/ea6da5b17a07e5a43e1fd22972a37ab2fc3c016e/apps/web-app/app/components/modal/DeliverySchedule.vue"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-fnb-grecko-bootstrap-restaurant-pwa",
+      "type": "site",
+      "industry": "fnb",
+      "name": "Grecko: mẫu nhà hàng Bootstrap nhiều trang, lazyload ảnh, service worker và quy trình build tối ưu",
+      "repo": "PictureElement/grecko",
+      "url": "https://github.com/PictureElement/grecko",
+      "exemplar_of": "khuôn website nhà hàng nhiều trang tĩnh: trang chủ, thực đơn món, tráng miệng, đồ uống, album, thư viện ảnh, đặt bàn, liên hệ",
+      "why_good": [
+        "src/ có sẵn bộ trang: index, about, album, contact, food, desserts, drinks, reservations và năm trang gallery-*; menu điều hướng gom Food, Desserts, Drinks vào một dropdown.",
+        "README liệt kê mục tiêu hiệu năng: lazysizes cho ảnh và iframe, srcset sinh theo breakpoint từ Cloudinary, điểm cao trên PageSpeed và Lighthouse, HTML ngữ nghĩa hợp lệ.",
+        "script.sh chạy chuỗi grunt purifycss, cssmin, uglify, critical, htmlmin rồi dùng perl thay ba thẻ link CSS bằng một purestyles.css, xuất sang docs/ để phát hành trên GitHub Pages.",
+        "src/service-worker.js cache toàn bộ trang, JS, CSS và logo (khai danh sách filesToCache); src/js/*-animations.js dùng IntersectionObserver kèm Animate.css để hiện từng khối khi cuộn, mỗi trang một tệp."
+      ],
+      "learn": [
+        "Chia thực đơn thành nhiều trang theo nhóm (đồ ăn, tráng miệng, đồ uống) thay vì một trang dài.",
+        "Quy trình build tĩnh: purge CSS, gộp, minify, inline CSS tới hạn, minify HTML.",
+        "Service worker precache để trang mở được khi mạng yếu; ảnh responsive với srcset và lazyload.",
+        "Hiệu ứng hiện khi cuộn bằng IntersectionObserver, ngừng quan sát sau lần đầu."
+      ],
+      "apply": "Đọc README.md, script.sh, src/service-worker.js, src/pages/reservations.html và src/js/homepage-animations.js. Dùng cho quán ăn cần site tĩnh nhiều trang, nhanh, chạy được offline.",
+      "avoid": "Bootstrap 4 và jQuery đã cũ; homepage-animations.js lặp thủ công theo id nên khó mở rộng (nên viết lại thành một vòng lặp theo data-attribute). Đường dẫn trong service worker đang cố định /website-template-3/, phải đổi khi phát hành. Ảnh và thương hiệu Grecko không thuộc phần dùng lại, không sao chép.",
+      "license": "MIT",
+      "stars": 96,
+      "stars_date": "2026-12-18",
+      "verified_ref": "10aa07687ea501644e24ceab6d6b6ef501611886",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "README.md",
+        "script.sh",
+        "src/index.html",
+        "src/css/main.css",
+        "src/js/site.js",
+        "src/js/homepage-animations.js",
+        "src/service-worker.js",
+        "src/pages/reservations.html"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/PictureElement/grecko/blob/10aa07687ea501644e24ceab6d6b6ef501611886/README.md",
+        "https://github.com/PictureElement/grecko/blob/10aa07687ea501644e24ceab6d6b6ef501611886/script.sh",
+        "https://github.com/PictureElement/grecko/blob/10aa07687ea501644e24ceab6d6b6ef501611886/src/service-worker.js",
+        "https://github.com/PictureElement/grecko/blob/10aa07687ea501644e24ceab6d6b6ef501611886/src/pages/reservations.html",
+        "https://github.com/PictureElement/grecko/blob/10aa07687ea501644e24ceab6d6b6ef501611886/src/js/homepage-animations.js",
+        "https://github.com/PictureElement/grecko/blob/10aa07687ea501644e24ceab6d6b6ef501611886/src/index.html"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-fnb-restaurant-hugo-data-driven-sections",
+      "type": "site",
+      "industry": "fnb",
+      "name": "restaurant-hugo (Gethugothemes): theme Hugo cho nhà hàng, mỗi section bật tắt bằng dữ liệu YAML",
+      "repo": "themefisher/restaurant-hugo",
+      "url": "https://github.com/themefisher/restaurant-hugo",
+      "exemplar_of": "khuôn site nhà hàng tĩnh bằng Hugo: trang chủ ghép từ các partial hero, gallery, về chúng tôi, blog, thực đơn, đăng ký nhận tin, liên hệ",
+      "why_good": [
+        "layouts/index.html chỉ gọi lần lượt các partial (hero-area, header, gallery, about, blog, food-menu, subscription, contact): thứ tự trang nằm ở một tệp.",
+        "Mỗi partial (vd food-menu.html) bọc trong điều kiện site.Data.homepage.<khối>.enable và đọc tiêu đề, mô tả, danh sách món từ exampleSite/data/homepage.yml: chủ quán sửa YAML để bật tắt hoặc đổi nội dung mà không đụng HTML.",
+        "Thực đơn là mảng pricing_item gồm title, price, description, render thành danh sách có đường kẻ chấm giữa tên và giá; hiệu ứng wow.js fadeInUp có độ trễ khai ngay trên thẻ.",
+        "theme.toml khai tên, giấy phép MIT, phiên bản Hugo tối thiểu và có exampleSite kèm cấu hình đa ngôn ngữ, bài viết mẫu."
+      ],
+      "learn": [
+        "Dùng một tệp data làm nguồn nội dung trang chủ, mỗi khối có cờ enable.",
+        "Đóng gói theme kèm exampleSite chạy được ngay để người dùng thấy cấu hình mẫu.",
+        "Thực đơn dạng danh sách tên, giá, mô tả nhẹ, dễ thay bằng dữ liệu thật."
+      ],
+      "apply": "Đọc layouts/index.html, layouts/partials/food-menu.html, exampleSite/data/homepage.yml và theme.toml. Dùng để dựng site giới thiệu quán cho chủ quán tự sửa nội dung bằng YAML hoặc Markdown.",
+      "avoid": "Giao diện dùng Bootstrap 3/4, jQuery, wow.js và slick cũ; nội dung mẫu là lorem ipsum. Thương hiệu Gethugothemes trong theme.toml và ảnh mẫu không phải của bạn, không sao chép.",
+      "license": "MIT",
+      "stars": 99,
+      "stars_date": "2026-12-18",
+      "verified_ref": "14c7742ab5607804481f090905c9ddffd3977d74",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "theme.toml",
+        "layouts/index.html",
+        "layouts/partials/food-menu.html",
+        "layouts/partials/hero-area.html",
+        "exampleSite/data/homepage.yml"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/themefisher/restaurant-hugo/blob/14c7742ab5607804481f090905c9ddffd3977d74/layouts/index.html",
+        "https://github.com/themefisher/restaurant-hugo/blob/14c7742ab5607804481f090905c9ddffd3977d74/layouts/partials/food-menu.html",
+        "https://github.com/themefisher/restaurant-hugo/blob/14c7742ab5607804481f090905c9ddffd3977d74/layouts/partials/hero-area.html",
+        "https://github.com/themefisher/restaurant-hugo/blob/14c7742ab5607804481f090905c9ddffd3977d74/exampleSite/data/homepage.yml",
+        "https://github.com/themefisher/restaurant-hugo/blob/14c7742ab5607804481f090905c9ddffd3977d74/theme.toml"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-fnb-zinger-nextjs-food-ordering",
+      "type": "site",
+      "industry": "fnb",
+      "name": "Zinger: website nhà hàng Next.js kèm đặt món, thanh toán Stripe và trang quản trị",
+      "repo": "Pinqua/Zinger",
+      "url": "https://github.com/Pinqua/Zinger",
+      "exemplar_of": "khuôn website nhà hàng có đặt món trực tuyến: banner, giới thiệu, thư viện món, cách hoạt động, thực đơn lọc theo danh mục, đánh giá, giỏ hàng, đơn hàng, admin",
+      "why_good": [
+        "src/pages/index.js ghép Banner, Info, About, FoodGallery, HowItWork, Menu, Testimonials; getStaticProps lấy dishes và categories từ MongoDB với revalidate: 1 để trang tĩnh vẫn cập nhật thực đơn.",
+        "components/Menu/Menu.js có thanh lọc danh mục cuộn ngang (nhấn lại để bỏ lọc) và lưới món 1 đến 4 cột theo breakpoint tuỳ chỉnh xxs đến 2xl.",
+        "src/slices/cartSlice.js (Redux Toolkit) cộng dồn qty cho cùng món, hydrate từ bộ nhớ, bật toast khi thêm; pages/api/create-checkout-session.js tạo phiên Stripe Checkout, lưu giỏ tạm vào collection temp có TTL.",
+        "Có thêm vùng pages/admin (món, danh mục, đơn, người dùng), api/webhook.js nhận Stripe, next-auth và PWA (sw.js, site.webmanifest); tailwind.config.js khai màu primary light/dark."
+      ],
+      "learn": [
+        "Trang chủ tĩnh kèm ISR để thực đơn do chủ quán sửa hiện nhanh mà không build lại.",
+        "Bộ lọc danh mục là một thanh cuộn ngang, hợp với màn hình điện thoại.",
+        "Tách luồng khách (menu, giỏ, đơn) và luồng quản trị (món, danh mục, trạng thái đơn) trong cùng ứng dụng."
+      ],
+      "apply": "Đọc src/pages/index.js, components/Menu/Menu.js, slices/cartSlice.js và api/create-checkout-session.js. Dùng làm khuôn cho quán ăn nhỏ muốn đặt món và thanh toán thẻ ngay trên website.",
+      "avoid": "create-checkout-session.js nhận giá (item.price) từ client rồi đưa thẳng vào Stripe: phải tra giá phía máy chủ theo id món trước khi dùng. Tiền tệ cố định INR, mã shipping_rates và quốc gia giao hàng viết cứng. Pages Router, Tailwind 2 (purge/jit) và next-auth cũ cần nâng cấp. Logo và tên Zinger là của tác giả, không sao chép.",
+      "license": "MIT",
+      "stars": 65,
+      "stars_date": "2026-12-18",
+      "verified_ref": "5593b46371c5e41565a7351886cb0e280b891669",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "README.md",
+        "src/pages/index.js",
+        "src/components/Menu/Menu.js",
+        "src/slices/cartSlice.js",
+        "src/pages/api/create-checkout-session.js",
+        "tailwind.config.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/Pinqua/Zinger/blob/5593b46371c5e41565a7351886cb0e280b891669/src/pages/index.js",
+        "https://github.com/Pinqua/Zinger/blob/5593b46371c5e41565a7351886cb0e280b891669/src/components/Menu/Menu.js",
+        "https://github.com/Pinqua/Zinger/blob/5593b46371c5e41565a7351886cb0e280b891669/src/slices/cartSlice.js",
+        "https://github.com/Pinqua/Zinger/blob/5593b46371c5e41565a7351886cb0e280b891669/src/pages/api/create-checkout-session.js",
+        "https://github.com/Pinqua/Zinger/blob/5593b46371c5e41565a7351886cb0e280b891669/tailwind.config.js"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-fnb-pizza-man-react-ordering",
+      "type": "site",
+      "industry": "fnb",
+      "name": "Pizza Man: website đặt pizza React gồm menu, giỏ, thanh toán, đơn hàng, FAQ và trang pháp lý",
+      "repo": "ruppysuppy/Pizza-Man",
+      "url": "https://github.com/ruppysuppy/Pizza-Man",
+      "exemplar_of": "bộ trang đầy đủ của một tiệm đặt món trực tuyến: trang chủ, menu theo danh mục, giỏ, checkout, đơn, đăng nhập, FAQ, điều khoản, chính sách riêng tư",
+      "why_good": [
+        "src/App.js khai 14 route, mỗi trang nạp bằng React.lazy trong Suspense có Loader: tách bundle theo trang và có sẵn trang 404.",
+        "Menu/Category/Item.js với item.module.css là thẻ món: ảnh nền cover phóng to 1.2 lần khi rê chuột, tên, mô tả, giá và bộ tăng giảm số lượng lấy từ Redux (cart, itemMap).",
+        "Pages/FAQ dùng component Accordian và danh sách faqList.js tách riêng; có đủ trang Privacy, Terms, Disclaimer, thứ mà website bán đồ ăn thường thiếu.",
+        "Pages/Home/Home.js: hero phủ lớp gradient đen 0.7 trên ảnh nền, logo, tiêu đề, nút Order Now trỏ thẳng /menu."
+      ],
+      "learn": [
+        "Một tiệm đặt món cần các trang phụ ngoài menu: đơn hàng, FAQ, điều khoản, quyền riêng tư.",
+        "CSS Modules cho từng component, UI chung (Button, Input, Accordian, Loader) gom riêng.",
+        "Chia route lazy để trang chủ nhẹ."
+      ],
+      "apply": "Đọc src/App.js, src/components/Pages/Menu/Category/Item.js/Item.js, Pages/FAQ/FAQ.js và Pages/Home/Home.js. Dùng làm danh sách trang và luồng cho tiệm đồ ăn đặt trước.",
+      "avoid": "Mã cũ: React Router v5 (Switch), Redux connect, CRA, Bootstrap; đường dẫn thư mục Item.js/ đặt tên gây nhầm. Giá hiển thị đồng rupee cứng; luồng thanh toán và Firebase cần xem lại bảo mật trước khi dùng thật. Logo Pizza Man của tác giả, không sao chép.",
+      "license": "MIT",
+      "stars": 159,
+      "stars_date": "2026-12-18",
+      "verified_ref": "fbba955958c5c3eaa144fee50266b3a8c0e0f913",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "README.md",
+        "src/App.js",
+        "src/components/Pages/Menu/Category/Item.js/Item.js",
+        "src/components/Pages/Menu/Category/Item.js/item.module.css",
+        "src/components/Pages/FAQ/FAQ.js",
+        "src/components/Pages/Home/Home.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/ruppysuppy/Pizza-Man/blob/fbba955958c5c3eaa144fee50266b3a8c0e0f913/src/App.js",
+        "https://github.com/ruppysuppy/Pizza-Man/blob/fbba955958c5c3eaa144fee50266b3a8c0e0f913/src/components/Pages/Menu/Category/Item.js/Item.js",
+        "https://github.com/ruppysuppy/Pizza-Man/blob/fbba955958c5c3eaa144fee50266b3a8c0e0f913/src/components/Pages/Menu/Category/Item.js/item.module.css",
+        "https://github.com/ruppysuppy/Pizza-Man/blob/fbba955958c5c3eaa144fee50266b3a8c0e0f913/src/components/Pages/FAQ/FAQ.js",
+        "https://github.com/ruppysuppy/Pizza-Man/blob/fbba955958c5c3eaa144fee50266b3a8c0e0f913/src/components/Pages/Home/Home.js"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-fnb-cosmic-restaurant-nextjs-cms",
+      "type": "site",
+      "industry": "fnb",
+      "name": "nextjs-restaurant-website-cms: landing nhà hàng Next.js lấy nội dung từ headless CMS",
+      "repo": "cosmicjs/nextjs-restaurant-website-cms",
+      "url": "https://github.com/cosmicjs/nextjs-restaurant-website-cms",
+      "exemplar_of": "khuôn landing nhà hàng sang trọng (nền đen, vàng) có nội dung điều khiển bằng CMS: header, về chúng tôi, thực đơn đồ ăn và đồ uống, lịch sử, thư viện, video, liên hệ",
+      "why_good": [
+        "src/pages/index.js ghép Layout, Home, AboutUs, Menu, Introduction, Gallery, VideoIntro, Contact; getStaticProps lấy dữ liệu từ Cosmic và chọn từng khối bằng chooseByType(data, 'header' | 'about' | 'food' ...).",
+        "src/lib/api.js dùng COSMIC_BUCKET_SLUG và COSMIC_READ_KEY từ biến môi trường, có chế độ preview (status: 'all'), kèm api/revalidate.js để làm mới trang theo yêu cầu.",
+        "components/Menu/index.jsx dựng hai cột Food và Drinks quanh một ảnh giữa, mỗi dòng gồm tên, giá, tag và liên kết sang trang chi tiết menu/[slug]; tất cả đọc bằng optional chaining nên thiếu dữ liệu vẫn không vỡ trang.",
+        "src/styles/_variables.scss gom token: font Cormorant Upright và Open Sans, màu vàng #dcca87, nền #0c0c0c, thời gian chuyển, bóng và độ rộng tối đa; mỗi component một styles.module.scss."
+      ],
+      "learn": [
+        "Tách nội dung (CMS) khỏi mã, chủ quán sửa thực đơn mà không cần lập trình viên.",
+        "Chế độ preview và revalidate theo yêu cầu để xem trước và cập nhật nhanh.",
+        "Biến SCSS dùng chung cho palette và font của một thương hiệu nhà hàng."
+      ],
+      "apply": "Đọc src/pages/index.js, src/lib/api.js, src/components/Menu/index.jsx và src/styles/_variables.scss. Chỉ tham khảo bố cục và cách nối CMS để dựng lại cho nhà hàng, quán bar, quán cà phê.",
+      "avoid": "Repo không có LICENSE nên mặc định mọi quyền được giữ: không sao chép mã, nội dung hay ảnh, chỉ học bố cục và cách tổ chức. Next.js phiên bản cũ (pages/_middleware.js, layout='fill'), phụ thuộc dịch vụ Cosmic.",
+      "license": "Không có LICENSE (mặc định bảo lưu mọi quyền)",
+      "stars": 100,
+      "stars_date": "2026-12-18",
+      "verified_ref": "84d4e0d197a48ee650cc03c5a3baea8360ed8e0b",
+      "verification_level": "code-read",
+      "files_read": [
+        "README.md",
+        "src/pages/index.js",
+        "src/lib/api.js",
+        "src/components/Menu/index.jsx",
+        "src/styles/_variables.scss"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/cosmicjs/nextjs-restaurant-website-cms/blob/84d4e0d197a48ee650cc03c5a3baea8360ed8e0b/src/pages/index.js",
+        "https://github.com/cosmicjs/nextjs-restaurant-website-cms/blob/84d4e0d197a48ee650cc03c5a3baea8360ed8e0b/src/lib/api.js",
+        "https://github.com/cosmicjs/nextjs-restaurant-website-cms/blob/84d4e0d197a48ee650cc03c5a3baea8360ed8e0b/src/components/Menu/index.jsx",
+        "https://github.com/cosmicjs/nextjs-restaurant-website-cms/blob/84d4e0d197a48ee650cc03c5a3baea8360ed8e0b/src/styles/_variables.scss"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-fnb-astrorante-fine-dining-storyblok",
+      "type": "site",
+      "industry": "fnb",
+      "name": "Astrorante: theme Astro cho nhà hàng, thực đơn có mục lục dính, giờ mở cửa và đa ngôn ngữ từ Storyblok",
+      "repo": "unfolding-io/Astrorante",
+      "url": "https://github.com/unfolding-io/Astrorante",
+      "exemplar_of": "khuôn site nhà hàng fine dining: các khối nội dung (hero, banner, thực đơn, tin tức) do CMS điều khiển, màu và font chỉnh từ CMS, 5 ngôn ngữ",
+      "why_good": [
+        "src/components/bloks/Menu.astro lấy menu theo danh mục từ Storyblok; nếu có hơn một danh mục thì hiện hàng nút neo dính đầu trang (sticky top-0) dẫn tới từng nhóm, mỗi nhóm có scroll-mt để không bị header che.",
+        "src/layouts/Layout.astro đọc font, trọng số, cặp màu fg/bg (primary, secondary, accent, dark, light, info, warning, danger) từ cài đặt CMS, đổi hex sang rgb rồi tiêm vào CSS variable: chủ quán đổi màu thương hiệu không cần sửa mã.",
+        "src/components/helpers/OpeningHours.astro gộp giờ mở cửa theo ngôn ngữ và hiển thị dạng danh sách ngày, giờ; src/i18n có en, de, es, fr, nl.",
+        "src/styles/globals.css định nghĩa lưới .content-grid có vùng breakout, content và full-width bằng grid-template-columns, cho phép khối full-bleed mà vẫn giữ lề nội dung."
+      ],
+      "learn": [
+        "Thực đơn dài có mục lục dính và neo theo nhóm.",
+        "Theme điều khiển bằng token do CMS cấp, đưa vào CSS variable ở layout.",
+        "Lưới content/breakout/full-width bằng một lưới CSS thay vì lồng container.",
+        "Khối giờ mở cửa tách thành component dùng lại ở header, footer, liên hệ."
+      ],
+      "apply": "Đọc src/components/bloks/Menu.astro, src/layouts/Layout.astro, src/components/helpers/OpeningHours.astro và src/styles/globals.css. Chỉ tham khảo bố cục và cách thiết kế token cho nhà hàng.",
+      "avoid": "Giấy phép CC BY-ND 4.0 (LICENSE.md) cấm phân phối bản đã chỉnh sửa nên coi như không có quyền dùng lại: không sao chép mã, nội dung hay ảnh, chỉ học ý tưởng. Gắn chặt với Storyblok (Vue islands, SbBridge) và cần tài khoản.",
+      "license": "CC-BY-ND-4.0",
+      "stars": 112,
+      "stars_date": "2026-12-18",
+      "verified_ref": "ea73e3552f1893d0c96c056b4a5e3986ae645d83",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE.md",
+        "README.md",
+        "src/components/bloks/Menu.astro",
+        "src/components/helpers/OpeningHours.astro",
+        "src/layouts/Layout.astro",
+        "src/styles/globals.css"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/unfolding-io/Astrorante/blob/ea73e3552f1893d0c96c056b4a5e3986ae645d83/src/components/bloks/Menu.astro",
+        "https://github.com/unfolding-io/Astrorante/blob/ea73e3552f1893d0c96c056b4a5e3986ae645d83/src/layouts/Layout.astro",
+        "https://github.com/unfolding-io/Astrorante/blob/ea73e3552f1893d0c96c056b4a5e3986ae645d83/src/components/helpers/OpeningHours.astro",
+        "https://github.com/unfolding-io/Astrorante/blob/ea73e3552f1893d0c96c056b4a5e3986ae645d83/src/styles/globals.css"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-fnb-gericht-react-restaurant-landing",
+      "type": "site",
+      "industry": "fnb",
+      "name": "Gericht: landing nhà hàng React, ghép section từ thư mục container và dữ liệu menu tách riêng",
+      "repo": "adrianhajdin/project_modern_ui_ux_restaurant",
+      "url": "https://github.com/adrianhajdin/project_modern_ui_ux_restaurant",
+      "exemplar_of": "khuôn landing một trang cho nhà hàng/quán bar: header, giới thiệu, thực đơn rượu và cocktail, đầu bếp, câu chuyện, giải thưởng, thư viện ảnh, tìm chúng tôi, bản tin",
+      "why_good": [
+        "src/App.js chỉ ghép 10 khối (Navbar, Header, AboutUs, SpecialMenu, Chef, Intro, Laurels, Gallery, FindUs, Footer): một trang đọc theo mạch kể chuyện thương hiệu.",
+        "src/index.css khai token :root (Cormorant Upright cho tiêu đề, Open Sans cho thân, vàng #DCCA87, đen #0C0C0C) và thư mục tách container (khối lớn) với components (SubHeading, MenuItem, Navbar).",
+        "container/Menu/SpecialMenu.jsx dựng hai cột (Wine & Beer, Cocktails) quanh ảnh giữa, dữ liệu từ constants/data.js (title, price, tags); Gallery.jsx có dải ảnh cuộn ngang với nút trái phải.",
+        "Có thêm thư mục starter_src để người học đối chiếu bản xuất phát với bản hoàn chỉnh."
+      ],
+      "learn": [
+        "Chia thư mục container (section) và components (mảnh dùng lại) để trang dài vẫn dễ đọc.",
+        "Dữ liệu thực đơn đặt ở constants/data.js, component chỉ render.",
+        "Cặp font serif cho tiêu đề và sans cho thân kèm một màu nhấn vàng tạo vẻ cao cấp."
+      ],
+      "apply": "Đọc src/App.js, src/index.css, src/constants/data.js và src/container/Menu/SpecialMenu.jsx. Chỉ tham khảo bố cục, thứ tự section và palette cho nhà hàng, quán bar.",
+      "avoid": "Repo là mã đi kèm video hướng dẫn và không có LICENSE nên mặc định mọi quyền được giữ: không sao chép mã, ảnh hay văn bản mẫu, chỉ học bố cục. Nội dung lorem ipsum, form bản tin chưa nối backend, các nút View More chưa có hành động.",
+      "license": "Không có LICENSE (mặc định bảo lưu mọi quyền)",
+      "stars": 1464,
+      "stars_date": "2026-12-18",
+      "verified_ref": "0110dcad34908d2139d1ab8f0a15573f1f3317ed",
+      "verification_level": "code-read",
+      "files_read": [
+        "README.md",
+        "src/App.js",
+        "src/index.css",
+        "src/constants/data.js",
+        "src/container/Menu/SpecialMenu.jsx",
+        "src/container/Gallery/Gallery.jsx"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/adrianhajdin/project_modern_ui_ux_restaurant/blob/0110dcad34908d2139d1ab8f0a15573f1f3317ed/src/App.js",
+        "https://github.com/adrianhajdin/project_modern_ui_ux_restaurant/blob/0110dcad34908d2139d1ab8f0a15573f1f3317ed/src/index.css",
+        "https://github.com/adrianhajdin/project_modern_ui_ux_restaurant/blob/0110dcad34908d2139d1ab8f0a15573f1f3317ed/src/constants/data.js",
+        "https://github.com/adrianhajdin/project_modern_ui_ux_restaurant/blob/0110dcad34908d2139d1ab8f0a15573f1f3317ed/src/container/Menu/SpecialMenu.jsx",
+        "https://github.com/adrianhajdin/project_modern_ui_ux_restaurant/blob/0110dcad34908d2139d1ab8f0a15573f1f3317ed/src/container/Gallery/Gallery.jsx"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-english-lingo-nextjs-language-learning",
+      "type": "site",
+      "industry": "english",
+      "name": "Lingo (sanidhyy): web học ngoại ngữ Next.js có trang marketing, lộ trình bài học, khoá học và cửa hàng",
+      "repo": "sanidhyy/duolingo-clone",
+      "url": "https://github.com/sanidhyy/duolingo-clone",
+      "exemplar_of": "khuôn nền tảng khoá học ngoại ngữ trực tuyến: trang giới thiệu có nút đăng ký, chọn khoá, lộ trình theo unit và bài, bài kiểm tra, bảng xếp hạng, gói trả phí",
+      "why_good": [
+        "app/(marketing)/page.tsx: hero hai cột (ảnh minh hoạ, một câu giá trị, hai nút 'Get Started' và 'I already have an account') đổi thành 'Continue Learning' khi đã đăng nhập; header.tsx và footer.tsx tách riêng, footer ẩn trên màn nhỏ.",
+        "components/ui/button.tsx định nghĩa biến thể bằng cva: primary, secondary, danger, super, locked, sidebar; nút có viền dưới dày (border-b-4) và active:border-b-0 tạo cảm giác nhấn như phím vật lý.",
+        "db/schema.ts (Drizzle, Postgres) mô hình hoá courses, units, lessons, challenges (enum SELECT/ASSIST), challengeOptions, challengeProgress, userProgress, userSubscription, có quan hệ và xoá cascade.",
+        "app/(main)/learn/lesson-button.tsx tính vị trí lệch ngang theo chu kỳ 8 bài để tạo đường uốn lượn, vòng tiến độ bằng react-circular-progressbar, trạng thái khoá, hiện tại, hoàn thành; unit-banner.tsx là banner đơn vị với nút Continue."
+      ],
+      "learn": [
+        "Mô hình dữ liệu khoá học: khoá, unit, bài, câu hỏi, lựa chọn, tiến độ, gói đăng ký.",
+        "Trang giới thiệu tối giản chỉ có một lời hứa và hai nút hành động.",
+        "Bộ nút biến thể gom ở một chỗ bằng cva, có trạng thái khoá và hoàn thành.",
+        "Lộ trình học dạng đường cong với vòng tiến độ."
+      ],
+      "apply": "Đọc app/(marketing)/page.tsx, components/ui/button.tsx, db/schema.ts và app/(main)/learn/lesson-button.tsx. Dùng cho trung tâm tiếng Anh hoặc ngoại ngữ muốn có cổng học trực tuyến kèm trang giới thiệu.",
+      "avoid": "Đây là ứng dụng học tập phỏng Duolingo hơn là website giới thiệu trung tâm: thiếu học phí, lịch khai giảng, giáo viên, form đăng ký tư vấn. Bố cục, mascot và màu nhận diện gần thương hiệu Duolingo nên đổi hẳn nhận diện, không sao chép hình, tên Lingo hay ảnh. Cần tài khoản Clerk, Postgres và Stripe.",
+      "license": "MIT",
+      "stars": 749,
+      "stars_date": "2026-12-18",
+      "verified_ref": "954feb1f067d3920379898f6bdd90d0528a0cb54",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "app/(marketing)/page.tsx",
+        "app/(marketing)/header.tsx",
+        "app/(marketing)/footer.tsx",
+        "components/ui/button.tsx",
+        "db/schema.ts",
+        "app/(main)/learn/lesson-button.tsx",
+        "app/(main)/learn/unit-banner.tsx",
+        "app/globals.css"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/sanidhyy/duolingo-clone/blob/954feb1f067d3920379898f6bdd90d0528a0cb54/app/(marketing)/page.tsx",
+        "https://github.com/sanidhyy/duolingo-clone/blob/954feb1f067d3920379898f6bdd90d0528a0cb54/components/ui/button.tsx",
+        "https://github.com/sanidhyy/duolingo-clone/blob/954feb1f067d3920379898f6bdd90d0528a0cb54/db/schema.ts",
+        "https://github.com/sanidhyy/duolingo-clone/blob/954feb1f067d3920379898f6bdd90d0528a0cb54/app/(main)/learn/lesson-button.tsx",
+        "https://github.com/sanidhyy/duolingo-clone/blob/954feb1f067d3920379898f6bdd90d0528a0cb54/app/(main)/learn/unit-banner.tsx"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-realestate-homeverse",
+      "type": "site",
+      "industry": "realestate",
+      "name": "Homeverse: landing bất động sản tĩnh HTML/CSS/JS thuần với token HSL và thẻ bất động sản",
+      "repo": "codewithsadee/homeverse",
+      "url": "https://github.com/codewithsadee/homeverse",
+      "exemplar_of": "khuôn landing trang đại lý bất động sản một trang: hero, giới thiệu, dịch vụ, danh sách bất động sản dạng thẻ, tính năng, blog, CTA, footer; không framework",
+      "why_good": [
+        "index.html chia trang bằng các section có id và class rõ nghĩa: hero, about, service, property, features, blog, cta, rồi footer; header có thuộc tính data-header.",
+        "assets/css/style.css khai báo toàn bộ token trong :root: bảng màu hsl() đặt tên (--orange-soda, --dark-jungle-green...), hai font (Nunito Sans, Poppins), thang cỡ chữ --fs-1..--fs-7, --section-padding, --shadow-1/2, --transition.",
+        "Thẻ bất động sản .property-card dùng ảnh phóng nhẹ khi rê chuột (transform: scale(1.1) trên img), lớp phủ .card-banner::before và cụm nút hành động .banner-actions; nút .btn có hiệu ứng nền trượt bằng ::before đổi width 0 thành 100%.",
+        "style-guide.md ghi lại màu, font, cỡ chữ, khoảng cách, bóng đổ của dự án; assets/js/script.js chỉ 50 dòng: bật tắt menu mobile bằng data-attribute và thêm class active cho header khi cuộn quá 400px."
+      ],
+      "learn": [
+        "Gom mọi giá trị thiết kế vào custom property ở :root và ghi thêm một style-guide.md để người tiếp quản dùng lại.",
+        "Hiệu ứng nút bằng ::before trượt, chỉ cần CSS, dùng được cho CTA đặt lịch xem nhà.",
+        "Giữ JS tối thiểu (data-attribute + class), phù hợp site giới thiệu tĩnh đăng GitHub Pages."
+      ],
+      "apply": "Đọc index.html (khối property), assets/css/style.css (khối CUSTOM PROPERTY, .property-card, .btn) và style-guide.md. Dùng làm tham chiếu bố cục trang đại lý bất động sản nhỏ; viết lại bằng token và nội dung riêng.",
+      "avoid": "Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức, không sao chép mã, nội dung hay ảnh/asset. Nội dung mẫu là lorem ipsum; dùng ionicons qua CDN unpkg; chưa có form gửi được, chưa có tìm kiếm hay lọc thật.",
+      "license": "Không có LICENSE (mọi quyền được giữ)",
+      "stars": 313,
+      "stars_date": "2026-12-18",
+      "verified_ref": "24db592aecf03f0caef6b038674ec0e07f91a5dd",
+      "verification_level": "code-read",
+      "files_read": [
+        "README.md",
+        "index.html",
+        "assets/css/style.css",
+        "assets/js/script.js",
+        "style-guide.md"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/codewithsadee/homeverse/blob/24db592aecf03f0caef6b038674ec0e07f91a5dd/index.html",
+        "https://github.com/codewithsadee/homeverse/blob/24db592aecf03f0caef6b038674ec0e07f91a5dd/assets/css/style.css",
+        "https://github.com/codewithsadee/homeverse/blob/24db592aecf03f0caef6b038674ec0e07f91a5dd/assets/js/script.js",
+        "https://github.com/codewithsadee/homeverse/blob/24db592aecf03f0caef6b038674ec0e07f91a5dd/style-guide.md"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-realestate-propertywebbuilder",
+      "type": "site",
+      "industry": "realestate",
+      "name": "PropertyWebBuilder: nền tảng website bất động sản Rails đa theme, bảng màu JSON và kiểm tương phản",
+      "repo": "etewiah/property_web_builder",
+      "url": "https://github.com/etewiah/property_web_builder",
+      "exemplar_of": "khung dựng website bất động sản nhiều khách hàng: mỗi website chọn theme có kế thừa, bảng màu (palette) tách JSON, các khối trang (page part) tái dùng",
+      "why_good": [
+        "app/themes/config.json đăng ký từng theme với tên, phiên bản, mô tả, thẻ và danh sách page_parts được hỗ trợ (heroes/hero_search, features/feature_grid_3col, testimonials/testimonial_carousel, cta/cta_banner, stats/stats_counter, teams/team_grid, faqs/faq_accordion, pricing/pricing_table...).",
+        ".claude/skills/theme-creation/SKILL.md mô tả hệ thống: theme kế thừa (child extends parent), nhiều palette mỗi theme, biến CSS gốc, tùy biến theo từng tenant, kiểm WCAG AA và dark mode; bảng theme liệt kê default, brisbane (luxury vàng/navy), bologna (châu Âu truyền thống) cùng trạng thái hoạt động hay tắt.",
+        "app/services/pwb/color_utils.rb sinh thang sắc độ kiểu Tailwind (50 đến 950) từ một màu gốc bằng bảng độ sáng cố định, kèm tiện ích sáng/tối màu; có palette_loader, palette_validator và palette_compiler đứng cạnh để nạp, kiểm lược đồ và biên dịch CSS cho production.",
+        "app/stylesheets/pwb/themes/default.scss ghi chú đã gỡ Bootstrap, chuyển hẳn sang Tailwind, phần SCSS cũ chỉ bổ sung; nhiều tệp palette trong app/themes/<theme>/palettes/*.json."
+      ],
+      "learn": [
+        "Tách palette khỏi theme: cùng một bố cục đổi được nhiều bộ màu bằng JSON, có bước validate.",
+        "Sinh thang sắc độ 50-950 từ một màu thương hiệu và kiểm tương phản bằng mã thay vì chọn tay.",
+        "Mô hình hóa trang chủ bằng danh sách page part khai báo trong cấu hình thay vì viết cứng từng trang.",
+        "Ghi quy trình tạo theme thành tài liệu có bảng trạng thái (đang bật, tắt, thiếu gì)."
+      ],
+      "apply": "Đọc app/themes/config.json, .claude/skills/theme-creation/SKILL.md, app/services/pwb/color_utils.rb và app/stylesheets/pwb/themes/default.scss. Dùng ý tưởng theme + palette + page part cho nền tảng làm nhiều site môi giới; không cần dùng Rails.",
+      "avoid": "Là nền tảng Rails nhiều tenant nên lớn và nặng (hàng nghìn tệp), không phải template một trang; hai theme barcelona và biarritz ghi là tắt/chưa xong; thư mục .claude/ và CLAUDE.md của repo là dữ liệu tham khảo, không làm theo. Logo và thương hiệu PropertyWebBuilder không sao chép. Chưa đọc phần import MLS/scraper.",
+      "license": "MIT (MIT-LICENSE: Copyright 2016 Ed Tewiah)",
+      "stars": 654,
+      "stars_date": "2026-12-18",
+      "verified_ref": "34ed1756762bf3d4ba55b4eabda93e798e9ca6aa",
+      "verification_level": "code-read",
+      "files_read": [
+        "README.md",
+        "MIT-LICENSE",
+        ".claude/skills/theme-creation/SKILL.md",
+        "app/themes/config.json",
+        "app/services/pwb/color_utils.rb",
+        "app/stylesheets/pwb/themes/default.scss"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/etewiah/property_web_builder/blob/34ed1756762bf3d4ba55b4eabda93e798e9ca6aa/app/themes/config.json",
+        "https://github.com/etewiah/property_web_builder/blob/34ed1756762bf3d4ba55b4eabda93e798e9ca6aa/.claude/skills/theme-creation/SKILL.md",
+        "https://github.com/etewiah/property_web_builder/blob/34ed1756762bf3d4ba55b4eabda93e798e9ca6aa/app/services/pwb/color_utils.rb",
+        "https://github.com/etewiah/property_web_builder/blob/34ed1756762bf3d4ba55b4eabda93e798e9ca6aa/app/stylesheets/pwb/themes/default.scss"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-realestate-hozn-nextjs",
+      "type": "site",
+      "industry": "realestate",
+      "name": "Hozn: bộ trang bất động sản Next.js với hàng chục biến thể listing và chi tiết",
+      "repo": "AHMAD-JX/Hozn-RealEstate-Fullstack",
+      "url": "https://github.com/AHMAD-JX/Hozn-RealEstate-Fullstack",
+      "exemplar_of": "kho trang bất động sản đầy đủ: trang chủ, nhiều biến thể danh sách và chi tiết tin, đại lý, dự án, so sánh, bảng điều khiển người dùng",
+      "why_good": [
+        "src/app có hàng chục route con: listing_01 đến listing_17, listing_details_01 đến 06, agent, agency, project, compare, pricing, blog, kèm nhóm dashboard (add-property, favourites, saved-search, membership, message, review).",
+        "Mỗi page.tsx rất mỏng: listing_01/page.tsx chỉ khai báo metadata title rồi bọc component ListingOne trong Wrapper; phần giao diện nằm ở src/components/inner-listing/ và ListingDetails/listing-details-N/ (Banner, MediaGallery, Sidebar, PropertyOverview, PropertyFloorPlans, ProPertyScore).",
+        "Dữ liệu mẫu tách khỏi component trong src/data/home-data và inner-data (PropertyData, AgentData, FeaturedListingData...).",
+        "public/assets/scss/_variables.scss khai báo cặp font Gordita + EB Garamond và bảng màu cam/kem (--color-one #FF6725, các nền kem #FFF8F4/#F5EDE8); layout.tsx đặt theme-color và meta Open Graph."
+      ],
+      "learn": [
+        "Trang chi tiết bất động sản đáng có: gallery, tổng quan, mặt bằng, điểm tiện ích, sidebar liên hệ.",
+        "Tách route mỏng và component theo biến thể giúp thử nhiều kiểu danh sách mà không đụng nhau.",
+        "Bộ trang dashboard cho môi giới (đăng tin, yêu thích, tìm kiếm đã lưu) cho thấy phạm vi một cổng bất động sản."
+      ],
+      "apply": "Đọc src/app/listing_01/page.tsx, src/app/layout.tsx và public/assets/scss/_variables.scss rồi theo import vào src/components/inner-listing. Dùng để chọn bố cục danh sách/chi tiết, không phải để chép giao diện.",
+      "avoid": "Metadata trong layout.tsx trỏ creativegigstf.com và tiêu đề \"HOZN - Real Estate React Next js\" nên giao diện có dấu hiệu bắt nguồn từ theme thương mại; quyền MIT của repo chưa chắc bao phủ giao diện và ảnh, cần kiểm tra trước khi dùng, không sao chép giao diện, ảnh hay font Gordita. Layout.tsx dùng use client ở gốc (mất lợi thế server component); phụ thuộc cũ (jQuery-style wowjs, slick). Phần backend Express chưa đọc.",
+      "license": "MIT (LICENSE: Copyright 2025 Ahmad JX; nguồn giao diện chưa rõ)",
+      "stars": 192,
+      "stars_date": "2026-12-18",
+      "verified_ref": "146f804de9b7fc09eb3ead9da71826e979794978",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "README.md",
+        "package.json",
+        "src/app/layout.tsx",
+        "src/app/listing_01/page.tsx",
+        "public/assets/scss/_variables.scss"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/AHMAD-JX/Hozn-RealEstate-Fullstack/blob/146f804de9b7fc09eb3ead9da71826e979794978/src/app/layout.tsx",
+        "https://github.com/AHMAD-JX/Hozn-RealEstate-Fullstack/blob/146f804de9b7fc09eb3ead9da71826e979794978/src/app/listing_01/page.tsx",
+        "https://github.com/AHMAD-JX/Hozn-RealEstate-Fullstack/blob/146f804de9b7fc09eb3ead9da71826e979794978/public/assets/scss/_variables.scss",
+        "https://github.com/AHMAD-JX/Hozn-RealEstate-Fullstack/blob/146f804de9b7fc09eb3ead9da71826e979794978/package.json"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      }
+    },
+    {
+      "id": "site-health-doclab",
+      "type": "site",
+      "industry": "health",
+      "name": "Doclab: landing bệnh viện/phòng khám HTML/CSS/JS với tab, thẻ chuyên khoa và hiện dần khi cuộn",
+      "repo": "codewithsadee/doclab",
+      "url": "https://github.com/codewithsadee/doclab",
+      "exemplar_of": "khuôn landing phòng khám nhiều chuyên khoa: hero nền ảnh, dịch vụ, giới thiệu có tab, duyệt theo chuyên khoa, bài viết, footer",
+      "why_good": [
+        "index.html dùng section có aria-label hoặc aria-labelledby (hero, service, about-label, listing-label, blog) và tiêu đề rõ như \"Browse by specialist\".",
+        "style.css đặt token trong :root: bảng màu xanh teal (verdigris, midnight-green, ming), font Oswald cho tiêu đề và Rubik cho thân, thang headline-lg/md/sm, --section-padding 120px, --radius-12.",
+        "Thẻ chuyên khoa .listing-card viền 2px màu nhạt đổi sang verdigris khi hover/focus-visible; tab ở khối about đổi nền .tab-btn.active; thẻ blog trượt lớp phủ bằng ::after khi hover/focus-within.",
+        "script.js (93 dòng) hiện dần phần tử có data-reveal (left/right/bottom) bằng getBoundingClientRect so với innerHeight/1.15, CSS tương ứng dịch translateX/Y 50px rồi về 0."
+      ],
+      "learn": [
+        "Dùng :focus-visible và :focus-within song song với :hover để thẻ thân thiện bàn phím.",
+        "Hiệu ứng reveal chỉ bằng data-attribute + một hàm cuộn nhỏ, dễ thay bằng IntersectionObserver.",
+        "Màu xanh teal trên nền sáng gợi cảm giác sạch/y tế; cặp Oswald + Rubik tạo phân cấp."
+      ],
+      "apply": "Đọc index.html (section listing), assets/css/style.css (khối CUSTOM PROPERTY, .listing-card, [data-reveal]) và assets/js/script.js. Dùng cho trang phòng khám đa khoa hoặc đặt lịch theo chuyên khoa; thay nội dung và ảnh.",
+      "avoid": "Ảnh và logo Doclab là tài sản riêng của tác giả, không sao chép thương hiệu hay ảnh. Hàm reveal chạy trên mọi sự kiện scroll (chưa throttle, chưa tôn trọng prefers-reduced-motion); không có form đặt lịch thật; nội dung mẫu; tên màu kiểu \"middle-blue-green_40\" khó bảo trì.",
+      "license": "MIT (LICENSE: Copyright 2022 Sadee)",
+      "stars": 137,
+      "stars_date": "2026-12-18",
+      "verified_ref": "2e80bf4bda924222a785cb8ac1a0c3217d7de61e",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "index.html",
+        "assets/css/style.css",
+        "assets/js/script.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/codewithsadee/doclab/blob/2e80bf4bda924222a785cb8ac1a0c3217d7de61e/index.html",
+        "https://github.com/codewithsadee/doclab/blob/2e80bf4bda924222a785cb8ac1a0c3217d7de61e/assets/css/style.css",
+        "https://github.com/codewithsadee/doclab/blob/2e80bf4bda924222a785cb8ac1a0c3217d7de61e/assets/js/script.js"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-health-hospital-landing-react",
+      "type": "site",
+      "industry": "health",
+      "name": "Hospital-Website: landing bệnh viện React + TypeScript + Tailwind, dữ liệu trong Consts",
+      "repo": "RomanLetodiani/Hospital-Website",
+      "url": "https://github.com/RomanLetodiani/Hospital-Website",
+      "exemplar_of": "landing bệnh viện một trang: header/điều hướng, giới thiệu có số liệu, dịch vụ, bác sĩ, đánh giá, footer, dựng bằng Vite",
+      "why_good": [
+        "src/Components/Main/Main.tsx ghép bốn khối Home, Services, Doctors, Reviews trong một container m-auto max-w-[1250px] px-5 md:px-16.",
+        "SectionWrapper.tsx là component 10 dòng bọc mỗi section bằng id và pt-24 md:pt-32, bảo đảm khoảng cách và neo điều hướng đồng nhất.",
+        "Shared/Consts.ts gom dữ liệu: danh sách link, số liệu (500+ bác sĩ, 20k+ bệnh nhân, 24/7 cấp cứu), chuyên khoa, bác sĩ, đánh giá; tailwind.config.js định primary #128ef3, secondary #75c6fc, background #f7f7f7 và breakpoint riêng xs..xl.",
+        "Hooks/useMediaQuery.ts là hook matchMedia nhỏ dùng để đổi bố cục theo kích thước màn hình trong JS."
+      ],
+      "learn": [
+        "Bọc section bằng một SectionWrapper để thống nhất khoảng cách và id neo.",
+        "Tách dữ liệu (chuyên khoa, bác sĩ, số liệu) khỏi giao diện để đổi nội dung bệnh viện nhanh.",
+        "Đặt tên token màu theo vai (primary, secondary, background) trong tailwind.config.js."
+      ],
+      "apply": "Đọc src/Components/Main/Main.tsx, SectionWrapper.tsx, Shared/Consts.ts và tailwind.config.js. Dùng làm khung landing phòng khám nhỏ; thêm form đặt lịch và trang chi tiết bác sĩ.",
+      "avoid": "Repo không có LICENSE nên chỉ tham khảo bố cục, không sao chép mã, ảnh bác sĩ hay logo. Mới là landing một trang, chưa có đặt lịch, đa ngôn ngữ, SEO hay kiểm thử; useMediaQuery gắn listener resize không dùng addEventListener change của MediaQueryList.",
+      "license": "Không có LICENSE (mọi quyền được giữ)",
+      "stars": 22,
+      "stars_date": "2026-12-18",
+      "verified_ref": "accc81f2c74b34e96ba435977bc599c4ff50e9e3",
+      "verification_level": "code-read",
+      "files_read": [
+        "README.md",
+        "src/Components/Main/Main.tsx",
+        "src/Components/Main/SectionWrapper.tsx",
+        "src/Components/Shared/Consts.ts",
+        "tailwind.config.js",
+        "src/Hooks/useMediaQuery.ts"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/RomanLetodiani/Hospital-Website/blob/accc81f2c74b34e96ba435977bc599c4ff50e9e3/src/Components/Main/Main.tsx",
+        "https://github.com/RomanLetodiani/Hospital-Website/blob/accc81f2c74b34e96ba435977bc599c4ff50e9e3/src/Components/Main/SectionWrapper.tsx",
+        "https://github.com/RomanLetodiani/Hospital-Website/blob/accc81f2c74b34e96ba435977bc599c4ff50e9e3/src/Components/Shared/Consts.ts",
+        "https://github.com/RomanLetodiani/Hospital-Website/blob/accc81f2c74b34e96ba435977bc599c4ff50e9e3/tailwind.config.js"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-beauty-glowlabs-booking",
+      "type": "site",
+      "industry": "beauty",
+      "name": "Glow Labs: website tiệm chăm sóc da MERN với luồng đặt lịch, add-on và biểu mẫu đồng ý",
+      "repo": "amamenko/GlowLabs",
+      "url": "https://github.com/amamenko/GlowLabs",
+      "exemplar_of": "website spa/tiệm chăm sóc da thật: trang chủ minh họa kệ mỹ phẩm động, danh sách liệu trình, chọn ngày giờ, giỏ hàng add-on, thanh toán, khu khách hàng và quản trị lịch",
+      "why_good": [
+        "README mô tả bối cảnh thật: tiệm nhỏ thay Square Appointments và WaiverForever bằng ứng dụng MERN tự dựng gồm đặt lịch, quản lý khách/nhân viên và POS, có bản demo và video.",
+        "components/availability/AvailabilityRouter.js tách luồng thành hai bước route con: chọn ngày (Availability) rồi giờ ưa thích (/timepreference); cây thư mục còn có shopping_cart, add_ons, checkout và admin/AdminSchedule.",
+        "Trang chủ components/landing_page/LandingPage.js dựng splash minh họa gồm kệ trên/kệ dưới với các món (kem, chai, gương, cây) chuyển động bằng react-spring; mỗi liệu trình và add-on (GuaSha, LEDTherapy, Microcurrent...) là một thư mục component riêng.",
+        "Khu tài khoản có hồ sơ khách với biểu mẫu đồng ý nhiều trang (ConsentForm Page1..7) và quy trình chăm sóc da sáng/tối."
+      ],
+      "learn": [
+        "Chia luồng đặt lịch thành các bước route rõ ràng: ngày, giờ, add-on, thanh toán, xác nhận.",
+        "Mô hình add-on dạng thẻ có thông báo thêm/gỡ độc lập cho dịch vụ spa.",
+        "Biểu mẫu đồng ý/tiền sử da nhiều trang cho dịch vụ có rủi ro sức khỏe.",
+        "Minh họa thương hiệu bằng các món đồ thật (kệ mỹ phẩm) thay ảnh stock."
+      ],
+      "apply": "Đọc README.md, Client/src/components/availability/AvailabilityRouter.js và landing_page/LandingPage.js; đối chiếu cây components/checkout và admin. Dùng luồng đặt lịch + add-on cho spa hoặc salon.",
+      "avoid": "Giao diện cũ (React class/Redux, react-spring renderprops, mỗi action một tệp) và hoạt ảnh TopAnimationTopShelf.js đặt vị trí bằng phần trăm cứng theo từng mốc độ rộng và theo Safari, khó bảo trì và không responsive thật. Logo, tên và ảnh Glow Labs không sao chép; nội dung biểu mẫu đồng ý mang tính pháp lý/y tế riêng của tiệm. Chỉ đọc phần khách đặt lịch, chưa đọc server GraphQL.",
+      "license": "MIT (LICENSE: Copyright 2021 Avraham Mamenko)",
+      "stars": 131,
+      "stars_date": "2026-12-18",
+      "verified_ref": "d93271c699e569627987a560bf89e3e2f8ff61a3",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE.txt",
+        "README.md",
+        "Client/src/components/availability/AvailabilityRouter.js",
+        "Client/src/components/landing_page/LandingPage.js",
+        "Client/src/components/landing_page/TopAnimationTopShelf.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/amamenko/GlowLabs/blob/d93271c699e569627987a560bf89e3e2f8ff61a3/README.md",
+        "https://github.com/amamenko/GlowLabs/blob/d93271c699e569627987a560bf89e3e2f8ff61a3/Client/src/components/availability/AvailabilityRouter.js",
+        "https://github.com/amamenko/GlowLabs/blob/d93271c699e569627987a560bf89e3e2f8ff61a3/Client/src/components/landing_page/LandingPage.js",
+        "https://github.com/amamenko/GlowLabs/blob/d93271c699e569627987a560bf89e3e2f8ff61a3/Client/src/components/landing_page/TopAnimationTopShelf.js"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-travel-tourly-static",
+      "type": "site",
+      "industry": "travel",
+      "name": "Tourly: landing công ty du lịch tĩnh với form tìm tour, thẻ điểm đến và gói tour",
+      "repo": "codewithsadee/tourly",
+      "url": "https://github.com/codewithsadee/tourly",
+      "exemplar_of": "landing đại lý du lịch một trang: hero, thanh tìm tour (điểm đến, số người, ngày đến/đi), điểm đến nổi bật, gói tour, thư viện ảnh, CTA liên hệ",
+      "why_good": [
+        "index.html có các section hero, tour-search, popular, package, gallery, cta; form .tour-search-form có label, input điểm đến, số người, hai input type=date, nút \"Inquire now\"; nút dùng aria-label.",
+        "style-guide.md và style.css định nghĩa cỡ chữ lưu động bằng calc (--fs-1: calc(20px + 3.5vw), --fs-2: calc(18px + 1.6vw)), bảng màu xanh navy, hai font Poppins và Montserrat.",
+        "Thẻ điểm đến .popular-card cao 430px, bo --radius-25, ảnh object-fit: cover phủ kín và nội dung đè bằng position absolute; thẻ gói tour .package-card có banner 250px, giá, đánh giá sao.",
+        "Ô nhập form bo tròn 50px nền trắng trên băng xanh đậm; script.js xử lý mở/đóng menu và trạng thái header khi cuộn."
+      ],
+      "learn": [
+        "Đặt thanh tìm kiếm ngay dưới hero để chuyển đổi nhanh, dùng input date gốc của trình duyệt.",
+        "Cỡ chữ lưu động bằng calc() với vw cho tiêu đề, bớt media query.",
+        "Thẻ điểm đến ảnh phủ kín + nội dung đè là mẫu hiển thị điểm đến gọn."
+      ],
+      "apply": "Đọc style-guide.md, index.html (khối tour-search, popular) và style.css (.tour-search-form, .popular-card, .package-card). Dùng cho landing đại lý tour nhỏ; thêm xử lý form thật.",
+      "avoid": "Repo không có LICENSE nên chỉ tham khảo bố cục, không sao chép mã, nội dung hay ảnh. Form chỉ là HTML (action rỗng), chưa có xác thực hay gửi dữ liệu; đường dẫn ảnh gắn cứng; chưa có trạng thái lỗi hay đa ngôn ngữ.",
+      "license": "Không có LICENSE (mọi quyền được giữ)",
+      "stars": 294,
+      "stars_date": "2026-12-18",
+      "verified_ref": "8b86a3737ef1a6bade31c395695721363a03c99b",
+      "verification_level": "code-read",
+      "files_read": [
+        "index.html",
+        "style-guide.md",
+        "assets/css/style.css",
+        "assets/js/script.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/codewithsadee/tourly/blob/8b86a3737ef1a6bade31c395695721363a03c99b/index.html",
+        "https://github.com/codewithsadee/tourly/blob/8b86a3737ef1a6bade31c395695721363a03c99b/style-guide.md",
+        "https://github.com/codewithsadee/tourly/blob/8b86a3737ef1a6bade31c395695721363a03c99b/assets/css/style.css",
+        "https://github.com/codewithsadee/tourly/blob/8b86a3737ef1a6bade31c395695721363a03c99b/assets/js/script.js"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 0
+      }
+    },
+    {
+      "id": "site-travel-golobe-nextjs",
+      "type": "site",
+      "industry": "travel",
+      "name": "Golobe: web du lịch Next.js đặt vé và khách sạn với parallel routes cho bộ lọc và kết quả",
+      "repo": "mojahidhasan/fullstack-nextjs-golobe-travel-agency",
+      "url": "https://github.com/mojahidhasan/fullstack-nextjs-golobe-travel-agency",
+      "exemplar_of": "ứng dụng đặt chuyến bay và lưu trú: trang chủ hero + form tìm nhanh, trang tìm kiếm tách bộ lọc/kết quả, chi tiết, đặt chỗ, thanh toán, vé/hóa đơn",
+      "why_good": [
+        "app/(pages)/hotels/search/[hotelSearchParams]/layout.js nhận hai slot hotelFilter và hotelResult (parallel routes @hotelFilter, @hotelResult) và xếp ngang ở lg; @hotelResult có loading.js riêng hiển thị skeleton trong khi bộ lọc vẫn tương tác.",
+        "app/page.js dựng hero 600px ảnh phủ kín với tiêu đề lớn, form tìm nhanh đè lên mép hero bằng -translate-y, rồi các khối FlightDestinations, PopularHotelDestinations, Reviews; Next/Image dùng sizes và loading eager cho ảnh hero.",
+        "tailwind.config.js ánh xạ màu ngữ nghĩa qua biến CSS hsl (primary, secondary, tertiary, disabled, destructive, muted, accent...), thêm font tradeGothic/monserrat và breakpoint xsm/2xsm.",
+        "README liệt kê Next 14, MongoDB, NextAuth v5, Stripe, Mailjet, Redux; thư mục app có route my_bookings song song @flights/@stays, route api cron (cleanup_db, revalidate), webhook Stripe và test Vitest."
+      ],
+      "learn": [
+        "Dùng parallel routes để bộ lọc không bị dựng lại khi kết quả đang tải.",
+        "Form tìm kiếm nổi đè mép hero làm điểm nhấn chuyển đổi.",
+        "Biến CSS hsl + ánh xạ màu ngữ nghĩa trong Tailwind để đổi giao diện sáng/tối.",
+        "Tách luồng đặt chỗ thành các bước route: book, payment, ticket/invoice."
+      ],
+      "apply": "Đọc app/(pages)/hotels/search/[hotelSearchParams]/layout.js, app/page.js và tailwind.config.js rồi theo vào components/pages. Dùng cho site lưu trú có tìm kiếm và đặt phòng; thay dữ liệu mẫu bằng nguồn thật.",
+      "avoid": "README ghi giao diện lấy từ một thiết kế Figma community (Golobe Travel Agency) nên không sao chép thiết kế, tên Golobe hay logo; ảnh hero lấy từ Unsplash qua URL ngoài. Cần MongoDB, Stripe, Mailjet nên chạy cục bộ nặng; dữ liệu chuyến bay/khách sạn do script sinh ra, không phải dữ liệu thật.",
+      "license": "MIT (LICENSE: Copyright 2024 Mojahid Hasan)",
+      "stars": 96,
+      "stars_date": "2026-12-18",
+      "verified_ref": "560c93c525dc049247a0fe50fdbd058d9b8a61bb",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "README.md",
+        "tailwind.config.js",
+        "app/page.js",
+        "app/(pages)/hotels/search/[hotelSearchParams]/layout.js",
+        "app/(pages)/hotels/search/[hotelSearchParams]/@hotelResult/loading.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/mojahidhasan/fullstack-nextjs-golobe-travel-agency/blob/560c93c525dc049247a0fe50fdbd058d9b8a61bb/README.md",
+        "https://github.com/mojahidhasan/fullstack-nextjs-golobe-travel-agency/blob/560c93c525dc049247a0fe50fdbd058d9b8a61bb/tailwind.config.js",
+        "https://github.com/mojahidhasan/fullstack-nextjs-golobe-travel-agency/blob/560c93c525dc049247a0fe50fdbd058d9b8a61bb/app/page.js",
+        "https://github.com/mojahidhasan/fullstack-nextjs-golobe-travel-agency/blob/560c93c525dc049247a0fe50fdbd058d9b8a61bb/app/(pages)/hotels/search/[hotelSearchParams]/layout.js",
+        "https://github.com/mojahidhasan/fullstack-nextjs-golobe-travel-agency/blob/560c93c525dc049247a0fe50fdbd058d9b8a61bb/app/(pages)/hotels/search/[hotelSearchParams]/@hotelResult/loading.js"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-travel-staybooker-react",
+      "type": "site",
+      "industry": "travel",
+      "name": "Stay Booker Pro: web đặt khách sạn React + Tailwind với skeleton và kiểm thử Cypress",
+      "repo": "lakshman-chaudhary/stay-booker-hotel-booking-react-frontend",
+      "url": "https://github.com/lakshman-chaudhary/stay-booker-hotel-booking-react-frontend",
+      "exemplar_of": "frontend đặt khách sạn: trang chủ hero + địa điểm phổ biến, danh sách có bộ lọc dọc, chi tiết khách sạn kèm đánh giá, thanh toán, hồ sơ người dùng",
+      "why_good": [
+        "README nêu rõ: Tailwind thuần cho responsive, MirageJS giả lập API, skeleton loading và Cypress cho end-to-end; thư mục cypress/e2e có HomepageTest và HotelDetailsTest, workflow GitHub chạy tests.",
+        "components/hotel-view-card/HotelViewCard.jsx có JSDoc mô tả props (id, image, title, subtitle, benefits, price, ratings), thẻ flex-col md:flex-row, ảnh có accessibleText làm alt, data-testid cho test, nút đặt dẫn tới /hotel/:code.",
+        "Mỗi thành phần có biến thể skeleton riêng (hotel-view-card-skeleton, vertical-filters-skeleton, hotel-details-view-card-skeleton, image-card-skeleton).",
+        "src/index.scss nhập Tailwind rồi gộp SCSS của date-range-picker, input, navbar; cây routes tổ chức theo trang (home, listings, hotel-details, checkout, user-profile) với components con đặt cạnh trang."
+      ],
+      "learn": [
+        "Làm skeleton cho từng thẻ và bộ lọc để trang không giật khi tải.",
+        "Gắn data-testid và viết test Cypress cho luồng chính (trang chủ, chi tiết).",
+        "Đặt component con cạnh route dùng chúng, giữ components chung riêng."
+      ],
+      "apply": "Đọc README.md, src/components/hotel-view-card/HotelViewCard.jsx và src/index.scss, rồi mở cypress/e2e. Dùng làm khung frontend đặt phòng của khách sạn hoặc homestay.",
+      "avoid": "Giao diện khá cơ bản, dữ liệu giả từ MirageJS (src/mirage/data) chưa phải backend thật; tên Stay Booker Pro và ảnh khách sạn mẫu không sao chép. Create React App cũ, nên chuyển sang Vite hoặc Next khi dùng mới.",
+      "license": "MIT (LICENSE: Copyright 2024 Lakshman Chaudhary)",
+      "stars": 78,
+      "stars_date": "2026-12-18",
+      "verified_ref": "a6c0f97b2dbd46a1ef1ef9100b4347203227e851",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "README.md",
+        "src/components/hotel-view-card/HotelViewCard.jsx",
+        "src/index.scss"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/lakshman-chaudhary/stay-booker-hotel-booking-react-frontend/blob/a6c0f97b2dbd46a1ef1ef9100b4347203227e851/README.md",
+        "https://github.com/lakshman-chaudhary/stay-booker-hotel-booking-react-frontend/blob/a6c0f97b2dbd46a1ef1ef9100b4347203227e851/src/components/hotel-view-card/HotelViewCard.jsx",
+        "https://github.com/lakshman-chaudhary/stay-booker-hotel-booking-react-frontend/blob/a6c0f97b2dbd46a1ef1ef9100b4347203227e851/src/index.scss"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 2,
+        "transfer": 2,
+        "rights": 2
+      }
+    },
+    {
+      "id": "site-travel-airbnb-clone-nextjs",
+      "type": "site",
+      "industry": "travel",
+      "name": "airbnb-clone: lưới tin lưu trú Next.js với tải thêm vô hạn, skeleton và bản đồ Leaflet",
+      "repo": "sudeepmahato16/airbnb-clone",
+      "url": "https://github.com/sudeepmahato16/airbnb-clone",
+      "exemplar_of": "marketplace lưu trú dạng Airbnb: lưới thẻ tin, lọc danh mục, tải thêm bằng IntersectionObserver, trang chi tiết, đặt chỗ, yêu thích, bản đồ",
+      "why_good": [
+        "app/page.tsx là server component: gọi getListings(searchParams) và getFavorites(), có EmptyState khi rỗng, lưới grid-cols-2 sm:3 lg:4 và component LoadMore nhận nextCursor, queryFn, queryKey.",
+        "hooks/useLoadMore.ts dùng IntersectionObserver với rootMargin 240px, threshold 0.1, chỉ gọi tải thêm khi chưa loading, còn dữ liệu và không lỗi; disconnect khi cleanup.",
+        "app/listings/[listingId]/loading.tsx dùng react-loading-skeleton với chiều cao theo breakpoint và cuộn lên đầu khi vào trang; cây app có trips, reservations, favorites, properties và webhook Stripe.",
+        "README liệt kê Next.js, TypeScript, Tailwind, MongoDB, Prisma, NextAuth, Leaflet; components/navbar có Categories, Search, UserMenu; components/modals có SearchModal, RentModal."
+      ],
+      "learn": [
+        "Phân trang theo cursor + tải thêm bằng IntersectionObserver thay vì nút Next.",
+        "Dùng modal cho tìm kiếm, đăng nhập và đăng tin để giữ ngữ cảnh người xem.",
+        "Skeleton riêng cho trang chi tiết theo breakpoint."
+      ],
+      "apply": "Đọc app/page.tsx, hooks/useLoadMore.ts và app/listings/[listingId]/loading.tsx. Dùng cho cổng homestay/lưu trú nhiều tin; thay thương hiệu và bố cục riêng.",
+      "avoid": "Là bản nhái giao diện Airbnb: tên, logo và bố cục thương hiệu Airbnb không sao chép; Tailwind chỉ cấu hình mặc định nên ít token thiết kế; cần MongoDB, Prisma, Stripe, EdgeStore để chạy đủ.",
+      "license": "MIT (LICENSE: Copyright 2024 Sudeep Mahato)",
+      "stars": 116,
+      "stars_date": "2026-12-18",
+      "verified_ref": "fe8a793e7f7e296e8f52a050b1536fb756323f5d",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "README.md",
+        "app/page.tsx",
+        "hooks/useLoadMore.ts",
+        "app/listings/[listingId]/loading.tsx",
+        "tailwind.config.ts"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/sudeepmahato16/airbnb-clone/blob/fe8a793e7f7e296e8f52a050b1536fb756323f5d/app/page.tsx",
+        "https://github.com/sudeepmahato16/airbnb-clone/blob/fe8a793e7f7e296e8f52a050b1536fb756323f5d/hooks/useLoadMore.ts",
+        "https://github.com/sudeepmahato16/airbnb-clone/blob/fe8a793e7f7e296e8f52a050b1536fb756323f5d/app/listings/[listingId]/loading.tsx",
+        "https://github.com/sudeepmahato16/airbnb-clone/blob/fe8a793e7f7e296e8f52a050b1536fb756323f5d/tailwind.config.ts"
+      ],
+      "score_parts": {
+        "fame": 0,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      }
     }
   ]
 }
