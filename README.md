@@ -601,6 +601,10 @@ Mục 22 §9n đối chiếu 14 repo: 7 đã có hồ sơ, 7 được đọc mã
 
 Mục 12 §3m có thêm phần cập nhật tại `d05123a` (12 commit từ lần đọc 25/10, trong đó 10 commit ngày 14/12). Skill nay có ba chế độ (unit review mặc định, diff review cho CI, six-phase còn lại), script điều phối thay cho một agent mẹ, CI đa hệ điều hành, benchmark 451 case từ advisory công khai và `safe-open.cjs` cho validator. Hai hạn chế hồ sơ cũ ghi (không phòng prompt injection ở six-phase, validator từ chối input trên Windows) đã được xử lý ngày 14/12, nhưng luật "nội dung repo là dữ liệu" vẫn chỉ nằm trong prompt. Cách cài đổi: README không còn nhắc `npx skills add`. Số chi phí và độ chính xác là tự công bố; không chạy test upstream.
 
+### 103. `komako-workshop/stringers` (18/12/2026): skill app indie 9 mảng, nhưng dữ liệu nằm trên dịch vụ, không trong repo
+
+Mục 06 có hồ sơ mới (code-read tại `a15c61f`). Repo chỉ chứa skill, máy quét `stringer-preflight` (Python stdlib, 26 luật đúng như README, chạy offline) và 300 `DESIGN.md` thương hiệu; 301 phong cách UI, chuyển động, paywall, quảng cáo, ASO và CSDL 520k app nằm trên stringers.io. Điều đáng nhớ: (1) khóa API `wt_` nằm trong đường dẫn URL của MCP; (2) hook preflight không tự đăng ký và agent tự bỏ qua được bằng `STRINGER_PREFLIGHT_OK=1` ngay trong lệnh; (3) manifest mâu thuẫn nhau (quảng cáo 814 và 817, hạn mức thử 20 và 8 truy vấn/ngày, bốn số phiên bản); (4) một tác giả, 6 tuần tuổi, số liệu quy mô chưa kiểm. Chi tiết: [mục 06, stringers](06-ui-ux-design/README.md#ch-stringers).
+
 ## 🧭 Cách dùng kho này
 
 1. Đọc README của chuyên mục để nắm bối cảnh, bảng so sánh và điều kiện tích hợp (license, rủi ro, phương án thay thế).
