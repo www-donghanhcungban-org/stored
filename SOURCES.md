@@ -2271,3 +2271,11 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Số liệu 17/12/2026: GitHub search API (★ 141.602, fork 15.314, 310 issue và PR mở, MIT, archived: không).
 - Trang https://getdesign.md/license (đọc 17/12/2026, cập nhật 2/12/2026): điều khoản của 50 file DESIGN.md thêm ngày 3/12.
 - Không chạy mã hay dùng thử file của repo ngoài; mức kiểm là code-read.
+
+## Bổ sung 2026-12-18 (komako-workshop/stringers → mục 06)
+
+- Ảnh chụp bình luận có hai link người dùng gửi (18/12/2026): github.com/komako-workshop/stringers và stringers.io/en/styles/. Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=400`, HEAD `a15c61f7c150f70805514667e2d293d1beaabb7b` (2026-12-17), 76 commit, một tác giả.
+- Số liệu 18/12/2026: GitHub search API (★ 1.650, fork 136, 3 issue và PR mở, MIT, archived: không); ảnh chụp thẻ xem trước hiện 2k★, 119 fork, 2 issue (làm tròn, chụp sớm hơn).
+- Trang https://stringers.io/en/styles/ (đọc 18/12/2026): 301 phong cách UI, mỗi phong cách kèm DESIGN.md và bốn màn hình; dữ liệu lưu trên dịch vụ, không có trong repo.
+- WebSearch 18/12/2026: không tìm thấy bài viết độc lập về dự án.
+- Không chạy mã, không gọi API, không tạo khóa; mức kiểm là code-read.

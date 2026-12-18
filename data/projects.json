@@ -1,6 +1,6 @@
 {
   "meta": {
-    "snapshot_date": "2026-12-17",
+    "snapshot_date": "2026-12-18",
     "note": "Ngày snapshot là ngày tập hợp catalog, không phải ngày kiểm mọi hồ sơ. last_verified_at/verified_ref/verification_level/sources chỉ cập nhật cho phạm vi thực sự đã đọc. stars là snapshot có ngày/nguồn trong từng hồ sơ và không đại diện chất lượng. Đợt Anh Kỹ Sư AI 2026-11-23 bao phủ 1.295 link, thêm 691 hồ sơ, đối chiếu 4 repo đổi tên; 600 repo đã có giữ phạm vi cũ. Xem METHOD.md, SOURCES.md và data/collections/anhkysuai-kho.json. Ngày 2026-11-24 loại bốn hồ sơ chưa đọc lại được khỏi catalog; xem ghi chú đầu các chuyên mục 02, 12, 23.",
     "categories": [
       "coding-agent",
@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2806,
+    "count": 2807,
     "schema_version": 2
   },
   "projects": [
@@ -63646,6 +63646,32 @@
         "https://claude.com/changelog/claude-academy"
       ],
       "profile_anchor": "08-awesome-lists-learning/README.md#ch-claude-academy"
+    },
+    {
+      "name": "komako-workshop/stringers",
+      "repo": "komako-workshop/stringers",
+      "category": "design-skill",
+      "license": "MIT (repo; dữ liệu và dịch vụ stringers.io tách riêng)",
+      "stars": 1650,
+      "open_source": true,
+      "notes": "Skill/plugin 9 mảng cho app di động indie (phong cách UI iOS, chuyển động, paywall, quảng cáo, ASO, preflight, kỹ năng thiết kế, playbook, dữ liệu 520k app) kèm CLI và máy quét `stringer-preflight` (Python stdlib, 26 luật, đã đọc mã, offline, hook nộp bản tự đăng ký, agent tự bỏ qua được bằng STRINGER_PREFLIGHT_OK=1). Repo chỉ chứa skill, máy quét, CLI và 300 DESIGN.md thương hiệu; dữ liệu (301 phong cách, chuyển động, paywall, quảng cáo, ASO, CSDL) nằm trên stringers.io, khóa API `wt_` nằm trong đường dẫn URL MCP. Một tác giả, 76 commit từ 4/11/2026; số liệu quy mô là tuyên bố của dịch vụ (chưa xác minh); số lệch giữa các manifest (quảng cáo 814 và 817, hạn mức thử 20 và 8 truy vấn/ngày, 4 phiên bản). ★ 18/12/2026: 1.650, 136 fork (GitHub search API); mục 06. code-read; đọc README, LICENSE, SKILL.md, manifest, mã preflight, research.py, CLI, workflow, trang stringers.io/en/styles, chưa chạy mã, chưa gọi API, chưa chạy test. Kiểm 2026-12-18; commit a15c61f7c150f70805514667e2d293d1beaabb7b.",
+      "section": "06",
+      "id": "stringers",
+      "profile_path": "06-ui-ux-design/README.md",
+      "profile_anchor": "06-ui-ux-design/README.md#ch-stringers",
+      "last_verified_at": "2026-12-18",
+      "verified_ref": "a15c61f7c150f70805514667e2d293d1beaabb7b",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/komako-workshop/stringers/blob/a15c61f7c150f70805514667e2d293d1beaabb7b/README.md",
+        "https://github.com/komako-workshop/stringers/blob/a15c61f7c150f70805514667e2d293d1beaabb7b/LICENSE",
+        "https://github.com/komako-workshop/stringers/blob/a15c61f7c150f70805514667e2d293d1beaabb7b/skills/stringers/SKILL.md",
+        "https://github.com/komako-workshop/stringers/blob/a15c61f7c150f70805514667e2d293d1beaabb7b/cli/stringer-preflight",
+        "https://github.com/komako-workshop/stringers/blob/a15c61f7c150f70805514667e2d293d1beaabb7b/skills/stringers/scripts/research.py",
+        "https://github.com/komako-workshop/stringers/blob/a15c61f7c150f70805514667e2d293d1beaabb7b/server.json",
+        "https://github.com/komako-workshop/stringers/blob/a15c61f7c150f70805514667e2d293d1beaabb7b/design-md/README.md",
+        "https://stringers.io/en/styles/"
+      ]
     }
   ]
 }
