@@ -605,6 +605,10 @@ Mục 12 §3m có thêm phần cập nhật tại `d05123a` (12 commit từ lầ
 
 Mục 08 có bảng đối chiếu 14 tài nguyên, kèm hai hồ sơ mới: `karpathy/nn-zero-to-hero` (MIT, code-read, repo chỉ giữ mô tả và notebook, commit cuối 20/2/2024) và Claude Academy (trang chính thức của Anthropic, GA 20/8/2026, docs-read). Điều đáng nhớ: (1) link mục 11 ("CrewAI") thực ra trỏ tới `microsoft/autogen`, bị trùng với mục 12; (2) `microsoft/autogen` và `anthropics/courses` đều đã archived (15/12/2026), nên Claude Academy là bản thay thế cập nhật cho khóa của Anthropic và Microsoft Agent Framework là kế nhiệm của AutoGen; (3) "tất cả đều miễn phí" đúng với phần đọc và xem, nhưng license không đồng nhất (CC BY-NC ở `anthropics/courses`) và `GoogleCloudPlatform/generative-ai` cần dự án Google Cloud. Chi tiết: [mục 08, lộ trình học AI 14 bước](08-awesome-lists-learning/README.md#lo-trinh-hoc-ai-14-buoc).
 
+### 102. Đọc lại `VoltAgent/awesome-design-md` (17/12/2026): 134 file, nhưng 50 file không theo MIT của repo, 141,6k★
+
+Mục 06 có phần cập nhật tại `f263c87`. Số thư mục `design-md/` tăng từ 84 lên 134 (50 file thêm ngày 3/12). Điều đáng nhớ: (1) 50 file mới ghi `license: getdesign.md License`, cấm bán lại, đăng lại công khai (kể cả repo công khai), dùng huấn luyện mô hình, trong khi LICENSE của repo là MIT; (2) repo giờ chủ yếu dẫn sang getdesign.md (83 README thư mục nói nội dung đã chuyển, không có `preview.html` nào dù README gốc nói có); (3) chưa rõ 84 file cũ thuộc MIT hay license kia. Chi tiết: [mục 06, cập nhật 17/12/2026](06-ui-ux-design/README.md#awesome-design-md-2026-12-17).
+
 ## 🧭 Cách dùng kho này
 
 1. Đọc README của chuyên mục để nắm bối cảnh, bảng so sánh và điều kiện tích hợp (license, rủi ro, phương án thay thế).

@@ -36,7 +36,7 @@
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
-| [awesome-design-md](../../06-ui-ux-design/README.md#ch-awesome-design-md) | `VoltAgent/awesome-design-md` | MIT | 128.738 | đọc tài liệu 2026-11-23 | 06 | 84 DESIGN.md trích xuất từ website; |
+| [awesome-design-md](../../06-ui-ux-design/README.md#awesome-design-md-2026-12-17) | `VoltAgent/awesome-design-md` | MIT (repo; 50 file DESIGN.md mang license riêng của getdesign.md) | 141.602 | đọc mã 2026-12-17 | 06 | 134 DESIGN.md phân tích website (17/12/2026; |
 | [design-resources-for-developers](../../08-awesome-lists-learning/README.md#ch-design-resources-for-developers) | `bradtraversy/design-resources-for-developers` | MIT | 67.443 | đọc tài liệu 2026-11-23 | 08 | ★ 19/10/2026 (shields); |
 | [awesome-android-ui](../../08-awesome-lists-learning/README.md#anhkysuai-2026-11-23-wasabeef-awesome-android-ui) | `wasabeef/awesome-android-ui` | MIT | 58.634 | đọc tài liệu 2026-11-23 | 08 | Danh sách thư viện UI/UX Android kèm ví dụ hình ảnh và nhãn giấy phép. |
 | [css-protips](../../08-awesome-lists-learning/README.md#anhkysuai-2026-11-23-allthingssmitty-css-protips) | `AllThingsSmitty/css-protips` | CC0-1.0 | 30.305 | đọc tài liệu 2026-11-23 | 08 | Tuyển tập mẹo CSS ngắn kèm ví dụ và giải thích cách dùng. |

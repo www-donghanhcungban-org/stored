@@ -2264,3 +2264,10 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Bài thứ cấp qua WebSearch 15/12/2026 (chưa xác minh với trang chính thức): dev.to/amareswer/anthropic-academy-free-claude-courses-and-certificates-22ki, vanja.io/claude-academy (số khóa, chứng nhận), karpathy.ai/zero-to-hero.html, github.com/karpathy/LLM101n (ghi chú archived; chưa mở).
 - Đính chính trong bài đăng: link mục 1 bị cắt; link mục 11 ("CrewAI") trỏ tới `microsoft/autogen`; `microsoft/autogen` và `anthropics/courses` đã archived (GitHub search API, 15/12/2026).
 - Không chạy mã hay notebook của repo ngoài; mức kiểm là code-read (nn-zero-to-hero) và docs-read (Claude Academy).
+
+## Bổ sung 2026-12-17 (đọc lại VoltAgent/awesome-design-md → mục 06)
+
+- Ảnh chụp tiêu đề repo người dùng gửi (17/12/2026); repo đã có hồ sơ nên cập nhật tại chỗ, giữ id `awesome-design-md`. Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=300`, HEAD `f263c872e7ca1d41581cfee762df0017ce9018cc` (2026-12-11), 74 commit.
+- Số liệu 17/12/2026: GitHub search API (★ 141.602, fork 15.314, 310 issue và PR mở, MIT, archived: không).
+- Trang https://getdesign.md/license (đọc 17/12/2026, cập nhật 2/12/2026): điều khoản của 50 file DESIGN.md thêm ngày 3/12.
+- Không chạy mã hay dùng thử file của repo ngoài; mức kiểm là code-read.
