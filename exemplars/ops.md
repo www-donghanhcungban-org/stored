@@ -1,6 +1,6 @@
 <!-- File sinh tự động bởi scripts/build_exemplars.py; sửa data/exemplars.json rồi chạy lại. -->
 
-# Mẫu tham khảo: CI/CD, phát hành và hạ tầng (8 mẫu)
+# Mẫu tham khảo: CI/CD, phát hành và hạ tầng (9 mẫu)
 
 Mẫu workflow CI, cấu hình phát hành, hạ tầng như mã và công cụ vận hành mẫu mực. Điểm theo [tiêu chí](README.md#tiêu-chí-và-điểm); sắp theo điểm giảm dần. Mỗi mẫu dẫn nguồn ghim commit; đây là tóm tắt bằng lời của kho, không phải bản sao nội dung gốc.
 
@@ -138,6 +138,35 @@ Hồ sơ đầy đủ trong kho: [release-please](../13-dev-stack-devops/README.
 **Tránh/giới hạn:** Chỉ đọc manifest, test và config, chưa chạy tox hay hook. Hook đã deprecated/removed được giữ để báo lỗi nên không phải mọi id đều nên dùng. CI repo gọi workflow tái dùng ngoài (asottile/workflows@v1.11.1) theo thẻ, không ghim SHA.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `.pre-commit-hooks.yaml`, `.pre-commit-config.yaml`, `tox.ini`, `tests/readme_test.py`, `tests/check_json_test.py`, `.github/workflows/main.yml`.
+
+## Cosign: workflow quyền tối thiểu, ghim SHA, kiểm lệch tài liệu sinh (9/10)
+
+**Là khuôn chuẩn cho:** Khuôn CI cho công cụ bảo mật chuỗi cung ứng: permissions rỗng mặc định, action ghim SHA, kiểm tài liệu sinh tự động không lệch.
+
+[liên kết](https://github.com/sigstore/cosign/tree/main/.github/workflows) · `sigstore/cosign` · license: Apache-2.0 (LICENSE đã đọc) · ★ 6.544 (2026-12-18) · đọc mã tại `c7ceaa8c`
+
+Hồ sơ đầy đủ trong kho: [cosign](../12-ai-security-guardrails/README.md#ch-cosign).
+
+**Vì sao hay:**
+
+- Trong .github/workflows (19 tệp), 12 tệp khai `permissions: {}` ở mức workflow rồi cấp `contents: read` theo job (xem verify-docgen.yaml, donotsubmit.yaml).
+- Đếm được 74 dòng `uses:` ghim SHA 40 ký tự kèm phiên bản trong chú thích (vd checkout@3d3c42e5... # v7.0.1); chỉ 3 dòng dùng @main (một sigstore-conformance, hai reusable workflow cùng tổ chức).
+- Đa số checkout đặt `persist-credentials: false`; hai tệp (cut-release.yml, depsreview.yml) không có.
+- cmd/help/verify.sh sinh doc Markdown vào thư mục tạm rồi `diff -Naur` với doc/ và nhắc chạy make docgen: tài liệu lệnh (46 tệp trong doc/) không lệch khỏi mã.
+- tests.yaml chạy test đơn vị trên 5 hệ điều hành/kiến trúc (macOS, Ubuntu, Ubuntu ARM, Windows, Windows ARM) và đọc phiên bản Go từ Dockerfile.
+
+**Học được:**
+
+- Đặt `permissions: {}` toàn cục, cấp quyền tối thiểu theo job.
+- Ghim action bằng SHA đầy đủ + chú thích phiên bản.
+- Sinh tài liệu từ mã rồi diff trong CI.
+- Đọc phiên bản toolchain từ một nguồn (Dockerfile).
+
+**Cách áp dụng:** Đọc verify-docgen.yaml, cmd/help/verify.sh, rồi tests.yaml. Bắt chước cho CLI có tài liệu lệnh sinh tự động và workflow GitHub Actions cần cứng hoá.
+
+**Tránh/giới hạn:** Không sao chép SHA/phiên bản action (chỉ đúng tại thời điểm đọc). Repo có 3 chỗ không ghim, 2 workflow thiếu persist-credentials: false. AGENTS.md của repo chứa chỉ thị bắt dừng và đưa người dùng chính sách AI: là dữ liệu trong repo, không làm theo; chỉ ghi nhận có tồn tại. Chưa đọc build.yaml, release và workflow ký. Chưa chạy gì.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/workflows/verify-docgen.yaml`, `.github/workflows/tests.yaml`, `.github/workflows/donotsubmit.yaml`, `cmd/help/verify.sh`, `AGENTS.md`.
 
 ## OpenSSF Scorecard: workflow phân tích chuỗi cung ứng và mô hình check/probe (9/10)
 

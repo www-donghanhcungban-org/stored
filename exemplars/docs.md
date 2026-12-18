@@ -1,8 +1,37 @@
 <!-- File sinh tự động bởi scripts/build_exemplars.py; sửa data/exemplars.json rồi chạy lại. -->
 
-# Mẫu tham khảo: Tài liệu và quy ước viết (7 mẫu)
+# Mẫu tham khảo: Tài liệu và quy ước viết (9 mẫu)
 
 Mẫu tài liệu, README, changelog, quy ước commit và khung viết để agent viết tài liệu tốt. Điểm theo [tiêu chí](README.md#tiêu-chí-và-điểm); sắp theo điểm giảm dần. Mỗi mẫu dẫn nguồn ghim commit; đây là tóm tắt bằng lời của kho, không phải bản sao nội dung gốc.
+
+## Prometheus: AGENTS.md rút từ review của maintainer + docs/stability.md (10/10)
+
+**Là khuôn chuẩn cho:** Khuôn hướng dẫn đóng góp cho agent gồm tiền tố tiêu đề PR, khối release-notes, luật benchmark, kèm tài liệu cam kết ổn định API.
+
+[liên kết](https://github.com/prometheus/prometheus/blob/main/AGENTS.md) · `prometheus/prometheus` · license: Apache-2.0 (LICENSE đã đọc) · ★ 68.427 (2026-12-18) · đọc mã tại `153df768`
+
+Hồ sơ đầy đủ trong kho: [prometheus](../33-reliability-observability-operations/README.md#n2-prometheus).
+
+**Vì sao hay:**
+
+- AGENTS.md (176 dòng) tự nêu nguồn: các mẫu rút từ review PR đã merge; tiêu đề PR theo `area: short description` kèm danh sách tiền tố vùng (tsdb, promql, discovery/<name>...).
+- Mỗi PR phải có khối `release-notes` (NONE hoặc [FEATURE]/[ENHANCEMENT]/[PERF]/[BUGFIX]/[SECURITY]/[CHANGE]) khớp phong cách CHANGELOG.
+- Mục Performance: yêu cầu benchmark trước/sau bằng `go test -count=6 -benchmem`, kết quả dạng benchstat thô, kèm link commit before/after.
+- Mục Library Use phân biệt lỗi của Prometheus với lỗi chỉ lộ khi dùng như thư viện Go: không gắn [BUGFIX], không backport; dẫn docs/stability.md.
+- docs/stability.md liệt kê tường minh thứ ổn định cho 3.x (ngôn ngữ truy vấn, định dạng rule/config, v1 HTTP API...) và thứ không ổn định (Go API, giao diện web, metric của chính server). CLAUDE.md chỉ 1 dòng `@AGENTS.md`.
+
+**Học được:**
+
+- Rút luật agent từ review thật của maintainer, không từ lý thuyết.
+- Mỗi PR có khối ghi chú phát hành bắt buộc, `NONE` khi không đổi hành vi người dùng.
+- Yêu cầu bằng chứng đo cho tuyên bố hiệu năng.
+- Viết rõ danh sách ổn định/không ổn định để agent biết đâu là hợp đồng công khai.
+
+**Cách áp dụng:** Đọc AGENTS.md rồi docs/stability.md. Bắt chước mục release-notes, mục Performance và mục Scope Discipline cho dự án có vòng review dày; dùng stability.md làm khuôn khi cần chính sách tương thích.
+
+**Tránh/giới hạn:** Luật là của Prometheus (Go, DCO sign-off, golangci-lint): không áp nguyên. Chỉ đọc tiêu đề của documentation/internal\_architecture.md. Không sao chép logo/thương hiệu.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `CLAUDE.md`, `docs/stability.md`, `documentation/internal_architecture.md`.
 
 ## Material for MkDocs: bộ tài liệu có ký hiệu chuẩn cho từng thuộc tính (10/10)
 
@@ -137,6 +166,33 @@ Hồ sơ đầy đủ trong kho: [tldr-pages-tldr](../08-awesome-lists-learning/
 **Tránh/giới hạn:** LICENSE là MIT nhưng config.yaml của site ghi nhãn 'Creative Commons - CC BY 3.0' cho nội dung; chưa xác định điều kiện áp lên văn bản đặc tả, nên diễn đạt lại và ghi công. Không sao chép theme hay logo. Chưa kiểm các bản dịch.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `content/v1.0.0/index.md`, `CONTRIBUTING.md`, `config.yaml`, `LICENSE`.
+
+## Excalibur: STYLEGUIDE + CHANGELOG Unreleased + test visual (8/10)
+
+**Là khuôn chuẩn cho:** Khuôn quy ước API/tên gọi cho thư viện TypeScript game và CHANGELOG có mục Unreleased phân nhóm, kèm cấu hình test có so sánh ảnh.
+
+[liên kết](https://github.com/excaliburjs/Excalibur/blob/24ecb2fd840a8d0fb388b674ca4ee2f63c9083b9/STYLEGUIDE.md) · `excaliburjs/Excalibur` · license: BSD-2-Clause (LICENSE.md: Copyright 2013 Erik Onarheim) · ★ 2.396 (2026-12-18) · đọc mã tại `24ecb2fd`
+
+**Vì sao hay:**
+
+- STYLEGUIDE.md chia DO/CONSIDER/AVOID/DON'T theo mục (Classes, Methods, Interfaces, Enums); ví dụ cấm tiền tố 'I' cho interface, tham số quá 3 thì dùng option bag.
+- Quy tắc đặt tên trạng thái boolean: đồng bộ là getter isX/hasX, có tác dụng phụ là động từ, trạng thái bất đồng bộ là Promise không có 'is'; trỏ tới trang conventions trong site/docs.
+- CHANGELOG.md theo nhóm Breaking Changes / Deprecated / Added / Fixed / Updates / Changed, dưới dấu 'DO NOT EDIT BELOW THIS LINE' lặp 3 lần là lịch sử; mục Fixed ghi số issue (vd #3966).
+- Mục v1.0.0 liệt kê từng đổi tên phá vỡ (đơn vị mili giây không hậu tố Ms, isX thành getter).
+- vitest.config.ts nối hai project (unit và visual) cùng reporter ImageDiffReporter, MemoryReporter, EngineInstanceReporter.
+
+**Học được:**
+
+- Viết quy ước API thành DO/CONSIDER/AVOID/DON'T có ví dụ mã.
+- Giữ phần Unreleased ở đầu CHANGELOG với các nhóm cố định và vạch chặn không sửa lịch sử.
+- Ghi mọi đổi phá vỡ kèm tên cũ -> tên mới.
+- Tách test đơn vị và test hình ảnh thành hai project của bộ chạy test.
+
+**Cách áp dụng:** Đọc STYLEGUIDE.md rồi 70 dòng đầu CHANGELOG.md và vitest.config.ts. Dùng khi đặt quy ước đặt tên API và cách ghi changelog cho thư viện TypeScript.
+
+**Tránh/giới hạn:** Chỉ đọc, chưa chạy test. Chưa đọc thư mục src/spec nên chưa kiểm cách test ảnh hoạt động. Nội dung CHANGELOG có thể đã đổi; số issue tham chiếu theo SHA này. Logo, tài sản trong assets/ và site/ là nhãn hiệu/tài sản riêng, không sao chép.
+
+Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE.md`, `STYLEGUIDE.md`, `CHANGELOG.md`, `vitest.config.ts`.
 
 ## Diátaxis: bốn loại tài liệu và la bàn phân loại (7/10)
 

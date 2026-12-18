@@ -1,6 +1,6 @@
 <!-- File sinh tự động bởi scripts/build_exemplars.py; sửa data/exemplars.json rồi chạy lại. -->
 
-# Mẫu tham khảo: Chỉ dẫn, skill và prompt cho agent (22 mẫu)
+# Mẫu tham khảo: Chỉ dẫn, skill và prompt cho agent (24 mẫu)
 
 Mẫu AGENTS.md, SKILL.md và bộ chỉ dẫn viết tốt để agent học cách viết chỉ dẫn. Điểm theo [tiêu chí](README.md#tiêu-chí-và-điểm); sắp theo điểm giảm dần. Mỗi mẫu dẫn nguồn ghim commit; đây là tóm tắt bằng lời của kho, không phải bản sao nội dung gốc.
 
@@ -230,6 +230,33 @@ Hồ sơ đầy đủ trong kho: [pydanticai](../02-agent-frameworks/README.md#c
 **Tránh/giới hạn:** Luật gốc cấm agent ghi mình là co-author trên commit; đó là quy ước riêng của dự án này, không áp dụng nguyên cho dự án khác (có thể xung đột với quy ước ghi nguồn của dự án bạn). Nhiều luật gắn tên nội bộ (cassetter, inline-snapshot, agent\_docs/). File phụ agent\_docs/ và các AGENTS.md con còn lại chưa đọc. Không sao chép tên/nhãn hiệu Pydantic.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `pydantic_ai_slim/pydantic_ai/models/AGENTS.md`, `tests/AGENTS.md`.
+
+## React Email: skill cho agent kèm kịch bản test baseline/regression (10/10)
+
+**Là khuôn chuẩn cho:** Khuôn skill miền hẹp (email HTML): quy tắc cứng theo giới hạn client, câu hỏi làm rõ trước khi viết mã, và TESTS.md đo hành vi agent có/không có skill.
+
+[liên kết](https://github.com/resend/react-email/tree/canary/skills/react-email) · `resend/react-email` · license: MIT (LICENSE.md đã đọc: Copyright 2024 Plus Five Five, Inc; SKILL.md frontmatter ghi license: MIT) · ★ 20.074 (2026-12-18) · đọc mã tại `d8f229df`
+
+**Vì sao hay:**
+
+- SKILL.md (400 dòng) có frontmatter name/description kèm giấy phép và version, mô tả liệt kê tình huống kích hoạt (welcome, reset mật khẩu, đơn hàng...).
+- Mục Key Rules ghi luật cứng có lý do: Tailwind kèm pixelBasedPreset (client không hỗ trợ rem), không flexbox/grid, tránh media query, bảng 'Required Classes' (Button cần box-border, border cần border-solid).
+- Mục Before Writing Code bắt agent hỏi trước 4 thứ: màu thương hiệu, logo (PNG/JPG), phong cách, URL production, rồi không hardcode localhost.
+- TESTS.md (936 dòng, 29 mục `### Test`) chạy kịch bản không có skill để lấy baseline rồi có skill để kiểm, ghi kết quả baseline/verified/regression kèm ngày và tiêu chí đạt.
+- Tách tham chiếu sâu ra references/ (COMPONENTS, STYLING, I18N, PATTERNS, SENDING, EDITOR); AGENTS.md ngắn (36 dòng) yêu cầu changeset một dòng dưới 250 ký tự.
+
+**Học được:**
+
+- Viết giới hạn của môi trường đích thành quy tắc cứng kèm lý do.
+- Skill nên có bước hỏi làm rõ trước khi sinh mã.
+- Giữ file test hành vi cho skill: baseline không skill, kết quả có skill, tiêu chí đạt.
+- SKILL.md ngắn, chi tiết chuyển sang references/.
+
+**Cách áp dụng:** Đọc SKILL.md (Key Rules, Required Classes, Before Writing Code), rồi TESTS.md vài mục đầu, rồi AGENTS.md. Bắt chước cấu trúc khi viết skill cho miền có ràng buộc môi trường chặt (email, PDF, in ấn).
+
+**Tránh/giới hạn:** Skill gắn thương hiệu Resend (metadata, link tài liệu, gửi qua Resend): không sao chép phần thương hiệu và tên sản phẩm. Số tuyên bố 'pass' trong TESTS.md chưa tự đo: tuyên bố → chưa tự đo.
+
+Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `skills/react-email/SKILL.md`, `skills/react-email/TESTS.md`, `skills/react-email/references/STYLING.md`, `skills/react-email/README.md`, `AGENTS.md`.
 
 ## AGENTS.md của Superpowers (cổng đóng góp dành cho agent) (9/10)
 
@@ -616,3 +643,32 @@ Hồ sơ đầy đủ trong kho: [openai-cookbook](../17-prompt-engineering/READ
 **Tránh/giới hạn:** Chưa đọc các notebook prompt (Prompt\_migration\_guide, Optimize\_Prompts), nên không đánh giá nội dung prompt; mục 'Recent Learnings' chủ yếu về realtime evals và rất đặc thù. Chỉ chạy bằng đọc, chưa chạy check\_notebooks.py. Hình ảnh/nhãn hiệu OpenAI không sao chép.
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `.github/registry_schema.json`, `.github/scripts/check_notebooks.py`, `LICENSE`.
+
+## FormatJS: AGENTS.md + knowledge-base theo tầng phụ thuộc (8/10)
+
+**Là khuôn chuẩn cho:** Khuôn AGENTS.md cho monorepo đa ngôn ngữ (TS/Rust/Python/C++) trỏ vào knowledge-base đánh số, luật ranh giới package và luật giữ tương đương giữa các bản cài đặt.
+
+[liên kết](https://github.com/formatjs/formatjs/blob/main/AGENTS.md) · `formatjs/formatjs` · license: Không có LICENSE gốc; theo package: MIT (packages/cli/LICENSE.md, đã đọc), BSD-3-Clause (packages/react-intl/package.json); chưa kiểm các package còn lại · ★ 14.770 (2026-12-18) · đọc mã tại `010ef07c`
+
+Hồ sơ đầy đủ trong kho: [formatjs](../13-dev-stack-devops/README.md#anhkysuai-2026-11-23-formatjs).
+
+**Vì sao hay:**
+
+- AGENTS.md (251 dòng) mở đầu bằng 'Start With The Knowledge Base' trỏ tới các trang đánh số (001-repo-layout, 002, 003, 010, 011, 012...); knowledge-base có 37 mục.
+- Mục Hard Rules cụ thể, kiểm được: không chạy `bazel clean`, mọi build/test qua Bazel, chạy `bazel run //:gazelle` sau khi đổi đồ thị import.
+- knowledge-base/002 chia package thành Layer 0-4 với quy tắc 'mỗi tầng chỉ phụ thuộc tầng dưới'; AGENTS.md cấm barrel index.ts cho package nội bộ, chỉ cho package công khai.
+- Luật tương đương: `eslint-plugin-formatjs` và `crates/formatjs_linter` là cặp cài đặt; đổi một bên phải cập nhật cả hai và chạy bộ conformance (lệnh bazel test ghi sẵn).
+- knowledge-base/010-script-conventions.md quy định mẫu script (Args kiểu hoá, main(args), không parse XML bằng regex), và CLAUDE.md (82 dòng) lặp lại luật gốc bằng @-import.
+
+**Học được:**
+
+- Tách luật cứng (AGENTS.md) khỏi tri thức kiến trúc (knowledge-base đánh số), AGENTS.md chỉ trỏ.
+- Ghi tầng phụ thuộc và cấm phụ thuộc ngược.
+- Khi có hai bản cài đặt của cùng hành vi, ghi luật song song bắt buộc kèm lệnh test.
+- Coi tài liệu migrations/ là kế hoạch lịch sử, đối chiếu với BUILD thật.
+
+**Cách áp dụng:** Đọc AGENTS.md mục Hard Rules, Imports And Package Boundaries và Linter Parity, rồi knowledge-base/002. Bắt chước cho monorepo có nhiều ngôn ngữ hoặc nhiều tầng package.
+
+**Tránh/giới hạn:** Gắn chặt với Bazel (không phải dự án nào cũng hợp). Repo không có LICENSE ở gốc: license theo từng package (packages/cli/LICENSE.md là MIT; packages/react-intl/package.json ghi BSD-3-Clause); chưa kiểm hết các package. CLAUDE.md và AGENTS.md có lặp nội dung, khuôn tốt hơn là chỉ import.
+
+Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `AGENTS.md`, `CLAUDE.md`, `knowledge-base/002-ts-package-dependency-hierarchy.md`, `knowledge-base/010-script-conventions.md`, `packages/cli/LICENSE.md`.

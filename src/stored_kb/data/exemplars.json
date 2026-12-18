@@ -1,7 +1,7 @@
 {
   "meta": {
     "threshold": 6,
-    "count": 106,
+    "count": 147,
     "as_of": "2026-12-18"
   },
   "items": [
@@ -678,6 +678,54 @@
       "score": 10
     },
     {
+      "id": "prometheus-agents-md-review-derived-and-stability",
+      "type": "docs",
+      "name": "Prometheus: AGENTS.md rút từ review của maintainer + docs/stability.md",
+      "repo": "prometheus/prometheus",
+      "url": "https://github.com/prometheus/prometheus/blob/main/AGENTS.md",
+      "exemplar_of": "Khuôn hướng dẫn đóng góp cho agent gồm tiền tố tiêu đề PR, khối release-notes, luật benchmark, kèm tài liệu cam kết ổn định API.",
+      "why_good": [
+        "AGENTS.md (176 dòng) tự nêu nguồn: các mẫu rút từ review PR đã merge; tiêu đề PR theo `area: short description` kèm danh sách tiền tố vùng (tsdb, promql, discovery/<name>...).",
+        "Mỗi PR phải có khối `release-notes` (NONE hoặc [FEATURE]/[ENHANCEMENT]/[PERF]/[BUGFIX]/[SECURITY]/[CHANGE]) khớp phong cách CHANGELOG.",
+        "Mục Performance: yêu cầu benchmark trước/sau bằng `go test -count=6 -benchmem`, kết quả dạng benchstat thô, kèm link commit before/after.",
+        "Mục Library Use phân biệt lỗi của Prometheus với lỗi chỉ lộ khi dùng như thư viện Go: không gắn [BUGFIX], không backport; dẫn docs/stability.md.",
+        "docs/stability.md liệt kê tường minh thứ ổn định cho 3.x (ngôn ngữ truy vấn, định dạng rule/config, v1 HTTP API...) và thứ không ổn định (Go API, giao diện web, metric của chính server). CLAUDE.md chỉ 1 dòng `@AGENTS.md`."
+      ],
+      "learn": [
+        "Rút luật agent từ review thật của maintainer, không từ lý thuyết.",
+        "Mỗi PR có khối ghi chú phát hành bắt buộc, `NONE` khi không đổi hành vi người dùng.",
+        "Yêu cầu bằng chứng đo cho tuyên bố hiệu năng.",
+        "Viết rõ danh sách ổn định/không ổn định để agent biết đâu là hợp đồng công khai."
+      ],
+      "apply": "Đọc AGENTS.md rồi docs/stability.md. Bắt chước mục release-notes, mục Performance và mục Scope Discipline cho dự án có vòng review dày; dùng stability.md làm khuôn khi cần chính sách tương thích.",
+      "avoid": "Luật là của Prometheus (Go, DCO sign-off, golangci-lint): không áp nguyên. Chỉ đọc tiêu đề của documentation/internal_architecture.md. Không sao chép logo/thương hiệu.",
+      "license": "Apache-2.0 (LICENSE đã đọc)",
+      "stars": 68427,
+      "stars_date": "2026-12-18",
+      "verified_ref": "153df76876f37533bff564c74e361a04578ae3dd",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/stability.md",
+        "documentation/internal_architecture.md"
+      ],
+      "catalog_id": "prometheus",
+      "sources": [
+        "https://github.com/prometheus/prometheus/blob/153df76876f37533bff564c74e361a04578ae3dd/AGENTS.md",
+        "https://github.com/prometheus/prometheus/blob/153df76876f37533bff564c74e361a04578ae3dd/CLAUDE.md",
+        "https://github.com/prometheus/prometheus/blob/153df76876f37533bff564c74e361a04578ae3dd/docs/stability.md",
+        "https://github.com/prometheus/prometheus/blob/153df76876f37533bff564c74e361a04578ae3dd/documentation/internal_architecture.md"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
       "id": "nanogpt-training-script-pattern",
       "type": "data",
       "name": "nanoGPT: kịch bản huấn luyện GPT một file, cấu hình bằng biến toàn cục",
@@ -721,6 +769,57 @@
         "https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/configurator.py",
         "https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/config/train_shakespeare_char.py",
         "https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/data/shakespeare_char/prepare.py"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "rustlings-exercise-solution-pairs",
+      "type": "edu",
+      "name": "Rustlings: bài tập lỗi biên dịch + lời giải có chú thích + info.toml",
+      "repo": "rust-lang/rustlings",
+      "url": "https://github.com/rust-lang/rustlings/blob/main/CONTRIBUTING.md",
+      "exemplar_of": "Khuôn bài tập lập trình tự học: một tệp lỗi có dấu TODO, một tệp lời giải giải thích, một bản ghi metadata kèm gợi ý.",
+      "why_good": [
+        "Thấy đúng 95 tệp .rs trong exercises/ (25 thư mục chủ đề 00_intro..24_async), 95 tệp trong solutions/ và 95 khối [[exercises]] trong info.toml: ba nơi khớp 1-1.",
+        "exercises/06_move_semantics/move_semantics2.rs chứa lỗi biên dịch trong test kèm một dòng `// TODO:` nêu mục tiêu; solutions/ cùng tên sửa lỗi bằng clone và có chú thích giải thích lý do.",
+        "info.toml mỗi bài có name, dir, hint nhiều dòng, và cờ test = false/skip_check_unsolved cho trường hợp riêng; có format_version = 1 và welcome/final message.",
+        "CONTRIBUTING.md quy trình thêm bài 5 bước (đặt tên, README chủ đề trỏ sách, TODO, lời giải có chú thích, metadata) và Chính sách dùng LLM (ghi rõ cấm sinh mô tả PR).",
+        "tests/integration_tests.rs có các ca run_compilation_success/failure, run_test_success/failure, hint, init: bản thân công cụ chạy bài có test."
+      ],
+      "learn": [
+        "Mỗi bài = đề lỗi + lời giải có chú thích + metadata gợi ý, giữ khớp số lượng.",
+        "Một dòng TODO định vị chỗ học viên phải sửa.",
+        "Gợi ý trong metadata chỉ trỏ tài liệu, không lộ đáp án.",
+        "README chủ đề liên kết sách giáo trình, nêu nguồn gốc bài."
+      ],
+      "apply": "Đọc CONTRIBUTING.md (Adding An Exercise), một cặp exercises/06_move_semantics/move_semantics2.rs với solutions/ cùng tên, rồi info.toml. Bắt chước cho khoá học thực hành bất kỳ ngôn ngữ nào.",
+      "avoid": "Một số bài chuyển thể từ tác giả khác (README 06_move_semantics ghi nguồn pnkfelix): giữ ghi công. Tên/logo Rust và hình cua là nhãn hiệu, không sao chép. Chưa chạy công cụ hoặc test.",
+      "license": "MIT (LICENSE đã đọc)",
+      "stars": 65082,
+      "stars_date": "2026-12-18",
+      "verified_ref": "e636ebeffee74f77b0bb1d6efa6e3f530447fa51",
+      "verification_level": "code-read",
+      "files_read": [
+        "CONTRIBUTING.md",
+        "info.toml",
+        "exercises/06_move_semantics/move_semantics2.rs",
+        "solutions/06_move_semantics/move_semantics2.rs",
+        "exercises/06_move_semantics/README.md",
+        "tests/integration_tests.rs"
+      ],
+      "catalog_id": "rust-lang-rustlings",
+      "sources": [
+        "https://github.com/rust-lang/rustlings/blob/e636ebeffee74f77b0bb1d6efa6e3f530447fa51/CONTRIBUTING.md",
+        "https://github.com/rust-lang/rustlings/blob/e636ebeffee74f77b0bb1d6efa6e3f530447fa51/info.toml",
+        "https://github.com/rust-lang/rustlings/blob/e636ebeffee74f77b0bb1d6efa6e3f530447fa51/exercises/06_move_semantics/move_semantics2.rs",
+        "https://github.com/rust-lang/rustlings/blob/e636ebeffee74f77b0bb1d6efa6e3f530447fa51/solutions/06_move_semantics/move_semantics2.rs",
+        "https://github.com/rust-lang/rustlings/blob/e636ebeffee74f77b0bb1d6efa6e3f530447fa51/tests/integration_tests.rs"
       ],
       "score_parts": {
         "fame": 3,
@@ -867,6 +966,105 @@
         "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/.github/workflows/run-tests.yml",
         "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/.github/workflows/publish.yml",
         "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/.github/workflows/zizmor.yml"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "expo-haptics-native-module-package",
+      "type": "mobile",
+      "name": "expo-haptics: một gói module native hoàn chỉnh (TS + Swift + Kotlin + web)",
+      "repo": "expo/expo",
+      "url": "https://github.com/expo/expo/blob/e319bd26dfd5e0b30f94355f950ec1687580cc23/packages/expo-haptics/src/Haptics.ts",
+      "exemplar_of": "Khuôn một gói Expo nhỏ trọn vẹn: API TypeScript, bản triển khai iOS/Android/web riêng, cấu hình module và test Android.",
+      "why_good": [
+        "src/Haptics.ts (66 dòng): mỗi hàm kiểm `ExpoHaptics?.<fn>` và ném `UnavailabilityError('Haptics', 'notificationAsync')` khi thiếu native; hàm riêng Android thoát sớm nếu `Platform.OS !== 'android'`.",
+        "ios/HapticsModule.swift (70 dòng) đánh dấu từng hàm `@MainActor` (3 lần) kèm chú thích vì generator phản hồi xúc giác phải chạy trên main thread; enum Swift có `toFeedbackType()` ánh xạ giá trị chuỗi từ JS.",
+        "Android HapticsModule.kt (56 dòng) dùng `suspend` + `withContext(Dispatchers.IO)` cho rung, `Dispatchers.Main` cho view; rẽ nhánh theo SDK (VibratorManager từ S, VibrationEffect từ O).",
+        "ExpoHaptics.web.ts (91 dòng) có bản web riêng: bảng mẫu rung (`[NotificationFeedbackType.Error]: [60, 100, 60, 100, 60]`) và fallback cho iOS Safari.",
+        "HapticsModuleTest.kt (107 dòng) kiểm hợp đồng JS-native: giá trị enum đi qua biên giới đúng như JS gửi, mẫu rung từng loại, ánh xạ hằng số Android; expo-module.config.json (10 dòng) khai báo platforms [apple, android] và publication Maven."
+      ],
+      "learn": [
+        "Tách bề mặt TS khỏi triển khai native theo nền tảng; file `.web.ts` cho web.",
+        "Luôn có đường lỗi rõ khi API không khả dụng thay vì im lặng.",
+        "Gắn luồng thực thi đúng (main/IO) bằng chú thích ở khai báo hàm.",
+        "Kiểm thử hợp đồng enum chuỗi giữa JS và native."
+      ],
+      "apply": "Đọc src/Haptics.ts, rồi ios/HapticsModule.swift, android/.../HapticsModule.kt, cuối cùng HapticsModuleTest.kt. Dùng làm khuôn khi viết module native Expo nhỏ hoặc API đa nền tảng có fallback.",
+      "avoid": "Brief gợi ý expo-router hoặc expo-modules-core nhưng hai thư mục không có trong clone nông (ls-tree không thấy), nên chọn expo-haptics. Chưa đọc package.json/CHANGELOG, chưa chạy test. Macro `@ExpoModule`/`@JS` thuộc API v2 mới, có thể thay đổi. Logo/tên Expo là nhãn hiệu: không sao chép.",
+      "license": "MIT (LICENSE gốc repo đọc thật, bản quyền 650 Industries, Inc.)",
+      "stars": 54154,
+      "stars_date": "2026-12-18",
+      "verified_ref": "e319bd26dfd5e0b30f94355f950ec1687580cc23",
+      "verification_level": "code-read",
+      "files_read": [
+        "packages/expo-haptics/src/Haptics.ts",
+        "packages/expo-haptics/src/ExpoHaptics.web.ts",
+        "packages/expo-haptics/ios/HapticsModule.swift",
+        "packages/expo-haptics/android/src/main/java/expo/modules/haptics/HapticsModule.kt",
+        "packages/expo-haptics/android/src/test/java/expo/modules/haptics/HapticsModuleTest.kt",
+        "packages/expo-haptics/expo-module.config.json"
+      ],
+      "catalog_id": "expo-expo",
+      "sources": [
+        "https://github.com/expo/expo/blob/e319bd26dfd5e0b30f94355f950ec1687580cc23/packages/expo-haptics/src/Haptics.ts",
+        "https://github.com/expo/expo/blob/e319bd26dfd5e0b30f94355f950ec1687580cc23/packages/expo-haptics/src/ExpoHaptics.web.ts",
+        "https://github.com/expo/expo/blob/e319bd26dfd5e0b30f94355f950ec1687580cc23/packages/expo-haptics/ios/HapticsModule.swift",
+        "https://github.com/expo/expo/blob/e319bd26dfd5e0b30f94355f950ec1687580cc23/packages/expo-haptics/android/src/main/java/expo/modules/haptics/HapticsModule.kt",
+        "https://github.com/expo/expo/blob/e319bd26dfd5e0b30f94355f950ec1687580cc23/packages/expo-haptics/android/src/test/java/expo/modules/haptics/HapticsModuleTest.kt",
+        "https://github.com/expo/expo/blob/e319bd26dfd5e0b30f94355f950ec1687580cc23/packages/expo-haptics/expo-module.config.json"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "bevy-ecs-guide-and-example-registry",
+      "type": "game",
+      "name": "Bevy: ecs_guide và cách đăng ký ví dụ",
+      "repo": "bevyengine/bevy",
+      "url": "https://github.com/bevyengine/bevy/blob/2dd36e64b87b39adcb0282fd1cac282c1588819d/examples/ecs/ecs_guide.rs",
+      "exemplar_of": "Khuôn ví dụ hướng dẫn ECS chạy được, tự giải thích, mỗi ví dụ một khái niệm và có mục metadata trong Cargo.toml.",
+      "why_good": [
+        "examples/ecs/ecs_guide.rs mở đầu bằng định nghĩa Component, Entity, Resource, System rồi dựng mini game gồm Player, Score, PlayerStreak, GameState, GameRules có chú thích từng bước.",
+        "Minh hoạ thứ tự hệ thống: add_systems(Startup/Update/Last), .chain(), before/after, SystemSet.",
+        "fixed_timestep.rs chỉ 40 dòng, một khái niệm: FixedUpdate với Time::<Fixed>::from_seconds(0.5) đối lập Update.",
+        "Cargo.toml đăng ký mỗi ví dụ bằng [[example]] với doc-scrape-examples = true và [package.metadata.example.<tên>] có name và description."
+      ],
+      "learn": [
+        "Mỗi ví dụ nhỏ một khái niệm, doc comment //! ở đầu file nêu mục đích.",
+        "Ví dụ hướng dẫn chạy được, dùng chú thích để dạy từng dòng.",
+        "Đăng ký ví dụ trong manifest kèm metadata để sinh trang danh mục.",
+        "Tách logic thành component, resource, system; điều khiển thứ tự bằng chain/before/after."
+      ],
+      "apply": "Đọc ecs_guide.rs rồi fixed_timestep.rs, sau đó đoạn [[example]] tương ứng trong Cargo.toml. Bắt chước khi viết thư mục ví dụ cho thư viện/engine để làm tài liệu sống.",
+      "avoid": "Chỉ đọc, chưa chạy. Hồ sơ Bevy đã có trong catalog (id bevyengine-bevy); mẫu này chỉ về thư mục examples/ecs. Bevy phát hành theo hai license (LICENSE-MIT và LICENSE-APACHE); đã đọc đầu LICENSE-MIT, chưa đọc Apache. Assets trong assets/ có nguồn và license riêng, không sao chép. API đổi nhanh giữa các bản, ví dụ chỉ đúng với SHA này.",
+      "license": "MIT OR Apache-2.0 (hai file LICENSE-MIT, LICENSE-APACHE; GitHub API ghi Apache-2.0)",
+      "stars": 50575,
+      "stars_date": "2026-12-18",
+      "verified_ref": "2dd36e64b87b39adcb0282fd1cac282c1588819d",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE-MIT",
+        "examples/ecs/ecs_guide.rs",
+        "examples/ecs/fixed_timestep.rs",
+        "Cargo.toml"
+      ],
+      "catalog_id": "bevyengine-bevy",
+      "sources": [
+        "https://github.com/bevyengine/bevy/blob/2dd36e64b87b39adcb0282fd1cac282c1588819d/examples/ecs/ecs_guide.rs",
+        "https://github.com/bevyengine/bevy/blob/2dd36e64b87b39adcb0282fd1cac282c1588819d/examples/ecs/fixed_timestep.rs",
+        "https://github.com/bevyengine/bevy/blob/2dd36e64b87b39adcb0282fd1cac282c1588819d/Cargo.toml",
+        "https://github.com/bevyengine/bevy/blob/2dd36e64b87b39adcb0282fd1cac282c1588819d/LICENSE-MIT"
       ],
       "score_parts": {
         "fame": 3,
@@ -1026,6 +1224,101 @@
       "score": 10
     },
     {
+      "id": "android-architecture-samples-viewmodel-fake-testing",
+      "type": "mobile",
+      "name": "Android architecture-samples: ViewModel + Repository + fake test",
+      "repo": "android/architecture-samples",
+      "url": "https://github.com/android/architecture-samples/blob/ee66e1526b84c026615df032c705842b7d2a521f/app/src/main/java/com/example/android/architecture/blueprints/todoapp/tasks/TasksViewModel.kt",
+      "exemplar_of": "Khuôn kiến trúc Android với một luồng UiState trong ViewModel, Repository làm nguồn sự thật duy nhất và test đơn vị dùng fake dùng chung.",
+      "why_good": [
+        "TasksViewModel.kt: data class TasksUiState gộp items, isLoading, filter, userMessage; uiState là combine của nhiều flow rồi stateIn(started = WhileUiSubscribed, initialValue = TasksUiState(isLoading = true)).",
+        "Bộ lọc được giữ trong SavedStateHandle nên sống qua việc tiến trình bị kill.",
+        "DefaultTaskRepository.kt nhận dispatcher và scope qua Hilt (@DefaultDispatcher, @ApplicationScope) thay vì hard-code.",
+        "shared-test/.../MainCoroutineRule.kt đặt Dispatchers.Main thành UnconfinedTestDispatcher() và resetMain khi xong; shared-test còn chứa FakeTaskRepository, FakeTaskDao, FakeNetworkDataSource dùng chung cho test đơn vị và instrumented.",
+        "TasksViewModelTest.kt dùng FakeTaskRepository, ghi chú khi test cần StandardTestDispatcher để kiểm tra cờ loading."
+      ],
+      "learn": [
+        "Một UiState bất biến cho mỗi màn hình, biểu diễn trạng thái tải/lỗi bằng kiểu Async.",
+        "Dependency (repository, dispatcher, scope) tiêm qua constructor để thay bằng fake khi test.",
+        "Đặt fake và rule test dùng chung trong module riêng (shared-test).",
+        "Giữ trạng thái UI cần khôi phục trong SavedStateHandle."
+      ],
+      "apply": "Đọc TasksViewModel.kt, DefaultTaskRepository.kt, MainCoroutineRule.kt rồi TasksViewModelTest.kt. Áp dụng cho app Android dùng Compose + Hilt + Flow cần mô hình ViewModel nhất quán.",
+      "avoid": "Chỉ đọc, chưa build. Là mẫu minh hoạ nên đơn giản hơn app thực (một module app, không tách feature module; so nowinandroid). Font Open Sans và hình trong res/ là tài sản riêng, không sao chép.",
+      "license": "Apache-2.0 (LICENSE)",
+      "stars": 45931,
+      "stars_date": "2026-12-18",
+      "verified_ref": "ee66e1526b84c026615df032c705842b7d2a521f",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "app/src/main/java/com/example/android/architecture/blueprints/todoapp/tasks/TasksViewModel.kt",
+        "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/DefaultTaskRepository.kt",
+        "app/src/test/java/com/example/android/architecture/blueprints/todoapp/tasks/TasksViewModelTest.kt",
+        "shared-test/src/main/java/com/example/android/architecture/blueprints/todoapp/MainCoroutineRule.kt"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/android/architecture-samples/blob/ee66e1526b84c026615df032c705842b7d2a521f/app/src/main/java/com/example/android/architecture/blueprints/todoapp/tasks/TasksViewModel.kt",
+        "https://github.com/android/architecture-samples/blob/ee66e1526b84c026615df032c705842b7d2a521f/app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/DefaultTaskRepository.kt",
+        "https://github.com/android/architecture-samples/blob/ee66e1526b84c026615df032c705842b7d2a521f/app/src/test/java/com/example/android/architecture/blueprints/todoapp/tasks/TasksViewModelTest.kt",
+        "https://github.com/android/architecture-samples/blob/ee66e1526b84c026615df032c705842b7d2a521f/shared-test/src/main/java/com/example/android/architecture/blueprints/todoapp/MainCoroutineRule.kt"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "fd-cli-exit-codes-and-integration-tests",
+      "type": "cli",
+      "name": "fd: mã thoát, NO_COLOR/TTY và bộ test tích hợp trên thư mục tạm",
+      "repo": "sharkdp/fd",
+      "url": "https://github.com/sharkdp/fd/blob/d5e53849ce96ee1dd8a9a8daa50942bc820d7811/tests/testenv/mod.rs",
+      "exemplar_of": "Khuôn CLI Rust nhỏ gọn đúng tập quán Unix: enum mã thoát, tự tắt màu khi không phải terminal, test tích hợp chạy nhị phân thật trên cây thư mục tạm.",
+      "why_good": [
+        "src/exit_codes.rs định nghĩa enum ExitCode (Success, HasResults, GeneralError, KilledBySigint) với KilledBySigint => 130, hàm merge_exitcodes có 3 unit test, và khi bị SIGINT thì gỡ handler rồi raise lại tín hiệu.",
+        "src/main.rs chọn màu bằng IsTerminal của stdout và biến NO_COLOR (bỏ qua nếu rỗng), tôn trọng chuẩn hệ sinh thái.",
+        "tests/testenv/mod.rs tạo thư mục tạm tiền tố fd-tests, giả làm kho git bằng thư mục .git để test .gitignore, chuẩn hoá dấu phân cách đường dẫn, và khi sai in diff giữa mong đợi và thực tế; tests/tests.rs có 116 hàm #[test] dùng chung môi trường đó."
+      ],
+      "learn": [
+        "Mô hình hoá mã thoát bằng enum, hợp nhất kết quả nhiều tác vụ, thoát bằng tín hiệu đúng khi bị ngắt.",
+        "Chỉ tô màu khi stdout là TTY và NO_COLOR không đặt.",
+        "Test tích hợp: dựng cây tệp tạm cố định, chạy nhị phân thật, so sánh đầu ra đã chuẩn hoá, in diff khi sai.",
+        "Chuẩn hoá khác biệt nền tảng (dấu / và \\\\) ngay trong helper test."
+      ],
+      "apply": "Đọc src/exit_codes.rs, tests/testenv/mod.rs rồi vài test đầu trong tests/tests.rs. Bắt chước helper TestEnv và enum mã thoát cho CLI của dự án khác (Rust hoặc ngôn ngữ có khái niệm tương đương).",
+      "avoid": "Cargo.toml ghi MIT OR Apache-2.0 (probe: Apache-2.0). Không sao chép logo/screencast/tên fd trong doc/. Không chạy cargo test. Chưa đọc src/walk.rs và logic song song. Các test phụ thuộc hệ điều hành (symlink, owner) dùng cfg riêng.",
+      "license": "MIT OR Apache-2.0 (Cargo.toml; LICENSE-MIT + LICENSE-APACHE)",
+      "stars": 45428,
+      "stars_date": "2026-12-18",
+      "verified_ref": "d5e53849ce96ee1dd8a9a8daa50942bc820d7811",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/exit_codes.rs",
+        "tests/testenv/mod.rs",
+        "tests/tests.rs",
+        "src/main.rs"
+      ],
+      "catalog_id": "sharkdp-fd",
+      "sources": [
+        "https://github.com/sharkdp/fd/blob/d5e53849ce96ee1dd8a9a8daa50942bc820d7811/src/exit_codes.rs",
+        "https://github.com/sharkdp/fd/blob/d5e53849ce96ee1dd8a9a8daa50942bc820d7811/tests/testenv/mod.rs",
+        "https://github.com/sharkdp/fd/blob/d5e53849ce96ee1dd8a9a8daa50942bc820d7811/tests/tests.rs",
+        "https://github.com/sharkdp/fd/blob/d5e53849ce96ee1dd8a9a8daa50942bc820d7811/src/main.rs"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
       "id": "cobra-command-lifecycle-and-validators",
       "type": "code",
       "name": "cobra: cây lệnh CLI với vòng đời hook và bộ kiểm tra đối số/cờ khai báo",
@@ -1171,6 +1464,102 @@
       "score": 10
     },
     {
+      "id": "trivy-principles-and-golden-file-integration-tests",
+      "type": "security",
+      "name": "Trivy: nguyên tắc dự án + kiểm thử tích hợp bằng golden file",
+      "repo": "aquasecurity/trivy",
+      "url": "https://github.com/aquasecurity/trivy/blob/main/integration/README.md",
+      "exemplar_of": "Khuôn quản trị công cụ bảo mật: nguyên tắc từ chối tính năng, quy tắc review PR, và chiến lược golden file một-nguồn-chính.",
+      "why_good": [
+        "docs/community/principles.md nêu 5 nguyên tắc cốt lõi (phân tích tĩnh, một binary không phụ thuộc, không cần cài đặt, tập trung bảo mật, phát hiện trạng thái không chủ ý) và mục 'Out of Scope Features' để từ chối đề xuất.",
+        "integration/README.md: golden file ở integration/testdata/*.golden (104 tệp thấy trong clone); mỗi golden chỉ một test chính cập nhật (nhận biết bằng chú thích `override: nil`), test dùng lại thì `t.Skipf` khi có cờ -update.",
+        "Giải thích vì sao: nếu nhiều test cùng ghi một golden, đầu ra đổi theo test chạy cuối và golden mất ổn định.",
+        "docs/community/maintainer/pr-review.md: mọi thay đổi qua PR, cần CODEOWNER của từng miền bị ảnh hưởng, tác giả bấm merge sau khi đủ duyệt, ngoại lệ hotfix.",
+        ".github/workflows/semantic-pr.yaml kiểm tiêu đề PR bằng danh sách VALID_TYPES và VALID_SCOPES chia theo nhóm (scanner, target...)."
+      ],
+      "learn": [
+        "Viết nguyên tắc và danh sách ngoài phạm vi để agent/người đóng góp tự lọc đề xuất.",
+        "Mỗi golden file có đúng một test nguồn; test khác chỉ đọc.",
+        "Quy tắc duyệt theo miền sở hữu.",
+        "Cổng tiêu đề PR bằng workflow, danh sách scope là dữ liệu."
+      ],
+      "apply": "Đọc docs/community/principles.md, integration/README.md (phần Golden File Management), rồi pr-review.md. Bắt chước cho công cụ CLI có đầu ra ổn định cần test golden.",
+      "avoid": "Thư mục brand/ và logo Aqua/Trivy là nhãn hiệu, không sao chép. Chưa chạy mage/go test. Chỉ đọc 50 dòng đầu semantic-pr.yaml.",
+      "license": "Apache-2.0 (LICENSE đã đọc)",
+      "stars": 41012,
+      "stars_date": "2026-12-18",
+      "verified_ref": "d44b6ba48c7fcb34d97fb7e79295697a1aab8678",
+      "verification_level": "code-read",
+      "files_read": [
+        "docs/community/principles.md",
+        "integration/README.md",
+        "docs/community/maintainer/pr-review.md",
+        ".github/workflows/semantic-pr.yaml"
+      ],
+      "catalog_id": "trivy",
+      "sources": [
+        "https://github.com/aquasecurity/trivy/blob/d44b6ba48c7fcb34d97fb7e79295697a1aab8678/docs/community/principles.md",
+        "https://github.com/aquasecurity/trivy/blob/d44b6ba48c7fcb34d97fb7e79295697a1aab8678/integration/README.md",
+        "https://github.com/aquasecurity/trivy/blob/d44b6ba48c7fcb34d97fb7e79295697a1aab8678/docs/community/maintainer/pr-review.md",
+        "https://github.com/aquasecurity/trivy/blob/d44b6ba48c7fcb34d97fb7e79295697a1aab8678/.github/workflows/semantic-pr.yaml"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "textual-pilot-and-snapshot-testing",
+      "type": "cli",
+      "name": "Textual: kiểm thử TUI bằng Pilot và snapshot",
+      "repo": "Textualize/textual",
+      "url": "https://github.com/Textualize/textual/blob/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18/tests/snapshot_tests/test_snapshots.py",
+      "exemplar_of": "Khuôn kiểm thử ứng dụng giao diện terminal: mô phỏng phím qua Pilot và so khớp ảnh chụp màn hình (snapshot) cho từng ví dụ.",
+      "why_good": [
+        "tests/test_pilot.py dùng 'async with TestApp().run_test() as pilot' rồi pilot.press(...) trên bộ ký tự 'akTW03' + dấu câu, và kiểm tra ngoại lệ trong compose vẫn nổi lên qua Pilot.",
+        "tests/snapshot_tests/test_snapshots.py (4996 dòng, 345 hàm test) mỗi test một dòng 'assert snap_compare(<đường dẫn app>)', trỏ vào docs/examples hoặc snapshot_apps, nên ví dụ trong tài liệu cũng là test.",
+        "pyproject.toml phụ thuộc pytest-textual-snapshot và loại thư mục __snapshots__ khỏi lint, còn tests/snapshot_tests/snapshot_apps có 155 mục ứng dụng nhỏ chuyên cho test.",
+        "src/textual/widgets/_button.py khai báo giao diện bằng DEFAULT_CSS với biến chủ đề ($border-blurred) và biến thể (Button:ansi.-style-flat), tách kiểu khỏi logic."
+      ],
+      "learn": [
+        "Mô phỏng thao tác người dùng bằng đối tượng pilot thay vì gọi nội bộ.",
+        "Mỗi ví dụ tài liệu là một test snapshot một dòng; đổi giao diện thì snapshot báo diff.",
+        "Giữ app nhỏ chuyên cho test trong thư mục riêng.",
+        "Gắn kiểu mặc định của widget vào DEFAULT_CSS dùng biến chủ đề."
+      ],
+      "apply": "Đọc tests/test_pilot.py, tests/snapshot_tests/test_snapshots.py rồi DEFAULT_CSS trong src/textual/widgets/_button.py. Bắt chước mô hình Pilot + snap_compare cho ứng dụng TUI Python của dự án khác.",
+      "avoid": "MIT. AI_POLICY.md: PR tạm đóng do nhiều PR kém chất lượng từ agent, tin nhắn do agent viết bị bỏ qua: không gửi PR bằng agent. Không sao chép ảnh trong imgs/ hay tên Textual/Textualize. Không chạy pytest; chưa mở file .svg snapshot. Số đếm 345 là số dòng chứa 'def test_', chưa loại trừ test bị skip.",
+      "license": "MIT (LICENSE trong repo)",
+      "stars": 37927,
+      "stars_date": "2026-12-18",
+      "verified_ref": "f69e7d783f28bea326823a6a8d03ac7c2f4e6a18",
+      "verification_level": "code-read",
+      "files_read": [
+        "tests/test_pilot.py",
+        "tests/snapshot_tests/test_snapshots.py",
+        "pyproject.toml",
+        "src/textual/widgets/_button.py",
+        "AI_POLICY.md"
+      ],
+      "catalog_id": "textualize-textual",
+      "sources": [
+        "https://github.com/Textualize/textual/blob/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18/tests/test_pilot.py",
+        "https://github.com/Textualize/textual/blob/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18/tests/snapshot_tests/test_snapshots.py",
+        "https://github.com/Textualize/textual/blob/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18/pyproject.toml",
+        "https://github.com/Textualize/textual/blob/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18/src/textual/widgets/_button.py"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
       "id": "motion-dev-animation-engine",
       "type": "motion",
       "name": "Motion (ex Framer Motion): cơ chế animation (spring/tween mặc định, frameloop, reduced motion)",
@@ -1216,6 +1605,53 @@
         "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/frameloop/batcher.ts",
         "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/render/VisualElement.ts",
         "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/animation/interfaces/visual-element-target.ts"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "drizzle-orm-schema-as-code-type-inference",
+      "type": "db",
+      "name": "Drizzle ORM: schema-as-code và suy luận kiểu từ builder",
+      "repo": "drizzle-team/drizzle-orm",
+      "url": "https://github.com/drizzle-team/drizzle-orm/blob/3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d/drizzle-orm/src/column-builder.ts",
+      "exemplar_of": "Khuôn khai báo bảng bằng TypeScript sao cho kiểu select/insert tự suy ra từ chuỗi builder, không cần sinh mã.",
+      "why_good": [
+        "column-builder.ts (416 dòng) mã hóa trạng thái cột vào kiểu: các tiện ích NotNull/HasDefault/IsPrimaryKey/HasRuntimeDefault là phép giao với `_: {...}`; MakeColumnConfig đổi thành cờ literal (`notNull: T extends { notNull: true } ? true : false`).",
+        "`$type<T>()` cho phép thu hẹp kiểu dữ liệu cột (ví dụ ID có nhãn); MakeColumnConfig ưu tiên nó: `TData = T extends { $type: infer U } ? U : T['data']`.",
+        "table.ts khai báo `$inferSelect` và `$inferInsert` trên bảng, và đánh dấu InferModel cũ là deprecated, trỏ sang hai thuộc tính này: một đường suy luận duy nhất.",
+        "pg-core/columns/text.ts (67 dòng) là khuôn một cột: Builder + Column + overload hàm `text()`; mọi cột khác lặp đúng cấu trúc, có `entityKind` làm nhãn runtime."
+      ],
+      "learn": [
+        "Tách builder (cấu hình, chỉ kiểu) khỏi column (đối tượng runtime gắn với bảng qua `build(table)`).",
+        "Mã hóa ràng buộc schema thành cờ ở mức kiểu để insert-type (cột bắt buộc) khác select-type.",
+        "Một nguồn sự thật: bảng là mã, kiểu dẫn xuất từ bảng, không viết tay DTO song song.",
+        "Overload hàm tạo cột để tên là tham số tùy chọn và enum giữ kiểu literal."
+      ],
+      "apply": "Đọc column-builder.ts rồi table.ts (phần Infer*), cuối cùng pg-core/columns/text.ts làm khuôn một cột. Bắt chước khi thiết kế DSL schema/cấu hình TypeScript cần kiểu dẫn xuất từ khai báo.",
+      "avoid": "Kiểu điều kiện lồng sâu làm lỗi biên dịch khó đọc và chậm trình biên dịch; chưa đọc phần sinh migration (drizzle-kit) nên không đánh giá được. Không sao chép tên thương hiệu Drizzle.",
+      "license": "Apache-2.0 (LICENSE đọc thật, nguyên văn Apache License 2.0)",
+      "stars": 36579,
+      "stars_date": "2026-12-18",
+      "verified_ref": "3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d",
+      "verification_level": "code-read",
+      "files_read": [
+        "drizzle-orm/src/column-builder.ts",
+        "drizzle-orm/src/table.ts",
+        "drizzle-orm/src/pg-core/columns/text.ts",
+        "drizzle-orm/src/pg-core/table.ts"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/drizzle-team/drizzle-orm/blob/3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d/drizzle-orm/src/column-builder.ts",
+        "https://github.com/drizzle-team/drizzle-orm/blob/3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d/drizzle-orm/src/table.ts",
+        "https://github.com/drizzle-team/drizzle-orm/blob/3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d/drizzle-orm/src/pg-core/columns/text.ts",
+        "https://github.com/drizzle-team/drizzle-orm/blob/3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d/drizzle-orm/src/pg-core/table.ts"
       ],
       "score_parts": {
         "fame": 3,
@@ -1360,6 +1796,56 @@
         "https://github.com/mantinedev/mantine/blob/37ed02841d90d949e612dabf3413c03c16dd1223/packages/@mantine/core/src/core/MantineProvider/default-css-variables.css",
         "https://github.com/mantinedev/mantine/blob/37ed02841d90d949e612dabf3413c03c16dd1223/packages/@mantine/core/src/core/MantineProvider/global.css",
         "https://github.com/mantinedev/mantine/blob/37ed02841d90d949e612dabf3413c03c16dd1223/AGENTS.md"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "gitleaks-rule-generator-with-tp-fp-validation",
+      "type": "security",
+      "name": "Gitleaks: luật phát hiện bí mật sinh từ Go, bắt buộc có ca đúng/sai",
+      "repo": "gitleaks/gitleaks",
+      "url": "https://github.com/gitleaks/gitleaks/blob/master/CONTRIBUTING.md",
+      "exemplar_of": "Khuôn định nghĩa luật quét bí mật bằng mã: mỗi luật tự kiểm true/false positive khi sinh cấu hình TOML.",
+      "why_good": [
+        "cmd/generate/config/rules/ có 132 tệp mỗi nhà cung cấp; mỗi hàm luật gồm RuleID, Description, Regex, Keywords rồi `utils.Validate(r, tps, fps)`.",
+        "cmd/generate/config/utils/validate.go: Validate dừng chương trình (logging.Fatal) nếu một true positive không bị regex bắt hoặc một false positive bị bắt, nên sinh cấu hình thất bại khi luật sai.",
+        "rules/anthropic.go có ca false positive có chủ đích: khoá quá ngắn, sai hậu tố, sai tiền tố (admin key so với API key).",
+        "utils/generate.go gom hằng số ranh giới (secretPrefixUnique, secretSuffix, identifierPrefix) dùng lại giữa luật: GenerateUniqueTokenRegex cho token tiền tố đủ riêng, GenerateSemiGenericRegex cần định danh.",
+        "config/gitleaks.toml có đầu tệp 'auto-generated. Do not edit manually'; CONTRIBUTING.md quy trình thêm luật: tạo file rule, thêm vào main.go (xếp theo thứ tự chữ cái), chạy `make config/gitleaks.toml` (222 khối [[rules]])."
+      ],
+      "learn": [
+        "Luật bí mật là mã sinh ra cấu hình, không viết TOML tay.",
+        "Bắt buộc ca true positive và false positive, thất bại khi lệch.",
+        "Quy tắc chọn hàm sinh regex theo độ riêng của tiền tố.",
+        "Từ khoá tiền lọc song song với định danh trong regex."
+      ],
+      "apply": "Đọc CONTRIBUTING.md (Adding new Gitleaks rules), utils/validate.go, rules/anthropic.go, rồi utils/generate.go. Bắt chước cho bộ luật lint/quét bất kỳ cần sinh cấu hình + kiểm tự động.",
+      "avoid": "Chuỗi 'khoá' trong tps/fps là mẫu giả, không dùng làm dữ liệu thật. Regex theo dịch vụ có thể lỗi thời, tự kiểm. Tệp utils ghi 'không đảm bảo ổn định API'. Chưa chạy `make` hay go test; số 222 và 132 do đếm bằng đọc.",
+      "license": "MIT (LICENSE đã đọc: Copyright 2019 Zachary Rice)",
+      "stars": 31931,
+      "stars_date": "2026-12-18",
+      "verified_ref": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
+      "verification_level": "code-read",
+      "files_read": [
+        "CONTRIBUTING.md",
+        "cmd/generate/config/utils/validate.go",
+        "cmd/generate/config/rules/anthropic.go",
+        "cmd/generate/config/utils/generate.go",
+        "config/gitleaks.toml"
+      ],
+      "catalog_id": "gitleaks",
+      "sources": [
+        "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/CONTRIBUTING.md",
+        "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/utils/validate.go",
+        "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/anthropic.go",
+        "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/utils/generate.go",
+        "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml"
       ],
       "score_parts": {
         "fame": 3,
@@ -1524,6 +2010,50 @@
       "score": 10
     },
     {
+      "id": "commander-js-exit-override-testing",
+      "type": "cli",
+      "name": "commander.js: lỗi CLI có mã ổn định và exitOverride để kiểm thử",
+      "repo": "tj/commander.js",
+      "url": "https://github.com/tj/commander.js/blob/6d7d1143f1a681dae2116f216cf255212a6208f8/tests/command.exitOverride.test.js",
+      "exemplar_of": "Khuôn làm CLI Node test được: mọi lỗi/thoát đi qua một lớp lỗi có exitCode và code ổn định, có thể chặn process.exit.",
+      "why_good": [
+        "lib/error.js (36 dòng) định nghĩa CommanderError(exitCode, code, message) và InvalidArgumentError dùng mã 'commander.invalidArgument', exit code 1.",
+        "lib/command.js có _exit(exitCode, code, message) chung và các mã như commander.unknownOption, commander.missingArgument, commander.helpDisplayed; outputError mặc định ghi qua tham số write có thể thay.",
+        "tests/command.exitOverride.test.js ghi chú rằng exitCode và code ổn định theo semver minor, test từng lỗi (unknown option, unknown command) kiểm instanceof, exitCode, code và cả message."
+      ],
+      "learn": [
+        "Gom mọi đường thoát vào một hàm, mỗi lỗi có mã chuỗi ổn định và exit code, công bố là phần của API.",
+        "Cho phép thay thế hành vi thoát/ghi đầu ra (exitOverride, configureOutput) để test không phải spawn tiến trình.",
+        "Test cả mã lỗi lẫn thông điệp để phát hiện đổi hành vi ngoài ý muốn.",
+        "Tách mỗi nhóm hành vi một file test (112 file trong tests/)."
+      ],
+      "apply": "Đọc lib/error.js, tests/command.exitOverride.test.js rồi các chỗ gọi _exit trong lib/command.js. Bắt chước cách định nghĩa lớp lỗi có mã và đường thoát tiêm được cho CLI Node (hoặc ngôn ngữ khác) trong dự án khác.",
+      "avoid": "MIT, dùng thoải mái. AI_POLICY.md có luật riêng cho đóng góp có AI. lib/command.js dài 2803 dòng, chỉ đọc các đoạn liên quan (exitOverride, _exit, outputError). Chưa chạy test node:test. Chưa đọc typings/ và docs/.",
+      "license": "MIT (LICENSE trong repo)",
+      "stars": 28472,
+      "stars_date": "2026-12-18",
+      "verified_ref": "6d7d1143f1a681dae2116f216cf255212a6208f8",
+      "verification_level": "code-read",
+      "files_read": [
+        "lib/error.js",
+        "tests/command.exitOverride.test.js",
+        "lib/command.js"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/tj/commander.js/blob/6d7d1143f1a681dae2116f216cf255212a6208f8/lib/error.js",
+        "https://github.com/tj/commander.js/blob/6d7d1143f1a681dae2116f216cf255212a6208f8/tests/command.exitOverride.test.js",
+        "https://github.com/tj/commander.js/blob/6d7d1143f1a681dae2116f216cf255212a6208f8/lib/command.js"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
       "id": "mkdocs-material-docs-conventions",
       "type": "docs",
       "name": "Material for MkDocs: bộ tài liệu có ký hiệu chuẩn cho từng thuộc tính",
@@ -1562,6 +2092,100 @@
         "https://github.com/squidfunk/mkdocs-material/blob/0bc75cdecc0dc64f10283c97cfbc438e484cefed/docs/setup/changing-the-fonts.md",
         "https://github.com/squidfunk/mkdocs-material/blob/0bc75cdecc0dc64f10283c97cfbc438e484cefed/docs/contributing/reporting-a-docs-issue.md",
         "https://github.com/squidfunk/mkdocs-material/blob/0bc75cdecc0dc64f10283c97cfbc438e484cefed/mkdocs.yml"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "gum-shell-composable-tui-contract",
+      "type": "cli",
+      "name": "gum: TUI ghép với shell qua stdin/stdout, mã thoát và biến môi trường",
+      "repo": "charmbracelet/gum",
+      "url": "https://github.com/charmbracelet/gum/blob/b4a8eceee6552a61d683934ff736b998e3d4c80b/choose/options.go",
+      "exemplar_of": "Khuôn biến một thành phần TUI thành lệnh dùng được trong script: đầu vào qua stdin hoặc đối số, kết quả ra stdout, mã thoát có nghĩa, mỗi cờ có biến môi trường.",
+      "why_good": [
+        "internal/exit/exit.go (15 dòng) định nghĩa hằng StatusTimeout = 124 và StatusAborted = 130, nên script phân biệt được hết giờ và người dùng huỷ.",
+        "choose/options.go khai báo mọi tuỳ chọn bằng struct tag của kong, mỗi cờ có help, default và env dạng GUM_CHOOSE_* (ví dụ GUM_CHOOSE_HEIGHT), cho phép cấu hình bằng biến môi trường.",
+        "choose/command.go nhận lựa chọn từ đối số hoặc stdin (stdin.Read, có tuỳ chọn bỏ ANSI), báo lỗi chỉ dẫn ('see `gum choose --help`') khi rỗng, và có SelectIfOne để bỏ qua giao diện khi chỉ có một lựa chọn."
+      ],
+      "learn": [
+        "Thành phần tương tác vẫn tuân hợp đồng Unix: đọc stdin/đối số, in kết quả ra stdout.",
+        "Dùng mã thoát riêng cho hết giờ (124) và huỷ (130) để script rẽ nhánh.",
+        "Mỗi cờ có biến môi trường tương ứng theo quy ước tên tiền tố nhất quán.",
+        "Có lối tắt không tương tác khi chỉ có một lựa chọn."
+      ],
+      "apply": "Đọc internal/exit/exit.go, choose/options.go rồi choose/command.go. Bắt chước hợp đồng stdin/stdout/mã thoát/env cho công cụ CLI có bước chọn tương tác trong dự án khác (Go + kong hoặc ngôn ngữ khác).",
+      "avoid": "MIT, dùng thoải mái. Không sao chép màu/kiểu thương hiệu Charm (mã màu 212/99), logo, tape/GIF trong examples/. Chưa chạy gum hay đọc phần Bubble Tea rendering. Chưa kiểm telemetry (không thấy trong các file đã đọc, chưa quét toàn repo).",
+      "license": "MIT (LICENSE trong repo)",
+      "stars": 24800,
+      "stars_date": "2026-12-18",
+      "verified_ref": "b4a8eceee6552a61d683934ff736b998e3d4c80b",
+      "verification_level": "code-read",
+      "files_read": [
+        "internal/exit/exit.go",
+        "choose/options.go",
+        "choose/command.go",
+        "main.go"
+      ],
+      "catalog_id": "charmbracelet-gum",
+      "sources": [
+        "https://github.com/charmbracelet/gum/blob/b4a8eceee6552a61d683934ff736b998e3d4c80b/internal/exit/exit.go",
+        "https://github.com/charmbracelet/gum/blob/b4a8eceee6552a61d683934ff736b998e3d4c80b/choose/options.go",
+        "https://github.com/charmbracelet/gum/blob/b4a8eceee6552a61d683934ff736b998e3d4c80b/choose/command.go",
+        "https://github.com/charmbracelet/gum/blob/b4a8eceee6552a61d683934ff736b998e3d4c80b/main.go"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "nowinandroid-convention-plugins-modularization",
+      "type": "mobile",
+      "name": "Now in Android: convention plugin và chia module core/feature api-impl",
+      "repo": "android/nowinandroid",
+      "url": "https://github.com/android/nowinandroid/blob/2982e63cb691ad49cd009aab43dc206fee6699c2/build-logic/convention/build.gradle.kts",
+      "exemplar_of": "Khuôn cấu hình build Android nhất quán: build-logic có convention plugin cho từng loại module, module hóa core/feature tách api và impl.",
+      "why_good": [
+        "settings.gradle.kts khai báo 17 module `:core:*` và 11 module `:feature:*` (cặp `api`/`impl` cho foryou, interests, bookmarks, topic, search; settings chỉ có `impl`), nạp build-logic bằng `includeBuild(\"build-logic\")`.",
+        "build-logic/convention/build.gradle.kts đăng ký 16 plugin qua `gradlePlugin { register(...) }`, ID lấy từ version catalog; bật `validatePlugins { enableStricterValidation = true; failOnWarning = true }` nên plugin build cũng bị lint nghiêm.",
+        "AndroidFeatureImplConventionPlugin.kt gom luật chung của module feature: áp plugin library + hilt, tắt animation test, tự thêm `:core:ui`, `:core:designsystem` và thư viện lifecycle/navigation từ catalog: module feature chỉ còn khai báo phần riêng.",
+        "settings.gradle.kts dùng `RepositoriesMode.FAIL_ON_PROJECT_REPOS` và giới hạn nhóm repo google bằng regex: nguồn phụ thuộc kiểm soát tại một chỗ; có kiểm JDK 17 với thông báo lỗi rõ ràng.",
+        "AGENTS.md của repo ghi lệnh build/test/spotless/screenshot cụ thể."
+      ],
+      "learn": [
+        "Đưa mọi cấu hình lặp lại vào convention plugin; module con chỉ `plugins { id(...) }`.",
+        "Tách api khỏi impl ở feature để module khác chỉ phụ thuộc hợp đồng.",
+        "Khóa nguồn repository ở settings và dùng version catalog làm nguồn phiên bản duy nhất.",
+        "Bật kiểm nghiêm cho chính mã build (failOnWarning)."
+      ],
+      "apply": "Đọc settings.gradle.kts, rồi build-logic/convention/build.gradle.kts, rồi một plugin (AndroidFeatureImplConventionPlugin.kt). Áp dụng khi dự án Gradle/Android nhiều module bắt đầu lặp cấu hình; ý tưởng cũng chuyển được sang monorepo khác.",
+      "avoid": "AGENTS.md nói dùng Navigation 2 trong khi plugin feature phụ thuộc `androidx.navigation3.runtime`: tài liệu lệch mã, đừng tin README/AGENTS thay cho Gradle. Không chạy build. Tên dự án, nội dung tin và asset thuộc Google: không sao chép.",
+      "license": "Apache-2.0 (LICENSE đọc thật)",
+      "stars": 22216,
+      "stars_date": "2026-12-18",
+      "verified_ref": "2982e63cb691ad49cd009aab43dc206fee6699c2",
+      "verification_level": "code-read",
+      "files_read": [
+        "settings.gradle.kts",
+        "build-logic/convention/build.gradle.kts",
+        "build-logic/convention/src/main/kotlin/AndroidFeatureImplConventionPlugin.kt",
+        "AGENTS.md"
+      ],
+      "catalog_id": "android-nowinandroid",
+      "sources": [
+        "https://github.com/android/nowinandroid/blob/2982e63cb691ad49cd009aab43dc206fee6699c2/settings.gradle.kts",
+        "https://github.com/android/nowinandroid/blob/2982e63cb691ad49cd009aab43dc206fee6699c2/build-logic/convention/build.gradle.kts",
+        "https://github.com/android/nowinandroid/blob/2982e63cb691ad49cd009aab43dc206fee6699c2/build-logic/convention/src/main/kotlin/AndroidFeatureImplConventionPlugin.kt",
+        "https://github.com/android/nowinandroid/blob/2982e63cb691ad49cd009aab43dc206fee6699c2/AGENTS.md"
       ],
       "score_parts": {
         "fame": 3,
@@ -1753,6 +2377,150 @@
         "https://github.com/microsoft/fluentui/blob/ec1e636931db09cf6e2138af77e8f6835ce9bc2e/packages/react-components/react-button/library/src/components/Button/useButton.ts",
         "https://github.com/microsoft/fluentui/blob/ec1e636931db09cf6e2138af77e8f6835ce9bc2e/packages/react-components/react-button/library/src/components/Button/useButtonStyles.styles.ts",
         "https://github.com/microsoft/fluentui/blob/ec1e636931db09cf6e2138af77e8f6835ce9bc2e/LICENSE"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "react-email-agent-skill-with-baseline-tests",
+      "type": "prompt",
+      "name": "React Email: skill cho agent kèm kịch bản test baseline/regression",
+      "repo": "resend/react-email",
+      "url": "https://github.com/resend/react-email/tree/canary/skills/react-email",
+      "exemplar_of": "Khuôn skill miền hẹp (email HTML): quy tắc cứng theo giới hạn client, câu hỏi làm rõ trước khi viết mã, và TESTS.md đo hành vi agent có/không có skill.",
+      "why_good": [
+        "SKILL.md (400 dòng) có frontmatter name/description kèm giấy phép và version, mô tả liệt kê tình huống kích hoạt (welcome, reset mật khẩu, đơn hàng...).",
+        "Mục Key Rules ghi luật cứng có lý do: Tailwind kèm pixelBasedPreset (client không hỗ trợ rem), không flexbox/grid, tránh media query, bảng 'Required Classes' (Button cần box-border, border cần border-solid).",
+        "Mục Before Writing Code bắt agent hỏi trước 4 thứ: màu thương hiệu, logo (PNG/JPG), phong cách, URL production, rồi không hardcode localhost.",
+        "TESTS.md (936 dòng, 29 mục `### Test`) chạy kịch bản không có skill để lấy baseline rồi có skill để kiểm, ghi kết quả baseline/verified/regression kèm ngày và tiêu chí đạt.",
+        "Tách tham chiếu sâu ra references/ (COMPONENTS, STYLING, I18N, PATTERNS, SENDING, EDITOR); AGENTS.md ngắn (36 dòng) yêu cầu changeset một dòng dưới 250 ký tự."
+      ],
+      "learn": [
+        "Viết giới hạn của môi trường đích thành quy tắc cứng kèm lý do.",
+        "Skill nên có bước hỏi làm rõ trước khi sinh mã.",
+        "Giữ file test hành vi cho skill: baseline không skill, kết quả có skill, tiêu chí đạt.",
+        "SKILL.md ngắn, chi tiết chuyển sang references/."
+      ],
+      "apply": "Đọc SKILL.md (Key Rules, Required Classes, Before Writing Code), rồi TESTS.md vài mục đầu, rồi AGENTS.md. Bắt chước cấu trúc khi viết skill cho miền có ràng buộc môi trường chặt (email, PDF, in ấn).",
+      "avoid": "Skill gắn thương hiệu Resend (metadata, link tài liệu, gửi qua Resend): không sao chép phần thương hiệu và tên sản phẩm. Số tuyên bố 'pass' trong TESTS.md chưa tự đo: tuyên bố → chưa tự đo.",
+      "license": "MIT (LICENSE.md đã đọc: Copyright 2024 Plus Five Five, Inc; SKILL.md frontmatter ghi license: MIT)",
+      "stars": 20074,
+      "stars_date": "2026-12-18",
+      "verified_ref": "d8f229df6afcb7d7ed3bd552650ab1f04b44bcf4",
+      "verification_level": "code-read",
+      "files_read": [
+        "skills/react-email/SKILL.md",
+        "skills/react-email/TESTS.md",
+        "skills/react-email/references/STYLING.md",
+        "skills/react-email/README.md",
+        "AGENTS.md"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/resend/react-email/blob/d8f229df6afcb7d7ed3bd552650ab1f04b44bcf4/skills/react-email/SKILL.md",
+        "https://github.com/resend/react-email/blob/d8f229df6afcb7d7ed3bd552650ab1f04b44bcf4/skills/react-email/TESTS.md",
+        "https://github.com/resend/react-email/blob/d8f229df6afcb7d7ed3bd552650ab1f04b44bcf4/skills/react-email/references/STYLING.md",
+        "https://github.com/resend/react-email/blob/d8f229df6afcb7d7ed3bd552650ab1f04b44bcf4/skills/react-email/README.md",
+        "https://github.com/resend/react-email/blob/d8f229df6afcb7d7ed3bd552650ab1f04b44bcf4/AGENTS.md"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "clap-examples-as-executable-docs",
+      "type": "cli",
+      "name": "clap: ví dụ CLI là tài liệu chạy được (derive + trycmd)",
+      "repo": "clap-rs/clap",
+      "url": "https://github.com/clap-rs/clap/blob/275db34ea9ac56b0f07bba784ab77a535bb492cc/examples/git-derive.rs",
+      "exemplar_of": "Khuôn khai báo CLI nhiều lệnh con bằng derive và giữ trợ giúp/đầu ra luôn đúng nhờ ví dụ Markdown được test tự động.",
+      "why_good": [
+        "examples/git-derive.rs khai báo cả CLI bằng struct/enum với doc comment thành help: Subcommand cho clone/diff/push/add/stash, arg_required_else_help = true, external_subcommand cho lệnh ngoài, ValueEnum cho --color.",
+        "examples/git-derive.md chứa phiên console thật ('$ git-derive add' ... 'Usage: git-derive[EXE] add <PATH>...') để làm tài liệu hiển thị.",
+        "tests/examples.rs chỉ ~40 dòng nhưng chạy t.case(\"examples/**/*.md\") bằng trycmd trên mọi ví dụ, biên dịch với tập feature khai báo rõ, nên tài liệu và hành vi không lệch."
+      ],
+      "learn": [
+        "Khai báo CLI như kiểu dữ liệu (derive) để help, parse, kiểm lỗi sinh từ cùng một nguồn.",
+        "Mỗi ví dụ có tệp .md chứa lệnh và đầu ra mong đợi; một test duy nhất chạy toàn bộ.",
+        "Dùng arg_required_else_help để lệnh thiếu đối số in trợ giúp thay vì lỗi trơ.",
+        "Dùng enum cho giá trị cố định (when: always/auto/never) và đặt giá trị mặc định/thiếu rõ ràng."
+      ],
+      "apply": "Đọc examples/git-derive.rs, git-derive.md rồi tests/examples.rs. Bắt chước mô hình 'ví dụ + .md + một test trycmd' cho CLI Rust, hoặc ý tưởng tài liệu chạy được (golden file) cho CLI ngôn ngữ khác.",
+      "avoid": "Dual license MIT OR Apache-2.0 (Cargo.toml; hai file LICENSE-MIT và LICENSE-APACHE). AI_POLICY.md: PR có AI cần xin phép trên issue trước, bình luận không được do AI viết. Ví dụ dùng tính năng cargo (derive) phải bật feature. Chưa chạy trycmd; chưa đọc crate clap_complete/clap_mangen.",
+      "license": "MIT OR Apache-2.0 (Cargo.toml; LICENSE-MIT + LICENSE-APACHE)",
+      "stars": 17038,
+      "stars_date": "2026-12-18",
+      "verified_ref": "275db34ea9ac56b0f07bba784ab77a535bb492cc",
+      "verification_level": "code-read",
+      "files_read": [
+        "examples/git-derive.rs",
+        "examples/git-derive.md",
+        "tests/examples.rs",
+        "AI_POLICY.md"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/clap-rs/clap/blob/275db34ea9ac56b0f07bba784ab77a535bb492cc/examples/git-derive.rs",
+        "https://github.com/clap-rs/clap/blob/275db34ea9ac56b0f07bba784ab77a535bb492cc/examples/git-derive.md",
+        "https://github.com/clap-rs/clap/blob/275db34ea9ac56b0f07bba784ab77a535bb492cc/tests/examples.rs"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 10
+    },
+    {
+      "id": "semconv-weaver-rego-policies-with-tests",
+      "type": "obs",
+      "name": "OpenTelemetry semantic-conventions: chính sách Rego cục bộ có test",
+      "repo": "open-telemetry/semantic-conventions",
+      "url": "https://github.com/open-telemetry/semantic-conventions/tree/main/policies",
+      "exemplar_of": "Khuôn viết quy ước đặt tên/telemetry như dữ liệu YAML, cộng luật kiểm bằng Rego có unit test riêng.",
+      "why_good": [
+        "policies/README.md phân định rõ: phần lớn luật uỷ quyền cho gói weaver-packages dùng chung (naming_conventions, stability, backwards-compatibility...); chỉ giữ 5 luật cục bộ (brief, reference_attributes, metric_instrument_async, unbounded_attributes, namespace_ownership) và giải thích vì sao từng luật ở lại.",
+        "policies/unbounded_attributes.rego (77 dòng) trả finding có id ổn định `unbounded_attribute_required`, message dùng sprintf, và context (khoá, loại tín hiệu) để máy đọc.",
+        "policies_test/ có đúng 5 tệp *_test.rego tương ứng 5 luật; unbounded_attributes_test.rego dùng `count(deny) == 1 with input as {...}`, chạy bằng `make test-policies`.",
+        "model/http/registry.yaml dùng từ khoá RFC kiểu MUST/SHOULD trong note, kèm ví dụ cụ thể, và đánh dấu stability từng thuộc tính/thành viên enum.",
+        "Ngoại lệ khai báo trong .weaver.toml bằng finding_filters, không nhét vào model, nên không lọt vào schema đã resolve (policies/README.md)."
+      ],
+      "learn": [
+        "Mỗi luật kiểm = một tệp .rego + một tệp test cùng tên; cổng chạy cả hai.",
+        "Finding có id ổn định, level, message và context.",
+        "Ngoại lệ ở tệp cấu hình riêng, không ở dữ liệu nguồn.",
+        "Luật chung đẩy lên gói dùng chung, chỉ giữ luật đặc thù và nêu lý do."
+      ],
+      "apply": "Đọc policies/README.md, rồi unbounded_attributes.rego cạnh policies_test/unbounded_attributes_test.rego, sau cùng một đoạn model/http/registry.yaml. Bắt chước khi dự án có registry/schema nội bộ (telemetry, sự kiện, cấu hình) cần cổng kiểm tự động.",
+      "avoid": "Không sao chép nội dung quy ước OTel (thuộc tính là chuẩn đang phát triển, đổi theo phiên bản). Chưa chạy OPA/Weaver. Chưa đọc .weaver.toml và Makefile.",
+      "license": "Apache-2.0 (LICENSE đã đọc)",
+      "stars": 705,
+      "stars_date": "2026-12-18",
+      "verified_ref": "5f5350e159024f28fee9ed7eae5e525671677d6b",
+      "verification_level": "code-read",
+      "files_read": [
+        "policies/README.md",
+        "policies/unbounded_attributes.rego",
+        "policies_test/unbounded_attributes_test.rego",
+        "model/http/registry.yaml",
+        ".github/copilot-instructions.md"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/open-telemetry/semantic-conventions/blob/5f5350e159024f28fee9ed7eae5e525671677d6b/policies/README.md",
+        "https://github.com/open-telemetry/semantic-conventions/blob/5f5350e159024f28fee9ed7eae5e525671677d6b/policies/unbounded_attributes.rego",
+        "https://github.com/open-telemetry/semantic-conventions/blob/5f5350e159024f28fee9ed7eae5e525671677d6b/policies_test/unbounded_attributes_test.rego",
+        "https://github.com/open-telemetry/semantic-conventions/blob/5f5350e159024f28fee9ed7eae5e525671677d6b/model/http/registry.yaml"
       ],
       "score_parts": {
         "fame": 3,
@@ -2025,6 +2793,54 @@
       "score": 9
     },
     {
+      "id": "generative-ai-for-beginners-lesson-anatomy-and-agents-md",
+      "type": "edu",
+      "name": "Generative AI for Beginners: cấu trúc bài học + AGENTS.md cho giáo trình",
+      "repo": "microsoft/generative-ai-for-beginners",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/AGENTS.md",
+      "exemplar_of": "Khuôn giáo trình nhiều bài (Learn/Build) với mẫu README bài học cố định, hướng dẫn học và test cho tiện ích dùng chung.",
+      "why_good": [
+        "Có 22 thư mục bài đánh số 00-21; STUDY_GUIDE.md gán mỗi bài nhãn Learn hoặc Build và đưa 5 lộ trình (Foundations, Build your first apps, Low code, Ship responsibly, Go further) kèm quy trình học 5 bước.",
+        "04-prompt-engineering-fundamentals/README.md (404 dòng) theo khung cố định: Introduction, Learning Goals, Key Terms, ví dụ, Assignment, Knowledge check, Challenge, Continue Your Learning.",
+        "AGENTS.md (346 dòng) quy ước: ví dụ đơn giản, tự chứa chạy được, đặt tên tiền tố theo nhà cung cấp (aoai-, oai-), liên kết tương đối bắt đầu ./ hoặc ../, ảnh trong ./images, không bắt tay dịch máy.",
+        "tests/ có 5 tệp pytest (test_api_utils, test_env_utils, test_input_validation, test_model_requests, test_scientific_samples) và AGENTS.md nói rõ chúng dùng giao vận giả, không kiểm dịch vụ thật.",
+        "STUDY_GUIDE.md dặn đặt khoá trong .env, không commit và không dán vào issue/ảnh chụp."
+      ],
+      "learn": [
+        "Mỗi bài cùng một khung tiêu đề; nhãn Learn/Build cho người học chọn.",
+        "Có tệp lộ trình theo mục tiêu người học.",
+        "Ghi rõ test nào kiểm được và không kiểm được (không kiểm dịch vụ thật).",
+        "Đặt tên tệp mẫu theo nhà cung cấp để biết cần thiết lập nào."
+      ],
+      "apply": "Đọc STUDY_GUIDE.md, một README bài học (04-prompt-engineering-fundamentals), rồi AGENTS.md mục Code Style/Documentation Guidelines. Bắt chước khung bài và tệp lộ trình cho khoá học nhiều bài.",
+      "avoid": "AGENTS.md chứa tên model, ngày và phiên bản dịch vụ rất cụ thể (kể cả mô hình 'gpt-6-luna' và các mốc 2026): chưa xác minh, không sao chép. Link Microsoft có ID theo dõi ?WT.mc_id=, là quy ước riêng của họ. Ảnh, banner, sketchnote và nhãn hiệu Microsoft không được sao chép; chưa kiểm giấy phép từng ảnh. LICENSE gốc là MIT; chưa chạy test.",
+      "license": "MIT (LICENSE đã đọc: Copyright (c) Microsoft Corporation); ảnh/nhãn hiệu chưa kiểm",
+      "stars": 125625,
+      "stars_date": "2026-12-18",
+      "verified_ref": "899f0de456385848e639b37ec639ad6ea097f97a",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "STUDY_GUIDE.md",
+        "04-prompt-engineering-fundamentals/README.md",
+        "tests/test_input_validation.py"
+      ],
+      "catalog_id": "generative-ai-for-beginners",
+      "sources": [
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/899f0de456385848e639b37ec639ad6ea097f97a/AGENTS.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/899f0de456385848e639b37ec639ad6ea097f97a/STUDY_GUIDE.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/899f0de456385848e639b37ec639ad6ea097f97a/04-prompt-engineering-fundamentals/README.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/899f0de456385848e639b37ec639ad6ea097f97a/tests/test_input_validation.py"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 9
+    },
+    {
       "id": "mcp-servers-agents-md-rules-vs-skills",
       "type": "prompt",
       "name": "modelcontextprotocol/servers: AGENTS.md phân tách luật (luôn nạp) và thủ tục (skill nạp theo nhu cầu)",
@@ -2063,6 +2879,56 @@
         "https://github.com/modelcontextprotocol/servers/blob/27190e142ff46b7795382ebdb54bff916d751726/src/everything/AGENTS.md",
         "https://github.com/modelcontextprotocol/servers/blob/27190e142ff46b7795382ebdb54bff916d751726/.claude/skills/pre-push-gate/SKILL.md",
         "https://github.com/modelcontextprotocol/servers/blob/27190e142ff46b7795382ebdb54bff916d751726/LICENSE"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 9
+    },
+    {
+      "id": "ml-for-beginners-lesson-folder-quizzes-honest-review",
+      "type": "edu",
+      "name": "ML for Beginners: thư mục bài học, quiz kiểm dữ liệu, báo cáo sức khoẻ trung thực",
+      "repo": "microsoft/ML-For-Beginners",
+      "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/AGENTS.md",
+      "exemplar_of": "Khuôn giáo trình ML: mỗi bài một thư mục chuẩn (README, notebook, solution, assignment, quiz), có quy tắc cho agent và báo cáo kiểm kê sạch lỗi.",
+      "why_good": [
+        "AGENTS.md (141 dòng) mô tả thư mục bài chuẩn: README.md, notebook.ipynb, solution/ (Python và R), assignment.md, images/; cấm sửa translations/ do công cụ dịch sinh; giữ ID quiz, số bài, tên dataset ổn định.",
+        "Quy tắc nội dung: giữ đoạn mã trong README giống notebook/solution, đặt random_state, bắt buộc xoá traceback khỏi output, dùng API hiện hành (gymnasium, không np.float).",
+        "2-Regression/1-Tools/README.md theo khung: quiz trước bài, mục tiêu, bài thực hành, Challenge, quiz sau bài, Review & Self Study, Assignment.",
+        "quiz-app/tests/quizzes.test.mjs kiểm dữ liệu quiz: id 1..52 đủ, mỗi bài 3 câu, mỗi câu đúng một đáp án đúng.",
+        "REVIEW_REPORT.md tự đánh giá 5/10 tạm thời, ghi '51 notebooks: 20 passed, 22 failed, 9 blocked' và danh sách rủi ro còn lại; for-teachers.md hướng dẫn dùng GitHub Classroom."
+      ],
+      "learn": [
+        "Chuẩn hoá thư mục bài học và tên tệp; ghi luật 'không đụng vào vùng sinh tự động'.",
+        "Test dữ liệu quiz bằng bất biến (đủ ID, một đáp án đúng).",
+        "Công khai báo cáo kiểm kê với số đo chạy được, kể cả số lỗi.",
+        "Có tệp riêng cho giáo viên."
+      ],
+      "apply": "Đọc AGENTS.md, một README bài (2-Regression/1-Tools), quiz-app/tests/quizzes.test.mjs, rồi REVIEW_REPORT.md. Bắt chước cho giáo trình có notebook/quiz cần rà soát định kỳ.",
+      "avoid": "Không sao chép sketchnote (tác giả ngoài, ví dụ Tomomi Imura) và hình ảnh. quiz-app có LICENSE riêng (MIT, Copyright 2020 Arpan Adhikari). Dữ liệu bài có thể lệ thuộc nguồn ngoài (Kaggle) với điều kiện riêng. Số kiểm kê trong REVIEW_REPORT.md là tuyên bố của repo → chưa tự đo. Không đọc thư mục translations theo luật của AGENTS.md; chưa chạy test.",
+      "license": "MIT (LICENSE gốc đã đọc: Copyright (c) Microsoft Corporation); quiz-app/LICENSE MIT riêng (2020 Arpan Adhikari); ảnh/dataset chưa kiểm",
+      "stars": 92898,
+      "stars_date": "2026-12-18",
+      "verified_ref": "85988824debace5f01a9fef79f1f5cb9f862f81a",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "for-teachers.md",
+        "2-Regression/1-Tools/README.md",
+        "quiz-app/tests/quizzes.test.mjs",
+        "REVIEW_REPORT.md"
+      ],
+      "catalog_id": "ml-for-beginners",
+      "sources": [
+        "https://github.com/microsoft/ML-For-Beginners/blob/85988824debace5f01a9fef79f1f5cb9f862f81a/AGENTS.md",
+        "https://github.com/microsoft/ML-For-Beginners/blob/85988824debace5f01a9fef79f1f5cb9f862f81a/for-teachers.md",
+        "https://github.com/microsoft/ML-For-Beginners/blob/85988824debace5f01a9fef79f1f5cb9f862f81a/2-Regression/1-Tools/README.md",
+        "https://github.com/microsoft/ML-For-Beginners/blob/85988824debace5f01a9fef79f1f5cb9f862f81a/quiz-app/tests/quizzes.test.mjs",
+        "https://github.com/microsoft/ML-For-Beginners/blob/85988824debace5f01a9fef79f1f5cb9f862f81a/REVIEW_REPORT.md"
       ],
       "score_parts": {
         "fame": 3,
@@ -2534,6 +3400,51 @@
       "score": 9
     },
     {
+      "id": "phaser-plugin-architecture-default-plugins",
+      "type": "game",
+      "name": "Phaser: kiến trúc plugin Global/CoreScene/DefaultScene và vòng đời ScenePlugin",
+      "repo": "phaserjs/phaser",
+      "url": "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/plugins/DefaultPlugins.js",
+      "exemplar_of": "Khuôn engine game mở rộng bằng plugin ba tầng (toàn game, lõi mỗi scene, mặc định mỗi scene) với vòng đời gắn vào sự kiện scene.",
+      "why_good": [
+        "DefaultPlugins.js (115 dòng) chia rõ ba danh sách: Global (game, anims, cache, plugins, registry, scale, sound, textures, renderer), CoreScene (luôn cài, `'EventEmitter'` luôn đầu) và DefaultScene (Clock, DataManagerPlugin, InputPlugin, Loader, TweenManager, LightsPlugin) có thể bỏ qua qua config.",
+        "plugins/ScenePlugin.js: plugin theo scene nhận (scene, pluginManager, pluginKey), tự đăng ký `scene.sys.events.once(SceneEvents.BOOT, this.boot, this)`; tài liệu liệt kê các sự kiện vòng đời (start, pause, sleep, wake, shutdown, destroy) và yêu cầu ít nhất có handler destroy; `destroy()` gán null mọi tham chiếu.",
+        "PluginManager.js: `installScenePlugin(key, plugin, mapping, addToScene, fromLoader)` kiểm `typeof plugin !== 'function'` và cảnh báo `'Scene Plugin key in use: '` khi trùng khóa; gắn instance vào `scene.sys[key]` và `scene[mapping]`.",
+        "GameObjectFactory.js đăng ký vào PluginCache bằng `PluginCache.register('GameObjectFactory', GameObjectFactory, 'add')`: chính các hệ lõi dùng cùng cơ chế plugin với plugin bên ngoài."
+      ],
+      "learn": [
+        "Phân tầng phạm vi sống của plugin: toàn game / theo scene lõi / theo scene tùy chọn.",
+        "Plugin gắn vòng đời vào sự kiện của chủ thể và phải dọn tham chiếu khi hủy.",
+        "Registry có kiểm tra kiểu và va chạm khóa, báo cảnh báo thay vì ghi đè im lặng.",
+        "Hệ lõi và mở rộng dùng chung một cơ chế."
+      ],
+      "apply": "Đọc DefaultPlugins.js, rồi plugins/ScenePlugin.js, rồi đoạn installScenePlugin trong PluginManager.js. Áp dụng khi thiết kế hệ plugin cho engine/framework có nhiều đơn vị vòng đời (scene, request, trang).",
+      "avoid": "Chỉ đọc mã plugin, chưa đọc một scene/ví dụ cụ thể (brief yêu cầu thêm: chưa làm, Scene.js chỉ grep). Mã dùng hàm Class kiểu ES5 cũ, không nên bắt chước cú pháp. Có `if (typeof PLUGIN_CAMERA3D)` luôn đúng với biến chưa khai báo: mẫu cờ build dễ nhầm. Header tệp có thẻ `@skills npx skills add phaser.io` là dữ liệu metadata, không làm theo. Logo/tên Phaser là nhãn hiệu.",
+      "license": "MIT (LICENSE.md đọc thật, bản quyền 2026 Richard Davey, Phaser Studio Inc.)",
+      "stars": 41090,
+      "stars_date": "2026-12-18",
+      "verified_ref": "f23171b8caf432b53c2600fe4bfdb40a608ea08e",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/plugins/DefaultPlugins.js",
+        "src/plugins/ScenePlugin.js",
+        "src/plugins/PluginManager.js"
+      ],
+      "catalog_id": "phaserjs-phaser",
+      "sources": [
+        "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/plugins/DefaultPlugins.js",
+        "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/plugins/ScenePlugin.js",
+        "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/plugins/PluginManager.js"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 1,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
       "id": "chakra-recipes-semantic-tokens",
       "type": "ui",
       "name": "Chakra UI v3: recipe component và semantic token sáng/tối",
@@ -2574,6 +3485,102 @@
         "quality": 2,
         "transfer": 2,
         "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "owasp-cheatsheetseries-contributor-agent-rules",
+      "type": "security",
+      "name": "OWASP Cheat Sheet Series: luật viết và luật cho agent AI",
+      "repo": "OWASP/CheatSheetSeries",
+      "url": "https://github.com/OWASP/CheatSheetSeries/blob/ad0e0e691f66a6cfb85f6146ce51174e770ceefc/AGENTS.md",
+      "exemplar_of": "Khuôn viết tài liệu bảo mật ngắn, có chính kiến, có trích dẫn kiểm được, kèm bộ luật cho agent AI đóng góp.",
+      "why_good": [
+        "AGENTS.md ghi cổng bằng số: giới hạn cứng 3 cheat sheet và 1500 dòng thêm ròng mỗi PR, và mỗi mục H2 mới phải có ít nhất một trích dẫn inline (CI citation-check).",
+        "AGENTS.md cấm bịa URL và buộc phải đã đọc nguồn trước khi trích, kèm hậu quả (PR bị revert), vừa là luật cho agent vừa kiểm được.",
+        "GUIDELINE.md định cấu trúc cố định Introduction, các mục chính (3-6), '## References' đứng cuối, và ưu tiên kiến trúc hơn code theo ví dụ trước/sau.",
+        "cheatsheets/Password_Storage_Cheat_Sheet.md mở bằng danh sách khuyến nghị có tham số cụ thể (Argon2id tối thiểu 19 MiB bộ nhớ, 2 vòng lặp) rồi mới giải thích, nên đọc xong phần đầu là làm được."
+      ],
+      "learn": [
+        "Đặt luật nội dung thành ngưỡng đếm được và cổng CI (số dòng, số trích dẫn mỗi mục), không chỉ lời dặn.",
+        "Mở bài bằng tóm tắt hành động có tham số cụ thể; phần nền và giải thích đặt sau.",
+        "Mỗi mối đe dọa đi kèm biện pháp, nói rõ biện pháp bảo vệ và không bảo vệ khỏi gì.",
+        "Viết AGENTS.md theo kiểu 'luật bị đóng PR nếu vi phạm', nêu lỗi hay gặp nhất của AI (nguồn bịa, nội dung dài dòng)."
+      ],
+      "apply": "Đọc AGENTS.md trước, rồi GUIDELINE.md và một cheat sheet mẫu như Password_Storage_Cheat_Sheet.md. Dùng khuôn này cho tài liệu hướng dẫn bảo mật nội bộ hoặc file AGENTS.md của kho có nhiều người đóng góp.",
+      "avoid": "CC-BY-SA-4.0 (ShareAlike): không chép nội dung cheat sheet, chỉ học khuôn và cách đặt luật. Không dùng logo/nhãn hiệu OWASP. Các tham số cụ thể (19 MiB...) có thể đã đổi, phải xác minh lại với nguồn gốc trước khi dùng. Chưa kiểm các workflow CI thực thi luật.",
+      "license": "CC-BY-SA-4.0 (LICENSE.md trong repo; ShareAlike)",
+      "stars": 34531,
+      "stars_date": "2026-12-18",
+      "verified_ref": "ad0e0e691f66a6cfb85f6146ce51174e770ceefc",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "GUIDELINE.md",
+        "cheatsheets/Password_Storage_Cheat_Sheet.md"
+      ],
+      "catalog_id": "owasp-cheatsheetseries",
+      "sources": [
+        "https://github.com/OWASP/CheatSheetSeries/blob/ad0e0e691f66a6cfb85f6146ce51174e770ceefc/AGENTS.md",
+        "https://github.com/OWASP/CheatSheetSeries/blob/ad0e0e691f66a6cfb85f6146ce51174e770ceefc/GUIDELINE.md",
+        "https://github.com/OWASP/CheatSheetSeries/blob/ad0e0e691f66a6cfb85f6146ce51174e770ceefc/cheatsheets/Password_Storage_Cheat_Sheet.md"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 9
+    },
+    {
+      "id": "trufflehog-detector-contract-learn-only",
+      "type": "security",
+      "name": "TruffleHog: hợp đồng detector bí mật (chỉ để học cách viết)",
+      "repo": "trufflesecurity/trufflehog",
+      "url": "https://github.com/trufflesecurity/trufflehog/blob/main/hack/docs/Adding_Detectors_external.md",
+      "exemplar_of": "Khuôn viết bộ phát hiện bí mật: giao diện tối thiểu, tiền lọc từ khoá, xác minh không phá huỷ, phân biệt lỗi xác định và bất định.",
+      "why_good": [
+        "pkg/detectors/detectors.go định nghĩa giao diện Detector gồm FromData, Keywords, Type, Description; ghi rõ FromData có thể gọi đồng thời nên không sửa trạng thái chung.",
+        "pkg/detectors/stripe/stripe.go (84 dòng): regex bám tiền tố `[rs]k_live_`, Keywords() chỉ `k_live` để tiền lọc, xác minh qua GET /v1/charges bằng common.SaneHttpClient, có `var _ detectors.Detector = (*Scanner)(nil)` kiểm giao diện lúc biên dịch.",
+        "stripe_test.go có ca hợp lệ và không hợp lệ (invalidPattern đổi ký tự đầu thành ?) và kiểm cả bước tiền lọc Aho-Corasick.",
+        "Tài liệu Adding_Detectors_external.md: 'High rates of false positives are not accepted'; xác minh phải trả lỗi chỉ cho lỗi bất định (mạng, phản hồi lạ), không trả cho khoá sai.",
+        "hack/semgrep-rules/detectors.yaml cấm in/log trong detector; phần SecretParts quy ước khoá 'key' hoặc khoá snake_case mô tả từng phần."
+      ],
+      "learn": [
+        "Detector = regex chặt + từ khoá tiền lọc + xác minh chỉ-đọc.",
+        "Phân biệt lỗi xác định/bất định khi xác minh.",
+        "Mỗi detector có test ca hợp lệ/không hợp lệ đi qua cả tiền lọc.",
+        "Cấm in/log trong detector bằng luật semgrep."
+      ],
+      "apply": "Đọc Adding_Detectors_external.md, detectors.go (giao diện), rồi stripe.go cùng stripe_test.go. Chỉ học ý tưởng và tự viết lại từ đầu cho công cụ quét bí mật của mình.",
+      "avoid": "AGPL-3.0: copyleft mạnh (kể cả dùng qua mạng). Không chép mã, regex hay test của repo vào dự án khác; chỉ học khuôn. Không chạy xác minh với khoá thật. Chưa chạy mã/test. Ví dụ khoá trong test là chuỗi giả.",
+      "license": "AGPL-3.0 (LICENSE đã đọc: GNU Affero General Public License v3). Copyleft mạnh, không thuộc nhóm dễ dãi",
+      "stars": 30180,
+      "stars_date": "2026-12-18",
+      "verified_ref": "1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821",
+      "verification_level": "code-read",
+      "files_read": [
+        "hack/docs/Adding_Detectors_external.md",
+        "pkg/detectors/detectors.go",
+        "pkg/detectors/stripe/stripe.go",
+        "pkg/detectors/stripe/stripe_test.go",
+        "hack/semgrep-rules/detectors.yaml",
+        "LICENSE"
+      ],
+      "catalog_id": "trufflehog",
+      "sources": [
+        "https://github.com/trufflesecurity/trufflehog/blob/1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821/hack/docs/Adding_Detectors_external.md",
+        "https://github.com/trufflesecurity/trufflehog/blob/1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821/pkg/detectors/detectors.go",
+        "https://github.com/trufflesecurity/trufflehog/blob/1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821/pkg/detectors/stripe/stripe.go",
+        "https://github.com/trufflesecurity/trufflehog/blob/1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821/pkg/detectors/stripe/stripe_test.go",
+        "https://github.com/trufflesecurity/trufflehog/blob/1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821/hack/semgrep-rules/detectors.yaml"
+      ],
+      "score_parts": {
+        "fame": 3,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
       },
       "score": 9
     },
@@ -2912,6 +3919,101 @@
       "score": 9
     },
     {
+      "id": "flutter-compass-app-layered-mvvm-fakes",
+      "type": "mobile",
+      "name": "flutter/samples compass_app: MVVM phân lớp, repository local/remote",
+      "repo": "flutter/samples",
+      "url": "https://github.com/flutter/samples/blob/6e54d9000b5d39be3e29c4938a248da570579347/compass_app/app/lib/config/dependencies.dart",
+      "exemplar_of": "Khuôn ứng dụng Flutter phân lớp UI, domain, data với hai bộ cấu hình phụ thuộc (remote và local) và fake dùng chung cho test.",
+      "why_good": [
+        "lib/config/dependencies.dart có hai getter providersRemote và providersLocal: cùng các interface repository, đổi nguồn dữ liệu chỉ bằng đổi danh sách provider; phần chung gom ở _sharedProviders.",
+        "booking_repository.dart là abstract class mỏng, mọi hàm trả Future<Result<...>> nên lỗi là giá trị chứ không phải exception.",
+        "results_viewmodel.dart: ViewModel mở rộng ChangeNotifier, thao tác bọc trong Command0/Command1, kết quả xử lý bằng switch trên Ok/Error và ghi log.",
+        "test/ui/results/results_viewmodel_test.dart dựng ViewModel với FakeDestinationRepository và FakeItineraryConfigRepository trong thư mục testing/fakes/ dùng chung."
+      ],
+      "learn": [
+        "Chia thư mục theo lớp (ui, domain, data) và theo tính năng bên trong ui.",
+        "Khai báo interface repository, có bản local (dữ liệu tĩnh) và remote để chạy được khi chưa có server.",
+        "Dùng kiểu Result thay exception cho lỗi dự đoán được.",
+        "Đặt fake trong thư mục testing/ riêng, nối vào test qua constructor."
+      ],
+      "apply": "Đọc dependencies.dart, một cặp repository (booking_repository.dart), results_viewmodel.dart rồi test tương ứng. Dùng khi khởi tạo app Flutter cỡ vừa cần kiến trúc theo hướng dẫn chính thức.",
+      "avoid": "Chỉ đọc, chưa chạy. flutter/samples là kho nhiều mẫu; đã chọn thư mục compass_app. Mã sinh .freezed.dart/.g.dart không phải mẫu. Ảnh và dữ liệu mẫu địa điểm không sao chép. Test results_viewmodel_test.dart chỉ kiểm tra một khẳng định.",
+      "license": "BSD-3-Clause (LICENSE đọc được: 'Copyright 2014 The Chromium Authors', ba điều khoản, tên Google không được dùng để quảng bá; sau dòng 29 còn các phần license bên thứ ba chưa đọc hết; GitHub API ghi NOASSERTION)",
+      "stars": 19299,
+      "stars_date": "2026-12-18",
+      "verified_ref": "6e54d9000b5d39be3e29c4938a248da570579347",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "compass_app/app/lib/config/dependencies.dart",
+        "compass_app/app/lib/data/repositories/booking/booking_repository.dart",
+        "compass_app/app/lib/ui/results/view_models/results_viewmodel.dart",
+        "compass_app/app/test/ui/results/results_viewmodel_test.dart"
+      ],
+      "catalog_id": "flutter-samples",
+      "sources": [
+        "https://github.com/flutter/samples/blob/6e54d9000b5d39be3e29c4938a248da570579347/compass_app/app/lib/config/dependencies.dart",
+        "https://github.com/flutter/samples/blob/6e54d9000b5d39be3e29c4938a248da570579347/compass_app/app/lib/data/repositories/booking/booking_repository.dart",
+        "https://github.com/flutter/samples/blob/6e54d9000b5d39be3e29c4938a248da570579347/compass_app/app/lib/ui/results/view_models/results_viewmodel.dart",
+        "https://github.com/flutter/samples/blob/6e54d9000b5d39be3e29c4938a248da570579347/compass_app/app/test/ui/results/results_viewmodel_test.dart"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "golang-migrate-driver-contract-conformance-suite",
+      "type": "db",
+      "name": "golang-migrate: giao ước Driver + bộ test dùng chung",
+      "repo": "golang-migrate/migrate",
+      "url": "https://github.com/golang-migrate/migrate/blob/a746b101346e08a053e579a1a9259b79ecd8a9fd/database/driver.go",
+      "exemplar_of": "Khuôn định nghĩa interface driver CSDL kèm một bộ test chung mà mọi driver phải qua, và quy ước tên file migration up/down.",
+      "why_good": [
+        "database/driver.go ghi sẵn 7 bước viết driver mới và quy định Lock/Unlock, SetVersion trước và sau mỗi Run, Version trả -1 khi chưa có migration nào (hằng NilVersion).",
+        "database/testing/testing.go chạy cùng một chuỗi kiểm cho mọi driver: TestNilVersion, TestLockAndUnlock, TestRun, TestSetVersion, TestDrop (Drop để cuối vì làm hỏng driver).",
+        "TestLockAndUnlock có watchdog 15 giây để phát hiện deadlock và thử khoá lần hai phải lỗi.",
+        "MIGRATIONS.md định nghĩa tên file {version}_{title}.up/.down.{extension}, version là số nguyên 64 bit tăng dần, và khuyên file rỗng thì ghi một dòng comment thay vì file 0 byte."
+      ],
+      "learn": [
+        "Đặt interface nhỏ và đăng ký driver qua Register trong init(), báo lỗi khi trùng tên.",
+        "Viết bộ test hành vi dùng chung trong package riêng để giữ nó là phụ thuộc test, rồi mọi bản cài đặt gọi lại.",
+        "Khoá khi migrate để chỉ một tiến trình chạy, trạng thái dirty để biết migration dở dang.",
+        "Tên file migration mã hoá thứ tự và chiều chạy; mỗi migration gồm một cặp up/down."
+      ],
+      "apply": "Đọc database/driver.go rồi database/testing/testing.go. Bắt chước khi thiết kế lớp cắm thêm (nhiều CSDL, nhiều nguồn) cần một giao ước và test chung; đọc MIGRATIONS.md để chọn cách đặt tên migration.",
+      "avoid": "Chỉ đọc code, chưa chạy test. Giao ước hợp CSDL quan hệ; CSDL không có transaction DDL cần cân nhắc thêm. README còn nhắc các driver là cộng đồng, chất lượng không đều. Không đọc license tầng dưới của từng driver bên thứ ba.",
+      "license": "MIT (LICENSE: bản gốc 2016 Matthias Kadenbach, bản sửa 2018 Dale Hui; GitHub API ghi NOASSERTION do dòng đầu nhiều tên)",
+      "stars": 19174,
+      "stars_date": "2026-12-18",
+      "verified_ref": "a746b101346e08a053e579a1a9259b79ecd8a9fd",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "MIGRATIONS.md",
+        "database/driver.go",
+        "database/testing/testing.go"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/golang-migrate/migrate/blob/a746b101346e08a053e579a1a9259b79ecd8a9fd/database/driver.go",
+        "https://github.com/golang-migrate/migrate/blob/a746b101346e08a053e579a1a9259b79ecd8a9fd/database/testing/testing.go",
+        "https://github.com/golang-migrate/migrate/blob/a746b101346e08a053e579a1a9259b79ecd8a9fd/MIGRATIONS.md",
+        "https://github.com/golang-migrate/migrate/blob/a746b101346e08a053e579a1a9259b79ecd8a9fd/LICENSE"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
       "id": "rust-book-listings-tested-docs",
       "type": "docs",
       "name": "The Rust Book: ví dụ mã tách file, CI chạy test và kiểm link",
@@ -2965,6 +4067,54 @@
       "score": 9
     },
     {
+      "id": "sqlc-endtoend-golden-replay",
+      "type": "db",
+      "name": "sqlc: test golden-file theo thư mục testdata",
+      "repo": "sqlc-dev/sqlc",
+      "url": "https://github.com/sqlc-dev/sqlc/blob/2f3020603c46f727de05b307e148e4b2e40e7d1a/internal/endtoend/endtoend_test.go",
+      "exemplar_of": "Khuôn kiểm thử trình sinh mã: mỗi ca là một thư mục gồm schema.sql, query.sql, sqlc.json và mã sinh ra được so sánh từng file.",
+      "why_good": [
+        "internal/endtoend/testdata có 416 thư mục ca (đếm bằng git ls-tree); riêng insert_select có 4 biến thể mysql, postgresql (pgx v4, v5, stdlib), sqlite.",
+        "Một ca nhỏ: query.sql chỉ 4 dòng, sqlc.json chọn engine postgresql và sql_package pgx/v5, go/query.sql.go là kết quả mong đợi mở đầu bằng 'Code generated by sqlc. DO NOT EDIT.'.",
+        "endtoend_test.go: cmpDirectory duyệt thư mục, bỏ sqlc.json và exec.json, so sánh từng file sinh ra; có chuẩn hoá xuống dòng Windows (lineEndings).",
+        "TestReplay lấy URI Postgres/MySQL từ biến môi trường, không có thì thử khởi Docker; TestExamples chạy cùng cơ chế trên thư mục examples."
+      ],
+      "learn": [
+        "Dùng thư mục testdata làm ca kiểm thử: đầu vào và đầu ra mong đợi nằm cạnh nhau, thêm ca không cần viết code test.",
+        "Chạy cùng đầu vào qua nhiều engine/driver để lộ khác biệt.",
+        "Chuẩn hoá khác biệt nền tảng (xuống dòng, dấu gạch chéo) trước khi so sánh.",
+        "Test cần CSDL thật lấy kết nối từ biến môi trường và tự dựng container khi thiếu."
+      ],
+      "apply": "Đọc internal/endtoend/endtoend_test.go (cmpDirectory), rồi một thư mục testdata nhỏ như insert_select/postgresql/pgx/v5. Bắt chước cho bất kỳ công cụ sinh mã hay chuyển đổi nào có đầu vào và đầu ra xác định.",
+      "avoid": "Chỉ đọc, chưa chạy. Hồ sơ sqlc đã có trong catalog (id sqlc); mẫu này chỉ về khuôn test, không về công cụ. Phiên bản trong header mã sinh (v1.31.1) là của cây tại SHA này. Golden file lớn dễ bị 'cập nhật cho xanh' mà không xem; cần review diff.",
+      "license": "MIT (LICENSE: Copyright 2024 Riza, Inc.)",
+      "stars": 18623,
+      "stars_date": "2026-12-18",
+      "verified_ref": "2f3020603c46f727de05b307e148e4b2e40e7d1a",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "internal/endtoend/endtoend_test.go",
+        "internal/endtoend/testdata/insert_select/postgresql/pgx/v5/query.sql",
+        "internal/endtoend/testdata/insert_select/postgresql/pgx/v5/sqlc.json",
+        "internal/endtoend/testdata/insert_select/postgresql/pgx/v5/go/query.sql.go"
+      ],
+      "catalog_id": "sqlc",
+      "sources": [
+        "https://github.com/sqlc-dev/sqlc/blob/2f3020603c46f727de05b307e148e4b2e40e7d1a/internal/endtoend/endtoend_test.go",
+        "https://github.com/sqlc-dev/sqlc/blob/2f3020603c46f727de05b307e148e4b2e40e7d1a/internal/endtoend/testdata/insert_select/postgresql/pgx/v5/query.sql",
+        "https://github.com/sqlc-dev/sqlc/blob/2f3020603c46f727de05b307e148e4b2e40e7d1a/internal/endtoend/testdata/insert_select/postgresql/pgx/v5/sqlc.json",
+        "https://github.com/sqlc-dev/sqlc/blob/2f3020603c46f727de05b307e148e4b2e40e7d1a/internal/endtoend/testdata/insert_select/postgresql/pgx/v5/go/query.sql.go"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
       "id": "msw-test-matrix-and-decisions",
       "type": "test",
       "name": "MSW: ma trận test theo môi trường và nhật ký quyết định",
@@ -3006,6 +4156,53 @@
         "https://github.com/mswjs/msw/blob/abc8e47049c033ce4db6f178bbb74a306c50ed05/test/memory/2735-memory-leak.memory.test.ts",
         "https://github.com/mswjs/msw/blob/abc8e47049c033ce4db6f178bbb74a306c50ed05/decisions/jest-support.md",
         "https://github.com/mswjs/msw/blob/abc8e47049c033ce4db6f178bbb74a306c50ed05/decisions/typescript-versioning.md"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "mjml-component-attribute-type-validation",
+      "type": "obs",
+      "name": "MJML: thành phần email khai báo kiểu thuộc tính + validator",
+      "repo": "mjmlio/mjml",
+      "url": "https://github.com/mjmlio/mjml/tree/master/packages/mjml-button/src",
+      "exemplar_of": "Khuôn một thành phần email: danh sách thuộc tính có kiểu, mặc định, bảng style tách khỏi render, HTML dạng bảng cho client cũ.",
+      "why_good": [
+        "packages/mjml-button/src/index.js (168 dòng) khai báo `allowedAttributes` với kiểu chuỗi như `unit(px,%){1,4}`, `enum(left,center,right)`, `color` và `defaultAttributes` riêng.",
+        "Tách getStyles() (bảng style table/td/content) khỏi render(); render dùng htmlAttributes() với role presentation, border/cellpadding/cellspacing 0 và `mso-padding-alt` cho Outlook.",
+        "calculateAWidth() trả null khi đơn vị không phải px, có chú thích lý do (không tính được phần trăm).",
+        "packages/mjml-core/src/types/unit.js dựng lớp kiểm kiểu từ chuỗi mô tả bằng regex; có mặc định số lượng giá trị là 1.",
+        "packages/mjml-validator/src/rules/validAttributes.js so thuộc tính với allowedAttributes cộng WHITELIST ['mj-class','css-class'] và báo lỗi số ít/số nhiều."
+      ],
+      "learn": [
+        "Khai báo thuộc tính cho phép + kiểu dưới dạng dữ liệu, rồi validator dùng chính dữ liệu đó.",
+        "Tách style khỏi markup render.",
+        "Với email, ra bảng lồng, thuộc tính role, và xử lý riêng cho Outlook (mso-*).",
+        "Từ chối giá trị không tính được thay vì đoán (trả null)."
+      ],
+      "apply": "Đọc mjml-button/src/index.js, mjml-core/src/types/unit.js rồi mjml-validator/src/rules/validAttributes.js. Bắt chước khi viết thư viện component sinh HTML/email hoặc DSL có kiểm thuộc tính.",
+      "avoid": "Không đọc test của repo (chưa kiểm độ phủ). Tên MJML và logo Mailjet là nhãn hiệu, không sao chép. Chưa chạy mã. Mặc định màu/font (#414141, Ubuntu) là chọn lựa thương hiệu, đổi theo dự án.",
+      "license": "MIT (LICENSE.md đã đọc: Copyright 2016 Mailjet SAS)",
+      "stars": 18327,
+      "stars_date": "2026-12-18",
+      "verified_ref": "b1483fabafd3414f4d2f2bae7e4cca14a251396e",
+      "verification_level": "code-read",
+      "files_read": [
+        "packages/mjml-button/src/index.js",
+        "packages/mjml-core/src/types/unit.js",
+        "packages/mjml-validator/src/rules/validAttributes.js",
+        "CONTRIBUTING.md"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/mjmlio/mjml/blob/b1483fabafd3414f4d2f2bae7e4cca14a251396e/packages/mjml-button/src/index.js",
+        "https://github.com/mjmlio/mjml/blob/b1483fabafd3414f4d2f2bae7e4cca14a251396e/packages/mjml-core/src/types/unit.js",
+        "https://github.com/mjmlio/mjml/blob/b1483fabafd3414f4d2f2bae7e4cca14a251396e/packages/mjml-validator/src/rules/validAttributes.js"
       ],
       "score_parts": {
         "fame": 2,
@@ -3106,6 +4303,53 @@
         "https://github.com/adobe/react-spectrum/blob/70a6e8fd83da6b29c052e84f14d8a1e55eca0b71/packages/react-aria/src/i18n/I18nProvider.tsx",
         "https://github.com/adobe/react-spectrum/blob/70a6e8fd83da6b29c052e84f14d8a1e55eca0b71/packages/@react-aria/i18n/src/index.ts",
         "https://github.com/adobe/react-spectrum/blob/70a6e8fd83da6b29c052e84f14d8a1e55eca0b71/packages/@react-aria/button/src/index.ts"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "tca-reducer-teststore-controlled-dependencies",
+      "type": "mobile",
+      "name": "Swift Composable Architecture: reducer + TestStore (ví dụ Todos)",
+      "repo": "pointfreeco/swift-composable-architecture",
+      "url": "https://github.com/pointfreeco/swift-composable-architecture/blob/9db61edba738d2b8bb5ab80d2f7c6f6c3d75ed9b/Examples/Todos/Todos/Todos.swift",
+      "exemplar_of": "Khuôn app iOS với state/action tường minh, side effect trả về từ reducer và test từng bước có kiểm soát đồng hồ, UUID.",
+      "why_good": [
+        "Examples/Todos/Todos/Todos.swift: @Reducer struct có State, enum Action và body ghép BindingReducer, Reduce và forEach cho từng Todo con.",
+        "Side effect là giá trị trả về (.run) và huỷ được: gán cancellable(id: CancelID.todoCompletion, cancelInFlight: true) cho việc sắp xếp trễ 1 giây.",
+        "Thời gian và UUID đi qua @Dependency (continuousClock, uuid) nên test thay thế được.",
+        "TodosTests.swift: TestStore khai báo trạng thái sau mỗi send trong closure; uuid = .incrementing và TestClock() làm kết quả tất định (UUID(0), UUID(1)).",
+        "Todo.swift (reducer con) chỉ khoảng 20 dòng cho phần logic, đơn vị nhỏ để ghép."
+      ],
+      "learn": [
+        "Mô hình hoá màn hình thành State + Action + Reducer, mọi thay đổi trạng thái đi qua reducer.",
+        "Tách side effect khỏi logic: trả effect từ reducer, đặt ID để huỷ.",
+        "Lấy thời gian/UUID/mạng qua dependency có thể thay trong test.",
+        "Test theo kiểu 'mỗi action kèm trạng thái mong đợi'."
+      ],
+      "apply": "Đọc Todos.swift, Todo.swift rồi TodosTests.swift. Dùng cho app SwiftUI cần luồng dữ liệu một chiều và test chặt; học cách đặt dependency và test.",
+      "avoid": "Chỉ đọc, chưa build. Phụ thuộc thư viện riêng (macros, swift-dependencies), chi phí học cao so với app đơn giản. Icon trong Examples/Todos là tài sản app, không sao chép. Chưa đọc Sources/ của thư viện lõi (chỉ phần ví dụ).",
+      "license": "MIT (LICENSE: Copyright 2020 Point-Free, Inc.)",
+      "stars": 15048,
+      "stars_date": "2026-12-18",
+      "verified_ref": "9db61edba738d2b8bb5ab80d2f7c6f6c3d75ed9b",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "Examples/Todos/Todos/Todos.swift",
+        "Examples/Todos/Todos/Todo.swift",
+        "Examples/Todos/TodosTests/TodosTests.swift"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/pointfreeco/swift-composable-architecture/blob/9db61edba738d2b8bb5ab80d2f7c6f6c3d75ed9b/Examples/Todos/Todos/Todos.swift",
+        "https://github.com/pointfreeco/swift-composable-architecture/blob/9db61edba738d2b8bb5ab80d2f7c6f6c3d75ed9b/Examples/Todos/Todos/Todo.swift",
+        "https://github.com/pointfreeco/swift-composable-architecture/blob/9db61edba738d2b8bb5ab80d2f7c6f6c3d75ed9b/Examples/Todos/TodosTests/TodosTests.swift"
       ],
       "score_parts": {
         "fame": 2,
@@ -3518,6 +4762,54 @@
       "score": 9
     },
     {
+      "id": "godot-platformer-demo-character-controller",
+      "type": "game",
+      "name": "Godot demo projects: bộ điều khiển nhân vật 2D platformer",
+      "repo": "godotengine/godot-demo-projects",
+      "url": "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/platformer/player/player.gd",
+      "exemplar_of": "Khuôn script nhân vật platformer bằng GDScript có kiểu tường minh, hằng số tinh chỉnh, nhảy đôi và hỗ trợ chia màn hình.",
+      "why_good": [
+        "2d/platformer/player/player.gd: hằng WALK_SPEED, ACCELERATION_SPEED, JUMP_VELOCITY = -725.0, TERMINAL_VELOCITY đặt tên và đặt đầu file; mọi biến và hàm có kiểu (delta: float, -> String).",
+        "Cảm giác nhảy: thả phím sớm thì nhân vận tốc dọc 0.6, nhảy đôi chỉ một lần mỗi lần chạm đất (cờ _double_jump_charged).",
+        "@export var action_suffix cho phép nhiều người chơi dùng cùng script với tên action khác nhau trong chế độ chia màn hình.",
+        "Chọn animation bằng hàm riêng get_new_animation(is_shooting) tách khỏi vật lý; hàm trả chuỗi tên.",
+        "README.md của demo nêu tính năng, ngôn ngữ (GDScript), renderer (Compatibility) và trỏ tới scene nên mở; CONTRIBUTING.md trỏ tới luật demo ở tài liệu đóng góp Godot."
+      ],
+      "learn": [
+        "Đưa hằng số tinh chỉnh lên đầu file với tên rõ nghĩa.",
+        "Dùng @onready kèm ép kiểu (as RayCast2D) và @export cho cấu hình theo thực thể.",
+        "Tách logic vật lý/di chuyển khỏi chọn animation.",
+        "Mỗi demo có README chuẩn (tính năng, ngôn ngữ, renderer) và độc lập."
+      ],
+      "apply": "Đọc player.gd, README.md rồi CONTRIBUTING.md. Bắt chước khi viết bộ điều khiển nhân vật 2D hoặc một repo demo cho engine.",
+      "avoid": "Chỉ đọc, chưa mở trong Godot. Âm nhạc 'Pompy' (madbr), font Kenney, sprite và asset khác có nguồn/license riêng, không sao chép. Mã dùng get_gravity() và API của Godot 4.x, có thể đổi giữa các bản. Chưa đọc scene .tscn.",
+      "license": "MIT (LICENSE.md: Copyright 2014-present Godot Engine contributors; asset có license riêng)",
+      "stars": 9988,
+      "stars_date": "2026-12-18",
+      "verified_ref": "64e8cd6dd1495acf1dfa1461d632b9b18abeab0e",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE.md",
+        "CONTRIBUTING.md",
+        "2d/platformer/README.md",
+        "2d/platformer/player/player.gd"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/platformer/player/player.gd",
+        "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/platformer/README.md",
+        "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/CONTRIBUTING.md",
+        "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/LICENSE.md"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
       "id": "carbon-dtcg-theme-tokens-pipeline",
       "type": "ui",
       "name": "Carbon: token theme chuẩn DTCG, resolver và kiểm tương phản",
@@ -3611,6 +4903,51 @@
         "https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/styles/tokens/shadow.css",
         "https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/components/_internal/base-button.css",
         "https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/components/tooltip.css"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "atlas-migration-lint-analyzers",
+      "type": "db",
+      "name": "Atlas: bộ phân tích lint migration (analyzer + diagnostic có mã)",
+      "repo": "ariga/atlas",
+      "url": "https://github.com/ariga/atlas/blob/151ad51ab77c0d56eb81666f25a871218325e596/sql/sqlcheck/sqlcheck.go",
+      "exemplar_of": "Khuôn viết một bộ kiểm an toàn migration: analyzer nhỏ, chẩn đoán có mã, gợi ý sửa, kiểm thử bằng kịch bản CLI.",
+      "why_good": [
+        "sqlcheck.go định nghĩa hợp đồng nhỏ: interface Analyzer (một hàm Analyze nhận Pass), NamedAnalyzer thêm Name(), Pass chứa File + Dev + Reporter; kết hợp nhiều analyzer qua kiểu `Analyzers`.",
+        "Diagnostic có trường `Code` (ví dụ DS101) và `SuggestedFixes` kèm TextEdit theo dòng; Report tách Text/Desc/Diagnostics, có thẻ JSON.",
+        "destructive.go khai báo 3 mã (DS101 schema, DS102 bảng, DS103 cột) và mặc định chặn: `az.Error = sqlx.P(true)`; bỏ qua đối tượng tạm thời (SpanTemporary) để tránh báo giả khi file tự tạo rồi xóa.",
+        "cli-migrate-lint-destructive.txtar kiểm thử qua CLI: lệnh kỳ vọng thoát lỗi (`! atlas migrate lint ... --latest=2`), khớp từng dòng đầu ra gồm mã DS102, gợi ý và tóm tắt '2 diagnostics', cùng bộ migration nhúng trong cùng file."
+      ],
+      "learn": [
+        "Mỗi luật = một analyzer độc lập, có tên cấu hình được và cờ `error` bật/tắt được.",
+        "Mọi cảnh báo có mã ổn định + link tài liệu + gợi ý sửa, không chỉ câu chữ.",
+        "Giảm báo giả bằng phân tích tác động thực (span tạm thời) thay vì khớp chuỗi SQL.",
+        "Kiểm thử đầu-cuối bằng tệp kịch bản txtar chứa cả input lẫn đầu ra mong đợi."
+      ],
+      "apply": "Đọc sqlcheck.go (hợp đồng), destructive.go (một analyzer hoàn chỉnh), rồi txtar để thấy cách kiểm thử. Áp dụng khi viết linter cho migration, cấu hình hay mã sinh trong bất kỳ ngôn ngữ nào.",
+      "avoid": "Chưa đọc phần khai báo schema HCL của Atlas (chỉ đọc nhánh lint). Analyzer cần Dev database để chạy: ràng buộc kiến trúc không bỏ được. Không chạy thử. Không sao chép logo/tên Atlas; tài liệu atlasgo.io không thuộc repo này.",
+      "license": "Apache-2.0 (LICENSE đọc thật; tiêu đề tệp nguồn cũng ghi Apache 2.0)",
+      "stars": 8877,
+      "stars_date": "2026-12-18",
+      "verified_ref": "151ad51ab77c0d56eb81666f25a871218325e596",
+      "verification_level": "code-read",
+      "files_read": [
+        "sql/sqlcheck/sqlcheck.go",
+        "sql/sqlcheck/destructive/destructive.go",
+        "internal/integration/testdata/sqlite/cli-migrate-lint-destructive.txtar"
+      ],
+      "catalog_id": "ariga-atlas",
+      "sources": [
+        "https://github.com/ariga/atlas/blob/151ad51ab77c0d56eb81666f25a871218325e596/sql/sqlcheck/sqlcheck.go",
+        "https://github.com/ariga/atlas/blob/151ad51ab77c0d56eb81666f25a871218325e596/sql/sqlcheck/destructive/destructive.go",
+        "https://github.com/ariga/atlas/blob/151ad51ab77c0d56eb81666f25a871218325e596/internal/integration/testdata/sqlite/cli-migrate-lint-destructive.txtar"
       ],
       "score_parts": {
         "fame": 2,
@@ -3815,6 +5152,103 @@
         "https://github.com/pre-commit/pre-commit-hooks/blob/cc3b3aa750dede728c7b218135ccb7d4fe36a59f/tests/readme_test.py",
         "https://github.com/pre-commit/pre-commit-hooks/blob/cc3b3aa750dede728c7b218135ccb7d4fe36a59f/tests/check_json_test.py",
         "https://github.com/pre-commit/pre-commit-hooks/blob/cc3b3aa750dede728c7b218135ccb7d4fe36a59f/.github/workflows/main.yml"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "pgroll-expand-contract-operation-lifecycle",
+      "type": "db",
+      "name": "pgroll: vòng đời migration expand/contract",
+      "repo": "xataio/pgroll",
+      "url": "https://github.com/xataio/pgroll/blob/448b29ba2215da4619d2eb8ee543957c6acfa95a/pkg/migrations/migrations.go",
+      "exemplar_of": "Khuôn migration Postgres không downtime: mỗi thao tác có Start/Complete/Rollback/Validate và hai phiên bản schema cùng tồn tại.",
+      "why_good": [
+        "pkg/migrations/migrations.go: interface Operation tách Start (chỉ thêm, đủ cho schema mới), Complete (thay đổi phá vỡ sau khi bản cũ hết dùng), Rollback (chỉ hoàn tác Start) và Validate.",
+        "Migration.Validate chặn thao tác 'isolated' đi chung thao tác khác (IsolatedOperation) và báo lỗi mô tả rõ.",
+        "UpdateVirtualSchema chạy Start trên FakeDB để cập nhật schema trong bộ nhớ mà không đụng CSDL thật.",
+        "docs/concepts.md giải thích hai pha, mỗi migration tạo một schema Postgres chứa view, cột trùng được đồng bộ bằng backfill và trigger.",
+        "examples/18_change_column_type.yaml: đổi kiểu cột phải khai báo cả up và down (CAST hai chiều)."
+      ],
+      "learn": [
+        "Chia thay đổi schema thành pha thêm vào rồi pha dọn dẹp, giữa hai pha cả client cũ và mới đều chạy được.",
+        "Mỗi thao tác khai báo bắt buộc đường lùi (down) cho dữ liệu ghi từ schema mới.",
+        "Validate trước khi chạy trên schema ảo trong bộ nhớ.",
+        "Mô tả migration bằng YAML/JSON khai báo, có thư mục examples đánh số."
+      ],
+      "apply": "Đọc docs/concepts.md rồi pkg/migrations/migrations.go và vài file examples/*.yaml. Dùng khi cần đổi schema Postgres đang chạy mà không dừng dịch vụ.",
+      "avoid": "Chỉ đọc, chưa chạy. Chỉ Postgres. Brand-kit trong repo (logo, banner) là thương hiệu, không sao chép. Cơ chế view và trigger làm tăng tải ghi trong thời gian cửa sổ chuyển; chưa đo.",
+      "license": "Apache-2.0 (LICENSE; file Go có SPDX-License-Identifier: Apache-2.0)",
+      "stars": 6648,
+      "stars_date": "2026-12-18",
+      "verified_ref": "448b29ba2215da4619d2eb8ee543957c6acfa95a",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE",
+        "docs/concepts.md",
+        "pkg/migrations/migrations.go",
+        "examples/18_change_column_type.yaml"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/xataio/pgroll/blob/448b29ba2215da4619d2eb8ee543957c6acfa95a/pkg/migrations/migrations.go",
+        "https://github.com/xataio/pgroll/blob/448b29ba2215da4619d2eb8ee543957c6acfa95a/docs/concepts.md",
+        "https://github.com/xataio/pgroll/blob/448b29ba2215da4619d2eb8ee543957c6acfa95a/examples/18_change_column_type.yaml",
+        "https://github.com/xataio/pgroll/blob/448b29ba2215da4619d2eb8ee543957c6acfa95a/LICENSE"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "cosign-workflow-least-privilege-docgen-drift",
+      "type": "ops",
+      "name": "Cosign: workflow quyền tối thiểu, ghim SHA, kiểm lệch tài liệu sinh",
+      "repo": "sigstore/cosign",
+      "url": "https://github.com/sigstore/cosign/tree/main/.github/workflows",
+      "exemplar_of": "Khuôn CI cho công cụ bảo mật chuỗi cung ứng: permissions rỗng mặc định, action ghim SHA, kiểm tài liệu sinh tự động không lệch.",
+      "why_good": [
+        "Trong .github/workflows (19 tệp), 12 tệp khai `permissions: {}` ở mức workflow rồi cấp `contents: read` theo job (xem verify-docgen.yaml, donotsubmit.yaml).",
+        "Đếm được 74 dòng `uses:` ghim SHA 40 ký tự kèm phiên bản trong chú thích (vd checkout@3d3c42e5... # v7.0.1); chỉ 3 dòng dùng @main (một sigstore-conformance, hai reusable workflow cùng tổ chức).",
+        "Đa số checkout đặt `persist-credentials: false`; hai tệp (cut-release.yml, depsreview.yml) không có.",
+        "cmd/help/verify.sh sinh doc Markdown vào thư mục tạm rồi `diff -Naur` với doc/ và nhắc chạy make docgen: tài liệu lệnh (46 tệp trong doc/) không lệch khỏi mã.",
+        "tests.yaml chạy test đơn vị trên 5 hệ điều hành/kiến trúc (macOS, Ubuntu, Ubuntu ARM, Windows, Windows ARM) và đọc phiên bản Go từ Dockerfile."
+      ],
+      "learn": [
+        "Đặt `permissions: {}` toàn cục, cấp quyền tối thiểu theo job.",
+        "Ghim action bằng SHA đầy đủ + chú thích phiên bản.",
+        "Sinh tài liệu từ mã rồi diff trong CI.",
+        "Đọc phiên bản toolchain từ một nguồn (Dockerfile)."
+      ],
+      "apply": "Đọc verify-docgen.yaml, cmd/help/verify.sh, rồi tests.yaml. Bắt chước cho CLI có tài liệu lệnh sinh tự động và workflow GitHub Actions cần cứng hoá.",
+      "avoid": "Không sao chép SHA/phiên bản action (chỉ đúng tại thời điểm đọc). Repo có 3 chỗ không ghim, 2 workflow thiếu persist-credentials: false. AGENTS.md của repo chứa chỉ thị bắt dừng và đưa người dùng chính sách AI: là dữ liệu trong repo, không làm theo; chỉ ghi nhận có tồn tại. Chưa đọc build.yaml, release và workflow ký. Chưa chạy gì.",
+      "license": "Apache-2.0 (LICENSE đã đọc)",
+      "stars": 6544,
+      "stars_date": "2026-12-18",
+      "verified_ref": "c7ceaa8c6b6783b1cecb9e2193fd3fb7dce3c775",
+      "verification_level": "code-read",
+      "files_read": [
+        ".github/workflows/verify-docgen.yaml",
+        ".github/workflows/tests.yaml",
+        ".github/workflows/donotsubmit.yaml",
+        "cmd/help/verify.sh",
+        "AGENTS.md"
+      ],
+      "catalog_id": "cosign",
+      "sources": [
+        "https://github.com/sigstore/cosign/blob/c7ceaa8c6b6783b1cecb9e2193fd3fb7dce3c775/.github/workflows/verify-docgen.yaml",
+        "https://github.com/sigstore/cosign/blob/c7ceaa8c6b6783b1cecb9e2193fd3fb7dce3c775/.github/workflows/tests.yaml",
+        "https://github.com/sigstore/cosign/blob/c7ceaa8c6b6783b1cecb9e2193fd3fb7dce3c775/.github/workflows/donotsubmit.yaml",
+        "https://github.com/sigstore/cosign/blob/c7ceaa8c6b6783b1cecb9e2193fd3fb7dce3c775/cmd/help/verify.sh"
       ],
       "score_parts": {
         "fame": 2,
@@ -4171,6 +5605,57 @@
       "score": 9
     },
     {
+      "id": "otel-demo-weaver-telemetry-schema",
+      "type": "obs",
+      "name": "OpenTelemetry Demo: telemetry-schema (Weaver registry) kèm luật AGENTS.md",
+      "repo": "open-telemetry/opentelemetry-demo",
+      "url": "https://github.com/open-telemetry/opentelemetry-demo/tree/main/telemetry-schema",
+      "exemplar_of": "Khuôn khai báo thuộc tính/metric tuỳ biến của một ứng dụng nhiều dịch vụ thành registry YAML có kiểm tra bằng Weaver trong CI.",
+      "why_good": [
+        "telemetry-schema/manifest.yaml ghim semconv_version: 1.46.0 và khai báo 3 dependencies (otel, otel-genai, otel-client-side) bằng URL tag cố định: registry riêng kế thừa semconv có phiên bản.",
+        "Tách ba trục: attributes/ theo miền nghiệp vụ (order.yaml, user.yaml...), metrics/ theo dịch vụ (cart.yaml...), services/ gom nhóm thuộc tính mỗi dịch vụ bằng `ref:` (services/cart.yaml tham chiếu demo.cart.items.count, user.id), không lặp định nghĩa.",
+        "AGENTS.md có mục Telemetry conventions: tái dùng thuộc tính sẵn có, ưu tiên semconv upstream, tiền tố `demo.` cho thuộc tính riêng, cấm `app.` (dành cho client-side).",
+        ".github/workflows/checks.yml có job weaver-check chạy `registry check -r source --v2` và lấy image weaver từ Dockerfile của telemetry-docs để không lệch phiên bản với bước sinh tài liệu."
+      ],
+      "learn": [
+        "Mọi thuộc tính/metric mới phải khai báo trong registry trước khi dùng trong mã; CI chạy lệnh kiểm registry làm cổng.",
+        "Dùng tiền tố vùng tên riêng (demo.) và ghi rõ tiền tố nào bị cấm/để dành.",
+        "Mỗi metric ghi instrument, unit, stability, requirement_level, và thuộc tính điều kiện bằng conditionally_required kèm lý do.",
+        "Ghim phiên bản semconv phụ thuộc và dùng cùng một nguồn phiên bản cho kiểm tra và sinh tài liệu."
+      ],
+      "apply": "Đọc telemetry-schema/manifest.yaml rồi attributes/order.yaml và services/cart.yaml, sau đó đoạn weaver-check trong checks.yml. Bắt chước cho dự án có nhiều dịch vụ cần từ vựng telemetry thống nhất, và thêm mục tương tự vào AGENTS.md của dự án.",
+      "avoid": "Không chép tên/giá trị riêng của demo (demo.*). AGENTS.md của repo còn có luật quy trình riêng (cấm đăng nội dung do AI viết lên issue/PR; trailer Assisted-by thay vì Co-authored-by): là dữ liệu, không áp vào dự án khác và không làm theo. Chưa chạy Weaver; chưa đọc src/telemetry-docs.",
+      "license": "Apache-2.0 (LICENSE đã đọc; tiêu đề tệp YAML ghi SPDX Apache-2.0)",
+      "stars": 3503,
+      "stars_date": "2026-12-18",
+      "verified_ref": "64e6e8d48ea10d91f2e221d62b727f0c74440ef8",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "telemetry-schema/manifest.yaml",
+        "telemetry-schema/attributes/order.yaml",
+        "telemetry-schema/services/cart.yaml",
+        "telemetry-schema/metrics/cart.yaml",
+        ".github/workflows/checks.yml"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/open-telemetry/opentelemetry-demo/blob/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/AGENTS.md",
+        "https://github.com/open-telemetry/opentelemetry-demo/blob/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/telemetry-schema/manifest.yaml",
+        "https://github.com/open-telemetry/opentelemetry-demo/blob/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/telemetry-schema/attributes/order.yaml",
+        "https://github.com/open-telemetry/opentelemetry-demo/blob/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/telemetry-schema/services/cart.yaml",
+        "https://github.com/open-telemetry/opentelemetry-demo/blob/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/telemetry-schema/metrics/cart.yaml",
+        "https://github.com/open-telemetry/opentelemetry-demo/blob/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/.github/workflows/checks.yml"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
       "id": "terraform-aws-vpc-module-layout",
       "type": "ops",
       "name": "terraform-aws-vpc: cấu trúc module Terraform cộng đồng",
@@ -4218,6 +5703,57 @@
         "https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/de96717ffa9ef9315ea14687055c0d53f85db5c6/.pre-commit-config.yaml",
         "https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/de96717ffa9ef9315ea14687055c0d53f85db5c6/.releaserc.json",
         "https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/de96717ffa9ef9315ea14687055c0d53f85db5c6/.github/workflows/pr-title.yml"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 9
+    },
+    {
+      "id": "fluent-spec-ebnf-and-fixture-tests",
+      "type": "obs",
+      "name": "Project Fluent: đặc tả EBNF sinh từ ngữ pháp + fixture ftl/json",
+      "repo": "projectfluent/fluent",
+      "url": "https://github.com/projectfluent/fluent/tree/main/spec",
+      "exemplar_of": "Khuôn đặc tả định dạng i18n: ngữ pháp là mã, EBNF được sinh ra và kiểm đồng bộ, fixture cặp nguồn/AST làm hợp đồng cho mọi bộ phân tích.",
+      "why_good": [
+        "package.json có `generate:ebnf` sinh spec/fluent.ebnf từ syntax/grammar.js và `test:ebnf` so lại: tài liệu ngữ pháp không lệch khỏi mã.",
+        "spec/fluent.ebnf (140 dòng) chú thích từng quy tắc; Junk được định nghĩa theo dòng và ghi cách phục hồi lỗi, nên bộ phân tích không bao giờ dừng ở lỗi.",
+        "test/fixtures có 39 cặp .ftl/.json; test/fixtures/Makefile sinh .json từ .ftl bằng `AST_FIXTURES := $(FTL_FIXTURES:%.ftl=%.json)`, parser khác ngôn ngữ dùng chung làm bộ test.",
+        "spec/compatibility.md phân loại thay đổi: backwards incompatible, extension, deprecation, và nêu chiến lược cho 1.x.",
+        "guide/selectors.md dạy bằng ví dụ ngắn, nêu luật 'bắt buộc có variant mặc định' và chọn danh mục plural CLDR."
+      ],
+      "learn": [
+        "Sinh tài liệu ngữ pháp từ mã rồi kiểm đồng bộ trong test.",
+        "Fixture cặp nguồn + AST dạng dữ liệu để nhiều bản cài đặt dùng chung.",
+        "Định nghĩa phục hồi lỗi (Junk) ngay trong spec.",
+        "Viết chính sách tương thích theo loại thay đổi."
+      ],
+      "apply": "Đọc spec/fluent.ebnf, package.json (scripts), test/fixtures/Makefile, rồi spec/compatibility.md. Bắt chước khi thiết kế định dạng/DSL (chuỗi dịch, cấu hình) cần nhiều bộ phân tích.",
+      "avoid": "Repo là spec/công cụ tham chiếu, không phải thư viện runtime; chưa chạy npm/test. Dữ liệu benchmark gecko_strings.ftl là nội dung Mozilla, không sao chép. Tên Fluent/Mozilla là nhãn hiệu.",
+      "license": "Apache-2.0 (LICENSE đã đọc)",
+      "stars": 1704,
+      "stars_date": "2026-12-18",
+      "verified_ref": "3dbb402ed5af6b64f5c09faeb067acff127a0f34",
+      "verification_level": "code-read",
+      "files_read": [
+        "spec/fluent.ebnf",
+        "package.json",
+        "test/fixtures/Makefile",
+        "spec/compatibility.md",
+        "guide/selectors.md",
+        "spec/recommendations.md"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/projectfluent/fluent/blob/3dbb402ed5af6b64f5c09faeb067acff127a0f34/spec/fluent.ebnf",
+        "https://github.com/projectfluent/fluent/blob/3dbb402ed5af6b64f5c09faeb067acff127a0f34/package.json",
+        "https://github.com/projectfluent/fluent/blob/3dbb402ed5af6b64f5c09faeb067acff127a0f34/test/fixtures/Makefile",
+        "https://github.com/projectfluent/fluent/blob/3dbb402ed5af6b64f5c09faeb067acff127a0f34/spec/compatibility.md",
+        "https://github.com/projectfluent/fluent/blob/3dbb402ed5af6b64f5c09faeb067acff127a0f34/guide/selectors.md"
       ],
       "score_parts": {
         "fame": 2,
@@ -4411,6 +5947,55 @@
       "score": 8
     },
     {
+      "id": "formatjs-agents-md-knowledge-base-layering",
+      "type": "prompt",
+      "name": "FormatJS: AGENTS.md + knowledge-base theo tầng phụ thuộc",
+      "repo": "formatjs/formatjs",
+      "url": "https://github.com/formatjs/formatjs/blob/main/AGENTS.md",
+      "exemplar_of": "Khuôn AGENTS.md cho monorepo đa ngôn ngữ (TS/Rust/Python/C++) trỏ vào knowledge-base đánh số, luật ranh giới package và luật giữ tương đương giữa các bản cài đặt.",
+      "why_good": [
+        "AGENTS.md (251 dòng) mở đầu bằng 'Start With The Knowledge Base' trỏ tới các trang đánh số (001-repo-layout, 002, 003, 010, 011, 012...); knowledge-base có 37 mục.",
+        "Mục Hard Rules cụ thể, kiểm được: không chạy `bazel clean`, mọi build/test qua Bazel, chạy `bazel run //:gazelle` sau khi đổi đồ thị import.",
+        "knowledge-base/002 chia package thành Layer 0-4 với quy tắc 'mỗi tầng chỉ phụ thuộc tầng dưới'; AGENTS.md cấm barrel index.ts cho package nội bộ, chỉ cho package công khai.",
+        "Luật tương đương: `eslint-plugin-formatjs` và `crates/formatjs_linter` là cặp cài đặt; đổi một bên phải cập nhật cả hai và chạy bộ conformance (lệnh bazel test ghi sẵn).",
+        "knowledge-base/010-script-conventions.md quy định mẫu script (Args kiểu hoá, main(args), không parse XML bằng regex), và CLAUDE.md (82 dòng) lặp lại luật gốc bằng @-import."
+      ],
+      "learn": [
+        "Tách luật cứng (AGENTS.md) khỏi tri thức kiến trúc (knowledge-base đánh số), AGENTS.md chỉ trỏ.",
+        "Ghi tầng phụ thuộc và cấm phụ thuộc ngược.",
+        "Khi có hai bản cài đặt của cùng hành vi, ghi luật song song bắt buộc kèm lệnh test.",
+        "Coi tài liệu migrations/ là kế hoạch lịch sử, đối chiếu với BUILD thật."
+      ],
+      "apply": "Đọc AGENTS.md mục Hard Rules, Imports And Package Boundaries và Linter Parity, rồi knowledge-base/002. Bắt chước cho monorepo có nhiều ngôn ngữ hoặc nhiều tầng package.",
+      "avoid": "Gắn chặt với Bazel (không phải dự án nào cũng hợp). Repo không có LICENSE ở gốc: license theo từng package (packages/cli/LICENSE.md là MIT; packages/react-intl/package.json ghi BSD-3-Clause); chưa kiểm hết các package. CLAUDE.md và AGENTS.md có lặp nội dung, khuôn tốt hơn là chỉ import.",
+      "license": "Không có LICENSE gốc; theo package: MIT (packages/cli/LICENSE.md, đã đọc), BSD-3-Clause (packages/react-intl/package.json); chưa kiểm các package còn lại",
+      "stars": 14770,
+      "stars_date": "2026-12-18",
+      "verified_ref": "010ef07ce7f64ceeb6bcf15d4c5dee9576b2199a",
+      "verification_level": "code-read",
+      "files_read": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "knowledge-base/002-ts-package-dependency-hierarchy.md",
+        "knowledge-base/010-script-conventions.md",
+        "packages/cli/LICENSE.md"
+      ],
+      "catalog_id": "formatjs",
+      "sources": [
+        "https://github.com/formatjs/formatjs/blob/010ef07ce7f64ceeb6bcf15d4c5dee9576b2199a/AGENTS.md",
+        "https://github.com/formatjs/formatjs/blob/010ef07ce7f64ceeb6bcf15d4c5dee9576b2199a/CLAUDE.md",
+        "https://github.com/formatjs/formatjs/blob/010ef07ce7f64ceeb6bcf15d4c5dee9576b2199a/knowledge-base/002-ts-package-dependency-hierarchy.md",
+        "https://github.com/formatjs/formatjs/blob/010ef07ce7f64ceeb6bcf15d4c5dee9576b2199a/knowledge-base/010-script-conventions.md"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 8
+    },
+    {
       "id": "theatre-core-keyframe-interpolation-and-playback",
       "type": "motion",
       "name": "Theatre.js core: nội suy keyframe bezier/hold và điều khiển phát theo range/direction",
@@ -4447,6 +6032,51 @@
         "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/interpolationTripleAtPosition.ts",
         "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/playbackControllers/DefaultPlaybackController.ts",
         "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/TheatreSequence.ts"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 8
+    },
+    {
+      "id": "owasp-wstg-test-article-template",
+      "type": "security",
+      "name": "OWASP WSTG: khuôn bài kiểm thử bảo mật (ID, mục tiêu, cách test, khắc phục)",
+      "repo": "OWASP/wstg",
+      "url": "https://github.com/OWASP/wstg/tree/c39716a00de34d8a2a5ee3e3aeab3898b359e403/template",
+      "exemplar_of": "Khuôn chuẩn để viết một bài hướng dẫn kiểm thử bảo mật: mỗi bài có mã ID, mục tiêu đo được, bước test có lệnh chạy lại, và khắc phục.",
+      "why_good": [
+        "template/999-Foo_Testing/1-Testing_for_a_Cat_in_a_Box.md dùng thứ tự mục cố định (Summary, Test Objectives, How to Test, Related Test Cases, Remediation, Tools, References) và bảng ID mẫu WSTG-FOO-001, nên bài nào cũng tra được bằng mã.",
+        "Bài thật 06-HTTP_Strict_Transport_Security.md (ID WSTG-CONF-06) đặt ngưỡng cụ thể (max-age tối thiểu 31536000, khuyến nghị 63072000 khi preload) kèm lệnh curl chạy lại được, nên kết quả kiểm là pass hoặc fail.",
+        "Cùng bài đó có mục Preload List Submission nêu rõ việc này khó đảo ngược và dặn không nộp domain của mục tiêu trong lúc đánh giá: ghi giới hạn đạo đức vào chính quy trình.",
+        "style_guide.md quy định đặt tên ảnh theo tiền tố chương, chú thích hình theo mẫu 'Figure <section>.<sub-section>-<position>: Caption Title' và thư mục chương đánh số hai chữ số, nên cấu trúc kiểm tra được bằng máy."
+      ],
+      "learn": [
+        "Mỗi phép kiểm có ID ổn định và cùng một bộ tiêu đề mục; mục tiêu viết thành câu kiểm chứng được.",
+        "Mỗi bước test kèm lệnh hoặc dấu hiệu quan sát cụ thể (curl, giá trị header, ngưỡng), không chỉ mô tả chung.",
+        "Luôn có mục khắc phục và mục tham chiếu chuẩn (RFC, MDN), tách phát hiện khỏi cách sửa.",
+        "Ghi rõ hành động không đảo ngược hoặc ngoài phạm vi được phép ngay trong bài."
+      ],
+      "apply": "Đọc template/999-Foo_Testing/1-Testing_for_a_Cat_in_a_Box.md rồi một bài thật như 06-HTTP_Strict_Transport_Security.md. Dùng khuôn mục, mã ID và cách nêu ngưỡng cho checklist kiểm thử bảo mật, runbook rà soát hoặc skill audit của dự án khác. Chỉ học khuôn, viết nội dung bằng lời của mình.",
+      "avoid": "Nội dung là CC-BY-SA-4.0 (ShareAlike): không chép đoạn văn hay ảnh, nếu dẫn lại phải ghi nguồn và giữ cùng giấy phép. Không sao chép logo OWASP, ảnh trong images/ hay font (nhãn hiệu/asset). Chưa kiểm số bài hay độ cập nhật từng bài. Chưa chạy các lệnh curl.",
+      "license": "CC-BY-SA-4.0 (LICENSE trong repo; ShareAlike, không phải license cho code)",
+      "stars": 10707,
+      "stars_date": "2026-12-18",
+      "verified_ref": "c39716a00de34d8a2a5ee3e3aeab3898b359e403",
+      "verification_level": "code-read",
+      "files_read": [
+        "template/999-Foo_Testing/1-Testing_for_a_Cat_in_a_Box.md",
+        "style_guide.md",
+        "document/06-Configuration_and_Deployment_Management/06-HTTP_Strict_Transport_Security.md"
+      ],
+      "catalog_id": "owasp-web-security-testing-guide",
+      "sources": [
+        "https://github.com/OWASP/wstg/blob/c39716a00de34d8a2a5ee3e3aeab3898b359e403/template/999-Foo_Testing/1-Testing_for_a_Cat_in_a_Box.md",
+        "https://github.com/OWASP/wstg/blob/c39716a00de34d8a2a5ee3e3aeab3898b359e403/style_guide.md",
+        "https://github.com/OWASP/wstg/blob/c39716a00de34d8a2a5ee3e3aeab3898b359e403/document/06-Configuration_and_Deployment_Management/06-HTTP_Strict_Transport_Security.md"
       ],
       "score_parts": {
         "fame": 2,
@@ -4604,6 +6234,52 @@
       "score": 8
     },
     {
+      "id": "axe-core-rule-check-composition",
+      "type": "a11y",
+      "name": "axe-core: quy tắc khai báo bằng JSON ghép từ các check nhỏ",
+      "repo": "dequelabs/axe-core",
+      "url": "https://github.com/dequelabs/axe-core/blob/a2d21d2becd4d3c6fe391b5b54f48b71119e744d/doc/rule-development.md",
+      "exemplar_of": "Khuôn viết một quy tắc kiểm tự động: rule JSON chọn phần tử, ghép các check any/all/none, mỗi check là một hàm đánh giá nhỏ trả boolean.",
+      "why_good": [
+        "lib/rules/image-alt.json chỉ khai báo selector 'img', impact 'critical', tag chuẩn (wcag111, ACT...), actIds và danh sách check: any gồm has-alt, aria-label, aria-labelledby, none gồm alt-space-value.",
+        "lib/checks/shared/has-alt.json tách thông điệp pass/fail khỏi mã, còn has-alt-evaluate.js dài 10 dòng, chỉ kiểm nodeName thuộc img/input/area rồi hasAttr('alt').",
+        "doc/rule-development.md định nghĩa chính xác ngữ nghĩa all (mọi check đúng), any (ít nhất một check đúng), none (không check nào đúng) và bảng thuộc tính rule/check, kèm kết quả 'incomplete' khi không đủ dữ kiện để kết luận."
+      ],
+      "learn": [
+        "Tách 'chọn phần tử' (selector + matches) khỏi 'kết luận' (checks) và dùng any/all/none để diễn đạt điều kiện đạt.",
+        "Mỗi check một hàm nhỏ trả boolean, thông điệp và mức ảnh hưởng nằm ở JSON riêng.",
+        "Có đường thứ ba 'incomplete' cho trường hợp cần người kiểm lại, đừng ép pass/fail.",
+        "Gắn mỗi rule với tiêu chí chuẩn (tag WCAG, id quy tắc ACT) để truy ngược được."
+      ],
+      "apply": "Đọc doc/rule-development.md, rồi image-alt.json, has-alt.json và has-alt-evaluate.js. Bắt chước cách ghép khai báo + hàm nhỏ cho linter hoặc bộ kiểm tra chất lượng khác (kiểm tài liệu, kiểm cấu hình) trong dự án khác.",
+      "avoid": "MPL-2.0 (copyleft theo từng file, được OSI công nhận): sửa file MPL phải công khai file đó; chỉ học khuôn thì không bị ràng buộc. Không sao chép các tag, thông điệp hay locales như nội dung. Chưa chạy test hay build; chưa đọc phần engine (lib/core). Tên thương hiệu Deque/axe không được dùng.",
+      "license": "MPL-2.0 (LICENSE trong repo; copyleft mức file, OSI)",
+      "stars": 8040,
+      "stars_date": "2026-12-18",
+      "verified_ref": "a2d21d2becd4d3c6fe391b5b54f48b71119e744d",
+      "verification_level": "code-read",
+      "files_read": [
+        "lib/rules/image-alt.json",
+        "lib/checks/shared/has-alt.json",
+        "lib/checks/shared/has-alt-evaluate.js",
+        "doc/rule-development.md"
+      ],
+      "catalog_id": "axe-core",
+      "sources": [
+        "https://github.com/dequelabs/axe-core/blob/a2d21d2becd4d3c6fe391b5b54f48b71119e744d/lib/rules/image-alt.json",
+        "https://github.com/dequelabs/axe-core/blob/a2d21d2becd4d3c6fe391b5b54f48b71119e744d/lib/checks/shared/has-alt.json",
+        "https://github.com/dequelabs/axe-core/blob/a2d21d2becd4d3c6fe391b5b54f48b71119e744d/lib/checks/shared/has-alt-evaluate.js",
+        "https://github.com/dequelabs/axe-core/blob/a2d21d2becd4d3c6fe391b5b54f48b71119e744d/doc/rule-development.md"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 8
+    },
+    {
       "id": "uswds-tokens-a11y-skill",
       "type": "ui",
       "name": "USWDS: token màu/đơn vị theo thang số + skill truy cập cho agent",
@@ -4749,6 +6425,142 @@
       "score": 8
     },
     {
+      "id": "cli-guidelines-clig-rules",
+      "type": "cli",
+      "name": "Command Line Interface Guidelines (clig.dev): luật thiết kế CLI hiện đại",
+      "repo": "cli-guidelines/cli-guidelines",
+      "url": "https://github.com/cli-guidelines/cli-guidelines/blob/697d6a29fc8c93d3981a755c0c7683507ad39c3e/content/_index.md",
+      "exemplar_of": "Bộ luật thiết kế chương trình dòng lệnh: stdout/stderr, mã thoát, cờ, trợ giúp, tương tác, cấu hình, khả năng tương thích.",
+      "why_good": [
+        "content/_index.md (1242 dòng) chia thành Philosophy (8 nguyên tắc) và Guidelines (The Basics, Help, Output, Errors, Arguments and flags, Interactivity, Subcommands, Robustness, Signals, Configuration, Environment variables, Naming, Analytics...), mỗi luật là một câu in đậm rồi lý do.",
+        "Phần The Basics tách bốn luật bắt buộc (mã thoát, output ra stdout, thông báo ra stderr, dùng thư viện parse) khỏi các luật 'nên có', và nói rõ được phép bỏ luật nếu có lý do.",
+        "Mục Output nêu cách phân biệt người và máy bằng TTY, rồi cờ --plain và --json cho đầu ra máy đọc, kèm ví dụ git push cho trường hợp thay đổi trạng thái.",
+        "hugo.toml khai báo output format llmstxt (baseName = \"llms\") nên cùng nội dung được xuất thêm dạng văn bản thuần cho agent."
+      ],
+      "learn": [
+        "Mỗi luật một câu mệnh lệnh in đậm, giải thích bên dưới, ví dụ lệnh thật; có luật bắt buộc và luật nên có.",
+        "Đầu ra cho người đọc là mặc định, đầu ra cho máy bật qua cờ (--json, --plain), thông báo đi stderr.",
+        "Ưu tiên cờ hơn đối số vị trí và luôn có dạng dài cho mọi cờ.",
+        "Cho phép bỏ luật khi có lý do, nói rõ không có cơ quan nào bắt buộc."
+      ],
+      "apply": "Đọc content/_index.md các mục The Basics, Output, Arguments and flags, rồi hugo.toml để xem cách xuất llms. Dùng làm checklist review cho mọi CLI/script mới và làm nền cho luật CLI trong AGENTS.md của dự án khác.",
+      "avoid": "CC-BY-SA-4.0 (ShareAlike): không chép đoạn văn; trích ngắn phải ghi nguồn. Không sao chép asset (CLIG-social-card.jpg, favicon), logo hay font trong assets/. Trong repo, layouts/index.llmstxt.txt chỉ 17 byte, không đọc được gì đáng kể. Chưa kiểm phần Authors/Foreword. Sẵn có vài chỗ 'TK' (TODO) trong nội dung.",
+      "license": "CC-BY-SA-4.0 (LICENSE trong repo; ShareAlike)",
+      "stars": 3945,
+      "stars_date": "2026-12-18",
+      "verified_ref": "697d6a29fc8c93d3981a755c0c7683507ad39c3e",
+      "verification_level": "code-read",
+      "files_read": [
+        "content/_index.md",
+        "hugo.toml",
+        "README.md",
+        "LICENSE"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/cli-guidelines/cli-guidelines/blob/697d6a29fc8c93d3981a755c0c7683507ad39c3e/content/_index.md",
+        "https://github.com/cli-guidelines/cli-guidelines/blob/697d6a29fc8c93d3981a755c0c7683507ad39c3e/hugo.toml",
+        "https://github.com/cli-guidelines/cli-guidelines/blob/697d6a29fc8c93d3981a755c0c7683507ad39c3e/README.md"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 8
+    },
+    {
+      "id": "a11yproject-checklist-data-driven",
+      "type": "a11y",
+      "name": "The A11Y Project: checklist truy cập dựng từ dữ liệu JSON",
+      "repo": "a11yproject/a11yproject.com",
+      "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/_data/checklists.json",
+      "exemplar_of": "Khuôn checklist truy cập: mỗi mục là một bản ghi dữ liệu (tiêu đề, tiêu chí WCAG, URL, giải thích) dựng thành mục xổ ra có link chia sẻ và nhớ trạng thái.",
+      "why_good": [
+        "src/_data/checklists.json gom 68 mục (đếm checkboxId) theo nhóm, mỗi mục có đủ title, checkboxId, wcag ('3.1.5 Reading Level'), url trang Understanding của W3C và description, nên mọi mục truy ngược được tới tiêu chí.",
+        "src/_includes/checklist__task.njk dựng mỗi mục bằng <details>/<summary> native, nhãn checkbox ẩn trực quan (u-hide-visually) nhưng đọc được bằng trình đọc màn hình, và link chia sẻ có văn bản ẩn nêu tên mục.",
+        "src/js/checklist.js mở mục theo hash URL và lưu trạng thái tick bằng localStorage; trang vẫn dùng được khi tắt JS vì <details> là HTML thuần."
+      ],
+      "learn": [
+        "Tách dữ liệu (JSON) khỏi giao diện (template) để thêm mục không đụng mã.",
+        "Dùng phần tử HTML native (details/summary, checkbox có label) trước, JS chỉ cải tiến thêm (progressive enhancement).",
+        "Mỗi mục checklist trỏ về tiêu chí chuẩn và có anchor cố định để chia sẻ.",
+        "Văn bản ẩn trực quan cho trình đọc màn hình ở những chỗ chỉ có icon hoặc ngữ cảnh ngầm."
+      ],
+      "apply": "Đọc checklists.json, checklist__task.njk rồi checklist.js. Bắt chước mô hình dữ liệu và template cho checklist bất kỳ (bảo mật, phát hành, review) trong dự án khác.",
+      "avoid": "Code Apache-2.0 (LICENSE-APLv2) nhưng không thấy giấy phép riêng cho nội dung văn bản checklist trong README/TECHNOLOGY.md: coi nội dung là chưa rõ, không chép lại, dùng điểm 1 cho quyền. Không sao chép logo, ảnh trong src/img hay nhãn hiệu A11Y Project. checklist.js viết ES5 cũ. Chưa kiểm tính đúng của từng mục so với WCAG 2.2 hiện hành.",
+      "license": "Apache-2.0 (LICENSE-APLv2, chỉ cho mã; giấy phép nội dung chưa thấy)",
+      "stars": 3917,
+      "stars_date": "2026-12-18",
+      "verified_ref": "db739f2bdb7cbfcde2f63a6a205b5a3c697c5434",
+      "verification_level": "code-read",
+      "files_read": [
+        "src/_data/checklists.json",
+        "src/_includes/checklist__task.njk",
+        "src/js/checklist.js",
+        "LICENSE-APLv2"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/_data/checklists.json",
+        "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/_includes/checklist__task.njk",
+        "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/js/checklist.js"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 8
+    },
+    {
+      "id": "owasp-asvs-verifiable-requirements",
+      "type": "security",
+      "name": "OWASP ASVS 5.0: yêu cầu bảo mật có mã, mức và kiểm được pass/fail",
+      "repo": "OWASP/ASVS",
+      "url": "https://github.com/OWASP/ASVS/tree/55c2dab2cbfc9b80c8e838c114febf3b9dea733d/5.0/en",
+      "exemplar_of": "Khuôn viết bộ yêu cầu bảo mật: mỗi yêu cầu một mã, một mức, một câu kiểm được, gom theo chương và mục.",
+      "why_good": [
+        "5.0/en/0x16-V7-Session-Management.md chia chương thành Control Objective rồi các mục V7.x với bảng ba cột (mã, mô tả, mức), ví dụ 7.2.3 đòi token tham chiếu dùng CSPRNG và ít nhất 128 bit entropy.",
+        "0x03-What-is-the-ASVS.md định nghĩa chỉ nhận 'requirement' (must), không nhận 'recommendation' (should), và mỗi yêu cầu phải cho kết quả pass hoặc fail.",
+        "Cùng file đó giải thích yêu cầu 'documented security decisions': yêu cầu tài liệu luôn nằm ở mục đầu chương và có yêu cầu triển khai đi kèm, tách kiểm tài liệu khỏi kiểm cài đặt.",
+        "CONTRIBUTING.md định nghĩa thẻ thay đổi gắn đầu mô tả (ví dụ [P:WEAKENED], [P:GRAMMAR], [I:ADDED]) gắn với quy tắc semver Major.Minor.Patch cho từng loại thay đổi."
+      ],
+      "learn": [
+        "Viết yêu cầu dạng 'Verify that...' một ý, kiểm được pass/fail, kèm mức (1-3) để ưu tiên.",
+        "Tách yêu cầu về tài liệu quyết định với yêu cầu triển khai để cho phép linh hoạt mà vẫn kiểm được.",
+        "Gắn thẻ thay đổi vào từng yêu cầu và ánh xạ vào luật semver để biết khi nào phải đánh giá lại.",
+        "Không lặp nội dung dự án khác: ASVS trỏ sang Cheat Sheet (cách làm) và WSTG (cách kiểm)."
+      ],
+      "apply": "Đọc 0x03-What-is-the-ASVS.md, rồi một chương như 0x16-V7-Session-Management.md và CONTRIBUTING.md. Dùng khuôn bảng yêu cầu mã-mô tả-mức và thẻ thay đổi cho checklist bảo mật, tiêu chí chấp nhận hoặc chuẩn nội bộ của dự án khác.",
+      "avoid": "CC-BY-SA-4.0 (ShareAlike): không chép bảng yêu cầu, chỉ học khuôn; nếu dùng lại phải giữ giấy phép và ghi nguồn. Không sao chép ảnh banner/logo OWASP. Chưa đối chiếu các bản dựng PDF/CSV/JSON trong 5.0/docs_en. Nhánh master là bản đang phát triển, có thể khác bản 5.0.0 đã phát hành.",
+      "license": "CC-BY-SA-4.0 (LICENSE.md trong repo; ShareAlike)",
+      "stars": 3910,
+      "stars_date": "2026-12-18",
+      "verified_ref": "55c2dab2cbfc9b80c8e838c114febf3b9dea733d",
+      "verification_level": "code-read",
+      "files_read": [
+        "5.0/en/0x16-V7-Session-Management.md",
+        "5.0/en/0x03-What-is-the-ASVS.md",
+        "CONTRIBUTING.md"
+      ],
+      "catalog_id": "owasp-asvs",
+      "sources": [
+        "https://github.com/OWASP/ASVS/blob/55c2dab2cbfc9b80c8e838c114febf3b9dea733d/5.0/en/0x16-V7-Session-Management.md",
+        "https://github.com/OWASP/ASVS/blob/55c2dab2cbfc9b80c8e838c114febf3b9dea733d/5.0/en/0x03-What-is-the-ASVS.md",
+        "https://github.com/OWASP/ASVS/blob/55c2dab2cbfc9b80c8e838c114febf3b9dea733d/CONTRIBUTING.md"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 8
+    },
+    {
       "id": "zalando-api-guidelines-rule-ids",
       "type": "api",
       "name": "Zalando RESTful API Guidelines: quy tắc đánh số, mức MUST/SHOULD/MAY",
@@ -4789,6 +6601,151 @@
         "https://github.com/zalando/restful-api-guidelines/blob/53e2970008ca2a59321daa507030774cbcf37662/chapters/compatibility.adoc",
         "https://github.com/zalando/restful-api-guidelines/blob/53e2970008ca2a59321daa507030774cbcf37662/scripts/generate-rules-json.sh",
         "https://github.com/zalando/restful-api-guidelines/blob/53e2970008ca2a59321daa507030774cbcf37662/.github/skills/api-review/SKILL.md"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 8
+    },
+    {
+      "id": "excalibur-styleguide-changelog-conventions",
+      "type": "docs",
+      "name": "Excalibur: STYLEGUIDE + CHANGELOG Unreleased + test visual",
+      "repo": "excaliburjs/Excalibur",
+      "url": "https://github.com/excaliburjs/Excalibur/blob/24ecb2fd840a8d0fb388b674ca4ee2f63c9083b9/STYLEGUIDE.md",
+      "exemplar_of": "Khuôn quy ước API/tên gọi cho thư viện TypeScript game và CHANGELOG có mục Unreleased phân nhóm, kèm cấu hình test có so sánh ảnh.",
+      "why_good": [
+        "STYLEGUIDE.md chia DO/CONSIDER/AVOID/DON'T theo mục (Classes, Methods, Interfaces, Enums); ví dụ cấm tiền tố 'I' cho interface, tham số quá 3 thì dùng option bag.",
+        "Quy tắc đặt tên trạng thái boolean: đồng bộ là getter isX/hasX, có tác dụng phụ là động từ, trạng thái bất đồng bộ là Promise không có 'is'; trỏ tới trang conventions trong site/docs.",
+        "CHANGELOG.md theo nhóm Breaking Changes / Deprecated / Added / Fixed / Updates / Changed, dưới dấu 'DO NOT EDIT BELOW THIS LINE' lặp 3 lần là lịch sử; mục Fixed ghi số issue (vd #3966).",
+        "Mục v1.0.0 liệt kê từng đổi tên phá vỡ (đơn vị mili giây không hậu tố Ms, isX thành getter).",
+        "vitest.config.ts nối hai project (unit và visual) cùng reporter ImageDiffReporter, MemoryReporter, EngineInstanceReporter."
+      ],
+      "learn": [
+        "Viết quy ước API thành DO/CONSIDER/AVOID/DON'T có ví dụ mã.",
+        "Giữ phần Unreleased ở đầu CHANGELOG với các nhóm cố định và vạch chặn không sửa lịch sử.",
+        "Ghi mọi đổi phá vỡ kèm tên cũ -> tên mới.",
+        "Tách test đơn vị và test hình ảnh thành hai project của bộ chạy test."
+      ],
+      "apply": "Đọc STYLEGUIDE.md rồi 70 dòng đầu CHANGELOG.md và vitest.config.ts. Dùng khi đặt quy ước đặt tên API và cách ghi changelog cho thư viện TypeScript.",
+      "avoid": "Chỉ đọc, chưa chạy test. Chưa đọc thư mục src/spec nên chưa kiểm cách test ảnh hoạt động. Nội dung CHANGELOG có thể đã đổi; số issue tham chiếu theo SHA này. Logo, tài sản trong assets/ và site/ là nhãn hiệu/tài sản riêng, không sao chép.",
+      "license": "BSD-2-Clause (LICENSE.md: Copyright 2013 Erik Onarheim)",
+      "stars": 2396,
+      "stars_date": "2026-12-18",
+      "verified_ref": "24ecb2fd840a8d0fb388b674ca4ee2f63c9083b9",
+      "verification_level": "code-read",
+      "files_read": [
+        "LICENSE.md",
+        "STYLEGUIDE.md",
+        "CHANGELOG.md",
+        "vitest.config.ts"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/excaliburjs/Excalibur/blob/24ecb2fd840a8d0fb388b674ca4ee2f63c9083b9/STYLEGUIDE.md",
+        "https://github.com/excaliburjs/Excalibur/blob/24ecb2fd840a8d0fb388b674ca4ee2f63c9083b9/CHANGELOG.md",
+        "https://github.com/excaliburjs/Excalibur/blob/24ecb2fd840a8d0fb388b674ca4ee2f63c9083b9/vitest.config.ts",
+        "https://github.com/excaliburjs/Excalibur/blob/24ecb2fd840a8d0fb388b674ca4ee2f63c9083b9/LICENSE.md"
+      ],
+      "score_parts": {
+        "fame": 1,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 2
+      },
+      "score": 8
+    },
+    {
+      "id": "slsa-spec-requirements-matrix-and-threat-catalog",
+      "type": "security",
+      "name": "SLSA: ma trận yêu cầu theo cấp + danh mục mối đe doạ đánh mã",
+      "repo": "slsa-framework/slsa",
+      "url": "https://github.com/slsa-framework/slsa/tree/main/spec",
+      "exemplar_of": "Khuôn đặc tả bảo mật có cấp độ: bảng yêu cầu theo level, danh mục threat đánh chữ-số kèm giảm thiểu, schema chứng thực.",
+      "why_good": [
+        "spec/build-requirements.md (406 dòng) mở đầu bằng khai báo RFC 2119 (MUST/SHOULD...) và bảng HTML người thực hiện x yêu cầu x cấp L1-L4 bằng dấu ✓, nên 'cấp nào cần gì' kiểm được ở một nhìn.",
+        "spec/threats.md (1281 dòng) đánh mã mối đe doạ theo nhóm (A-I) và mục con như (B1) Submit change without review, dùng làm tham chiếu chéo từ yêu cầu.",
+        "spec/build-track-basics.md tóm tắt từng cấp: L1 provenance tồn tại, L2 provenance ký bởi nền tảng host, L3 nền tảng được cứng hoá, L4 phụ thuộc đầy đủ.",
+        "spec/schema/provenance.cue (và .proto) định nghĩa predicate gồm buildDefinition/runDetails với predicateType https://slsa.dev/provenance/v1.",
+        "spec/index.md ghi rõ tài liệu là Working Draft của phiên bản 1.2 với hai track Build và Source."
+      ],
+      "learn": [
+        "Chuẩn hoá thuật ngữ bắt buộc bằng RFC 2119 ở đầu trang.",
+        "Ma trận yêu cầu x cấp độ, mỗi yêu cầu có anchor.",
+        "Danh mục threat có mã ổn định để liên kết yêu cầu với lý do.",
+        "Đi kèm schema máy đọc cho tài liệu chứng thực."
+      ],
+      "apply": "Đọc build-track-basics.md rồi bảng ở build-requirements.md và mục (B1) trong threats.md. Bắt chước khi viết tiêu chuẩn nội bộ có cấp độ (an toàn, chất lượng, tuân thủ).",
+      "avoid": "Giấy phép là Community Specification License 1.0 (LICENSE.md đã đọc; không phải SPDX/OSI): bản dẫn xuất bắt buộc ghi công Working Group (tên tài liệu, phiên bản, nguồn) theo mục 1.2, kèm điều khoản bằng sáng chế; phiên bản này nói cho đặc tả, không dành cho mã nguồn. Không sao chép nguyên văn dài. Bản đọc là Working Draft, có thể đổi. Chỉ đọc tiêu đề và đầu của threats.md.",
+      "license": "Community Specification License 1.0 (LICENSE.md đã đọc; probe ghi NOASSERTION). Không-OSI; có điều kiện ghi công và cấp quyền sáng chế",
+      "stars": 1982,
+      "stars_date": "2026-12-18",
+      "verified_ref": "e5abc362ba194c88ce50c7953d73773c41609d7d",
+      "verification_level": "code-read",
+      "files_read": [
+        "spec/build-requirements.md",
+        "spec/threats.md",
+        "spec/build-track-basics.md",
+        "spec/schema/provenance.cue",
+        "spec/index.md",
+        "LICENSE.md"
+      ],
+      "catalog_id": "slsa",
+      "sources": [
+        "https://github.com/slsa-framework/slsa/blob/e5abc362ba194c88ce50c7953d73773c41609d7d/spec/build-requirements.md",
+        "https://github.com/slsa-framework/slsa/blob/e5abc362ba194c88ce50c7953d73773c41609d7d/spec/threats.md",
+        "https://github.com/slsa-framework/slsa/blob/e5abc362ba194c88ce50c7953d73773c41609d7d/spec/build-track-basics.md",
+        "https://github.com/slsa-framework/slsa/blob/e5abc362ba194c88ce50c7953d73773c41609d7d/spec/schema/provenance.cue",
+        "https://github.com/slsa-framework/slsa/blob/e5abc362ba194c88ce50c7953d73773c41609d7d/LICENSE.md"
+      ],
+      "score_parts": {
+        "fame": 2,
+        "quality": 3,
+        "transfer": 2,
+        "rights": 1
+      },
+      "score": 8
+    },
+    {
+      "id": "w3c-apg-tabs-pattern-keyboard-test",
+      "type": "a11y",
+      "name": "W3C ARIA Authoring Practices: ví dụ Tabs kèm kiểm thử thuộc tính ARIA",
+      "repo": "w3c/aria-practices",
+      "url": "https://github.com/w3c/aria-practices/tree/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/tabs",
+      "exemplar_of": "Khuôn cài một widget truy cập được: HTML có role/aria đúng, bàn phím theo roving tabindex, và test tự động đối chiếu từng thuộc tính với đặc tả.",
+      "why_good": [
+        "tabs-automatic.js đặt tabIndex = -1 cho tab không được chọn, chỉ tab chọn không có tabindex, và xử lý ArrowLeft/ArrowRight/Home/End có vòng từ cuối về đầu, đúng mô hình roving tabindex.",
+        "tabs-automatic.html dùng button role=tab với aria-controls, tabpanel có tabindex=0 và aria-labelledby trỏ về tab, và có mục 'Accessibility Features' giải thích lý do (viền 2px/4px để phân biệt tab chọn trong chế độ tương phản cao).",
+        "test/tests/tabs_tabs-automatic.js liệt kê từng thuộc tính bằng ariaTest('...', exampleFile, 'tablist-role', ...) và dùng assertAriaRoles, assertAriaControls, assertAriaLabelledby: mỗi thuộc tính trong đặc tả có một test."
+      ],
+      "learn": [
+        "Một widget gồm ba lớp: HTML ngữ nghĩa, JS bàn phím, và test từng thuộc tính ARIA theo id.",
+        "Chỉ một phần tử trong nhóm nằm trong thứ tự Tab; còn lại di chuyển bằng phím mũi tên, Home, End.",
+        "Ghi rõ lý do từng quyết định truy cập (tương phản cao, tabindex=0 trên panel) ngay trong trang ví dụ.",
+        "Tách ví dụ 'kích hoạt tự động' và 'kích hoạt thủ công' kèm lời khuyên khi nào dùng cái nào."
+      ],
+      "apply": "Đọc tabs-automatic.html, tabs-automatic.js rồi test/tests/tabs_tabs-automatic.js. Bắt chước bảng thuộc tính ARIA, quy tắc bàn phím và kiểu test theo id cho thành phần tương tự (tab, menu, combobox) trong thư viện UI của dự án khác.",
+      "avoid": "LICENSE.md ghi tài liệu trong repo được các tác giả cấp theo W3C Software and Document License (probe: NOASSERTION): cho phép dùng lại nhưng phải giữ thông báo bản quyền/giấy phép và không dùng tên W3C để quảng bá; tiêu đề file JS còn ghi 'W3C Software License'. Dùng điểm 1 cho quyền. Không sao chép logo/nhãn hiệu W3C hay ảnh trong content/images. Mã dùng var và API cũ, nên viết lại cho chuẩn hiện đại. Chưa chạy bộ test selenium.",
+      "license": "W3C Software and Document License (đọc ở LICENSE.md; probe/API: NOASSERTION; không phải SPDX OSI chuẩn)",
+      "stars": 1376,
+      "stars_date": "2026-12-18",
+      "verified_ref": "cd214bd34a458293874367971d546c7c08c0e5d7",
+      "verification_level": "code-read",
+      "files_read": [
+        "content/patterns/tabs/examples/js/tabs-automatic.js",
+        "content/patterns/tabs/examples/tabs-automatic.html",
+        "test/tests/tabs_tabs-automatic.js",
+        "LICENSE.md"
+      ],
+      "catalog_id": null,
+      "sources": [
+        "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/tabs/examples/js/tabs-automatic.js",
+        "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/tabs/examples/tabs-automatic.html",
+        "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/test/tests/tabs_tabs-automatic.js",
+        "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/LICENSE.md"
       ],
       "score_parts": {
         "fame": 2,
