@@ -2,12 +2,12 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2807,
+    "source_count": 2808,
     "source_snapshot_date": "2026-12-18",
-    "kept": 1039,
+    "kept": 1040,
     "score_distribution": {
       "9": 215,
-      "8": 192,
+      "8": 193,
       "7": 143,
       "6": 489,
       "5": 796,
@@ -7019,6 +7019,31 @@
       "profile": "22-motion-design-animation/README.md#n2-dojo-video-engine",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/22-motion-design-animation/README.md#n2-dojo-video-engine",
       "summary": "Engine video MIT trong trình duyệt: Scene JSON xác định, xem trước từng khung, xuất MP4 bằng WebCodecs và mediabunny, kèm bộ vàng điểm ảnh và lint tấ…"
+    },
+    {
+      "id": "explainer-video",
+      "name": "doorlessai/explainer-video",
+      "repo": "doorlessai/explainer-video",
+      "url": null,
+      "group": "design-media",
+      "category": "video-engine",
+      "use_for": "dựng video bằng mã",
+      "score": 8,
+      "breakdown": {
+        "applicability": 2,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT (LICENSE: Crazy Mei; chỉ phủ mã, không phủ quyền kênh YouTube hay ảnh nhúng)",
+      "verification_level": "code-read",
+      "verified_ref": "47369c4ae24036b039a5edf14ee260b03a516355",
+      "last_verified_at": "2026-12-18",
+      "profile": "22-motion-design-animation/README.md#ch-explainer-video",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/22-motion-design-animation/README.md#ch-explainer-video",
+      "summary": "Skill agent + engine Node: 132 mẫu cảnh tất định Three.js/Canvas 'kiểu kênh YouTube' (Vox, Kurzgesagt, 3Blue1Brown…), dựng MP4 1080p 16:9/9:16 bằng C…"
     },
     {
       "id": "ebur128-rust",

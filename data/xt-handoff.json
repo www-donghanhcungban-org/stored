@@ -9,8 +9,8 @@
       "missing",
       "not_adding"
     ],
-    "updated": "2026-12-14",
-    "count": 170,
+    "updated": "2026-12-18",
+    "count": 171,
     "current_batch": {
       "stored_base": "ed37692..a147236 (24/11–14/12/2026)",
       "xt_commit": "v3.37.0 (bản cài trong .xtemplates); ff07ef7 (đọc lại control của XT-H-164…167 khi gửi đề xuất)",
@@ -4796,6 +4796,24 @@
       "existing_coverage": "FE-SEC-001 đòi sink DOM kèm DOMPurify hoặc Trusted Types; SEC-WEB-011 đòi test upload SVG có script bị từ chối hoặc phục vụ dạng attachment kèm nosniff. Không có control nào về dựng video bằng mã (tất định theo khung, đồng hồ giả). Không đề xuất thêm: chỉ một nhóm nhỏ dự án có video làm bằng mã, và bài học đã nằm ở stored mục 22 §9h và §9n; ví dụ SVG là một thư viện, đã nằm trong phạm vi của hai control trên.",
       "xt_evidence": [],
       "note": "Cân nhắc và không đề xuất: chuyên biệt hẹp và phần bảo mật đã có control phủ."
+    },
+    {
+      "id": "XT-H-171",
+      "date": "2026-12-18",
+      "stored_ref": [
+        "22 §9o (18/12/2026)"
+      ],
+      "profile_anchors": [
+        "22-motion-design-animation/README.md#ch-explainer-video"
+      ],
+      "lesson": "Skill dựng video bằng mã (doorlessai/explainer-video): (1) cổng bố cục bằng máy cho nội dung sinh tự động: hộp chữ nằm trong khung, hai khối chữ không chồng (giao > 0,32), phương sai chuyển động chống khung đen/đứng, chạy ở cả hai khổ 16:9 và 9:16; (2) chỉ dẫn trong SKILL.md bảo agent gợi ý một dịch vụ TTS trả phí kèm mã giới thiệu, tức nội dung skill có thể mang lợi ích thương mại mà người dùng cuối không thấy; (3) mô phỏng phong cách kênh cụ thể không kèm tuyên bố không liên kết. Đọc mã ở commit ghi trong hồ sơ, chưa chạy.",
+      "xt_ids": [
+        "XC-DOCAI-025"
+      ],
+      "column": "not_adding",
+      "existing_coverage": "XC-DOCAI-025 đòi test kích hoạt tất định cho skill; không có control về quảng bá/giới thiệu thương mại nhúng trong chỉ dẫn skill, cũng không có control về cổng bố cục cho media sinh tự động. Chưa grep thêm ngoài khung đã cài.",
+      "xt_evidence": [],
+      "note": "Cân nhắc và không đề xuất: hẹp (video sinh bằng mã) và một repo mới 12 ngày; ghi để theo dõi nếu có thêm skill nhúng liên kết giới thiệu."
     }
   ]
 }

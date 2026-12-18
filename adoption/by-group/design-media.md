@@ -1,10 +1,10 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: Thiết kế, giao diện & media (109 hồ sơ, từ 6 điểm)
+# Kho áp dụng: Thiết kế, giao diện & media (110 hồ sơ, từ 6 điểm)
 
 Sắp xếp theo điểm giảm dần. Điểm là chỉ số ưu tiên theo [RUBRIC](../RUBRIC.md), không phải phán quyết chất lượng; đọc hồ sơ gốc và làm [danh sách kiểm trước khi áp dụng](../README.md#kiểm-trước-khi-áp-dụng) trước khi dùng.
 
-Danh mục: `design-skill` (50), `agentic-video` (22), `animation-library` (13), `video-engine` (11), `design-tool` (7), `motion-design` (4), `ui-library` (2)
+Danh mục: `design-skill` (50), `agentic-video` (22), `animation-library` (13), `video-engine` (12), `design-tool` (7), `motion-design` (4), `ui-library` (2)
 
 | Điểm | Dự án | Dùng cho | License | Bằng chứng | Cờ | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -39,6 +39,7 @@ Danh mục: `design-skill` (50), `agentic-video` (22), `animation-library` (13),
 | 8 | [EPI-LENS (kiểm nhấp nháy PSE)](../../22-motion-design-animation/README.md#n2-epi-lens) | thiết kế chuyển động | MIT | đọc mã 2026-11-23 | — | Công cụ JavaScript thuần (trang GitHub Pages và tiện ích Chrome cho YouTube) đo nhấp nháy, độ tương phản màu, đỏ bão hòa và tần số trên từng khung vi… |
 | 8 | [Lemo-Opuscar](../../22-motion-design-animation/README.md#9k-đọc-lại-lemomo-ailemo-opuscar-66-phong-cách-phim-làm-bằng-code-cài-bằng-plugin-claude-code-ảnh-slide-người-dùng-gửi-đọc-mã-8112026) | thiết kế chuyển động | MIT | đọc mã 2026-11-08 | — | 66 phong cách phim dựng bằng canvas/WebGL cho Claude Code; |
 | 8 | [Dojo Video Engine](../../22-motion-design-animation/README.md#n2-dojo-video-engine) | dựng video bằng mã | MIT | đọc mã 2026-11-23 | — | Engine video MIT trong trình duyệt: Scene JSON xác định, xem trước từng khung, xuất MP4 bằng WebCodecs và mediabunny, kèm bộ vàng điểm ảnh và lint tấ… |
+| 8 | [doorlessai/explainer-video](../../22-motion-design-animation/README.md#ch-explainer-video) | dựng video bằng mã | MIT (LICENSE: Crazy Mei; chỉ phủ mã, không phủ quyền kênh YouTube hay ảnh nhúng) | đọc mã 2026-12-18 | — | Skill agent + engine Node: 132 mẫu cảnh tất định Three.js/Canvas 'kiểu kênh YouTube' (Vox, Kurzgesagt, 3Blue1Brown…), dựng MP4 1080p 16:9/9:16 bằng C… |
 | 8 | [ebur128 (Rust)](../../19-agentic-video-media/README.md#n2-ebur128-rust) | dựng video bằng mã | MIT | đọc mã 2026-11-23 | — | Cài đặt EBU R128 thuần Rust, đạt bộ kiểm EBU TECH 3341/3342 trong CI và có C API tương thích libebur128. |
 | 8 | [FreeCut](../../19-agentic-video-media/README.md#nt-freecut) | dựng video bằng mã | MIT | đọc mã 2026-11-23 | — | Trình dựng video nhiều track chạy hoàn toàn trong trình duyệt (WebGPU, WebCodecs qua mediabunny, OPFS, File System Access), kèm dịch vụ render headle… |
 | 8 | [libebur128](../../19-agentic-video-media/README.md#nt-libebur128) | dựng video bằng mã | MIT | đọc mã 2026-11-23 | — | Thư viện C (MIT) cài đặt EBU R128 / ITU-R BS.1770: loudness momentary, short-term, integrated, loudness range, sample peak và true peak, có API đọc t… |
