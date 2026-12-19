@@ -1,6 +1,6 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: 408 hồ sơ từ 8 điểm
+# Kho áp dụng: 409 hồ sơ từ 8 điểm
 
 Sắp xếp theo điểm giảm dần. Xem [RUBRIC](RUBRIC.md) để hiểu điểm và giới hạn của nó.
 
@@ -14,6 +14,7 @@ Sắp xếp theo điểm giảm dần. Xem [RUBRIC](RUBRIC.md) để hiểu đi�
 | 9 | [ai-memory](../10-local-llm-rag-memory/README.md#6h-hồ-sơ-akitaonrailsai-memory-bộ-nhớ-dài-hạn-dùng-chung-cho-20-coding-agent-wiki-markdown-trong-git-mặc-định-không-gọi-llm-ảnh-readme-người-dùng-gửi-đọc-mã-8112026) | nhớ giữa các phiên/agent | MIT | đọc mã 2026-11-08 | — | Bộ nhớ dài hạn dùng chung cho 20+ coding agent (Claude Code, Codex, Cursor, Gemini CLI…) của Fabio Akita: một binary Rust, wiki Markdown trong git là… |
 | 9 | [agent-desktop](../11-browser-computer-use-sandbox/README.md#3h-hồ-sơ-vercel-labsagent-desktop-computer-use-cho-ai-agent-qua-accessibility-tree-trên-macos-windows-linux-ảnh-readme-người-dùng-gửi-đọc-mã-6112026) | agent điều khiển trình duyệt/máy | Apache-2.0 | đọc mã 2026-11-06 | — | Computer use cho AI agent qua accessibility tree (macOS AX, Windows UI Automation, Linux AT-SPI), không ảnh chụp hay model; |
 | 9 | [Browser Use WebUI](../11-browser-computer-use-sandbox/README.md#anhkysuai-2026-11-23-browser-use-web-ui) | agent điều khiển trình duyệt/máy | MIT | đọc mã 2026-11-23 | — | Giao diện Gradio để cấu hình và chạy tác vụ browser-use với nhiều nhà cung cấp model. |
+| 9 | [morunai/overtake](../11-browser-computer-use-sandbox/README.md#ub-overtake) | agent điều khiển trình duyệt/máy | MIT | đọc mã 2026-12-19 | — | Tiện ích Chrome MV3 + broker cục bộ + MCP server: agent điều khiển cửa sổ 'Space' riêng trong hồ sơ Chrome thật đã đăng nhập, có chuyển quyền người ↔… |
 | 9 | [Nanobrowser](../11-browser-computer-use-sandbox/README.md#anhkysuai-2026-11-23-nanobrowser) | agent điều khiển trình duyệt/máy | Apache-2.0 | đọc mã 2026-11-23 | — | Tiện ích browser cho agent đọc trang, thao tác và quản lý tác vụ qua side panel. |
 | 9 | [Open Computer Use (E2B)](../11-browser-computer-use-sandbox/README.md#nt-e2b-open-computer-use) | agent điều khiển trình duyệt/máy | Apache-2.0 | đọc mã 2026-11-23 | — | Demo Python (khoảng 900 dòng) cho computer-use trên desktop Ubuntu của E2B: vòng lặp chụp màn hình, mô hình vision mô tả, mô hình hành động gọi tool… |
 | 9 | [Surf (E2B)](../11-browser-computer-use-sandbox/README.md#nt-e2b-surf) | agent điều khiển trình duyệt/máy | Apache-2.0 | đọc mã 2026-11-23 | — | Ứng dụng Next.js demo: chat điều khiển desktop ảo E2B bằng OpenAI computer use (model đặt trong lib/config.ts là `gpt-5.4`), stream hành động qua SSE… |

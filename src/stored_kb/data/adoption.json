@@ -2,11 +2,11 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2809,
+    "source_count": 2810,
     "source_snapshot_date": "2026-12-18",
-    "kept": 1041,
+    "kept": 1042,
     "score_distribution": {
-      "9": 215,
+      "9": 216,
       "8": 193,
       "7": 144,
       "6": 489,
@@ -217,6 +217,31 @@
       "profile": "11-browser-computer-use-sandbox/README.md#anhkysuai-2026-11-23-browser-use-web-ui",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/11-browser-computer-use-sandbox/README.md#anhkysuai-2026-11-23-browser-use-web-ui",
       "summary": "Giao diện Gradio để cấu hình và chạy tác vụ browser-use với nhiều nhà cung cấp model."
+    },
+    {
+      "id": "morunai-overtake",
+      "name": "morunai/overtake",
+      "repo": "morunai/overtake",
+      "url": null,
+      "group": "ai-agents",
+      "category": "browser-agent",
+      "use_for": "agent điều khiển trình duyệt/máy",
+      "score": 9,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT",
+      "verification_level": "code-read",
+      "verified_ref": "230029ebba671587848118834024592f99fb163d",
+      "last_verified_at": "2026-12-19",
+      "profile": "11-browser-computer-use-sandbox/README.md#ub-overtake",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/11-browser-computer-use-sandbox/README.md#ub-overtake",
+      "summary": "Tiện ích Chrome MV3 + broker cục bộ + MCP server: agent điều khiển cửa sổ 'Space' riêng trong hồ sơ Chrome thật đã đăng nhập, có chuyển quyền người ↔…"
     },
     {
       "id": "nanobrowser",

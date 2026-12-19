@@ -2,7 +2,7 @@
 
 # browser-agent — AI agent, skill & điều phối
 
-[← Mục lục catalog](../README.md) · 43 hồ sơ.
+[← Mục lục catalog](../README.md) · 44 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -49,3 +49,4 @@
 | [Surf (E2B)](../../11-browser-computer-use-sandbox/README.md#nt-e2b-surf) | `e2b-dev/surf` | Apache-2.0 | 881 | đọc mã 2026-11-23 | 11 | Ứng dụng Next.js demo: chat điều khiển desktop ảo E2B bằng OpenAI computer use (model đặt trong lib/config.ts là `gpt-5.4`), stream hành động qua SSE và hiển thị VNC. |
 | [browser-use-pi](../../11-browser-computer-use-sandbox/README.md#ch-browser-use-pi) | `browser-use/browser-use-pi` | MIT | 485 | đọc tài liệu 2026-11-23 | 11 | Runtime TypeScript kế nhiệm browser-use Python: Pi Mono + REPL V8 bền + CDP, agent tự viết JavaScript điều khiển Chrome; |
 | [Browsentic](../../11-browser-computer-use-sandbox/README.md#ch-browsentic) | `imshaikot/browsentic` | Apache-2.0 | 310 | đọc tài liệu 2026-11-23 | 11 | Extension + Bridge cục bộ: CLI agent sẵn có (Claude Code/Codex/Antigravity…) điều khiển trình duyệt thật đã đăng nhập, có MCP; |
+| [morunai/overtake](../../11-browser-computer-use-sandbox/README.md#ub-overtake) | `morunai/overtake` | MIT | 11 | đọc mã 2026-12-19 | 11 | Tiện ích Chrome MV3 + broker cục bộ + MCP server: agent điều khiển cửa sổ 'Space' riêng trong hồ sơ Chrome thật đã đăng nhập, có chuyển quyền người ↔ agent; |
