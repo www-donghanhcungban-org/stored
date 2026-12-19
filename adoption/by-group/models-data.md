@@ -1,10 +1,10 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: Mô hình, dữ liệu & tài liệu (91 hồ sơ, từ 6 điểm)
+# Kho áp dụng: Mô hình, dữ liệu & tài liệu (92 hồ sơ, từ 6 điểm)
 
 Sắp xếp theo điểm giảm dần. Điểm là chỉ số ưu tiên theo [RUBRIC](../RUBRIC.md), không phải phán quyết chất lượng; đọc hồ sơ gốc và làm [danh sách kiểm trước khi áp dụng](../README.md#kiểm-trước-khi-áp-dụng) trước khi dùng.
 
-Danh mục: `data` (24), `data-curation` (14), `document-intelligence` (12), `inference` (12), `model-training` (9), `speech` (8), `rag` (5), `computer-vision` (3), `vector-db` (3), `image-gen` (1)
+Danh mục: `data` (24), `data-curation` (14), `document-intelligence` (12), `inference` (12), `speech` (9), `model-training` (9), `rag` (5), `computer-vision` (3), `vector-db` (3), `image-gen` (1)
 
 | Điểm | Dự án | Dùng cho | License | Bằng chứng | Cờ | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -86,6 +86,7 @@ Danh mục: `data` (24), `data-curation` (14), `document-intelligence` (12), `in
 | 7 | [LiveAvatar Agent Skills](../../14-voice-multimodal/README.md#xlsx-2026-11-23-liveavatar-agent-skills) | giọng nói, ASR/TTS | MIT | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | 4 skill văn bản (liveavatar-demo, integrate, debug, feedback) cho agent tích hợp avatar hội thoại thời gian thực của LiveAvatar (HeyGen): tách backen… |
 | 7 | [Silero VAD](../../14-voice-multimodal/README.md#5e-voice-reliability) | giọng nói, ASR/TTS | MIT | đọc mã 2026-11-02 | — | VAD streaming; |
 | 7 | [SpeechBrain](../../14-voice-multimodal/README.md#nt-speechbrain-toolkit) | giọng nói, ASR/TTS | Apache-2.0 (mã); license từng model pretrained trên Hugging Face khác nhau (chưa xác minh) | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Bộ công cụ PyTorch cho ASR, TTS, nhận dạng người nói, tách nguồn, với hơn 200 recipe huấn luyện dạng cặp `train.py` và `hparams/\*.yaml`. |
+| 7 | [VieNeu-TTS-Rust](../../18-vietnam-community/README.md#ch-vieneu-tts-rust) | giọng nói, ASR/TTS | Apache-2.0 (mã; model tải từ HuggingFace theo license riêng, bản enhanced là repo gated) | đã chạy kiểm 2026-12-19 | có điểm ghi (chưa xác minh); có phần mang license riêng | Bản chuyển độc lập VieNeu-TTS v3 Turbo sang Rust: thư viện `vieneu-tts`, CLI `vieneu`, server HTTP kiểu OpenAI (`/v1/audio/speech`, clone giọng), tự… |
 | 6 | [immudb](../../34-backend-data-identity-integration/README.md#n2-immudb) | xử lý, phân tích dữ liệu | BUSL-1.1 (Business Source License 1.1; Change License Apache-2.0; ngoại lệ chỉ cho dùng nội bộ hoặc sản phẩm không cạnh tranh gói trả phí của Codenotary) | đọc mã 2026-11-23 | — | CSDB chỉ ghi thêm (key-value và SQL) với cây Merkle (`embedded/htree`, `embedded/ahtree`); |
 | 6 | [Marker](../../26-document-intelligence-ocr/README.md#marker) | OCR, trích xuất tài liệu | Apache-2.0 (code); modified OpenRAIL-M (weights) | đọc mã 2026-11-02 | có phần mang license riêng | Đọc mã/đặc tả 2/11/2026, 71dd5fd7e51a; |
 | 6 | [olmOCR](../../26-document-intelligence-ocr/README.md#olmocr) | OCR, trích xuất tài liệu | Apache-2.0 (code); weights kiểm riêng | đọc mã 2026-11-02 | — | Đọc mã/đặc tả 2/11/2026, f7cfe4c22098; |

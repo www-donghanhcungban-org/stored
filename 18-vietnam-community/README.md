@@ -345,6 +345,96 @@ UAX #15 được đọc ở bản revision 58 (12/8/2026); CLDR và runtime đư
 
 **Nguồn §5e:** implementation/LICENSE/CI/FAQ/`FALSEHOODS.md` upstream đã ghim; các hồ sơ địa giới, benchmark, pháp lý hiện có trong mục này và localization mục 13. Chưa gọi OTP, không dùng dữ liệu khách hàng thật, không chạy upstream.
 
+<a id="ch-vieneu-tts-rust"></a>
+
+## 5f. Hồ sơ vuisme/VieNeu-TTS-Rust: bản chuyển VieNeu-TTS v3 Turbo sang Rust + ONNX Runtime, kèm CLI và HTTP API kiểu OpenAI (ảnh người dùng gửi, đọc mã 18/12/2026)
+
+> Đọc mã tại `617999fdecdeca3f331b3c804c74e8a6ba2a7558` (Cargo `0.1.2`, commit 19/12/2026 02:52 giờ Việt Nam, tức 18/12 theo UTC). Clone nông rồi `git fetch --depth=1000`: 8 commit trong khoảng 6 giờ, một tác giả, repo tạo ngày 18/12/2026. Số sao lấy từ GitHub search API ngày 18/12/2026; license và revision model đọc từ HuggingFace API cùng ngày. Ngày 19/12/2026 đã **build, chạy test và chạy tổng hợp thật trên CPU** (mục *Tự đo* bên dưới); **không có GPU** nên các số GPU, độ giống giọng (`SECS`) và 4 tệp WAV mẫu chưa kiểm, vẫn là tuyên bố của tác giả **(chưa xác minh)**. Ảnh người dùng gửi là infographic của repo (ghi `v0.1.0`), nội dung trùng `docs/images/benchmark-4k.png` mà README nhúng.
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo / URL | https://github.com/vuisme/VieNeu-TTS-Rust |
+| Mô tả 1 dòng | Workspace Rust gồm thư viện `vieneu-tts`, CLI `vieneu` và server HTTP `vieneu serve` chạy đồ thị ONNX của VieNeu-TTS v3 Turbo (48 kHz, 25 giọng dựng sẵn, clone giọng zero-shot) trên ONNX Runtime CPU hoặc CUDA; tự tải model từ HuggingFace, không cần Python |
+| Loại | speech / TTS runtime (thư viện + CLI + HTTP API) |
+| License | Apache-2.0 cho mã (`LICENSE` đủ văn bản, không có `NOTICE`; ba `Cargo.toml` không khai trường `license`). Model tải lúc chạy theo thẻ HuggingFace: `pnnbao-ump/VieNeu-TTS-v3-Turbo` Apache-2.0, `OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX` Apache-2.0, `blaze-voice-ai/vienue-v3-turbo-enhanced` Apache-2.0 nhưng `gated: auto` (phải bấm chấp nhận và dùng token). ONNX Runtime và FFmpeg là thành phần ngoài, theo license riêng |
+| Phiên bản đã đọc | `617999fdecdeca3f331b3c804c74e8a6ba2a7558`; tag `v0.1.0` (`001da1d`), `v0.1.1` (`de4f187`), `v0.1.2` (`f5bd7c5`). Model ghim trong mã: base `61b85e3d937fbbacb387714180e8182823512523` (23/9/2026, HEAD của repo HF là `b5daee7` ngày 5/12/2026), enhanced `bb7d6f8e33b464bda42330b57673d82d31d23ede`, codec `ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae` |
+| Kiểm chứng | 2026-12-19; checks-run (CPU, 4 vCPU, không GPU): `cargo build --release` (1 phút 57 giây, 1 cảnh báo), `cargo test --workspace` (14 test qua, 0,19 giây), `vieneu info/speak/stream`, so với Python `vieneu 3.8.3` trên cùng máy. Đọc mã 2026-12-18: README, LICENSE, 4 `Cargo.toml`, `ci.yml`, `release.yml`, `.gitignore`, `crates/vieneu-cli/src/main.rs` và `server.rs` (phần phân tích tham số, middleware, route, tải tệp lên, FFmpeg, test), `crates/vieneu-tts/src/engine.rs` (trình tải, hằng revision, luồng clone giọng, test), `ort_runtime.rs`, `demucs.rs`, `lib.rs`, đầu `crates/sea-g2p/src/lib.rs`; đếm trường trong `assets/voices_v3_turbo.json`. Chưa đọc hết vòng suy luận trong `engine.rs` (5.809 dòng) và crate `sea-g2p`. Chưa xem kết quả chạy CI. Chưa chạy: GPU/CUDA, bản enhanced (gated), clone giọng, `serve`, FFmpeg |
+| ★ (ngày) | 30★, 19 fork, 0 issue mở (2026-12-18, GitHub search API). Không có topic |
+| Tác giả | Tài khoản `vuisme`, commit ký tên `RustLogin`. Không phải tác giả VieNeu-TTS (`pnnbao97`); đây là bản chuyển độc lập dùng model và bộ chuẩn hoá văn bản của thượng nguồn |
+
+**Cấu trúc thật (đối chiếu với README)**
+
+- **Ba crate, 63 tệp.** `crates/vieneu-tts` (engine 5.809 dòng trong một tệp, `ort_runtime.rs` 812 dòng, `demucs.rs` 288 dòng), `crates/vieneu-cli` (`main.rs` 1.178 dòng, `server.rs` 2.016 dòng, axum 0.8 + tokio) và `crates/sea-g2p` là bản chép mã Rust của `pnnbao97/sea-g2p` (Apache-2.0, Cargo ghi `0.10.0`, tính năng PyO3 tắt mặc định).
+- **Suy luận nằm trong ONNX Runtime, không nằm trong Rust.** Crate `ort` ghim `=2.0.0-rc.15` (bản release candidate) với `load-dynamic`: binary nạp thư viện `onnxruntime` (C++) lúc chạy từ `runtime/` hoặc `ORT_DYLIB_PATH`. Rust làm phần tiền xử lý, G2P, lấy mẫu, streaming, WAV và HTTP. Vì vậy "không Python, không PyTorch" đúng với mã đã đọc; "100% thuần Rust" thì không đúng theo nghĩa đen.
+- **Trình tải model.** `vieneu download` lấy ba repo HuggingFace theo **revision SHA đầy đủ ghim trong mã**, `sea_g2p.bin` từ release `v0.11.0` của `pnnbao97/sea-g2p` và gói ONNX Runtime `1.31.1` từ GitHub Releases của Microsoft (macOS dùng `1.19.2` hoặc `1.23.2` tùy phiên bản hệ điều hành). Ghi `models/manifest.json` gồm kích thước và SHA-256 từng tệp.
+- **Server.** Mặc định nghe `127.0.0.1:8080`. 10 cặp method + route đúng như bảng README (`/health`, `/v1/models`, `/v1/models/unload`, `/v1/voices`, `/v1/voices/clone`, `/v1/voices/{id}` GET và DELETE, `/v1/audio/speech`, `/v1/audio/clone`, `/v1/g2p`). Bearer API key là tùy chọn (`--api-key` hoặc `VIENEU_API_KEY`), `/health` được miễn. Giới hạn body 25 MB. Một luồng engine duy nhất nhận lệnh qua hàng đợi 32 phần tử, nên các yêu cầu tổng hợp chạy lần lượt trên một bản model.
+- **Tự giải phóng model sau 20 giây rảnh** (`--idle-timeout`, `0` để giữ nóng) có trong mã, kèm 2 test server dùng engine giả và 1 test phân tích tham số.
+- **Clone giọng.** Giải mã WAV bằng Rust (định dạng khác gọi FFmpeg ngoài), cắt lặng hai đầu và giới hạn 8 giây, khử nhiễu có cổng ba mức theo cosine giữa embedding trước và sau khử nhiễu (từ 0,94: dùng; từ 0,86: trộn; thấp hơn: bỏ qua), trích `speaker_emb` 192 chiều và mã codec, lưu hồ sơ vào `voices/<id>.json`. `id` chỉ nhận `[A-Za-z0-9_-]` dài 1–64 ký tự (có test chặn `../`); phần mở rộng tệp tải lên được lọc còn chữ và số trước khi ghi vào thư mục tạm.
+- **Test và CI.** 14 hàm test (9 ở engine, 4 ở server, 1 ở CLI). `ci.yml` chạy `cargo check`, `cargo test`, `cargo build --release` trên 4 hệ (Ubuntu, Windows, macOS ARM, macOS Intel). `release.yml` đóng 4 gói kèm ONNX Runtime CPU và sinh `SHA256SUMS.txt`.
+
+**Tự đo (19/12/2026, VM 4 vCPU, 15 GB RAM, không GPU, một người đo, mỗi chế độ 4–6 lần)**
+
+Cùng câu mẫu của README, giọng `hai_dang`, model `pnnbao-ump/VieNeu-TTS-v3-Turbo` ONNX FP32 chạy CPU. Bản Rust: `0.1.2` build từ mã, ONNX Runtime 1.31.1. Bản Python: `vieneu 3.8.3` cài mặc định (không torch), `backend="onnx"`, `apply_watermark=False`, ONNX Runtime 1.32.0, `tokenizers<1`. VM dùng chung nên dao động lớn giữa các lần chạy.
+
+| Chỉ số | Rust (`vieneu`) | Python `vieneu 3.8.3` | README ghi (Core Gen 13, 6 luồng) |
+|---|---|---|---|
+| Nạp model | 2,45–2,86 giây | 3,1 giây | 2,35 giây (Rust), 4,66 giây (Python) |
+| Âm thanh đầu, streaming | 463, 543, 581, 611 ms | 471–667 ms (8 lần) | 180 ms (Rust), 387 ms (Python), nhanh gấp 2,15× |
+| RTF streaming | 0,81–1,01 | 0,78–1,07 | 0,346 và 0,687 |
+| RTF batch | 0,77 và 0,87 | 0,67–0,93 | 0,336 và 0,599 |
+| RAM đỉnh một lần chạy | 1.377 MB | 1.670 MB | 1,46 GB và 1,6–1,9 GB |
+| Cài đặt | binary 11,3 MB + ONNX Runtime 28 MB | venv 770 MB (kéo cả `gradio`, `librosa`) | 11 MB + 20 MB và 350–500 MB |
+
+- **Không tái hiện được lợi thế 2,15× về độ trễ trên CPU**: hai bản ngang nhau trong sai số đo. Chỉ có ba khác biệt khá ổn định: nạp model nhanh hơn khoảng 10–20%, RAM thấp hơn khoảng 18%, dung lượng cài nhỏ hơn hẳn. Cả hai bản đều không đạt thời gian thực ổn định (RTF khoảng 0,8–1,0) trên máy 4 nhân này. Kết quả chỉ đúng với máy này; phần GPU không đo được.
+- **Đầu ra khớp về thời lượng nhưng không giống từng byte**: cùng `seed 42` cho 6,24 giây và 599.084 byte như mẫu số 1 của repo, nhưng SHA-256 khác cả bốn tệp mẫu (khác đường chạy CUDA/CPU hoặc thứ tự dấu phẩy động). Chưa nghe, chưa chấm chất lượng.
+- **Xác nhận bằng chạy thật**: `vieneu info` báo `Preclean (BGM): AudioSet=false, Demucs=false` sau khi có đủ tệp theo đúng danh sách của lệnh `download`, nên bước tách nhạc nền không hoạt động ở cài đặt chuẩn.
+- **Phát hiện mới khi chạy**: (1) `vieneu download` lỗi ngay lần đầu (`error sending request`) khi có proxy chặn TLS, vì `reqwest` dùng `rustls-tls` với gốc tin cậy đóng gói sẵn, không đọc `SSL_CERT_FILE`; phải tải tay bằng curl rồi chỉ `--home`. (2) Không đặt `--home` thì binary lấy thư mục repo làm gốc và báo thiếu model. (3) `pip install vieneu==3.8.3` kéo `tokenizers 1.0.0` và gãy ở `Tokenizer.encode` (`AttributeError`); phải ghim `tokenizers<1`, tức baseline Python cũng không "chạy ngay" với phụ thuộc mới nhất. (4) `cargo test` chỉ có 14 test, 0,19 giây; hai test suy luận thật thoát sớm vì không có model, nên không test nào xác nhận chất lượng âm thanh.
+
+**Vì sao đáng tham khảo**
+
+- Đây là runtime TTS tiếng Việt mã mở đầu tiên trong kho đóng thành **một binary + thư viện ONNX Runtime**, không kéo theo môi trường Python. Phù hợp khi cần nhúng giọng đọc tiếng Việt vào app desktop, dịch vụ nội bộ hoặc pipeline video mà không muốn vận hành venv PyTorch.
+- **Ghim model theo SHA revision** thay vì `main` là thói quen đúng cho mọi công cụ tự tải weights: cùng một bản binary luôn lấy cùng một bộ tệp từ HuggingFace.
+- API bám hình dạng OpenAI `/v1/audio/speech` kèm bảng ánh xạ `alloy`/`echo`/`fable`/`onyx`/`nova`/`shimmer` sang giọng Việt, nên client đang gọi OpenAI TTS chỉ cần đổi `base_url`.
+- Cổng khử nhiễu ba mức (dùng, trộn, bỏ qua) là mẫu đáng học: bước làm sạch không được phép làm đổi chất giọng mà không đo.
+- Mẫu vận hành cho model cục bộ: tự nhả RAM/VRAM khi rảnh và nạp lại theo yêu cầu, có đường tắt thủ công `POST /v1/models/unload`.
+
+**Hạn chế / rủi ro (tự kiểm 18/12/2026)**
+
+- ⚠️ **Số liệu trong ảnh chưa tái hiện được.** Repo không có script đo, log thô hay cấu hình benchmark; chỉ có bảng README đo trên một máy (RTX 3060 12 GB, Windows 11), một câu khoảng 4,8 giây, một giọng. Ảnh chọn các cột có lợi: "nhanh gấp 3,9×" là độ trễ âm thanh đầu khi streaming trên GPU. Chính README ghi ở chế độ batch trên GPU thì Python PyTorch nhanh hơn (0,53 giây so với 1,40 giây của bản Rust), chi tiết này không có trong ảnh. Phần CPU đã tự đo lại (mục *Tự đo*): không thấy lợi thế 2,15×; phần GPU chưa đo được.
+- ⚠️ **"Nhẹ hơn 500×" so 11 MB binary với 5,5 GB venv PyTorch CUDA** và không tính thư viện ONNX Runtime, CUDA/cuDNN hay model. So với cột Python ONNX CPU trong cùng bảng README (350–500 MB) thì tỉ lệ chỉ còn khoảng 30–45 lần.
+- ⚠️ **Tách nhạc nền bằng HTDemucs không hoạt động sau cài đặt chuẩn (suy từ mã; `vieneu info` xác nhận thiếu model; chưa chạy clone).** Mã tìm model ở `models/preclean/` kèm `onnx-manifest.json`, nhưng ba danh sách tệp của `vieneu download` không có các model này, mã không chứa URL nào cho chúng và README không nói lấy ở đâu. Khi thiếu, hàm dò nhạc nền trả `None` và bước tách bị bỏ qua không báo lỗi. Ảnh và README lại mô tả đây là bước tự động.
+- ⚠️ **SHA-256 chỉ được ghi lại, không được đối chiếu.** Trình tải băm từng tệp rồi ghi vào `manifest.json` cùng trường `verifiedAt`, nhưng không so với giá trị mong đợi nào. Gói ONNX Runtime tải về cũng không kiểm checksum (kết quả băm bị bỏ). Tệp `SHA256SUMS` của bản enhanced được tải nhưng không có mã nào đọc. Nguồn dự phòng của `sea_g2p.bin` và `voices_v3_turbo.json` trỏ nhánh `main`, không ghim.
+- ⚠️ **`HF_TOKEN` được gửi tới bất kỳ `HF_ENDPOINT` nào** và cho mọi tệp, kể cả repo công khai. README gợi ý mirror `hf-mirror.com`; dùng mirror cùng token nghĩa là trao token cho bên vận hành mirror, và việc ghim revision không còn bảo đảm nội dung.
+- ⚠️ **CORS `*` trên mọi phản hồi, mặc định không có API key.** Khi server chạy ở cấu hình mặc định, một trang web bất kỳ đang mở trong trình duyệt cùng máy có thể gọi API cục bộ: tổng hợp giọng, đăng ký hoặc xoá hồ sơ giọng clone **(suy từ mã, chưa chạy)**. Ví dụ Linux trong README chạy `--host 0.0.0.0` kèm chú thích "sẵn sàng cho server / production" mà không đặt `--api-key`. API key so bằng `!=` thông thường, không có TLS.
+- ⚠️ **Clone giọng không có cổng đồng ý và không gắn watermark** (gói Python thượng nguồn có tham số `apply_watermark=True` mặc định, qua extra `watermark`; bản Rust không có tương đương, chưa kiểm kỹ gói Python). Chỉ cần một tệp 3,5–5 giây qua CLI hoặc HTTP. CIT Voice Studio (mục 19) cùng model có bước xác nhận ghi âm trực tiếp. 25 giọng dựng sẵn mang tên người (chép từ JSON của thượng nguồn); repo không nêu quyền với giọng mẫu.
+- **CI không chạy suy luận.** (Chạy `cargo test` cục bộ: 14 qua.) Hai test nặng nhất (đối chiếu G2P/tokenizer và tổng hợp + clone đầu-cuối) thoát sớm khi không có model cục bộ, mà CI không tải model. Crate `sea-g2p` được chép sang không kèm thư mục `tests/` mà chính tài liệu của nó nhắc tới, nên phần chuẩn hoá văn bản không có test nào trong repo này. Mã chép là `0.10.0` trong khi từ điển tải về thuộc release `v0.11.0` **(chưa kiểm tác động)**.
+- **README lệch với dữ liệu của chính nó.** README và ảnh ghi "14 Bắc · 2 Trung · 9 Nam"; `voices_v3_turbo.json` và bảng 25 giọng trong README đều cho 15 Bắc, 2 Trung, 8 Nam (14 nam, 11 nữ thì khớp). Ảnh ghi `v0.1.0`, mã đã là `0.1.2`.
+- **Rất mới và một người làm.** Repo một ngày tuổi, 8 commit, 3 bản phát hành trong vài giờ, engine dồn trong một tệp 5.809 dòng, phụ thuộc lõi là bản release candidate. Binary phát hành không ký số (README hướng dẫn gỡ cờ quarantine của macOS); action trong workflow ghim theo tag, không theo SHA.
+- Bảng so sánh trong README ghi phía Python "cần dựng thêm FastAPI/Uvicorn" để có HTTP API, trong khi hồ sơ thượng nguồn của kho (đọc 23/11/2026) ghi README của VieNeu-TTS đã có API tương thích OpenAI và Docker **(chưa đối chiếu lại thượng nguồn trong đợt này)**.
+- Thượng nguồn đã chuyển bản mạnh nhất (v4) sang API đóng; bản này chỉ bám v3 Turbo.
+
+**So với lựa chọn cùng loại (GitHub search API 18/12/2026)**
+
+| Repo | ★ · license | Chạy bằng | Khác biệt |
+|---|---|---|---|
+| **vuisme/VieNeu-TTS-Rust** | 30 · Apache-2.0 | Binary Rust + ONNX Runtime (CPU/CUDA) | Một binary, HTTP API kiểu OpenAI, clone giọng. Một ngày tuổi, số đo tự công bố |
+| [`pnnbao97/VieNeu-TTS`](#ch-vieneu-tts) | 3.881 · Apache-2.0 | Python (PyTorch, GGUF, ONNX) | Thượng nguồn và là nơi phát hành model; hồ sơ 23/11/2026 ghi có API tương thích OpenAI và Docker. v4 đóng |
+| [`zeroweight-ai/ZeroTTS`](#ch-zerotts) | 369 · MIT (mã và weights) | Python + `onnxruntime` CPU | Model khác (202M tham số), không cần PyTorch nhưng vẫn cần Python |
+| `Cuongyd196/cit-voice-studio` (mục 19 §1f) | 350 · Apache-2.0 theo LICENSE, không có mã nguồn | App đóng gói chạy VieNeu v3 Turbo ONNX | Có giao diện và cổng đồng ý khi clone; không có mã nguồn để kiểm |
+| `k2-fsa/sherpa-onnx` (mục 08) | 16.705 · Apache-2.0 | C++ + ONNX Runtime, binding nhiều ngôn ngữ | Runtime ASR/TTS đa model, trưởng thành hơn nhiều; hồ sơ trong kho **chưa đọc lại** để biết có model tiếng Việt tương đương hay không |
+
+**Tích hợp**
+
+- Dùng thử trên máy cá nhân: ghim tag hoặc commit, build từ mã (`cargo build --release --bin vieneu`, cần Rust 1.92+ theo README; build thử với Rust 1.97 mất khoảng 2 phút trên 4 vCPU) thay vì tải binary chưa ký. Truyền `--home <thư mục>` khi chạy binary ngoài thư mục phát hành. Nếu mạng có proxy chặn TLS, `vieneu download` sẽ lỗi (xem mục *Tự đo*): tải tay rồi chỉ `--home`. Sau `vieneu download`, tự đối chiếu SHA-256 trong `models/manifest.json` với giá trị trên trang HuggingFace nếu môi trường cần chuỗi cung ứng kiểm được.
+- Chạy server: luôn đặt `--api-key`, giữ `127.0.0.1` và đặt sau reverse proxy có TLS nếu cần truy cập từ máy khác. Không mở `0.0.0.0` trần. Không đặt `HF_TOKEN` khi dùng `HF_ENDPOINT` trỏ mirror.
+- Clone giọng: chỉ dùng giọng của chính mình hoặc đã có văn bản đồng ý; tự thêm bước xác nhận và nhãn "giọng tổng hợp" ở lớp ứng dụng vì công cụ không có.
+- Nếu máy đích chỉ có CPU, kỳ vọng ngang bản Python ONNX về tốc độ nhưng nhẹ hơn về RAM và dung lượng cài. Trước khi dựa vào các con số trong ảnh, đo lại trên máy đích: độ trễ âm thanh đầu, RTF streaming và batch, RAM, và chấm MOS tự động (UTMOSv2, mục 14) trên một bộ câu cố định cho cả bản Rust lẫn bản Python.
+- Cần hỗ trợ dài hạn hoặc model mới hơn thì theo thượng nguồn `pnnbao97/VieNeu-TTS`; bản Rust phụ thuộc việc thượng nguồn còn phát hành đồ thị ONNX.
+
+**Liên quan:** [VieNeu-TTS](#ch-vieneu-tts) và [ZeroTTS](#ch-zerotts) (mục này), mục 19 §1f (CIT Voice Studio và ba repo video gọi provider `vieneu`), mục 14 (Kokoro TTS, Voicebox, UTMOSv2, AudioSeal để gắn watermark giọng clone), mục 31 (chuỗi cung ứng phần mềm), mục 08 (sherpa-onnx).
+
+**Nguồn §5f:** clone `vuisme/VieNeu-TTS-Rust` HEAD `617999fdecdeca3f331b3c804c74e8a6ba2a7558` (18/12/2026), `git fetch --depth=1000` và `git ls-remote --tags` · GitHub search API 18/12/2026 (`repo:vuisme/VieNeu-TTS-Rust`, và 5 repo so sánh) · HuggingFace API 18/12/2026: https://huggingface.co/api/models/pnnbao-ump/VieNeu-TTS-v3-Turbo (và `/revision/61b85e3d937fbbacb387714180e8182823512523`) · https://huggingface.co/api/models/blaze-voice-ai/vienue-v3-turbo-enhanced · https://huggingface.co/api/models/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX · ảnh infographic người dùng gửi (trùng `docs/images/benchmark-4k.png`).
+
 ## 6. Nguồn
 
 - https://www.emergentmind.com/topics/phogpt · https://arxiv.org/html/2509.26189v2 · https://arxiv.org/html/2608.25478 · https://ai.stanford.edu/blog/crossing-linguistic-horizon/ · https://aisean.org/resources/ · https://huggingface.co/Vi-VLM/Vistral-V-7B · https://github.com/vndee/awsome-vietnamese-nlp

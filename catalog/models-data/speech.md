@@ -2,7 +2,7 @@
 
 # speech — Mô hình, dữ liệu & tài liệu
 
-[← Mục lục catalog](../README.md) · 54 hồ sơ.
+[← Mục lục catalog](../README.md) · 55 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -59,4 +59,5 @@
 | [F5-TTS-Vietnamese](../../18-vietnam-community/README.md#ch-f5-tts-vietnamese) | `nguyenthienhy/F5-TTS-Vietnamese` | MIT (mã nguồn; không thấy tuyên bố license weights trong rep | 181 | đọc tài liệu 2026-11-23 | 18 | Weights cấm thương mại; |
 | [Gipformer](../../18-vietnam-community/README.md#ch-gipformer) | `ggroup-ai-lab/gipformer` | — | 161 | đọc tài liệu 2026-11-23 | 18 | ASR tiếng Việt Zipformer RNN-T 68M tham số, mạnh trên tập tổng đài riêng tư; |
 | [LEMAS-TTS](../../14-voice-multimodal/README.md#n2-lemas-tts) | `LEMAS-Project/LEMAS-TTS` | — | 104 | đọc mã 2026-11-23 | 14 | TTS zero-shot 10 ngôn ngữ dựa trên F5-TTS, có tiếng Việt qua espeak, không chuyên tiếng Việt. |
+| [VieNeu-TTS-Rust](../../18-vietnam-community/README.md#ch-vieneu-tts-rust) | `vuisme/VieNeu-TTS-Rust` | Apache-2.0 (mã; model tải từ HuggingFace theo license riêng, bản enhanced là repo gated) | 30 | đã chạy kiểm 2026-12-19 | 18 | Bản chuyển độc lập VieNeu-TTS v3 Turbo sang Rust: thư viện `vieneu-tts`, CLI `vieneu`, server HTTP kiểu OpenAI (`/v1/audio/speech`, clone giọng), tự tải model từ Hugging… |
 | [LiveAvatar Agent Skills](../../14-voice-multimodal/README.md#xlsx-2026-11-23-liveavatar-agent-skills) | `heygen-com/liveavatar-agent-skills` | MIT | 17 | đọc mã 2026-11-23 | 14 | 4 skill văn bản (liveavatar-demo, integrate, debug, feedback) cho agent tích hợp avatar hội thoại thời gian thực của LiveAvatar (HeyGen): tách backend X-API-KEY và front… |

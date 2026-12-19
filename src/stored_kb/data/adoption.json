@@ -2,13 +2,13 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2808,
+    "source_count": 2809,
     "source_snapshot_date": "2026-12-18",
-    "kept": 1040,
+    "kept": 1041,
     "score_distribution": {
       "9": 215,
       "8": 193,
-      "7": 143,
+      "7": 144,
       "6": 489,
       "5": 796,
       "4": 543,
@@ -13266,6 +13266,34 @@
       "profile": "14-voice-multimodal/README.md#nt-speechbrain-toolkit",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/14-voice-multimodal/README.md#nt-speechbrain-toolkit",
       "summary": "Bộ công cụ PyTorch cho ASR, TTS, nhận dạng người nói, tách nguồn, với hơn 200 recipe huấn luyện dạng cặp `train.py` và `hparams/*.yaml`."
+    },
+    {
+      "id": "vieneu-tts-rust",
+      "name": "VieNeu-TTS-Rust",
+      "repo": "vuisme/VieNeu-TTS-Rust",
+      "url": null,
+      "group": "models-data",
+      "category": "speech",
+      "use_for": "giọng nói, ASR/TTS",
+      "score": 7,
+      "breakdown": {
+        "applicability": 2,
+        "evidence": 4,
+        "rights": 1,
+        "risk": 0
+      },
+      "flags": [
+        "có điểm ghi (chưa xác minh)",
+        "có phần mang license riêng"
+      ],
+      "caps": [],
+      "license": "Apache-2.0 (mã; model tải từ HuggingFace theo license riêng, bản enhanced là repo gated)",
+      "verification_level": "checks-run",
+      "verified_ref": "617999fdecdeca3f331b3c804c74e8a6ba2a7558",
+      "last_verified_at": "2026-12-19",
+      "profile": "18-vietnam-community/README.md#ch-vieneu-tts-rust",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/18-vietnam-community/README.md#ch-vieneu-tts-rust",
+      "summary": "Bản chuyển độc lập VieNeu-TTS v3 Turbo sang Rust: thư viện `vieneu-tts`, CLI `vieneu`, server HTTP kiểu OpenAI (`/v1/audio/speech`, clone giọng), tự…"
     },
     {
       "id": "oca-dms",

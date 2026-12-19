@@ -613,6 +613,10 @@ Mục 06 có phần cập nhật tại `f263c87`. Số thư mục `design-md/` t
 
 Mục 06 có hồ sơ mới (code-read tại `a15c61f`). Repo chỉ chứa skill, máy quét `stringer-preflight` (Python stdlib, 26 luật đúng như README, chạy offline) và 300 `DESIGN.md` thương hiệu; 301 phong cách UI, chuyển động, paywall, quảng cáo, ASO và CSDL 520k app nằm trên stringers.io. Điều đáng nhớ: (1) khóa API `wt_` nằm trong đường dẫn URL của MCP; (2) hook preflight không tự đăng ký và agent tự bỏ qua được bằng `STRINGER_PREFLIGHT_OK=1` ngay trong lệnh; (3) manifest mâu thuẫn nhau (quảng cáo 814 và 817, hạn mức thử 20 và 8 truy vấn/ngày, bốn số phiên bản); (4) một tác giả, 6 tuần tuổi, số liệu quy mô chưa kiểm. Chi tiết: [mục 06, stringers](06-ui-ux-design/README.md#ch-stringers).
 
+### 104. `vuisme/VieNeu-TTS-Rust` (18-19/12/2026): VieNeu-TTS v3 Turbo không cần Python, nhưng trên CPU không nhanh hơn bản Python ONNX
+
+Mục 18 có hồ sơ mới (checks-run trên CPU tại `617999f`: build, 14 test qua, tổng hợp thật; repo một ngày tuổi, 30★). Thư viện Rust, CLI và server HTTP kiểu OpenAI chạy đồ thị ONNX của VieNeu-TTS v3 Turbo trên ONNX Runtime nạp động; model tải từ HuggingFace theo revision SHA ghim trong mã. Điều đáng nhớ: (1) tự đo trên CPU 4 vCPU cùng model: bản Rust ngang bản Python ONNX về độ trễ và RTF (không thấy 2,15×), chỉ hơn ổn định ở nạp model (10-20%), RAM (1,38 so với 1,67 GB) và dung lượng cài; số GPU trong ảnh (154 ms, "nhẹ hơn 500×") chưa kiểm, repo không có script đo; (2) bước tách nhạc nền HTDemucs cần model mà lệnh `download` không tải; (3) SHA-256 chỉ ghi vào manifest chứ không đối chiếu, `HF_TOKEN` gửi tới mọi `HF_ENDPOINT`; (4) `vieneu download` lỗi sau proxy chặn TLS vì rustls không đọc CA hệ thống; (5) server mặc định không có API key và trả CORS `*`; clone giọng không có cổng đồng ý hay watermark. Chi tiết: [mục 18 §5f](18-vietnam-community/README.md#ch-vieneu-tts-rust).
+
 ## 🧭 Cách dùng kho này
 
 1. Đọc README của chuyên mục để nắm bối cảnh, bảng so sánh và điều kiện tích hợp (license, rủi ro, phương án thay thế).
