@@ -1,10 +1,10 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: Thiết kế, giao diện & media (110 hồ sơ, từ 6 điểm)
+# Kho áp dụng: Thiết kế, giao diện & media (111 hồ sơ, từ 6 điểm)
 
 Sắp xếp theo điểm giảm dần. Điểm là chỉ số ưu tiên theo [RUBRIC](../RUBRIC.md), không phải phán quyết chất lượng; đọc hồ sơ gốc và làm [danh sách kiểm trước khi áp dụng](../README.md#kiểm-trước-khi-áp-dụng) trước khi dùng.
 
-Danh mục: `design-skill` (50), `agentic-video` (22), `animation-library` (13), `video-engine` (12), `design-tool` (7), `motion-design` (4), `ui-library` (2)
+Danh mục: `design-skill` (51), `agentic-video` (22), `animation-library` (13), `video-engine` (12), `design-tool` (7), `motion-design` (4), `ui-library` (2)
 
 | Điểm | Dự án | Dùng cho | License | Bằng chứng | Cờ | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -13,6 +13,7 @@ Danh mục: `design-skill` (50), `agentic-video` (22), `animation-library` (13),
 | 9 | [Design DNA](../../22-motion-design-animation/README.md#9l-kiểm-ảnh-4-skill-claude-code-làm-animation-threejs-gsap-design-dna-motion-design-ảnh-người-dùng-gửi-đọc-mã-16112026) | skill thiết kế UI/UX cho agent | MIT | đọc mã 2026-11-16 | — | Skill trích "ADN thiết kế" từ ảnh/URL thành JSON (design system, style, visual effects), 3 pha Structure/Analyze/Generate; |
 | 9 | [design.how (design-system-skills)](../../06-ui-ux-design/README.md#ux-design-how) | skill thiết kế UI/UX cho agent | MIT | đọc mã 2026-11-23 | — | Bộ 9 skill (cài `npx skills@latest add arla6ka/design.how` hoặc plugin Claude Code) quanh một dây chuyền: design-system-boss định tuyến, build-design… |
 | 9 | [evondevKit (ui-ux)](../../06-ui-ux-design/README.md#7n6-đọc-lại-16112026-v093-làm-tốt-cả-mobile-app-ui-skill-landing-evonlanding-đang-được-audit-bài-đăng-người-dùng-gửi) | skill thiết kế UI/UX cho agent | MIT | đọc mã 2026-11-16 | — | Skill ui-ux tiếng Việt cho dashboard/app của Tuấn Trần (evondev): brief → 2–3 wireframe → dựng bằng component sẵn có; |
+| 9 | [huybndc/prompting-ui-mcp](../../06-ui-ux-design/README.md#ch-prompting-ui-mcp) | skill thiết kế UI/UX cho agent | Apache-2.0 | đọc mã 2026-12-20 | — | Hai MCP server cục bộ cho coding agent làm UI: prompting-catalog (tra 161 specimen, 29 kit, 15 template, ngoại tuyến) và prompting-studio (chụp trang… |
 | 9 | [Material Design 3 UI Skill (skydashnet)](../../06-ui-ux-design/README.md#ux-material-design-3-ui-skill) | skill thiết kế UI/UX cho agent | MIT | đọc mã 2026-11-23 | — | Một skill M3 duy nhất (`material-design-3-ui` v1.1.1): SKILL.md ngắn làm 'bộ máy quyết định' với MUST/MUST NOT, quy trình 10 bước và bảng định tuyến… |
 | 9 | [MotionSites Web Builder (claude-skill)](../../06-ui-ux-design/README.md#7w-kiểm-link-motionsitesai-thư-viện-prompt-trả-phí-skill-claude-miễn-phí-làm-mồi-và-các-bản-dump-bị-dmca-link-người-dùng-gửi-3112026) | skill thiết kế UI/UX cho agent | MIT (skill) + © MotionSites (examples, media) | đọc mã 2026-11-03 | — | Skill/plugin Claude chính thức của motionsites.ai: 40 example prompt có số liệu, media shelf trên CloudFront/Cloudinary/figma.site, 4.332 dòng recipe… |
 | 9 | [uSpec](../../06-ui-ux-design/README.md#7ze-kiểm-ảnh-bộ-skill-figma-cho-claude-telos-academy-11-skill-từ-figma-use-tới-cc-figma-tokens-ảnh-người-dùng-gửi-đọc-mã-16112026) | skill thiết kế UI/UX cho agent | MIT | đọc mã 2026-11-16 | — | 13 skill sinh tài liệu design system từ component Figma (anatomy, API, structure, color, motion, property, voice) qua plugin uSpec Extract; |

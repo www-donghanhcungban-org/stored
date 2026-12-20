@@ -2,11 +2,11 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2809,
+    "source_count": 2810,
     "source_snapshot_date": "2026-12-18",
-    "kept": 1041,
+    "kept": 1042,
     "score_distribution": {
-      "9": 215,
+      "9": 216,
       "8": 193,
       "7": 144,
       "6": 489,
@@ -2517,6 +2517,31 @@
       "profile": "06-ui-ux-design/README.md#7n6-đọc-lại-16112026-v093-làm-tốt-cả-mobile-app-ui-skill-landing-evonlanding-đang-được-audit-bài-đăng-người-dùng-gửi",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/06-ui-ux-design/README.md#7n6-đọc-lại-16112026-v093-làm-tốt-cả-mobile-app-ui-skill-landing-evonlanding-đang-được-audit-bài-đăng-người-dùng-gửi",
       "summary": "Skill ui-ux tiếng Việt cho dashboard/app của Tuấn Trần (evondev): brief → 2–3 wireframe → dựng bằng component sẵn có;"
+    },
+    {
+      "id": "huybndc-prompting-ui-mcp",
+      "name": "huybndc/prompting-ui-mcp",
+      "repo": "huybndc/prompting-ui-mcp",
+      "url": null,
+      "group": "design-media",
+      "category": "design-skill",
+      "use_for": "skill thiết kế UI/UX cho agent",
+      "score": 9,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "Apache-2.0",
+      "verification_level": "code-read",
+      "verified_ref": "a3c0eaa0d5978d72d20206a0f6551baf053a47dc",
+      "last_verified_at": "2026-12-20",
+      "profile": "06-ui-ux-design/README.md#ch-prompting-ui-mcp",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/06-ui-ux-design/README.md#ch-prompting-ui-mcp",
+      "summary": "Hai MCP server cục bộ cho coding agent làm UI: prompting-catalog (tra 161 specimen, 29 kit, 15 template, ngoại tuyến) và prompting-studio (chụp trang…"
     },
     {
       "id": "material-design-3-ui-skill",
