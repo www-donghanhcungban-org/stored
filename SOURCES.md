@@ -2296,3 +2296,11 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Số liệu 18/12/2026: GitHub search API (30★, 19 fork, 0 issue mở, Apache-2.0, tạo 18/12/2026). Repo so sánh cùng ngày: `pnnbao97/VieNeu-TTS` 3.881★, `zeroweight-ai/ZeroTTS` 369★, `Cuongyd196/cit-voice-studio` 350★, `pnnbao97/sea-g2p` 125★, `k2-fsa/sherpa-onnx` 16.705★.
 - HuggingFace API 18/12/2026: https://huggingface.co/api/models/pnnbao-ump/VieNeu-TTS-v3-Turbo (Apache-2.0, không gated, HEAD `b5daee7`; revision ghim `61b85e3` ngày 23/9/2026 có đủ thư mục `onnx_update/`) · https://huggingface.co/api/models/blaze-voice-ai/vienue-v3-turbo-enhanced (Apache-2.0, `gated: auto`, HEAD `bb7d6f8`) · https://huggingface.co/api/models/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX (Apache-2.0, HEAD `ceff0d0`).
 - 19/12/2026 (theo đề xuất đo lại): Rust 1.97, `cargo build --release --bin vieneu` (1 phút 57 giây), `cargo test --workspace` (14 qua). `vieneu download` lỗi TLS sau proxy; tải tay bằng curl đúng danh sách tệp và revision ghim trong `engine.rs` (HuggingFace, `sea_g2p.bin` v0.11.0, ONNX Runtime 1.31.1 từ GitHub Releases) vào thư mục riêng rồi chạy `vieneu info/speak/stream --home`. Python: venv riêng, `pip install vieneu==3.8.3` (+ `tokenizers<1`), `backend="onnx"`, `apply_watermark=False`. VM 4 vCPU, 15 GB RAM, không GPU; RSS đỉnh đo bằng `resource.getrusage`. Không chạy GPU, `serve`, clone giọng, bản enhanced; không nghe WAV; mức kiểm là checks-run (CPU). Số GPU, SECS là tuyên bố của tác giả.
+
+## Bổ sung 2026-12-20 (datnvpnp/CatCut → mục 19)
+
+- Link người dùng gửi (20/12/2026). Clone `--depth 1 --filter=blob:none` tại `12bddde98d68a169d00c138003e130e329c0c1b4`; repo chỉ có README song ngữ và ảnh (phần mềm đóng mã nguồn); đã đọc README.md.
+- Số liệu 20/12/2026: GitHub search API (19★, 5 fork, 0 issue, không license, tạo 18/12/2026, push 20/12/2026); `datnvpnp/catcut-models` rỗng (1 KB).
+- API Releases của repo bị chặn trong phiên (repo chưa được gắn); không tải bộ cài, không kiểm SHA-256/VirusTotal do tác giả ghi.
+- WebSearch 20/12/2026: không có bài viết về CatCut (kết quả chỉ nói về CapCut).
+- Mức kiểm: docs-read.

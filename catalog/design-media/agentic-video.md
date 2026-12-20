@@ -2,7 +2,7 @@
 
 # agentic-video — Thiết kế, giao diện & media
 
-[← Mục lục catalog](../README.md) · 55 hồ sơ.
+[← Mục lục catalog](../README.md) · 56 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -52,6 +52,7 @@
 | [timecode:agent (video-agent)](../../19-agentic-video-media/README.md#n2-timecode-agent) | `mupozg823/timecode-agent` | MIT | 52 | đọc mã 2026-11-23 | 19 | CLI Python cho agent: ingest video thành bản ghi phiên âm và tín hiệu đặt chỗ, agent ghi checkpoint có thời điểm, rồi xuất EDL/FCPXML/OTIO kèm Receipt băm tất định. |
 | [Media OS for Claude Code](../../19-agentic-video-media/README.md#nt-media-os) | `damionrashford/media-os` | MIT | 26 | đọc mã 2026-11-23 | 19 | Plugin Claude Code với hàng chục skill media (FFmpeg, HLS/DASH, HDR, VMAF, OBS, NDI), mode định tuyến và hook PreToolUse cảnh báo lỗi ffmpeg kinh điển. |
 | [OpenTimelineIO AAF Adapter](../../19-agentic-video-media/README.md#n2-otio-aaf-adapter) | `OpenTimelineIO/otio-aaf-adapter` | Apache-2.0 | 24 | đọc mã 2026-11-23 | 19 | Adapter AAF chính thức, tách khỏi OTIO lõi, đọc và ghi timeline Avid qua pyaaf2, có hook và test với mẫu AAF thật gồm cả NTSC drop-frame. |
+| [datnvpnp/CatCut](../../19-agentic-video-media/README.md#catcut-2026-12-20) | `datnvpnp/CatCut` | Freeware đóng mã nguồn, All Rights Reserved (README); GitHub không ghi license | 19 | đọc tài liệu 2026-12-20 | 19 | Trình dựng video Windows freeware ĐÓNG MÃ NGUỒN (repo chỉ có 2 README và 8 ảnh): multi-track, 700+ hiệu ứng, phụ đề ngoại tuyến, 3.600+ giọng AI, nhân bản giọng cục bộ,… |
 | [ffmpeg-skill (n0an, FFmpeg Recipes)](../../19-agentic-video-media/README.md#xlsx-2026-11-23-ffmpeg-skill-n0an) | `n0an/ffmpeg-skill` | MIT | 17 | đọc tài liệu 2026-11-23 | 19 | Skill cheatsheet FFmpeg thuần tài liệu (SKILL.md + 6 tham chiếu), không mã thực thi, không CI; |
 | [OpenTimelineIO JS Bindings](../../19-agentic-video-media/README.md#n2-otio-js-bindings) | `JeanChristopheMorinPerso/OpenTimelineIO-JS-Bindings` | Apache-2.0 | 13 | đọc mã 2026-11-23 | 19 | Binding JS/WASM của OpenTimelineIO (embind) để web đọc ghi timeline và chuyển timecode, có test Jest và CI Release/Debug. |
 | [VietSub Studio](../../19-agentic-video-media/README.md#n2-vietsub-studio) | `qvinh8726/VietSub-Studio` | MIT | 3 | đọc mã 2026-11-23 | 19 | Ứng dụng Windows ba workspace (VietSub, Auto Edit, Publish Hub): OCR chữ cứng, dịch ra tiếng Việt, ghi phụ đề, TTS và xếp hàng đăng. |
