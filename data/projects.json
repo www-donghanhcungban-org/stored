@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2809,
+    "count": 2810,
     "schema_version": 2
   },
   "projects": [
@@ -63743,6 +63743,38 @@
         "https://huggingface.co/blaze-voice-ai/vienue-v3-turbo-enhanced",
         "https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX"
       ]
+    },
+    {
+      "name": "seemoo-lab/openhaystack",
+      "repo": "seemoo-lab/openhaystack",
+      "category": "security",
+      "license": "AGPL-3.0 (firmware micro:bit: giấy phép kiểu MIT riêng)",
+      "stars": 15134,
+      "open_source": true,
+      "notes": "Khung 'AirTag tự chế' của SEEMOO (TU Darmstadt), kết quả dịch ngược mạng Find My của Apple: ứng dụng macOS + plugin Mail mượn quyền Apple Mail để lấy báo cáo vị trí đã mã hoá từ gateway.icloud.com và giải mã phía chủ, firmware micro:bit/ESP32/Linux HCI, bản Flutter cần proxy trên Mac. Công bố CVE-2020-9986 (đã vá), bài PoPETs 2021. Rủi ro: lưỡng dụng (khoá tĩnh nên thẻ bị người khác theo dõi lại được), phải tắt Gatekeeper, dùng API riêng và phiên Apple ID, binary mailbundle commit sẵn, mã ứng dụng không đổi từ 7/2024, AGPL-3.0. ★ 20/12/2026: 15.134, 769 fork, 147 mục mở; mục 12 openhaystack-2026-12-20. code-read, chưa build/chạy, chưa đọc bài báo. Kiểm 2026-12-20; commit ea05dadb9e6e71075ef08afb5c2087302fbb7210.",
+      "section": "12",
+      "id": "seemoo-openhaystack",
+      "profile_path": "12-ai-security-guardrails/README.md",
+      "profile_anchor": "12-ai-security-guardrails/README.md#openhaystack-2026-12-20",
+      "last_verified_at": "2026-12-20",
+      "verified_ref": "ea05dadb9e6e71075ef08afb5c2087302fbb7210",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/README.md",
+        "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/LICENSE",
+        "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/CITATION.cff",
+        "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/Firmware/Microbit_v1/LICENSE",
+        "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/Firmware/ESP32/README.md",
+        "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/Firmware/Microbit_v1/README.md",
+        "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/openhaystack-mobile/README.md",
+        "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/OpenHaystack/OpenHaystackMail/OpenHaystackPluginService.m",
+        "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/OpenHaystack/OpenHaystack/ReportsFetcher/ReportsFetcher.m",
+        "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/OpenHaystack/OpenHaystack/FindMy/DecryptReports.swift",
+        "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/OpenHaystack/OpenHaystack/HaystackApp/KeychainController.swift",
+        "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/OpenHaystack/OpenHaystack/HaystackApp/Views/OpenHaystackSettingsView.swift",
+        "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/.github/workflows/build-app.yml"
+      ],
+      "subcategory": "privacy"
     }
   ]
 }

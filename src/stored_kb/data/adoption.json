@@ -2,12 +2,12 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2809,
+    "source_count": 2810,
     "source_snapshot_date": "2026-12-18",
-    "kept": 1041,
+    "kept": 1042,
     "score_distribution": {
       "9": 215,
-      "8": 193,
+      "8": 194,
       "7": 144,
       "6": 489,
       "5": 796,
@@ -10202,6 +10202,31 @@
       "profile": "34-backend-data-identity-integration/README.md#nt-openbao-openbao",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/34-backend-data-identity-integration/README.md#nt-openbao-openbao",
       "summary": "Bản fork của Vault dưới Linux Foundation (OpenSSF), cùng giấy phép MPL-2.0 gốc của HashiCorp, quản lý bí mật, chứng chỉ, khóa."
+    },
+    {
+      "id": "seemoo-openhaystack",
+      "name": "seemoo-lab/openhaystack",
+      "repo": "seemoo-lab/openhaystack",
+      "url": null,
+      "group": "trust",
+      "category": "security",
+      "use_for": "bảo mật mã, bí mật, tấn công thử",
+      "score": 8,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 3,
+        "rights": 1,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "AGPL-3.0 (firmware micro:bit: giấy phép kiểu MIT riêng)",
+      "verification_level": "code-read",
+      "verified_ref": "ea05dadb9e6e71075ef08afb5c2087302fbb7210",
+      "last_verified_at": "2026-12-20",
+      "profile": "12-ai-security-guardrails/README.md#openhaystack-2026-12-20",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/12-ai-security-guardrails/README.md#openhaystack-2026-12-20",
+      "summary": "Khung 'AirTag tự chế' của SEEMOO (TU Darmstadt), kết quả dịch ngược mạng Find My của Apple: ứng dụng macOS + plugin Mail mượn quyền Apple Mail để lấy…"
     },
     {
       "id": "smartnoise-sdk",
