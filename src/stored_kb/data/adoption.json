@@ -5137,10 +5137,10 @@
       "caps": [],
       "license": "MIT",
       "verification_level": "code-read",
-      "verified_ref": "d05123a4df6aff54011e84a9bb77e085e1314eed",
-      "last_verified_at": "2026-12-14",
-      "profile": "12-ai-security-guardrails/README.md#security-audit-skill-2026-12-14",
-      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/12-ai-security-guardrails/README.md#security-audit-skill-2026-12-14",
+      "verified_ref": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "last_verified_at": "2026-12-20",
+      "profile": "12-ai-security-guardrails/README.md#security-audit-skill-2026-12-20",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/12-ai-security-guardrails/README.md#security-audit-skill-2026-12-20",
       "summary": "Skill audit bảo mật cho coding agent, MIT;"
     },
     {
