@@ -2303,3 +2303,9 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Số liệu 21/12/2026: GitHub search API (12★, 3 fork, 0 issue, Apache-2.0, tạo 14/12/2026, push 21/12/2026); debpalash/VoiceStudio 132.079★ (AGPL-3.0; `debpalash/OmniVoice-Studio` lỗi 422 nên chưa tra).
 - WebSearch 21/12/2026: không có kết quả về repo; chỉ thấy VoiceStudio (debpalash), OmniVoice Studio, Voicebox (chưa mở trang gốc).
 - API Releases của repo bị chặn trong phiên; không tải bộ cài. Không cài, không chạy mã, không chạy test; mức kiểm là code-read một phần.
+
+## Bổ sung 2026-12-21 (đọc lại debpalash/VoiceStudio và jamiepine/voicebox → mục 14)
+
+- Người dùng yêu cầu "lấy luôn" hai dự án nêu trong phần so sánh của hồ sơ nasa8x/voice-studio. Clone `--depth 1 --filter=blob:none` rồi lấy lịch sử: VoiceStudio tại `9a4bdeb85c02bdc60c7f1378c03da728a2177d3e`, Voicebox tại `3448b18eb769349bf64a1e54737aa368a1446678`; đã đọc README, LICENSE-NOTICE, CHANGELOG, CLAUDE.md, config analytics, local_stats, scam-guard (VoiceStudio); README, RESPONSIBLE_USE, SECURITY, LICENSE, .mcp.json, package.json (Voicebox).
+- Số liệu 21/12/2026: GitHub search API: VoiceStudio 132.085★, 14.857 fork, 71 mục mở, AGPL-3.0; Voicebox 63.358★, 8.061 fork, 528 mục mở, MIT.
+- Không cài, không chạy mã, không chạy test; mức kiểm là code-read một phần (docs và vài tệp mã).
