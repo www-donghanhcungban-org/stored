@@ -2,14 +2,14 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2809,
+    "source_count": 2810,
     "source_snapshot_date": "2026-12-18",
-    "kept": 1041,
+    "kept": 1042,
     "score_distribution": {
       "9": 215,
       "8": 193,
       "7": 144,
-      "6": 489,
+      "6": 490,
       "5": 796,
       "4": 543,
       "3": 226,
@@ -22944,6 +22944,33 @@
       "profile": "14-voice-multimodal/README.md#nt-kyutai-delayed-streams",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/14-voice-multimodal/README.md#nt-kyutai-delayed-streams",
       "summary": "Repo hướng dẫn chạy Kyutai STT và TTS streaming theo kỹ thuật Delayed Streams Modeling, có ba cách triển khai: PyTorch (nghiên cứu), máy chủ Rust `mo…"
+    },
+    {
+      "id": "nasa8x-voice-studio",
+      "name": "nasa8x/voice-studio",
+      "repo": "nasa8x/voice-studio",
+      "url": null,
+      "group": "models-data",
+      "category": "speech",
+      "use_for": "giọng nói, ASR/TTS",
+      "score": 6,
+      "breakdown": {
+        "applicability": 2,
+        "evidence": 3,
+        "rights": 1,
+        "risk": 0
+      },
+      "flags": [
+        "có phần mang license riêng"
+      ],
+      "caps": [],
+      "license": "Apache-2.0 (mã; trọng số mô hình theo giấy phép riêng)",
+      "verification_level": "code-read",
+      "verified_ref": "cf44ae02702021203dad138d390934871c1ddcbb",
+      "last_verified_at": "2026-12-21",
+      "profile": "14-voice-multimodal/README.md#ch-nasa8x-voice-studio",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/14-voice-multimodal/README.md#ch-nasa8x-voice-studio",
+      "summary": "Xưởng giọng nói desktop (Tauri v2 + React) + engine FastAPI: TTS dài, nhân bản/thiết kế giọng, lồng tiếng SRT, M4B, chép lời;"
     },
     {
       "id": "bytebase",

@@ -2,7 +2,7 @@
 
 # speech — Mô hình, dữ liệu & tài liệu
 
-[← Mục lục catalog](../README.md) · 55 hồ sơ.
+[← Mục lục catalog](../README.md) · 56 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -61,3 +61,4 @@
 | [LEMAS-TTS](../../14-voice-multimodal/README.md#n2-lemas-tts) | `LEMAS-Project/LEMAS-TTS` | — | 104 | đọc mã 2026-11-23 | 14 | TTS zero-shot 10 ngôn ngữ dựa trên F5-TTS, có tiếng Việt qua espeak, không chuyên tiếng Việt. |
 | [VieNeu-TTS-Rust](../../18-vietnam-community/README.md#ch-vieneu-tts-rust) | `vuisme/VieNeu-TTS-Rust` | Apache-2.0 (mã; model tải từ HuggingFace theo license riêng, bản enhanced là repo gated) | 30 | đã chạy kiểm 2026-12-19 | 18 | Bản chuyển độc lập VieNeu-TTS v3 Turbo sang Rust: thư viện `vieneu-tts`, CLI `vieneu`, server HTTP kiểu OpenAI (`/v1/audio/speech`, clone giọng), tự tải model từ Hugging… |
 | [LiveAvatar Agent Skills](../../14-voice-multimodal/README.md#xlsx-2026-11-23-liveavatar-agent-skills) | `heygen-com/liveavatar-agent-skills` | MIT | 17 | đọc mã 2026-11-23 | 14 | 4 skill văn bản (liveavatar-demo, integrate, debug, feedback) cho agent tích hợp avatar hội thoại thời gian thực của LiveAvatar (HeyGen): tách backend X-API-KEY và front… |
+| [nasa8x/voice-studio](../../14-voice-multimodal/README.md#ch-nasa8x-voice-studio) | `nasa8x/voice-studio` | Apache-2.0 (mã; trọng số mô hình theo giấy phép riêng) | 12 | đọc mã 2026-12-21 | 14 | Xưởng giọng nói desktop (Tauri v2 + React) + engine FastAPI: TTS dài, nhân bản/thiết kế giọng, lồng tiếng SRT, M4B, chép lời; |

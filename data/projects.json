@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2809,
+    "count": 2810,
     "schema_version": 2
   },
   "projects": [
@@ -63742,6 +63742,36 @@
         "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
         "https://huggingface.co/blaze-voice-ai/vienue-v3-turbo-enhanced",
         "https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX"
+      ]
+    },
+    {
+      "name": "nasa8x/voice-studio",
+      "repo": "nasa8x/voice-studio",
+      "category": "speech",
+      "license": "Apache-2.0 (mã; trọng số mô hình theo giấy phép riêng)",
+      "stars": 12,
+      "open_source": true,
+      "notes": "Xưởng giọng nói desktop (Tauri v2 + React) + engine FastAPI: TTS dài, nhân bản/thiết kế giọng, lồng tiếng SRT, M4B, chép lời; 20 driver mỗi cái một môi trường uv cô lập; API tương thích OpenAI và MCP (14 công cụ) ở 127.0.0.1:6868; cổng cảnh báo trust_remote_code/pickle cho mô hình HF; Apache-2.0 (mã), trọng số theo giấy phép riêng. Rủi ro: 7 ngày tuổi, một người, 12★; kiểm Origin bằng startswith có thể khớp localhost.evil.example (đọc mã, chưa dựng thử); loopback không xác thực; giấy phép mô hình; nhân bản giọng; AGENTS.md nhắc .agents/skills không có trong cây. ★ 21/12/2026: 12, 3 fork; mục 14 ch-nasa8x-voice-studio. code-read một phần, chưa chạy mã, chưa chạy test. Kiểm 2026-12-21; commit cf44ae02702021203dad138d390934871c1ddcbb.",
+      "section": "14",
+      "id": "nasa8x-voice-studio",
+      "profile_path": "14-voice-multimodal/README.md",
+      "profile_anchor": "14-voice-multimodal/README.md#ch-nasa8x-voice-studio",
+      "last_verified_at": "2026-12-21",
+      "verified_ref": "cf44ae02702021203dad138d390934871c1ddcbb",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/README.md",
+        "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/LICENSE",
+        "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/NOTICE",
+        "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/SECURITY.md",
+        "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/AGENTS.md",
+        "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/.gitignore",
+        "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/.github/workflows/ci.yml",
+        "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/services/engine/app/security.py",
+        "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/services/engine/app/main.py",
+        "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/services/engine/app/mcp/server.py",
+        "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/services/engine/app/hf/inspector.py",
+        "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/apps/desktop/src/app/locales/en.ts"
       ]
     }
   ]
