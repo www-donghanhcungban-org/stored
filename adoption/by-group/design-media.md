@@ -1,10 +1,10 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: Thiết kế, giao diện & media (110 hồ sơ, từ 6 điểm)
+# Kho áp dụng: Thiết kế, giao diện & media (113 hồ sơ, từ 6 điểm)
 
 Sắp xếp theo điểm giảm dần. Điểm là chỉ số ưu tiên theo [RUBRIC](../RUBRIC.md), không phải phán quyết chất lượng; đọc hồ sơ gốc và làm [danh sách kiểm trước khi áp dụng](../README.md#kiểm-trước-khi-áp-dụng) trước khi dùng.
 
-Danh mục: `design-skill` (50), `agentic-video` (22), `animation-library` (13), `video-engine` (12), `design-tool` (7), `motion-design` (4), `ui-library` (2)
+Danh mục: `design-skill` (50), `agentic-video` (22), `animation-library` (14), `video-engine` (12), `design-tool` (7), `motion-design` (6), `ui-library` (2)
 
 | Điểm | Dự án | Dùng cho | License | Bằng chứng | Cờ | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -56,6 +56,7 @@ Danh mục: `design-skill` (50), `agentic-video` (22), `animation-library` (13),
 | 7 | [runway-studio-skills](../../19-agentic-video-media/README.md#xlsx-2026-11-23-runway-studio-skills) | video do agent tạo | MIT | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Skill Runway API (video/ảnh/audio) bằng script Python `uv run`; |
 | 7 | [ViralCutter](../../19-agentic-video-media/README.md#n2-viralcutter) | video do agent tạo | GPL-3.0 | đọc mã 2026-11-24 | — | Công cụ mã nguồn mở thay thế Opus Clip: tải video YouTube bằng yt-dlp, phiên âm WhisperX cục bộ, nhờ LLM (Gemini API mặc định, g4f hoặc GGUF cục bộ q… |
 | 7 | [dotLottie-web](../../22-motion-design-animation/README.md#9h-motion-runtime-verification) | thư viện hoạt ảnh | MIT | đọc mã 2026-11-02 | — | Lottie/dotLottie WASM runtime; |
+| 7 | [sparkjsdev/spark](../../22-motion-design-animation/README.md#astra-spark) | thư viện hoạt ảnh | MIT | đọc mã 2026-12-22 | — | Bộ kết xuất 3D Gaussian Splatting cho THREE.js (World Labs): PLY/SPZ/SPLAT/KSPLAT/SOG, trộn splat với mesh, shader graph; |
 | 7 | [ThorVG](../../22-motion-design-animation/README.md#n2-thorvg) | thư viện hoạt ảnh | MIT (kèm JerryScript Apache-2.0 và RapidJSON trong module Lottie) | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Thư viện C++ đồ họa vector (SVG, Lottie, GIF, văn bản, hiệu ứng) với bộ dựng CPU, OpenGL và WebGPU, mô-đun hóa qua Meson để cắt kích thước (README nó… |
 | 7 | [component-contracts-figma](../../06-ui-ux-design/README.md#7ze-kiểm-ảnh-bộ-skill-figma-cho-claude-telos-academy-11-skill-từ-figma-use-tới-cc-figma-tokens-ảnh-người-dùng-gửi-đọc-mã-16112026) | skill thiết kế UI/UX cho agent | — | đọc mã 2026-11-16 | — | 2 skill cc-figma-tokens (collection Primitives/Semantic) và cc-figma-component (component set có variant) từ file component contract JSON làm nguồn c… |
 | 7 | [Figma Design System Skills (Edenspiekermann)](../../06-ui-ux-design/README.md#7ze-kiểm-ảnh-bộ-skill-figma-cho-claude-telos-academy-11-skill-từ-figma-use-tới-cc-figma-tokens-ảnh-người-dùng-gửi-đọc-mã-16112026) | skill thiết kế UI/UX cho agent | — | đọc mã 2026-11-16 | — | 3 skill Figma của Chris Goebel: audit-design-system (thiếu component dùng chung, override cục bộ, token chưa gắn), fix-design-system-finding, apply-d… |
@@ -68,6 +69,8 @@ Danh mục: `design-skill` (50), `agentic-video` (22), `animation-library` (13),
 | 7 | [tweakcn](../../06-ui-ux-design/README.md#ch-tweakcn) | công cụ thiết kế | Apache-2.0 | đọc mã 2026-11-23 | — | Mã nguồn SaaS tweakcn.com chỉnh theme shadcn/Tailwind; |
 | 7 | [Wireflow](../../06-ui-ux-design/README.md#ux-wireflow) | công cụ thiết kế | MIT | đọc mã 2026-11-23 | — | Trình vẽ luồng người dùng chạy trong trình duyệt (Next.js 16 và @xyflow/react): kéo 125 mẫu màn hình wireframe (có nhóm Mobile và Flow) vào canvas, n… |
 | 7 | [HyperFrames Motion Reel Skill](../../22-motion-design-animation/README.md#xlsx-2026-11-23-hyperframes-motion-reel-skill) | thiết kế chuyển động | MIT | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Một skill duy nhất (SKILL.md gốc, 412 dòng, tiếng Nhật) dựng showreel 120 BPM/60 fps bằng HyperFrames + GSAP, nhạc sinh bằng Node thuần, lưới nhịp b(… |
+| 7 | [iart-ai/motion-skills](../../22-motion-design-animation/README.md#astra-motion-skills) | thiết kế chuyển động | MIT | đọc mã 2026-12-22 | — | Gói skill motion graphics (10 lõi, 56+ ở 19 gói) đồng bộ hằng ngày từ repo gói khác, kèm local studio npx iart-motion và liên kết utm tới dịch vụ trả… |
+| 7 | [petergpt/cpp-3d-styles](../../22-motion-design-animation/README.md#astra-cpp-3d-styles) | thiết kế chuyển động | MIT (loại trừ cảnh quay OpenAI và Apple) | đọc mã 2026-12-22 | — | 630 phong cách phim 3D bằng C++ (công thức + mã + phim 6 giây), skill code-to-video-cpp, phim dài dựng lại cảnh Sora và WWDC24 (loại trừ phần gốc, gh… |
 | 7 | [Astryx (Meta)](../../06-ui-ux-design/README.md#ch-astryx-meta) | thư viện thành phần giao diện | MIT | đọc mã 2026-11-24 | có điểm ghi (chưa xác minh) | Design system React 19 + StyleX, Beta 0.7.x; |
 | 7 | [CPUI](../../06-ui-ux-design/README.md#ub-deeix-ai-cpui) | thư viện thành phần giao diện | Apache-2.0; không cấp quyền dùng tên và logo CPUI | đọc mã 2026-12-05 | có điểm ghi (chưa xác minh) | Framework UI immediate-mode Rust vẽ hoàn toàn bằng CPU, hơn 40 widget; |
 | 7 | [GPAC (MP4Box, packager DASH/HLS/CMAF)](../../19-agentic-video-media/README.md#n2-gpac) | dựng video bằng mã | LGPL-2.1-or-later (bản thương mại riêng cho phần lớn mã) | đọc mã 2026-11-23 | — | Khung đa phương tiện C với công cụ `MP4Box` và `gpac` (đồ thị bộ lọc) để kiểm, nhập, đóng gói và phát trực tuyến MP4/ISOBMFF, DASH, HLS, CMAF, CENC. |

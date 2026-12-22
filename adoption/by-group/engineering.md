@@ -1,10 +1,10 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: Kỹ thuật công trình & không gian (34 hồ sơ, từ 6 điểm)
+# Kho áp dụng: Kỹ thuật công trình & không gian (35 hồ sơ, từ 6 điểm)
 
 Sắp xếp theo điểm giảm dần. Điểm là chỉ số ưu tiên theo [RUBRIC](../RUBRIC.md), không phải phán quyết chất lượng; đọc hồ sơ gốc và làm [danh sách kiểm trước khi áp dụng](../README.md#kiểm-trước-khi-áp-dụng) trước khi dùng.
 
-Danh mục: `manufacturing` (11), `cad-bim` (8), `quality-mgmt` (7), `geospatial` (6), `simulation` (2)
+Danh mục: `manufacturing` (11), `cad-bim` (9), `quality-mgmt` (7), `geospatial` (6), `simulation` (2)
 
 | Điểm | Dự án | Dùng cho | License | Bằng chứng | Cờ | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -27,6 +27,7 @@ Danh mục: `manufacturing` (11), `cad-bim` (8), `quality-mgmt` (7), `geospatial
 | 6 | [IfcOpenShell](../../27-3d-cad-bim-engineering/README.md#ifcopenshell) | CAD/BIM, kỹ thuật công trình | LGPL-3.0-or-later (core); GPL-3.0-or-later (Bonsai) | đọc mã 2026-11-02 | — | Đọc mã/đặc tả 2/11/2026, 28bae192780e; |
 | 6 | [OpenSCAD](../../27-3d-cad-bim-engineering/README.md#openscad) | CAD/BIM, kỹ thuật công trình | GPL-2.0-or-later + ngoại lệ liên kết CGAL | đọc mã 2026-11-02 | — | Đọc mã/đặc tả 2/11/2026, 8e8df3ddae29; |
 | 6 | [pythonocc-core](../../27-3d-cad-bim-engineering/README.md#nt-pythonocc-core) | CAD/BIM, kỹ thuật công trình | LGPL-3.0 | đọc mã 2026-11-23 | — | Binding Python (SWIG) cho OpenCascade 8.0.1: gần hết lớp OCCT, nhập xuất STEP, IGES, STL, glTF, tiện ích topology và tính thể tích. |
+| 6 | [wrong-nebula/sculta](../../22-motion-design-animation/README.md#astra-sculta) | CAD/BIM, kỹ thuật công trình | GPL-3.0-or-later | đọc mã 2026-12-22 | — | Engine mô hình 3D đa diện Rust thuần cho agent (CLI, WASM, MCP 4 công cụ; |
 | 6 | [gpq](../../27-3d-cad-bim-engineering/README.md#nt-planetlabs-gpq) | dữ liệu không gian địa lý | Apache-2.0 | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | CLI Go (kèm bản WebAssembly) để validate và chuyển đổi GeoParquet với GeoJSON; |
 | 6 | [stac-geoparquet](../../27-3d-cad-bim-engineering/README.md#nt-stac-geoparquet) | dữ liệu không gian địa lý | MIT | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Thư viện Python chuyển STAC Item giữa JSON, Arrow, GeoParquet, pgstac và Delta Lake (hai loại sau là extras). |
 | 6 | [Atlas CMMS (Grashjs)](../../38-industrial-quality-manufacturing/README.md#n2-atlas-cmms) | sản xuất | AGPL-3.0 (song song giấy phép thương mại) | đọc mã 2026-11-23 | — | CMMS độc lập Spring Boot với lịch PM Quartz và cơ chế giới hạn theo giấy phép (entitlement qua Keygen); |

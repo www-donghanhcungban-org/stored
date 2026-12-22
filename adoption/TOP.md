@@ -1,6 +1,6 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: 408 hồ sơ từ 8 điểm
+# Kho áp dụng: 409 hồ sơ từ 8 điểm
 
 Sắp xếp theo điểm giảm dần. Xem [RUBRIC](RUBRIC.md) để hiểu điểm và giới hạn của nó.
 
@@ -29,6 +29,7 @@ Sắp xếp theo điểm giảm dần. Xem [RUBRIC](RUBRIC.md) để hiểu đi�
 | 9 | [CodeBurn](../03-agentic-patterns-loops/README.md#n2-codeburn) | giảm token, nén ngữ cảnh | MIT | đọc mã 2026-11-23 | — | CLI/desktop cục bộ đọc file phiên của hàng chục agent để tách chi phí theo dự án, mô hình, tác vụ; |
 | 9 | [100× Engineer Skill](../20-claude-plugins-ecosystem/README.md#ub-100x-engineer-skill) | bộ skill/hook/lệnh cho harness (Claude Code, Codex…) | MIT (dựng từ pstack trong cursor/plugins, MIT) | đọc mã 2026-11-29 | — | Skill và CLI Node cho Claude Code, Cursor, Codex, Pi: viết lại yêu cầu thành prompt đầy đủ, chia khối nhỏ, kiểm từng khối bằng model checking trạng t… |
 | 9 | [Agent Video Editing Skills](../20-claude-plugins-ecosystem/README.md#n2-agents-video-editing-skills) | bộ skill/hook/lệnh cho harness (Claude Code, Codex…) | MIT | đọc mã 2026-11-23 | — | Bộ 14 skill `SKILL.md` (router, planning, FFmpeg, export nền tảng, Remotion, moviepy, caption, TTS, trộn âm, quay demo, vertical shorts, motion, thum… |
+| 9 | [arjun988/blender-skills](../22-motion-design-animation/README.md#astra-blender-skills) | bộ skill/hook/lệnh cho harness (Claude Code, Codex…) | MIT | đọc mã 2026-12-22 | — | 95 skill Blender cho Cursor/Claude Code/Kiro/Codex qua Blender MCP (trùng hai thư mục .claude/.cursor); |
 | 9 | [Carbone agent plugin](../20-claude-plugins-ecosystem/README.md#nt-carbone-agent-plugin) | bộ skill/hook/lệnh cho harness (Claude Code, Codex…) | Apache-2.0 | đọc mã 2026-11-23 | — | Plugin chính thức của Carbone gồm một skill dạy cú pháp mẫu (tag, vòng lặp, điều kiện, formatter, `:set`) cho DOCX, XLSX, PPTX, HTML, Markdown, PDF f… |
 | 9 | [Claude Code Game Studios](../20-claude-plugins-ecosystem/README.md#3x-kiểm-ảnh-donchitosclaude-code-game-studios-49-agent--74-skill--15-hook-làm-xưởng-game-trong-một-phiên-claude-code-ảnh-người-dùng-gửi-clone-2112026) | bộ skill/hook/lệnh cho harness (Claude Code, Codex…) | MIT | đọc mã 2026-11-02 | — | Template Claude Code cho xưởng game: 49 agent (cả 49 khai tools/model), 74 skill (About ghi 72 cũ) đều khai allowed-tools hẹp, 15 hook bash ở 8 sự ki… |
 | 9 | [Claude SEO](../20-claude-plugins-ecosystem/README.md#3z-hồ-sơ-agricidanielclaude-seo-claude-seo-plugin-audit-seo-và-geo-cho-claude-code-26-skill--19-agent--1077-test-ảnh-readme-người-dùng-gửi-đọc-mã-5112026) | bộ skill/hook/lệnh cho harness (Claude Code, Codex…) | MIT | đọc mã 2026-11-05 | — | Plugin SEO/GEO cho Claude Code (marketplace): 26 skill + 19 agent + ~30 script Python (GSC, GA4, CrUX, Bing, Common Crawl, drift baseline); |

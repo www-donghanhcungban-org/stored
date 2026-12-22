@@ -2,11 +2,11 @@
 
 # Catalog theo nhóm, danh mục và danh mục con
 
-Sinh từ `data/projects.json` (2809 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
+Sinh từ `data/projects.json` (2816 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
 
 Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính năng đã chắt lọc kèm cách áp dụng) và [GUIDES.md](../GUIDES.md).
 
-## AI agent, skill & điều phối (530)
+## AI agent, skill & điều phối (533)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
@@ -20,7 +20,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [reasoning-skill](ai-agents/reasoning-skill.md) | 2 | — |
 | [context-optimization](ai-agents/context-optimization.md) | 7 | — |
 | [agent-memory](ai-agents/agent-memory.md) | 20 | — |
-| [harness-pack](ai-agents/harness-pack.md) | 74 | Quy trình coding/TDD/review (17), Điều phối nhiều agent (9), Văn phòng & tài liệu (2), Marketing, bán hàng & kinh doanh (18), Media & sáng tạo (5), Chuyên ngành (20), Tạo/quản lý skill (3) |
+| [harness-pack](ai-agents/harness-pack.md) | 77 | Quy trình coding/TDD/review (17), Điều phối nhiều agent (9), Văn phòng & tài liệu (2), Marketing, bán hàng & kinh doanh (18), Media & sáng tạo (6), Chuyên ngành (21), Tạo/quản lý skill (4) |
 | [plugin-marketplace](ai-agents/plugin-marketplace.md) | 17 | — |
 | [protocol](ai-agents/protocol.md) | 56 | — |
 | [llm-gateway](ai-agents/llm-gateway.md) | 20 | — |
@@ -68,7 +68,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [image-gen](models-data/image-gen.md) | 12 | — |
 | [speech](models-data/speech.md) | 55 | — |
 
-## Thiết kế, giao diện & media (414)
+## Thiết kế, giao diện & media (417)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
@@ -77,8 +77,8 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [design-skill](design-media/design-skill.md) | 57 | — |
 | [layout-template](design-media/layout-template.md) | 20 | — |
 | [ai-ui-generator](design-media/ai-ui-generator.md) | 8 | — |
-| [animation-library](design-media/animation-library.md) | 35 | — |
-| [motion-design](design-media/motion-design.md) | 34 | — |
+| [animation-library](design-media/animation-library.md) | 36 | — |
+| [motion-design](design-media/motion-design.md) | 36 | — |
 | [video-engine](design-media/video-engine.md) | 40 | — |
 | [agentic-video](design-media/agentic-video.md) | 55 | — |
 
@@ -107,11 +107,11 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [vietnam](knowledge/vietnam.md) | 27 | — |
 | [own-repo](knowledge/own-repo.md) | 15 | — |
 
-## Kỹ thuật công trình & không gian (73)
+## Kỹ thuật công trình & không gian (74)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
-| [cad-bim](engineering/cad-bim.md) | 23 | — |
+| [cad-bim](engineering/cad-bim.md) | 24 | — |
 | [geospatial](engineering/geospatial.md) | 22 | — |
 | [simulation](engineering/simulation.md) | 9 | — |
 | [quality-mgmt](engineering/quality-mgmt.md) | 8 | Hệ thống quản lý chất lượng ISO (đánh giá, CAPA, rủi ro) (2), SPC, MSA và kiểm soát quá trình (5), Hàn, NDT và hồ sơ chứng nhận (1), Hiệu chuẩn và truy xuất nguồn gốc (0) |

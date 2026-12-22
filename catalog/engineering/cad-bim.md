@@ -2,11 +2,12 @@
 
 # cad-bim — Kỹ thuật công trình & không gian
 
-[← Mục lục catalog](../README.md) · 23 hồ sơ.
+[← Mục lục catalog](../README.md) · 24 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
 | [FreeCAD](../../27-3d-cad-bim-engineering/README.md#freecad) | `FreeCAD/FreeCAD` | LGPL-2.1-or-later; thành phần riêng kiểm thêm | 35.047 | đọc mã 2026-11-02 | 27 | Đọc mã/đặc tả 2/11/2026, 66644dee63d3; |
+| [wrong-nebula/sculta](../../22-motion-design-animation/README.md#astra-sculta) | `wrong-nebula/sculta` | GPL-3.0-or-later | 34.857 | đọc mã 2026-12-22 | 22 | Engine mô hình 3D đa diện Rust thuần cho agent (CLI, WASM, MCP 4 công cụ; |
 | [Babylon.js](../../27-3d-cad-bim-engineering/README.md#anhkysuai-2026-11-23-babylonjs-babylon.js) | `BabylonJS/Babylon.js` | Apache-2.0 | 26.430 | đọc tài liệu 2026-11-23 | 27 | Engine JavaScript cho dựng hình và ứng dụng 3D trên web, có playground và gói mô-đun. |
 | [editor](../../08-awesome-lists-learning/README.md#6c527-đồ-họa-3d--sơ-đồ) | `pascalorg/editor` | MIT | 25.591 | đọc tài liệu 2026-11-18 | 08 | Trình biên tập mô hình công trình 3D mã nguồn mở cho kiến trúc, xây dựng (AECO) chạy trên trình duyệt, có CLI cục bộ và máy chủ MCP cho AI agent. |
 | [solidcraft](../../08-awesome-lists-learning/README.md#6c527-đồ-họa-3d--sơ-đồ) | `tangency-labs/solidcraft` | MIT hoặc Apache-2.0 | 16.970 | đọc tài liệu 2026-11-18 | 08 | Ứng dụng CAD 3D tham số mã nguồn mở viết bằng Rust thuần: phác thảo, ràng buộc, dựng khối theo dòng thời gian tính năng; |
