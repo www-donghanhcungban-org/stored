@@ -31,7 +31,7 @@ toolchain, `020` major tự làm khi L3), `<FW>/12-security/supply-chain.md`. Ph
 ## 3. Quyết và merge
 
 1. `xt.py loop decide` ghi D-NNN cho mỗi major: rủi ro · cách kiểm · **đường lùi** (revert PR; với runtime: giữ bản cũ trong CI một vòng).
-2. Merge theo làn (`xt.py pr next`). Tự chủ (`BASE-DEP-020`): khi `merge_autonomy: L3` + `merge_hard_exceptions: auto`, autopilot làm
+2. Merge theo làn (`xt.py pr next`). Tự chủ (`BASE-DEP-020`): khi `merge_autonomy` ≥ L3 (L4 không đổi quyền merge, ADR-0136) + `merge_hard_exceptions: auto`, autopilot làm
    trọn PR major có reviewer năng lực cao hơn duyệt ở head; runtime, engine CSDL, thư viện auth/mật mã vẫn theo `BASE-DEP-012`.
 3. Bản cần mà chỉ có pre-release: không dùng, trừ khi ADR nêu lý do và ngày bỏ (`BASE-DEP-019`).
 

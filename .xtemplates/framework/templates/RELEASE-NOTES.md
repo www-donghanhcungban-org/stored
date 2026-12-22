@@ -29,7 +29,7 @@ updated: 2026-10-13
 - <Triệu chứng người dùng từng thấy> — đã sửa. (mã tham chiếu nội bộ: #<n>)
 
 ## Bảo mật (Security)
-- <Mô tả mức ảnh hưởng và việc người dùng nên làm, không nêu chi tiết khai thác>.
+- <Mô tả mức ảnh hưởng và việc người dùng nên làm, không nêu chi tiết khai thác>. 
 
 ## Ngừng hỗ trợ / sẽ gỡ (Deprecated / Removed)
 - <Tính năng> — ngừng từ <ngày>; thay thế: <...>.

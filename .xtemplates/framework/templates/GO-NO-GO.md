@@ -1,13 +1,13 @@
 ---
 title: Mẫu GO-NO-GO
 kind: template
-updated: 2026-11-21
+updated: 2026-12-19
 ---
 
 # Mẫu GO-NO-GO.md — báo cáo phát hành
 
 > **Ai viết:** AI/người kiểm chạy ở chế độ **report-only** (không deploy, không sửa); **người có thẩm quyền** ký quyết định cuối, hoặc agent ký theo §5 khi dự án đã bật. **Giai đoạn:** G7 Verify & Release, trước mỗi phát hành production; cũng dùng cho nghiệm thu bàn giao.
-> **Cổng dùng:** G7 (`xt.py blueprint-status --strict` = 0 MUST mở, 0 BLOCKER FAIL), `PM-HANDOVER-006`. `release-check` (hàng `go_no_go`) nhận file khi dòng tiêu đề `#` hoặc đuôi tên file (`-v<VERSION>.md`) ghi đúng phiên bản — không đọc phiên bản ở chỗ khác trong file.
+> **Cổng dùng:** G7 (`xt.py blueprint-status --strict` = 0 MUST mở, 0 BLOCKER FAIL), `PM-HANDOVER-006`. `release-check` (hàng `go_no_go`) nhận file khi dòng tiêu đề `# ` hoặc đuôi tên file (`-v<VERSION>.md`) ghi đúng phiên bản — không đọc phiên bản ở chỗ khác trong file.
 > **Luật "Evidence or FAIL":** mỗi mục ghi PASS / FAIL / N/A kèm bằng chứng cụ thể (file:dòng, giá trị cấu hình, output lệnh, link CI); "trông ổn", "framework lo rồi" = FAIL; N/A phải có lý do một dòng. Quét artefact thật (kể cả lịch sử git), không chỉ working tree. Mỗi bằng chứng gắn **nhãn** (`QA-STRAT-012`): `real-path` (chạy thật trên đường thật) · `faithful-fixture` (fixture/adapter giả trung thực, replay) · `asserted-not-measured` (chưa đo — không được tính PASS cho BLOCKER).
 > **Mức:** `BLOCKER` — FAIL thì NO-GO; `SHOULD` — được GO nếu có ticket + chủ + hạn; `NICE` — ghi nhận. Thứ tự output cố định: đếm → bảng FAIL → kết luận → chữ ký.
 > **Chép mẫu:** lấy phần BÊN TRONG khối ```` ```markdown ```` dưới đây — chép cả rào bao ngoài thì mọi dòng ký nằm trong khối code, `release-check` không tính (AUD-HAR-323).
@@ -66,6 +66,12 @@ Những gì cổng xanh **không** chứng minh — để người ký biết m�
 
 ## 2c. Chế độ delta (bản chỉ tối ưu — ADR-0048)
 Bản phát hành **chỉ tối ưu**: chỉ task của `/optimize`, diff không chạm manifest/lockfile/migration/schema/hạ tầng (`git diff --stat`), không đổi hành vi, `docs/autopilot/PERF-LOG.md` có dòng giữ, bộ test tương đương xanh. Giữ dòng 1, 2, 4, 5, 12, 20, §2b (lab đo — field chưa) và mục 1; thay phần còn lại bằng bảng trước/sau từ `PERF-LOG.md` (chỉ số · nguồn `perf`/`FIELD-<ngày>` · trước · sau · `perf compare`); dòng khác ghi "không đổi so với GO/NO-GO <ngày>". `release-check` vẫn chạy đủ; người vẫn ký mục 5. Chạm mục nào ở trên, thêm cache/lưu tạm dữ liệu cá nhân (dòng 11), hoặc đổi hành vi → bảng đầy đủ.
+
+## 2d. Số đo đợt rà (bản có rà độc lập hoặc audit delta; chưa đo thì ghi `chưa đo (lý do)`, không ước)
+Mỗi đợt rà một dòng, số lấy từ báo cáo rà và sổ audit. Mục đích: biết đợt rà bắt được gì và tốn bao nhiêu, để chỉnh tần suất theo dữ liệu thay cho cảm tính; "bản sửa đã rà lại?" = bản sửa của phát hiện 🔴/🟠 có lượt rà độc lập riêng chưa.
+| Đợt rà | Phạm vi (commit) | Phát hiện thô | Xác nhận 🔴 / 🟠 / 🟢 | Bác | Bản sửa đã rà lại? | Phát hiện thêm khi rà lại bản sửa | Chi phí (USD, nhãn nguồn) | Lỗi lọt đã biết (`introduced_by`) |
+|---|---|---|---|---|---|---|---|---|
+| <vd: delta v<VERSION>> | `<SHA>…<SHA>` | | | | có / chưa | | | |
 
 ## 3. Bảng FAIL
 | # | Mức | Mục | Bằng chứng | Cách sửa đề xuất | Ticket / chủ / hạn (chỉ SHOULD) |
