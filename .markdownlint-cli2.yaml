@@ -12,3 +12,4 @@ config:
   MD060: false   # bảng không cần canh cột
 ignores:
   - node_modules
+  - .xtemplates   # công cụ quy trình chép nguyên từ X-Templates, install.py ghi đè mỗi lần nâng; .claude/ vẫn được kiểm

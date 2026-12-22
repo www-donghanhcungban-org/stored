@@ -10,6 +10,7 @@ argument-hint: "<URL localhost | trang/luồng cần kiểm>"
 (luồng chính ở desktop + mobile), `UX-RESP-001` (không cuộn ngang ở 320 px); cổng UI có sẵn ở `<FW>/templates/ui-gates/`.
 
 ## Phạm vi
+
 Đọc diff, brief và acceptance; ghi luồng, trạng thái, component và trang bị ảnh hưởng. Sửa token/component dùng chung thì mở rộng tới
 các trang đại diện sử dụng chúng. Chọn phép kiểm theo phạm vi này, **giữ đủ** yêu cầu blueprint, acceptance và suite bắt buộc hiện có
 (`FE-TEST-002`, `UX-VISUAL-008`); không hạ số trang, theme hay ngưỡng mà các mục đó yêu cầu.
