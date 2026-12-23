@@ -2345,3 +2345,9 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Người dùng yêu cầu "lấy luôn" hai dự án nêu trong phần so sánh của hồ sơ nasa8x/voice-studio. Clone `--depth 1 --filter=blob:none` rồi lấy lịch sử: VoiceStudio tại `9a4bdeb85c02bdc60c7f1378c03da728a2177d3e`, Voicebox tại `3448b18eb769349bf64a1e54737aa368a1446678`; đã đọc README, LICENSE-NOTICE, CHANGELOG, CLAUDE.md, config analytics, local_stats, scam-guard (VoiceStudio); README, RESPONSIBLE_USE, SECURITY, LICENSE, .mcp.json, package.json (Voicebox).
 - Số liệu 21/12/2026: GitHub search API: VoiceStudio 132.085★, 14.857 fork, 71 mục mở, AGPL-3.0; Voicebox 63.358★, 8.061 fork, 528 mục mở, MIT.
 - Không cài, không chạy mã, không chạy test; mức kiểm là code-read một phần (docs và vài tệp mã).
+
+## Bổ sung 2026-12-21 (minh-kendo25/Fragma-UI → mục 06)
+
+- Ảnh chụp hai dòng liên kết người dùng gửi (21/12/2026): fragmaui.io.vn và github.com/minh-kendo25/Fragma-UI. Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=2000` tại `07b1b1ae094394826d9c0aa54882345620ed4fc1`; đã đọc README, LICENSE, package.json, THIRD_PARTY.md, SECURITY.md, CHANGELOG, verify.yml, api/repository.js, cli.mjs, check-catalog.mjs, registry, taxonomy, một thành phần.
+- Số liệu 21/12/2026: GitHub search API (32★, 10 fork, 0 issue, MIT, tạo 20/12/2026, push 21/12/2026). Trang https://fragmaui.io.vn/ và /guide/ đọc bằng trình đọc web (chỉ chữ hiển thị; chưa đọc /privacy/, /terms/, /license/).
+- Không cài, không chạy mã, không chạy Playwright; mức kiểm là code-read một phần.

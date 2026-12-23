@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2814,
+    "count": 2815,
     "schema_version": 2
   },
   "projects": [
@@ -63912,6 +63912,41 @@
         "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/services/engine/app/mcp/server.py",
         "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/services/engine/app/hf/inspector.py",
         "https://github.com/nasa8x/voice-studio/blob/cf44ae02702021203dad138d390934871c1ddcbb/apps/desktop/src/app/locales/en.ts"
+      ]
+    },
+    {
+      "name": "minh-kendo25/Fragma-UI",
+      "repo": "minh-kendo25/Fragma-UI",
+      "category": "ui-library",
+      "subcategory": "animated-components",
+      "license": "MIT (ảnh mẫu theo Unsplash License)",
+      "stars": 32,
+      "open_source": true,
+      "notes": "Bộ 195 ví dụ giao diện React 19/TypeScript (header, content, footer, menu, access, background; 9 chủ đề) song ngữ Anh-Việt, xem thử nhiều cỡ màn hình, Playground, chép mã/CLI/prompt AI; sổ registry.json là nguồn sự thật và check-catalog.mjs khẳng định khớp README, CHANGELOG và tệp src/pieces. MIT (ảnh mẫu Unsplash License). Rủi ro: 2 ngày tuổi, một người, 32★, chép-dán không phải thư viện cài; @vercel/analytics trên trang hosted; chưa chạy verify/Playwright, mới đọc 1 trong 195 thành phần. ★ 21/12/2026: 32, 10 fork; mục 06 ch-fragma-ui. code-read một phần. Kiểm 2026-12-21; commit 07b1b1ae094394826d9c0aa54882345620ed4fc1.",
+      "section": "06",
+      "id": "fragma-ui",
+      "profile_path": "06-ui-ux-design/README.md",
+      "profile_anchor": "06-ui-ux-design/README.md#ch-fragma-ui",
+      "last_verified_at": "2026-12-21",
+      "verified_ref": "07b1b1ae094394826d9c0aa54882345620ed4fc1",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/README.md",
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/LICENSE",
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/package.json",
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/THIRD_PARTY.md",
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/SECURITY.md",
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/CHANGELOG.md",
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/.github/workflows/verify.yml",
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/api/repository.js",
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/cli.mjs",
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/scripts/check-catalog.mjs",
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/src/registry.json",
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/src/taxonomy.json",
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/src/pieces/LiquidDock.tsx",
+        "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/src/main.tsx",
+        "https://fragmaui.io.vn/",
+        "https://fragmaui.io.vn/guide/"
       ]
     }
   ]
