@@ -2,12 +2,12 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2809,
+    "source_count": 2810,
     "source_snapshot_date": "2026-12-18",
-    "kept": 1041,
+    "kept": 1042,
     "score_distribution": {
       "9": 215,
-      "8": 193,
+      "8": 194,
       "7": 144,
       "6": 489,
       "5": 796,
@@ -6994,6 +6994,31 @@
       "profile": "22-motion-design-animation/README.md#9k-đọc-lại-lemomo-ailemo-opuscar-66-phong-cách-phim-làm-bằng-code-cài-bằng-plugin-claude-code-ảnh-slide-người-dùng-gửi-đọc-mã-8112026",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/22-motion-design-animation/README.md#9k-đọc-lại-lemomo-ailemo-opuscar-66-phong-cách-phim-làm-bằng-code-cài-bằng-plugin-claude-code-ảnh-slide-người-dùng-gửi-đọc-mã-8112026",
       "summary": "66 phong cách phim dựng bằng canvas/WebGL cho Claude Code;"
+    },
+    {
+      "id": "knowns-dev-knowns-ui",
+      "name": "knowns-dev/knowns-ui",
+      "repo": "knowns-dev/knowns-ui",
+      "url": null,
+      "group": "design-media",
+      "category": "ui-library",
+      "use_for": "thư viện thành phần giao diện",
+      "score": 8,
+      "breakdown": {
+        "applicability": 2,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT (logo là nhãn hiệu, không thuộc MIT; bản Pro trả phí)",
+      "verification_level": "code-read",
+      "verified_ref": "365d27e121b21fd0077788fcb11b3f5508ac174e",
+      "last_verified_at": "2026-12-23",
+      "profile": "06-ui-ux-design/README.md#ub-knowns-ui",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/06-ui-ux-design/README.md#ub-knowns-ui",
+      "summary": "Component/block React 19 + Tailwind v4 cho giao diện agent, chat, dashboard;"
     },
     {
       "id": "dojo-video-engine",
