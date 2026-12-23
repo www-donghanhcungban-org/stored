@@ -2365,3 +2365,8 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Số liệu 23/12/2026: GitHub search API (40.453★, 6.773 fork, 2.442 mục mở, 478 issue và 2.428 PR mọi trạng thái, MIT, tạo 15/12/2026, push 23/12/2026).
 - WebSearch 23/12/2026: cybernews.com, mezha.ua, alphasignal.ai, besthub.dev và các trang tổng hợp (chỉ thấy tóm tắt, chưa mở); số sao trên các trang lệch nhau theo thời điểm.
 - Không cài, không chạy, không chạy test; mức kiểm là code-read một phần.
+
+## Bổ sung 2026-12-23 (KingNish/Chotu-TTS-v0.3 → mục 14)
+
+- Ảnh người dùng gửi (link Hugging Face). HF API, model card và `config.json` tại `cb381cebf3b28d32156789dd3f43fe87f6c2c764`; clone `--depth 50` mã tại `44be71cb40c54d71a6cb71a5ca68ff11bf03f092`; PyPI `chotu-tts` và `uccharan`; GitHub search API (40★, 1 issue).
+- Không tải trọng số, không cài, không chạy, không nghe mẫu; số chất lượng và tốc độ là số tác giả công bố.

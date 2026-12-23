@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2823,
+    "count": 2824,
     "schema_version": 2
   },
   "projects": [
@@ -64122,6 +64122,34 @@
         "https://github.com/walidboulanouar/freefall/blob/5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d/.github/workflows/release.yml",
         "https://github.com/walidboulanouar/freefall/blob/5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d/src/freefall/update.py",
         "https://github.com/walidboulanouar/freefall/blob/5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d/src/freefall/telemetry.py"
+      ]
+    },
+    {
+      "name": "KingNish24/chotu-tts",
+      "repo": "KingNish24/chotu-tts",
+      "category": "speech",
+      "license": "Apache-2.0",
+      "stars": 40,
+      "open_source": true,
+      "notes": "TTS tiếng Anh dưới 1 MB (INT8 991.390 byte), streaming trên CPU bằng ONNX, 8 giọng trộn được, chưng cất từ Kokoro-82M; mã và trọng số Apache-2.0. Rủi ro: chỉ tiếng Anh; backend PyTorch dùng torch.load weights_only=False, không ghim revision; đổi G2P sang uccharan sau khi công bố số; số trong card và config lệch nhau; phát hành PyPI tự động không test. ★ 23/12/2026: GitHub 40; HF 348 like, 2.167 lượt tải; mục 14 ub-chotu-tts. code-read một phần, không tải trọng số, chưa chạy. Kiểm 2026-12-23; commit 44be71cb40c54d71a6cb71a5ca68ff11bf03f092.",
+      "section": "14",
+      "id": "kingnish24-chotu-tts",
+      "profile_path": "14-voice-multimodal/README.md",
+      "profile_anchor": "14-voice-multimodal/README.md#ub-chotu-tts",
+      "last_verified_at": "2026-12-23",
+      "verified_ref": "44be71cb40c54d71a6cb71a5ca68ff11bf03f092",
+      "verification_level": "code-read",
+      "sources": [
+        "https://huggingface.co/KingNish/Chotu-TTS-v0.3/blob/cb381cebf3b28d32156789dd3f43fe87f6c2c764/README.md",
+        "https://huggingface.co/KingNish/Chotu-TTS-v0.3/blob/cb381cebf3b28d32156789dd3f43fe87f6c2c764/config.json",
+        "https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/pyproject.toml",
+        "https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/src/chotu_tts/inference/onnx.py",
+        "https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/src/chotu_tts/inference/torch.py",
+        "https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/src/chotu_tts/cli/hub.py",
+        "https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/src/chotu_tts/cli/textnorm.py",
+        "https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/src/chotu_tts/cli/_cli.py",
+        "https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/.github/workflows/auto-release.yml",
+        "https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/.github/workflows/publish.yml"
       ]
     }
   ]
