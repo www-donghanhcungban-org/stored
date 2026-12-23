@@ -2,7 +2,7 @@
 
 # browser-agent — AI agent, skill & điều phối
 
-[← Mục lục catalog](../README.md) · 43 hồ sơ.
+[← Mục lục catalog](../README.md) · 44 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -15,6 +15,7 @@
 | [agent-browser](../../11-browser-computer-use-sandbox/README.md#ch-agent-browser) | `vercel-labs/agent-browser` | Apache-2.0 | 53.562 | đọc tài liệu 2026-11-23 | 11 | CLI Rust; |
 | [EasySpider](../../08-awesome-lists-learning/README.md#6c520-thu-thập-dữ-liệu--trình-duyệt-tự-động) | `NaiboWang/EasySpider` | GNU AGPL-3.0 | 44.797 | đọc tài liệu 2026-11-18 | 08 | Phần mềm cào dữ liệu và tự động hoá trình duyệt trực quan không cần viết code: chọn phần tử trên trang để thiết kế rồi chạy tác vụ thu thập. |
 | [Lightpanda](../../11-browser-computer-use-sandbox/README.md#anhkysuai-2026-11-23-lightpanda) | `lightpanda-io/browser` | AGPL-3.0-only | 42.394 | đọc mã 2026-11-23 | 11 | Trình duyệt headless viết bằng Zig cho tự động hóa và thu thập web. |
+| [walidboulanouar/freefall](../../11-browser-computer-use-sandbox/README.md#ub-freefall) | `walidboulanouar/freefall` | MIT | 40.453 | đọc mã 2026-12-23 | 11 | Agent giọng nói + màn hình cho macOS (Windows/Linux preview): nghe lệnh rồi nhấp/gõ; |
 | [Playwright MCP](../../11-browser-computer-use-sandbox/README.md#ch-playwright-mcp) | `microsoft/playwright-mcp` | Apache-2.0 | 40.056 | đọc tài liệu 2026-11-23 | 11 | accessibility tree; |
 | [SearXNG](../../11-browser-computer-use-sandbox/README.md#anhkysuai-searxng-searxng) | `searxng/searxng` | AGPL-3.0-or-later | 39.800 | đọc tài liệu 2026-11-23 | 11 | Metasearch tự host, gom kết quả từ nhiều công cụ tìm kiếm. |
 | [UI-TARS-desktop](../../11-browser-computer-use-sandbox/README.md#ch-ui-tars-desktop) | `bytedance/UI-TARS-desktop` | Apache-2.0 | 39.591 | đọc tài liệu 2026-11-23 | 11 | Agent GUI desktop trên VLM UI-TARS + Agent TARS CLI; |

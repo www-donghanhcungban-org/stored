@@ -2,11 +2,11 @@
 
 # Catalog theo nhóm, danh mục và danh mục con
 
-Sinh từ `data/projects.json` (2809 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
+Sinh từ `data/projects.json` (2810 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
 
 Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính năng đã chắt lọc kèm cách áp dụng) và [GUIDES.md](../GUIDES.md).
 
-## AI agent, skill & điều phối (530)
+## AI agent, skill & điều phối (531)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
@@ -25,7 +25,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [protocol](ai-agents/protocol.md) | 56 | — |
 | [llm-gateway](ai-agents/llm-gateway.md) | 20 | — |
 | [prompt](ai-agents/prompt.md) | 31 | — |
-| [browser-agent](ai-agents/browser-agent.md) | 43 | — |
+| [browser-agent](ai-agents/browser-agent.md) | 44 | — |
 | [sandbox](ai-agents/sandbox.md) | 29 | — |
 | [remote-access](ai-agents/remote-access.md) | 8 | — |
 | [agentic-ui](ai-agents/agentic-ui.md) | 25 | — |

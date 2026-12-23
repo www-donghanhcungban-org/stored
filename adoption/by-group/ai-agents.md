@@ -1,10 +1,10 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: AI agent, skill & điều phối (360 hồ sơ, từ 6 điểm)
+# Kho áp dụng: AI agent, skill & điều phối (361 hồ sơ, từ 6 điểm)
 
 Sắp xếp theo điểm giảm dần. Điểm là chỉ số ưu tiên theo [RUBRIC](../RUBRIC.md), không phải phán quyết chất lượng; đọc hồ sơ gốc và làm [danh sách kiểm trước khi áp dụng](../README.md#kiểm-trước-khi-áp-dụng) trước khi dùng.
 
-Danh mục: `harness-pack` (60), `agent-framework` (43), `protocol` (43), `browser-agent` (34), `prompt` (26), `sandbox` (26), `coding-agent` (23), `agent-memory` (17), `codebase-knowledge` (14), `llm-gateway` (13), `pattern-loop` (12), `plugin-marketplace` (11), `spec-driven` (9), `code-review` (8), `context-optimization` (5), `agent-workspace` (4), `agentic-ui` (4), `personal-agent` (4), `remote-access` (2), `reasoning-skill` (2)
+Danh mục: `harness-pack` (60), `agent-framework` (43), `protocol` (43), `browser-agent` (35), `prompt` (26), `sandbox` (26), `coding-agent` (23), `agent-memory` (17), `codebase-knowledge` (14), `llm-gateway` (13), `pattern-loop` (12), `plugin-marketplace` (11), `spec-driven` (9), `code-review` (8), `context-optimization` (5), `agent-workspace` (4), `agentic-ui` (4), `personal-agent` (4), `remote-access` (2), `reasoning-skill` (2)
 
 | Điểm | Dự án | Dùng cho | License | Bằng chứng | Cờ | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -19,6 +19,7 @@ Danh mục: `harness-pack` (60), `agent-framework` (43), `protocol` (43), `brows
 | 9 | [Nanobrowser](../../11-browser-computer-use-sandbox/README.md#anhkysuai-2026-11-23-nanobrowser) | agent điều khiển trình duyệt/máy | Apache-2.0 | đọc mã 2026-11-23 | — | Tiện ích browser cho agent đọc trang, thao tác và quản lý tác vụ qua side panel. |
 | 9 | [Open Computer Use (E2B)](../../11-browser-computer-use-sandbox/README.md#nt-e2b-open-computer-use) | agent điều khiển trình duyệt/máy | Apache-2.0 | đọc mã 2026-11-23 | — | Demo Python (khoảng 900 dòng) cho computer-use trên desktop Ubuntu của E2B: vòng lặp chụp màn hình, mô hình vision mô tả, mô hình hành động gọi tool… |
 | 9 | [Surf (E2B)](../../11-browser-computer-use-sandbox/README.md#nt-e2b-surf) | agent điều khiển trình duyệt/máy | Apache-2.0 | đọc mã 2026-11-23 | — | Ứng dụng Next.js demo: chat điều khiển desktop ảo E2B bằng OpenAI computer use (model đặt trong lib/config.ts là `gpt-5.4`), stream hành động qua SSE… |
+| 9 | [walidboulanouar/freefall](../../11-browser-computer-use-sandbox/README.md#ub-freefall) | agent điều khiển trình duyệt/máy | MIT | đọc mã 2026-12-23 | — | Agent giọng nói + màn hình cho macOS (Windows/Linux preview): nghe lệnh rồi nhấp/gõ; |
 | 9 | [Code Review Bench (Martian)](../../07-eval-observability/README.md#n2-code-review-benchmark) | review mã tự động | MIT | đọc mã 2026-11-23 | — | Bộ đo công cụ AI code review gồm nhánh offline (50 PR từ Sentry, Grafana, Cal.com, Discourse, Keycloak, 173 golden comment có mức nghiêm trọng và nhã… |
 | 9 | [Kestrel Review](../../13-dev-stack-devops/README.md#n2-kestrel-review) | review mã tự động | Apache-2.0 | đọc mã 2026-11-23 | — | Công cụ review code theo hướng 'luật là câu hỏi': pipeline tất định đọc diff, khớp trigger, biến mỗi luật thành câu hỏi gửi model Jev của TypeSafe AI… |
 | 9 | [rbench (decadance-dance)](../../07-eval-observability/README.md#n2-rbench-decadance) | review mã tự động | Apache-2.0 | đọc mã 2026-11-23 | — | Benchmark có thể tiếp tục chạy cho engine review code (Claude Code review, Codex review, ponytail, review-council, rreview, plain): mỗi trial là một… |
