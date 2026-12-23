@@ -8,7 +8,7 @@
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
-| [security-audit-skill (Cloudflare)](../../12-ai-security-guardrails/README.md#security-audit-skill-2026-12-14) | `cloudflare/security-audit-skill` | MIT | 87.498 | đọc mã 2026-12-14 | 12 | Skill audit bảo mật cho coding agent, MIT; |
+| [security-audit-skill (Cloudflare)](../../12-ai-security-guardrails/README.md#security-audit-skill-2026-12-20) | `cloudflare/security-audit-skill` | MIT | 89.023 | đọc mã 2026-12-20 | 12 | Skill audit bảo mật cho coding agent, MIT; |
 | [magika](../../12-ai-security-guardrails/README.md#chuyen-magika) | `google/magika` | Apache-2.0 | 18.831 | đọc tài liệu 2026-11-18 | 12 | Công cụ nhận diện loại tệp bằng mô hình học sâu nhỏ gọn, có CLI viết bằng Rust và thư viện Python, JavaScript, Rust, Go. |
 | [Semgrep](../../12-ai-security-guardrails/README.md#ch-semgrep) | `semgrep/semgrep` | LGPL-2.1 | 17.385 | đọc tài liệu 2026-11-23 | 12 | SAST; |
 | [ZAP (Zed Attack Proxy)](../../12-ai-security-guardrails/README.md#nt-zaproxy) | `zaproxy/zaproxy` | Apache-2.0 | 16.252 | đọc mã 2026-11-23 | 12 | Máy quét ứng dụng web (DAST) kiểu proxy trung gian, viết bằng Java, chạy được ở chế độ daemon/headless và qua Docker. |

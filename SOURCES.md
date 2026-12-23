@@ -2303,3 +2303,10 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Số liệu 19/12/2026: GitHub search API (11★, 2 fork, 16 issue mở, MIT, tạo 22/11/2026, push 18/12/2026); playwright-mcp 41.231★, chrome-devtools-mcp 63.955★, BrowserOS 14.741★ (AGPL-3.0).
 - WebSearch 19/12/2026: không có bài viết độc lập về dự án; kết quả chỉ là công cụ cùng loại (BrowserOS, Hronaut, Open Browser Use, BeatBrowser; chưa mở trang gốc).
 - Không cài, không chạy mã, không chạy test hay benchmark; mức kiểm là code-read.
+
+## Bổ sung 2026-12-20 (cloudflare/security-audit-skill đọc lại → mục 12)
+
+- Ảnh chụp trang repo người dùng gửi (20/12/2026): 32 contributor, 25 issue, 89k★, 6k fork. Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=300` tại `ff8913ca900023b4b50b7d0db54fb9c321d7d29f`; diff từ `d05123a4df6aff54011e84a9bb77e085e1314eed` (76 commit, 57 tệp). Đã đọc README (diff), SECURITY.md, CONTRIBUTING.md, containers/, safe-git.cjs.
+- Số liệu 20/12/2026: GitHub search API (89.023★, 6.135 fork, 36 issue và PR mở, MIT, tạo 18/6/2026, push 17/12/2026).
+- WebSearch 20/12/2026: letsdatascience.com, korben.info, star-history.com (đọc qua kết quả tìm, chưa mở trang gốc); số sao trên các trang theo dõi lệch theo ngày.
+- Không chạy mã, không chạy test; mức kiểm là code-read một phần.
