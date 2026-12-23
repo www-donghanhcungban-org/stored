@@ -43,12 +43,12 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [scheduling](automation/scheduling.md) | 10 | — |
 | [project-management](automation/project-management.md) | 13 | — |
 
-## Đánh giá, an toàn & chất lượng (345)
+## Đánh giá, an toàn & chất lượng (346)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
 | [eval-observability](trust/eval-observability.md) | 79 | Eval LLM/agent (27), Tracing & observability LLM (14), Benchmark (20), Giám sát hệ thống (18) |
-| [security](trust/security.md) | 102 | Quét lỗ hổng ứng dụng (11), Guardrail & an toàn agent (23), Secret & chuỗi cung ứng (34), Pentest & red team (16), Danh tính & truy cập (9), Quyền riêng tư (9) |
+| [security](trust/security.md) | 103 | Quét lỗ hổng ứng dụng (11), Guardrail & an toàn agent (23), Secret & chuỗi cung ứng (34), Pentest & red team (16), Danh tính & truy cập (9), Quyền riêng tư (10) |
 | [policy-as-code](trust/policy-as-code.md) | 11 | — |
 | [quality-gate](trust/quality-gate.md) | 123 | Test unit/integration (28), E2E & trình duyệt (6), Visual regression & accessibility (19), Phân tích tĩnh & lint (23), Eval skill/agent (10), Hợp đồng API & schema (14), Hiệu năng & tải (16), Cổng phát hành & review (7) |
 | [checklist](trust/checklist.md) | 30 | — |

@@ -2317,3 +2317,10 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Số liệu 20/12/2026: GitHub search API (2★, 2 fork, 0 issue, Apache-2.0, tạo 20/12/2026 01:17 UTC, push 04:53 UTC); playwright-mcp 41.231★ (19/12/2026).
 - WebSearch 20/12/2026: không có kết quả nhắc repo hay tác giả; kết quả liên quan chỉ là công cụ cùng loại (chưa mở).
 - Không cài, không chạy mã, không chạy test; mức kiểm là code-read.
+
+## Bổ sung 2026-12-20 (seemoo-lab/openhaystack → mục 12)
+
+- Link người dùng gửi (20/12/2026). Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=2000` tại `ea05dadb9e6e71075ef08afb5c2087302fbb7210`; đã đọc README, LICENSE, CITATION.cff, README firmware và bản di động, plugin Mail, trình lấy và giải mã báo cáo, Keychain, workflow build.
+- Số liệu 20/12/2026: GitHub search API (15.134★, 769 fork, 147 issue và PR mở, AGPL-3.0, tạo 22/2/2021, push 17/8/2026); macless-haystack 2.375★ (AGPL-3.0), FindMy.py 3.411★ (MIT), biemster/FindMy 737★.
+- Bài báo: Heinrich và cộng sự, PoPETs 2021, doi:10.2478/popets-2021-0045 (trích từ README, chưa mở). WebSearch 20/12/2026: libhunt, korben.info, bài Macless-Haystack tháng 2/2026 (chưa mở trang gốc).
+- Không cài, không build, không chạy; mức kiểm là code-read.
