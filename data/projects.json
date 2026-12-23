@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2812,
+    "count": 2813,
     "schema_version": 2
   },
   "projects": [
@@ -63849,6 +63849,26 @@
         "https://github.com/seemoo-lab/openhaystack/blob/ea05dadb9e6e71075ef08afb5c2087302fbb7210/.github/workflows/build-app.yml"
       ],
       "subcategory": "privacy"
+    },
+    {
+      "name": "datnvpnp/CatCut",
+      "repo": "datnvpnp/CatCut",
+      "category": "agentic-video",
+      "license": "Freeware đóng mã nguồn, All Rights Reserved (README); GitHub không ghi license",
+      "stars": 19,
+      "open_source": false,
+      "notes": "Trình dựng video Windows freeware ĐÓNG MÃ NGUỒN (repo chỉ có 2 README và 8 ảnh): multi-track, 700+ hiệu ứng, phụ đề ngoại tuyến, 3.600+ giọng AI, nhân bản giọng cục bộ, Footage Finder; lộ trình có MCP cho agent. Hồ sơ docs-read: chưa tải bộ cài, chưa kiểm SHA-256/VirusTotal tác giả tự ghi. Rủi ro: đóng mã, bộ cài chưa ký số, tác giả ẩn danh, 'cục bộ 100%' mâu thuẫn một phần với giọng trực tuyến/Footage Finder, nguồn mô hình và giọng không rõ, nhân bản giọng, bản quyền khi cắt video mạng, tên gần CapCut. ★ 20/12/2026: 19, 5 fork, tạo 18/12/2026; mục 19 catcut-2026-12-20. Kiểm 2026-12-20; commit 12bddde98d68a169d00c138003e130e329c0c1b4.",
+      "section": "19",
+      "id": "datnvpnp-catcut",
+      "profile_path": "19-agentic-video-media/README.md",
+      "profile_anchor": "19-agentic-video-media/README.md#catcut-2026-12-20",
+      "last_verified_at": "2026-12-20",
+      "verified_ref": "12bddde98d68a169d00c138003e130e329c0c1b4",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/datnvpnp/CatCut/blob/12bddde98d68a169d00c138003e130e329c0c1b4/README.md",
+        "https://github.com/datnvpnp/CatCut/blob/12bddde98d68a169d00c138003e130e329c0c1b4/README.vi.md"
+      ]
     }
   ]
 }

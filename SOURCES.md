@@ -2324,3 +2324,11 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Số liệu 20/12/2026: GitHub search API (15.134★, 769 fork, 147 issue và PR mở, AGPL-3.0, tạo 22/2/2021, push 17/8/2026); macless-haystack 2.375★ (AGPL-3.0), FindMy.py 3.411★ (MIT), biemster/FindMy 737★.
 - Bài báo: Heinrich và cộng sự, PoPETs 2021, doi:10.2478/popets-2021-0045 (trích từ README, chưa mở). WebSearch 20/12/2026: libhunt, korben.info, bài Macless-Haystack tháng 2/2026 (chưa mở trang gốc).
 - Không cài, không build, không chạy; mức kiểm là code-read.
+
+## Bổ sung 2026-12-20 (datnvpnp/CatCut → mục 19)
+
+- Link người dùng gửi (20/12/2026). Clone `--depth 1 --filter=blob:none` tại `12bddde98d68a169d00c138003e130e329c0c1b4`; repo chỉ có README song ngữ và ảnh (phần mềm đóng mã nguồn); đã đọc README.md.
+- Số liệu 20/12/2026: GitHub search API (19★, 5 fork, 0 issue, không license, tạo 18/12/2026, push 20/12/2026); `datnvpnp/catcut-models` rỗng (1 KB).
+- API Releases của repo bị chặn trong phiên (repo chưa được gắn); không tải bộ cài, không kiểm SHA-256/VirusTotal do tác giả ghi.
+- WebSearch 20/12/2026: không có bài viết về CatCut (kết quả chỉ nói về CapCut).
+- Mức kiểm: docs-read.

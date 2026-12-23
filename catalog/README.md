@@ -80,7 +80,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [animation-library](design-media/animation-library.md) | 35 | — |
 | [motion-design](design-media/motion-design.md) | 34 | — |
 | [video-engine](design-media/video-engine.md) | 40 | — |
-| [agentic-video](design-media/agentic-video.md) | 55 | — |
+| [agentic-video](design-media/agentic-video.md) | 56 | — |
 
 ## Kỹ thuật phần mềm & vận hành (507)
 
