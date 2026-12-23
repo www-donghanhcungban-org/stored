@@ -53,7 +53,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [quality-gate](trust/quality-gate.md) | 123 | Test unit/integration (28), E2E & trình duyệt (6), Visual regression & accessibility (19), Phân tích tĩnh & lint (23), Eval skill/agent (10), Hợp đồng API & schema (14), Hiệu năng & tải (16), Cổng phát hành & review (7) |
 | [checklist](trust/checklist.md) | 30 | — |
 
-## Mô hình, dữ liệu & tài liệu (377)
+## Mô hình, dữ liệu & tài liệu (378)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
@@ -66,7 +66,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [document-intelligence](models-data/document-intelligence.md) | 25 | — |
 | [computer-vision](models-data/computer-vision.md) | 27 | — |
 | [image-gen](models-data/image-gen.md) | 12 | — |
-| [speech](models-data/speech.md) | 55 | — |
+| [speech](models-data/speech.md) | 56 | — |
 
 ## Thiết kế, giao diện & media (415)
 

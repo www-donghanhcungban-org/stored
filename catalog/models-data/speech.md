@@ -2,14 +2,14 @@
 
 # speech — Mô hình, dữ liệu & tài liệu
 
-[← Mục lục catalog](../README.md) · 55 hồ sơ.
+[← Mục lục catalog](../README.md) · 56 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
-| [VoiceStudio](../../14-voice-multimodal/README.md#ch-voicestudio) | `debpalash/VoiceStudio` | AGPL-3.0-only (+ license thương mại tùy chọn, CLA) | 116.996 | đọc tài liệu 2026-11-23 | 14 | App giọng nói local (clone, thiết kế giọng, lồng tiếng, đọc chính tả), tạo 10/4/2026, 6.378 commit, 40% có trailer Claude; |
+| [VoiceStudio](../../14-voice-multimodal/README.md#ch-voicestudio) | `debpalash/VoiceStudio` | AGPL-3.0-only (+ license thương mại tùy chọn, CLA) | 132.085 | đọc tài liệu 2026-12-21 | 14 | App giọng nói local (clone, thiết kế giọng, lồng tiếng, đọc chính tả), tạo 10/4/2026, 6.378 commit, 40% có trailer Claude; |
 | [Whisper](../../14-voice-multimodal/README.md#ch-whisper) | `openai/whisper` | MIT | 113.427 | đọc tài liệu 2026-11-23 | 14 | . |
 | [GPT-SoVITS](../../14-voice-multimodal/README.md#ch-gpt-sovits) | `RVC-Boss/GPT-SoVITS` | MIT | 64.420 | đọc tài liệu 2026-11-23 | 14 | Clone giọng/huấn luyện TTS từ ~1 phút audio, WebUI; |
-| [Voicebox](../../14-voice-multimodal/README.md#ch-voicebox) | `jamiepine/voicebox` | MIT | 61.197 | đọc tài liệu 2026-11-23 | 14 | Voice studio local thay ElevenLabs + WisprFlow: 8 engine TTS, Whisper đọc chính tả, MCP voicebox_speak; |
+| [Voicebox](../../14-voice-multimodal/README.md#ch-voicebox) | `jamiepine/voicebox` | MIT | 63.358 | đọc tài liệu 2026-12-21 | 14 | Voice studio local thay ElevenLabs + WisprFlow: 8 engine TTS, Whisper đọc chính tả, MCP voicebox_speak; |
 | [Real-Time Voice Cloning](../../14-voice-multimodal/README.md#anhkysuai-2026-11-23-real-time-voice-cloning) | `CorentinJ/Real-Time-Voice-Cloning` | MIT cho mã; dữ liệu/weights cần đối chiếu | 60.247 | đọc tài liệu 2026-11-23 | 14 | Triển khai SV2TTS để tổng hợp giọng từ mẫu âm thanh tham chiếu. |
 | [VibeVoice](../../14-voice-multimodal/README.md#ch-vibevoice) | `microsoft/VibeVoice` | MIT | 57.511 | đọc tài liệu 2026-11-23 | 14 | Microsoft: ASR 7B 60 phút một lượt (ai nói, lúc nào, hotword), streaming ASR, bản BitNet CPU, TTS realtime 0,5B; |
 | [whisper.cpp](../../14-voice-multimodal/README.md#ch-whisper-cpp) | `ggml-org/whisper.cpp` | MIT | 55.445 | đọc tài liệu 2026-11-23 | 14 | . |
@@ -61,3 +61,4 @@
 | [LEMAS-TTS](../../14-voice-multimodal/README.md#n2-lemas-tts) | `LEMAS-Project/LEMAS-TTS` | — | 104 | đọc mã 2026-11-23 | 14 | TTS zero-shot 10 ngôn ngữ dựa trên F5-TTS, có tiếng Việt qua espeak, không chuyên tiếng Việt. |
 | [VieNeu-TTS-Rust](../../18-vietnam-community/README.md#ch-vieneu-tts-rust) | `vuisme/VieNeu-TTS-Rust` | Apache-2.0 (mã; model tải từ HuggingFace theo license riêng, bản enhanced là repo gated) | 30 | đã chạy kiểm 2026-12-19 | 18 | Bản chuyển độc lập VieNeu-TTS v3 Turbo sang Rust: thư viện `vieneu-tts`, CLI `vieneu`, server HTTP kiểu OpenAI (`/v1/audio/speech`, clone giọng), tự tải model từ Hugging… |
 | [LiveAvatar Agent Skills](../../14-voice-multimodal/README.md#xlsx-2026-11-23-liveavatar-agent-skills) | `heygen-com/liveavatar-agent-skills` | MIT | 17 | đọc mã 2026-11-23 | 14 | 4 skill văn bản (liveavatar-demo, integrate, debug, feedback) cho agent tích hợp avatar hội thoại thời gian thực của LiveAvatar (HeyGen): tách backend X-API-KEY và front… |
+| [nasa8x/voice-studio](../../14-voice-multimodal/README.md#ch-nasa8x-voice-studio) | `nasa8x/voice-studio` | Apache-2.0 (mã; trọng số mô hình theo giấy phép riêng) | 12 | đọc mã 2026-12-21 | 14 | Xưởng giọng nói desktop (Tauri v2 + React) + engine FastAPI: TTS dài, nhân bản/thiết kế giọng, lồng tiếng SRT, M4B, chép lời; |
