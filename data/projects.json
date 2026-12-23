@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2824,
+    "count": 2825,
     "schema_version": 2
   },
   "projects": [
@@ -64150,6 +64150,33 @@
         "https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/src/chotu_tts/cli/_cli.py",
         "https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/.github/workflows/auto-release.yml",
         "https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/.github/workflows/publish.yml"
+      ]
+    },
+    {
+      "name": "knowns-dev/knowns-ui",
+      "repo": "knowns-dev/knowns-ui",
+      "category": "ui-library",
+      "license": "MIT (logo là nhãn hiệu, không thuộc MIT; bản Pro trả phí)",
+      "stars": 42,
+      "open_source": true,
+      "notes": "Component/block React 19 + Tailwind v4 cho giao diện agent, chat, dashboard; cài bằng shadcn registry hoặc CLI; 296 item registry, 28 skill, một run store chung. MIT cho mã, logo là nhãn hiệu riêng, có bản Pro. Rủi ro: nội dung cài lấy từ ui.knowns.dev không ghim phiên bản, repo công khai sinh từ kho riêng, không CI/test công khai, dự án mới. ★ 23/12/2026: 42; tạo 06/11/2026; mục 06 ub-knowns-ui. code-read một phần, chưa chạy. Kiểm 2026-12-23; commit 365d27e121b21fd0077788fcb11b3f5508ac174e.",
+      "section": "06",
+      "id": "knowns-dev-knowns-ui",
+      "profile_path": "06-ui-ux-design/README.md",
+      "profile_anchor": "06-ui-ux-design/README.md#ub-knowns-ui",
+      "subcategory": "component-react",
+      "last_verified_at": "2026-12-23",
+      "verified_ref": "365d27e121b21fd0077788fcb11b3f5508ac174e",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/README.md",
+        "https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/LICENSE",
+        "https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/package.json",
+        "https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/CONTRIBUTING.md",
+        "https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/registry.json",
+        "https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/scripts/check-registry.mjs",
+        "https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/registry/knowns/lib/knowns/run.ts",
+        "https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/skills/knu-cli/SKILL.md"
       ]
     }
   ]

@@ -4,7 +4,7 @@
 
 [← Mục lục catalog](../README.md) · 108 hồ sơ.
 
-## Component React (`component-react`, 15)
+## Component React (`component-react`, 16)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -22,6 +22,7 @@
 | [PrimeReact](../../06-ui-ux-design/README.md#ch-primereact) | `primefaces/primereact` | MIT | 8.314 | đọc tài liệu 2026-11-23 | 06 | README: chỉ vá bảo mật, chuyển sang PrimeUI (license bản mới chưa rõ); |
 | [neobrutalism-components](../../06-ui-ux-design/README.md#ch-neobrutalism-components) | `ekmas/neobrutalism-components` | MIT | 5.662 | đọc tài liệu 2026-11-23 | 06 | Registry shadcn phong cách neobrutalism; |
 | [Watermelon UI](../../06-ui-ux-design/README.md#7za-kiểm-bài-8-kho-ui-sẵn-dùng-librariesdev-bencho-beui-arc-ui-boardui-kobra-affectui-watermelon-ui-bài-người-dùng-gửi-đọc-mã-8112026) | `WatermelonCorp/watermelon-platform` | MIT | 184 | đọc tài liệu 2026-11-08 | 06 | Nền tảng mở của ui.watermelon.sh (React 19, Vite, Tailwind 4, Motion): animated component, block, dashboard, template dạng MDX; |
+| [knowns-dev/knowns-ui](../../06-ui-ux-design/README.md#ub-knowns-ui) | `knowns-dev/knowns-ui` | MIT (logo là nhãn hiệu, không thuộc MIT; bản Pro trả phí) | 42 | đọc mã 2026-12-23 | 06 | Component/block React 19 + Tailwind v4 cho giao diện agent, chat, dashboard; |
 | [Kobra](../../06-ui-ux-design/README.md#7za-kiểm-bài-8-kho-ui-sẵn-dùng-librariesdev-bencho-beui-arc-ui-boardui-kobra-affectui-watermelon-ui-bài-người-dùng-gửi-đọc-mã-8112026) |  | — | — | đọc tài liệu 2026-11-08 | 06 | Thư viện component React của Harsh Singh: ~89 mục gồm Generative UI và Agents (Conversation, Composer, Reasoning Steps…), motion riêng từng component, dark mode, âm than… |
 
 ## Component Vue/Svelte/Angular/khác (`component-other`, 13)

@@ -2370,3 +2370,8 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 
 - Ảnh người dùng gửi (link Hugging Face). HF API, model card và `config.json` tại `cb381cebf3b28d32156789dd3f43fe87f6c2c764`; clone `--depth 50` mã tại `44be71cb40c54d71a6cb71a5ca68ff11bf03f092`; PyPI `chotu-tts` và `uccharan`; GitHub search API (40★, 1 issue).
 - Không tải trọng số, không cài, không chạy, không nghe mẫu; số chất lượng và tốc độ là số tác giả công bố.
+
+## Bổ sung 2026-12-23 (knowns-dev/knowns-ui → mục 06)
+
+- Ảnh người dùng gửi (link trang và repo). Clone `--depth 100` tại `365d27e121b21fd0077788fcb11b3f5508ac174e`; npm `knowns-ui` 0.4.0 (đọc gói trong bộ nhớ); `llms.txt`; GitHub search API (42★).
+- Không cài, không chạy, không build; mức kiểm là code-read một phần.
