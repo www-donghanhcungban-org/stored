@@ -2,7 +2,7 @@
 
 Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). ⚠ = tạo trong năm 2026 và đã trên 10.000★, cần kiểm sao trước khi tin.
 
-## agentic-ui (16/20)
+## agentic-ui (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -22,3 +22,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [ds-spec/detent-ui](https://github.com/ds-spec/detent-ui) | 153 | MIT | React components, blocks and templates for AI products: prompt box, model picker, voice note, agent diff review, charts and full agent screens. Installs with sh |
 | [receptron/MulmoChat](https://github.com/receptron/MulmoChat) | 181 | MIT | Research prototype for chat that is not a text stream: keep talking while images, maps and playable games appear on the canvas. Each kind of answer is a plugin |
 | [thesysdev/appless](https://github.com/thesysdev/appless) | 585 | MIT | What if your phone had no apps |
+| [dannote/live_render](https://github.com/dannote/live_render) | 66 | MIT | Server-driven generative UI for Phoenix LiveView |
+| [mdocui/mdocui](https://github.com/mdocui/mdocui) | 46 | MIT | Generative UI for LLMs using Markdoc {% %} tag syntax |
+| [MobileReality/mdma](https://github.com/MobileReality/mdma) | 77 | MIT | Interactive documents from Markdown. Extends MD with forms, approvals, webhooks, and more — built for next gen apps |
+| [zvzuola/acp-components](https://github.com/zvzuola/acp-components) | 70 | MIT | UI component library for the Agent Client Protocol (ACP), providing a complete set of components to build agentic coding interfaces that communicate with AI age |

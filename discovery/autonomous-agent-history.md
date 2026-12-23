@@ -2,7 +2,7 @@
 
 Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). ⚠ = tạo trong năm 2026 và đã trên 10.000★, cần kiểm sao trước khi tin.
 
-## autonomous-agent-history (10/20)
+## autonomous-agent-history (15/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -16,3 +16,8 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [tmgthb/Autonomous-Agents](https://github.com/tmgthb/Autonomous-Agents) | 1,399 | MIT | Autonomous Agents (LLMs) research papers. Updated Daily. |
 | [kyegomez/awesome-multi-agent-papers](https://github.com/kyegomez/awesome-multi-agent-papers) | 1,740 | NOASSERTION | A compilation of the best multi-agent papers |
 | [EmbraceAGI/Awesome-AGI](https://github.com/EmbraceAGI/Awesome-AGI) | 584 | MIT | A curated list of awesome AGI frameworks, software and resources |
+| [TransformerOptimus/SuperCoder](https://github.com/TransformerOptimus/SuperCoder) | 1,004 | MIT | Open Source Autonomous Software Development System |
+| [operand/agency](https://github.com/operand/agency) | 492 | MIT | A fast and minimal framework for building agentic systems |
+| [jbesomi/awesome-autonomous-agents](https://github.com/jbesomi/awesome-autonomous-agents) | 40 | MIT | Curated list of tools, frameworks and resources to work with autonomous agents (autoGPT) |
+| [chippr-robotics/chippr-agi](https://github.com/chippr-robotics/chippr-agi) | 63 | Apache-2.0 | AGI using nodeJS and ECS |
+| [sagentic-ai/sagentic-af](https://github.com/sagentic-ai/sagentic-af) | 78 | NOASSERTION | 😎 Sagentic.ai Agent Framework - Sagentic.ai is a unified platform for building, running and scaling autonomous agents. |

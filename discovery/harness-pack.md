@@ -27,7 +27,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [Goldziher/ai-rulez](https://github.com/Goldziher/ai-rulez) | 187 | MIT | Author, generate, validate and govern AI agent rules, skills, plugins and MCP configuration across 52 coding assistants. Review with verified model evidence, ev |
 | [ykdojo/claude-code-tips](https://github.com/ykdojo/claude-code-tips) | 10,464 | NOASSERTION | 45+ tips for getting the most out of Claude Code, from basics to advanced - includes a custom status line script and Claude Code running itself in a container. |
 
-## harness-pack/multi-agent-orchestration (17/20)
+## harness-pack/multi-agent-orchestration (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -48,8 +48,11 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [nishimoto265/Claude-Code-Communication](https://github.com/nishimoto265/Claude-Code-Communication) | 496 | MIT | Hierarchical multi-agent orchestration for Claude Code via tmux (PRESIDENT → BOSS → Workers) — built in June 2025 prior to official subagents |
 | [josstei/maestro-orchestrate](https://github.com/josstei/maestro-orchestrate) | 495 | Apache-2.0 | Multi-agent orchestration platform for Gemini CLI, Claude Code, Codex, and Qwen Code — 39 specialists, parallel subagents, persistent sessions, and built-in cod |
 | [keli-wen/cospan](https://github.com/keli-wen/cospan) | 328 | MIT | Unified coding agent orchestration — CLI, plugin & MCP for async delegation and programmable workflows across Antigravity, Codex, Claude Code, DeepSeek Harness, |
+| [aannoo/hcom](https://github.com/aannoo/hcom) | 733 | MIT | Let AI agents message, watch, and spawn each other across terminals. Claude Code, Codex, Antigravity CLI, Cursor CLI, OpenCode, Kilo, Pi, Kimi |
+| [Enderfga/claw-orchestrator](https://github.com/Enderfga/claw-orchestrator) | 674 | MIT | Run Claude Code, Codex, Antigravity, Grok Build and OpenCode behind one runtime, and a run only counts as done when checks it didn't write pass. Cross-engine fa |
+| [Nanako0129/pilotfish](https://github.com/Nanako0129/pilotfish) | 722 | MIT | Multi-model orchestration layer for Claude Code — the frontier model plans, cheaper models execute, verification guards quality. One-prompt install. |
 
-## harness-pack/office-docs (15/20)
+## harness-pack/office-docs (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -68,6 +71,11 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [officecli/officedex](https://github.com/officecli/officedex) | 1,001 | GPL-3.0 | Free, open-source AI Office desktop workspace for macOS & Windows. A local-first Microsoft Office alternative for Word (.docx), Excel (.xlsx), and PowerPoint (. |
 | [thePlannerIvan/planners-board](https://github.com/thePlannerIvan/planners-board) | 251 | AGPL-3.0 | Planner's Board（原 planners-ppt-hell 全面升级）：通用商业视觉画布、图表/架构图换肤插槽与可编辑 PPTX/PDF 交付 |
 | [officecli/officecli](https://github.com/officecli/officecli) | 117 | MIT | OfficeCLI is AI document generation CLI for PPTX, DOCX, XLSX, Reports, and Images. Generate editable Office files from prompts with npm install, hosted trial, a |
+| [evolsb/legal-redline-tools](https://github.com/evolsb/legal-redline-tools) | 67 | MIT | Generate tracked-changes Word docs and redline PDFs from a contract review, the same deliverables lawyers actually send. |
+| [bruc3van/bruce-doc-converter](https://github.com/bruc3van/bruce-doc-converter) | 58 | MIT | 为 Claude Code / OpenClaw 添加双向文档转换能力。支持 Word/Excel/PPT/PDF ↔ Markdown，导出精美 Word 文档。 |
+| [arifszn/slide-wright](https://github.com/arifszn/slide-wright) | 75 | MIT | Make presentations with your coding agent. Compare design directions in short previews, pick one, then build and export to PowerPoint or PDF. |
+| [deckflow/deckprobe](https://github.com/deckflow/deckprobe) | 100 | Apache-2.0 | Inspect PDF, Office and iWork files locally. Read counts, metadata, encryption and macro indicators as JSON using the native CLI or WebAssembly SDK. |
+| [libnyx/LT2MD](https://github.com/libnyx/LT2MD) | 92 | AGPL-3.0 | AI-agent skill producing reusable Markdown from PDFs. It turns flowcharts, diagrams, and charts into text beside each caption instead of empty links. It checks |
 
 ## harness-pack/marketing-business (20/20)
 
@@ -144,7 +152,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [ahacker-1/cre-agent-skills](https://github.com/ahacker-1/cre-agent-skills) | 164 | Apache-2.0 | Commercial real estate AI agent skills for CRE underwriting, due diligence, financing, brokerage, legal and closing workflows - standalone prompts for Claude Co |
 | [apiotrowski-afk/commercial-legal-pl](https://github.com/apiotrowski-afk/commercial-legal-pl) | 207 | Apache-2.0 | Polish Commercial Legal — Claude skill do redakcji i analizy umów według prawa polskiego. B2B IT, ugody, prawo cywilne. Apache 2.0. |
 
-## harness-pack/skill-meta (13/20)
+## harness-pack/skill-meta (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -161,3 +169,10 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [shenysun/skills-manager](https://github.com/shenysun/skills-manager) | 225 | MIT | CLI-first hub for agent skills: one npx install, manage in chat, distribute to 70+ agents |
 | [AgriciDaniel/skill-forge](https://github.com/AgriciDaniel/skill-forge) | 197 | MIT | Ultimate Claude Code skill creator — design, scaffold, build, review, evolve, and publish production-grade AI agent skills |
 | [doccker/cc-use-exp](https://github.com/doccker/cc-use-exp) | 1,057 | NOASSERTION | Rules, skills and workflows for Claude Code, Codex, Cursor, Gemini CLI, Antigravity CLI and GitHub Copilot. No longer updated. 六款 AI 编码工具共用的规则与技能配置（已停止更新） |
+| [gotalab/skillport](https://github.com/gotalab/skillport) | 420 | MIT | Bring Agent Skills to Any AI Agent and Coding Agent — via CLI or MCP. Manage once, serve anywhere. |
+| [skilld-dev/skilld](https://github.com/skilld-dev/skilld) | 340 | MIT | Open-source, privacy friendly skills.sh alternative for humans and agents. |
+| [alvinunreal/lazyskills](https://github.com/alvinunreal/lazyskills) | 347 | MIT | mission control for agent skills |
+| [rolecraft-sh/rolecraft](https://github.com/rolecraft-sh/rolecraft) | 98 | MIT | The security-first skill manager for AI agents — every install runs a security scan. Manage skills & MCP servers across 90 agents. Zero-dependency CLI. |
+| [anton-abyzov/vskill](https://github.com/anton-abyzov/vskill) | 49 | MIT | Secure multi-platform AI skill installer — scan before you install. 49 agents, 12 plugins, 41 expert skills. |
+| [VikashLoomba/copilot-mcp](https://github.com/VikashLoomba/copilot-mcp) | 507 | GPL-3.0 | A VSCode extension that lets you find and install Agent Skills and MCP Apps to use with GitHub Copilot, Claude Code, and Codex CLI. |
+| [zunalabs/skills-manager](https://github.com/zunalabs/skills-manager) | 76 | MIT | A universal desktop app for managing AI agent skills across all major coding agents. |

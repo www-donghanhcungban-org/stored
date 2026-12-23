@@ -127,7 +127,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [onury/accesscontrol](https://github.com/onury/accesscontrol) | 2,329 | MIT | Role and Attribute based Access Control for Node.js |
 | [vouch/vouch-proxy](https://github.com/vouch/vouch-proxy) | 3,303 | MIT | an SSO and OAuth / OIDC login solution for Nginx using the auth\_request module |
 
-## security/privacy (8/20)
+## security/privacy (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -139,3 +139,15 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [paulaime/awesome-privacy](https://github.com/paulaime/awesome-privacy) | 419 | CC0-1.0 | A curated list of tools and services that respect your privacy. |
 | [tamlhp/awesome-machine-unlearning](https://github.com/tamlhp/awesome-machine-unlearning) | 986 | MIT | Awesome Machine Unlearning (A Survey of Machine Unlearning) |
 | [mukul975/Privacy-Data-Protection-Skills](https://github.com/mukul975/Privacy-Data-Protection-Skills) | 380 | Apache-2.0 | 282+ structured privacy & data protection skills for AI agents. GDPR, CCPA, EU AI Act, HIPAA, LGPD, PIPL, DPDP Act. |
+| [scidsg/hushline](https://github.com/scidsg/hushline) | 142 | AGPL-3.0 | Anonymous, end-to-end encrypted tip lines and chat for organizations and individuals. |
+| [privacy-tech-lab/gpc-optmeowt](https://github.com/privacy-tech-lab/gpc-optmeowt) | 250 | MIT | Privacy browser extension for opting out from web tracking via GPC |
+| [protonpass/ios-pass](https://github.com/protonpass/ios-pass) | 305 | GPL-3.0 | iOS client for Proton Pass |
+| [wireapp/wire-ios](https://github.com/wireapp/wire-ios) | 172 | GPL-3.0 | 📱 Wire for iOS (iPhone and iPad) |
+| [inkandswitch/keyhive](https://github.com/inkandswitch/keyhive) | 291 | Apache-2.0 | 🗝️🐝✨ Rust workspace for Keyhive and related crates |
+| [awslabs/ferret-scan](https://github.com/awslabs/ferret-scan) | 112 | Apache-2.0 | Find and redact sensitive data before it leaks — a fast, offline CLI and Go library that detects PII, secrets, and credentials in files and streams, scores them |
+| [ppomes/myanon](https://github.com/ppomes/myanon) | 142 | NOASSERTION | A mysqldump anonymizer |
+| [mysto/python-fpe](https://github.com/mysto/python-fpe) | 104 | Apache-2.0 | FPE - Format Preserving Encryption with FF3 in Python |
+| [nextcloud/end_to_end_encryption](https://github.com/nextcloud/end_to_end_encryption) | 328 | AGPL-3.0 | :closed\_lock\_with\_key: Server API to support End-to-End Encryption |
+| [drumandbytes/delistd](https://github.com/drumandbytes/delistd) | 134 | MIT | Ask 1,000+ data brokers to delete your data. Free and open source: sends GDPR/CCPA requests from your own email and tracks every reply. |
+| [taoensso/tempel](https://github.com/taoensso/tempel) | 156 | EPL-1.0 | High-level data security framework for Clojure |
+| [osbytes/crypt.fyi](https://github.com/osbytes/crypt.fyi) | 144 | Apache-2.0 | Ephemeral, zero-knowledge, end-to-end post-quantum encrypted sensitive data sharing |

@@ -2,7 +2,7 @@
 
 Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). ⚠ = tạo trong năm 2026 và đã trên 10.000★, cần kiểm sao trước khi tin.
 
-## eval-observability/llm-eval (18/20)
+## eval-observability/llm-eval (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -24,8 +24,10 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [benchflow-ai/awesome-evals](https://github.com/benchflow-ai/awesome-evals) | 1,454 | NOASSERTION | A curated, non-BS library of the best resources for building and evaluating AI agents — papers, blogs, talks, tools, benchmarks. Maintained by BenchFlow. |
 | [Infinity-AILab/DeepResearchEval](https://github.com/Infinity-AILab/DeepResearchEval) | 141 | Apache-2.0 | \[EACL 2027\]DeepResearchEval: An Automated Framework for Deep Research Task Construction and Agentic Evaluation. |
 | [tugkanboz/awesome-ai-testing](https://github.com/tugkanboz/awesome-ai-testing) | 230 | CC0-1.0 | A curated list of AI-powered testing tools, frameworks, and resources for QA engineers. From test generation to self-healing automation, MCP-based testing, LLM |
+| [benchflow-ai/benchflow](https://github.com/benchflow-ai/benchflow) | 383 | Apache-2.0 | Research infra for creating RL environments, post-training, and evals. |
+| [cvs-health/langfair](https://github.com/cvs-health/langfair) | 263 | NOASSERTION | LangFair is a Python library for conducting use-case level LLM bias and fairness assessments |
 
-## eval-observability/tracing (19/20)
+## eval-observability/tracing (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -48,6 +50,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [Netis/heron](https://github.com/Netis/heron) | 115 | Apache-2.0 | Agent and LLM API performance monitoring via network packet probe. Measures performance of OpenClaw, Claude, Codex, DeepAgents and more — deployed on the provid |
 | [avivsinai/langfuse-mcp](https://github.com/avivsinai/langfuse-mcp) | 112 | MIT | A Model Context Protocol (MCP) server for Langfuse, enabling AI agents to query Langfuse trace data for enhanced debugging and observability |
 | [Jwuthri/Tracely-ai](https://github.com/Jwuthri/Tracely-ai) | 1,116 | MIT | Trace-native CI/CD for AI agents — production failures become regression tests that block the PR. Auto-detect, cluster, freeze into hermetic cases, replay in CI |
+| [langchain-tracer/Axon](https://github.com/langchain-tracer/Axon) | 92 | MIT | OpenTelemetry-native LLM observability CLI. Point any OTEL exporter at it and watch your LLM/agent traces in real time. |
 
 ## eval-observability/benchmark (20/20)
 

@@ -52,7 +52,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [berelevant-ai/slopless](https://github.com/berelevant-ai/slopless) | 343 | MIT | Deterministic textlint rules and CLI for catching prose slop in English Markdown. |
 | [seyedehsanhadi/sloptrim](https://github.com/seyedehsanhadi/sloptrim) | 458 | Apache-2.0 | A local detector for AI-writing patterns. Scores every prose file your agent saves. Python standard library only, no network, no model. |
 
-## docs/docs-for-agents (16/20)
+## docs/docs-for-agents (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -72,8 +72,12 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [TrySita/AutoDocs](https://github.com/TrySita/AutoDocs) | 196 | Apache-2.0 | We handle what engineers and IDEs won't: generating and maintaining technical documentation for your codebase, while also providing search with dependency-aware |
 | [madarco/ragrabbit](https://github.com/madarco/ragrabbit) | 135 | MIT | Open Source, Self-Hosted, AI Search and LLM.txt for your website |
 | [zcag/tela](https://github.com/zcag/tela) | 133 | AGPL-3.0 | Open-source, self-hostable markdown team wiki with a built-in MCP server — so AI agents read, write, and search your docs as first-class teammates. Live multipl |
+| [agent-ecosystem/agent-docs-spec](https://github.com/agent-ecosystem/agent-docs-spec) | 70 | CC-BY-4.0 | A specification for making documentation sites accessible to AI coding agents: discovery, truncation limits, content negotiation |
+| [mensfeld/llm-docs-builder](https://github.com/mensfeld/llm-docs-builder) | 96 | MIT | Transform and optimize your markdown documentation for Large Language Models (LLMs) and RAG systems. Generate llms.txt automatically. |
+| [dodopayments/context-mcp](https://github.com/dodopayments/context-mcp) | 97 | Apache-2.0 | Self-hosted MCP server for your documentation |
+| [nicholasglazer/gnosis-mcp](https://github.com/nicholasglazer/gnosis-mcp) | 34 | MIT | Zero-config MCP server for searchable documentation (SQLite default, PostgreSQL optional) |
 
-## docs/diagram (19/20)
+## docs/diagram (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -96,6 +100,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [Blazor-Diagrams/Blazor.Diagrams](https://github.com/Blazor-Diagrams/Blazor.Diagrams) | 1,421 | MIT | A fully customizable and extensible all-purpose diagrams library for Blazor |
 | [KarnerTh/mermerd](https://github.com/KarnerTh/mermerd) | 620 | MIT | Create Mermaid-Js ERD diagrams from existing tables |
 | [philippemerle/Awesome-Kubernetes-Architecture-Diagrams](https://github.com/philippemerle/Awesome-Kubernetes-Architecture-Diagrams) | 573 | CC0-1.0 | Awesome Kubernetes Architecture Diagrams |
+| [jihchi/mermaid.ink](https://github.com/jihchi/mermaid.ink) | 254 | MIT | An open-source service that generates image URLs for diagrams based on the provided Mermaid code. |
 
 ## docs/slides-presentation (20/20)
 

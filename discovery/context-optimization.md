@@ -2,7 +2,7 @@
 
 Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). ⚠ = tạo trong năm 2026 và đã trên 10.000★, cần kiểm sao trước khi tin.
 
-## context-optimization (15/20)
+## context-optimization (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -21,3 +21,8 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [pleasedodisturb/awesome-llm-token-optimization](https://github.com/pleasedodisturb/awesome-llm-token-optimization) | 132 | NOASSERTION | A curated list of strategies, tools, papers, and resources for reducing LLM token costs and improving efficiency in production. |
 | [Supercompress/Supercompress](https://github.com/Supercompress/Supercompress) | 157 | MIT | Query-aware context compression for LLMs and coding agents. Cut ~65% of input tokens. |
 | [Context-Engine-AI/Context-Engine](https://github.com/Context-Engine-AI/Context-Engine) | 400 | MIT | Context-Engine MCP - Agentic Context Compression Suite |
+| [juyterman1000/entroly](https://github.com/juyterman1000/entroly) | 497 | Apache-2.0 | Local-first AI efficiency layer for coding agents and LLM apps. Budget and recover context, verify outputs against source, and resume work across agents. |
+| [jahala/tilth](https://github.com/jahala/tilth) | 364 | MIT | Smart code reading for humans and AI agents. Definitions, callers, dependencies and function-level diffs from tree-sitter. One binary, no index. MCP server + CL |
+| [ooples/token-optimizer-mcp](https://github.com/ooples/token-optimizer-mcp) | 613 | MIT | 91.5% fewer tokens on tool output on Headroom's own benchmark, where Headroom removes 61.4%. Separately, the same SWE-bench tasks resolved at 0.71x the cost of |
+| [nadimtuhin/claude-token-optimizer](https://github.com/nadimtuhin/claude-token-optimizer) | 689 | MIT | Cut the tokens Claude Code loads at session start. CLI that sets up a small CLAUDE.md with on-demand docs, measures startup tokens, and keeps them small. |
+| [jfrog/boost](https://github.com/jfrog/boost) | 562 | NOASSERTION | Save tokens. Maximize context, Safely |

@@ -2,7 +2,7 @@
 
 Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). ⚠ = tạo trong năm 2026 và đã trên 10.000★, cần kiểm sao trước khi tin.
 
-## awesome-list/ai-agent-skills (17/20)
+## awesome-list/ai-agent-skills (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -23,8 +23,11 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [LLMQuant/awesome-trading-agents](https://github.com/LLMQuant/awesome-trading-agents) | 1,109 | CC0-1.0 | Curated list of LLM-driven trading agents, MCP servers, and agent skills for market research, strategy, and execution. |
 | [mergisi/awesome-openclaw-agents](https://github.com/mergisi/awesome-openclaw-agents) | 4,117 | MIT | 197 production-ready AI agent templates for OpenClaw. SOUL.md configs across 24 categories. Submit yours! |
 | [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) | 636 | MIT | 🎯 The definitive collection of 50+ verified Awesome Claude Skills for Claude Code, Claude.ai, and API. Boost productivity with TDD, debugging, git workflows, do |
+| [skillmatic-ai/awesome-agent-skills](https://github.com/skillmatic-ai/awesome-agent-skills) | 708 | CC0-1.0 | The definitive resource for Agent Skills - modular capabilities revolutionizing AI agent architecture |
+| [Sagargupta16/awesome-skills](https://github.com/Sagargupta16/awesome-skills) | 66 | CC0-1.0 | A curated, CI-checked list of Agent Skills (SKILL.md) for Claude Code, Codex, Cursor, Gemini CLI and Copilot |
+| [gmh5225/awesome-skills](https://github.com/gmh5225/awesome-skills) | 106 | MIT | A curated list of Agent Skills, resources, and tools for AI coding agents like Claude Code, Codex, Gemini CLI, GitHub Copilot, and more. |
 
-## awesome-list/mcp (16/20)
+## awesome-list/mcp (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -44,8 +47,12 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [chatmcp/mcpso](https://github.com/chatmcp/mcpso) | 2,128 | Apache-2.0 | directory for Awesome MCP Servers |
 | [zackchewa/awesome-china-mcp](https://github.com/zackchewa/awesome-china-mcp) | 211 | CC0-1.0 | Curated index of MCP servers for Chinese apps — connect your AI agent to 高德地图, 12306, 小红书, 飞书, 语雀, A股 and more. The open-source 'Composio for China'. |
 | [mcpHQ/awesome-mcp-servers](https://github.com/mcpHQ/awesome-mcp-servers) | 202 | MIT | A curated catalog of Model Context Protocol (MCP) servers for discovering and integrating AI tools, data sources, and services. Explore MCP servers across datab |
+| [sylviangth/awesome-remote-mcp-servers](https://github.com/sylviangth/awesome-remote-mcp-servers) | 91 | MIT | A curated list of Hosted & Managed Model Context Protocol (MCP) Servers accessible via a simple URL endpoint. |
+| [lirantal/awesome-mcp-best-practices](https://github.com/lirantal/awesome-mcp-best-practices) | 88 | Apache-2.0 | Build Awesome MCPs with Awesome Best Practices for MCP Servers and MCP Clients |
+| [getagentseal/awesome-mcp-security](https://github.com/getagentseal/awesome-mcp-security) | 41 | NOASSERTION | Security scores for 800+ MCP servers. 9 analyzers scan for prompt injection, toxic flows, and attack surface risks. Updated daily. 🛡️ |
+| [win4r/Awesome-Claude-MCP-Servers](https://github.com/win4r/Awesome-Claude-MCP-Servers) | 93 | MIT | A curated list of Model Context Protocol (MCP) servers optimized for Claude AI assistants. |
 
-## awesome-list/design-ui (13/20)
+## awesome-list/design-ui (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -62,6 +69,13 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [zcraber/Freebies-Hub](https://github.com/zcraber/Freebies-Hub) | 268 | CC0-1.0 | Curated list of some super-useful but not-so-popular websites which offer FREE downloadables like images, vectors, videos, music, templates etc. |
 | [guanmo-ai/awesome-ai-motion](https://github.com/guanmo-ai/awesome-ai-motion) | 770 | NOASSERTION | 发现惊艳动效、创意视频与交互艺术，探索背后的源码、提示词与制作过程。Curated motion design, creative video & interactive art — with source code, prompts & making-of resources. |
 | [syxanash/awesome-web-desktops](https://github.com/syxanash/awesome-web-desktops) | 2,178 | CC0-1.0 | Websites, web apps, portfolios that look like desktop operating systems |
+| [thirstyeggplant/awesome-ui](https://github.com/thirstyeggplant/awesome-ui) | 276 | MIT | An "Awesome" curated list but for design (UI & UX) resources. Contains theory, tutorials, books, libraries, and other resources |
+| [remvze/desengs](https://github.com/remvze/desengs) | 283 | MIT | Resources for design engineers. |
+| [samber/awesome-user-research](https://github.com/samber/awesome-user-research) | 34 | CC-BY-4.0 | 🫟 A curated list of tools for Product Managers and UX Researchers: surveys, session recording, analytics, experimentation, interviews, and more. |
+| [educlopez/design-bites](https://github.com/educlopez/design-bites) | 100 | MIT | Curated DESIGN.md files for inspiring websites — design systems decoded for AI agents. By Sparkbites. |
+| [LinklyAI/awesome-ai-design-skills](https://github.com/LinklyAI/awesome-ai-design-skills) | 98 | CC0-1.0 | Find design skills for Claude Code, Codex and Cursor. Try live demos before you install. 11 categories, updated weekly. |
+| [cola-runner/awesome-tui-design](https://github.com/cola-runner/awesome-tui-design) | 52 | MIT | DESIGN.md for Terminal UI — curated TUI design systems for AI coding agents. Source-code-level research from Claude Code, Lazygit, btop, k9s and more. |
+| [AIPMAndy/FreeDesign](https://github.com/AIPMAndy/FreeDesign) | 87 | MIT | 开发者设计资源大全：120+ 精选 UI 组件库、设计系统、3D 与 AI 设计工具（2026）｜Awesome design resources for developers ｜ 微信 AIPMAndy · 官网 |
 
 ## awesome-list/language-ecosystem (20/20)
 
@@ -163,7 +177,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [ashishb/osx-and-ios-security-awesome](https://github.com/ashishb/osx-and-ios-security-awesome) | 1,794 | CC0-1.0 | OSX and iOS related security tools |
 | [ITI/ICS-Security-Tools](https://github.com/ITI/ICS-Security-Tools) | 2,098 | CC-BY-4.0 | Tools, tips, tricks, and more for exploring ICS Security. |
 
-## awesome-list/growth-marketing (17/20)
+## awesome-list/growth-marketing (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -184,6 +198,9 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [toofast1/awesome-ai-lead-generation](https://github.com/toofast1/awesome-ai-lead-generation) | 217 | MIT | A curated list of AI tools for finding customers, social listening, and automated outreach. The modern growth stack. |
 | [izak-fisher/generative-engine-optimization-tools](https://github.com/izak-fisher/generative-engine-optimization-tools) | 121 | NOASSERTION | Awesome list of generative engine optimization tools |
 | [bekatom/awesome-growth-hacking](https://github.com/bekatom/awesome-growth-hacking) | 554 | NOASSERTION | :cyclone: Awesome Growth Hacking resources |
+| [shakostats/Awesome-Marketing-Science](https://github.com/shakostats/Awesome-Marketing-Science) | 80 | MIT | A curated list of awesome marketing science resources including geo incrementality testing, media mix models, multi-touch attribution, causal inference, and mor |
+| [Suganthan-Mohanadasan/awesome-seo-tools](https://github.com/Suganthan-Mohanadasan/awesome-seo-tools) | 61 | CC0-1.0 | A curated list of 208+ awesome SEO tools from an SEO Professional |
+| [ZensInk/awesome-open-source-seo](https://github.com/ZensInk/awesome-open-source-seo) | 46 | CC0-1.0 | Open-source SEO tools only — crawlers, SERP, GEO/AI-search, CLI toolkits. No SaaS, no affiliate links. |
 
 ## awesome-list/general-resources (20/20)
 

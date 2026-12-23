@@ -2,7 +2,7 @@
 
 Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). ⚠ = tạo trong năm 2026 và đã trên 10.000★, cần kiểm sao trước khi tin.
 
-## data/database-engine (19/20)
+## data/database-engine (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -25,6 +25,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [surrealdb/surrealkv](https://github.com/surrealdb/surrealkv) | 668 | Apache-2.0 | A low-level, versioned, embedded, ACID-compliant, key-value database for Rust |
 | [meilisearch/heed](https://github.com/meilisearch/heed) | 928 | MIT | Fully typed LMDB wrappers with minimum overhead 🐦 |
 | [diennea/herddb](https://github.com/diennea/herddb) | 326 | Apache-2.0 | A JVM-embeddable Distributed Database |
+| [GreengageDB/greengage](https://github.com/GreengageDB/greengage) | 91 | Apache-2.0 | Greengage DB is an open source MPP database platform based on Greenplum® database software. |
 
 ## data/analytics-bi (20/20)
 

@@ -27,7 +27,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [hummingbird-project/hummingbird](https://github.com/hummingbird-project/hummingbird) | 1,930 | Apache-2.0 | Lightweight, flexible HTTP server framework written in Swift |
 | [go-fuego/fuego](https://github.com/go-fuego/fuego) | 1,784 | MIT | Golang Fuego - Web framework generating OpenAPI 3 spec from source code - Pluggable to existing Gin & Echo APIs |
 
-## backend/baas-platform (15/20)
+## backend/baas-platform (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -46,6 +46,11 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [tinbase/tinbase](https://github.com/tinbase/tinbase) | 367 | MIT | Supabase-compatible backend in a single binary — real Postgres with RLS, no Docker. Works with supabase-js unchanged. |
 | [butterbase-ai/butterbase](https://github.com/butterbase-ai/butterbase) | 2,705 | Apache-2.0 | Open-source backend-as-a-service. Postgres, auth, storage, functions, AI gateway, MCP. |
 | [nuvix-dev/nuvix](https://github.com/nuvix-dev/nuvix) | 146 | NOASSERTION | Open-source Firebase/Supabase alternative, with zero-trust security by default. |
+| [concile-dev/concile](https://github.com/concile-dev/concile) | 80 | NOASSERTION | The open-source Convex alternative reactive backend |
+| [aptlogica/sereni-base](https://github.com/aptlogica/sereni-base) | 93 | NOASSERTION | Open-source, self-hosted backend platform with database, APIs, auth, storage, email, and file security |
+| [corabase/corabase](https://github.com/corabase/corabase) | 38 | MIT | Open-source backend-as-a-service for Postgres — REST, typed SDK, auth, storage, realtime and row-level security over your own database, with a schema-driven adm |
+| [kalamdb/KalamDB](https://github.com/kalamdb/KalamDB) | 58 | NOASSERTION | A lightweight, Postgres compatable, real-time, storage-efficient SQL database. Designed for per-user data isolation and scalable performance — ideal for the AI |
+| [elysiandb/elysiandb](https://github.com/elysiandb/elysiandb) | 31 | MIT | Turn raw JSON into a full backend instantly: zero-config REST API, automatic CRUD endpoints, nested relations, schema inference, authentication and ACL, transac |
 
 ## backend/auth-identity (20/20)
 
@@ -222,7 +227,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [linkerd/linkerd2-proxy](https://github.com/linkerd/linkerd2-proxy) | 2,156 | Apache-2.0 | A purpose-built proxy for the Linkerd service mesh. Written in Rust. |
 | [falconry/falcon](https://github.com/falconry/falcon) | 9,823 | Apache-2.0 | The no-magic web API and microservices framework for Python developers, with a focus on reliability and performance at scale. |
 
-## backend/self-hosted-app (6/20)
+## backend/self-hosted-app (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -232,6 +237,20 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [PVRLabs/statlite](https://github.com/PVRLabs/statlite) | 356 | MIT | Lightweight self-hosted application monitoring for small servers. Spring Boot, Express, Fastify, NestJS, Django, FastAPI, Flask, and more. SQLite-backed history |
 | [TNT-Likely/BeeCount-Cloud](https://github.com/TNT-Likely/BeeCount-Cloud) | 242 | AGPL-3.0 | Self-hosted cloud for BeeCount — one Docker image runs the sync server + web app · multi-device realtime sync · shared ledgers   蜜蜂记账自建云:一个 Docker 镜像跑齐同步服务与 Web |
 | [doctor-io/homeio](https://github.com/doctor-io/homeio) | 133 | AGPL-3.0 | A web desktop for your Docker home server: app store, files, disks, Samba, scheduled tasks, backups and remote access. Installs on Debian, Ubuntu or Raspberry P |
+| [gogs/gogs](https://github.com/gogs/gogs) | 48,060 | MIT | The painless way to host your own Git service |
+| [FreshRSS/FreshRSS](https://github.com/FreshRSS/FreshRSS) | 16,841 | AGPL-3.0 | A free, self-hostable news aggregator… |
+| [advplyr/audiobookshelf](https://github.com/advplyr/audiobookshelf) | 15,431 | GPL-3.0 | Self-hosted audiobook and podcast server |
+| [mealie-recipes/mealie](https://github.com/mealie-recipes/mealie) | 14,247 | AGPL-3.0 | Mealie is a self hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend application built in Vue for a pleasant user experience f |
+| [wallabag/wallabag](https://github.com/wallabag/wallabag) | 13,113 | MIT | wallabag is a self hostable application for saving web pages: Save and classify articles. Read them later. Freely. |
+| [sissbruecker/linkding](https://github.com/sissbruecker/linkding) | 11,553 | MIT | Self-hosted bookmark manager that is designed be to be minimal, fast, and easy to set up using Docker. |
+| [gotify/server](https://github.com/gotify/server) | 16,603 | NOASSERTION | A simple server for sending and receiving messages in real-time per WebSocket. (Includes a sleek web-ui) |
+| [cachethq/cachet](https://github.com/cachethq/cachet) | 15,275 | NOASSERTION | 🚦 Cachet, the open source, self-hosted status page system. |
+| [rommapp/romm](https://github.com/rommapp/romm) | 14,791 | AGPL-3.0 | A beautiful, powerful, self-hosted ROM manager and player. |
+| [alexta69/metube](https://github.com/alexta69/metube) | 15,531 | AGPL-3.0 | Self-hosted video downloader for YouTube and other sites (web UI for yt-dlp) |
+| [owncast/owncast](https://github.com/owncast/owncast) | 11,778 | MIT | Take control over your live stream video by running it yourself. Streaming + chat out of the box. |
+| [0xJacky/nginx-ui](https://github.com/0xJacky/nginx-ui) | 11,985 | AGPL-3.0 | Yet another WebUI for Nginx |
+| [Freika/dawarich](https://github.com/Freika/dawarich) | 11,201 | AGPL-3.0 | Your favorite self-hostable alternative to Google Timeline (Google Location History) |
+| [C4illin/ConvertX](https://github.com/C4illin/ConvertX) | 19,917 | AGPL-3.0 | 💾 Self-hosted online file converter. Supports 1000+ formats ⚙️ |
 
 ## backend/realtime-messaging (20/20)
 

@@ -27,7 +27,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [nextcloud/whiteboard](https://github.com/nextcloud/whiteboard) | 235 | AGPL-3.0 | Create & collaborate on an infinite canvas! |
 | [bgrabitmap/lazpaint](https://github.com/bgrabitmap/lazpaint) | 562 | GPL-3.0 | 🎨 Cross-platform image editor with raster and vector layers similar to Paint.Net written in Lazarus (Free Pascal) |
 
-## design-tool/design-to-code (17/20)
+## design-tool/design-to-code (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -48,13 +48,30 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [andreabuttarelli/feega](https://github.com/andreabuttarelli/feega) | 196 | Apache-2.0 | Click any element in your running app, edit it visually, and Feega writes the change to your code. Free and open source. |
 | [naver/design-to-ui](https://github.com/naver/design-to-ui) | 111 | Apache-2.0 | Figma 디자인을 네이티브 UI(Android Compose/XML, iOS SwiftUI/UIKit)로 변환하고, 실기기 캡처를 Figma 원본과 픽셀 대조해 오차를 보정하는 Claude Code 플러그인 |
 | [noemuch/bridge](https://github.com/noemuch/bridge) | 157 | MIT | Design in Figma with Claude Code. Bridge connects your terminal to the Figma Plugin API via WebSocket. |
+| [whynotmake-it/figmage](https://github.com/whynotmake-it/figmage) | 71 | MIT | A CLI for generating Flutter themes from Figma files |
+| [themesberg/flowbite-mcp](https://github.com/themesberg/flowbite-mcp) | 42 | MIT | Convert Figma design to code with the official Flowbite MCP server |
+| [alvinindra/figma-mcp-rust](https://github.com/alvinindra/figma-mcp-rust) | 95 | MIT | Figma MCP build with Rust, server with full read/write access via plugin (no REST API, no rate limits, 73 tools) |
 
-## design-tool/inspiration-gallery (2/20)
+## design-tool/inspiration-gallery (16/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
 | [INSANE0777/Awwwards-mcp](https://github.com/INSANE0777/Awwwards-mcp) | 1,381 | MIT | Free, open-source MCP server that gives AI coding agents (Claude Code, Codex, Cursor, OpenCode, ZCode…) design inspiration from award-winning websites - search |
 | [ethanplusai/designtaste](https://github.com/ethanplusai/designtaste) | 382 | MIT | Agent design skill, website design inspiration gallery, open zero-auth MCP server for AI agents, and shareable moodboard lists. |
+| [reinaldosimoes/design-resources](https://github.com/reinaldosimoes/design-resources) | 96 | CC0-1.0 | Quality-first, human-reviewed collection of free design resources for designers and developers. |
+| [hqasmei/awesome-design-resources](https://github.com/hqasmei/awesome-design-resources) | 81 | MIT | A curated list of awesome things to elevate your design skills as a developer. |
+| [darelova/Awesome-Design-Resources-List](https://github.com/darelova/Awesome-Design-Resources-List) | 87 | GPL-3.0 | Awesome list with design tools, resources, articles, inspiration |
+| [opensesh/OS_design-directory](https://github.com/opensesh/OS_design-directory) | 68 | Apache-2.0 | Interactive design resource directory with AI-powered search. Explore 150+ curated design tools, inspiration, and resources in an variety of interactive formats |
+| [fluyeporlaweb/awesome-design-stack](https://github.com/fluyeporlaweb/awesome-design-stack) | 60 | CC0-1.0 | Web design resources for people who ship: landing, pricing, 404, onboarding and email inspiration, design systems, agent skills, components, color, type and ico |
+| [chrichuang218/awesome-ui-design](https://github.com/chrichuang218/awesome-ui-design) | 32 | MIT | A curated UI design guide: discover inspiration, tools, components and AI skills by task. 前端 UI 设计资源与 Skills 选择指南。 |
+| [iurvish/theinternetdesigns](https://github.com/iurvish/theinternetdesigns) | 37 | NOASSERTION | Curated place for design inspiration from internet, and across the web. Browse landing pages, interfaces, interactions, typography, 3D, brand design, and more. |
+| [SpaceZephyr/awesome-design-for-agents](https://github.com/SpaceZephyr/awesome-design-for-agents) | 93 | MIT | 818 tagged UI & motion design inspirations with bilingual breakdowns, 50 open-source Design Agent Skills, and 97 Design Engineering Tools for Claude Code, Codex |
+| [Shatlyk1011/emerald-ui](https://github.com/Shatlyk1011/emerald-ui) | 32 | MIT | A modern UI design inspiration websites and collection of components free and open source built with Next.js, React, Tailwind CSS, GSAP, and Motion. |
+| [GuyWithTwoCats/TheGallery](https://github.com/GuyWithTwoCats/TheGallery) | 116 | MIT | Fifty Fable-generated websites that you can use as style examples for your vibe-coded website designs. |
+| [posts-design/mcp](https://github.com/posts-design/mcp) | 89 | MIT | Hosted MCP server for posts.design: real social posts, OG images and launch-video breakdowns from top brands, for your design agent. |
+| [Josephbadigar/design-md](https://github.com/Josephbadigar/design-md) | 45 | CC-BY-4.0 | Sitepeel's library of free DESIGN.md files for AI coding agents: Stripe, Linear, Vercel and 300+ more, measured from each live site. Generate one for any site a |
+| [isaiahagi/roblox-ai](https://github.com/isaiahagi/roblox-ai) | 439 | MIT | A curated collection of Roblox UI references for Claude Code, Codex, and other AI coding assistants to study and use as design inspiration - over 12K References |
+| [joeseesun/qiaomu-ui-learn](https://github.com/joeseesun/qiaomu-ui-learn) | 56 | MIT | 在 Obsidian 里学 UI 设计：图库、双语 UI 词典、风格图鉴、审美测验、复刻 Prompt   Learn UI design in Obsidian: gallery, bilingual dictionary, style atlas, quiz, vibe-coding prompts. |
 
 ## design-tool/tokens-color-type (20/20)
 
@@ -81,7 +98,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [mdbassit/Coloris](https://github.com/mdbassit/Coloris) | 626 | MIT | A lightweight and elegant JavaScript color picker. Written in vanilla ES6, no dependencies. Accessible. |
 | [edelstone/tints-and-shades](https://github.com/edelstone/tints-and-shades) | 590 | MIT | 🌈 Deterministic tints and shades from a given hex color. |
 
-## design-tool/diagram-illustration (15/20)
+## design-tool/diagram-illustration (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -100,3 +117,8 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [HoangYell/markdy-com](https://github.com/HoangYell/markdy-com) | 110 | MIT | 🎬 Open-source animated architecture diagrams as code. Diagram-native DSL, 17 layout engines, Web Animations API, and MCP server for AI agents. |
 | [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) | 328 | Apache-2.0 | Draw and edit isometric cloud architecture diagrams with a coding agent. Local CLI, MCP server and Studio editor. Keep the source and layout in Git and export S |
 | [ythx-101/live-panel-skill](https://github.com/ythx-101/live-panel-skill) | 895 | MIT | Agent skill + renderer: turn one JSON config (or an Excalidraw file) into an animated architecture diagram — terminal-style live panel or pastel infographic — a |
+| [pastelsky/prettyfish](https://github.com/pastelsky/prettyfish) | 82 | Apache-2.0 | Pretty Fish is a browser-based Mermaid diagram editor with live preview, multi-page projects, and offline support. |
+| [archyne/archyne](https://github.com/archyne/archyne) | 66 | MIT | A visual editor for Mermaid diagrams — draw on a canvas, get Mermaid code. Local-first: no server, no accounts. |
+| [gabe-santana/arkdraw](https://github.com/gabe-santana/arkdraw) | 52 | MIT | Arkdraw is an open-source diagramming app for creating flowcharts, UML, ER diagrams, network maps, wireframes, and mind maps with a built-in AI assistant that g |
+| [synergycodes/overflow-ui](https://github.com/synergycodes/overflow-ui) | 65 | MIT | Open-source collection of ready-to-use UI components for building node-based user interfaces with React Flow. |
+| [drawcms/drawcms](https://github.com/drawcms/drawcms) | 55 | AGPL-3.0 | The animated diagram editor AI agents can draw on. Animated technical diagrams (architecture, sequence, BPMN, cloud icons) built by you and your agent together |

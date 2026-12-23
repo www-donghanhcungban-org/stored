@@ -2,7 +2,7 @@
 
 Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). ⚠ = tạo trong năm 2026 và đã trên 10.000★, cần kiểm sao trước khi tin.
 
-## protocol (17/20)
+## protocol (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -23,3 +23,6 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [TheEterna/api2mcp4j](https://github.com/TheEterna/api2mcp4j) | 115 | Apache-2.0 | Spring Boot Starter: Auto-convert existing REST APIs (@RestController) to MCP Server with zero/low-code. Expose controllers as MCP Tools instantly. |
 | [actionhero/keryx](https://github.com/actionhero/keryx) | 585 | MIT | Keryx: The Fullstack TypeScript Framework for MCP and APIs |
 | [thom-heinrich/piratecontextprotocol](https://github.com/thom-heinrich/piratecontextprotocol) | 296 | MIT | A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. |
+| [caomengxuan666/cxxmcp](https://github.com/caomengxuan666/cxxmcp) | 40 | MIT | A conformance-tested C++17 SDK for Model Context Protocol servers and clients. |
+| [prismworks-ai/prism-mcp-rs](https://github.com/prismworks-ai/prism-mcp-rs) | 47 | MIT | Enterprise-grade Rust implementation of Anthropic's MCP protocol |
+| [the-artinet-project/artinet-sdk](https://github.com/the-artinet-project/artinet-sdk) | 47 | Apache-2.0 | Ship Agent2Agent in one line of code. |

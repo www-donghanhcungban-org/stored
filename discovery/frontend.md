@@ -2,7 +2,7 @@
 
 Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). ⚠ = tạo trong năm 2026 và đã trên 10.000★, cần kiểm sao trước khi tin.
 
-## frontend/framework (11/20)
+## frontend/framework (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -17,6 +17,15 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [knockout/tko](https://github.com/knockout/tko) | 315 | NOASSERTION | 🥊 Technical Knockout – The Monorepo for Knockout.js (4.0+) |
 | [pureqml/qmlcore](https://github.com/pureqml/qmlcore) | 338 | MIT | QML to Javascript/HTML5 translator. Ready for Mobile, Desktop and SmartTV platforms. |
 | [codeyousef/summon](https://github.com/codeyousef/summon) | 167 | Apache-2.0 | A Kotlin Multiplatform frontend library to create standalone websites or frontends with your favorite JVM backend framework |
+| [webforj/webforj](https://github.com/webforj/webforj) | 80 | MIT | Full-stack Java framework for business web apps: UI to data in Java, any backend (standalone or Spring Boot), AI-ready, and a screen-by-screen path from Swing t |
+| [duckframework/duck](https://github.com/duckframework/duck) | 46 | BSD-3-Clause | Build high-performance, scalable, server-side reactive web applications — without a separate frontend framework or a complex JavaScript stack. |
+| [eQuantic/equantic-ui](https://github.com/eQuantic/equantic-ui) | 58 | MIT | Write components once in C ; realize them as DOM and CSS on the web or as GPU pixels on macOS, iOS, Android and Windows. No JavaScript, no Swift, no platform fi |
+| [cssbruno/GoWDK](https://github.com/cssbruno/GoWDK) | 53 | MPL-2.0 | Build full-stack web apps in Go: .gwdk pages + components compile to a single binary — SSR, forms, APIs, reactivity, no JS app stack. Fewer dependencies, smalle |
+| [Serpent-Tools/natrix](https://github.com/Serpent-Tools/natrix) | 39 | MIT | Rust-First frontend framework. |
+| [wybthon/wybthon](https://github.com/wybthon/wybthon) | 43 | MIT | Build interactive web apps with Python running directly in the browser. |
+| [Avenx-JS/avenx-js](https://github.com/Avenx-JS/avenx-js) | 85 | MIT | Avenx.js — The frontend framework that can explain itself. |
+| [allevo/seqflow-js](https://github.com/allevo/seqflow-js) | 70 | MIT | Fresh javascript framework for Frontend |
+| [react4j/react4j](https://github.com/react4j/react4j) | 45 | Apache-2.0 | An opinionated react java binding |
 
 ## frontend/build-tooling (20/20)
 
@@ -118,7 +127,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [bytecodealliance/endive](https://github.com/bytecodealliance/endive) | 337 | Apache-2.0 | The JVM native WebAssembly runtime |
 | [PerryTS/perry](https://github.com/PerryTS/perry) | 5,277 | MIT | A native TypeScript/JavaScript compiler written in Rust. Compiles TypeScript/JavaScript directly to executables using SWC and LLVM. |
 
-## frontend/desktop-cross-platform (12/20)
+## frontend/desktop-cross-platform (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -134,6 +143,14 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [bampakoa/ngx-electron](https://github.com/bampakoa/ngx-electron) | 123 | MIT | A suite of Electron tools for the Angular framework |
 | [diptools/dip](https://github.com/diptools/dip) | 364 | NOASSERTION | Rust application framework focuses on composability, ECS and Web3. Powered by Bevy game engine, Tauri, and Dioxus. From desktop apps to the Metaverse. |
 | [opensumi/core](https://github.com/opensumi/core) | 3,660 | MIT | A framework helps you quickly build AI Native IDE products. MCP Client, supports Model Context Protocol (MCP) tools via MCP server. |
+| [pytauri/pytauri](https://github.com/pytauri/pytauri) | 1,438 | Apache-2.0 | Tauri binding for Python through Pyo3 |
+| [tauri-apps/plugins-workspace](https://github.com/tauri-apps/plugins-workspace) | 1,872 | Apache-2.0 | All of the official Tauri plugins in one place! |
+| [Yupmoh/Ryn](https://github.com/Yupmoh/Ryn) | 41 | MIT | Lightweight, cross-platform .NET framework for building desktop apps with web UIs. Tauri for C . |
+| [dxui-org/dxui](https://github.com/dxui-org/dxui) | 32 | MIT | A declarative desktop GUI framework for Go. |
+| [try-auroraview/auroraview](https://github.com/try-auroraview/auroraview) | 48 | MIT | Rust-powered WebView framework for Python desktop apps & DCC software (Maya, Houdini, 3ds Max, Blender, Nuke, Unreal). |
+| [OutSystems/ReactView](https://github.com/OutSystems/ReactView) | 38 | Apache-2.0 | ReactView is a framework for building react.js based UIs that can be hosted in Avalonia/WPF applications |
+| [S1avv/taupy](https://github.com/S1avv/taupy) | 96 | MIT | A modern desktop framework for Python. |
+| [wess/butter](https://github.com/wess/butter) | 34 | MIT | A lightweight desktop app framework for building native applications with TypeScript, HTML, and CSS. |
 
 ## frontend/game-engine (20/20)
 
@@ -160,7 +177,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [panda3d/panda3d](https://github.com/panda3d/panda3d) | 5,299 | NOASSERTION | Powerful, mature open-source cross-platform game engine for Python and C++, developed by Disney and CMU |
 | [mosra/magnum](https://github.com/mosra/magnum) | 5,245 | NOASSERTION | Lightweight and modular C++11 graphics middleware for games and data visualization |
 
-## frontend/utility-library (19/20)
+## frontend/utility-library (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -183,6 +200,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [ftonato/nope-validator](https://github.com/ftonato/nope-validator) | 344 | MIT | A small, simple, and fast JS validator. Like, wow that's fast. 🚀 |
 | [googlemaps/android-maps-utils](https://github.com/googlemaps/android-maps-utils) | 3,620 | Apache-2.0 | Maps SDK for Android Utility Library |
 | [thoughtspile/banditypes](https://github.com/thoughtspile/banditypes) | 182 | MIT | 🤠🧨 The mighty 400-byte schema validator for TS / JS |
+| [bengry/typedash](https://github.com/bengry/typedash) | 42 | MIT | Modern, type-safe alternative to lodash and friends |
 
 ## frontend/starter-template (20/20)
 

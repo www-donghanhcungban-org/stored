@@ -52,7 +52,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [viant/endly](https://github.com/viant/endly) | 268 | Apache-2.0 | End to end functional test and automation framework |
 | [e2e-test-quest/uuv](https://github.com/e2e-test-quest/uuv) | 159 | MIT | Solution to facilitate the writing and execution of E2E tests understandable by any human |
 
-## quality-gate/visual-a11y (18/20)
+## quality-gate/visual-a11y (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -74,6 +74,8 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [TRazDev/Mugshot](https://github.com/TRazDev/Mugshot) | 220 | Apache-2.0 | Screenshot testing for Compose Multiplatform and Android previews. One annotation, no test code, no emulator |
 | [akikoo/accessibility-testing-tools](https://github.com/akikoo/accessibility-testing-tools) | 219 | MIT | A collection of useful tools for accessibility testing and debugging in the browser, online and desktop |
 | [sergio-sastre/Android-screenshot-testing-playground](https://github.com/sergio-sastre/Android-screenshot-testing-playground) | 351 | MIT | A sample repo to introduce screenshot testing in Android with different libraries |
+| [guidepup/guidepup-playwright](https://github.com/guidepup/guidepup-playwright) | 89 | MIT | Screen reader automation library for Playwright testing. |
+| [tmobile/magentaA11y](https://github.com/tmobile/magentaA11y) | 82 | Apache-2.0 | MagentaA11y is a tool built to simplify the process of accessibility testing. |
 
 ## quality-gate/static-analysis (20/20)
 
@@ -100,7 +102,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [checkstyle/checkstyle](https://github.com/checkstyle/checkstyle) | 9,695 | LGPL-2.1 | Checkstyle is a development tool to help programmers write Java code that adheres to a coding standard. By default it supports the Google Java Style Guide and S |
 | [xojs/xo](https://github.com/xojs/xo) | 7,993 | MIT | ❤️ JavaScript/TypeScript linter (ESLint wrapper) with great defaults |
 
-## quality-gate/ai-skill-eval (5/20)
+## quality-gate/ai-skill-eval (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -109,6 +111,21 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [NousResearch/hermes-agent-self-evolution](https://github.com/NousResearch/hermes-agent-self-evolution) | 6,114 | MIT | A research toolkit for improving Hermes Agent. Evolve skills, tool descriptions and prompts, then test what changed against held-out tasks and regression checks |
 | [alchaincyf/darwin-skill](https://github.com/alchaincyf/darwin-skill) | 7,424 | MIT | 达尔文.skill —— 一个让你的Skill无限进化的系统：评估→改进→测试→保留或回滚   Autoresearch-inspired autonomous skill optimization for Claude Code. Evaluate, improve, test, keep or revert. |
 | [Calibre-Labs/reforge-ai-evals](https://github.com/Calibre-Labs/reforge-ai-evals) | 114 | MIT | Open-source AI evals toolkit: skills that guide AI coding agents to write eval rubrics, eval datasets (User Input Grid), trace codes, code evaluators and LLM-as |
+| [microsoft/waza](https://github.com/microsoft/waza) | 1,560 | MIT | CLI for testing and evaluating AI agent workflows, custom agents, and skills with repeatable scenarios, graders, evidence, and CI integration. |
+| [alibaba/skill-up](https://github.com/alibaba/skill-up) | 1,590 | Apache-2.0 | Evaluate Agent Skills and environments. Evolve Skills with evidence. |
+| [adewale/skill-eval-harness](https://github.com/adewale/skill-eval-harness) | 80 | MIT | Agent Skill evaluation harness for paired variants, trace artifacts, and runner adapters |
+| [Evol-ai/SkillCompass](https://github.com/Evol-ai/SkillCompass) | 211 | MIT | Evaluate agent skill quality. Find the weakest link. Fix it. Prove it worked. |
+| [fastxyz/skill-optimizer](https://github.com/fastxyz/skill-optimizer) | 87 | MIT | Benchmark, evaluate, and optimize skills to ensure reliable performance across all LLMs |
+| [intel/dokimi](https://github.com/intel/dokimi) | 52 | Apache-2.0 | Dokimi (Greek δοκιμή, "test, proof") measures whether a skill, MCP doc source, agent profile or repository guidance actually helps a coding agent: paired on/off |
+| [fullsend-ai/agent-eval-harness](https://github.com/fullsend-ai/agent-eval-harness) | 51 | Apache-2.0 |  |
+| [8ddieHu0314/Skill-Lab](https://github.com/8ddieHu0314/Skill-Lab) | 55 | Apache-2.0 | Agent Skills Evaluation Framework |
+| [srpadmanabhuni/agentest](https://github.com/srpadmanabhuni/agentest) | 107 | Apache-2.0 | Open-source pytest plugin that checks what AI agents actually did, from recorded traces: offline, deterministic, no LLM judge. Catches unearned "Done" claims, u |
+| [dokimos-dev/dokimos](https://github.com/dokimos-dev/dokimos) | 64 | MIT | LLM and agent evaluation for Java & Kotlin. Runs in JUnit and CI. Spring AI, LangChain4j, Koog, Embabel, and any LLM client. |
+| [claw-eval/claw-eval](https://github.com/claw-eval/claw-eval) | 980 | MIT | Claw-Eval is an evaluation harness for evaluating LLM as agents. All tasks verified by humans. |
+| [DeadHead04/skillEd](https://github.com/DeadHead04/skillEd) | 75 | Apache-2.0 | skilled: open-source agent skill evaluation CLI and MCP server for Codex and Claude Code. Test skills, detect regressions, and improve with evidence. |
+| [skillberry-ai/cap-evolve](https://github.com/skillberry-ai/cap-evolve) | 73 | Apache-2.0 | Optimize any AI agent’s skills, tools/MCP, and prompts against your own evals. |
+| [chirpz-ai/pandaprobe](https://github.com/chirpz-ai/pandaprobe) | 1,797 | AGPL-3.0 | open source agent engineering platform: traces, evals, and metrics to debug and improve your AI agents. Integrates with LangGraph, CrewAI, Claude Agent SDK, and |
+| [zjunlp/SkillNet](https://github.com/zjunlp/SkillNet) | 1,488 | MIT | Create, Evaluate, and Connect AI Skills |
 
 ## quality-gate/api-contract (20/20)
 

@@ -52,13 +52,32 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [nolanlawson/emoji-picker-element](https://github.com/nolanlawson/emoji-picker-element) | 1,764 | Apache-2.0 | A lightweight emoji picker for the modern web |
 | [IgniteUI/igniteui-angular](https://github.com/IgniteUI/igniteui-angular) | 597 | NOASSERTION | Ignite UI for Angular is a complete library of Angular UI components with the fastest grids and charts, dock manager, and more. |
 
-## ui-library/design-system-official (1/20)
+## ui-library/design-system-official (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
 | [porsche-design-system/porsche-design-system](https://github.com/porsche-design-system/porsche-design-system) | 751 | NOASSERTION | The official Porsche Design System repository, offering fundamental UXI guidelines and a library of reusable web components to enable designers and developers t |
+| [cloudscape-design/components](https://github.com/cloudscape-design/components) | 2,711 | Apache-2.0 | React components for Cloudscape Design System |
+| [alphagov/govuk-design-system](https://github.com/alphagov/govuk-design-system) | 702 | MIT | One place for service teams to find styles, components and patterns for designing government services. |
+| [pinterest/gestalt](https://github.com/pinterest/gestalt) | 4,391 | Apache-2.0 | A set of React UI components that supports Pinterest’s design language |
+| [GouvernementFR/dsfr](https://github.com/GouvernementFR/dsfr) | 407 | NOASSERTION | 🇫🇷 Official french government's design system (Système de Design de l'État) |
+| [CMSgov/design-system](https://github.com/CMSgov/design-system) | 376 | NOASSERTION | Open source design and front-end development resources for creating Section 508 compliant, responsive, and consistent websites. |
+| [daangn/seed-design](https://github.com/daangn/seed-design) | 1,235 | Apache-2.0 | SEED Design System |
+| [Trendyol/baklava](https://github.com/Trendyol/baklava) | 1,393 | MIT | Baklava is a design system provided by Trendyol to create a consistent UI/UX for app users. |
+| [kiwicom/orbit](https://github.com/kiwicom/orbit) | 1,436 | MIT | React components of open-source Orbit design system by Kiwi.com |
+| [seek-oss/braid-design-system](https://github.com/seek-oss/braid-design-system) | 1,579 | MIT | Themeable design system for the SEEK Group |
+| [aws-amplify/amplify-ui](https://github.com/aws-amplify/amplify-ui) | 1,143 | Apache-2.0 | Amplify UI is a collection of accessible, themeable, performant React (and more!) components that can connect directly to the cloud. |
+| [cds-snc/gcds-components](https://github.com/cds-snc/gcds-components) | 97 | MIT | GC Design System Components is a monorepo managing the web components of the GC Design System.   « GC Design System Components » (Composants de Système de desig |
+| [dpc-sdp/ripple](https://github.com/dpc-sdp/ripple) | 66 | Apache-2.0 | Ripple is the design system for Victorian government digital products. It is maintained by the Single Digital Presence team within the Department of Government |
+| [scottish-government-design-system/design-system](https://github.com/scottish-government-design-system/design-system) | 46 | MIT | Design System for the Scottish Government and other Scottish public sector bodies |
+| [alibaba-fusion/next](https://github.com/alibaba-fusion/next) | 4,681 | MIT | 🦍 A configurable component library for web built on React. |
+| [arco-design/arco-design-vue](https://github.com/arco-design/arco-design-vue) | 3,128 | MIT | A Vue.js 3 UI Library based on Arco Design |
+| [priceline/design-system](https://github.com/priceline/design-system) | 726 | MIT | Priceline.com Design System |
+| [WTTJ/welcome-ui](https://github.com/WTTJ/welcome-ui) | 680 | MIT | Customizable design system from Welcome to the jungle (@wttj) with react, typescript, tailwindcss, ariakit and a lot of love 💛 Here you'll find all the core com |
+| [alphagov/govuk_publishing_components](https://github.com/alphagov/govuk_publishing_components) | 97 | MIT | A gem to document and distribute frontend components for GOV.UK applications |
+| [XiaoMi/hiui](https://github.com/XiaoMi/hiui) | 880 | MIT | HIUI is a solution that is adequate for the fomulation and implementation of interaction and UI design standard for front, middle and backend. |
 
-## ui-library/headless-primitive (17/20)
+## ui-library/headless-primitive (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -79,6 +98,9 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [sv-grid/sv-grid](https://github.com/sv-grid/sv-grid) | 173 | NOASSERTION | Native Svelte 5 data grid. Headless-first engine + drop-in render component. Row + column virtualization (1M rows), Excel-style filters, inline editing, groupin |
 | [WINOFFRG/limeplay](https://github.com/WINOFFRG/limeplay) | 293 | MIT | Modern UI Library for Video Players in React. @shaka-project for player engine and @shadcn-ui for installation. Beautifully designed & accessible components, pa |
 | [msviderok/base-ui-solid](https://github.com/msviderok/base-ui-solid) | 102 | MIT | Unofficial port of Base UI to SolidJS |
+| [AmadeusITGroup/AgnosUI](https://github.com/AmadeusITGroup/AgnosUI) | 85 | MIT | Multiframework Frontend Component Libraries, including Headless and Bootstrap |
+| [rad-ui/ui](https://github.com/rad-ui/ui) | 66 | MIT | Rad UI is an open-source, headless UI component library for building modern, fast, performant, accessible React applications |
+| [bejamas/data-slot](https://github.com/bejamas/data-slot) | 74 | MIT | vanilla JS behavior primitives for accessible components |
 
 ## ui-library/animated-components (20/20)
 
@@ -205,7 +227,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [styled-icons/styled-icons](https://github.com/styled-icons/styled-icons) | 2,095 | MIT | 💅 Popular icon packs like Font Awesome, Material Design, and Octicons, available as React Styled Components |
 | [MahApps/MahApps.Metro.IconPacks](https://github.com/MahApps/MahApps.Metro.IconPacks) | 1,965 | MIT | Awesome icon packs for WPF and UWP in one library |
 
-## ui-library/tui-native-gui (15/20)
+## ui-library/tui-native-gui (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -224,6 +246,11 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [FGRibreau/spinners](https://github.com/FGRibreau/spinners) | 599 | MIT | 🛎 60+ Elegant terminal spinners for Rust |
 | [RtlZeroMemory/Rezi](https://github.com/RtlZeroMemory/Rezi) | 675 | Apache-2.0 | Build TypeScript TUI backed by fast native rendering engine |
 | [vuejs-ai/vue-tui](https://github.com/vuejs-ai/vue-tui) | 368 | MIT | The Vue framework for terminal UIs. SFC & JSX, Yoga flexbox, HMR, and testing out of the box. |
+| [crossterm-rs/crossterm](https://github.com/crossterm-rs/crossterm) | 4,294 | MIT | Cross platform terminal library rust |
+| [gyscos/cursive](https://github.com/gyscos/cursive) | 4,876 | MIT | A Text User Interface library for the Rust programming language |
+| [magiblot/tvision](https://github.com/magiblot/tvision) | 3,231 | NOASSERTION | A modern port of Turbo Vision 2.0, the classical framework for text-based user interfaces. Now cross-platform and with Unicode support. |
+| [peterbrittain/asciimatics](https://github.com/peterbrittain/asciimatics) | 4,319 | Apache-2.0 | A cross platform package to do curses-like operations, plus higher level APIs and widgets to create text UIs and ASCII art animations |
+| [charmbracelet/glamour](https://github.com/charmbracelet/glamour) | 3,778 | MIT | Stylesheet-based markdown rendering for your CLI apps 💇🏻‍♀️ |
 
 ## ui-library/media-player (20/20)
 

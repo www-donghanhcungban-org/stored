@@ -52,7 +52,7 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [KimYx0207/AI-Coding-Guide-Zh](https://github.com/KimYx0207/AI-Coding-Guide-Zh) | 6,641 | MIT | 老金的 Claude Code、Codex 和 WorkBuddy 中文教程。共 38 篇，涵盖安装配置、编程实战和日常办公，附操作截图、练习材料与排错指南。 |
 | [TheDecipherist/claude-code-mastery](https://github.com/TheDecipherist/claude-code-mastery) | 562 | MIT | The complete guide to Claude Code: CLAUDE.md, hooks, skills, MCP servers, and commands |
 
-## learning/cs-fundamentals (10/20)
+## learning/cs-fundamentals (14/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
@@ -66,6 +66,10 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [krahets/LeetCode-Book](https://github.com/krahets/LeetCode-Book) | 8,620 | NOASSERTION | 《剑指 Offer》《图解算法数据结构》《Krahets 笔面试精选 88 题》Python, Java, C++ 解题代码 |
 | [Snailclimb/guide-rpc-framework](https://github.com/Snailclimb/guide-rpc-framework) | 4,451 | NOASSERTION | 从零手写 Java RPC 框架，从 Netty 网络通信、ZooKeeper/Nacos 服务发现、异步并发调用到 Spring AI 实战，让大模型也能调用你亲手实现的 RPC 服务。附详细教程。 Build a Java RPC framework from scratch with Netty, ZooKeep |
 | [enkidevs/curriculum](https://github.com/enkidevs/curriculum) | 836 | NOASSERTION | 👩‍🏫 👨‍🏫 The open-source curriculum of Enki! |
+| [shreejitverma/The-Distinguished-Engineer](https://github.com/shreejitverma/The-Distinguished-Engineer) | 34 | MIT | A knowledge base and runnable curriculum from junior to distinguished engineer: CS foundations, DSA, system design, C++ and Python, quant and low-latency system |
+| [Kartones/mazes-for-programmers-python-src](https://github.com/Kartones/mazes-for-programmers-python-src) | 58 | Unlicense | Mazes for Programmers book source code & examples, rewritten and adapted to Python |
+| [roiamiel1/Build-Deep-Learning-From-Scratch](https://github.com/roiamiel1/Build-Deep-Learning-From-Scratch) | 81 | Unlicense | A project-based curriculum that teaches PyTorch by rebuilding it from scratch. Start with scalar backpropagation, create a reverse-mode autodiff engine, expand |
+| [mahmoudparsian/pyspark-algorithms](https://github.com/mahmoudparsian/pyspark-algorithms) | 87 | NOASSERTION | PySpark Algorithms Book: |
 
 ## learning/programming-language (20/20)
 
@@ -142,21 +146,55 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [RefactoringGuru/design-patterns-typescript](https://github.com/RefactoringGuru/design-patterns-typescript) | 1,468 | NOASSERTION | Design Pattern Examples in TypeScript |
 | [RefactoringGuru/design-patterns-java](https://github.com/RefactoringGuru/design-patterns-java) | 1,174 | NOASSERTION | Design Pattern Examples in Java |
 
-## learning/project-cookbook (3/20)
+## learning/project-cookbook (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
 | [Xtremilicious/projectlearn-project-based-learning](https://github.com/Xtremilicious/projectlearn-project-based-learning) | 6,439 | MIT | A curated list of project tutorials for project-based learning. |
 | [amitshekhariitbhu/build-your-own-x-machine-learning](https://github.com/amitshekhariitbhu/build-your-own-x-machine-learning) | 838 | Apache-2.0 | Build your own X - Master machine learning by building everything from scratch. It aims to cover everything from linear regression to deep learning to large lan |
 | [modelscope/ms-cookbook](https://github.com/modelscope/ms-cookbook) | 567 | Apache-2.0 | 魔搭紫皮书｜ModelScope Cookbook：面向开发者的开源模型应用实战指南，覆盖模型选型、推理、微调、评测、RAG、Agent 与 AIGC，从跑通第一个模型到构建实际应用。 |
+| [prisma/prisma-examples](https://github.com/prisma/prisma-examples) | 6,648 | Apache-2.0 | 🚀 Ready-to-run Prisma example projects |
+| [aws-samples/aws-cdk-examples](https://github.com/aws-samples/aws-cdk-examples) | 5,667 | Apache-2.0 | Example projects using the AWS CDK |
+| [spring-projects/spring-data-examples](https://github.com/spring-projects/spring-data-examples) | 5,421 | Apache-2.0 | Spring Data Example Projects |
+| [expo/examples](https://github.com/expo/examples) | 3,772 | MIT | Example projects that demonstrate how to use Expo APIs and integrate Expo with other popular tools |
+| [golang/example](https://github.com/golang/example) | 2,985 | BSD-3-Clause | Go example projects |
+| [gofiber/recipes](https://github.com/gofiber/recipes) | 3,449 | MIT | 📁 Examples for 🚀 Fiber |
+| [daveebbelaar/ai-cookbook](https://github.com/daveebbelaar/ai-cookbook) | 4,758 | MIT | Examples and tutorials to help developers build AI systems |
+| [realpython/materials](https://github.com/realpython/materials) | 5,235 | MIT | Bonus materials, exercises, and example projects for our Python tutorials |
+| [ververica/flink-sql-cookbook](https://github.com/ververica/flink-sql-cookbook) | 915 | Apache-2.0 | The Apache Flink SQL Cookbook is a curated collection of examples, patterns, and use cases of Apache Flink SQL. Many of the recipes are completely self-containe |
+| [centic9/jgit-cookbook](https://github.com/centic9/jgit-cookbook) | 1,802 | Apache-2.0 | Provides examples and code snippets for the JGit Java Git implementation |
+| [junit-team/junit-examples](https://github.com/junit-team/junit-examples) | 1,618 | EPL-2.0 | Collection of JUnit example projects |
+| [LispCookbook/cl-cookbook](https://github.com/LispCookbook/cl-cookbook) | 1,070 | NOASSERTION | The Common Lisp Cookbook |
+| [google-gemma/cookbook](https://github.com/google-gemma/cookbook) | 4,213 | Apache-2.0 | A collection of guides and examples for the Gemma open models from Google. |
+| [vercel/workflow-examples](https://github.com/vercel/workflow-examples) | 586 | MIT | Example projects and templates build using Workflow SDK |
+| [AudioKit/Cookbook](https://github.com/AudioKit/Cookbook) | 825 | MIT | Canonical Examples for Using the AudioKit Framework |
+| [ran-isenberg/aws-lambda-handler-cookbook](https://github.com/ran-isenberg/aws-lambda-handler-cookbook) | 686 | MIT | This repository provides a working, deployable, open source-based, serverless service blueprint with an AWS Lambda function and AWS CDK Python code with all the |
+| [swiftlang/swift-embedded-examples](https://github.com/swiftlang/swift-embedded-examples) | 1,048 | Apache-2.0 | A collection of example projects using Embedded Swift |
 
-## learning/design-reference (3/20)
+## learning/design-reference (20/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
 | [hendurhance/ui-ux](https://github.com/hendurhance/ui-ux) | 1,475 | CC0-1.0 | 📚 This guide is designed to help you learn UI/UX design, and is divided into three levels: Beginner, Intermediate, and Expert. It includes learning resource, gu |
 | [ComradeAERGO/Awesome-Neobrutalism](https://github.com/ComradeAERGO/Awesome-Neobrutalism) | 264 | CC0-1.0 | A curated list of resources for Neobrutalism Design |
 | [noahelhadedy/400-free-design-resources](https://github.com/noahelhadedy/400-free-design-resources) | 126 | NOASSERTION | My running list of free design resources — fonts, icons, illustrations, mockups, UI kits, color tools, stock media, and more. |
+| [ubuwaits/beautiful-web-type](https://github.com/ubuwaits/beautiful-web-type) | 7,355 | MIT | In-depth guide to the best open-source typefaces: |
+| [jarulraj/periodic-table](https://github.com/jarulraj/periodic-table) | 1,726 | MIT | A Periodic Table of System Design Principles |
+| [City-of-Helsinki/helsinki-design-system](https://github.com/City-of-Helsinki/helsinki-design-system) | 196 | MIT | Components, principles, documentation and templates for the City of Helsinki design system. |
+| [kylezantos/design-motion-principles](https://github.com/kylezantos/design-motion-principles) | 1,773 | MIT | A motion design skill with two modes — build interactive components with purposeful motion, or audit existing animations. Context-aware, per-designer guidance d |
+| [joe-bell/tenprinciples.design](https://github.com/joe-bell/tenprinciples.design) | 45 | Apache-2.0 | Dieter Rams' Ten Principles for Good Design |
+| [dennisdoomen/CSharpGuidelines](https://github.com/dennisdoomen/CSharpGuidelines) | 783 | NOASSERTION | A set of coding guidelines for C  up to v14, design principles, layout rules and Agent Skills for improving the overall quality of your code development. |
+| [Habrador/Unity-Programming-Patterns](https://github.com/Habrador/Unity-Programming-Patterns) | 2,103 | MIT | Implementations of programming design patterns in Unity with examples in C  when to use them. |
+| [tidyverse/design](https://github.com/tidyverse/design) | 231 | NOASSERTION | Tidyverse design principles |
+| [spf13/cli-style](https://github.com/spf13/cli-style) | 37 | NOASSERTION | CLI Style — The 56 principles of command-line design for humans and AI agents (Agent Skill) |
+| [nevertoday/350-layout-compositions](https://github.com/nevertoday/350-layout-compositions) | 953 | NOASSERTION | 350 layout composition references across visual principles, editorial design, typography, grids, web UI, film, Chinese art, and presentations. |
+| [engineering87/dotnet-design-patterns](https://github.com/engineering87/dotnet-design-patterns) | 33 | MIT | The Gang of Four design patterns in C , each with an explanation, a worked example, a UML diagram, and tests. |
+| [SAP/btp-solution-diagrams](https://github.com/SAP/btp-solution-diagrams) | 333 | Apache-2.0 | SAP Business Technology Platform solution diagram repository, based on the official SAP BTP Solution diagram guideline. This has been designed in accordance wit |
+| [yogeshpaliyal/awesome-mobile-system-design](https://github.com/yogeshpaliyal/awesome-mobile-system-design) | 189 | MIT | A comprehensive collection of the best resources around mobile design systems. This repository includes guides, design patterns, architectural principles, and c |
+| [DrHazemAli/well-architected](https://github.com/DrHazemAli/well-architected) | 214 | MIT | Well Architected is a complete architectural framework for mission-critical software: principles, references, decision records, SLIs and error budgets, determin |
+| [keysjoao/laws-of-ux-skills](https://github.com/keysjoao/laws-of-ux-skills) | 38 | MIT | Three Claude Code skills bringing the 30 Laws of UX into your frontend workflow — advisor, audit, pre-ship checklist. |
+| [jaywilburn/refactoring-ui-skill](https://github.com/jaywilburn/refactoring-ui-skill) | 122 | MIT | Agent skill for professional UI design based on Refactoring UI principles. Covers hierarchy, typography, color, spacing, dark mode, forms, accessibility, and an |
+| [nimin1/system-design-vibecoding](https://github.com/nimin1/system-design-vibecoding) | 92 | MIT | System Design explained from first principles to senior engineer-level thinking, with a focus on AI-assisted (vibecoding) development. Learn how to reason about |
 
 ## learning/security-learning (20/20)
 
