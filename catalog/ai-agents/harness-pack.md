@@ -2,7 +2,7 @@
 
 # harness-pack — AI agent, skill & điều phối
 
-[← Mục lục catalog](../README.md) · 74 hồ sơ.
+[← Mục lục catalog](../README.md) · 77 hồ sơ.
 
 ## Quy trình coding/TDD/review (`coding-workflow`, 17)
 
@@ -70,17 +70,18 @@
 | [QuickBooks plugin cho Claude](../../20-claude-plugins-ecosystem/README.md#3zd-kiểm-danh-sách-7-plugin-thay-7-vị-trí-quickbooks-stripe-shopify-canva-hubspot-legalzoom-zapier-danh-sách-người-dùng-gửi-đọc-mã-20112026) | `intuit/quickbooks-claude-plugin` | Apache-2.0 | 1 | đọc tài liệu 2026-11-20 | 20 | Plugin chính chủ Intuit (intuit-quickbooks 0.1.0) trong claude-plugins-official: 10 skill (business-health-check đọc P&L/dòng tiền/bảng cân đối/công nợ, chase-overdue-in… |
 | [Sales Skills (Apparate)](../../20-claude-plugins-ecosystem/README.md#xlsx-2026-11-23-louisblythe-sales-skills) | `louisblythe/sales-skills` | MIT | — | đọc mã 2026-11-23 | 20 | 122 skill sales B2B (fork điều chỉnh từ marketingskills); |
 
-## Media & sáng tạo (`media-creative`, 5)
+## Media & sáng tạo (`media-creative`, 6)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
 | [baoyu-skills](../../20-claude-plugins-ecosystem/README.md#chuyen-baoyu-skills) | `JimLiu/baoyu-skills` | MIT | 27.646 | đọc tài liệu 2026-11-18 | 20 | Bộ 21 Agent Skill cho Claude Code/Codex phục vụ sản xuất nội dung: sinh ảnh bìa, minh hoạ, infographic, slide, truyện tranh, dịch bài, chuyển URL/YouTube/X sang Markdown… |
 | [MiniMax skills](../../20-claude-plugins-ecosystem/README.md#xlsx-2026-11-23-minimax-skills) | `MiniMax-AI/skills` | MIT (+ Apache-2.0 cho phần dẫn xuất từ Anthropic) | 13.903 | đọc tài liệu 2026-11-23 | 20 | 17 skill (dev đa nền tảng, Office, đa phương tiện qua API MiniMax); |
+| [arjun988/blender-skills](../../22-motion-design-animation/README.md#astra-blender-skills) | `arjun988/blender-skills` | MIT | 8.894 | đọc mã 2026-12-22 | 22 | 95 skill Blender cho Cursor/Claude Code/Kiro/Codex qua Blender MCP (trùng hai thư mục .claude/.cursor); |
 | [scroll-craft](../../22-motion-design-animation/README.md#n2-scroll-craft) | `nateherkai/scroll-craft` | MIT | 5.386 | đọc mã 2026-11-23 | 22 | Skill Claude Code dựng trang landing cuộn kèm công cụ chụp từng pha cuộn để bắt dead scroll, clip đứng và tương phản thấp trên khung hình thật. |
 | [Craft Skills (ZSeven-W)](../../20-claude-plugins-ecosystem/README.md#nt-craft-skills) | `ZSeven-W/craft-skills` | Apache-2.0 | 242 | đọc mã 2026-11-23 | 20 | Năm skill sinh ảnh (Qwen-Image, logo, truyện tranh nhân vật, PNG trong suốt gốc, diorama quy trình), mỗi skill kèm thư mục `evals/` gồm `cases.yaml` với route trigger ho… |
 | [Agent Video Editing Skills](../../20-claude-plugins-ecosystem/README.md#n2-agents-video-editing-skills) | `iamaanahmad/agents-video-editing-skills` | MIT | 4 | đọc mã 2026-11-23 | 20 | Bộ 14 skill `SKILL.md` (router, planning, FFmpeg, export nền tảng, Remotion, moviepy, caption, TTS, trộn âm, quay demo, vertical shorts, motion, thumbnail, QA) cộng một… |
 
-## Chuyên ngành (`domain-specialist`, 20)
+## Chuyên ngành (`domain-specialist`, 21)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -90,6 +91,7 @@
 | [Claude Code Game Studios](../../20-claude-plugins-ecosystem/README.md#3x-kiểm-ảnh-donchitosclaude-code-game-studios-49-agent--74-skill--15-hook-làm-xưởng-game-trong-một-phiên-claude-code-ảnh-người-dùng-gửi-clone-2112026) | `Donchitos/Claude-Code-Game-Studios` | MIT | 33.171 | đọc mã 2026-11-02 | 20 | Template Claude Code cho xưởng game: 49 agent (cả 49 khai tools/model), 74 skill (About ghi 72 cũ) đều khai allowed-tools hẹp, 15 hook bash ở 8 sự kiện (validate commit/… |
 | [text-to-cad](../../20-claude-plugins-ecosystem/README.md#ch-text-to-cad) | `earthtojake/text-to-cad` | MIT | 27.212 | đọc tài liệu 2026-11-23 | 20 | Plugin CAD: 12 skill + MCP cadgen (build123d/OCP), STEP/STL/3MF, DFM/DfAM; |
 | [AI-Research-SKILLs](../../20-claude-plugins-ecosystem/README.md#chuyen-ai-research-skills) | `Orchestra-Research/AI-Research-SKILLs` | MIT | 14.630 | đọc tài liệu 2026-11-18 | 20 | Thư viện 98 Agent Skill giúp agent AI tự làm nghiên cứu AI trọn vòng đời: từ ý tưởng, khảo sát tài liệu, huấn luyện/tinh chỉnh/đánh giá/triển khai mô hình đến viết bài b… |
+| [openai/plugins](../../22-motion-design-animation/README.md#astra-plugins) | `openai/plugins` | Không có giấy phép chung (license theo từng plugin, phần lớn không có) | 12.560 | đọc mã 2026-12-22 | 22 | Bộ sưu tập plugin Codex làm ví dụ: 65 plugin (Zoom, Cloudflare, Remotion, Figma, Canva…), manifest .codex-plugin/plugin.json bắt buộc kèm skills/.app.json/.mcp.json/hook… |
 | [Claude for Legal](../../20-claude-plugins-ecosystem/README.md#3zb-kiểm-ảnh-8-plugin-8-kỹ-năng-8-mcp-bộ-cài-sẵn-cho-claude-ảnh-phandonggiang-người-dùng-gửi-đọc-mã-8112026) | `anthropics/claude-for-legal` | Apache-2.0 | 9.930 | đọc tài liệu 2026-11-08 | 20 | Plugin pháp lý của Anthropic theo mảng hành nghề (thương mại, privacy, sản phẩm, doanh nghiệp, lao động, tranh tụng, AI governance, IP, sinh viên luật); |
 | [k-skill](../../20-claude-plugins-ecosystem/README.md#skill-nganh-nghe-tieu-chuan) | `NomaDamas/k-skill` | MIT (thư mục packages/k-skill-proxy là AGPL-3.0-only) | 8.517 | đọc tài liệu 2026-11-25 | 20 | Hơn 130 SKILL.md cho dịch vụ và dữ liệu công Hàn Quốc: luật (korean-law-search), sáng chế KIPRIS, bất động sản MOLIT, thuốc MFDS, thuế NTS, giao thông, đặt vé; |
 | [claude-trading-skills](../../20-claude-plugins-ecosystem/README.md#skill-nganh-nghe-tieu-chuan) | `tradermonty/claude-trading-skills` | MIT | 8.416 | đọc tài liệu 2026-11-25 | 20 | 94 SKILL.md cho nghiên cứu giao dịch/đầu tư; |
@@ -105,10 +107,11 @@
 | [LegalZoom plugin](../../20-claude-plugins-ecosystem/README.md#3zd-kiểm-danh-sách-7-plugin-thay-7-vị-trí-quickbooks-stripe-shopify-canva-hubspot-legalzoom-zapier-danh-sách-người-dùng-gửi-đọc-mã-20112026) | `legalzoom/claude-plugins` | PROPRIETARY | 1 | đọc tài liệu 2026-11-20 | 20 | Plugin legalzoom 1.0.0: /review-contract (AI chấm rủi ro điều khoản, không gọi MCP, cấm giả lập luật sư) và skill attorney-assist đặt lịch luật sư LegalZoom qua MCP http… |
 | [dress-rehearsal](../../33-reliability-observability-operations/README.md#n2-dress-rehearsal) | `ruinosus/dress-rehearsal` | MIT | 0 | đọc mã 2026-11-23 | 33 | Skill biến runbook sự cố thành buổi diễn tập chơi được: agent viết một file `<id>.drill.yaml` (cảnh, lựa chọn, vai trò, chi phí phút và thiệt hại), `build.mjs` kiểm đồ t… |
 
-## Tạo/quản lý skill (`skill-meta`, 3)
+## Tạo/quản lý skill (`skill-meta`, 4)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
 | [nuwa-skill](../../20-claude-plugins-ecosystem/README.md#chuyen-nuwa-skill) | `alchaincyf/nuwa-skill` | MIT | 38.518 | đọc tài liệu 2026-11-18 | 20 | Agent Skill "女娲" chưng cất cách nghĩ, mô hình tư duy và giọng nói của một nhân vật công khai (Munger, Naval, Musk…) thành skill riêng: chỉ cần nhập tên, skill tự nghiên… |
+| [openai/skills](../../22-motion-design-animation/README.md#astra-skills) | `openai/skills` | Không có LICENSE gốc; license trong từng skill (LICENSE.txt) | 30.630 | đọc mã 2026-12-22 | 22 | Danh mục skill Codex (39 curated + 5 system) nay ĐÃ NGỪNG, README chuyển sang openai/plugins; |
 | [khazix-skills](../../20-claude-plugins-ecosystem/README.md#chuyen-khazix-skills) | `KKKKhazix/khazix-skills` | MIT | 22.367 | đọc tài liệu 2026-11-18 | 20 | Bộ 6 Agent Skill tác giả dùng hằng ngày: leader (biến ý tưởng mơ hồ thành mục tiêu agent chạy được lâu), storage-analyzer (quét ổ đĩa và đề xuất dọn), aihot (lấy tin AI… |
 | [Skill_Seekers](../../20-claude-plugins-ecosystem/README.md#chuyen-skill-seekers) | `yusufkaraaslan/Skill_Seekers` | MIT | 15.333 | đọc tài liệu 2026-11-18 | 20 | Công cụ CLI Python (kèm máy chủ MCP) biến trang tài liệu, repo GitHub, PDF, video, notebook, wiki… (18 loại nguồn) thành tài sản tri thức có cấu trúc để đóng gói thành A… |

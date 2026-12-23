@@ -2351,3 +2351,10 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Ảnh chụp hai dòng liên kết người dùng gửi (21/12/2026): fragmaui.io.vn và github.com/minh-kendo25/Fragma-UI. Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=2000` tại `07b1b1ae094394826d9c0aa54882345620ed4fc1`; đã đọc README, LICENSE, package.json, THIRD_PARTY.md, SECURITY.md, CHANGELOG, verify.yml, api/repository.js, cli.mjs, check-catalog.mjs, registry, taxonomy, một thành phần.
 - Số liệu 21/12/2026: GitHub search API (32★, 10 fork, 0 issue, MIT, tạo 20/12/2026, push 21/12/2026). Trang https://fragmaui.io.vn/ và /guide/ đọc bằng trình đọc web (chỉ chữ hiển thị; chưa đọc /privacy/, /terms/, /license/).
 - Không cài, không chạy mã, không chạy Playwright; mức kiểm là code-read một phần.
+
+## Bổ sung 2026-12-22 (bài đăng "21 repo vibe, code, 3D, render, export" → mục 22 §9p)
+
+- Ba ảnh chụp bài đăng người dùng gửi (22/12/2026). Số sao và license của 21 repo: GitHub search API 21/12/2026 (từng repo một); 14 repo đã có hồ sơ chỉ cập nhật số trong bảng §9p.1, không đọc lại mã.
+- Bảy repo mới (openai/plugins, openai/skills, arjun988/blender-skills, iart-ai/motion-skills, petergpt/cpp-3d-styles, wrong-nebula/sculta, sparkjsdev/spark): clone `--depth 1 --filter=blob:none` rồi `git fetch --depth`; đọc README, license, manifest, cây thư mục và một số tệp chính; commit đã đọc ghi trong từng hồ sơ.
+- WebSearch 22/12/2026 cho Sculta: tympanus.net/codrops, alternativeto.net, lobehub.com, ai-tldr.dev, skillsllm.com (tóm tắt kết quả, chưa mở trang gốc); số sao trên các trang theo dõi lệch theo ngày chụp.
+- Ba tác vụ đọc mã giao cho agent con bị dừng vì giới hạn dùng của tài khoản; phần đọc mã còn lại do phiên chính làm trực tiếp. Không cài, không chạy mã, không chạy test.

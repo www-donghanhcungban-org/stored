@@ -2,7 +2,7 @@
 
 # motion-design — Thiết kế, giao diện & media
 
-[← Mục lục catalog](../README.md) · 34 hồ sơ.
+[← Mục lục catalog](../README.md) · 36 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -15,9 +15,11 @@
 | [remotion-dev/skills](../../19-agentic-video-media/README.md#3h-kiểm-ảnh-ai-video-stack-remotion-skills-blender-và-blender-mcp-faster-whisper-chatterbox-gsap-ảnh-người-dùng-gửi-đọc-mã-8112026) | `remotion-dev/skills` | — | 6.553 | đọc tài liệu 2026-11-08 | 22 | 12 skill chính thức Remotion cho Claude Code/Codex/Kimi/Cursor; |
 | [srt-whiteboard-animation](../../22-motion-design-animation/README.md#ch-srt-whiteboard-animation) | `geeklee/srt-whiteboard-animation` | MIT | 5.793 | đọc tài liệu 2026-11-23 | 22 | Bản gốc thuật toán vẽ bảng trắng theo lưới mà whiteboard-animation-vi vendor lại; |
 | [threejs-skills](../../22-motion-design-animation/README.md#9l-kiểm-ảnh-4-skill-claude-code-làm-animation-threejs-gsap-design-dna-motion-design-ảnh-người-dùng-gửi-đọc-mã-16112026) | `CloudAI-X/threejs-skills` | MIT | 4.222 | đọc tài liệu 2026-11-16 | 22 | Skill three.js cho Claude Code; |
+| [iart-ai/motion-skills](../../22-motion-design-animation/README.md#astra-motion-skills) | `iart-ai/motion-skills` | MIT | 3.473 | đọc mã 2026-12-22 | 22 | Gói skill motion graphics (10 lõi, 56+ ở 19 gói) đồng bộ hằng ngày từ repo gói khác, kèm local studio npx iart-motion và liên kết utm tới dịch vụ trả phí iArt; |
 | [LottieFiles motion-design-skill](../../22-motion-design-animation/README.md#9l-kiểm-ảnh-4-skill-claude-code-làm-animation-threejs-gsap-design-dna-motion-design-ảnh-người-dùng-gửi-đọc-mã-16112026) | `LottieFiles/motion-design-skill` | MIT | 3.212 | đọc tài liệu 2026-11-16 | 22 | Nguyên lý motion UI (Disney 12, 4 personality, bảng timing); |
 | [Herk Edit Kit](../../22-motion-design-animation/README.md#xlsx-2026-11-23-herk-edit-kit) | `nateherkai/herk-edit-kit` | MIT cho tài liệu gốc; pipeline theo PIPELINE-USE-PERMISSION; skill HyperFrames bundle Apache-2.0; GSAP, font, media mẫu có quyền riêng | 3.091 | đọc mã 2026-11-23 | 22 | Đổi tên từ HyperFrames Student Kit (README: Formerly the HyperFrames Student Kit), cùng thực thể với hồ sơ hyperframes-student-kit (cùng repo ID chưa xác minh vì API bị… |
 | [Math-To-Manim](../../22-motion-design-animation/README.md#ch-math-to-manim) | `HarleyCoops/Math-To-Manim` | MIT | 2.897 | đọc tài liệu 2026-11-23 | 22 | Văn bản/ảnh → scene Manim bằng LLM; |
+| [petergpt/cpp-3d-styles](../../22-motion-design-animation/README.md#astra-cpp-3d-styles) | `petergpt/cpp-3d-styles` | MIT (loại trừ cảnh quay OpenAI và Apple) | 2.548 | đọc mã 2026-12-22 | 22 | 630 phong cách phim 3D bằng C++ (công thức + mã + phim 6 giây), skill code-to-video-cpp, phim dài dựng lại cảnh Sora và WWDC24 (loại trừ phần gốc, ghi không liên kết); |
 | [hyperframes-student-kit](../../22-motion-design-animation/README.md#ch-hyperframes-student-kit) | `nateherkai/herk-edit-kit` | MIT | 2.500 | đọc tài liệu 2026-11-23 | 22 | Workspace 15 skill: cut-silences/cut-mistakes theo transcript, 406 draft card; |
 | [animate](../../22-motion-design-animation/README.md#ch-animate) | `cth9191/animate` | MIT | 2.229 | đọc tài liệu 2026-11-23 | 22 | Canvas procedural, 7 style thủ công, storyboard gate, Playwright→ffmpeg, audio sinh trong code; |
 | [motionmaxxing](../../22-motion-design-animation/README.md#ch-motionmaxxing) | `Tejashmakwana/motionmaxxing` | Apache-2.0 | 1.785 | đọc tài liệu 2026-11-23 | 22 | Skill director/critic: brand capture, protocol 10 bước, gate G0–G5, moments.jsonl 716 dòng; |

@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2815,
+    "count": 2822,
     "schema_version": 2
   },
   "projects": [
@@ -63947,6 +63947,155 @@
         "https://github.com/minh-kendo25/Fragma-UI/blob/07b1b1ae094394826d9c0aa54882345620ed4fc1/src/main.tsx",
         "https://fragmaui.io.vn/",
         "https://fragmaui.io.vn/guide/"
+      ]
+    },
+    {
+      "name": "openai/plugins",
+      "repo": "openai/plugins",
+      "category": "harness-pack",
+      "license": "Không có giấy phép chung (license theo từng plugin, phần lớn không có)",
+      "stars": 12560,
+      "open_source": true,
+      "notes": "Bộ sưu tập plugin Codex làm ví dụ: 65 plugin (Zoom, Cloudflare, Remotion, Figma, Canva…), manifest .codex-plugin/plugin.json bắt buộc kèm skills/.app.json/.mcp.json/hooks; CODEOWNERS bắt review. Không có LICENSE gốc, license từng plugin; plugin do bên thứ ba cung cấp, một số chủ đề bảo mật tấn công. 12.560★ 21/12/2026. 22 §9p. code-read một phần, chưa chạy mã, chưa chạy test. Kiểm 2026-12-22; commit 9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4.",
+      "section": "22",
+      "id": "openai-plugins",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#astra-plugins",
+      "last_verified_at": "2026-12-22",
+      "verified_ref": "9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/openai/plugins/blob/9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4/README.md",
+        "https://github.com/openai/plugins/blob/9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4/.github/CODEOWNERS",
+        "https://github.com/openai/plugins/blob/9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4/plugins/remotion/.codex-plugin/plugin.json"
+      ],
+      "subcategory": "domain-specialist"
+    },
+    {
+      "name": "openai/skills",
+      "repo": "openai/skills",
+      "category": "harness-pack",
+      "license": "Không có LICENSE gốc; license trong từng skill (LICENSE.txt)",
+      "stars": 30630,
+      "open_source": true,
+      "notes": "Danh mục skill Codex (39 curated + 5 system) nay ĐÃ NGỪNG, README chuyển sang openai/plugins; commit cuối 23/6/2026; README nhắc .experimental không có trong cây. 30.630★ 21/12/2026. 22 §9p. code-read một phần, chưa chạy mã, chưa chạy test. Kiểm 2026-12-22; commit 49f948faa9258a0c61caceaf225e179651397431.",
+      "section": "22",
+      "id": "openai-skills",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#astra-skills",
+      "last_verified_at": "2026-12-22",
+      "verified_ref": "49f948faa9258a0c61caceaf225e179651397431",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
+      ],
+      "subcategory": "skill-meta"
+    },
+    {
+      "name": "arjun988/blender-skills",
+      "repo": "arjun988/blender-skills",
+      "category": "harness-pack",
+      "license": "MIT",
+      "stars": 8894,
+      "open_source": true,
+      "notes": "95 skill Blender cho Cursor/Claude Code/Kiro/Codex qua Blender MCP (trùng hai thư mục .claude/.cursor); .mcp.json chạy uvx blender-mcp không ghim phiên bản, chỉ cho Windows; 18 commit, 8.894★. 22 §9p. code-read một phần, chưa chạy mã, chưa chạy test. Kiểm 2026-12-22; commit 7b6c2b12b00c9774d4e504f785db32ce9761f250.",
+      "section": "22",
+      "id": "arjun988-blender-skills",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#astra-blender-skills",
+      "last_verified_at": "2026-12-22",
+      "verified_ref": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/README.md",
+        "https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.mcp.json",
+        "https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/CLAUDE.md"
+      ],
+      "subcategory": "media-creative"
+    },
+    {
+      "name": "iart-ai/motion-skills",
+      "repo": "iart-ai/motion-skills",
+      "category": "motion-design",
+      "license": "MIT",
+      "stars": 3473,
+      "open_source": true,
+      "notes": "Gói skill motion graphics (10 lõi, 56+ ở 19 gói) đồng bộ hằng ngày từ repo gói khác, kèm local studio npx iart-motion và liên kết utm tới dịch vụ trả phí iArt; 21 commit, 3.473★. 22 §9p. code-read một phần, chưa chạy mã, chưa chạy test. Kiểm 2026-12-22; commit eaa73411fc299ef205c89ada88f0d74f018378d1.",
+      "section": "22",
+      "id": "iart-motion-skills",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#astra-motion-skills",
+      "last_verified_at": "2026-12-22",
+      "verified_ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/iart-ai/motion-skills/blob/eaa73411fc299ef205c89ada88f0d74f018378d1/README.md",
+        "https://github.com/iart-ai/motion-skills/blob/eaa73411fc299ef205c89ada88f0d74f018378d1/AGENTS.md",
+        "https://github.com/iart-ai/motion-skills/blob/eaa73411fc299ef205c89ada88f0d74f018378d1/skills.sync.json"
+      ]
+    },
+    {
+      "name": "petergpt/cpp-3d-styles",
+      "repo": "petergpt/cpp-3d-styles",
+      "category": "motion-design",
+      "license": "MIT (loại trừ cảnh quay OpenAI và Apple)",
+      "stars": 2548,
+      "open_source": true,
+      "notes": "630 phong cách phim 3D bằng C++ (công thức + mã + phim 6 giây), skill code-to-video-cpp, phim dài dựng lại cảnh Sora và WWDC24 (loại trừ phần gốc, ghi không liên kết); 13 commit một người, 6.876 tệp; 2.548★. 22 §9p. code-read một phần, chưa chạy mã, chưa chạy test. Kiểm 2026-12-22; commit 21d98c164488e72c8a36d21b4824247d39ea9118.",
+      "section": "22",
+      "id": "petergpt-cpp-3d-styles",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#astra-cpp-3d-styles",
+      "last_verified_at": "2026-12-22",
+      "verified_ref": "21d98c164488e72c8a36d21b4824247d39ea9118",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/petergpt/cpp-3d-styles/blob/21d98c164488e72c8a36d21b4824247d39ea9118/README.md",
+        "https://github.com/petergpt/cpp-3d-styles/blob/21d98c164488e72c8a36d21b4824247d39ea9118/LICENSE",
+        "https://github.com/petergpt/cpp-3d-styles/blob/21d98c164488e72c8a36d21b4824247d39ea9118/films/README.md",
+        "https://github.com/petergpt/cpp-3d-styles/blob/21d98c164488e72c8a36d21b4824247d39ea9118/films/parkour/README.md"
+      ]
+    },
+    {
+      "name": "wrong-nebula/sculta",
+      "repo": "wrong-nebula/sculta",
+      "category": "cad-bim",
+      "license": "GPL-3.0-or-later",
+      "stars": 34857,
+      "open_source": true,
+      "notes": "Engine mô hình 3D đa diện Rust thuần cho agent (CLI, WASM, MCP 4 công cụ; Sculta-Pipe; xuất GLB/STEP/3MF), đổi tên từ Forma; 668 commit trong 19 ngày, 34.857★ (tạo 2/12/2026); benchmark so với Blender bpy là tự công bố; wasm và launcher dựng sẵn trong cây. 22 §9p. code-read một phần, chưa chạy mã, chưa chạy test. Kiểm 2026-12-22; commit 729f70ed2d481e4f271a4d2ef160ddcc878a7669.",
+      "section": "22",
+      "id": "wrong-nebula-sculta",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#astra-sculta",
+      "last_verified_at": "2026-12-22",
+      "verified_ref": "729f70ed2d481e4f271a4d2ef160ddcc878a7669",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/wrong-nebula/sculta/blob/729f70ed2d481e4f271a4d2ef160ddcc878a7669/README.md",
+        "https://github.com/wrong-nebula/sculta/blob/729f70ed2d481e4f271a4d2ef160ddcc878a7669/LICENSE",
+        "https://github.com/wrong-nebula/sculta/blob/729f70ed2d481e4f271a4d2ef160ddcc878a7669/package.json"
+      ]
+    },
+    {
+      "name": "sparkjsdev/spark",
+      "repo": "sparkjsdev/spark",
+      "category": "animation-library",
+      "license": "MIT",
+      "stars": 4152,
+      "open_source": true,
+      "notes": "Bộ kết xuất 3D Gaussian Splatting cho THREE.js (World Labs): PLY/SPZ/SPLAT/KSPLAT/SOG, trộn splat với mesh, shader graph; v2.4.0, 691 commit; dist/ commit sẵn; 4.152★. 22 §9p. code-read một phần, chưa chạy mã, chưa chạy test. Kiểm 2026-12-22; commit 99c8cfa7de41e0defa189397acca2e46071a9ddb.",
+      "section": "22",
+      "id": "sparkjsdev-spark",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#astra-spark",
+      "last_verified_at": "2026-12-22",
+      "verified_ref": "99c8cfa7de41e0defa189397acca2e46071a9ddb",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/sparkjsdev/spark/blob/99c8cfa7de41e0defa189397acca2e46071a9ddb/README.md",
+        "https://github.com/sparkjsdev/spark/blob/99c8cfa7de41e0defa189397acca2e46071a9ddb/LICENSE",
+        "https://github.com/sparkjsdev/spark/blob/99c8cfa7de41e0defa189397acca2e46071a9ddb/package.json"
       ]
     }
   ]
