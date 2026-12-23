@@ -1,10 +1,10 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: Mô hình, dữ liệu & tài liệu (93 hồ sơ, từ 6 điểm)
+# Kho áp dụng: Mô hình, dữ liệu & tài liệu (94 hồ sơ, từ 6 điểm)
 
 Sắp xếp theo điểm giảm dần. Điểm là chỉ số ưu tiên theo [RUBRIC](../RUBRIC.md), không phải phán quyết chất lượng; đọc hồ sơ gốc và làm [danh sách kiểm trước khi áp dụng](../README.md#kiểm-trước-khi-áp-dụng) trước khi dùng.
 
-Danh mục: `data` (24), `data-curation` (14), `document-intelligence` (12), `inference` (12), `speech` (10), `model-training` (9), `rag` (5), `computer-vision` (3), `vector-db` (3), `image-gen` (1)
+Danh mục: `data` (24), `data-curation` (14), `document-intelligence` (12), `inference` (12), `speech` (11), `model-training` (9), `rag` (5), `computer-vision` (3), `vector-db` (3), `image-gen` (1)
 
 | Điểm | Dự án | Dùng cho | License | Bằng chứng | Cờ | Tóm tắt |
 |---|---|---|---|---|---|---|

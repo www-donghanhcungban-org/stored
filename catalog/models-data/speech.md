@@ -2,7 +2,7 @@
 
 # speech — Mô hình, dữ liệu & tài liệu
 
-[← Mục lục catalog](../README.md) · 56 hồ sơ.
+[← Mục lục catalog](../README.md) · 57 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|

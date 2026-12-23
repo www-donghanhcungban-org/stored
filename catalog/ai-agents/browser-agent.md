@@ -2,7 +2,7 @@
 
 # browser-agent — AI agent, skill & điều phối
 
-[← Mục lục catalog](../README.md) · 44 hồ sơ.
+[← Mục lục catalog](../README.md) · 45 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
