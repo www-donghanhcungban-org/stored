@@ -1,6 +1,6 @@
 # Nguồn mới theo hạng mục (discovery)
 
-3,338 repo chưa có hồ sơ trong kho, chia theo 173 mục lá, tối đa 20 mỗi mục. Kiểm ngày 2026-12-23. Đủ 20 nguồn: 162 mục; thiếu: 11 mục.
+3.338 repo chưa có hồ sơ trong kho, chia theo 173 mục lá, tối đa 20 mỗi mục. Kiểm ngày 2026-12-23. Đủ 20 nguồn: 162 mục; thiếu: 11 mục.
 
 ## Tiêu chí và giới hạn
 
