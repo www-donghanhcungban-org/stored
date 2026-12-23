@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2822,
+    "count": 2823,
     "schema_version": 2
   },
   "projects": [
@@ -64096,6 +64096,32 @@
         "https://github.com/sparkjsdev/spark/blob/99c8cfa7de41e0defa189397acca2e46071a9ddb/README.md",
         "https://github.com/sparkjsdev/spark/blob/99c8cfa7de41e0defa189397acca2e46071a9ddb/LICENSE",
         "https://github.com/sparkjsdev/spark/blob/99c8cfa7de41e0defa189397acca2e46071a9ddb/package.json"
+      ]
+    },
+    {
+      "name": "walidboulanouar/freefall",
+      "repo": "walidboulanouar/freefall",
+      "category": "browser-agent",
+      "license": "MIT",
+      "stars": 40453,
+      "open_source": true,
+      "notes": "Agent giọng nói + màn hình cho macOS (Windows/Linux preview): nghe lệnh rồi nhấp/gõ; nhiều nhà cung cấp mô hình; dry-run mặc định ở CLI, Esc hai lần để dừng, xác nhận hành động không đảo ngược, bôi đen ô mật khẩu kiểu fail-closed, cập nhật ký Ed25519 khoá ngoài GitHub, SBOM/provenance; BENCHMARKS tự đo có ghi cả một lần xoá không hỏi. MIT. Rủi ro: quyền màn hình/trợ năng rất lớn, install.sh gỡ cách ly Gatekeeper và app chưa công chứng, 40k★ và 2.428 PR sau 8 ngày với 65 commit (chưa kết luận), tài trợ looot. ★ 23/12/2026: 40.453, 6.773 fork; tạo 15/12/2026; mục 11 ub-freefall. code-read một phần, chưa chạy mã. Kiểm 2026-12-23; commit 5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d.",
+      "section": "11",
+      "id": "walidboulanouar-freefall",
+      "profile_path": "11-browser-computer-use-sandbox/README.md",
+      "profile_anchor": "11-browser-computer-use-sandbox/README.md#ub-freefall",
+      "last_verified_at": "2026-12-23",
+      "verified_ref": "5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/walidboulanouar/freefall/blob/5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d/README.md",
+        "https://github.com/walidboulanouar/freefall/blob/5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d/LICENSE",
+        "https://github.com/walidboulanouar/freefall/blob/5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d/SECURITY.md",
+        "https://github.com/walidboulanouar/freefall/blob/5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d/BENCHMARKS.md",
+        "https://github.com/walidboulanouar/freefall/blob/5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d/docs/install.sh",
+        "https://github.com/walidboulanouar/freefall/blob/5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d/.github/workflows/release.yml",
+        "https://github.com/walidboulanouar/freefall/blob/5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d/src/freefall/update.py",
+        "https://github.com/walidboulanouar/freefall/blob/5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d/src/freefall/telemetry.py"
       ]
     }
   ]

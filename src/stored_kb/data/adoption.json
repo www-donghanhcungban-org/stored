@@ -319,6 +319,31 @@
       "summary": "Ứng dụng Next.js demo: chat điều khiển desktop ảo E2B bằng OpenAI computer use (model đặt trong lib/config.ts là `gpt-5.4`), stream hành động qua SSE…"
     },
     {
+      "id": "walidboulanouar-freefall",
+      "name": "walidboulanouar/freefall",
+      "repo": "walidboulanouar/freefall",
+      "url": null,
+      "group": "ai-agents",
+      "category": "browser-agent",
+      "use_for": "agent điều khiển trình duyệt/máy",
+      "score": 9,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT",
+      "verification_level": "code-read",
+      "verified_ref": "5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d",
+      "last_verified_at": "2026-12-23",
+      "profile": "11-browser-computer-use-sandbox/README.md#ub-freefall",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/11-browser-computer-use-sandbox/README.md#ub-freefall",
+      "summary": "Agent giọng nói + màn hình cho macOS (Windows/Linux preview): nghe lệnh rồi nhấp/gõ;"
+    },
+    {
       "id": "code-review-benchmark",
       "name": "Code Review Bench (Martian)",
       "repo": "withmartian/code-review-benchmark",

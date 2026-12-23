@@ -2358,3 +2358,10 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Bảy repo mới (openai/plugins, openai/skills, arjun988/blender-skills, iart-ai/motion-skills, petergpt/cpp-3d-styles, wrong-nebula/sculta, sparkjsdev/spark): clone `--depth 1 --filter=blob:none` rồi `git fetch --depth`; đọc README, license, manifest, cây thư mục và một số tệp chính; commit đã đọc ghi trong từng hồ sơ.
 - WebSearch 22/12/2026 cho Sculta: tympanus.net/codrops, alternativeto.net, lobehub.com, ai-tldr.dev, skillsllm.com (tóm tắt kết quả, chưa mở trang gốc); số sao trên các trang theo dõi lệch theo ngày chụp.
 - Ba tác vụ đọc mã giao cho agent con bị dừng vì giới hạn dùng của tài khoản; phần đọc mã còn lại do phiên chính làm trực tiếp. Không cài, không chạy mã, không chạy test.
+
+## Bổ sung 2026-12-23 (walidboulanouar/freefall → mục 11)
+
+- Link người dùng gửi (23/12/2026). Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=2000` tại `5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d`; đã đọc README, LICENSE, SECURITY.md, BENCHMARKS.md, docs/install.sh, release.yml, update.py, telemetry.py (nhiều tệp chỉ đọc phần đầu).
+- Số liệu 23/12/2026: GitHub search API (40.453★, 6.773 fork, 2.442 mục mở, 478 issue và 2.428 PR mọi trạng thái, MIT, tạo 15/12/2026, push 23/12/2026).
+- WebSearch 23/12/2026: cybernews.com, mezha.ua, alphasignal.ai, besthub.dev và các trang tổng hợp (chỉ thấy tóm tắt, chưa mở); số sao trên các trang lệch nhau theo thời điểm.
+- Không cài, không chạy, không chạy test; mức kiểm là code-read một phần.
