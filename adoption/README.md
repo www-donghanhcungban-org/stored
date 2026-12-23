@@ -27,7 +27,7 @@ Lớp chắt lọc trên [catalog](../catalog/README.md): chấm 2810 hồ sơ t
 |---|---|---|
 | [AI agent, skill & điều phối](by-group/ai-agents.md) | 361 | 108 |
 | [Đánh giá, an toàn & chất lượng](by-group/trust.md) | 261 | 130 |
-| [Thiết kế, giao diện & media](by-group/design-media.md) | 110 | 36 |
+| [Thiết kế, giao diện & media](by-group/design-media.md) | 111 | 37 |
 | [Mô hình, dữ liệu & tài liệu](by-group/models-data.md) | 92 | 45 |
 | [Kỹ thuật phần mềm & vận hành](by-group/software.md) | 70 | 46 |
 | [Tự động hóa & quy trình](by-group/automation.md) | 67 | 29 |

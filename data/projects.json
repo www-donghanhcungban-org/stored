@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2810,
+    "count": 2811,
     "schema_version": 2
   },
   "projects": [
@@ -63782,6 +63782,40 @@
         "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/mcp/redact.ts",
         "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/.github/workflows/ci.yml",
         "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/bench/REPORT.md"
+      ]
+    },
+    {
+      "name": "huybndc/prompting-ui-mcp",
+      "repo": "huybndc/prompting-ui-mcp",
+      "category": "design-skill",
+      "license": "Apache-2.0",
+      "stars": 2,
+      "open_source": true,
+      "notes": "Hai MCP server cục bộ cho coding agent làm UI: prompting-catalog (tra 161 specimen, 29 kit, 15 template, ngoại tuyến) và prompting-studio (chụp trang localhost ở 3 cỡ, kịch bản tối đa 30 bước, studio_check quét tay chạm/chữ ô nhập/tràn ngang bằng bộ quét xác định + Impeccable từ cache npx); chặn chụp ngoài loopback, origin-guard chống DNS rebinding. Repo thực ra là cả ứng dụng Next.js (Forge, Desk gửi prompt vào agent qua tmux, voice, quét dự án, duyệt mockup) có gọi api.groq.com. Rủi ro: repo vài giờ tuổi, 2★, 5 commit một tác giả, không CI, phạm vi README hẹp hơn mã, dữ liệu rời máy qua Groq, nhúng mã Magic UI/HyperUI (MIT). ★ 20/12/2026: 2, 2 fork; mục 06 ch-prompting-ui-mcp. code-read, chưa chạy mã, chưa chạy test. Kiểm 2026-12-20; commit a3c0eaa0d5978d72d20206a0f6551baf053a47dc.",
+      "section": "06",
+      "id": "huybndc-prompting-ui-mcp",
+      "profile_path": "06-ui-ux-design/README.md",
+      "profile_anchor": "06-ui-ux-design/README.md#ch-prompting-ui-mcp",
+      "last_verified_at": "2026-12-20",
+      "verified_ref": "a3c0eaa0d5978d72d20206a0f6551baf053a47dc",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/README.md",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/LICENSE",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/NOTICE",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/THIRD_PARTY_NOTICES.md",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/package.json",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/docs/prompting-features.md",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/mcp/catalog.mjs",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/mcp/studio.mjs",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/mcp/design-check.mjs",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/mcp/phone-check.mjs",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/src/lib/studio.ts",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/src/lib/origin-guard.ts",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/src/lib/groq.ts",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/src/lib/desk-session.ts",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/src/lib/desk-send.ts",
+        "https://github.com/huybndc/prompting-ui-mcp/blob/a3c0eaa0d5978d72d20206a0f6551baf053a47dc/src/lib/project-scan.ts"
       ]
     }
   ]

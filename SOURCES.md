@@ -2310,3 +2310,10 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Số liệu 20/12/2026: GitHub search API (89.023★, 6.135 fork, 36 issue và PR mở, MIT, tạo 18/6/2026, push 17/12/2026).
 - WebSearch 20/12/2026: letsdatascience.com, korben.info, star-history.com (đọc qua kết quả tìm, chưa mở trang gốc); số sao trên các trang theo dõi lệch theo ngày.
 - Không chạy mã, không chạy test; mức kiểm là code-read một phần.
+
+## Bổ sung 2026-12-20 (huybndc/prompting-ui-mcp → mục 06)
+
+- Link người dùng gửi qua liên kết chuyển hướng Facebook (20/12/2026); giải mã tham số `u` ra github.com/huybndc/prompting-ui-mcp, không mở trang Facebook. Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=300` tại `a3c0eaa0d5978d72d20206a0f6551baf053a47dc`; đã đọc README, LICENSE, NOTICE, THIRD_PARTY_NOTICES, package.json, các tệp MCP và lib liệt kê trong hồ sơ.
+- Số liệu 20/12/2026: GitHub search API (2★, 2 fork, 0 issue, Apache-2.0, tạo 20/12/2026 01:17 UTC, push 04:53 UTC); playwright-mcp 41.231★ (19/12/2026).
+- WebSearch 20/12/2026: không có kết quả nhắc repo hay tác giả; kết quả liên quan chỉ là công cụ cùng loại (chưa mở).
+- Không cài, không chạy mã, không chạy test; mức kiểm là code-read.
