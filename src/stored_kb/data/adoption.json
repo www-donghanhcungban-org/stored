@@ -2,13 +2,13 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2809,
+    "source_count": 2810,
     "source_snapshot_date": "2026-12-18",
-    "kept": 1041,
+    "kept": 1042,
     "score_distribution": {
       "9": 215,
       "8": 193,
-      "7": 144,
+      "7": 145,
       "6": 489,
       "5": 796,
       "4": 543,
@@ -13187,6 +13187,31 @@
       "profile": "14-voice-multimodal/README.md#5e-voice-reliability",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/14-voice-multimodal/README.md#5e-voice-reliability",
       "summary": "WebRTC asyncio thấp tầng, cần signaling và lifecycle ở lớp ứng dụng;"
+    },
+    {
+      "id": "kingnish24-chotu-tts",
+      "name": "KingNish24/chotu-tts",
+      "repo": "KingNish24/chotu-tts",
+      "url": null,
+      "group": "models-data",
+      "category": "speech",
+      "use_for": "giọng nói, ASR/TTS",
+      "score": 7,
+      "breakdown": {
+        "applicability": 1,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "Apache-2.0",
+      "verification_level": "code-read",
+      "verified_ref": "44be71cb40c54d71a6cb71a5ca68ff11bf03f092",
+      "last_verified_at": "2026-12-23",
+      "profile": "14-voice-multimodal/README.md#ub-chotu-tts",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/14-voice-multimodal/README.md#ub-chotu-tts",
+      "summary": "TTS tiếng Anh dưới 1 MB (INT8 991.390 byte), streaming trên CPU bằng ONNX, 8 giọng trộn được, chưng cất từ Kokoro-82M;"
     },
     {
       "id": "liveavatar-agent-skills",

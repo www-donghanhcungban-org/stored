@@ -1,10 +1,10 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: Mô hình, dữ liệu & tài liệu (92 hồ sơ, từ 6 điểm)
+# Kho áp dụng: Mô hình, dữ liệu & tài liệu (93 hồ sơ, từ 6 điểm)
 
 Sắp xếp theo điểm giảm dần. Điểm là chỉ số ưu tiên theo [RUBRIC](../RUBRIC.md), không phải phán quyết chất lượng; đọc hồ sơ gốc và làm [danh sách kiểm trước khi áp dụng](../README.md#kiểm-trước-khi-áp-dụng) trước khi dùng.
 
-Danh mục: `data` (24), `data-curation` (14), `document-intelligence` (12), `inference` (12), `speech` (9), `model-training` (9), `rag` (5), `computer-vision` (3), `vector-db` (3), `image-gen` (1)
+Danh mục: `data` (24), `data-curation` (14), `document-intelligence` (12), `inference` (12), `speech` (10), `model-training` (9), `rag` (5), `computer-vision` (3), `vector-db` (3), `image-gen` (1)
 
 | Điểm | Dự án | Dùng cho | License | Bằng chứng | Cờ | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -83,6 +83,7 @@ Danh mục: `data` (24), `data-curation` (14), `document-intelligence` (12), `in
 | 7 | [OpenRLHF](../../25-model-adaptation-post-training/README.md#n2-openrlhf) | huấn luyện/tinh chỉnh model | Apache-2.0 | đọc mã 2026-11-23 | — | Khung hậu huấn luyện RL cho LLM chạy Ray + vLLM + DeepSpeed, hỗ trợ PPO, REINFORCE++, RLOO, GRPO, Dr. |
 | 7 | [Docling](../../26-document-intelligence-ocr/README.md#docling-factory) | truy hồi tăng cường (RAG) | MIT | đọc mã 2026-11-04 | có điểm ghi (chưa xác minh) | Parse PDF/Office/HTML/EPUB/email/audio sang Markdown/JSON cho RAG, có OCR, VLM, MCP, docling-serve; |
 | 7 | [aiortc](../../14-voice-multimodal/README.md#5e-voice-reliability) | giọng nói, ASR/TTS | BSD-3-Clause | đọc mã 2026-11-02 | — | WebRTC asyncio thấp tầng, cần signaling và lifecycle ở lớp ứng dụng; |
+| 7 | [KingNish24/chotu-tts](../../14-voice-multimodal/README.md#ub-chotu-tts) | giọng nói, ASR/TTS | Apache-2.0 | đọc mã 2026-12-23 | — | TTS tiếng Anh dưới 1 MB (INT8 991.390 byte), streaming trên CPU bằng ONNX, 8 giọng trộn được, chưng cất từ Kokoro-82M; |
 | 7 | [LiveAvatar Agent Skills](../../14-voice-multimodal/README.md#xlsx-2026-11-23-liveavatar-agent-skills) | giọng nói, ASR/TTS | MIT | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | 4 skill văn bản (liveavatar-demo, integrate, debug, feedback) cho agent tích hợp avatar hội thoại thời gian thực của LiveAvatar (HeyGen): tách backen… |
 | 7 | [Silero VAD](../../14-voice-multimodal/README.md#5e-voice-reliability) | giọng nói, ASR/TTS | MIT | đọc mã 2026-11-02 | — | VAD streaming; |
 | 7 | [SpeechBrain](../../14-voice-multimodal/README.md#nt-speechbrain-toolkit) | giọng nói, ASR/TTS | Apache-2.0 (mã); license từng model pretrained trên Hugging Face khác nhau (chưa xác minh) | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Bộ công cụ PyTorch cho ASR, TTS, nhận dạng người nói, tách nguồn, với hơn 200 recipe huấn luyện dạng cặp `train.py` và `hparams/\*.yaml`. |
