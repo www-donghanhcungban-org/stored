@@ -9,8 +9,8 @@
       "missing",
       "not_adding"
     ],
-    "updated": "2026-12-18",
-    "count": 171,
+    "updated": "2026-12-19",
+    "count": 172,
     "current_batch": {
       "stored_base": "ed37692..a147236 (24/11–14/12/2026)",
       "xt_commit": "v3.37.0 (bản cài trong .xtemplates); ff07ef7 (đọc lại control của XT-H-164…167 khi gửi đề xuất)",
@@ -4814,6 +4814,24 @@
       "existing_coverage": "XC-DOCAI-025 đòi test kích hoạt tất định cho skill; không có control về quảng bá/giới thiệu thương mại nhúng trong chỉ dẫn skill, cũng không có control về cổng bố cục cho media sinh tự động. Chưa grep thêm ngoài khung đã cài.",
       "xt_evidence": [],
       "note": "Cân nhắc và không đề xuất: hẹp (video sinh bằng mã) và một repo mới 12 ngày; ghi để theo dõi nếu có thêm skill nhúng liên kết giới thiệu."
+    },
+    {
+      "id": "XT-H-172",
+      "date": "2026-12-19",
+      "stored_ref": [
+        "11 ub-overtake (19/12/2026)"
+      ],
+      "profile_anchors": [
+        "11-browser-computer-use-sandbox/README.md#ub-overtake"
+      ],
+      "lesson": "Agent điều khiển trình duyệt thật (morunai/overtake): (1) quyền điều khiển loại trừ hai chiều được cưỡng chế ở tiện ích, không chỉ ở lời nhắc: người lái thì lệnh agent bị từ chối, agent lái thì input người bị chặn; (2) chính sách CDP đặt ở bên có thẩm quyền (tiện ích), kèm bảng từ chối có lý do hiện cho agent, MCP server kiểm nhưng không được tin; (3) tự cập nhật chỉ nhận bản có chứng thực nguồn gốc ràng buộc với id số của repo và workflow, không cập nhật khi agent đang lái. Điểm yếu tự ghi: prompt injection nằm ngoài phạm vi, sandbox script trên Node 24 không chặn được mạng. Đọc mã ở commit ghi trong hồ sơ, chưa chạy.",
+      "xt_ids": [
+        "AI-AGENT-025"
+      ],
+      "column": "not_adding",
+      "existing_coverage": "AI-AGENT-025 xét mức T0–T4 của hành động trên UI theo tác động phần tử đích và đưa qua HITL; chưa grep thêm control riêng về cưỡng chế loại trừ người/agent hay danh sách từ chối lệnh CDP ở bên có thẩm quyền.",
+      "xt_evidence": [],
+      "note": "Cân nhắc và không đề xuất ngay: dự án 4 tuần 11 sao, chưa chạy mã; ghi để đối chiếu nếu có thêm công cụ cùng mô hình."
     }
   ]
 }

@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2809,
+    "count": 2810,
     "schema_version": 2
   },
   "projects": [
@@ -63742,6 +63742,39 @@
         "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
         "https://huggingface.co/blaze-voice-ai/vienue-v3-turbo-enhanced",
         "https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX"
+      ]
+    },
+    {
+      "name": "morunai/overtake",
+      "repo": "morunai/overtake",
+      "category": "browser-agent",
+      "license": "MIT",
+      "stars": 11,
+      "open_source": true,
+      "notes": "Tiện ích Chrome MV3 + broker cục bộ + MCP server: agent điều khiển cửa sổ 'Space' riêng trong hồ sơ Chrome thật đã đăng nhập, có chuyển quyền người ↔ agent; chính sách CDP phía tiện ích, che bí mật trong kết quả mạng, sandbox browser_run (Node permission model), tự cập nhật có chứng thực Sigstore. Rủi ro: quyền rất rộng (debugger, <all_urls>) trong phiên đã đăng nhập, prompt injection tự ghi là ngoài phạm vi, mã tự cập nhật từ repo một người, 4 tuần tuổi, 11★, 16 issue mở, benchmark tự đo. ★ 19/12/2026: 11, 2 fork; mục 11 ub-overtake. code-read, chưa chạy mã, chưa chạy test. Kiểm 2026-12-19; commit 230029ebba671587848118834024592f99fb163d.",
+      "section": "11",
+      "id": "morunai-overtake",
+      "profile_path": "11-browser-computer-use-sandbox/README.md",
+      "profile_anchor": "11-browser-computer-use-sandbox/README.md#ub-overtake",
+      "last_verified_at": "2026-12-19",
+      "verified_ref": "230029ebba671587848118834024592f99fb163d",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/README.md",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/LICENSE",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/SECURITY.md",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/package.json",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/docs/auto-update.md",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/extension/manifest.json",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/extension/src/background/cdp-policy.ts",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/bridge/broker.ts",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/bridge/update-verify.ts",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/bridge/updater.ts",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/bridge/release.ts",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/mcp/run.ts",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/mcp/redact.ts",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/.github/workflows/ci.yml",
+        "https://github.com/morunai/overtake/blob/230029ebba671587848118834024592f99fb163d/bench/REPORT.md"
       ]
     }
   ]
