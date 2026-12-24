@@ -2403,3 +2403,7 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) tại `50a6a729f009597b3d1b992af475c455bec777ba`.
 - [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) tại `ae2ecc20970ff982a7f2cc7b145d859e1df9ef21`.
 - [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) tại `5937afd3cd2fd271d0655bf166c1e115dc817f4c`.
+
+## Bổ sung 2026-12-24 (rive-app/rive-wasm)
+
+- [rive-app/rive-wasm](https://github.com/rive-app/rive-wasm) tại `bc5b5f8399b49109dd5fff62cb4f2d00e108f31f`.
