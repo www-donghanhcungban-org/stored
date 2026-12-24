@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2840,
+    "count": 2841,
     "schema_version": 2
   },
   "projects": [
@@ -64494,6 +64494,26 @@
       "sources": [
         "https://github.com/prathameshagrawal/design-anti-slop/blob/5937afd3cd2fd271d0655bf166c1e115dc817f4c/README.md",
         "https://github.com/prathameshagrawal/design-anti-slop/blob/5937afd3cd2fd271d0655bf166c1e115dc817f4c/skills/design-anti-slop/SKILL.md"
+      ]
+    },
+    {
+      "name": "rive-app/rive-wasm",
+      "repo": "rive-app/rive-wasm",
+      "category": "animation-library",
+      "license": "MIT",
+      "stars": 1082,
+      "open_source": true,
+      "notes": "Runtime web (JavaScript/TypeScript + WASM) để chạy tệp `.riv` của Rive. Chỉ runtime là mã mở (MIT); tạo tệp `.riv` dùng Rive Editor hoặc CLI của hãng. Liên kết `rive-app/rive` trong một bài đăng không truy cập công khai được. ★ 2026-12-24: 1082; docs-read, chưa chạy. commit bc5b5f8399b49109dd5fff62cb4f2d00e108f31f.",
+      "section": "22",
+      "id": "rive-app-rive-wasm",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#ch-rive-wasm",
+      "last_verified_at": "2026-12-24",
+      "verified_ref": "bc5b5f8399b49109dd5fff62cb4f2d00e108f31f",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/rive-app/rive-wasm/blob/bc5b5f8399b49109dd5fff62cb4f2d00e108f31f/README.md",
+        "https://github.com/rive-app/rive-wasm/blob/bc5b5f8399b49109dd5fff62cb4f2d00e108f31f/LICENSE"
       ]
     }
   ]

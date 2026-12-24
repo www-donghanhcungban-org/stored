@@ -2108,3 +2108,18 @@ Hồ sơ lập trong đợt nâng trần thứ hai: đọc mã hoặc tài liệ
 | Rủi ro | `execute_blender_code` chạy Python tuỳ ý trong Blender. Telemetry nội dung là opt-in; bản ghi ẩn danh tối thiểu tắt bằng `DISABLE_TELEMETRY=true` |
 | Số liệu | 41.071★ (24/12/2026) |
 | Nguồn | [README.md](https://github.com/ahujasid/mcp-for-blender/blob/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/README.md) · [LICENSE](https://github.com/ahujasid/mcp-for-blender/blob/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/LICENSE) |
+
+<a id="ch-rive-wasm"></a>
+
+## rive-app/rive-wasm (ảnh danh sách công cụ animation, hồ sơ đọc tài liệu, 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/rive-app/rive-wasm |
+| Mô tả | Runtime web (JavaScript/TypeScript + WASM) để chạy tệp `.riv` của Rive |
+| License | MIT (đọc ở `LICENSE`) |
+| Số liệu | 1.082★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `bc5b5f8399b49109dd5fff62cb4f2d00e108f31f` |
+| Kiểm chứng | docs-read: phần đầu README và LICENSE. Chưa đọc mã, không cài, không chạy |
+| Lưu ý | Chỉ runtime là mã mở (MIT); tạo tệp `.riv` dùng Rive Editor hoặc CLI của hãng. Liên kết `rive-app/rive` trong một bài đăng không truy cập công khai được |
+| Nguồn | [README.md](https://github.com/rive-app/rive-wasm/blob/bc5b5f8399b49109dd5fff62cb4f2d00e108f31f/README.md) · [LICENSE](https://github.com/rive-app/rive-wasm/blob/bc5b5f8399b49109dd5fff62cb4f2d00e108f31f/LICENSE) |

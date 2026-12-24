@@ -2,7 +2,7 @@
 
 # animation-library — Thiết kế, giao diện & media
 
-[← Mục lục catalog](../README.md) · 43 hồ sơ.
+[← Mục lục catalog](../README.md) · 44 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -41,6 +41,7 @@
 | [Lume (3D HTML)](../../22-motion-design-animation/README.md#9n-14-repo-animation) | `lume/lume` | MIT | 1.679 | đọc mã 2026-12-14 | 22 | Phần tử HTML cho cảnh 2D/3D (CSS3D + WebGL), Motor/PropertyAnimator, element-behaviors; |
 | [react-postprocessing](../../22-motion-design-animation/README.md#9m-kiểm-ảnh-20-repo--một-motion-studio-skill-3d-hiệu-ứng-chuyển-động-âm-thanh-xuất-video-ảnh-người-dùng-gửi-đọc-mã-19112026) | `pmndrs/react-postprocessing` | MIT | 1.663 | đọc tài liệu 2026-11-19 | 22 | Bọc thư viện postprocessing cho react-three-fiber: chuỗi hiệu ứng hậu kỳ (Bloom, DepthOfField, Noise, Vignette…) trong `<EffectComposer>`. |
 | [three.quarks](../../22-motion-design-animation/README.md#9m-kiểm-ảnh-20-repo--một-motion-studio-skill-3d-hiệu-ứng-chuyển-động-âm-thanh-xuất-video-ảnh-người-dùng-gửi-đọc-mã-19112026) | `Alchemist0823/three.quarks` | MIT | 1.237 | đọc tài liệu 2026-11-19 | 22 | Hệ hạt và thư viện VFX hiệu năng cao cho three.js viết bằng TypeScript. |
+| [rive-app/rive-wasm](../../22-motion-design-animation/README.md#ch-rive-wasm) | `rive-app/rive-wasm` | MIT | 1.082 | đọc tài liệu 2026-12-24 | 22 | Runtime web (JavaScript/TypeScript + WASM) để chạy tệp `.riv` của Rive. |
 | [dotLottie-web](../../22-motion-design-animation/README.md#9h-motion-runtime-verification) | `LottieFiles/dotlottie-web` | MIT | 936 | đọc mã 2026-11-02 | 22 | Lottie/dotLottie WASM runtime; |
 | [ranim](../../22-motion-design-animation/README.md#ch-ranim) | `AzurIce/ranim` | MIT | 662 | đọc tài liệu 2026-11-23 | 22 | Engine animation Rust/wgpu, API Rust; |
 | [manim-web](../../22-motion-design-animation/README.md#ch-manim-web) | `maloyan/manim-web` | MIT | 522 | đọc tài liệu 2026-11-23 | 22 | Port Manim sang TypeScript; |
