@@ -2,7 +2,7 @@
 
 # Catalog theo nhóm, danh mục và danh mục con
 
-Sinh từ `data/projects.json` (2832 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
+Sinh từ `data/projects.json` (2837 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
 
 Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính năng đã chắt lọc kèm cách áp dụng) và [GUIDES.md](../GUIDES.md).
 
@@ -53,7 +53,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [quality-gate](trust/quality-gate.md) | 123 | Test unit/integration (28), E2E & trình duyệt (6), Visual regression & accessibility (19), Phân tích tĩnh & lint (23), Eval skill/agent (10), Hợp đồng API & schema (14), Hiệu năng & tải (16), Cổng phát hành & review (7) |
 | [checklist](trust/checklist.md) | 30 | — |
 
-## Mô hình, dữ liệu & tài liệu (380)
+## Mô hình, dữ liệu & tài liệu (381)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
@@ -66,9 +66,9 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [document-intelligence](models-data/document-intelligence.md) | 25 | — |
 | [computer-vision](models-data/computer-vision.md) | 27 | — |
 | [image-gen](models-data/image-gen.md) | 12 | — |
-| [speech](models-data/speech.md) | 58 | — |
+| [speech](models-data/speech.md) | 59 | — |
 
-## Thiết kế, giao diện & media (424)
+## Thiết kế, giao diện & media (428)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
@@ -77,7 +77,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [design-skill](design-media/design-skill.md) | 58 | — |
 | [layout-template](design-media/layout-template.md) | 20 | — |
 | [ai-ui-generator](design-media/ai-ui-generator.md) | 8 | — |
-| [animation-library](design-media/animation-library.md) | 39 | — |
+| [animation-library](design-media/animation-library.md) | 43 | — |
 | [motion-design](design-media/motion-design.md) | 36 | — |
 | [video-engine](design-media/video-engine.md) | 40 | — |
 | [agentic-video](design-media/agentic-video.md) | 56 | — |

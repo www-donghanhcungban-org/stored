@@ -2022,3 +2022,89 @@ Hồ sơ lập trong đợt nâng trần thứ hai: đọc mã hoặc tài liệ
 | Kiểm thử | Không có thư mục workflow (chỉ thấy tệp, chưa xem kết quả chạy) |
 | Lưu ý | Commit cuối ở HEAD là 04/11/2019: coi như không còn bảo trì. Phải phục vụ `gif.worker.js` kèm theo |
 | Nguồn | [README.md](https://github.com/jnordberg/gif.js/blob/92d27a02841339e202c75150dcf6fe5f4fa42ec5/README.md) · [LICENSE](https://github.com/jnordberg/gif.js/blob/92d27a02841339e202c75150dcf6fe5f4fa42ec5/LICENSE) · [package.json](https://github.com/jnordberg/gif.js/blob/92d27a02841339e202c75150dcf6fe5f4fa42ec5/package.json) |
+
+<a id="ch-lenis"></a>
+
+## darkroomengineering/lenis (ảnh "20 repo cho Claude Code", hồ sơ đọc tài liệu, 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/darkroomengineering/lenis |
+| Mô tả | Thư viện cuộn mượt cho web |
+| License | MIT |
+| Số liệu | 18.001★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `49f9539f2974271aff4fff0acc03012150b52a1c` |
+| Kiểm chứng | docs-read: README, file license và tệp dẫn dưới, có chỗ chỉ đọc phần liên quan. Chưa đọc mã, không cài, không chạy |
+| Lưu ý | Can thiệp hành vi cuộn gốc: kiểm bàn phím, `prefers-reduced-motion` và thiết bị cảm ứng trước khi dùng |
+| Nguồn | [README.md](https://github.com/darkroomengineering/lenis/blob/49f9539f2974271aff4fff0acc03012150b52a1c/README.md) · [LICENSE](https://github.com/darkroomengineering/lenis/blob/49f9539f2974271aff4fff0acc03012150b52a1c/LICENSE) · [package.json](https://github.com/darkroomengineering/lenis/blob/49f9539f2974271aff4fff0acc03012150b52a1c/package.json) |
+
+<a id="ch-theatre"></a>
+
+## theatre-js/theatre (ảnh "20 repo cho Claude Code", hồ sơ đọc tài liệu, 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/theatre-js/theatre |
+| Mô tả | Trình keyframe trực quan cho hoạt cảnh web và 3D |
+| License | Apache-2.0 (`@theatre/core`); `@theatre/studio` là AGPL-3.0 |
+| Số liệu | 13.419★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `6ea82b938ea49609489f6377ded693ccc6ee8f5b` |
+| Kiểm chứng | docs-read: README, file license và tệp dẫn dưới, có chỗ chỉ đọc phần liên quan. Chưa đọc mã, không cài, không chạy |
+| Lưu ý | Studio dùng AGPL-3.0, chỉ core là Apache-2.0. Commit cuối ở repo công khai 04/2024; README nói đã tạm chuyển phát triển sang repo riêng |
+| Nguồn | [README.md](https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/README.md) · [LICENSE](https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/LICENSE) · [packages/studio/LICENSE](https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/studio/LICENSE) |
+
+<a id="ch-rapier"></a>
+
+## dimforge/rapier (ảnh "20 repo cho Claude Code", hồ sơ đọc tài liệu, 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/dimforge/rapier |
+| Mô tả | Engine vật lý 2D/3D viết bằng Rust, có binding TypeScript (WASM) |
+| License | Apache-2.0 |
+| Số liệu | 6.480★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `475caa3ff4646fd9a796b67d14116256f4962bc7` |
+| Kiểm chứng | docs-read: README, file license và tệp dẫn dưới, có chỗ chỉ đọc phần liên quan. Chưa đọc mã, không cài, không chạy |
+| Lưu ý | Là engine mô phỏng, không phải công cụ keyframe; dựng video cần cố định bước thời gian để khung hình lặp lại được |
+| Nguồn | [README.md](https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/README.md) · [LICENSE](https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/LICENSE) · [Cargo.toml](https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/Cargo.toml) |
+
+<a id="ch-lygia"></a>
+
+## patriciogonzalezvivo/lygia (ảnh "20 repo cho Claude Code", hồ sơ đọc tài liệu, 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/patriciogonzalezvivo/lygia |
+| Mô tả | Thư viện hàm shader tái sử dụng cho GLSL, HLSL, Metal, WGSL |
+| License | Prosperity Public License 3.0.0 (phi thương mại, thử thương mại 30 ngày) hoặc Patron License cho người tài trợ |
+| Số liệu | 3.648★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `5a0a52309830c71c67782699d0e92d73f28f42ef` |
+| Kiểm chứng | docs-read: README, file license và tệp dẫn dưới, có chỗ chỉ đọc phần liên quan. Chưa đọc mã, không cài, không chạy |
+| Lưu ý | KHÔNG phải mã nguồn mở: dùng thương mại quá 30 ngày cần license trả phí/tài trợ |
+| Nguồn | [README.md](https://github.com/patriciogonzalezvivo/lygia/blob/5a0a52309830c71c67782699d0e92d73f28f42ef/README.md) · [LICENSE.md](https://github.com/patriciogonzalezvivo/lygia/blob/5a0a52309830c71c67782699d0e92d73f28f42ef/LICENSE.md) |
+
+<a id="ch-mmaudio"></a>
+
+## hkchengrex/MMAudio (ảnh "20 repo cho Claude Code", hồ sơ đọc tài liệu, 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/hkchengrex/MMAudio |
+| Mô tả | Sinh âm thanh đồng bộ từ video hoặc chữ (foley, SFX) |
+| License | Mã MIT; checkpoint CC-BY-NC 4.0 (phi thương mại) |
+| Số liệu | 2.460★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `974010a026c731054592d8f777218bd9d85a6c24` |
+| Kiểm chứng | docs-read: README, file license và tệp dẫn dưới, có chỗ chỉ đọc phần liên quan. Chưa đọc mã, không cài, không chạy |
+| Lưu ý | Model không được dùng thương mại; cần GPU; dữ liệu huấn luyện gồm nhiều tập có điều khoản riêng |
+| Nguồn | [README.md](https://github.com/hkchengrex/MMAudio/blob/974010a026c731054592d8f777218bd9d85a6c24/README.md) · [LICENSE](https://github.com/hkchengrex/MMAudio/blob/974010a026c731054592d8f777218bd9d85a6c24/LICENSE) |
+
+<a id="ch-mcp-for-blender-license"></a>
+
+## ahujasid/mcp-for-blender (tên cũ blender-mcp): license đã đổi (24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| License | GPL-3.0-or-later từ 2.4.0; bản đến 2.3.4 vẫn là MIT. Thay dòng "MIT" trong hồ sơ cũ |
+| Rủi ro | `execute_blender_code` chạy Python tuỳ ý trong Blender. Telemetry nội dung là opt-in; bản ghi ẩn danh tối thiểu tắt bằng `DISABLE_TELEMETRY=true` |
+| Số liệu | 41.071★ (24/12/2026) |
+| Nguồn | [README.md](https://github.com/ahujasid/mcp-for-blender/blob/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/README.md) · [LICENSE](https://github.com/ahujasid/mcp-for-blender/blob/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/LICENSE) |

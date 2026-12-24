@@ -2,7 +2,7 @@
 
 # speech — Mô hình, dữ liệu & tài liệu
 
-[← Mục lục catalog](../README.md) · 58 hồ sơ.
+[← Mục lục catalog](../README.md) · 59 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -49,6 +49,7 @@
 | [aiortc](../../14-voice-multimodal/README.md#5e-voice-reliability) | `aiortc/aiortc` | BSD-3-Clause | 5.124 | đọc mã 2026-11-02 | 14 | WebRTC asyncio thấp tầng, cần signaling và lifecycle ở lớp ứng dụng; |
 | [VieNeu-TTS](../../18-vietnam-community/README.md#ch-vieneu-tts) | `pnnbao97/VieNeu-TTS` | Apache-2.0 | 3.550 | đọc tài liệu 2026-11-23 | 18 | TTS tiếng Việt clone giọng, chạy CPU; |
 | [Kyutai Delayed Streams Modeling (STT/TTS)](../../14-voice-multimodal/README.md#nt-kyutai-delayed-streams) | `kyutai-labs/delayed-streams-modeling` | Mã MIT (phần Python, web client) và Apache-2.0 (phần Rust); trọng số STT CC-BY 4.0; trọng số TTS chưa nêu trong README (chưa xác minh) | 3.055 | đọc mã 2026-11-23 | 14 | Repo hướng dẫn chạy Kyutai STT và TTS streaming theo kỹ thuật Delayed Streams Modeling, có ba cách triển khai: PyTorch (nghiên cứu), máy chủ Rust `moshi-server` qua webs… |
+| [hkchengrex/MMAudio](../../22-motion-design-animation/README.md#ch-mmaudio) | `hkchengrex/MMAudio` | Mã MIT; checkpoint CC-BY-NC 4.0 (phi thương mại) | 2.460 | đọc tài liệu 2026-12-24 | 22 | Sinh âm thanh đồng bộ từ video hoặc chữ (foley, SFX). |
 | [Audio8 TTS](../../14-voice-multimodal/README.md#ch-audio8-tts) | `Edge0-AI/Audio8_TTS` | Apache-2.0 (mã và hai bản 0.6B); 0.1B dùng Audio8 Community | 2.116 | đọc tài liệu 2026-11-23 | 14 | DualAR (theo Fish S2 Pro) 0.6B, clone zero-shot 11 ngôn ngữ (không có vi), ONNX INT4 CPU ~1 GiB, SGLang Omni; |
 | [viXTTS](../../18-vietnam-community/README.md#ch-vixtts) | `thinhlpg/vixtts-demo` | MPL-2.0 (mã demo; weights CPML theo catalog, chưa kiểm) | 517 | đọc tài liệu 2026-11-23 | 18 | XTTS-v2 tiếng Việt, không còn bảo trì; |
 | [V-TTS](../../18-vietnam-community/README.md#ch-v-tts) | `tronghieuit/v-tts` | CC-BY-NC-4.0 | 409 | đọc tài liệu 2026-11-23 | 18 | TTS tiếng Việt 74,8M tham số, 5 giọng, clone giọng zero-shot, app .exe không ký; |
