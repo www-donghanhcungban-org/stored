@@ -1402,3 +1402,33 @@ Hồ sơ lập trong đợt nâng trần thứ hai: đọc mã hoặc tài liệ
 | Giới hạn và rủi ro | README nói bản build từ nguồn không gửi gì về tác giả, Sentry/PostHog/WorkOS chỉ bật khi có env (chưa xác minh); tuy vậy mã daemon import `@sentry/bun` nên cần để biến rỗng. HumanLayer Cloud là dịch vụ thương mại chạy cùng mã. Docker compose dùng mật khẩu mặc định. Sao 12.9k phần lớn đến từ SDK cũ, không phản ánh sản phẩm hiện tại. |
 | So với | 12-factor-agents, vibe-kanban, claude-squad |
 | Nguồn | [README.md](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/README.md) · [LICENSE](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/LICENSE) · [NOTICE](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/NOTICE) · [approvals.ts](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/riptide-daemon/src/agents/claudecode/approvals.ts) · [hooks.json](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/apps/riptide-claude-code-plugin/hooks/hooks.json) · [ci.yml](https://github.com/humanlayer/humanlayer/blob/fb899cd8cba767f0392708efc20d00938dec6a87/.github/workflows/ci.yml) |
+
+<a id="ch-openbot"></a>
+
+## CopilotKit/OpenBot (ảnh người dùng gửi, hồ sơ đọc tài liệu, 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/CopilotKit/OpenBot |
+| Mô tả | Không gian làm việc tự host cho đồng đội AI, cắm được nhiều framework agent qua AG-UI; `package.json` 1.3.3 |
+| License | MIT (đọc ở `LICENSE`) |
+| Số liệu | 16.751★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `8884da6898dc21c8e5184349ce2a6471b2194ff9` |
+| Kiểm chứng | docs-read: README, LICENSE, `package.json` và tài liệu dẫn dưới đây, có chỗ chỉ đọc phần liên quan. Chưa đọc mã, không cài, không chạy |
+| Lưu ý | Phụ thuộc CopilotKit Intelligence (license riêng: bản máy cá nhân cần license miễn phí, production cần bản trả phí). Cài nhóm trên Kubernetes mặc định kết nối dịch vụ quản trị của CopilotKit; telemetry có nhiều đường, xem `docs/TELEMETRY.md` |
+| Nguồn | [README.md](https://github.com/CopilotKit/OpenBot/blob/8884da6898dc21c8e5184349ce2a6471b2194ff9/README.md) · [LICENSE](https://github.com/CopilotKit/OpenBot/blob/8884da6898dc21c8e5184349ce2a6471b2194ff9/LICENSE) · [package.json](https://github.com/CopilotKit/OpenBot/blob/8884da6898dc21c8e5184349ce2a6471b2194ff9/package.json) · [docs/TELEMETRY.md](https://github.com/CopilotKit/OpenBot/blob/8884da6898dc21c8e5184349ce2a6471b2194ff9/docs/TELEMETRY.md) |
+
+<a id="ch-opentag"></a>
+
+## CopilotKit/OpenTag (ảnh người dùng gửi, hồ sơ đọc tài liệu, 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/CopilotKit/OpenTag |
+| Mô tả | Agent tự host cho Slack và Microsoft Teams, runtime Node và agent LangGraph Python; `package.json` 0.4.1 |
+| License | MIT (đọc ở `LICENSE`) |
+| Số liệu | 1.332★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `6c38227c44c4efc0266714ba95f4310406155815` |
+| Kiểm chứng | docs-read: README, LICENSE, `package.json` và tài liệu dẫn dưới đây, có chỗ chỉ đọc phần liên quan. Chưa đọc mã, không cài, không chạy |
+| Lưu ý | Cần `INTELLIGENCE_API_KEY` và `OPENAI_API_KEY`; mặc định gọi API do CopilotKit vận hành |
+| Nguồn | [README.md](https://github.com/CopilotKit/OpenTag/blob/6c38227c44c4efc0266714ba95f4310406155815/README.md) · [LICENSE](https://github.com/CopilotKit/OpenTag/blob/6c38227c44c4efc0266714ba95f4310406155815/LICENSE) · [package.json](https://github.com/CopilotKit/OpenTag/blob/6c38227c44c4efc0266714ba95f4310406155815/package.json) · [setup.md](https://github.com/CopilotKit/OpenTag/blob/6c38227c44c4efc0266714ba95f4310406155815/setup.md) · [deployment/aws/README.md](https://github.com/CopilotKit/OpenTag/blob/6c38227c44c4efc0266714ba95f4310406155815/deployment/aws/README.md) |

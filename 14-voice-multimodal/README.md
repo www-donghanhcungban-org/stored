@@ -1271,3 +1271,18 @@ Hai hồ sơ gốc ([VoiceStudio](#ch-voicestudio), [Voicebox](#ch-voicebox)) đ
 | So với | [`Kokoro-82M`](#ch-kokoro-tts) (model thầy: lớn hơn khoảng 100 lần, giọng nhiều hơn) · Piper (nhiều ngôn ngữ, có giọng tiếng Việt; chưa kiểm lại hôm nay) · KittenTTS nano (chưa có hồ sơ). Bảng so sánh trên model card là của tác giả, tôi chưa kiểm |
 | Tích hợp | Hợp cho đọc thông báo hoặc voice agent tiếng Anh trên thiết bị yếu hay trong trình duyệt. Trước khi dùng: tự nghe với văn bản của mình (số, viết tắt, tên riêng), tự đo TTFA gồm cả chuyển âm vị, dùng ONNX, ghim phiên bản gói và revision model |
 | Nguồn | [model card](https://huggingface.co/KingNish/Chotu-TTS-v0.3/blob/cb381cebf3b28d32156789dd3f43fe87f6c2c764/README.md) · [config.json](https://huggingface.co/KingNish/Chotu-TTS-v0.3/blob/cb381cebf3b28d32156789dd3f43fe87f6c2c764/config.json) · [pyproject.toml](https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/pyproject.toml) · [onnx.py](https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/src/chotu_tts/inference/onnx.py) · [torch.py](https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/src/chotu_tts/inference/torch.py) · [hub.py](https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/src/chotu_tts/cli/hub.py) · [textnorm.py](https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/src/chotu_tts/cli/textnorm.py) · [_cli.py](https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/src/chotu_tts/cli/_cli.py) · [auto-release.yml](https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/.github/workflows/auto-release.yml) · [publish.yml](https://github.com/KingNish24/chotu-tts/blob/44be71cb40c54d71a6cb71a5ca68ff11bf03f092/.github/workflows/publish.yml) · https://pypi.org/project/chotu-tts/ |
+
+<a id="ch-openwhispr"></a>
+
+## OpenWhispr/openwhispr (ảnh người dùng gửi, hồ sơ đọc tài liệu, 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/OpenWhispr/openwhispr |
+| Mô tả | App desktop đọc chính tả bằng giọng nói (macOS, Windows, Linux), chạy model STT cục bộ hoặc cloud; `package.json` 1.12.7, Node ≥ 24 |
+| License | MIT (đọc ở `LICENSE`) |
+| Số liệu | 14.050★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `b8c547fe72304e5b38e9046efe59fd20326bb0b3` |
+| Kiểm chứng | docs-read: README, LICENSE, `package.json` và tài liệu dẫn dưới đây, có chỗ chỉ đọc phần liên quan. Chưa đọc mã, không cài, không chạy |
+| Lưu ý | README tuyên bố không thu thập dữ liệu, không telemetry; tôi chưa kiểm bằng mã. Chế độ cloud gửi âm thanh ra ngoài máy |
+| Nguồn | [README.md](https://github.com/OpenWhispr/openwhispr/blob/b8c547fe72304e5b38e9046efe59fd20326bb0b3/README.md) · [LICENSE](https://github.com/OpenWhispr/openwhispr/blob/b8c547fe72304e5b38e9046efe59fd20326bb0b3/LICENSE) · [package.json](https://github.com/OpenWhispr/openwhispr/blob/b8c547fe72304e5b38e9046efe59fd20326bb0b3/package.json) |

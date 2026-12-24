@@ -2,7 +2,7 @@
 
 # speech — Mô hình, dữ liệu & tài liệu
 
-[← Mục lục catalog](../README.md) · 57 hồ sơ.
+[← Mục lục catalog](../README.md) · 58 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -38,6 +38,7 @@
 | [vosk-api](../../08-awesome-lists-learning/README.md#6c51-ai-ảnh-giọng-nói--deepfake) | `alphacep/vosk-api` | Apache-2.0 | 15.272 | đọc tài liệu 2026-11-18 | 08 | Bộ công cụ nhận dạng tiếng nói ngoại tuyến mã nguồn mở cho hơn 20 ngôn ngữ, có API streaming. |
 | [LiveKit Agents](../../14-voice-multimodal/README.md#ch-livekit-agents) | `livekit/agents` | Apache-2.0 (mã); model turn-detection theo LiveKit Model Lic | 15.026 | đọc tài liệu 2026-11-23 | 14 | ; |
 | [ACE-Step 1.5](../../14-voice-multimodal/README.md#ch-ace-step-1-5) | `ace-step/ACE-Step-1.5` | MIT | 14.249 | đọc tài liệu 2026-11-23 | 14 | Model sinh nhạc từ văn bản, chạy local < 4 GB VRAM (bản XL 4B ≥ 12 GB), LoRA từ vài bài; |
+| [OpenWhispr/openwhispr](../../14-voice-multimodal/README.md#ch-openwhispr) | `OpenWhispr/openwhispr` | MIT | 14.050 | đọc tài liệu 2026-12-24 | 14 | App desktop đọc chính tả bằng giọng nói (macOS, Windows, Linux), chạy model STT cục bộ hoặc cloud; |
 | [FluidVoice](../../14-voice-multimodal/README.md#anhkysuai-2026-11-23-fluidvoice) | `altic-dev/FluidVoice` | GPL-3.0 cho app macOS; runtime Fluid Intelligence nguồn đóng | 13.212 | đọc tài liệu 2026-11-23 | 14 | Ứng dụng macOS nhập văn bản bằng giọng nói và lưu nội dung cuộc họp. |
 | [SpeechBrain](../../14-voice-multimodal/README.md#nt-speechbrain-toolkit) | `speechbrain/speechbrain` | Apache-2.0 (mã); license từng model pretrained trên Hugging Face khác nhau (chưa xác minh) | 11.950 | đọc mã 2026-11-23 | 14 | Bộ công cụ PyTorch cho ASR, TTS, nhận dạng người nói, tách nguồn, với hơn 200 recipe huấn luyện dạng cặp `train.py` và `hparams/\*.yaml`. |
 | [TEN Framework](../../14-voice-multimodal/README.md#ch-ten-framework) | `TEN-framework/ten-framework` | Apache-2.0 + điều kiện bổ sung của Agora | 11.242 | đọc tài liệu 2026-11-23 | 14 | ; |

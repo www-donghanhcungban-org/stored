@@ -2,18 +2,18 @@
 
 # Catalog theo nhóm, danh mục và danh mục con
 
-Sinh từ `data/projects.json` (2829 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
+Sinh từ `data/projects.json` (2832 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
 
 Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính năng đã chắt lọc kèm cách áp dụng) và [GUIDES.md](../GUIDES.md).
 
-## AI agent, skill & điều phối (535)
+## AI agent, skill & điều phối (537)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
 | [coding-agent](ai-agents/coding-agent.md) | 26 | — |
 | [coding-tool-commercial](ai-agents/coding-tool-commercial.md) | 6 | — |
 | [agent-framework](ai-agents/agent-framework.md) | 51 | — |
-| [agent-workspace](ai-agents/agent-workspace.md) | 34 | — |
+| [agent-workspace](ai-agents/agent-workspace.md) | 36 | — |
 | [personal-agent](ai-agents/personal-agent.md) | 23 | — |
 | [autonomous-agent-history](ai-agents/autonomous-agent-history.md) | 3 | — |
 | [pattern-loop](ai-agents/pattern-loop.md) | 15 | — |
@@ -53,7 +53,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [quality-gate](trust/quality-gate.md) | 123 | Test unit/integration (28), E2E & trình duyệt (6), Visual regression & accessibility (19), Phân tích tĩnh & lint (23), Eval skill/agent (10), Hợp đồng API & schema (14), Hiệu năng & tải (16), Cổng phát hành & review (7) |
 | [checklist](trust/checklist.md) | 30 | — |
 
-## Mô hình, dữ liệu & tài liệu (379)
+## Mô hình, dữ liệu & tài liệu (380)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
@@ -66,7 +66,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [document-intelligence](models-data/document-intelligence.md) | 25 | — |
 | [computer-vision](models-data/computer-vision.md) | 27 | — |
 | [image-gen](models-data/image-gen.md) | 12 | — |
-| [speech](models-data/speech.md) | 57 | — |
+| [speech](models-data/speech.md) | 58 | — |
 
 ## Thiết kế, giao diện & media (424)
 
