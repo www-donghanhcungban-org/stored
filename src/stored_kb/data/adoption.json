@@ -2,17 +2,17 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2809,
+    "source_count": 2825,
     "source_snapshot_date": "2026-12-18",
-    "kept": 1041,
+    "kept": 1056,
     "score_distribution": {
-      "9": 215,
-      "8": 193,
-      "7": 144,
-      "6": 489,
+      "9": 219,
+      "8": 196,
+      "7": 148,
+      "6": 493,
       "5": 796,
       "4": 543,
-      "3": 226,
+      "3": 227,
       "2": 147,
       "1": 56
     }
@@ -219,6 +219,31 @@
       "summary": "Giao diện Gradio để cấu hình và chạy tác vụ browser-use với nhiều nhà cung cấp model."
     },
     {
+      "id": "morunai-overtake",
+      "name": "morunai/overtake",
+      "repo": "morunai/overtake",
+      "url": null,
+      "group": "ai-agents",
+      "category": "browser-agent",
+      "use_for": "agent điều khiển trình duyệt/máy",
+      "score": 9,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT",
+      "verification_level": "code-read",
+      "verified_ref": "230029ebba671587848118834024592f99fb163d",
+      "last_verified_at": "2026-12-19",
+      "profile": "11-browser-computer-use-sandbox/README.md#ub-overtake",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/11-browser-computer-use-sandbox/README.md#ub-overtake",
+      "summary": "Tiện ích Chrome MV3 + broker cục bộ + MCP server: agent điều khiển cửa sổ 'Space' riêng trong hồ sơ Chrome thật đã đăng nhập, có chuyển quyền người ↔…"
+    },
+    {
       "id": "nanobrowser",
       "name": "Nanobrowser",
       "repo": "nanobrowser/nanobrowser",
@@ -292,6 +317,31 @@
       "profile": "11-browser-computer-use-sandbox/README.md#nt-e2b-surf",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/11-browser-computer-use-sandbox/README.md#nt-e2b-surf",
       "summary": "Ứng dụng Next.js demo: chat điều khiển desktop ảo E2B bằng OpenAI computer use (model đặt trong lib/config.ts là `gpt-5.4`), stream hành động qua SSE…"
+    },
+    {
+      "id": "walidboulanouar-freefall",
+      "name": "walidboulanouar/freefall",
+      "repo": "walidboulanouar/freefall",
+      "url": null,
+      "group": "ai-agents",
+      "category": "browser-agent",
+      "use_for": "agent điều khiển trình duyệt/máy",
+      "score": 9,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT",
+      "verification_level": "code-read",
+      "verified_ref": "5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d",
+      "last_verified_at": "2026-12-23",
+      "profile": "11-browser-computer-use-sandbox/README.md#ub-freefall",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/11-browser-computer-use-sandbox/README.md#ub-freefall",
+      "summary": "Agent giọng nói + màn hình cho macOS (Windows/Linux preview): nghe lệnh rồi nhấp/gõ;"
     },
     {
       "id": "code-review-benchmark",
@@ -592,6 +642,31 @@
       "profile": "20-claude-plugins-ecosystem/README.md#n2-agents-video-editing-skills",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/20-claude-plugins-ecosystem/README.md#n2-agents-video-editing-skills",
       "summary": "Bộ 14 skill `SKILL.md` (router, planning, FFmpeg, export nền tảng, Remotion, moviepy, caption, TTS, trộn âm, quay demo, vertical shorts, motion, thum…"
+    },
+    {
+      "id": "arjun988-blender-skills",
+      "name": "arjun988/blender-skills",
+      "repo": "arjun988/blender-skills",
+      "url": null,
+      "group": "ai-agents",
+      "category": "harness-pack",
+      "use_for": "bộ skill/hook/lệnh cho harness (Claude Code, Codex…)",
+      "score": 9,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT",
+      "verification_level": "code-read",
+      "verified_ref": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+      "last_verified_at": "2026-12-22",
+      "profile": "22-motion-design-animation/README.md#astra-blender-skills",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/22-motion-design-animation/README.md#astra-blender-skills",
+      "summary": "95 skill Blender cho Cursor/Claude Code/Kiro/Codex qua Blender MCP (trùng hai thư mục .claude/.cursor);"
     },
     {
       "id": "carbone-agent-plugin",
@@ -2517,6 +2592,31 @@
       "profile": "06-ui-ux-design/README.md#7n6-đọc-lại-16112026-v093-làm-tốt-cả-mobile-app-ui-skill-landing-evonlanding-đang-được-audit-bài-đăng-người-dùng-gửi",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/06-ui-ux-design/README.md#7n6-đọc-lại-16112026-v093-làm-tốt-cả-mobile-app-ui-skill-landing-evonlanding-đang-được-audit-bài-đăng-người-dùng-gửi",
       "summary": "Skill ui-ux tiếng Việt cho dashboard/app của Tuấn Trần (evondev): brief → 2–3 wireframe → dựng bằng component sẵn có;"
+    },
+    {
+      "id": "huybndc-prompting-ui-mcp",
+      "name": "huybndc/prompting-ui-mcp",
+      "repo": "huybndc/prompting-ui-mcp",
+      "url": null,
+      "group": "design-media",
+      "category": "design-skill",
+      "use_for": "skill thiết kế UI/UX cho agent",
+      "score": 9,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "Apache-2.0",
+      "verification_level": "code-read",
+      "verified_ref": "a3c0eaa0d5978d72d20206a0f6551baf053a47dc",
+      "last_verified_at": "2026-12-20",
+      "profile": "06-ui-ux-design/README.md#ch-prompting-ui-mcp",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/06-ui-ux-design/README.md#ch-prompting-ui-mcp",
+      "summary": "Hai MCP server cục bộ cho coding agent làm UI: prompting-catalog (tra 161 specimen, 29 kit, 15 template, ngoại tuyến) và prompting-studio (chụp trang…"
     },
     {
       "id": "material-design-3-ui-skill",
@@ -5137,10 +5237,10 @@
       "caps": [],
       "license": "MIT",
       "verification_level": "code-read",
-      "verified_ref": "d05123a4df6aff54011e84a9bb77e085e1314eed",
-      "last_verified_at": "2026-12-14",
-      "profile": "12-ai-security-guardrails/README.md#security-audit-skill-2026-12-14",
-      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/12-ai-security-guardrails/README.md#security-audit-skill-2026-12-14",
+      "verified_ref": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "last_verified_at": "2026-12-20",
+      "profile": "12-ai-security-guardrails/README.md#security-audit-skill-2026-12-20",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/12-ai-security-guardrails/README.md#security-audit-skill-2026-12-20",
       "summary": "Skill audit bảo mật cho coding agent, MIT;"
     },
     {
@@ -6994,6 +7094,56 @@
       "profile": "22-motion-design-animation/README.md#9k-đọc-lại-lemomo-ailemo-opuscar-66-phong-cách-phim-làm-bằng-code-cài-bằng-plugin-claude-code-ảnh-slide-người-dùng-gửi-đọc-mã-8112026",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/22-motion-design-animation/README.md#9k-đọc-lại-lemomo-ailemo-opuscar-66-phong-cách-phim-làm-bằng-code-cài-bằng-plugin-claude-code-ảnh-slide-người-dùng-gửi-đọc-mã-8112026",
       "summary": "66 phong cách phim dựng bằng canvas/WebGL cho Claude Code;"
+    },
+    {
+      "id": "knowns-dev-knowns-ui",
+      "name": "knowns-dev/knowns-ui",
+      "repo": "knowns-dev/knowns-ui",
+      "url": null,
+      "group": "design-media",
+      "category": "ui-library",
+      "use_for": "thư viện thành phần giao diện",
+      "score": 8,
+      "breakdown": {
+        "applicability": 2,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT (logo là nhãn hiệu, không thuộc MIT; bản Pro trả phí)",
+      "verification_level": "code-read",
+      "verified_ref": "365d27e121b21fd0077788fcb11b3f5508ac174e",
+      "last_verified_at": "2026-12-23",
+      "profile": "06-ui-ux-design/README.md#ub-knowns-ui",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/06-ui-ux-design/README.md#ub-knowns-ui",
+      "summary": "Component/block React 19 + Tailwind v4 cho giao diện agent, chat, dashboard;"
+    },
+    {
+      "id": "fragma-ui",
+      "name": "minh-kendo25/Fragma-UI",
+      "repo": "minh-kendo25/Fragma-UI",
+      "url": null,
+      "group": "design-media",
+      "category": "ui-library",
+      "use_for": "thư viện thành phần giao diện",
+      "score": 8,
+      "breakdown": {
+        "applicability": 2,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT (ảnh mẫu theo Unsplash License)",
+      "verification_level": "code-read",
+      "verified_ref": "07b1b1ae094394826d9c0aa54882345620ed4fc1",
+      "last_verified_at": "2026-12-21",
+      "profile": "06-ui-ux-design/README.md#ch-fragma-ui",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/06-ui-ux-design/README.md#ch-fragma-ui",
+      "summary": "Bộ 195 ví dụ giao diện React 19/TypeScript (header, content, footer, menu, access, background;"
     },
     {
       "id": "dojo-video-engine",
@@ -10204,6 +10354,31 @@
       "summary": "Bản fork của Vault dưới Linux Foundation (OpenSSF), cùng giấy phép MPL-2.0 gốc của HashiCorp, quản lý bí mật, chứng chỉ, khóa."
     },
     {
+      "id": "seemoo-openhaystack",
+      "name": "seemoo-lab/openhaystack",
+      "repo": "seemoo-lab/openhaystack",
+      "url": null,
+      "group": "trust",
+      "category": "security",
+      "use_for": "bảo mật mã, bí mật, tấn công thử",
+      "score": 8,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 3,
+        "rights": 1,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "AGPL-3.0 (firmware micro:bit: giấy phép kiểu MIT riêng)",
+      "verification_level": "code-read",
+      "verified_ref": "ea05dadb9e6e71075ef08afb5c2087302fbb7210",
+      "last_verified_at": "2026-12-20",
+      "profile": "12-ai-security-guardrails/README.md#openhaystack-2026-12-20",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/12-ai-security-guardrails/README.md#openhaystack-2026-12-20",
+      "summary": "Khung 'AirTag tự chế' của SEEMOO (TU Darmstadt), kết quả dịch ngược mạng Find My của Apple: ứng dụng macOS + plugin Mail mượn quyền Apple Mail để lấy…"
+    },
+    {
       "id": "smartnoise-sdk",
       "name": "SmartNoise SDK",
       "repo": "opendp/smartnoise-sdk",
@@ -11055,6 +11230,31 @@
       "summary": "Lottie/dotLottie WASM runtime;"
     },
     {
+      "id": "sparkjsdev-spark",
+      "name": "sparkjsdev/spark",
+      "repo": "sparkjsdev/spark",
+      "url": null,
+      "group": "design-media",
+      "category": "animation-library",
+      "use_for": "thư viện hoạt ảnh",
+      "score": 7,
+      "breakdown": {
+        "applicability": 1,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT",
+      "verification_level": "code-read",
+      "verified_ref": "99c8cfa7de41e0defa189397acca2e46071a9ddb",
+      "last_verified_at": "2026-12-22",
+      "profile": "22-motion-design-animation/README.md#astra-spark",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/22-motion-design-animation/README.md#astra-spark",
+      "summary": "Bộ kết xuất 3D Gaussian Splatting cho THREE.js (World Labs): PLY/SPZ/SPLAT/KSPLAT/SOG, trộn splat với mesh, shader graph;"
+    },
+    {
       "id": "thorvg",
       "name": "ThorVG",
       "repo": "thorvg/thorvg",
@@ -11359,6 +11559,56 @@
       "profile": "22-motion-design-animation/README.md#xlsx-2026-11-23-hyperframes-motion-reel-skill",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/22-motion-design-animation/README.md#xlsx-2026-11-23-hyperframes-motion-reel-skill",
       "summary": "Một skill duy nhất (SKILL.md gốc, 412 dòng, tiếng Nhật) dựng showreel 120 BPM/60 fps bằng HyperFrames + GSAP, nhạc sinh bằng Node thuần, lưới nhịp b(…"
+    },
+    {
+      "id": "iart-motion-skills",
+      "name": "iart-ai/motion-skills",
+      "repo": "iart-ai/motion-skills",
+      "url": null,
+      "group": "design-media",
+      "category": "motion-design",
+      "use_for": "thiết kế chuyển động",
+      "score": 7,
+      "breakdown": {
+        "applicability": 1,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT",
+      "verification_level": "code-read",
+      "verified_ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "last_verified_at": "2026-12-22",
+      "profile": "22-motion-design-animation/README.md#astra-motion-skills",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/22-motion-design-animation/README.md#astra-motion-skills",
+      "summary": "Gói skill motion graphics (10 lõi, 56+ ở 19 gói) đồng bộ hằng ngày từ repo gói khác, kèm local studio npx iart-motion và liên kết utm tới dịch vụ trả…"
+    },
+    {
+      "id": "petergpt-cpp-3d-styles",
+      "name": "petergpt/cpp-3d-styles",
+      "repo": "petergpt/cpp-3d-styles",
+      "url": null,
+      "group": "design-media",
+      "category": "motion-design",
+      "use_for": "thiết kế chuyển động",
+      "score": 7,
+      "breakdown": {
+        "applicability": 1,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT (loại trừ cảnh quay OpenAI và Apple)",
+      "verification_level": "code-read",
+      "verified_ref": "21d98c164488e72c8a36d21b4824247d39ea9118",
+      "last_verified_at": "2026-12-22",
+      "profile": "22-motion-design-animation/README.md#astra-cpp-3d-styles",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/22-motion-design-animation/README.md#astra-cpp-3d-styles",
+      "summary": "630 phong cách phim 3D bằng C++ (công thức + mã + phim 6 giây), skill code-to-video-cpp, phim dài dựng lại cảnh Sora và WWDC24 (loại trừ phần gốc, gh…"
     },
     {
       "id": "astryx-meta",
@@ -13187,6 +13437,31 @@
       "profile": "14-voice-multimodal/README.md#5e-voice-reliability",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/14-voice-multimodal/README.md#5e-voice-reliability",
       "summary": "WebRTC asyncio thấp tầng, cần signaling và lifecycle ở lớp ứng dụng;"
+    },
+    {
+      "id": "kingnish24-chotu-tts",
+      "name": "KingNish24/chotu-tts",
+      "repo": "KingNish24/chotu-tts",
+      "url": null,
+      "group": "models-data",
+      "category": "speech",
+      "use_for": "giọng nói, ASR/TTS",
+      "score": 7,
+      "breakdown": {
+        "applicability": 1,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "Apache-2.0",
+      "verification_level": "code-read",
+      "verified_ref": "44be71cb40c54d71a6cb71a5ca68ff11bf03f092",
+      "last_verified_at": "2026-12-23",
+      "profile": "14-voice-multimodal/README.md#ub-chotu-tts",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/14-voice-multimodal/README.md#ub-chotu-tts",
+      "summary": "TTS tiếng Anh dưới 1 MB (INT8 991.390 byte), streaming trên CPU bằng ONNX, 8 giọng trộn được, chưng cất từ Kokoro-82M;"
     },
     {
       "id": "liveavatar-agent-skills",
@@ -17454,6 +17729,60 @@
       "profile": "20-claude-plugins-ecosystem/README.md#ch-oh-my-hermes",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/20-claude-plugins-ecosystem/README.md#ch-oh-my-hermes",
       "summary": "Workflow pack cho Hermes/Agent Skills: ralplan, ultrawork, ultraqa, loop, adversarial-consensus, rules-distill;"
+    },
+    {
+      "id": "openai-plugins",
+      "name": "openai/plugins",
+      "repo": "openai/plugins",
+      "url": null,
+      "group": "ai-agents",
+      "category": "harness-pack",
+      "use_for": "bộ skill/hook/lệnh cho harness (Claude Code, Codex…)",
+      "score": 6,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 3,
+        "rights": 0,
+        "risk": 0
+      },
+      "flags": [
+        "không có license rõ"
+      ],
+      "caps": [],
+      "license": "Không có giấy phép chung (license theo từng plugin, phần lớn không có)",
+      "verification_level": "code-read",
+      "verified_ref": "9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4",
+      "last_verified_at": "2026-12-22",
+      "profile": "22-motion-design-animation/README.md#astra-plugins",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/22-motion-design-animation/README.md#astra-plugins",
+      "summary": "Bộ sưu tập plugin Codex làm ví dụ: 65 plugin (Zoom, Cloudflare, Remotion, Figma, Canva…), manifest .codex-plugin/plugin.json bắt buộc kèm skills/.app…"
+    },
+    {
+      "id": "openai-skills",
+      "name": "openai/skills",
+      "repo": "openai/skills",
+      "url": null,
+      "group": "ai-agents",
+      "category": "harness-pack",
+      "use_for": "bộ skill/hook/lệnh cho harness (Claude Code, Codex…)",
+      "score": 6,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 3,
+        "rights": 0,
+        "risk": 0
+      },
+      "flags": [
+        "không có license rõ"
+      ],
+      "caps": [],
+      "license": "Không có LICENSE gốc; license trong từng skill (LICENSE.txt)",
+      "verification_level": "code-read",
+      "verified_ref": "49f948faa9258a0c61caceaf225e179651397431",
+      "last_verified_at": "2026-12-22",
+      "profile": "22-motion-design-animation/README.md#astra-skills",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/22-motion-design-animation/README.md#astra-skills",
+      "summary": "Danh mục skill Codex (39 curated + 5 system) nay ĐÃ NGỪNG, README chuyển sang openai/plugins;"
     },
     {
       "id": "pm-skills",
@@ -21997,6 +22326,31 @@
       "summary": "Binding Python (SWIG) cho OpenCascade 8.0.1: gần hết lớp OCCT, nhập xuất STEP, IGES, STL, glTF, tiện ích topology và tính thể tích."
     },
     {
+      "id": "wrong-nebula-sculta",
+      "name": "wrong-nebula/sculta",
+      "repo": "wrong-nebula/sculta",
+      "url": null,
+      "group": "engineering",
+      "category": "cad-bim",
+      "use_for": "CAD/BIM, kỹ thuật công trình",
+      "score": 6,
+      "breakdown": {
+        "applicability": 1,
+        "evidence": 3,
+        "rights": 1,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "GPL-3.0-or-later",
+      "verification_level": "code-read",
+      "verified_ref": "729f70ed2d481e4f271a4d2ef160ddcc878a7669",
+      "last_verified_at": "2026-12-22",
+      "profile": "22-motion-design-animation/README.md#astra-sculta",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/22-motion-design-animation/README.md#astra-sculta",
+      "summary": "Engine mô hình 3D đa diện Rust thuần cho agent (CLI, WASM, MCP 4 công cụ;"
+    },
+    {
       "id": "planetlabs-gpq",
       "name": "gpq",
       "repo": "planetlabs/gpq",
@@ -22944,6 +23298,33 @@
       "profile": "14-voice-multimodal/README.md#nt-kyutai-delayed-streams",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/14-voice-multimodal/README.md#nt-kyutai-delayed-streams",
       "summary": "Repo hướng dẫn chạy Kyutai STT và TTS streaming theo kỹ thuật Delayed Streams Modeling, có ba cách triển khai: PyTorch (nghiên cứu), máy chủ Rust `mo…"
+    },
+    {
+      "id": "nasa8x-voice-studio",
+      "name": "nasa8x/voice-studio",
+      "repo": "nasa8x/voice-studio",
+      "url": null,
+      "group": "models-data",
+      "category": "speech",
+      "use_for": "giọng nói, ASR/TTS",
+      "score": 6,
+      "breakdown": {
+        "applicability": 2,
+        "evidence": 3,
+        "rights": 1,
+        "risk": 0
+      },
+      "flags": [
+        "có phần mang license riêng"
+      ],
+      "caps": [],
+      "license": "Apache-2.0 (mã; trọng số mô hình theo giấy phép riêng)",
+      "verification_level": "code-read",
+      "verified_ref": "cf44ae02702021203dad138d390934871c1ddcbb",
+      "last_verified_at": "2026-12-21",
+      "profile": "14-voice-multimodal/README.md#ch-nasa8x-voice-studio",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/14-voice-multimodal/README.md#ch-nasa8x-voice-studio",
+      "summary": "Xưởng giọng nói desktop (Tauri v2 + React) + engine FastAPI: TTS dài, nhân bản/thiết kế giọng, lồng tiếng SRT, M4B, chép lời;"
     },
     {
       "id": "bytebase",

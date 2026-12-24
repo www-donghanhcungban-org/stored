@@ -2,7 +2,7 @@
 
 # browser-agent — AI agent, skill & điều phối
 
-[← Mục lục catalog](../README.md) · 43 hồ sơ.
+[← Mục lục catalog](../README.md) · 45 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -15,6 +15,7 @@
 | [agent-browser](../../11-browser-computer-use-sandbox/README.md#ch-agent-browser) | `vercel-labs/agent-browser` | Apache-2.0 | 53.562 | đọc tài liệu 2026-11-23 | 11 | CLI Rust; |
 | [EasySpider](../../08-awesome-lists-learning/README.md#6c520-thu-thập-dữ-liệu--trình-duyệt-tự-động) | `NaiboWang/EasySpider` | GNU AGPL-3.0 | 44.797 | đọc tài liệu 2026-11-18 | 08 | Phần mềm cào dữ liệu và tự động hoá trình duyệt trực quan không cần viết code: chọn phần tử trên trang để thiết kế rồi chạy tác vụ thu thập. |
 | [Lightpanda](../../11-browser-computer-use-sandbox/README.md#anhkysuai-2026-11-23-lightpanda) | `lightpanda-io/browser` | AGPL-3.0-only | 42.394 | đọc mã 2026-11-23 | 11 | Trình duyệt headless viết bằng Zig cho tự động hóa và thu thập web. |
+| [walidboulanouar/freefall](../../11-browser-computer-use-sandbox/README.md#ub-freefall) | `walidboulanouar/freefall` | MIT | 40.453 | đọc mã 2026-12-23 | 11 | Agent giọng nói + màn hình cho macOS (Windows/Linux preview): nghe lệnh rồi nhấp/gõ; |
 | [Playwright MCP](../../11-browser-computer-use-sandbox/README.md#ch-playwright-mcp) | `microsoft/playwright-mcp` | Apache-2.0 | 40.056 | đọc tài liệu 2026-11-23 | 11 | accessibility tree; |
 | [SearXNG](../../11-browser-computer-use-sandbox/README.md#anhkysuai-searxng-searxng) | `searxng/searxng` | AGPL-3.0-or-later | 39.800 | đọc tài liệu 2026-11-23 | 11 | Metasearch tự host, gom kết quả từ nhiều công cụ tìm kiếm. |
 | [UI-TARS-desktop](../../11-browser-computer-use-sandbox/README.md#ch-ui-tars-desktop) | `bytedance/UI-TARS-desktop` | Apache-2.0 | 39.591 | đọc tài liệu 2026-11-23 | 11 | Agent GUI desktop trên VLM UI-TARS + Agent TARS CLI; |
@@ -49,3 +50,4 @@
 | [Surf (E2B)](../../11-browser-computer-use-sandbox/README.md#nt-e2b-surf) | `e2b-dev/surf` | Apache-2.0 | 881 | đọc mã 2026-11-23 | 11 | Ứng dụng Next.js demo: chat điều khiển desktop ảo E2B bằng OpenAI computer use (model đặt trong lib/config.ts là `gpt-5.4`), stream hành động qua SSE và hiển thị VNC. |
 | [browser-use-pi](../../11-browser-computer-use-sandbox/README.md#ch-browser-use-pi) | `browser-use/browser-use-pi` | MIT | 485 | đọc tài liệu 2026-11-23 | 11 | Runtime TypeScript kế nhiệm browser-use Python: Pi Mono + REPL V8 bền + CDP, agent tự viết JavaScript điều khiển Chrome; |
 | [Browsentic](../../11-browser-computer-use-sandbox/README.md#ch-browsentic) | `imshaikot/browsentic` | Apache-2.0 | 310 | đọc tài liệu 2026-11-23 | 11 | Extension + Bridge cục bộ: CLI agent sẵn có (Claude Code/Codex/Antigravity…) điều khiển trình duyệt thật đã đăng nhập, có MCP; |
+| [morunai/overtake](../../11-browser-computer-use-sandbox/README.md#ub-overtake) | `morunai/overtake` | MIT | 11 | đọc mã 2026-12-19 | 11 | Tiện ích Chrome MV3 + broker cục bộ + MCP server: agent điều khiển cửa sổ 'Space' riêng trong hồ sơ Chrome thật đã đăng nhập, có chuyển quyền người ↔ agent; |

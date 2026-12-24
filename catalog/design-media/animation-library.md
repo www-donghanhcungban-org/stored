@@ -2,7 +2,7 @@
 
 # animation-library — Thiết kế, giao diện & media
 
-[← Mục lục catalog](../README.md) · 35 hồ sơ.
+[← Mục lục catalog](../README.md) · 36 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -24,6 +24,7 @@
 | [Two.js](../../22-motion-design-animation/README.md#9n-14-repo-animation) | `jonobr1/two.js` | MIT | 8.890 | đọc mã 2026-12-14 | 22 | API vẽ 2D độc lập renderer (SVG/Canvas2D/WebGL), scene graph, nạp SVG qua bộ lọc (load) tách khỏi interpret không lọc; |
 | [Animate UI](../../06-ui-ux-design/README.md#7zf-hồ-sơ-imskyleenanimate-ui-animate-ui-primitive-có-animation-thay-thẳng-cho-radix-ui-base-ui-react-aria-giữ-nguyên-component-shadcnui-ảnh-readme-người-dùng-gửi-đọc-mã-17112026) | `imskyleen/animate-ui` | MIT + Commons Clause | 5.063 | đọc mã 2026-11-17 | 06 | Primitive có animation (Motion) thay thẳng cho Radix UI, Base UI, React Aria giữ đúng API gốc, giữ nguyên component shadcn/ui; |
 | [Libraries.dev](../../06-ui-ux-design/README.md#7za-kiểm-bài-8-kho-ui-sẵn-dùng-librariesdev-bencho-beui-arc-ui-boardui-kobra-affectui-watermelon-ui-bài-người-dùng-gửi-đọc-mã-8112026) | `Jakubantalik/Libraries.dev` | MIT | 4.637 | đọc tài liệu 2026-11-08 | 06 | 7 thư viện hiệu ứng React cho AI UI (border-beam, thinking-orbs, bot-avatars, liquid-gooey, voice-glow, metal-fx, img-fx), package npm độc lập không phụ thuộc runtime, t… |
+| [sparkjsdev/spark](../../22-motion-design-animation/README.md#astra-spark) | `sparkjsdev/spark` | MIT | 4.152 | đọc mã 2026-12-22 | 22 | Bộ kết xuất 3D Gaussian Splatting cho THREE.js (World Labs): PLY/SPZ/SPLAT/KSPLAT/SOG, trộn splat với mesh, shader graph; |
 | [Hairline](../../06-ui-ux-design/README.md#7zd-sáu-công-cụ-cho-designer-dùng-ai-dream-loop-hairline-skill-emil-kowalski-skill-meng-to-rea-html-demo-danh-sách-người-dùng-gửi-đọc-mã-16112026) | `lucasmarkes/hairline` | MIT | 3.943 | đọc tài liệu 2026-11-16 | 06 | 33 hình nét isometric phản hồi theo con trỏ, SVG không phụ thuộc, React và DOM; |
 | [TweenJS](../../22-motion-design-animation/README.md#9n-14-repo-animation) | `CreateJS/TweenJS` | MIT | 3.681 | đọc mã 2026-12-14 | 22 | Tween JS nối chuỗi (to/wait/call/set), Timeline, plugin CSS; |
 | [Ola](../../22-motion-design-animation/README.md#9n-14-repo-animation) | `franciscop/ola` | MIT | 1.995 | đọc mã 2026-12-14 | 22 | Nội suy số theo thời gian thực 113 dòng; |

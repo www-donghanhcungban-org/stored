@@ -804,6 +804,162 @@ Nguồn: ảnh chụp README trang "Explainer Video" (khẩu hiệu "Recreate th
 | Tích hợp | Chỉ để học thiết kế (đọc `STYLE.md`, `readcheck.mjs`, `stage.js`) thì không cần cài. Nếu thử: cài trong container/VM riêng, `npm install` (kéo `three`, `playwright-core`), chạy `readcheck` rồi `build-film` cho một mẫu, **không** nạp `OPENSPEAKER_API_KEY` khi chưa cần; mẫu dùng ngoài kho phải bỏ tên/nhận diện kênh gốc và rà credit ảnh. Giữ MIT và thông báo bản quyền khi sao chép mã |
 | Nguồn | [README.md](https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/README.md) · [LICENSE](https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/LICENSE) · [package.json](https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/package.json) · [AGENTS.md](https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/AGENTS.md) · [ARCHITECTURE.md](https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/docs/ARCHITECTURE.md) · [CHANGELOG.md](https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/docs/CHANGELOG.md) · [SKILL.md](https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/skills/explainer-video/SKILL.md) · [audio-tts-guide.md](https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/skills/explainer-video/references/audio-tts-guide.md) · [STYLE.md](https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/styles/vox-halftone/STYLE.md) · [style.json](https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/styles/vox-halftone/style.json) · [INDEX.md](https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/styles/INDEX.md) · [openspeaker-tts.mjs](https://github.com/doorlessai/explainer-video/blob/47369c4ae24036b039a5edf14ee260b03a516355/core/audio/openspeaker-tts.mjs) · [skillsdirectory.com](https://www.skillsdirectory.com/skills/doorlessai-explainer-video) (blog/danh mục) · [explainx.ai](https://explainx.ai/blog/explainer-video-skill-132-styles-three-js-agent-renders-1080p-mp4-github-trending-december-2026) (blog) · [skillsllm.com](https://skillsllm.com/skill/doorlessai-explainer-video) (danh mục; chưa mở trực tiếp các trang này, chỉ thấy tóm tắt kết quả tìm) |
 
+## 9p. Kiểm bài đăng "21 repo cho quy trình vibe, code, 3D, render, export" (ảnh người dùng gửi, đọc mã 22/12/2026)
+
+> Ba ảnh chụp một bài đăng tiếng Việt chia 21 repo thành năm nhóm: "chạy Astra và skill nền" (Codex CLI, Codex Plugins, OpenAI Skills, Taste Skill, Open Design), dựng video bằng code (HyperFrames, Remotion, REA Video, OpenMontage, Manim), 3D và hình ảnh (ComfyUI, Three.js, Blender MCP, Blender Skills, Sculta, Spark, C++ 3D Styles) và chuyển động (Motion, GSAP, Motion Design Skill, Motion Skills), kết bằng "quy trình gói gọn là vibe, code, 3D, render, export". Bài không nói "Astra" là gì; trong kho chỉ có một tham chiếu `gpt-6.2-astra` ở bảng bậc model của Codex CLI trong `.xtemplates/framework/templates/harness/README.md`, nên **chưa xác minh** Astra là model đó. Mô tả từng repo trong bài là lời của người đăng. Số sao lấy bằng GitHub search API ngày 21/12/2026.
+
+### 9p.1 Hai mươi mốt mục và chỗ có trong kho
+
+| # | Repo | ★ (21/12/2026) | License (theo API) | Trong kho |
+|---|---|---:|---|---|
+| 1 | `openai/codex` | 139.480 | Apache-2.0 | mục 01, hồ sơ `openai-codex-cli` (đọc 2026-11-04, code-read, 132.944★) |
+| 2 | `openai/plugins` | 12.560 | (GitHub không ghi) | **mới, hồ sơ bên dưới** ([#astra-plugins](#astra-plugins)) |
+| 3 | `openai/skills` | 30.630 | (GitHub không ghi) | **mới, hồ sơ bên dưới** ([#astra-skills](#astra-skills)) |
+| 4 | `Leonxlnx/taste-skill` | 131.919 | MIT | mục 06, hồ sơ `taste-skill` (đọc 2026-11-23, docs-read, 120.501★) |
+| 5 | `nexu-io/open-design` | 112.985 | Apache-2.0 | mục 06, hồ sơ `opendesign` (đọc 2026-11-26, docs-read, 109.533★) |
+| 6 | `heygen-com/hyperframes` | 111.377 | Apache-2.0 | mục 22, hồ sơ `hyperframes` (đọc 2026-11-08, docs-read, 80.643★) |
+| 7 | `remotion-dev/remotion` | 80.684 | NOASSERTION | mục 22, hồ sơ `remotion` (đọc 2026-11-08, docs-read, 71.540★) |
+| 8 | `JuneYaooo/rea-video` | 20.794 | Apache-2.0 | mục 08, hồ sơ `rea-video` (đọc 2026-11-18, docs-read, 10.336★) |
+| 9 | `OpenMontageInc/OpenMontage` | 90.146 | AGPL-3.0 | mục 19, hồ sơ `openmontage` (đọc 2026-11-23, docs-read, 82.544★) |
+| 10 | `3b1b/manim` | 97.988 | MIT | mục 22, hồ sơ `manimgl` (đọc 2026-11-23, docs-read, 96.854★) |
+| 11 | `Comfy-Org/ComfyUI` | 152.292 | GPL-3.0 | mục 14, hồ sơ `comfyui` (đọc 2026-11-08, docs-read, 145.616★) |
+| 12 | `mrdoob/three.js` | 121.886 | MIT | mục 22, hồ sơ `three-js` (đọc 2026-11-08, docs-read, 117.839★) |
+| 13 | `ahujasid/mcp-for-blender` | 40.439 | GPL-3.0 | mục 14, hồ sơ `blender-mcp` (đọc 2026-11-08, docs-read, 33.578★) |
+| 14 | `arjun988/blender-skills` | 8.894 | MIT | **mới, hồ sơ bên dưới** ([#astra-blender-skills](#astra-blender-skills)) |
+| 15 | `wrong-nebula/sculta` | 34.857 | GPL-3.0 | **mới, hồ sơ bên dưới** ([#astra-sculta](#astra-sculta)) |
+| 16 | `sparkjsdev/spark` | 4.152 | MIT | **mới, hồ sơ bên dưới** ([#astra-spark](#astra-spark)) |
+| 17 | `petergpt/cpp-3d-styles` | 2.548 | MIT | **mới, hồ sơ bên dưới** ([#astra-cpp-3d-styles](#astra-cpp-3d-styles)) |
+| 18 | `motiondivision/motion` | 37.080 | MIT | mục 22, hồ sơ `motion-ex-framer-motion` (đọc 2026-11-23, docs-read, 35.485★) |
+| 19 | `greensock/GSAP` | 32.677 | (GitHub không ghi) | mục 22, hồ sơ `gsap` (đọc 2026-11-08, docs-read, 30.295★) |
+| 20 | `LottieFiles/motion-design-skill` | 4.853 | MIT | mục 22, hồ sơ `lottiefiles-motion-design-skill` (đọc 2026-11-16, docs-read, 3.212★) |
+| 21 | `iart-ai/motion-skills` | 3.473 | MIT | **mới, hồ sơ bên dưới** ([#astra-motion-skills](#astra-motion-skills)) |
+
+14 mục đã có hồ sơ (đa số mức docs-read, đọc 8/11 đến 26/11/2026): cột trên chỉ cập nhật số sao, **không** đọc lại mã của 14 hồ sơ này. Sao tăng nhiều nhất: `Leonxlnx/taste-skill` 120.501 lên 131.919, `heygen-com/hyperframes` 80.643 lên 111.377 và `JuneYaooo/rea-video` 10.336 lên 20.794 (gần gấp đôi trong 5 tuần). Bảy mục còn lại chưa có hồ sơ, được đọc mã dưới đây.
+
+### 9p.2 Bảy hồ sơ mới
+
+Mỗi mục: `git clone --depth 1 --filter=blob:none`, rồi `git fetch --depth` để đếm commit. Mức kiểm: code-read một phần (đọc README, license, manifest và cây thư mục, vài tệp chính; **chưa cài, chưa chạy mã, chưa chạy test hay benchmark**, chưa đọc từng skill hay plugin). Nguồn ngoài: một lần WebSearch 22/12/2026 cho Sculta; các repo khác chưa tìm bài ngoài.
+
+<a id="astra-plugins"></a>
+
+#### openai/plugins
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/openai/plugins |
+| Mô tả | "Bộ sưu tập chọn lọc các plugin Codex làm ví dụ": mỗi plugin ở `plugins/<tên>/` với `.codex-plugin/plugin.json` bắt buộc, có thể kèm `skills/`, `.app.json`, `.mcp.json`, `agents/`, `commands/`, `hooks.json`; hai marketplace mặc định ở `.agents/plugins/marketplace.json` và `api_marketplace.json` (cho người đăng nhập bằng khoá API) |
+| License | **Không có LICENSE ở gốc** (GitHub không ghi license). Có 28 tệp có tên chứa "license", nằm trong từng plugin (ví dụ `boltz-api-cli`, `defense-factory`, `expo`, `figma` (LICENSE.txt), `mixpanel-headless`, `supabase`, `superpowers`, `temporal`); phần lớn trong 65 plugin không thấy tệp license riêng. Mỗi `plugin.json` tự ghi tác giả, `privacyPolicyURL`, `termsOfServiceURL` của nhà cung cấp (ví dụ plugin `remotion` do Remotion cung cấp, trỏ tới điều khoản của remotion.dev) |
+| Phiên bản đã đọc | `9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4` (commit 2026-12-17) |
+| ★ · hoạt động | 12.560 ★ (21/12/2026); tạo 2026-03-04; push 2026-12-18; 318 commit; người đóng góp nhiều nhất `cching-openai` 42, Ashwin Mathews 30, Aismit 19, Vaibhav Srivastav 18; `CODEOWNERS` ghi nhánh chính có ruleset yêu cầu `plugins-maintainers` review mọi PR |
+| Cấu trúc thật | 5.853 tệp, 65 plugin. Lớn nhất: `zoom` (795 tệp), `public-equity-investing` (563), `nvidia` (511), `cloudflare` (366), `remotion` (260), `vercel` (259), `daybreak-red-team` (202), `data-analytics` (201), `codex-security` (194), `defense-factory` (184). Liên quan bài đăng: `remotion`, `hyperframes`, `figma`, `canva`, `creative-production`, `chatcut`, `higgsfield`, `game-studio`, `product-design`, `magicpath`, `build-web-data-visualization` |
+| Đáng học | - **Hợp đồng plugin rõ ràng:** manifest bắt buộc kèm giao diện (tên hiển thị, màu, biểu tượng, câu nhắc mặc định, khả năng Read/Write, chính sách riêng tư và điều khoản).<br>- **Nhiều bên cùng đóng góp có chủ sở hữu thư mục** (`CODEOWNERS` theo `/plugins/<tên>/`, review bắt buộc).<br>- Kết hợp skill, kết nối ứng dụng, MCP và hook trong một gói. |
+| Hạn chế / rủi ro | - **Không có giấy phép chung:** mã trong từng plugin thuộc điều khoản của nhà cung cấp hoặc không có license; đọc từng plugin trước khi chép.<br>- **Do nhà cung cấp thứ ba viết:** plugin kết nối dịch vụ ngoài (Zoom, Cloudflare, Stripe, Slack…), có thể gọi mạng, đòi quyền và khoá; đặc biệt các plugin chủ đề bảo mật tấn công (`daybreak-red-team`, `defense-factory`) cần đọc kỹ trước khi nạp; tôi chưa đọc nội dung các plugin này.<br>- "Examples" trong README nhưng là thành phần chạy trong agent: coi như mã cần rà soát chuỗi cung ứng.<br>- Chưa đọc từng skill, chưa kiểm số plugin README liệt kê (README chỉ nêu một số plugin nổi bật, cây có 65). |
+| So với | `openai/skills` (repo cũ đã bị tuyên bố ngừng, bên dưới) · [`openai/codex`](../01-ai-coding-agents/README.md) (CLI, hồ sơ `openai-codex-cli`) · skill và plugin của Claude ở mục 20 |
+| Nguồn | [README.md](https://github.com/openai/plugins/blob/9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4/README.md) · [CODEOWNERS](https://github.com/openai/plugins/blob/9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4/.github/CODEOWNERS) · [plugin.json](https://github.com/openai/plugins/blob/9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4/plugins/remotion/.codex-plugin/plugin.json) |
+
+<a id="astra-skills"></a>
+
+#### openai/skills
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/openai/skills |
+| Mô tả | Danh mục skill cho Codex theo chuẩn Agent Skills, cài bằng `$skill-installer`. **README mở đầu bằng cảnh báo repo đã ngừng ("deprecated"), chuyển sang `openai/plugins`** (kèm hướng dẫn tạo plugin chỉ có skill) |
+| License | Không có LICENSE ở gốc; README: "license của từng skill nằm trong `LICENSE.txt` của thư mục skill" (44 tệp có tên chứa "license" trong cây) |
+| Phiên bản đã đọc | `49f948faa9258a0c61caceaf225e179651397431` (commit 2026-06-23) |
+| ★ · hoạt động | 30.630 ★ (21/12/2026); tạo 2025-11-25; API ghi push gần nhất 2026-10-28 nhưng commit cuối trên nhánh mặc định là 23/6/2026; 114 commit; Gav Verma 17, Dominik Kundel 17, Vaibhav Srivastav 15 |
+| Cấu trúc thật | 783 tệp: `skills/.curated` 39 skill (tám skill Figma, bốn skill Notion, `playwright`, `playwright-interactive`, `screenshot`, `pdf`, `speech`, `transcribe`, `netlify-deploy`, `vercel-deploy`, `render-deploy`, `cloudflare-deploy`, `security-*`, `gh-fix-ci`, `yeet`, `hatch-pet`…) và `skills/.system` 5 skill (`imagegen`, `openai-docs`, `plugin-creator`, `skill-creator`, `skill-installer`). README nhắc thư mục `.experimental` **không có trong cây** |
+| Hạn chế / rủi ro | Đã ngừng, không còn cập nhật từ 6/2026; nên dùng bản trong `openai/plugins`; số sao 30k vì lý do lịch sử. Cài skill chạy mã trong máy: đọc từng skill. |
+| Nguồn | [README.md](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md) |
+
+<a id="astra-blender-skills"></a>
+
+#### arjun988/blender-skills
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/arjun988/blender-skills |
+| Mô tả | Bộ **95 skill** cho nghệ sĩ Blender dùng với Cursor, Claude Code, Kiro, Codex (mô hình, UV, vật liệu, tối ưu, xuất, phong cách, gói "kinh dị", thế giới, tâm trạng…), skill `blender-director` điều phối các skill con; thực thi qua **Blender MCP** |
+| License | MIT (LICENSE đầu tệp "MIT License"; GitHub cũng ghi MIT) |
+| Phiên bản đã đọc | `7b6c2b12b00c9774d4e504f785db32ce9761f250` (commit 2026-12-10) |
+| ★ · hoạt động | 8.894 ★ (21/12/2026); tạo 2026-07-05; push 2026-12-10; **18 commit**, 17 của một người (Arjun Shukla); version 1.3.0 |
+| Cấu trúc thật | 581 tệp: `.claude/skills` (270 tệp) và `.cursor/skills` (270 tệp) **trùng nhau** (190 tệp `SKILL.md` = 2 × 95), `site/` (trang tài liệu Vercel), `docs/`, `.mcp.json`, `.claude-plugin/` (marketplace "đang chờ Anthropic duyệt" theo README) |
+| Đáng học | Skill điều phối theo ý định ("director" định tuyến rồi gọi UV, vật liệu, tối ưu, xuất); quy tắc "nếu có ảnh tham chiếu, phân tích trước khi gọi MCP" trong `CLAUDE.md`. |
+| Hạn chế / rủi ro | - `.mcp.json` chạy `cmd /c uvx --python 3.11 blender-mcp`: **gói PyPI không ghim phiên bản** chạy mã từ xa mỗi lần, và cấu hình chỉ đúng với Windows (`cmd`).<br>- Blender MCP là dự án khác (hồ sơ `blender-mcp`, mục 14); skill chỉ là chỉ dẫn, năng lực thật nằm ở MCP.<br>- 8,9k sao với 18 commit trong 5 tháng; nội dung 95 skill chưa đọc từng cái. |
+| Nguồn | [README.md](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/README.md) · [.mcp.json](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.mcp.json) · [CLAUDE.md](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/CLAUDE.md) |
+
+<a id="astra-motion-skills"></a>
+
+#### iart-ai/motion-skills
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/iart-ai/motion-skills |
+| Mô tả | Gói skill làm motion graphics cho agent (explainer, biểu đồ động, video launch cho repo, b-roll cho video nói chuyện, Remotion, canvas JS): "10 skill lõi trong repo, 56+ skill ở 19 gói"; cài bằng `npx skills add iart-ai/motion-skills`; có "local studio" `npx iart-motion` (xem trước, phiên bản, đánh dấu phản hồi bằng cú nhấp) |
+| License | MIT (LICENSE) |
+| Phiên bản đã đọc | `eaa73411fc299ef205c89ada88f0d74f018378d1` (commit 2026-12-08) |
+| ★ · hoạt động | 3.473 ★ (21/12/2026); tạo 2026-06-22; push 2026-12-09; 21 commit (Yunfei Fu 12, zcd 7) |
+| Cấu trúc thật | 124 tệp; `skills/` 10 skill (animated-infographic, animation-principles, chart-animation, explainer-video, javascript-animation, lower-thirds, motion-art-direction, remotion-video, repo-launch-video, talking-head-b-roll), `packages/iart-local`, `tools/`, `skills.sync.json` |
+| Đáng học | **Các skill được đồng bộ hằng ngày từ repo "gói" khác** (`skills.sync.json` + `sync-skills.yml`): nguồn sự thật nằm ở repo gói, bản trong `skills/` chỉ là bản sao (ghi trong `$comment`). Hợp đồng nhẹ cho một "kho tổng hợp" skill. |
+| Hạn chế / rủi ro | - **Phễu thương mại:** README gắn liên kết `utm_*` tới dịch vụ trả phí iArt (app.iart.ai) cho từng phim mẫu; skill là cửa vào.<br>- Đồng bộ hằng ngày từ nhiều repo khác vào cây này là rủi ro chuỗi cung ứng (một repo gói bị chiếm sẽ chảy vào đây); chưa đọc workflow.<br>- `npx iart-motion` chạy máy chủ cục bộ từ gói npm: chưa đọc `packages/iart-local`. |
+| Nguồn | [README.md](https://github.com/iart-ai/motion-skills/blob/eaa73411fc299ef205c89ada88f0d74f018378d1/README.md) · [AGENTS.md](https://github.com/iart-ai/motion-skills/blob/eaa73411fc299ef205c89ada88f0d74f018378d1/AGENTS.md) · [skills.sync.json](https://github.com/iart-ai/motion-skills/blob/eaa73411fc299ef205c89ada88f0d74f018378d1/skills.sync.json) |
+
+<a id="astra-cpp-3d-styles"></a>
+
+#### petergpt/cpp-3d-styles
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/petergpt/cpp-3d-styles |
+| Mô tả | "Agent giỏi làm phim 3D bằng C++": **630 phong cách**, mỗi phong cách có phim 6 giây, công thức ngắn cho "look" và mã C++ tạo ra nó; kèm skill `code-to-video-cpp` (thư viện sqlite, lệnh `code 503`, `extract 503 ./study` để lấy bản sửa được), trình xem, và các phim dài: **Sora in C++** (dựng lại chín cảnh từ buổi ra mắt Sora), **Night Shift** (13 phim, 23 phút 44 giây), **Twelve Steps from the Sea** (20 cảnh), **Parkour** (dựng lại chuỗi 5 cảnh trong keynote WWDC24) |
+| License | MIT (LICENSE: "Copyright (c) 2026 petergpt and contributors"; README ghi trước đó có bản cấp MIT-0 vẫn còn hiệu lực cho tài liệu đã phát hành). **Loại trừ rõ:** `films/README.md` và `films/parkour/README.md` ghi cảnh quay và logo gốc của OpenAI, cảnh quay và âm thanh keynote của Apple không thuộc MIT, kể cả khi lồng vào bản so sánh; nói đây là nghiên cứu độc lập, không liên kết với Apple; giấy phép không cấp quyền với tài liệu và nhãn hiệu bên thứ ba |
+| Phiên bản đã đọc | `21d98c164488e72c8a36d21b4824247d39ea9118` (commit 2026-12-20) |
+| ★ · hoạt động | 2.548 ★ (21/12/2026); tạo 2026-12-11; push 2026-12-20; 13 commit, một tài khoản; `.git` khoảng 49 MB |
+| Cấu trúc thật | 6.876 tệp: `skills/code-to-video-cpp` (3.870 tệp), `films/night-shift` (2.342), `films/sora-in-cpp` (291), `films/twelve-steps-from-the-sea` (228), `films/parkour` (95); tệp lớn nhất `docs/viewer.webp` (8 MB) và `library/index.sqlite` (2,2 MB); phim hoàn chỉnh phát hành ở Releases |
+| Đáng học | Cảnh là mã (đổi thời điểm một chuyển động mà giữ nguyên phần còn lại); mỗi phong cách có công thức + mã + phim; thư viện có chỉ mục tra cứu cho agent. Cùng họ với hợp đồng `render(t)` ở §9o (explainer-video) nhưng bằng C++ thay vì Three.js. |
+| Hạn chế / rủi ro | - **Dựng lại tác phẩm có bản quyền của người khác** (cảnh Sora, WWDC24) để học: tác giả đã loại trừ phần gốc và ghi không liên kết; dùng thương mại hay đăng công khai cần tự đánh giá.<br>- Cần Xcode Command Line Tools, Python 3, FFmpeg; Parkour thử trên Mac Apple Silicon; chưa chạy.<br>- 6,9k tệp, nặng; tên "ChatGPT Sites" là nơi lưu trang xem, nằm ngoài repo.<br>- 630 phong cách chưa đọc từng cái. |
+| Nguồn | [README.md](https://github.com/petergpt/cpp-3d-styles/blob/21d98c164488e72c8a36d21b4824247d39ea9118/README.md) · [LICENSE](https://github.com/petergpt/cpp-3d-styles/blob/21d98c164488e72c8a36d21b4824247d39ea9118/LICENSE) · [README.md](https://github.com/petergpt/cpp-3d-styles/blob/21d98c164488e72c8a36d21b4824247d39ea9118/films/README.md) · [README.md](https://github.com/petergpt/cpp-3d-styles/blob/21d98c164488e72c8a36d21b4824247d39ea9118/films/parkour/README.md) |
+
+<a id="astra-sculta"></a>
+
+#### wrong-nebula/sculta
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/wrong-nebula/sculta |
+| Mô tả | Công cụ dựng mô hình 3D đa diện **bằng Rust thuần, không giao diện**, thiết kế cho agent: CLI, WASM (~0,8 MB) và MCP server (4 công cụ); ngôn ngữ ống `Sculta-Pipe` (nối các phép box, bevel, shell, cut bằng ký tự ống), bộ chọn cạnh/mặt theo ngữ nghĩa thay cho chỉ số đỉnh, boolean CSG chặt chẽ, ảnh chụp giao dịch, bộ kết xuất không GPU, xuất GLB/STEP/3MF; định vị là thay thế Blender headless với `bpy` |
+| License | GPL-3.0-or-later (LICENSE là văn bản GPL v3; `package.json` ghi `GPL-3.0-or-later`) |
+| Phiên bản đã đọc | `729f70ed2d481e4f271a4d2ef160ddcc878a7669` (commit 2026-12-21) |
+| ★ · hoạt động | **34.857 ★ sau 19 ngày** (tạo 2026-12-02; GitHub search API 21/12/2026); 668 commit từ 3/12 đến 21/12, bốn tên tác giả: `wrong-nebula` 236, `Nebula` 195, Tadeu Tupinambá 67, ShuaixinHuang 29; commit đầu "Initial open-source release: Forma v0.4 …" (dự án đổi tên từ **Forma** sang Sculta; repo cũ `wrong-nebula/forma` còn xuất hiện trong kết quả tìm) |
+| Cấu trúc thật | 473 tệp: 8 crate (`sculta-cad`, `-cli`, `-core`, `-lang`, `-mcp`, `-print`, `-server`, `-wasm`), `bin/sculta.mjs` và `sculta-mcp.mjs` (launcher Node), `wasm/sculta.wasm` (1,9 MB, **tệp nhị phân đã dựng nằm trong cây**), `bench/`, `docs/`, `notebooks/`, 4 workflow (`ci`, `npm-publish`, `release-macos-windows`, `server-release`), `Dockerfile` |
+| Tuyên bố của README (tự công bố, chưa tái lập) | Nhanh hơn Blender 5.3 headless 77 đến 89 lần (15,3 ms so với 1.306,8 ms), ít token hoàn thành hơn 3,49 lần, tỉ lệ qua 95,5 đến 100% so với 79,1% của `bpy` (12 mô hình, 9 phòng thí nghiệm), nhị phân ~1,7 MB so với 953 MB, bộ nhớ 6 đến 14 MB. Một bài tìm kiếm (WebSearch 22/12/2026, chỉ đọc kết quả tóm tắt) nêu "67 lượt ghép đôi" và cho biết số sao trên các trang liệt kê lệch nhau (12,5k đến 15,8k theo thời điểm chụp) |
+| Hạn chế / rủi ro | - **Tăng sao rất nhanh (khoảng 1,8k mỗi ngày), mới 19 ngày:** tôi không có dữ liệu sao theo ngày nên không kết luận nguyên nhân; đối chiếu với đặc điểm 668 commit trong 19 ngày cho thấy dự án vận hành rất dày, có thể do agent.<br>- **Benchmark tự công bố**, so với Blender qua `bpy` do chính tác giả viết bài kiểm; chưa chạy.<br>- Chỉ nhận mô hình đa diện (polyhedral), không phải bộ thay thế đầy đủ Blender (sculpt, hoạt hình, vật liệu…); README nói thay thế "workflow mô hình mesh, boolean và xem trước".<br>- Có tệp wasm và launcher Node dựng sẵn trong cây; `blend-bridge.mjs` cầu sang Blender chưa đọc; cài từ npm (`npm-publish.yml`) hay tải bản phát hành là chuỗi cung ứng cần ghim phiên bản.<br>- Chưa đọc mã lõi Rust và mã MCP. |
+| So với | [`ahujasid/mcp-for-blender`](../14-voice-multimodal/README.md) (hồ sơ `blender-mcp`, 40.439★ GPL-3.0; điều khiển Blender thật) · các công cụ CAD cho agent ở mục 27 · `arjun988/blender-skills` (skill chạy trên Blender MCP). Khác biệt: Sculta tự thay engine, không cần Blender |
+| Nguồn | [README.md](https://github.com/wrong-nebula/sculta/blob/729f70ed2d481e4f271a4d2ef160ddcc878a7669/README.md) · [LICENSE](https://github.com/wrong-nebula/sculta/blob/729f70ed2d481e4f271a4d2ef160ddcc878a7669/LICENSE) · [package.json](https://github.com/wrong-nebula/sculta/blob/729f70ed2d481e4f271a4d2ef160ddcc878a7669/package.json) · [WebSearch 22/12/2026: tympanus.net/codrops, alternativeto, lobehub, ai-tldr (tóm tắt, chưa mở trang gốc)](https://raw.githubusercontent.com/wrong-nebula/sculta/main/README.md) |
+
+<a id="astra-spark"></a>
+
+#### sparkjsdev/spark
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/sparkjsdev/spark · https://sparkjs.dev |
+| Mô tả | Bộ kết xuất **3D Gaussian Splatting** cho THREE.js: trộn splat và mesh trong cùng khung hình, sắp xếp đúng khi nhiều đối tượng splat, nhiều góc nhìn cùng lúc, chỉnh sửa splat động (màu, dịch chuyển, xương), đồ thị shader trên GPU; hỗ trợ PLY (cả nén), SPZ, SPLAT, KSPLAT, SOG; nhắm 98%+ thiết bị WebGL2; "do World Labs xây dựng" |
+| License | MIT (LICENSE đầu "The MIT License"; `package.json` MIT) |
+| Phiên bản đã đọc | `99c8cfa7de41e0defa189397acca2e46071a9ddb` (commit 2026-12-18), `@sparkjsdev/spark` 2.4.0 |
+| ★ · hoạt động | 4.152 ★ (21/12/2026); tạo 2025-05-23; push 2026-12-18; 691 commit: `sparkjsdev[bot]` 166, Diego Marcos Segura 165, Andreas Sundquist 128 |
+| Cấu trúc thật | `src/` (TypeScript), `rust/` (WASM), `dist/` (bản dựng **được commit**), `examples/`, `docs/` (mkdocs), `test/`, `biome.json`, `lefthook.yml`, `CHANGELOG.md` |
+| Hạn chế / rủi ro | Là thư viện kết xuất, không tạo splat từ ảnh (bài đăng mô tả "biến ảnh thật thành không gian 3D": phần tái dựng nằm ở công cụ khác, ví dụ sản phẩm của World Labs, chưa đọc); `dist/` trong cây là tệp dựng sẵn; chưa đọc mã `src/` hay `rust/`; hiệu năng và tương thích thiết bị là tuyên bố. |
+| Nguồn | [README.md](https://github.com/sparkjsdev/spark/blob/99c8cfa7de41e0defa189397acca2e46071a9ddb/README.md) · [LICENSE](https://github.com/sparkjsdev/spark/blob/99c8cfa7de41e0defa189397acca2e46071a9ddb/LICENSE) · [package.json](https://github.com/sparkjsdev/spark/blob/99c8cfa7de41e0defa189397acca2e46071a9ddb/package.json) |
+
+### 9p.3 Nhận xét chung
+
+- **Bốn tầng của chuỗi "vibe, code, 3D, render, export":** agent và hợp đồng plugin (`openai/codex`, `openai/plugins`), skill định hướng (taste-skill, open-design, motion-design-skill, motion-skills, blender-skills), engine dựng (Remotion, HyperFrames, Manim, three.js, Spark, Sculta), và công cụ ngoài (ComfyUI, Blender qua MCP). Skill và plugin chỉ là chỉ dẫn; khả năng thật và rủi ro nằm ở engine hay dịch vụ phía sau.
+- **Giấy phép rất không đồng nhất:** MIT (taste-skill, spark, motion-skills, blender-skills, cpp-3d-styles), Apache-2.0 (codex, hyperframes, open-design), GPL (ComfyUI, blender-mcp, sculta), AGPL (OpenMontage), Remotion License và GSAP có điều khoản riêng, `openai/plugins` không có giấy phép chung.
+- **Số sao tăng vọt không bằng chứng đo được:** sao của taste-skill, hyperframes, rea-video và sculta tăng mạnh trong vài tuần; kho không có dữ liệu theo ngày nên chỉ ghi số và ngày đọc.
+- **Lỗi thời và trùng lặp:** `openai/skills` đã ngừng; `blender-skills` nhân đôi 95 skill sang hai thư mục; `motion-skills` là bản sao đồng bộ.
+- **Chưa làm:** không cài, không chạy; 14 hồ sơ cũ chưa đọc lại; bảy repo mới mới đọc README, license, manifest và cây, chưa đọc nội dung từng skill hay plugin.
+
 <a id="anhkysuai-2026-11-23"></a>
 
 ## Đánh giá từ kho Anh Kỹ Sư AI — 23/11/2026

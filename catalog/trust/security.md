@@ -2,13 +2,13 @@
 
 # security — Đánh giá, an toàn & chất lượng
 
-[← Mục lục catalog](../README.md) · 102 hồ sơ.
+[← Mục lục catalog](../README.md) · 103 hồ sơ.
 
 ## Quét lỗ hổng ứng dụng (`appsec-scanner`, 11)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
-| [security-audit-skill (Cloudflare)](../../12-ai-security-guardrails/README.md#security-audit-skill-2026-12-14) | `cloudflare/security-audit-skill` | MIT | 87.498 | đọc mã 2026-12-14 | 12 | Skill audit bảo mật cho coding agent, MIT; |
+| [security-audit-skill (Cloudflare)](../../12-ai-security-guardrails/README.md#security-audit-skill-2026-12-20) | `cloudflare/security-audit-skill` | MIT | 89.023 | đọc mã 2026-12-20 | 12 | Skill audit bảo mật cho coding agent, MIT; |
 | [magika](../../12-ai-security-guardrails/README.md#chuyen-magika) | `google/magika` | Apache-2.0 | 18.831 | đọc tài liệu 2026-11-18 | 12 | Công cụ nhận diện loại tệp bằng mô hình học sâu nhỏ gọn, có CLI viết bằng Rust và thư viện Python, JavaScript, Rust, Go. |
 | [Semgrep](../../12-ai-security-guardrails/README.md#ch-semgrep) | `semgrep/semgrep` | LGPL-2.1 | 17.385 | đọc tài liệu 2026-11-23 | 12 | SAST; |
 | [ZAP (Zed Attack Proxy)](../../12-ai-security-guardrails/README.md#nt-zaproxy) | `zaproxy/zaproxy` | Apache-2.0 | 16.252 | đọc mã 2026-11-23 | 12 | Máy quét ứng dụng web (DAST) kiểu proxy trung gian, viết bằng Java, chạy được ở chế độ daemon/headless và qua Docker. |
@@ -122,11 +122,12 @@
 | [ThunderID](../../34-backend-data-identity-integration/README.md#nt-thunderid) | `thunder-id/thunderid` | Apache-2.0 | 622 | đọc mã 2026-11-23 | 34 | Stack IAM Go (dự án LF Decentralized Trust) coi agent AI là một loại danh tính như người và máy: có kiểu agent riêng, cấp grant OAuth theo vai trò, RBAC, consent và máy… |
 | [OpenA2A AIM (Agent Identity Management)](../../12-ai-security-guardrails/README.md#n2-opena2a-agent-identity-management) | `opena2a-org/agent-identity-management` | Apache-2.0 | 69 | đọc mã 2026-11-23 | 12 | Máy chủ định danh agent tự host, có SDK và dashboard; |
 
-## Quyền riêng tư (`privacy`, 9)
+## Quyền riêng tư (`privacy`, 10)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
 | [uBlock](../../35-desktop-productivity-apps/README.md#anhkysuai-2026-11-23-gorhill-ublock) | `gorhill/uBlock` | GPL-3.0 | 69.588 | đọc tài liệu 2026-11-23 | 35 | uBlock Origin: tiện ích trình duyệt chặn nội dung theo các bộ lọc và quy tắc. |
+| [seemoo-lab/openhaystack](../../12-ai-security-guardrails/README.md#openhaystack-2026-12-20) | `seemoo-lab/openhaystack` | AGPL-3.0 (firmware micro:bit: giấy phép kiểu MIT riêng) | 15.134 | đọc mã 2026-12-20 | 12 | Khung 'AirTag tự chế' của SEEMOO (TU Darmstadt), kết quả dịch ngược mạng Find My của Apple: ứng dụng macOS + plugin Mail mượn quyền Apple Mail để lấy báo cáo vị trí đã m… |
 | [Presidio](../../12-ai-security-guardrails/README.md#4e-kiểm-infographic-5-vị-trí-cần-đặt-guardrails-trong-ai-agent-ảnh-người-dùng-gửi-2026-11-02) | `data-privacy-stack/presidio` | MIT | 11.631 | đọc tài liệu 2026-11-02 | 12 | Phát hiện và che PII (text, ảnh, dữ liệu có cấu trúc; |
 | [Google Differential Privacy](../../12-ai-security-guardrails/README.md#nt-google-differential-privacy) | `google/differential-privacy` | Apache-2.0 (LICENSE gốc; third_party/cephes dùng giấy phép BSD 3 điều khoản riêng) | 3.379 | đọc mã 2026-11-23 | 12 | Bộ thư viện DP của Google: khối dựng C++/Go/Java (Laplace, Gaussian, count/sum/mean/quantile, chọn partition), Privacy on Beam (Go), PipelineDP4j (JVM), thư viện kế toán… |
 | [Databunker](../../34-backend-data-identity-integration/README.md#n2-databunker) | `securitybunker/databunker` | MIT | 1.498 | đọc mã 2026-11-23 | 34 | Dịch vụ Go tự host để lưu PII/PHI/KYC: ứng dụng chỉ giữ token UUID, bản ghi mã hóa AES-GCM, tra cứu bằng chỉ mục băm, có đồng ý (agreements), cơ sở pháp lý, hoạt động xử… |

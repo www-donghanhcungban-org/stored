@@ -2,9 +2,9 @@
 
 # ui-library — Thiết kế, giao diện & media
 
-[← Mục lục catalog](../README.md) · 107 hồ sơ.
+[← Mục lục catalog](../README.md) · 109 hồ sơ.
 
-## Component React (`component-react`, 15)
+## Component React (`component-react`, 16)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -22,6 +22,7 @@
 | [PrimeReact](../../06-ui-ux-design/README.md#ch-primereact) | `primefaces/primereact` | MIT | 8.314 | đọc tài liệu 2026-11-23 | 06 | README: chỉ vá bảo mật, chuyển sang PrimeUI (license bản mới chưa rõ); |
 | [neobrutalism-components](../../06-ui-ux-design/README.md#ch-neobrutalism-components) | `ekmas/neobrutalism-components` | MIT | 5.662 | đọc tài liệu 2026-11-23 | 06 | Registry shadcn phong cách neobrutalism; |
 | [Watermelon UI](../../06-ui-ux-design/README.md#7za-kiểm-bài-8-kho-ui-sẵn-dùng-librariesdev-bencho-beui-arc-ui-boardui-kobra-affectui-watermelon-ui-bài-người-dùng-gửi-đọc-mã-8112026) | `WatermelonCorp/watermelon-platform` | MIT | 184 | đọc tài liệu 2026-11-08 | 06 | Nền tảng mở của ui.watermelon.sh (React 19, Vite, Tailwind 4, Motion): animated component, block, dashboard, template dạng MDX; |
+| [knowns-dev/knowns-ui](../../06-ui-ux-design/README.md#ub-knowns-ui) | `knowns-dev/knowns-ui` | MIT (logo là nhãn hiệu, không thuộc MIT; bản Pro trả phí) | 42 | đọc mã 2026-12-23 | 06 | Component/block React 19 + Tailwind v4 cho giao diện agent, chat, dashboard; |
 | [Kobra](../../06-ui-ux-design/README.md#7za-kiểm-bài-8-kho-ui-sẵn-dùng-librariesdev-bencho-beui-arc-ui-boardui-kobra-affectui-watermelon-ui-bài-người-dùng-gửi-đọc-mã-8112026) |  | — | — | đọc tài liệu 2026-11-08 | 06 | Thư viện component React của Harsh Singh: ~89 mục gồm Generative UI và Agents (Conversation, Composer, Reasoning Steps…), motion riêng từng component, dark mode, âm than… |
 
 ## Component Vue/Svelte/Angular/khác (`component-other`, 13)
@@ -81,7 +82,7 @@
 | [Ark UI](../../06-ui-ux-design/README.md#ch-ark-ui) | `chakra-ui/ark` | MIT | 5.486 | đọc tài liệu 2026-11-23 | 06 | Headless của đội Chakra; |
 | [Zag](../../06-ui-ux-design/README.md#ch-zag) | `chakra-ui/zag` | MIT | 5.291 | đọc tài liệu 2026-11-23 | 06 | 51 máy trạng thái component cho 6 framework, nền của Ark UI/Chakra v3/Skeleton v5; |
 
-## Component có animation (`animated-components`, 9)
+## Component có animation (`animated-components`, 10)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -92,6 +93,7 @@
 | [Motion Primitives](../../22-motion-design-animation/README.md#ch-motion-primitives) | `ibelick/motion-primitives` | MIT | 7.013 | đọc tài liệu 2026-11-23 | 22 | UI kit animation trên Motion; |
 | [canvas-ui](../../06-ui-ux-design/README.md#ch-canvas-ui) | `DavidHDev/canvas-ui` | MIT + Commons Clause (tùy biến) | 5.537 | đọc tài liệu 2026-11-23 | 06 | Thư viện canvas component (cùng tác giả React Bits): html-in-canvas vẽ DOM thật + shader WebGL, giữ chọn chữ/link; |
 | [beUI](../../06-ui-ux-design/README.md#7za-kiểm-bài-8-kho-ui-sẵn-dùng-librariesdev-bencho-beui-arc-ui-boardui-kobra-affectui-watermelon-ui-bài-người-dùng-gửi-đọc-mã-8112026) | `starc007/ui-components` | MIT | 1.934 | đọc tài liệu 2026-11-08 | 06 | Component motion cho React/Next.js (component, block, AI agents, chart), registry shadcn @beui, MCP mcp.beui.dev không cần key, skill beui/beui-pro, llms.txt, 35 file te… |
+| [minh-kendo25/Fragma-UI](../../06-ui-ux-design/README.md#ch-fragma-ui) | `minh-kendo25/Fragma-UI` | MIT (ảnh mẫu theo Unsplash License) | 32 | đọc mã 2026-12-21 | 06 | Bộ 195 ví dụ giao diện React 19/TypeScript (header, content, footer, menu, access, background; |
 | [OriginKit](../../06-ui-ux-design/README.md#7zc-hai-mươi-trang-cảm-hứng-và-tài-nguyên-thiết-kế-gallery-từng-phần-giao-diện-chuyển-động-làm-web-bằng-ai-danh-sách-người-dùng-gửi-đọc-16112026) | `vellum-ai/originkit` | MIT | 32 | đọc tài liệu 2026-11-16 | 06 | Thư viện component animation miễn phí của Vellum AI (interactive, gallery, text, background, button) cho React/Next.js/Vite/Framer với CSS/Tailwind/CSS Modules; |
 | [Arc UI](../../06-ui-ux-design/README.md#7za-kiểm-bài-8-kho-ui-sẵn-dùng-librariesdev-bencho-beui-arc-ui-boardui-kobra-affectui-watermelon-ui-bài-người-dùng-gửi-đọc-mã-8112026) |  | MIT | — | đọc tài liệu 2026-11-08 | 06 | Thư viện component/block React có motion (TSX + CSS modules, token chung): free 121 component + 22 block MIT, Pro thêm 121 component + 118 block; |
 

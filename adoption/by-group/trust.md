@@ -1,10 +1,10 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: Đánh giá, an toàn & chất lượng (261 hồ sơ, từ 6 điểm)
+# Kho áp dụng: Đánh giá, an toàn & chất lượng (262 hồ sơ, từ 6 điểm)
 
 Sắp xếp theo điểm giảm dần. Điểm là chỉ số ưu tiên theo [RUBRIC](../RUBRIC.md), không phải phán quyết chất lượng; đọc hồ sơ gốc và làm [danh sách kiểm trước khi áp dụng](../README.md#kiểm-trước-khi-áp-dụng) trước khi dùng.
 
-Danh mục: `quality-gate` (99), `security` (85), `eval-observability` (65), `policy-as-code` (10), `checklist` (2)
+Danh mục: `quality-gate` (99), `security` (86), `eval-observability` (65), `policy-as-code` (10), `checklist` (2)
 
 | Điểm | Dự án | Dùng cho | License | Bằng chứng | Cờ | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -109,7 +109,7 @@ Danh mục: `quality-gate` (99), `security` (85), `eval-observability` (65), `po
 | 9 | [SBOM Tool (Microsoft)](../../31-software-supply-chain-security/README.md#nt-microsoft-sbom-tool) | bảo mật mã, bí mật, tấn công thử | MIT | đọc mã 2026-11-23 | — | CLI và thư viện .NET sinh SBOM chuẩn SPDX 2.2 và 3.0 cho artifact bất kỳ: liệt kê file kèm băm SHA1/SHA256 trong thư mục build, và gói phụ thuộc nhờ… |
 | 9 | [sbomqs](../../31-software-supply-chain-security/README.md#n2-sbomqs) | bảo mật mã, bí mật, tấn công thử | Apache-2.0 | đọc mã 2026-11-23 | — | CLI Go chấm chất lượng và tuân thủ SBOM (SPDX, CycloneDX) với policy YAML thoát mã 1 khi vi phạm. |
 | 9 | [ScanCode Toolkit](../../31-software-supply-chain-security/README.md#n2-scancode-toolkit) | bảo mật mã, bí mật, tấn công thử | Apache-2.0 AND CC-BY-4.0 (mã Apache-2.0, dữ liệu luật/rule CC-BY-4.0; kèm thành phần bên thứ ba) | đọc mã 2026-11-23 | — | Bộ quét nguồn gốc mã (copyright), giấy phép và package ở mức tệp, xuất JSON/SPDX; |
-| 9 | [security-audit-skill (Cloudflare)](../../12-ai-security-guardrails/README.md#security-audit-skill-2026-12-14) | bảo mật mã, bí mật, tấn công thử | MIT | đọc mã 2026-12-14 | — | Skill audit bảo mật cho coding agent, MIT; |
+| 9 | [security-audit-skill (Cloudflare)](../../12-ai-security-guardrails/README.md#security-audit-skill-2026-12-20) | bảo mật mã, bí mật, tấn công thử | MIT | đọc mã 2026-12-20 | — | Skill audit bảo mật cho coding agent, MIT; |
 | 9 | [SkillShield](../../12-ai-security-guardrails/README.md#nt-skillshield) | bảo mật mã, bí mật, tấn công thử | MIT (khai ở pyproject.toml; file LICENSE chỉ có một dòng, thiếu văn bản cấp phép) | đọc mã 2026-11-23 | — | Trình quét tĩnh bằng regex, không phụ thuộc runtime, tìm prompt injection, exfiltration và payload độc trong skill, file rule (.cursorrules, AGENTS.m… |
 | 9 | [skillvet](../../12-ai-security-guardrails/README.md#n2-skillvet) | bảo mật mã, bí mật, tấn công thử | MIT | đọc mã 2026-11-23 | — | Bộ quét bảo mật skill SKILL.md bằng Python chuẩn: khoảng 70 luật regex, phép taint AST (đọc bí mật rồi gửi mạng trong cùng file), kiểm frontmatter, Y… |
 | 9 | [SLSA Verifier](../../31-software-supply-chain-security/README.md#n2-slsa-verifier) | bảo mật mã, bí mật, tấn công thử | Apache-2.0 | đọc mã 2026-11-23 | — | Trình xác minh provenance SLSA bằng Go với đối chiếu builder, nguồn, tag và digest. |
@@ -136,6 +136,7 @@ Danh mục: `quality-gate` (99), `security` (85), `eval-observability` (65), `po
 | 8 | [CVE Binary Tool](../../31-software-supply-chain-security/README.md#n2-cve-bin-tool) | bảo mật mã, bí mật, tấn công thử | GPL-3.0-or-later (LICENSE.md là GPL-3.0; header file ghi GPL-3.0-or-later) | đọc mã 2026-11-23 | — | Quét nhị phân bằng checker chuỗi/regex để suy ra thành phần và phiên bản, đọc thêm SBOM và danh sách package, đối chiếu CVE từ NVD, Red Hat, OSV, Git… |
 | 8 | [Google Differential Privacy](../../12-ai-security-guardrails/README.md#nt-google-differential-privacy) | bảo mật mã, bí mật, tấn công thử | Apache-2.0 (LICENSE gốc; third_party/cephes dùng giấy phép BSD 3 điều khoản riêng) | đọc mã 2026-11-23 | — | Bộ thư viện DP của Google: khối dựng C++/Go/Java (Laplace, Gaussian, count/sum/mean/quantile, chọn partition), Privacy on Beam (Go), PipelineDP4j (JV… |
 | 8 | [OpenBao](../../34-backend-data-identity-integration/README.md#nt-openbao-openbao) | bảo mật mã, bí mật, tấn công thử | MPL-2.0 | đọc mã 2026-11-23 | — | Bản fork của Vault dưới Linux Foundation (OpenSSF), cùng giấy phép MPL-2.0 gốc của HashiCorp, quản lý bí mật, chứng chỉ, khóa. |
+| 8 | [seemoo-lab/openhaystack](../../12-ai-security-guardrails/README.md#openhaystack-2026-12-20) | bảo mật mã, bí mật, tấn công thử | AGPL-3.0 (firmware micro:bit: giấy phép kiểu MIT riêng) | đọc mã 2026-12-20 | — | Khung 'AirTag tự chế' của SEEMOO (TU Darmstadt), kết quả dịch ngược mạng Find My của Apple: ứng dụng macOS + plugin Mail mượn quyền Apple Mail để lấy… |
 | 8 | [SmartNoise SDK](../../12-ai-security-guardrails/README.md#n2-smartnoise-sdk) | bảo mật mã, bí mật, tấn công thử | MIT | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Hai gói Python của OpenDP: `smartnoise-sql` chạy truy vấn SQL riêng tư vi phân trên pandas/Spark/SQL DB, và `smartnoise-synth` sinh dữ liệu tổng hợp… |
 | 8 | [ZAP (Zed Attack Proxy)](../../12-ai-security-guardrails/README.md#nt-zaproxy) | bảo mật mã, bí mật, tấn công thử | Apache-2.0 | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Máy quét ứng dụng web (DAST) kiểu proxy trung gian, viết bằng Java, chạy được ở chế độ daemon/headless và qua Docker. |
 | 7 | [OWASP SAMM Core](../../09-engineering-checklists/README.md#owasp-samm-factory) | checklist kỹ thuật dùng lại | CC-BY-SA-4.0 | đọc mã 2026-11-04 | — | Model YAML trưởng thành tổ chức, 5 business functions/15 security practices; |

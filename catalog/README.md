@@ -2,11 +2,11 @@
 
 # Catalog theo nhóm, danh mục và danh mục con
 
-Sinh từ `data/projects.json` (2809 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
+Sinh từ `data/projects.json` (2825 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
 
 Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính năng đã chắt lọc kèm cách áp dụng) và [GUIDES.md](../GUIDES.md).
 
-## AI agent, skill & điều phối (530)
+## AI agent, skill & điều phối (535)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
@@ -20,12 +20,12 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [reasoning-skill](ai-agents/reasoning-skill.md) | 2 | — |
 | [context-optimization](ai-agents/context-optimization.md) | 7 | — |
 | [agent-memory](ai-agents/agent-memory.md) | 20 | — |
-| [harness-pack](ai-agents/harness-pack.md) | 74 | Quy trình coding/TDD/review (17), Điều phối nhiều agent (9), Văn phòng & tài liệu (2), Marketing, bán hàng & kinh doanh (18), Media & sáng tạo (5), Chuyên ngành (20), Tạo/quản lý skill (3) |
+| [harness-pack](ai-agents/harness-pack.md) | 77 | Quy trình coding/TDD/review (17), Điều phối nhiều agent (9), Văn phòng & tài liệu (2), Marketing, bán hàng & kinh doanh (18), Media & sáng tạo (6), Chuyên ngành (21), Tạo/quản lý skill (4) |
 | [plugin-marketplace](ai-agents/plugin-marketplace.md) | 17 | — |
 | [protocol](ai-agents/protocol.md) | 56 | — |
 | [llm-gateway](ai-agents/llm-gateway.md) | 20 | — |
 | [prompt](ai-agents/prompt.md) | 31 | — |
-| [browser-agent](ai-agents/browser-agent.md) | 43 | — |
+| [browser-agent](ai-agents/browser-agent.md) | 45 | — |
 | [sandbox](ai-agents/sandbox.md) | 29 | — |
 | [remote-access](ai-agents/remote-access.md) | 8 | — |
 | [agentic-ui](ai-agents/agentic-ui.md) | 25 | — |
@@ -43,17 +43,17 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [scheduling](automation/scheduling.md) | 10 | — |
 | [project-management](automation/project-management.md) | 13 | — |
 
-## Đánh giá, an toàn & chất lượng (345)
+## Đánh giá, an toàn & chất lượng (346)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
 | [eval-observability](trust/eval-observability.md) | 79 | Eval LLM/agent (27), Tracing & observability LLM (14), Benchmark (20), Giám sát hệ thống (18) |
-| [security](trust/security.md) | 102 | Quét lỗ hổng ứng dụng (11), Guardrail & an toàn agent (23), Secret & chuỗi cung ứng (34), Pentest & red team (16), Danh tính & truy cập (9), Quyền riêng tư (9) |
+| [security](trust/security.md) | 103 | Quét lỗ hổng ứng dụng (11), Guardrail & an toàn agent (23), Secret & chuỗi cung ứng (34), Pentest & red team (16), Danh tính & truy cập (9), Quyền riêng tư (10) |
 | [policy-as-code](trust/policy-as-code.md) | 11 | — |
 | [quality-gate](trust/quality-gate.md) | 123 | Test unit/integration (28), E2E & trình duyệt (6), Visual regression & accessibility (19), Phân tích tĩnh & lint (23), Eval skill/agent (10), Hợp đồng API & schema (14), Hiệu năng & tải (16), Cổng phát hành & review (7) |
 | [checklist](trust/checklist.md) | 30 | — |
 
-## Mô hình, dữ liệu & tài liệu (377)
+## Mô hình, dữ liệu & tài liệu (379)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
@@ -66,21 +66,21 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [document-intelligence](models-data/document-intelligence.md) | 25 | — |
 | [computer-vision](models-data/computer-vision.md) | 27 | — |
 | [image-gen](models-data/image-gen.md) | 12 | — |
-| [speech](models-data/speech.md) | 55 | — |
+| [speech](models-data/speech.md) | 57 | — |
 
-## Thiết kế, giao diện & media (414)
+## Thiết kế, giao diện & media (421)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
-| [ui-library](design-media/ui-library.md) | 107 | Component React (15), Component Vue/Svelte/Angular/khác (13), Design system chính thức của tổ chức (22), Primitive headless & accessibility (7), Component có animation (9), CSS framework (6), Biểu đồ & bản đồ (6), Editor & nhập liệu phong phú (8), Icon, font & tài sản (7), TUI & GUI native (11), Media player & upload (3) |
+| [ui-library](design-media/ui-library.md) | 109 | Component React (16), Component Vue/Svelte/Angular/khác (13), Design system chính thức của tổ chức (22), Primitive headless & accessibility (7), Component có animation (10), CSS framework (6), Biểu đồ & bản đồ (6), Editor & nhập liệu phong phú (8), Icon, font & tài sản (7), TUI & GUI native (11), Media player & upload (3) |
 | [design-tool](design-media/design-tool.md) | 58 | Canvas & editor thiết kế (15), Design-to-code & MCP thiết kế (10), Gallery cảm hứng (13), Token, màu & chữ (8), Minh họa & sơ đồ (12) |
-| [design-skill](design-media/design-skill.md) | 57 | — |
+| [design-skill](design-media/design-skill.md) | 58 | — |
 | [layout-template](design-media/layout-template.md) | 20 | — |
 | [ai-ui-generator](design-media/ai-ui-generator.md) | 8 | — |
-| [animation-library](design-media/animation-library.md) | 35 | — |
-| [motion-design](design-media/motion-design.md) | 34 | — |
+| [animation-library](design-media/animation-library.md) | 36 | — |
+| [motion-design](design-media/motion-design.md) | 36 | — |
 | [video-engine](design-media/video-engine.md) | 40 | — |
-| [agentic-video](design-media/agentic-video.md) | 55 | — |
+| [agentic-video](design-media/agentic-video.md) | 56 | — |
 
 ## Kỹ thuật phần mềm & vận hành (507)
 
@@ -107,11 +107,11 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [vietnam](knowledge/vietnam.md) | 27 | — |
 | [own-repo](knowledge/own-repo.md) | 15 | — |
 
-## Kỹ thuật công trình & không gian (73)
+## Kỹ thuật công trình & không gian (74)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
-| [cad-bim](engineering/cad-bim.md) | 23 | — |
+| [cad-bim](engineering/cad-bim.md) | 24 | — |
 | [geospatial](engineering/geospatial.md) | 22 | — |
 | [simulation](engineering/simulation.md) | 9 | — |
 | [quality-mgmt](engineering/quality-mgmt.md) | 8 | Hệ thống quản lý chất lượng ISO (đánh giá, CAPA, rủi ro) (2), SPC, MSA và kiểm soát quá trình (5), Hàn, NDT và hồ sơ chứng nhận (1), Hiệu chuẩn và truy xuất nguồn gốc (0) |

@@ -2,7 +2,7 @@
 
 # Kho áp dụng: hồ sơ đáng mang sang dự án (từ 6 điểm)
 
-Lớp chắt lọc trên [catalog](../catalog/README.md): chấm 2809 hồ sơ theo thang 1-10 ([RUBRIC](RUBRIC.md)), **chỉ giữ 1041 hồ sơ từ 6 điểm** (trong đó 408 hồ sơ từ 8 điểm). Dành cho agent đang cần tìm skill, công cụ, giao thức hay mẫu để áp dụng vào dự án của mình. Đọc kèm [PLAYBOOK.md](../PLAYBOOK.md) (mục đã viết cách áp dụng chi tiết) và [GUIDES.md](../GUIDES.md).
+Lớp chắt lọc trên [catalog](../catalog/README.md): chấm 2825 hồ sơ theo thang 1-10 ([RUBRIC](RUBRIC.md)), **chỉ giữ 1056 hồ sơ từ 6 điểm** (trong đó 415 hồ sơ từ 8 điểm). Dành cho agent đang cần tìm skill, công cụ, giao thức hay mẫu để áp dụng vào dự án của mình. Đọc kèm [PLAYBOOK.md](../PLAYBOOK.md) (mục đã viết cách áp dụng chi tiết) và [GUIDES.md](../GUIDES.md).
 
 Điểm tính tự động từ dữ liệu đã kiểm trong catalog (khả năng áp dụng, mức bằng chứng, quyền tái dùng, cờ rủi ro), không đọc lại mã nguồn. Hồ sơ dưới 6 điểm không bị loại khỏi catalog; chúng chỉ không nằm trong lớp này. Chỉ số này **không phải phán quyết chất lượng**: nó có thể xếp thấp một công cụ tốt nhưng mới chỉ đọc tài liệu, hoặc xếp cao một công cụ chưa hợp bối cảnh của bạn.
 
@@ -25,25 +25,25 @@ Lớp chắt lọc trên [catalog](../catalog/README.md): chấm 2809 hồ sơ t
 
 | Nhóm | Từ 6 điểm | Từ 8 điểm |
 |---|---|---|
-| [AI agent, skill & điều phối](by-group/ai-agents.md) | 360 | 107 |
-| [Đánh giá, an toàn & chất lượng](by-group/trust.md) | 261 | 130 |
-| [Thiết kế, giao diện & media](by-group/design-media.md) | 110 | 36 |
-| [Mô hình, dữ liệu & tài liệu](by-group/models-data.md) | 92 | 45 |
+| [AI agent, skill & điều phối](by-group/ai-agents.md) | 365 | 110 |
+| [Đánh giá, an toàn & chất lượng](by-group/trust.md) | 262 | 131 |
+| [Thiết kế, giao diện & media](by-group/design-media.md) | 116 | 39 |
+| [Mô hình, dữ liệu & tài liệu](by-group/models-data.md) | 94 | 45 |
 | [Kỹ thuật phần mềm & vận hành](by-group/software.md) | 70 | 46 |
 | [Tự động hóa & quy trình](by-group/automation.md) | 67 | 29 |
 | [Học tập, tài liệu & tri thức](by-group/knowledge.md) | 43 | 15 |
-| [Kỹ thuật công trình & không gian](by-group/engineering.md) | 34 | 0 |
+| [Kỹ thuật công trình & không gian](by-group/engineering.md) | 35 | 0 |
 | [Ứng dụng người dùng cuối](by-group/end-user.md) | 4 | 0 |
 
 | Điểm | Số hồ sơ (toàn catalog) |
 |---|---|
-| 9 | 215 |
-| 8 | 193 |
-| 7 | 144 |
-| 6 | 489 |
+| 9 | 219 |
+| 8 | 196 |
+| 7 | 148 |
+| 6 | 493 |
 | 5 | 796 |
 | 4 | 543 |
-| 3 | 226 |
+| 3 | 227 |
 | 2 | 147 |
 | 1 | 56 |
 

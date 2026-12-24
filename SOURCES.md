@@ -2296,3 +2296,82 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Số liệu 18/12/2026: GitHub search API (30★, 19 fork, 0 issue mở, Apache-2.0, tạo 18/12/2026). Repo so sánh cùng ngày: `pnnbao97/VieNeu-TTS` 3.881★, `zeroweight-ai/ZeroTTS` 369★, `Cuongyd196/cit-voice-studio` 350★, `pnnbao97/sea-g2p` 125★, `k2-fsa/sherpa-onnx` 16.705★.
 - HuggingFace API 18/12/2026: https://huggingface.co/api/models/pnnbao-ump/VieNeu-TTS-v3-Turbo (Apache-2.0, không gated, HEAD `b5daee7`; revision ghim `61b85e3` ngày 23/9/2026 có đủ thư mục `onnx_update/`) · https://huggingface.co/api/models/blaze-voice-ai/vienue-v3-turbo-enhanced (Apache-2.0, `gated: auto`, HEAD `bb7d6f8`) · https://huggingface.co/api/models/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX (Apache-2.0, HEAD `ceff0d0`).
 - 19/12/2026 (theo đề xuất đo lại): Rust 1.97, `cargo build --release --bin vieneu` (1 phút 57 giây), `cargo test --workspace` (14 qua). `vieneu download` lỗi TLS sau proxy; tải tay bằng curl đúng danh sách tệp và revision ghim trong `engine.rs` (HuggingFace, `sea_g2p.bin` v0.11.0, ONNX Runtime 1.31.1 từ GitHub Releases) vào thư mục riêng rồi chạy `vieneu info/speak/stream --home`. Python: venv riêng, `pip install vieneu==3.8.3` (+ `tokenizers<1`), `backend="onnx"`, `apply_watermark=False`. VM 4 vCPU, 15 GB RAM, không GPU; RSS đỉnh đo bằng `resource.getrusage`. Không chạy GPU, `serve`, clone giọng, bản enhanced; không nghe WAV; mức kiểm là checks-run (CPU). Số GPU, SECS là tuyên bố của tác giả.
+
+## Bổ sung 2026-12-19 (morunai/overtake → mục 11)
+
+- Link người dùng gửi (19/12/2026): github.com/morunai/overtake. Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=200` tại `230029ebba671587848118834024592f99fb163d`; đã đọc README, LICENSE, SECURITY.md, package.json, tài liệu cập nhật, manifest tiện ích, chính sách CDP, xác thực broker, xác minh Sigstore, cờ sandbox, redact, ci.yml, phương pháp benchmark.
+- Số liệu 19/12/2026: GitHub search API (11★, 2 fork, 16 issue mở, MIT, tạo 22/11/2026, push 18/12/2026); playwright-mcp 41.231★, chrome-devtools-mcp 63.955★, BrowserOS 14.741★ (AGPL-3.0).
+- WebSearch 19/12/2026: không có bài viết độc lập về dự án; kết quả chỉ là công cụ cùng loại (BrowserOS, Hronaut, Open Browser Use, BeatBrowser; chưa mở trang gốc).
+- Không cài, không chạy mã, không chạy test hay benchmark; mức kiểm là code-read.
+
+## Bổ sung 2026-12-20 (cloudflare/security-audit-skill đọc lại → mục 12)
+
+- Ảnh chụp trang repo người dùng gửi (20/12/2026): 32 contributor, 25 issue, 89k★, 6k fork. Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=300` tại `ff8913ca900023b4b50b7d0db54fb9c321d7d29f`; diff từ `d05123a4df6aff54011e84a9bb77e085e1314eed` (76 commit, 57 tệp). Đã đọc README (diff), SECURITY.md, CONTRIBUTING.md, containers/, safe-git.cjs.
+- Số liệu 20/12/2026: GitHub search API (89.023★, 6.135 fork, 36 issue và PR mở, MIT, tạo 18/6/2026, push 17/12/2026).
+- WebSearch 20/12/2026: letsdatascience.com, korben.info, star-history.com (đọc qua kết quả tìm, chưa mở trang gốc); số sao trên các trang theo dõi lệch theo ngày.
+- Không chạy mã, không chạy test; mức kiểm là code-read một phần.
+
+## Bổ sung 2026-12-20 (huybndc/prompting-ui-mcp → mục 06)
+
+- Link người dùng gửi qua liên kết chuyển hướng Facebook (20/12/2026); giải mã tham số `u` ra github.com/huybndc/prompting-ui-mcp, không mở trang Facebook. Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=300` tại `a3c0eaa0d5978d72d20206a0f6551baf053a47dc`; đã đọc README, LICENSE, NOTICE, THIRD_PARTY_NOTICES, package.json, các tệp MCP và lib liệt kê trong hồ sơ.
+- Số liệu 20/12/2026: GitHub search API (2★, 2 fork, 0 issue, Apache-2.0, tạo 20/12/2026 01:17 UTC, push 04:53 UTC); playwright-mcp 41.231★ (19/12/2026).
+- WebSearch 20/12/2026: không có kết quả nhắc repo hay tác giả; kết quả liên quan chỉ là công cụ cùng loại (chưa mở).
+- Không cài, không chạy mã, không chạy test; mức kiểm là code-read.
+
+## Bổ sung 2026-12-20 (seemoo-lab/openhaystack → mục 12)
+
+- Link người dùng gửi (20/12/2026). Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=2000` tại `ea05dadb9e6e71075ef08afb5c2087302fbb7210`; đã đọc README, LICENSE, CITATION.cff, README firmware và bản di động, plugin Mail, trình lấy và giải mã báo cáo, Keychain, workflow build.
+- Số liệu 20/12/2026: GitHub search API (15.134★, 769 fork, 147 issue và PR mở, AGPL-3.0, tạo 22/2/2021, push 17/8/2026); macless-haystack 2.375★ (AGPL-3.0), FindMy.py 3.411★ (MIT), biemster/FindMy 737★.
+- Bài báo: Heinrich và cộng sự, PoPETs 2021, doi:10.2478/popets-2021-0045 (trích từ README, chưa mở). WebSearch 20/12/2026: libhunt, korben.info, bài Macless-Haystack tháng 2/2026 (chưa mở trang gốc).
+- Không cài, không build, không chạy; mức kiểm là code-read.
+
+## Bổ sung 2026-12-20 (datnvpnp/CatCut → mục 19)
+
+- Link người dùng gửi (20/12/2026). Clone `--depth 1 --filter=blob:none` tại `12bddde98d68a169d00c138003e130e329c0c1b4`; repo chỉ có README song ngữ và ảnh (phần mềm đóng mã nguồn); đã đọc README.md.
+- Số liệu 20/12/2026: GitHub search API (19★, 5 fork, 0 issue, không license, tạo 18/12/2026, push 20/12/2026); `datnvpnp/catcut-models` rỗng (1 KB).
+- API Releases của repo bị chặn trong phiên (repo chưa được gắn); không tải bộ cài, không kiểm SHA-256/VirusTotal do tác giả ghi.
+- WebSearch 20/12/2026: không có bài viết về CatCut (kết quả chỉ nói về CapCut).
+- Mức kiểm: docs-read.
+
+## Bổ sung 2026-12-21 (nasa8x/voice-studio → mục 14)
+
+- Link người dùng gửi (21/12/2026; có khoảng trắng chen vào tên miền, đã sửa). Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=1000` tại `cf44ae02702021203dad138d390934871c1ddcbb`; đã đọc README, LICENSE, NOTICE, SECURITY.md, AGENTS.md, `.gitignore`, `ci.yml`, `security.py`, `main.py`, MCP server, bộ kiểm Hugging Face (phần khai báo).
+- Số liệu 21/12/2026: GitHub search API (12★, 3 fork, 0 issue, Apache-2.0, tạo 14/12/2026, push 21/12/2026); debpalash/VoiceStudio 132.079★ (AGPL-3.0; `debpalash/OmniVoice-Studio` lỗi 422 nên chưa tra).
+- WebSearch 21/12/2026: không có kết quả về repo; chỉ thấy VoiceStudio (debpalash), OmniVoice Studio, Voicebox (chưa mở trang gốc).
+- API Releases của repo bị chặn trong phiên; không tải bộ cài. Không cài, không chạy mã, không chạy test; mức kiểm là code-read một phần.
+
+## Bổ sung 2026-12-21 (đọc lại debpalash/VoiceStudio và jamiepine/voicebox → mục 14)
+
+- Người dùng yêu cầu "lấy luôn" hai dự án nêu trong phần so sánh của hồ sơ nasa8x/voice-studio. Clone `--depth 1 --filter=blob:none` rồi lấy lịch sử: VoiceStudio tại `9a4bdeb85c02bdc60c7f1378c03da728a2177d3e`, Voicebox tại `3448b18eb769349bf64a1e54737aa368a1446678`; đã đọc README, LICENSE-NOTICE, CHANGELOG, CLAUDE.md, config analytics, local_stats, scam-guard (VoiceStudio); README, RESPONSIBLE_USE, SECURITY, LICENSE, .mcp.json, package.json (Voicebox).
+- Số liệu 21/12/2026: GitHub search API: VoiceStudio 132.085★, 14.857 fork, 71 mục mở, AGPL-3.0; Voicebox 63.358★, 8.061 fork, 528 mục mở, MIT.
+- Không cài, không chạy mã, không chạy test; mức kiểm là code-read một phần (docs và vài tệp mã).
+
+## Bổ sung 2026-12-21 (minh-kendo25/Fragma-UI → mục 06)
+
+- Ảnh chụp hai dòng liên kết người dùng gửi (21/12/2026): fragmaui.io.vn và github.com/minh-kendo25/Fragma-UI. Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=2000` tại `07b1b1ae094394826d9c0aa54882345620ed4fc1`; đã đọc README, LICENSE, package.json, THIRD_PARTY.md, SECURITY.md, CHANGELOG, verify.yml, api/repository.js, cli.mjs, check-catalog.mjs, registry, taxonomy, một thành phần.
+- Số liệu 21/12/2026: GitHub search API (32★, 10 fork, 0 issue, MIT, tạo 20/12/2026, push 21/12/2026). Trang https://fragmaui.io.vn/ và /guide/ đọc bằng trình đọc web (chỉ chữ hiển thị; chưa đọc /privacy/, /terms/, /license/).
+- Không cài, không chạy mã, không chạy Playwright; mức kiểm là code-read một phần.
+
+## Bổ sung 2026-12-22 (bài đăng "21 repo vibe, code, 3D, render, export" → mục 22 §9p)
+
+- Ba ảnh chụp bài đăng người dùng gửi (22/12/2026). Số sao và license của 21 repo: GitHub search API 21/12/2026 (từng repo một); 14 repo đã có hồ sơ chỉ cập nhật số trong bảng §9p.1, không đọc lại mã.
+- Bảy repo mới (openai/plugins, openai/skills, arjun988/blender-skills, iart-ai/motion-skills, petergpt/cpp-3d-styles, wrong-nebula/sculta, sparkjsdev/spark): clone `--depth 1 --filter=blob:none` rồi `git fetch --depth`; đọc README, license, manifest, cây thư mục và một số tệp chính; commit đã đọc ghi trong từng hồ sơ.
+- WebSearch 22/12/2026 cho Sculta: tympanus.net/codrops, alternativeto.net, lobehub.com, ai-tldr.dev, skillsllm.com (tóm tắt kết quả, chưa mở trang gốc); số sao trên các trang theo dõi lệch theo ngày chụp.
+- Ba tác vụ đọc mã giao cho agent con bị dừng vì giới hạn dùng của tài khoản; phần đọc mã còn lại do phiên chính làm trực tiếp. Không cài, không chạy mã, không chạy test.
+
+## Bổ sung 2026-12-23 (walidboulanouar/freefall → mục 11)
+
+- Link người dùng gửi (23/12/2026). Clone `--depth 1 --filter=blob:none` rồi `git fetch --depth=2000` tại `5eacc6ac6225f3ae2a6d122ddeb70dbf8dff1f9d`; đã đọc README, LICENSE, SECURITY.md, BENCHMARKS.md, docs/install.sh, release.yml, update.py, telemetry.py (nhiều tệp chỉ đọc phần đầu).
+- Số liệu 23/12/2026: GitHub search API (40.453★, 6.773 fork, 2.442 mục mở, 478 issue và 2.428 PR mọi trạng thái, MIT, tạo 15/12/2026, push 23/12/2026).
+- WebSearch 23/12/2026: cybernews.com, mezha.ua, alphasignal.ai, besthub.dev và các trang tổng hợp (chỉ thấy tóm tắt, chưa mở); số sao trên các trang lệch nhau theo thời điểm.
+- Không cài, không chạy, không chạy test; mức kiểm là code-read một phần.
+
+## Bổ sung 2026-12-23 (KingNish/Chotu-TTS-v0.3 → mục 14)
+
+- Ảnh người dùng gửi (link Hugging Face). HF API, model card và `config.json` tại `cb381cebf3b28d32156789dd3f43fe87f6c2c764`; clone `--depth 50` mã tại `44be71cb40c54d71a6cb71a5ca68ff11bf03f092`; PyPI `chotu-tts` và `uccharan`; GitHub search API (40★, 1 issue).
+- Không tải trọng số, không cài, không chạy, không nghe mẫu; số chất lượng và tốc độ là số tác giả công bố.
+
+## Bổ sung 2026-12-23 (knowns-dev/knowns-ui → mục 06)
+
+- Ảnh người dùng gửi (link trang và repo). Clone `--depth 100` tại `365d27e121b21fd0077788fcb11b3f5508ac174e`; npm `knowns-ui` 0.4.0 (đọc gói trong bộ nhớ); `llms.txt`; GitHub search API (42★).
+- Không cài, không chạy, không build; mức kiểm là code-read một phần.
