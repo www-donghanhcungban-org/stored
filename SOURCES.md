@@ -2407,3 +2407,7 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 ## Bổ sung 2026-12-24 (rive-app/rive-wasm)
 
 - [rive-app/rive-wasm](https://github.com/rive-app/rive-wasm) tại `bc5b5f8399b49109dd5fff62cb4f2d00e108f31f`.
+
+## Cập nhật số sao 2026-12-24
+
+- 32 hồ sơ trong các danh sách người dùng gửi, lấy từ GitHub search API. Số sao ghi trong bài chương giữ nguyên theo ngày đọc.

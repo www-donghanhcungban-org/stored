@@ -7,8 +7,8 @@
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
 | [n8n](../../05-low-code-llm-platforms/README.md#ch-n8n) | `n8n-io/n8n` | Sustainable Use License + n8n Enterprise License (file .ee) | 211.911 | đọc tài liệu 2026-11-23 | 05 | fair-code; |
+| [Open WebUI](../../05-low-code-llm-platforms/README.md#ch-open-webui) | `open-webui/open-webui` | Open WebUI License (BSD-3 + branding) | 161.925 | đọc tài liệu 2026-11-23 | 05 | Chat UI tự host lớn nhất; |
 | [Dify](../../05-low-code-llm-platforms/README.md#ch-dify) | `langgenius/dify` | Apache-2.0 (modified) | 161.741 | đọc tài liệu 2026-11-23 | 05 | ; |
-| [Open WebUI](../../05-low-code-llm-platforms/README.md#ch-open-webui) | `open-webui/open-webui` | Open WebUI License (BSD-3 + branding) | 159.339 | đọc tài liệu 2026-11-23 | 05 | Chat UI tự host lớn nhất; |
 | [Langflow](../../05-low-code-llm-platforms/README.md#ch-langflow) | `langflow-ai/langflow` | MIT | 156.878 | đọc tài liệu 2026-11-23 | 05 | ; |
 | [LobeHub](../../05-low-code-llm-platforms/README.md#ch-lobehub) | `lobehub/lobehub` | LobeHub Community License | 86.043 | đọc tài liệu 2026-11-23 | 05 | Trước là lobe-chat; |
 | [AnythingLLM](../../05-low-code-llm-platforms/README.md#ch-anythingllm) | `Mintplex-Labs/anything-llm` | MIT | 68.546 | đọc tài liệu 2026-11-23 | 05 | RAG + agent local-first; |

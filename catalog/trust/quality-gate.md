@@ -41,7 +41,7 @@
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
-| [Playwright](../../11-browser-computer-use-sandbox/README.md#playwright) | `microsoft/playwright` | Apache-2.0 | 99.090 | đọc mã 2026-11-02 | 11 | Runner/library gốc; |
+| [Playwright](../../11-browser-computer-use-sandbox/README.md#playwright) | `microsoft/playwright` | Apache-2.0 | 103.321 | đọc mã 2026-11-02 | 11 | Runner/library gốc; |
 | [Selenium](../../30-software-testing-quality/README.md#anhkysuai-seleniumhq-selenium) | `SeleniumHQ/selenium` | Apache-2.0 | 34.607 | đọc tài liệu 2026-11-23 | 30 | Hạ tầng tự động hóa trình duyệt theo W3C WebDriver. |
 | [Appium](../../30-software-testing-quality/README.md#anhkysuai-appium-appium) | `appium/appium` | Apache-2.0 | 22.251 | đọc tài liệu 2026-11-23 | 30 | Framework tự động hóa kiểm thử ứng dụng native, hybrid, mobile web, desktop và thiết bị qua WebDriver. |
 | [TestZeus Hercules](../../06-ui-ux-design/README.md#ux-testzeus-hercules) | `test-zeus-ai/testzeus-hercules` | AGPL-3.0-only | 1.231 | đọc mã 2026-11-23 | 06 | Engine QA mã nguồn mở: viết bước kiểm thử bằng ngôn ngữ tự nhiên, model đọc bước và quyết định, mã thực hiện hành động và kiểm kết quả trong Chromium thật, có CLI, UI cụ… |
