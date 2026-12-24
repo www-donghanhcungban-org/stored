@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2842,
+    "count": 2843,
     "schema_version": 2
   },
   "projects": [
@@ -64537,6 +64537,29 @@
         "https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/LICENSE",
         "https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/skills/gpt-6-3-astra-cases/SKILL.md",
         "https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/scripts/refresh.mjs"
+      ]
+    },
+    {
+      "name": "21ar/open-ui",
+      "repo": "21ar/open-ui",
+      "category": "design-tool",
+      "subcategory": "inspiration-gallery",
+      "license": "không có file LICENSE",
+      "stars": 4073,
+      "open_source": false,
+      "notes": "Kho bản ghi tương tác UI của app thật kèm DESIGN.md; không LICENSE, không nêu nguồn bản ghi, chỉ để tham khảo. ★ 2026-12-24: 4073; docs-read, chưa chạy. commit 9cb21bdeb84792eefdb07a08a99145890113c048.",
+      "section": "06",
+      "id": "21ar-open-ui",
+      "profile_path": "06-ui-ux-design/README.md",
+      "profile_anchor": "06-ui-ux-design/README.md#ub-open-ui-21ar",
+      "last_verified_at": "2026-12-24",
+      "verified_ref": "9cb21bdeb84792eefdb07a08a99145890113c048",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/README.md",
+        "https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/AI.md",
+        "https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/tools/README.md",
+        "https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/library/index/shots.json"
       ]
     }
   ]

@@ -2415,3 +2415,7 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 ## Bổ sung 2026-12-24 (awesome-gpt-6.3-astra)
 
 - [flowith-ai/awesome-gpt-6.3-astra](https://github.com/flowith-ai/awesome-gpt-6.3-astra) tại `1dd424d66cb6e52defe51ad000e5717389ca0492`.
+
+## Bổ sung 2026-12-24 (open-ui)
+
+- [21ar/open-ui](https://github.com/21ar/open-ui) tại `9cb21bdeb84792eefdb07a08a99145890113c048`.

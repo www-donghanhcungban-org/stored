@@ -2,7 +2,7 @@
 
 # design-tool — Thiết kế, giao diện & media
 
-[← Mục lục catalog](../README.md) · 58 hồ sơ.
+[← Mục lục catalog](../README.md) · 59 hồ sơ.
 
 ## Canvas & editor thiết kế (`canvas-editor`, 15)
 
@@ -39,10 +39,11 @@
 | [MotionSites AI (motionsites.ai)](../../06-ui-ux-design/README.md#7w-kiểm-link-motionsitesai-thư-viện-prompt-trả-phí-skill-claude-miễn-phí-làm-mồi-và-các-bản-dump-bị-dmca-link-người-dùng-gửi-3112026) |  | proprietary | — | đọc tài liệu 2026-11-03 | 06 | Thư viện prompt trả phí cho Lovable/Bolt/v0/Cursor/Claude (hero, landing, background, section, 40+ Lovable template) + MCP trên Supabase Edge Function; |
 | [One Prompt Design](../../06-ui-ux-design/README.md#7zc-hai-mươi-trang-cảm-hứng-và-tài-nguyên-thiết-kế-gallery-từng-phần-giao-diện-chuyển-động-làm-web-bằng-ai-danh-sách-người-dùng-gửi-đọc-16112026) |  | — | — | đọc tài liệu 2026-11-16 | 06 | Prompt AI và tham chiếu hình cho quảng cáo, mạng xã hội: posters, images, mockups, gradients, backdrops (đọc trang 16/11/2026), mục 06 §7zc |
 
-## Gallery cảm hứng (`inspiration-gallery`, 13)
+## Gallery cảm hứng (`inspiration-gallery`, 14)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
+| [21ar/open-ui](../../06-ui-ux-design/README.md#ub-open-ui-21ar) | `21ar/open-ui` | không có file LICENSE | 4.073 | đọc tài liệu 2026-12-24 | 06 | Kho bản ghi tương tác UI của app thật kèm DESIGN.md; |
 | [Backgrounds Supply](../../06-ui-ux-design/README.md#7zc-hai-mươi-trang-cảm-hứng-và-tài-nguyên-thiết-kế-gallery-từng-phần-giao-diện-chuyển-động-làm-web-bằng-ai-danh-sách-người-dùng-gửi-đọc-16112026) |  | — | — | đọc tài liệu 2026-11-16 | 06 | 1.983 hình nền 53 bộ (gradient, wallpaper, nền AI, nền động MP4), 14 công cụ miễn phí; |
 | [CTA Gallery](../../06-ui-ux-design/README.md#7zc-hai-mươi-trang-cảm-hứng-và-tài-nguyên-thiết-kế-gallery-từng-phần-giao-diện-chuyển-động-làm-web-bằng-ai-danh-sách-người-dùng-gửi-đọc-16112026) |  | — | — | đọc tài liệu 2026-11-16 | 06 | Mẫu CTA theo loại (button, form, modal, newsletter, pricing) và ngành; |
 | [Footer Design](../../06-ui-ux-design/README.md#7zc-hai-mươi-trang-cảm-hứng-và-tài-nguyên-thiết-kế-gallery-từng-phần-giao-diện-chuyển-động-làm-web-bằng-ai-danh-sách-người-dùng-gửi-đọc-16112026) |  | — | — | đọc tài liệu 2026-11-16 | 06 | Gallery footer theo phong cách (typographic, grid, animated, dark…); |
