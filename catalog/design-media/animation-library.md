@@ -2,7 +2,7 @@
 
 # animation-library — Thiết kế, giao diện & media
 
-[← Mục lục catalog](../README.md) · 39 hồ sơ.
+[← Mục lục catalog](../README.md) · 43 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -19,17 +19,21 @@
 | [Lottie iOS](../../06-ui-ux-design/README.md#anhkysuai-airbnb-lottie-ios) | `airbnb/lottie-ios` | Apache-2.0 cho thư viện; animation asset theo license riêng | 26.950 | đọc tài liệu 2026-11-23 | 06 | Render animation vector bodymovin JSON trên nền tảng Apple. |
 | [p5.js](../../22-motion-design-animation/README.md#anhkysuai-2026-11-23-p5.js) | `processing/p5.js` | LGPL-2.1 | 24.414 | đọc tài liệu 2026-11-23 | 22 | Thư viện JavaScript cho creative coding, hình ảnh và tương tác trong trình duyệt. |
 | [ScrollReveal](../../22-motion-design-animation/README.md#anhkysuai-jlmakes-scrollreveal) | `jlmakes/scrollreveal` | GPL-3.0 theo README/package.json hoặc giấy phép thương mại | 22.472 | đọc tài liệu 2026-11-23 | 22 | Thư viện tạo hiệu ứng khi phần tử cuộn vào vùng nhìn thấy, phù hợp trang giới thiệu và nội dung kể chuyện. |
+| [darkroomengineering/lenis](../../22-motion-design-animation/README.md#ch-lenis) | `darkroomengineering/lenis` | MIT | 18.001 | đọc tài liệu 2026-12-24 | 22 | Thư viện cuộn mượt cho web. |
 | [Konva](../../22-motion-design-animation/README.md#9n-14-repo-animation) | `konvajs/konva` | MIT | 15.168 | đọc mã 2026-12-14 | 22 | Canvas 2D scene graph cho trình chỉnh thiết kế/whiteboard/sơ đồ; |
 | [Tone.js](../../22-motion-design-animation/README.md#ch-tone-js) | `Tonejs/Tone.js` | MIT | 14.944 | đọc tài liệu 2026-11-23 | 22 | Web Audio: nhạc/âm thanh sinh bằng code; |
+| [theatre-js/theatre](../../22-motion-design-animation/README.md#ch-theatre) | `theatre-js/theatre` | Apache-2.0 (`@theatre/core`); `@theatre/studio` là AGPL-3.0 | 13.419 | đọc tài liệu 2026-12-24 | 22 | Trình keyframe trực quan cho hoạt cảnh web và 3D. |
 | [wavesurfer.js](../../22-motion-design-animation/README.md#ch-wavesurfer-js) | `katspaugh/wavesurfer.js` | BSD-3-Clause | 10.480 | đọc tài liệu 2026-11-23 | 22 | Hiển thị waveform audio; |
 | [tweenjs/tween.js](../../22-motion-design-animation/README.md#ch-tween) | `tweenjs/tween.js` | MIT | 10.188 | đọc tài liệu 2026-12-24 | 22 | Engine tween TypeScript với easing Robert Penner, không tự chạy vòng lặp; |
 | [Two.js](../../22-motion-design-animation/README.md#9n-14-repo-animation) | `jonobr1/two.js` | MIT | 8.890 | đọc mã 2026-12-14 | 22 | API vẽ 2D độc lập renderer (SVG/Canvas2D/WebGL), scene graph, nạp SVG qua bộ lọc (load) tách khỏi interpret không lọc; |
+| [dimforge/rapier](../../22-motion-design-animation/README.md#ch-rapier) | `dimforge/rapier` | Apache-2.0 | 6.480 | đọc tài liệu 2026-12-24 | 22 | Engine vật lý 2D/3D viết bằng Rust, có binding TypeScript (WASM). |
 | [Animate UI](../../06-ui-ux-design/README.md#7zf-hồ-sơ-imskyleenanimate-ui-animate-ui-primitive-có-animation-thay-thẳng-cho-radix-ui-base-ui-react-aria-giữ-nguyên-component-shadcnui-ảnh-readme-người-dùng-gửi-đọc-mã-17112026) | `imskyleen/animate-ui` | MIT + Commons Clause | 5.063 | đọc mã 2026-11-17 | 06 | Primitive có animation (Motion) thay thẳng cho Radix UI, Base UI, React Aria giữ đúng API gốc, giữ nguyên component shadcn/ui; |
 | [jnordberg/gif.js](../../22-motion-design-animation/README.md#ch-gifjs) | `jnordberg/gif.js` | MIT | 4.997 | đọc tài liệu 2026-12-24 | 22 | Mã hoá GIF trong trình duyệt bằng Web Worker (`package.json` 0.2.0). |
 | [Libraries.dev](../../06-ui-ux-design/README.md#7za-kiểm-bài-8-kho-ui-sẵn-dùng-librariesdev-bencho-beui-arc-ui-boardui-kobra-affectui-watermelon-ui-bài-người-dùng-gửi-đọc-mã-8112026) | `Jakubantalik/Libraries.dev` | MIT | 4.637 | đọc tài liệu 2026-11-08 | 06 | 7 thư viện hiệu ứng React cho AI UI (border-beam, thinking-orbs, bot-avatars, liquid-gooey, voice-glow, metal-fx, img-fx), package npm độc lập không phụ thuộc runtime, t… |
 | [sparkjsdev/spark](../../22-motion-design-animation/README.md#astra-spark) | `sparkjsdev/spark` | MIT | 4.152 | đọc mã 2026-12-22 | 22 | Bộ kết xuất 3D Gaussian Splatting cho THREE.js (World Labs): PLY/SPZ/SPLAT/KSPLAT/SOG, trộn splat với mesh, shader graph; |
 | [Hairline](../../06-ui-ux-design/README.md#7zd-sáu-công-cụ-cho-designer-dùng-ai-dream-loop-hairline-skill-emil-kowalski-skill-meng-to-rea-html-demo-danh-sách-người-dùng-gửi-đọc-mã-16112026) | `lucasmarkes/hairline` | MIT | 3.943 | đọc tài liệu 2026-11-16 | 06 | 33 hình nét isometric phản hồi theo con trỏ, SVG không phụ thuộc, React và DOM; |
 | [TweenJS](../../22-motion-design-animation/README.md#9n-14-repo-animation) | `CreateJS/TweenJS` | MIT | 3.681 | đọc mã 2026-12-14 | 22 | Tween JS nối chuỗi (to/wait/call/set), Timeline, plugin CSS; |
+| [patriciogonzalezvivo/lygia](../../22-motion-design-animation/README.md#ch-lygia) | `patriciogonzalezvivo/lygia` | Prosperity Public License 3.0.0 (phi thương mại, thử thương mại 30 ngày) hoặc Patron License cho người tài trợ | 3.648 | đọc tài liệu 2026-12-24 | 22 | Thư viện hàm shader tái sử dụng cho GLSL, HLSL, Metal, WGSL. |
 | [Ola](../../22-motion-design-animation/README.md#9n-14-repo-animation) | `franciscop/ola` | MIT | 1.995 | đọc mã 2026-12-14 | 22 | Nội suy số theo thời gian thực 113 dòng; |
 | [ThorVG](../../22-motion-design-animation/README.md#n2-thorvg) | `thorvg/thorvg` | MIT (kèm JerryScript Apache-2.0 và RapidJSON trong module Lottie) | 1.932 | đọc mã 2026-11-23 | 22 | Thư viện C++ đồ họa vector (SVG, Lottie, GIF, văn bản, hiệu ứng) với bộ dựng CPU, OpenGL và WebGPU, mô-đun hóa qua Meson để cắt kích thước (README nói lõi khoảng 170 KB,… |
 | [Shifty](../../22-motion-design-animation/README.md#9n-14-repo-animation) | `jeremyckahn/shifty` | MIT | 1.716 | đọc mã 2026-12-14 | 22 | Engine tween TypeScript nhỏ: tween(), Tweenable (play/pause, hook, Promise), Scene, nội suy chuỗi, setScheduleFunction; |

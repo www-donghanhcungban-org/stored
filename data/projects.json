@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2832,
+    "count": 2837,
     "schema_version": 2
   },
   "projects": [
@@ -6219,20 +6219,20 @@
       "name": "blender-mcp",
       "repo": "ahujasid/mcp-for-blender",
       "category": "protocol",
-      "license": "MIT",
-      "stars": 33578,
+      "license": "GPL-3.0-or-later (từ 2.4.0; bản ≤ 2.3.4 là MIT)",
+      "stars": 41071,
       "open_source": true,
-      "notes": "MCP server điều khiển Blender; ~24,6k★ (theo docs nội bộ, chưa xác minh); repo nay redirect về ahujasid/mcp-for-blender (30,5k★, 12/10/2026); đọc lại 8/11/2026 (mục 19 §3h): repo đổi tên ahujasid/mcp-for-blender, package mcp-for-blender (uvx blender-mcp vẫn chạy); 9 tool gồm execute_blender_code, look, get_scene_info, generate_3d (Meshy/Tripo/Rodin/Hunyuan3D), search/import asset (Poly Haven, Sketchfab, Poly Pizza); cài một lệnh tự cấu hình 8 client; 266 commit; ★ 8/11/2026: 33.578 (GitHub search API)",
+      "notes": "MCP server điều khiển Blender; ~24,6k★ (theo docs nội bộ, chưa xác minh); repo nay redirect về ahujasid/mcp-for-blender (30,5k★, 12/10/2026); đọc lại 8/11/2026 (mục 19 §3h): repo đổi tên ahujasid/mcp-for-blender, package mcp-for-blender (uvx blender-mcp vẫn chạy); 9 tool gồm execute_blender_code, look, get_scene_info, generate_3d (Meshy/Tripo/Rodin/Hunyuan3D), search/import asset (Poly Haven, Sketchfab, Poly Pizza); cài một lệnh tự cấu hình 8 client; 266 commit; ★ 8/11/2026: 33.578 (GitHub search API) Cập nhật 2026-12-24: license đổi sang GPL-3.0-or-later từ 2.4.0; tool execute_blender_code chạy Python tuỳ ý; telemetry nội dung là opt-in, bản ghi ẩn danh tối thiểu tắt bằng DISABLE_TELEMETRY=true. commit ed60f22a78d1a30e57178622092dcb6bda0fa9e6.",
       "section": "14",
       "id": "blender-mcp",
       "profile_path": "14-voice-multimodal/README.md",
       "profile_anchor": "19-agentic-video-media/README.md#3h-kiểm-ảnh-ai-video-stack-remotion-skills-blender-và-blender-mcp-faster-whisper-chatterbox-gsap-ảnh-người-dùng-gửi-đọc-mã-8112026",
-      "last_verified_at": "2026-11-08",
-      "verified_ref": "2e4b0bc294694b1570d76ed01be657c22e6d02a0",
+      "last_verified_at": "2026-12-24",
+      "verified_ref": "ed60f22a78d1a30e57178622092dcb6bda0fa9e6",
       "verification_level": "docs-read",
       "sources": [
-        "https://github.com/ahujasid/mcp-for-blender/blob/2e4b0bc294694b1570d76ed01be657c22e6d02a0/README.md",
-        "https://github.com/ahujasid/mcp-for-blender/blob/2e4b0bc294694b1570d76ed01be657c22e6d02a0/LICENSE"
+        "https://github.com/ahujasid/mcp-for-blender/blob/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/README.md",
+        "https://github.com/ahujasid/mcp-for-blender/blob/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/LICENSE"
       ]
     },
     {
@@ -64328,6 +64328,109 @@
         "https://github.com/OpenWhispr/openwhispr/blob/b8c547fe72304e5b38e9046efe59fd20326bb0b3/README.md",
         "https://github.com/OpenWhispr/openwhispr/blob/b8c547fe72304e5b38e9046efe59fd20326bb0b3/LICENSE",
         "https://github.com/OpenWhispr/openwhispr/blob/b8c547fe72304e5b38e9046efe59fd20326bb0b3/package.json"
+      ]
+    },
+    {
+      "name": "darkroomengineering/lenis",
+      "repo": "darkroomengineering/lenis",
+      "category": "animation-library",
+      "license": "MIT",
+      "stars": 18001,
+      "open_source": true,
+      "notes": "Thư viện cuộn mượt cho web. Can thiệp hành vi cuộn gốc: kiểm bàn phím, `prefers-reduced-motion` và thiết bị cảm ứng trước khi dùng. ★ 2026-12-24: 18001; docs-read, chưa chạy. commit 49f9539f2974271aff4fff0acc03012150b52a1c.",
+      "section": "22",
+      "id": "darkroomengineering-lenis",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#ch-lenis",
+      "last_verified_at": "2026-12-24",
+      "verified_ref": "49f9539f2974271aff4fff0acc03012150b52a1c",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/darkroomengineering/lenis/blob/49f9539f2974271aff4fff0acc03012150b52a1c/README.md",
+        "https://github.com/darkroomengineering/lenis/blob/49f9539f2974271aff4fff0acc03012150b52a1c/LICENSE",
+        "https://github.com/darkroomengineering/lenis/blob/49f9539f2974271aff4fff0acc03012150b52a1c/package.json"
+      ]
+    },
+    {
+      "name": "theatre-js/theatre",
+      "repo": "theatre-js/theatre",
+      "category": "animation-library",
+      "license": "Apache-2.0 (`@theatre/core`); `@theatre/studio` là AGPL-3.0",
+      "stars": 13419,
+      "open_source": true,
+      "notes": "Trình keyframe trực quan cho hoạt cảnh web và 3D. Studio dùng AGPL-3.0, chỉ core là Apache-2.0. Commit cuối ở repo công khai 04/2024; README nói đã tạm chuyển phát triển sang repo riêng. ★ 2026-12-24: 13419; docs-read, chưa chạy. commit 6ea82b938ea49609489f6377ded693ccc6ee8f5b.",
+      "section": "22",
+      "id": "theatre-js-theatre",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#ch-theatre",
+      "last_verified_at": "2026-12-24",
+      "verified_ref": "6ea82b938ea49609489f6377ded693ccc6ee8f5b",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/README.md",
+        "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/LICENSE",
+        "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/studio/LICENSE"
+      ]
+    },
+    {
+      "name": "dimforge/rapier",
+      "repo": "dimforge/rapier",
+      "category": "animation-library",
+      "license": "Apache-2.0",
+      "stars": 6480,
+      "open_source": true,
+      "notes": "Engine vật lý 2D/3D viết bằng Rust, có binding TypeScript (WASM). Là engine mô phỏng, không phải công cụ keyframe; dựng video cần cố định bước thời gian để khung hình lặp lại được. ★ 2026-12-24: 6480; docs-read, chưa chạy. commit 475caa3ff4646fd9a796b67d14116256f4962bc7.",
+      "section": "22",
+      "id": "dimforge-rapier",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#ch-rapier",
+      "last_verified_at": "2026-12-24",
+      "verified_ref": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/README.md",
+        "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/LICENSE",
+        "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/Cargo.toml"
+      ]
+    },
+    {
+      "name": "patriciogonzalezvivo/lygia",
+      "repo": "patriciogonzalezvivo/lygia",
+      "category": "animation-library",
+      "license": "Prosperity Public License 3.0.0 (phi thương mại, thử thương mại 30 ngày) hoặc Patron License cho người tài trợ",
+      "stars": 3648,
+      "open_source": false,
+      "notes": "Thư viện hàm shader tái sử dụng cho GLSL, HLSL, Metal, WGSL. KHÔNG phải mã nguồn mở: dùng thương mại quá 30 ngày cần license trả phí/tài trợ. ★ 2026-12-24: 3648; docs-read, chưa chạy. commit 5a0a52309830c71c67782699d0e92d73f28f42ef.",
+      "section": "22",
+      "id": "patriciogonzalezvivo-lygia",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#ch-lygia",
+      "last_verified_at": "2026-12-24",
+      "verified_ref": "5a0a52309830c71c67782699d0e92d73f28f42ef",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/patriciogonzalezvivo/lygia/blob/5a0a52309830c71c67782699d0e92d73f28f42ef/README.md",
+        "https://github.com/patriciogonzalezvivo/lygia/blob/5a0a52309830c71c67782699d0e92d73f28f42ef/LICENSE.md"
+      ]
+    },
+    {
+      "name": "hkchengrex/MMAudio",
+      "repo": "hkchengrex/MMAudio",
+      "category": "speech",
+      "license": "Mã MIT; checkpoint CC-BY-NC 4.0 (phi thương mại)",
+      "stars": 2460,
+      "open_source": true,
+      "notes": "Sinh âm thanh đồng bộ từ video hoặc chữ (foley, SFX). Model không được dùng thương mại; cần GPU; dữ liệu huấn luyện gồm nhiều tập có điều khoản riêng. ★ 2026-12-24: 2460; docs-read, chưa chạy. commit 974010a026c731054592d8f777218bd9d85a6c24.",
+      "section": "22",
+      "id": "hkchengrex-mmaudio",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#ch-mmaudio",
+      "last_verified_at": "2026-12-24",
+      "verified_ref": "974010a026c731054592d8f777218bd9d85a6c24",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/hkchengrex/MMAudio/blob/974010a026c731054592d8f777218bd9d85a6c24/README.md",
+        "https://github.com/hkchengrex/MMAudio/blob/974010a026c731054592d8f777218bd9d85a6c24/LICENSE"
       ]
     }
   ]

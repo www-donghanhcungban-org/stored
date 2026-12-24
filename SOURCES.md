@@ -2388,3 +2388,12 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - [CopilotKit/OpenBot](https://github.com/CopilotKit/OpenBot) tại `8884da6898dc21c8e5184349ce2a6471b2194ff9`.
 - [CopilotKit/OpenTag](https://github.com/CopilotKit/OpenTag) tại `6c38227c44c4efc0266714ba95f4310406155815`.
 - [OpenWhispr/openwhispr](https://github.com/OpenWhispr/openwhispr) tại `b8c547fe72304e5b38e9046efe59fd20326bb0b3`.
+
+## Bổ sung 2026-12-24 (ảnh danh sách 20 repo motion và 3D)
+
+- [darkroomengineering/lenis](https://github.com/darkroomengineering/lenis) tại `49f9539f2974271aff4fff0acc03012150b52a1c`.
+- [theatre-js/theatre](https://github.com/theatre-js/theatre) tại `6ea82b938ea49609489f6377ded693ccc6ee8f5b`.
+- [dimforge/rapier](https://github.com/dimforge/rapier) tại `475caa3ff4646fd9a796b67d14116256f4962bc7`.
+- [patriciogonzalezvivo/lygia](https://github.com/patriciogonzalezvivo/lygia) tại `5a0a52309830c71c67782699d0e92d73f28f42ef`.
+- [hkchengrex/MMAudio](https://github.com/hkchengrex/MMAudio) tại `974010a026c731054592d8f777218bd9d85a6c24`.
+- [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) tại `ed60f22a78d1a30e57178622092dcb6bda0fa9e6` (kiểm lại license).
