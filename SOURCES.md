@@ -2375,3 +2375,10 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 
 - Ảnh người dùng gửi (link trang và repo). Clone `--depth 100` tại `365d27e121b21fd0077788fcb11b3f5508ac174e`; npm `knowns-ui` 0.4.0 (đọc gói trong bộ nhớ); `llms.txt`; GitHub search API (42★).
 - Không cài, không chạy, không build; mức kiểm là code-read một phần.
+
+## Bổ sung 2026-12-24 (bốn ứng viên tồn của mục 22)
+
+- [lumeland/lume](https://github.com/lumeland/lume) tại `d6db40451ec097f162c12481a381b9b359f63db4`.
+- [tweenjs/tween.js](https://github.com/tweenjs/tween.js) tại `09f2a635d7021d4f0c6be50a182ebc5be79ee2ba`.
+- [fabricjs/fabric.js](https://github.com/fabricjs/fabric.js) tại `67290ce58e5f96a0bdd15b28643129f9474ce552`.
+- [jnordberg/gif.js](https://github.com/jnordberg/gif.js) tại `92d27a02841339e202c75150dcf6fe5f4fa42ec5`.
