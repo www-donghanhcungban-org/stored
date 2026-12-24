@@ -2,7 +2,7 @@
 
 ## Đang làm
 
-- Nhánh tổng `claude/rollup-1767900000` gộp 11 PR #235–#237, #239–#246 và nhánh discovery (`discovery/`, `data/discovery.json`: ứng viên chưa kiểm chứng). Chờ chủ dự án merge bằng **merge commit** (không squash) để GitHub đánh dấu 11 PR kia đã merge.
+- Không có việc dở. #247 (gộp 11 PR hồ sơ và discovery; `data/discovery.json` là ứng viên chưa kiểm chứng) đã merge; 11 PR thành phần đã đóng.
 
 ## Tiếp theo
 
@@ -26,7 +26,7 @@
 
 ## Bàn giao phiên
 
-- `main` ở `2437af2` (#238, khung 3.48.0). Catalog trên nhánh tổng: 2.825 hồ sơ.
-- Phiên không merge được: guard `MERGE_INELIGIBLE` vì `xt.yaml` đặt `merge_actor: steward` mà repo chưa cài workflow pr-steward. Chủ dự án chọn: cài workflow, hoặc đặt `merge_actor: session`/`human`.
+- `main` ở `a3d273b` (#247), CI xanh. Catalog 2.825 hồ sơ.
+- 2026-12-24 chủ dự án yêu cầu phiên tự merge: đặt `merge_actor: session` ở `xt.yaml` (trước là `steward` nhưng repo không có workflow pr-steward nên không PR nào được merge). PR nới khoá này do người merge.
 - Lệnh kiểm nhanh: `python3 -I scripts/check_catalog.py` · `build_catalog_views.py --check` · `build_adoption.py --check` · `build_exemplars.py --check`.
-- Câu hỏi cần người: chọn `merge_actor`; có gửi đề xuất `XT-H-164…167` còn lại không.
+- Câu hỏi cần người: có gửi đề xuất `XT-H-164…167` còn lại không.
