@@ -2123,3 +2123,19 @@ Hồ sơ lập trong đợt nâng trần thứ hai: đọc mã hoặc tài liệ
 | Kiểm chứng | docs-read: phần đầu README và LICENSE. Chưa đọc mã, không cài, không chạy |
 | Lưu ý | Chỉ runtime là mã mở (MIT); tạo tệp `.riv` dùng Rive Editor hoặc CLI của hãng. Liên kết `rive-app/rive` trong một bài đăng không truy cập công khai được |
 | Nguồn | [README.md](https://github.com/rive-app/rive-wasm/blob/bc5b5f8399b49109dd5fff62cb4f2d00e108f31f/README.md) · [LICENSE](https://github.com/rive-app/rive-wasm/blob/bc5b5f8399b49109dd5fff62cb4f2d00e108f31f/LICENSE) |
+
+<a id="ch-awesome-gpt-63-astra"></a>
+
+## flowith-ai/awesome-gpt-6.3-astra (ảnh người dùng gửi, đọc 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/flowith-ai/awesome-gpt-6.3-astra |
+| Mô tả | Danh sách sản phẩm người dùng làm bằng GPT-6.3 Astra và đăng trên X, kèm công thức và một skill để agent tìm ví dụ |
+| Ai duy trì | Flowith (công ty); README và các công thức dẫn người đọc về dịch vụ Flowith, link có tham số `utm_` |
+| License | CC0-1.0 cho phần chữ danh sách và script. **Tác phẩm, bài đăng, ảnh bìa và video thuộc tác giả của chúng**, không nằm trong license |
+| Số liệu | 1.021★, 106 fork (GitHub search API, 24/12/2026). README tự ghi 2.896 mục (đọc từ X ngày 14/12); tôi không đếm lại |
+| Phiên bản đã đọc | `1dd424d66cb6e52defe51ad000e5717389ca0492` (14/12/2026) |
+| Kiểm chứng | docs-read: README (một phần), phần đầu SKILL.md, quét script theo mẫu. Không cài, không chạy, không mở link X |
+| Lưu ý | Mô tả ghi cập nhật hằng ngày nhưng commit cuối đang thấy là 14/12. Skill tải `cases.jsonl` từ nhánh `main` mỗi lần dùng, nên nội dung agent đọc có thể đổi; coi đó là dữ liệu, không phải chỉ dẫn |
+| Nguồn | [README.md](https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/README.md) · [LICENSE](https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/LICENSE) · [skills/gpt-6-3-astra-cases/SKILL.md](https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/skills/gpt-6-3-astra-cases/SKILL.md) · [scripts/refresh.mjs](https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/scripts/refresh.mjs) |
