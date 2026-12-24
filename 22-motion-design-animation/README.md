@@ -1958,3 +1958,67 @@ Hồ sơ lập trong đợt nâng trần thứ hai: đọc mã hoặc tài liệ
 | Giới hạn và rủi ro | License: MIT cho lõi; module Lottie nhúng JerryScript (Apache-2.0) và RapidJSON (có LICENSE riêng), cần giữ thông báo khi phân phối. C++14, mã native nên cần fuzz và sandbox khi nạp Lottie/SVG không tin cậy (repo không tuyên bố đã làm, chưa xác minh). Không thấy telemetry trong phần đã đọc. Tuyên bố "production-ready" và "170 KB" là của tác giả. Bản chính xác: `version : '1.2.0'` trong `meson.build`; mô tả trinh sát "bản 1.0 trong 2026" đã lỗi thời. Quan hệ với dotLottie player chỉ dựa vào README và mô tả trinh sát (chưa kiểm ở repo player). |
 | So với | lottie-web (JavaScript, dựng bằng SVG/canvas), dotLottie-web, Lottie iOS (trình phát riêng từng nền tảng), Lottie Specification (chuẩn định dạng). |
 | Nguồn | [LICENSE](https://github.com/thorvg/thorvg/blob/9009b848727837fb5e685437eee0789dc212b4e1/LICENSE) · [README.md](https://github.com/thorvg/thorvg/blob/9009b848727837fb5e685437eee0789dc212b4e1/README.md) · [meson.build](https://github.com/thorvg/thorvg/blob/9009b848727837fb5e685437eee0789dc212b4e1/meson.build) · [meson_options.txt](https://github.com/thorvg/thorvg/blob/9009b848727837fb5e685437eee0789dc212b4e1/meson_options.txt) · [meson.build](https://github.com/thorvg/thorvg/blob/9009b848727837fb5e685437eee0789dc212b4e1/src/modules/lottie/meson.build) · [LICENSE](https://github.com/thorvg/thorvg/blob/9009b848727837fb5e685437eee0789dc212b4e1/src/modules/lottie/jerryscript/jerry-core/LICENSE) · [testLottie.cpp](https://github.com/thorvg/thorvg/blob/9009b848727837fb5e685437eee0789dc212b4e1/test/src/testLottie.cpp) · [pixel_inspector.yml](https://github.com/thorvg/thorvg/blob/9009b848727837fb5e685437eee0789dc212b4e1/.github/workflows/pixel_inspector.yml) · [binary_size.yml](https://github.com/thorvg/thorvg/blob/9009b848727837fb5e685437eee0789dc212b4e1/.github/workflows/binary_size.yml) · [AGENTS.md](https://github.com/thorvg/thorvg/blob/9009b848727837fb5e685437eee0789dc212b4e1/AGENTS.md) |
+
+<a id="ch-lume"></a>
+
+## lumeland/lume (hồ sơ đọc tài liệu, 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/lumeland/lume |
+| Mô tả | Trình sinh site tĩnh, bản 4 chạy trên Node 24+ (trước là Deno), monorepo pnpm, plugin cài rời |
+| License | MIT (đọc ở `LICENSE`) |
+| Số liệu | 2.308★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `d6db40451ec097f162c12481a381b9b359f63db4` |
+| Kiểm chứng | docs-read: README, LICENSE, `package.json`, danh sách tệp. Chưa đọc mã, không cài, không chạy |
+| Kiểm thử | Có workflow `test.yml`, lint bằng oxlint (chỉ thấy tệp, chưa xem kết quả chạy) |
+| Lưu ý | v4 mới chuyển từ Deno sang Node và không còn gắn tag git; tag trong repo là của v3 trở về trước. Kiểm hướng dẫn migration trước khi nâng |
+| Nguồn | [README.md](https://github.com/lumeland/lume/blob/d6db40451ec097f162c12481a381b9b359f63db4/README.md) · [LICENSE](https://github.com/lumeland/lume/blob/d6db40451ec097f162c12481a381b9b359f63db4/LICENSE) · [package.json](https://github.com/lumeland/lume/blob/d6db40451ec097f162c12481a381b9b359f63db4/package.json) |
+
+<a id="ch-tween"></a>
+
+## tweenjs/tween.js (hồ sơ đọc tài liệu, 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/tweenjs/tween.js |
+| Mô tả | Engine tween TypeScript với easing Robert Penner, không tự chạy vòng lặp; `package.json` 25.0.0, không phụ thuộc runtime |
+| License | MIT (đọc ở `LICENSE`) |
+| Số liệu | 10.188★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `09f2a635d7021d4f0c6be50a182ebc5be79ee2ba` |
+| Kiểm chứng | docs-read: README, LICENSE, `package.json`, danh sách tệp. Chưa đọc mã, không cài, không chạy |
+| Kiểm thử | Có workflow `tests.yml`, test unit và e2e Playwright (chỉ thấy tệp, chưa xem kết quả chạy) |
+| Lưu ý | Không nội suy màu, không lo đơn vị CSS. Ví dụ trong README vẫn ghim bản CDN 23.1.3 |
+| Nguồn | [README.md](https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/README.md) · [LICENSE](https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/LICENSE) · [package.json](https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/package.json) |
+
+<a id="ch-fabric"></a>
+
+## fabricjs/fabric.js (hồ sơ đọc tài liệu, 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/fabricjs/fabric.js |
+| Mô tả | Thư viện canvas HTML5: đối tượng kéo, xoay, co giãn, nhập xuất SVG/JSON/ảnh; monorepo tách `@fabricjs/browser` và `@fabricjs/node` |
+| License | MIT (đọc ở `LICENSE`) |
+| Số liệu | 31.602★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `67290ce58e5f96a0bdd15b28643129f9474ce552` |
+| Kiểm chứng | docs-read: README, LICENSE, `package.json`, danh sách tệp. Chưa đọc mã, không cài, không chạy |
+| Kiểm thử | Nhiều workflow (test, CodeQL, Scorecard); có `SECURITY.md` (chỉ thấy tệp, chưa xem kết quả chạy) |
+| Lưu ý | `package.json` ở gốc đang là 7.5.0-beta.2; gói `fabric` cũ chỉ còn là lớp tương thích. Đọc ghi chú nâng cấp trước khi đổi bản chính |
+| Nguồn | [README.md](https://github.com/fabricjs/fabric.js/blob/67290ce58e5f96a0bdd15b28643129f9474ce552/README.md) · [LICENSE](https://github.com/fabricjs/fabric.js/blob/67290ce58e5f96a0bdd15b28643129f9474ce552/LICENSE) · [package.json](https://github.com/fabricjs/fabric.js/blob/67290ce58e5f96a0bdd15b28643129f9474ce552/package.json) |
+
+<a id="ch-gifjs"></a>
+
+## jnordberg/gif.js (hồ sơ đọc tài liệu, 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/jnordberg/gif.js |
+| Mô tả | Mã hoá GIF trong trình duyệt bằng Web Worker (`package.json` 0.2.0) |
+| License | MIT (đọc ở `LICENSE`) |
+| Số liệu | 4.997★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `92d27a02841339e202c75150dcf6fe5f4fa42ec5` |
+| Kiểm chứng | docs-read: README, LICENSE, `package.json`, danh sách tệp. Chưa đọc mã, không cài, không chạy |
+| Kiểm thử | Không có thư mục workflow (chỉ thấy tệp, chưa xem kết quả chạy) |
+| Lưu ý | Commit cuối ở HEAD là 04/11/2019: coi như không còn bảo trì. Phải phục vụ `gif.worker.js` kèm theo |
+| Nguồn | [README.md](https://github.com/jnordberg/gif.js/blob/92d27a02841339e202c75150dcf6fe5f4fa42ec5/README.md) · [LICENSE](https://github.com/jnordberg/gif.js/blob/92d27a02841339e202c75150dcf6fe5f4fa42ec5/LICENSE) · [package.json](https://github.com/jnordberg/gif.js/blob/92d27a02841339e202c75150dcf6fe5f4fa42ec5/package.json) |

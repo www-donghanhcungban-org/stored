@@ -2,7 +2,7 @@
 
 # animation-library — Thiết kế, giao diện & media
 
-[← Mục lục catalog](../README.md) · 36 hồ sơ.
+[← Mục lục catalog](../README.md) · 39 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -13,6 +13,7 @@
 | [Motion (ex Framer Motion)](../../22-motion-design-animation/README.md#ch-motion-ex-framer-motion) | `motiondivision/motion` | MIT | 35.485 | đọc tài liệu 2026-11-23 | 22 | React/Vue/vanilla; |
 | [react-three-fiber](../../22-motion-design-animation/README.md#ch-react-three-fiber) | `pmndrs/react-three-fiber` | MIT | 33.898 | đọc tài liệu 2026-11-23 | 22 | Renderer React cho three.js; |
 | [lottie-web](../../22-motion-design-animation/README.md#ch-lottie-web) | `airbnb/lottie-web` | MIT | 32.554 | đọc tài liệu 2026-11-23 | 22 | Render animation After Effects (Lottie JSON) trên web; |
+| [fabricjs/fabric.js](../../22-motion-design-animation/README.md#ch-fabric) | `fabricjs/fabric.js` | MIT | 31.602 | đọc tài liệu 2026-12-24 | 22 | Thư viện canvas HTML5: đối tượng kéo, xoay, co giãn, nhập xuất SVG/JSON/ảnh; |
 | [GSAP](../../19-agentic-video-media/README.md#3h-kiểm-ảnh-ai-video-stack-remotion-skills-blender-và-blender-mcp-faster-whisper-chatterbox-gsap-ảnh-người-dùng-gửi-đọc-mã-8112026) | `greensock/GSAP` | GreenSock Standard License | 30.295 | đọc tài liệu 2026-11-08 | 22 | Timeline animation; |
 | [React Spring](../../06-ui-ux-design/README.md#anhkysuai-pmndrs-react-spring) | `pmndrs/react-spring` | MIT | 29.325 | đọc tài liệu 2026-11-23 | 06 | Animation React theo mô hình lò xo cho DOM và react-three-fiber. |
 | [Lottie iOS](../../06-ui-ux-design/README.md#anhkysuai-airbnb-lottie-ios) | `airbnb/lottie-ios` | Apache-2.0 cho thư viện; animation asset theo license riêng | 26.950 | đọc tài liệu 2026-11-23 | 06 | Render animation vector bodymovin JSON trên nền tảng Apple. |
@@ -21,8 +22,10 @@
 | [Konva](../../22-motion-design-animation/README.md#9n-14-repo-animation) | `konvajs/konva` | MIT | 15.168 | đọc mã 2026-12-14 | 22 | Canvas 2D scene graph cho trình chỉnh thiết kế/whiteboard/sơ đồ; |
 | [Tone.js](../../22-motion-design-animation/README.md#ch-tone-js) | `Tonejs/Tone.js` | MIT | 14.944 | đọc tài liệu 2026-11-23 | 22 | Web Audio: nhạc/âm thanh sinh bằng code; |
 | [wavesurfer.js](../../22-motion-design-animation/README.md#ch-wavesurfer-js) | `katspaugh/wavesurfer.js` | BSD-3-Clause | 10.480 | đọc tài liệu 2026-11-23 | 22 | Hiển thị waveform audio; |
+| [tweenjs/tween.js](../../22-motion-design-animation/README.md#ch-tween) | `tweenjs/tween.js` | MIT | 10.188 | đọc tài liệu 2026-12-24 | 22 | Engine tween TypeScript với easing Robert Penner, không tự chạy vòng lặp; |
 | [Two.js](../../22-motion-design-animation/README.md#9n-14-repo-animation) | `jonobr1/two.js` | MIT | 8.890 | đọc mã 2026-12-14 | 22 | API vẽ 2D độc lập renderer (SVG/Canvas2D/WebGL), scene graph, nạp SVG qua bộ lọc (load) tách khỏi interpret không lọc; |
 | [Animate UI](../../06-ui-ux-design/README.md#7zf-hồ-sơ-imskyleenanimate-ui-animate-ui-primitive-có-animation-thay-thẳng-cho-radix-ui-base-ui-react-aria-giữ-nguyên-component-shadcnui-ảnh-readme-người-dùng-gửi-đọc-mã-17112026) | `imskyleen/animate-ui` | MIT + Commons Clause | 5.063 | đọc mã 2026-11-17 | 06 | Primitive có animation (Motion) thay thẳng cho Radix UI, Base UI, React Aria giữ đúng API gốc, giữ nguyên component shadcn/ui; |
+| [jnordberg/gif.js](../../22-motion-design-animation/README.md#ch-gifjs) | `jnordberg/gif.js` | MIT | 4.997 | đọc tài liệu 2026-12-24 | 22 | Mã hoá GIF trong trình duyệt bằng Web Worker (`package.json` 0.2.0). |
 | [Libraries.dev](../../06-ui-ux-design/README.md#7za-kiểm-bài-8-kho-ui-sẵn-dùng-librariesdev-bencho-beui-arc-ui-boardui-kobra-affectui-watermelon-ui-bài-người-dùng-gửi-đọc-mã-8112026) | `Jakubantalik/Libraries.dev` | MIT | 4.637 | đọc tài liệu 2026-11-08 | 06 | 7 thư viện hiệu ứng React cho AI UI (border-beam, thinking-orbs, bot-avatars, liquid-gooey, voice-glow, metal-fx, img-fx), package npm độc lập không phụ thuộc runtime, t… |
 | [sparkjsdev/spark](../../22-motion-design-animation/README.md#astra-spark) | `sparkjsdev/spark` | MIT | 4.152 | đọc mã 2026-12-22 | 22 | Bộ kết xuất 3D Gaussian Splatting cho THREE.js (World Labs): PLY/SPZ/SPLAT/KSPLAT/SOG, trộn splat với mesh, shader graph; |
 | [Hairline](../../06-ui-ux-design/README.md#7zd-sáu-công-cụ-cho-designer-dùng-ai-dream-loop-hairline-skill-emil-kowalski-skill-meng-to-rea-html-demo-danh-sách-người-dùng-gửi-đọc-mã-16112026) | `lucasmarkes/hairline` | MIT | 3.943 | đọc tài liệu 2026-11-16 | 06 | 33 hình nét isometric phản hồi theo con trỏ, SVG không phụ thuộc, React và DOM; |

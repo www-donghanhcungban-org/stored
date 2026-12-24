@@ -2,9 +2,9 @@
 
 # docs — Học tập, tài liệu & tri thức
 
-[← Mục lục catalog](../README.md) · 105 hồ sơ.
+[← Mục lục catalog](../README.md) · 106 hồ sơ.
 
-## Site tài liệu (`docs-site`, 21)
+## Site tài liệu (`docs-site`, 22)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -28,6 +28,7 @@
 | [Doxygen](../../16-docs-tools/README.md#n2-doxygen) | `doxygen/doxygen` | GPL-2.0 | 6.625 | đọc mã 2026-11-23 | 16 | Bộ sinh tài liệu từ mã chú thích cho C/C++, Java, Python, C#, PHP, Fortran, VHDL…, xuất HTML, LaTeX/PDF, XML, man, DocBook, RTF. |
 | [Zensical](../../16-docs-tools/README.md#ch-zensical) | `zensical/zensical` | MIT | 6.249 | đọc tài liệu 2026-11-23 | 16 | Kế nhiệm Material for MkDocs; |
 | [Pagefind](../../16-docs-tools/README.md#n2-pagefind) | `Pagefind/pagefind` | MIT | 5.575 | đọc mã 2026-11-23 | 16 | Công cụ Rust chạy sau bước build site: quét HTML, dựng chỉ mục chia mảnh (chunk) kèm WASM tìm kiếm phía trình duyệt, nên trình duyệt chỉ tải các mảnh cần cho từ khóa. |
+| [lumeland/lume](../../22-motion-design-animation/README.md#ch-lume) | `lumeland/lume` | MIT | 2.308 | đọc tài liệu 2026-12-24 | 22 | Trình sinh site tĩnh, bản 4 chạy trên Node 24+ (trước là Deno), monorepo pnpm, plugin cài rời. |
 | [reactify-docs](../../34-backend-data-identity-integration/README.md#ch-hoangtien2k3-reactify-docs) | `hoangtien2k3/reactify-docs` | Không có LICENSE (mặc định giữ mọi quyền) | 0 | đọc tài liệu 2026-11-25 | 34 | Trang tài liệu tĩnh của reactify-core (blog, codegen, async-io, boot); |
 
 ## Kiểm tài liệu (lint, link, chính tả) (`docs-quality`, 10)

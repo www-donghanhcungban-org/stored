@@ -2,7 +2,7 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2825,
+    "source_count": 2829,
     "source_snapshot_date": "2026-12-18",
     "kept": 1056,
     "score_distribution": {
@@ -10,8 +10,8 @@
       "8": 196,
       "7": 148,
       "6": 493,
-      "5": 796,
-      "4": 543,
+      "5": 797,
+      "4": 546,
       "3": 227,
       "2": 147,
       "1": 56
