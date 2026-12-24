@@ -2397,3 +2397,9 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - [patriciogonzalezvivo/lygia](https://github.com/patriciogonzalezvivo/lygia) tại `5a0a52309830c71c67782699d0e92d73f28f42ef`.
 - [hkchengrex/MMAudio](https://github.com/hkchengrex/MMAudio) tại `974010a026c731054592d8f777218bd9d85a6c24`.
 - [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) tại `ed60f22a78d1a30e57178622092dcb6bda0fa9e6` (kiểm lại license).
+
+## Bổ sung 2026-12-24 (ảnh danh sách skill thiết kế)
+
+- [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) tại `50a6a729f009597b3d1b992af475c455bec777ba`.
+- [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) tại `ae2ecc20970ff982a7f2cc7b145d859e1df9ef21`.
+- [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) tại `5937afd3cd2fd271d0655bf166c1e115dc817f4c`.

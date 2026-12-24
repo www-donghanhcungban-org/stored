@@ -8,7 +8,7 @@
 
 0. Exemplars `site` (đã merge ở #233): 245 mẫu ở 34/35 ngành (còn `industry` = 0). Ngành mỏng (≤3 mẫu): health, gov, finance, sport, music, logistics, local, english, beauty, culture, religion, pets, agri, interior, realestate, nonprofit, events, crypto: repo mở đủ chuẩn rất ít, không hạ chuẩn. Chấm fame chưa đồng nhất giữa các agent (57-79 sao lúc 0 lúc 1). Clone còn nằm ở scratchpad (`ex_*/c/`, rm bị chặn). Hồ sơ `doorlessai/explainer-video` ở 22 §9o, XT-H-171.
 1. Mở rộng exemplars khi cần: mẫu mới cần SHA ghim, license đọc ở LICENSE thật, ≥ 3 file đã đọc nếu chấm chất lượng 3, tổng điểm ≥ 6; thêm vào `data/exemplars.json` rồi `python3 -I scripts/build_exemplars.py`. Loại `type` mới: sửa `TYPES` ở `scripts/build_exemplars.py`, `choices` ở `src/stored_kb/cli.py`. Chưa có: Polaris (`Shopify/polaris*` không tra được qua search API, lỗi 422), docusaurus (cũng 422), three.js (không clone được), GSAP (license riêng). Đã loại: `nestjs/typescript-starter` (không LICENSE), `anthropics/claude-code` (all rights reserved), `anthropics/prompt-eng-interactive-tutorial` (không LICENSE). Repo đã probe nhưng chưa có mẫu: xem `data/exemplars.json` để biết repo nào đã vào kho.
-2. Mốc X-Templates kế tiếp: 2.850 hồ sơ (hiện 2.837; `check_catalog.py` sẽ nhắc khi vượt). Làm đợt `data/xt-handoff.json` + `X-TEMPLATES.md` (XT-H-172 đã dùng ở #235, lấy số kế tiếp) rồi đặt `meta.suggest_milestone`.
+2. Mốc X-Templates kế tiếp: 2.850 hồ sơ (hiện 2.840; `check_catalog.py` sẽ nhắc khi vượt). Làm đợt `data/xt-handoff.json` + `X-TEMPLATES.md` (XT-H-172 đã dùng ở #235, lấy số kế tiếp) rồi đặt `meta.suggest_milestone`.
 3. `data/xt-handoff.json`: `XT-H-164…167` vẫn ghi `proposal-pr-open` nhưng PR X-Templates #1240 đã được tài khoản chủ dự án merge (squash `1d3ec3d`); đổi trạng thái khi đối chiếu lại.
 4. Mỗi lần catalog đổi: chạy `python3 -I scripts/build_adoption.py` rồi commit (CI đỏ nếu `adoption/` lệch).
 5. Chưa xét bài học X-Templates: cụm SEO mục 28, hoangtien2k3 mục 34, AG-UI (04 §4g.1), OpenDesign telemetry, iphone-control (11). Đã thêm hồ sơ docs-read cho lume, tween.js, Fabric.js, gif.js (24/12). Chưa có hồ sơ: `awesome-tested-design-skills` (cùng tác giả stringers).
@@ -26,7 +26,7 @@
 
 ## Bàn giao phiên
 
-- Đã merge #247, #248, #249; đợt này thêm OpenBot, OpenTag, OpenWhispr. Thêm 5 hồ sơ motion/3D. Catalog 2.837 hồ sơ.
+- Đã merge #247, #248, #249; đợt này thêm OpenBot, OpenTag, OpenWhispr. Thêm 5 hồ sơ motion/3D. Thêm 3 skill thiết kế. Catalog 2.840 hồ sơ.
 - 2026-12-24 chủ dự án yêu cầu phiên tự merge: đặt `merge_actor: session` ở `xt.yaml` (trước là `steward` nhưng repo không có workflow pr-steward nên không PR nào được merge). PR nới khoá này do người merge.
 - Lệnh kiểm nhanh: `python3 -I scripts/check_catalog.py` · `build_catalog_views.py --check` · `build_adoption.py --check` · `build_exemplars.py --check`.
 - Câu hỏi cần người: có gửi đề xuất `XT-H-164…167` còn lại không.

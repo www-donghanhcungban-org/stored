@@ -6290,3 +6290,48 @@ Nguồn: ảnh chụp hai dòng "Trải nghiệm tại https://fragmaui.io.vn/" 
 | So với | `shadcn-ui/ui` (nền chung, cùng mục 06) · [`minh-kendo25/Fragma-UI`](https://github.com/minh-kendo25/Fragma-UI) (ví dụ React song ngữ). Khác biệt: Knowns UI tập trung vào màn hình cho agent và có store sự kiện dùng chung |
 | Tích hợp | Cài thử một item (`agent-graph` hoặc `approval-prompt`) trên nhánh riêng, xem diff và `package.json`, rồi commit mã đã chép để không phụ thuộc máy chủ. Không dùng logo model và tool cho mục đích thương mại; logo nhà cung cấp đăng nhập chỉ để nhận diện nhà cung cấp (ví dụ nút đăng nhập) và theo brand guidelines của họ (`LICENSE`, `icons/LICENSES.md`) |
 | Nguồn | [README.md](https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/README.md) · [LICENSE](https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/LICENSE) · [package.json](https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/package.json) · [CONTRIBUTING.md](https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/CONTRIBUTING.md) · [registry.json](https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/registry.json) · [check-registry.mjs](https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/scripts/check-registry.mjs) · [run.ts](https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/registry/knowns/lib/knowns/run.ts) · [SKILL.md](https://github.com/knowns-dev/knowns-ui/blob/365d27e121b21fd0077788fcb11b3f5508ac174e/skills/knu-cli/SKILL.md) · https://www.npmjs.com/package/knowns-ui · https://knowns-ui.com/llms.txt |
+
+<a id="ub-no-slop-ui-leo"></a>
+
+## LeoStehlik/no-slop-ui (ảnh danh sách skill chống "AI slop", đọc 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/LeoStehlik/no-slop-ui |
+| Mô tả | Skill rà và dựng dashboard, form, bảng: cấp bậc thông tin, responsive, trạng thái thiếu |
+| License | MIT |
+| Số liệu | 281★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `50a6a729f009597b3d1b992af475c455bec777ba` |
+| Kiểm chứng | đọc README, phần đầu SKILL.md, quét script theo mẫu. Mức ghi nhận: docs-read. Không cài, không chạy |
+| Lưu ý | Chỉ có một script kiểm cấu trúc repo; khi chỉ được yêu cầu review thì skill dặn không sửa tệp, không cài gói |
+| Nguồn | [README.md](https://github.com/LeoStehlik/no-slop-ui/blob/50a6a729f009597b3d1b992af475c455bec777ba/README.md) · [SKILL.md](https://github.com/LeoStehlik/no-slop-ui/blob/50a6a729f009597b3d1b992af475c455bec777ba/SKILL.md) · [LICENSE](https://github.com/LeoStehlik/no-slop-ui/blob/50a6a729f009597b3d1b992af475c455bec777ba/LICENSE) |
+
+<a id="ub-no-slop-design"></a>
+
+## agshinrajabov/no-slop-design (ảnh danh sách skill chống "AI slop", đọc 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/agshinrajabov/no-slop-design |
+| Mô tả | Skill quy trình thiết kế: brief, nghiên cứu, moodboard, token, tự chấm; kèm script Python và eval |
+| License | MIT |
+| Số liệu | 48★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `ae2ecc20970ff982a7f2cc7b145d859e1df9ef21` |
+| Kiểm chứng | README, phần đầu SKILL.md, quét script theo mẫu. Mức ghi nhận: docs-read. Không cài, không chạy |
+| Lưu ý | Skill lớn (SKILL.md khoảng 28.000 ký tự, nhiều tài liệu tham chiếu) nên tốn ngữ cảnh; `shoot.py` chạy Chrome và tải URL được chỉ định. Kết quả trong README là tự công bố |
+| Nguồn | [README.md](https://github.com/agshinrajabov/no-slop-design/blob/ae2ecc20970ff982a7f2cc7b145d859e1df9ef21/README.md) · [SKILL.md](https://github.com/agshinrajabov/no-slop-design/blob/ae2ecc20970ff982a7f2cc7b145d859e1df9ef21/SKILL.md) · [LICENSE](https://github.com/agshinrajabov/no-slop-design/blob/ae2ecc20970ff982a7f2cc7b145d859e1df9ef21/LICENSE) · [scripts/shoot.py](https://github.com/agshinrajabov/no-slop-design/blob/ae2ecc20970ff982a7f2cc7b145d859e1df9ef21/scripts/shoot.py) |
+
+<a id="ub-design-anti-slop"></a>
+
+## prathameshagrawal/design-anti-slop (ảnh danh sách skill chống "AI slop", đọc 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/prathameshagrawal/design-anti-slop |
+| Mô tả | Skill nhận diện 25 mẫu giao diện AI đại trà ở ba lớp: thị giác, cấu trúc, ý niệm |
+| License | Không có LICENSE (mặc định giữ mọi quyền) |
+| Số liệu | 37★ (GitHub search API, 24/12/2026) |
+| Phiên bản đã đọc | `5937afd3cd2fd271d0655bf166c1e115dc817f4c` |
+| Kiểm chứng | README, phần đầu SKILL.md, danh sách tệp. Mức ghi nhận: docs-read. Không cài, không chạy |
+| Lưu ý | Không có file license nên không có quyền sao chép hay phân phối lại rõ ràng; chỉ Markdown, không có script; không cập nhật từ 05/2026 |
+| Nguồn | [README.md](https://github.com/prathameshagrawal/design-anti-slop/blob/5937afd3cd2fd271d0655bf166c1e115dc817f4c/README.md) · [skills/design-anti-slop/SKILL.md](https://github.com/prathameshagrawal/design-anti-slop/blob/5937afd3cd2fd271d0655bf166c1e115dc817f4c/skills/design-anti-slop/SKILL.md) |

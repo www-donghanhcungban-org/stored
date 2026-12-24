@@ -2,18 +2,18 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2837,
+    "source_count": 2840,
     "source_snapshot_date": "2026-12-18",
-    "kept": 1056,
+    "kept": 1057,
     "score_distribution": {
       "9": 219,
       "8": 196,
       "7": 148,
-      "6": 493,
-      "5": 797,
+      "6": 494,
+      "5": 798,
       "4": 551,
       "3": 228,
-      "2": 149,
+      "2": 150,
       "1": 56
     }
   },
@@ -21139,6 +21139,31 @@
       "profile": "06-ui-ux-design/README.md#7zf-hồ-sơ-imskyleenanimate-ui-animate-ui-primitive-có-animation-thay-thẳng-cho-radix-ui-base-ui-react-aria-giữ-nguyên-component-shadcnui-ảnh-readme-người-dùng-gửi-đọc-mã-17112026",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/06-ui-ux-design/README.md#7zf-hồ-sơ-imskyleenanimate-ui-animate-ui-primitive-có-animation-thay-thẳng-cho-radix-ui-base-ui-react-aria-giữ-nguyên-component-shadcnui-ảnh-readme-người-dùng-gửi-đọc-mã-17112026",
       "summary": "Primitive có animation (Motion) thay thẳng cho Radix UI, Base UI, React Aria giữ đúng API gốc, giữ nguyên component shadcn/ui;"
+    },
+    {
+      "id": "agshinrajabov-no-slop-design",
+      "name": "agshinrajabov/no-slop-design",
+      "repo": "agshinrajabov/no-slop-design",
+      "url": null,
+      "group": "design-media",
+      "category": "design-skill",
+      "use_for": "skill thiết kế UI/UX cho agent",
+      "score": 6,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 0,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT",
+      "verification_level": "docs-read",
+      "verified_ref": "ae2ecc20970ff982a7f2cc7b145d859e1df9ef21",
+      "last_verified_at": "2026-12-24",
+      "profile": "06-ui-ux-design/README.md#ub-no-slop-design",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/06-ui-ux-design/README.md#ub-no-slop-design",
+      "summary": "Skill quy trình thiết kế: brief, nghiên cứu, moodboard, token, tự chấm;"
     },
     {
       "id": "ai-website-cloner-template",

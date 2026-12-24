@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2837,
+    "count": 2840,
     "schema_version": 2
   },
   "projects": [
@@ -64431,6 +64431,69 @@
       "sources": [
         "https://github.com/hkchengrex/MMAudio/blob/974010a026c731054592d8f777218bd9d85a6c24/README.md",
         "https://github.com/hkchengrex/MMAudio/blob/974010a026c731054592d8f777218bd9d85a6c24/LICENSE"
+      ]
+    },
+    {
+      "name": "LeoStehlik/no-slop-ui",
+      "repo": "LeoStehlik/no-slop-ui",
+      "category": "design-skill",
+      "license": "MIT",
+      "stars": 281,
+      "open_source": true,
+      "notes": "Skill rà và dựng dashboard, form, bảng: cấp bậc thông tin, responsive, trạng thái thiếu. Chỉ có một script kiểm cấu trúc repo; khi chỉ được yêu cầu review thì skill dặn không sửa tệp, không cài gói. ★ 2026-12-24: 281; docs-read, chưa chạy. commit 50a6a729f009597b3d1b992af475c455bec777ba.",
+      "section": "06",
+      "id": "leostehlik-no-slop-ui",
+      "profile_path": "06-ui-ux-design/README.md",
+      "profile_anchor": "06-ui-ux-design/README.md#ub-no-slop-ui-leo",
+      "last_verified_at": "2026-12-24",
+      "verified_ref": "50a6a729f009597b3d1b992af475c455bec777ba",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/LeoStehlik/no-slop-ui/blob/50a6a729f009597b3d1b992af475c455bec777ba/README.md",
+        "https://github.com/LeoStehlik/no-slop-ui/blob/50a6a729f009597b3d1b992af475c455bec777ba/SKILL.md",
+        "https://github.com/LeoStehlik/no-slop-ui/blob/50a6a729f009597b3d1b992af475c455bec777ba/LICENSE"
+      ]
+    },
+    {
+      "name": "agshinrajabov/no-slop-design",
+      "repo": "agshinrajabov/no-slop-design",
+      "category": "design-skill",
+      "license": "MIT",
+      "stars": 48,
+      "open_source": true,
+      "notes": "Skill quy trình thiết kế: brief, nghiên cứu, moodboard, token, tự chấm; kèm script Python và eval. Skill lớn (SKILL.md khoảng 28.000 ký tự, nhiều tài liệu tham chiếu) nên tốn ngữ cảnh; `shoot.py` chạy Chrome và tải URL được chỉ định. Kết quả trong README là tự công bố. ★ 2026-12-24: 48; docs-read, chưa chạy. commit ae2ecc20970ff982a7f2cc7b145d859e1df9ef21.",
+      "section": "06",
+      "id": "agshinrajabov-no-slop-design",
+      "profile_path": "06-ui-ux-design/README.md",
+      "profile_anchor": "06-ui-ux-design/README.md#ub-no-slop-design",
+      "last_verified_at": "2026-12-24",
+      "verified_ref": "ae2ecc20970ff982a7f2cc7b145d859e1df9ef21",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/agshinrajabov/no-slop-design/blob/ae2ecc20970ff982a7f2cc7b145d859e1df9ef21/README.md",
+        "https://github.com/agshinrajabov/no-slop-design/blob/ae2ecc20970ff982a7f2cc7b145d859e1df9ef21/SKILL.md",
+        "https://github.com/agshinrajabov/no-slop-design/blob/ae2ecc20970ff982a7f2cc7b145d859e1df9ef21/LICENSE",
+        "https://github.com/agshinrajabov/no-slop-design/blob/ae2ecc20970ff982a7f2cc7b145d859e1df9ef21/scripts/shoot.py"
+      ]
+    },
+    {
+      "name": "prathameshagrawal/design-anti-slop",
+      "repo": "prathameshagrawal/design-anti-slop",
+      "category": "design-skill",
+      "license": "Không có LICENSE (mặc định giữ mọi quyền)",
+      "stars": 37,
+      "open_source": false,
+      "notes": "Skill nhận diện 25 mẫu giao diện AI đại trà ở ba lớp: thị giác, cấu trúc, ý niệm. Không có file license nên không có quyền sao chép hay phân phối lại rõ ràng; chỉ Markdown, không có script; không cập nhật từ 05/2026. ★ 2026-12-24: 37; docs-read, chưa chạy. commit 5937afd3cd2fd271d0655bf166c1e115dc817f4c.",
+      "section": "06",
+      "id": "prathameshagrawal-design-anti-slop",
+      "profile_path": "06-ui-ux-design/README.md",
+      "profile_anchor": "06-ui-ux-design/README.md#ub-design-anti-slop",
+      "last_verified_at": "2026-12-24",
+      "verified_ref": "5937afd3cd2fd271d0655bf166c1e115dc817f4c",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/prathameshagrawal/design-anti-slop/blob/5937afd3cd2fd271d0655bf166c1e115dc817f4c/README.md",
+        "https://github.com/prathameshagrawal/design-anti-slop/blob/5937afd3cd2fd271d0655bf166c1e115dc817f4c/skills/design-anti-slop/SKILL.md"
       ]
     }
   ]

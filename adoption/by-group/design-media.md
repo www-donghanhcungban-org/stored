@@ -1,10 +1,10 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: Thiết kế, giao diện & media (116 hồ sơ, từ 6 điểm)
+# Kho áp dụng: Thiết kế, giao diện & media (117 hồ sơ, từ 6 điểm)
 
 Sắp xếp theo điểm giảm dần. Điểm là chỉ số ưu tiên theo [RUBRIC](../RUBRIC.md), không phải phán quyết chất lượng; đọc hồ sơ gốc và làm [danh sách kiểm trước khi áp dụng](../README.md#kiểm-trước-khi-áp-dụng) trước khi dùng.
 
-Danh mục: `design-skill` (51), `agentic-video` (22), `animation-library` (14), `video-engine` (12), `design-tool` (7), `motion-design` (6), `ui-library` (4)
+Danh mục: `design-skill` (52), `agentic-video` (22), `animation-library` (14), `video-engine` (12), `design-tool` (7), `motion-design` (6), `ui-library` (4)
 
 | Điểm | Dự án | Dùng cho | License | Bằng chứng | Cờ | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -82,6 +82,7 @@ Danh mục: `design-skill` (51), `agentic-video` (22), `animation-library` (14),
 | 6 | [Montage AI](../../19-agentic-video-media/README.md#nt-montage-ai) | video do agent tạo | PolyForm Noncommercial 1.0.0 | đọc mã 2026-11-23 | — | Công cụ dựng phim tự động có chỉnh sửa theo transcript và xuất timeline OTIO sang EDL, FCP XML, AAF kèm marker nhịp. |
 | 6 | [Visual Skills (smixs)](../../19-agentic-video-media/README.md#xlsx-2026-11-23-visual-skills) | video do agent tạo | CC-BY-4.0 | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Hai skill văn bản video và image viết prompt cho Seedance 2.5, Kling, Veo, Runway, Luma, Pika, Sora, Nano Banana, GPT Image theo hướng dramaturgy trư… |
 | 6 | [Animate UI](../../06-ui-ux-design/README.md#7zf-hồ-sơ-imskyleenanimate-ui-animate-ui-primitive-có-animation-thay-thẳng-cho-radix-ui-base-ui-react-aria-giữ-nguyên-component-shadcnui-ảnh-readme-người-dùng-gửi-đọc-mã-17112026) | thư viện hoạt ảnh | MIT + Commons Clause | đọc mã 2026-11-17 | — | Primitive có animation (Motion) thay thẳng cho Radix UI, Base UI, React Aria giữ đúng API gốc, giữ nguyên component shadcn/ui; |
+| 6 | [agshinrajabov/no-slop-design](../../06-ui-ux-design/README.md#ub-no-slop-design) | skill thiết kế UI/UX cho agent | MIT | đọc tài liệu 2026-12-24 | — | Skill quy trình thiết kế: brief, nghiên cứu, moodboard, token, tự chấm; |
 | 6 | [ai-website-cloner-template](../../06-ui-ux-design/README.md#ch-ai-website-cloner-template) | skill thiết kế UI/UX cho agent | MIT | đọc tài liệu 2026-11-23 | — | Starter Next.js + skill /clone-website; |
 | 6 | [Anatomy](../../06-ui-ux-design/README.md#ch-anatomy) | skill thiết kế UI/UX cho agent | MIT | đọc tài liệu 2026-11-23 | — | Skill vẽ minh họa isometric SVG/WebGL tương tác; |
 | 6 | [anatomy-figures](../../06-ui-ux-design/README.md#ch-anatomy-figures) | skill thiết kế UI/UX cho agent | MIT | đọc tài liệu 2026-11-23 | — | 51–52 máy isometric dạng React/custom elements; |
