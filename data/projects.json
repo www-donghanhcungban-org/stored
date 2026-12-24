@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2841,
+    "count": 2842,
     "schema_version": 2
   },
   "projects": [
@@ -64514,6 +64514,29 @@
       "sources": [
         "https://github.com/rive-app/rive-wasm/blob/bc5b5f8399b49109dd5fff62cb4f2d00e108f31f/README.md",
         "https://github.com/rive-app/rive-wasm/blob/bc5b5f8399b49109dd5fff62cb4f2d00e108f31f/LICENSE"
+      ]
+    },
+    {
+      "name": "flowith-ai/awesome-gpt-6.3-astra",
+      "repo": "flowith-ai/awesome-gpt-6.3-astra",
+      "category": "awesome-list",
+      "subcategory": "general-resources",
+      "license": "CC0-1.0 (không gồm tác phẩm được liệt kê)",
+      "stars": 1021,
+      "open_source": true,
+      "notes": "Danh sách tác phẩm làm bằng GPT-6.3 Astra, kèm công thức và skill; do Flowith duy trì, có quảng bá dịch vụ. ★ 2026-12-24: 1021; docs-read, chưa chạy. commit 1dd424d66cb6e52defe51ad000e5717389ca0492.",
+      "section": "22",
+      "id": "flowith-ai-awesome-gpt-6-3-astra",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#ch-awesome-gpt-63-astra",
+      "last_verified_at": "2026-12-24",
+      "verified_ref": "1dd424d66cb6e52defe51ad000e5717389ca0492",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/README.md",
+        "https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/LICENSE",
+        "https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/skills/gpt-6-3-astra-cases/SKILL.md",
+        "https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/scripts/refresh.mjs"
       ]
     }
   ]

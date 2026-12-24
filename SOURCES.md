@@ -2411,3 +2411,7 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 ## Cập nhật số sao 2026-12-24
 
 - 32 hồ sơ trong các danh sách người dùng gửi, lấy từ GitHub search API. Số sao ghi trong bài chương giữ nguyên theo ngày đọc.
+
+## Bổ sung 2026-12-24 (awesome-gpt-6.3-astra)
+
+- [flowith-ai/awesome-gpt-6.3-astra](https://github.com/flowith-ai/awesome-gpt-6.3-astra) tại `1dd424d66cb6e52defe51ad000e5717389ca0492`.
