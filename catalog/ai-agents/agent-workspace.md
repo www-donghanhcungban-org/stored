@@ -2,7 +2,7 @@
 
 # agent-workspace — AI agent, skill & điều phối
 
-[← Mục lục catalog](../README.md) · 34 hồ sơ.
+[← Mục lục catalog](../README.md) · 36 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -23,6 +23,7 @@
 | [hermes-webui](../../08-awesome-lists-learning/README.md#6c516-nền-tảng-ai-rag--workflow) | `nesquena/hermes-webui` | MIT License | 19.555 | đọc tài liệu 2026-11-18 | 08 | Giao diện web nhẹ cho Hermes Agent (Nous Research), gần tương đương đầy đủ trải nghiệm CLI: phiên chat, duyệt file workspace, profile, chủ đề. |
 | [gastown](../../08-awesome-lists-learning/README.md#6c4-nhóm-ai-agent--mcp-so-sánh-chọn-16-repo-đọc-mã-18112026) | `gastownhall/gastown` | MIT | 18.828 | đọc tài liệu 2026-11-18 | 08 | Trình quản lý workspace điều phối nhiều agent lập trình (Claude Code, Copilot, Codex, Gemini) với trạng thái công việc bền trong git worktree. |
 | [rowboat](../../08-awesome-lists-learning/README.md#6c4-nhóm-ai-agent--mcp-so-sánh-chọn-16-repo-đọc-mã-18112026) | `rowboatlabs/rowboat` | Apache-2.0 | 18.291 | đọc tài liệu 2026-11-18 | 08 | Nhóm chat nơi người và nhiều agent (Claude Code, Codex, Hermes…) cộng tác, kèm app desktop dựng đồ thị tri thức từ email, họp, Slack. |
+| [CopilotKit/OpenBot](../../01-ai-coding-agents/README.md#ch-openbot) | `CopilotKit/OpenBot` | MIT | 16.751 | đọc tài liệu 2026-12-24 | 01 | Không gian làm việc tự host cho đồng đội AI, cắm được nhiều framework agent qua AG-UI; |
 | [Paradev](../../08-awesome-lists-learning/README.md#6c523-trợ-lý-lập-trình-ai) | `ParadevAI/Paradev` | MIT | 16.371 | đọc tài liệu 2026-11-18 | 08 | Ứng dụng desktop (trước đây là Superset) chạy song song nhiều agent CLI như Claude Code, Codex, OpenCode, mỗi tác vụ có worktree, nhánh và terminal riêng. |
 | [claudian](../../08-awesome-lists-learning/README.md#6c58-editor-terminal--dòng-lệnh) | `YishenTu/claudian` | MIT | 16.021 | đọc tài liệu 2026-11-18 | 08 | Plugin Obsidian nhúng các agent lập trình AI (Claude Code, Codex, Grok Build, OpenCode, Pi…) vào vault, cho agent đọc ghi tệp, tìm kiếm, chạy lệnh trong vault. |
 | [eigent](../../08-awesome-lists-learning/README.md#6c4-nhóm-ai-agent--mcp-so-sánh-chọn-16-repo-đọc-mã-18112026) | `eigent-ai/eigent` | Apache-2.0 | 15.843 | đọc tài liệu 2026-11-18 | 08 | App desktop Cowork dựng và chạy đội agent (một hoặc nhiều agent) tự động hóa quy trình, trên CAMEL-AI. |
@@ -35,6 +36,7 @@
 | [Munder Difflin](../../02-agent-frameworks/README.md#ch-munder-difflin) | `HarnessMD/munder-difflin` | MIT | 9.701 | đọc tài liệu 2026-11-23 | 02 | Văn phòng agent CLI (PTY + avatar Pixi.js), agent điều phối Michael, hive bằng file + single-committer git; |
 | [Claude Squad](../../01-ai-coding-agents/README.md#ch-claude-squad) | `smtg-ai/claude-squad` | AGPL-3.0 | 8.855 | đọc tài liệu 2026-11-23 | 01 | TUI tmux + git worktree quản lý nhiều CLI agent; |
 | [ThinkRail](../../01-ai-coding-agents/README.md#3o-hồ-sơ-jetbrainsthinkrail-thinkrail-ide-bọc-agent-pi-workspace-là-git-worktree-analytics-cơ-bản-luôn-bật-phần-bổ-sung-bật-sẵn-ảnh-readme-người-dùng-gửi-đọc-mã-4112026) | `JetBrains/thinkrail` | Apache-2.0 | 7.532 | đọc mã 2026-11-04 | 01 | IDE (Monaco+terminal+diff) bọc agent pi in-process; |
+| [CopilotKit/OpenTag](../../01-ai-coding-agents/README.md#ch-opentag) | `CopilotKit/OpenTag` | MIT | 1.332 | đọc tài liệu 2026-12-24 | 01 | Agent tự host cho Slack và Microsoft Teams, runtime Node và agent LangGraph Python; |
 | [Pullboard](../../21-autonomous-workflows/README.md#10h-hồ-sơ-pullboard-devpullboard-hàng-đợi-điều-phối-nhiều-agent-sống-trong-repo-agent-thứ-hai-kiểm-tra-thực-thi-bằng-khác-phiên-chạy-ảnh-readme-người-dùng-gửi-đọc-mã-3112026) | `pullboard-dev/pullboard` | MIT | 528 | đọc mã 2026-11-03 | 21 | Hàng đợi điều phối nhiều agent sống trong repo: board SQLite trong .git, SPEC.md/DOCTRINE.md, git hook, worktree mỗi lane, CLI Node 0 phụ thuộc; |
 | [ai-coding-agents-orchestrator](../../01-ai-coding-agents/README.md#ch-ai-coding-agents-orchestrator) | `Open-Makers/ai-coding-agents-orchestrator` | MIT | 40 | đọc tài liệu 2026-11-23 | 01 | CLI Go điều phối PM/Coder/QA/UX/Security trên OpenCode/Claude/Codex/Copilot/Ollama; |
 | [Agent Board](../../01-ai-coding-agents/README.md#ch-agent-board) | `Manto-X/Agent_Board` | MIT | 6 | đọc tài liệu 2026-11-23 | 01 | Blackboard file + gậy BATON.json điều phối Claude/Codex/Antigravity desktop, zero-install (Python stdlib); |

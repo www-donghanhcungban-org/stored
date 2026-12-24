@@ -2382,3 +2382,9 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - [tweenjs/tween.js](https://github.com/tweenjs/tween.js) tại `09f2a635d7021d4f0c6be50a182ebc5be79ee2ba`.
 - [fabricjs/fabric.js](https://github.com/fabricjs/fabric.js) tại `67290ce58e5f96a0bdd15b28643129f9474ce552`.
 - [jnordberg/gif.js](https://github.com/jnordberg/gif.js) tại `92d27a02841339e202c75150dcf6fe5f4fa42ec5`.
+
+## Bổ sung 2026-12-24 (ba repo từ ảnh danh sách công cụ mở thay thế)
+
+- [CopilotKit/OpenBot](https://github.com/CopilotKit/OpenBot) tại `8884da6898dc21c8e5184349ce2a6471b2194ff9`.
+- [CopilotKit/OpenTag](https://github.com/CopilotKit/OpenTag) tại `6c38227c44c4efc0266714ba95f4310406155815`.
+- [OpenWhispr/openwhispr](https://github.com/OpenWhispr/openwhispr) tại `b8c547fe72304e5b38e9046efe59fd20326bb0b3`.
