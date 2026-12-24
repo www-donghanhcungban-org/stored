@@ -6335,3 +6335,18 @@ Nguồn: ảnh chụp hai dòng "Trải nghiệm tại https://fragmaui.io.vn/" 
 | Kiểm chứng | README, phần đầu SKILL.md, danh sách tệp. Mức ghi nhận: docs-read. Không cài, không chạy |
 | Lưu ý | Không có file license nên không có quyền sao chép hay phân phối lại rõ ràng; chỉ Markdown, không có script; không cập nhật từ 05/2026 |
 | Nguồn | [README.md](https://github.com/prathameshagrawal/design-anti-slop/blob/5937afd3cd2fd271d0655bf166c1e115dc817f4c/README.md) · [skills/design-anti-slop/SKILL.md](https://github.com/prathameshagrawal/design-anti-slop/blob/5937afd3cd2fd271d0655bf166c1e115dc817f4c/skills/design-anti-slop/SKILL.md) |
+
+<a id="ub-open-ui-21ar"></a>
+
+## 21ar/open-ui (ảnh người dùng gửi, đọc 24/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/21ar/open-ui |
+| Mô tả | Kho bản ghi màn hình tương tác UI của app thật, kèm chỉ mục JSON và file `DESIGN.md` cho người thiết kế và agent |
+| License | Không có file LICENSE. Bản ghi, logo và giao diện là của các app được ghi hình; các file đã đọc không nêu nguồn bản ghi hay quyền dùng lại |
+| Số liệu | 4.073★ (GitHub search API, 24/12/2026). README tự ghi 2.400+ tương tác từ 500+ app; tôi không đếm lại. Cây tệp có 16.949 tệp |
+| Phiên bản đã đọc | `9cb21bdeb84792eefdb07a08a99145890113c048` (23/12/2026) |
+| Kiểm chứng | docs-read: README, AI.md, tools/README.md, phần đầu shots.json. Không tải video, không chạy script |
+| Lưu ý | `tools/README.md` ghi góc có dấu ("marked corner") của video Shots và App Sites đã bị thay bằng điểm ảnh nền; `shots.json` giữ trường kiểu CMS và URL video trên `video.gumlet.io`. Chỉ nên xem để tham khảo cách tương tác; đừng chép video, ảnh hay logo vào sản phẩm. Clone đầy đủ rất nặng, dùng sparse checkout |
+| Nguồn | [README.md](https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/README.md) · [AI.md](https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/AI.md) · [tools/README.md](https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/tools/README.md) · [library/index/shots.json](https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/library/index/shots.json) |
