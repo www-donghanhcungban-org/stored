@@ -7,11 +7,11 @@
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
 | [DeepSeek Harness](../../01-ai-coding-agents/README.md#ch-deepseek-harness) | `deepseek-ai/deepseek-harness` | MIT | 285.959 | đọc tài liệu 2026-11-23 | 01 | Ra mắt 13/8/2026; |
-| [OpenCode](../../01-ai-coding-agents/README.md#ch-opencode) | `anomalyco/opencode` | MIT | 228.760 | đọc tài liệu 2026-11-23 | 01 | CLI/TUI agent đa model; |
+| [OpenCode](../../01-ai-coding-agents/README.md#ch-opencode) | `anomalyco/opencode` | MIT | 235.830 | đọc tài liệu 2026-11-23 | 01 | CLI/TUI agent đa model; |
 | [Claw Code](../../01-ai-coding-agents/README.md#ch-claw-code) | `ultraworkers/claw-code` | MIT | 194.729 | đọc tài liệu 2026-11-23 | 01 | CLI `claw` viết lại bằng Rust, tự nhận 'museum exhibit' do agent bảo trì; |
 | [OpenAI Codex CLI](../../01-ai-coding-agents/README.md#factory-coding-policy-2026-11-04) | `openai/codex` | Apache-2.0 | 132.944 | đọc mã 2026-11-04 | 01 | Rust; |
 | [Gemini CLI](../../01-ai-coding-agents/README.md#ch-gemini-cli) | `google-gemini/gemini-cli` | Apache-2.0 | 109.020 | đọc tài liệu 2026-11-23 | 01 | ; |
-| [OpenHands](../../01-ai-coding-agents/README.md#ch-openhands) | `OpenHands/OpenHands` | MIT | 94.146 | đọc tài liệu 2026-11-23 | 01 | Cũ: OpenDevin / All-Hands-AI; |
+| [OpenHands](../../01-ai-coding-agents/README.md#ch-openhands) | `OpenHands/OpenHands` | MIT | 96.262 | đọc tài liệu 2026-11-23 | 01 | Cũ: OpenDevin / All-Hands-AI; |
 | [Cline](../../01-ai-coding-agents/README.md#ch-cline) | `cline/cline` | Apache-2.0 | 71.844 | đọc tài liệu 2026-11-23 | 01 | VS Code extension; |
 | [oh-my-openagent](../../08-awesome-lists-learning/README.md#6c-kho-repo-của-phan-đông-giang-phandonggiangcomkho-repo-694-repo-32-nhóm-và-24-repo-aiagent-đọc-mã-bảng-người-dùng-dán-kiểm-18112026) | `code-yeongyu/oh-my-openagent` | Sustainable Use License 1.0 | 70.982 | đọc tài liệu 2026-11-18 | 08 | Agent lập trình omo (trước là plugin oh-my-opencode): nghiên cứu, lập kế hoạch, viết code, tự kiểm chứng tới khi xong, phối hợp model đắt và rẻ. |
 | [Open Interpreter (fork Codex)](../../01-ai-coding-agents/README.md#ch-open-interpreter-fork-codex) | `openinterpreter/openinterpreter` | Apache-2.0 | 68.951 | đọc tài liệu 2026-11-23 | 01 | Nay là fork OpenAI Codex với /harness giả lập 14 harness; |

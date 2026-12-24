@@ -6,22 +6,22 @@
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
-| [three.js](../../19-agentic-video-media/README.md#3h-kiểm-ảnh-ai-video-stack-remotion-skills-blender-và-blender-mcp-faster-whisper-chatterbox-gsap-ảnh-người-dùng-gửi-đọc-mã-8112026) | `mrdoob/three.js` | MIT | 117.839 | đọc tài liệu 2026-11-08 | 22 | Thư viện 3D WebGL/WebGPU; |
-| [ManimGL](../../22-motion-design-animation/README.md#ch-manimgl) | `3b1b/manim` | MIT | 96.854 | đọc tài liệu 2026-11-23 | 22 | Bản gốc Manim của 3Blue1Brown (gói manimgl, OpenGL); |
-| [anime.js](../../22-motion-design-animation/README.md#ch-anime-js) | `juliangarnier/anime` | MIT | 75.001 | đọc tài liệu 2026-11-23 | 22 | Engine animation JS nhẹ; |
-| [pixijs](../../22-motion-design-animation/README.md#anhkysuai-2026-11-23-pixijs-pixijs) | `pixijs/pixijs` | MIT | 48.883 | đọc tài liệu 2026-11-23 | 22 | Thư viện dựng đồ họa 2D tương tác trên web, có renderer WebGL và WebGPU. |
-| [Motion (ex Framer Motion)](../../22-motion-design-animation/README.md#ch-motion-ex-framer-motion) | `motiondivision/motion` | MIT | 35.485 | đọc tài liệu 2026-11-23 | 22 | React/Vue/vanilla; |
-| [react-three-fiber](../../22-motion-design-animation/README.md#ch-react-three-fiber) | `pmndrs/react-three-fiber` | MIT | 33.898 | đọc tài liệu 2026-11-23 | 22 | Renderer React cho three.js; |
-| [lottie-web](../../22-motion-design-animation/README.md#ch-lottie-web) | `airbnb/lottie-web` | MIT | 32.554 | đọc tài liệu 2026-11-23 | 22 | Render animation After Effects (Lottie JSON) trên web; |
+| [three.js](../../19-agentic-video-media/README.md#3h-kiểm-ảnh-ai-video-stack-remotion-skills-blender-và-blender-mcp-faster-whisper-chatterbox-gsap-ảnh-người-dùng-gửi-đọc-mã-8112026) | `mrdoob/three.js` | MIT | 122.502 | đọc tài liệu 2026-11-08 | 22 | Thư viện 3D WebGL/WebGPU; |
+| [ManimGL](../../22-motion-design-animation/README.md#ch-manimgl) | `3b1b/manim` | MIT | 98.112 | đọc tài liệu 2026-11-23 | 22 | Bản gốc Manim của 3Blue1Brown (gói manimgl, OpenGL); |
+| [anime.js](../../22-motion-design-animation/README.md#ch-anime-js) | `juliangarnier/anime` | MIT | 76.440 | đọc tài liệu 2026-11-23 | 22 | Engine animation JS nhẹ; |
+| [pixijs](../../22-motion-design-animation/README.md#anhkysuai-2026-11-23-pixijs-pixijs) | `pixijs/pixijs` | MIT | 49.296 | đọc tài liệu 2026-11-23 | 22 | Thư viện dựng đồ họa 2D tương tác trên web, có renderer WebGL và WebGPU. |
+| [Motion (ex Framer Motion)](../../22-motion-design-animation/README.md#ch-motion-ex-framer-motion) | `motiondivision/motion` | MIT | 37.326 | đọc tài liệu 2026-11-23 | 22 | React/Vue/vanilla; |
+| [react-three-fiber](../../22-motion-design-animation/README.md#ch-react-three-fiber) | `pmndrs/react-three-fiber` | MIT | 34.625 | đọc tài liệu 2026-11-23 | 22 | Renderer React cho three.js; |
+| [lottie-web](../../22-motion-design-animation/README.md#ch-lottie-web) | `airbnb/lottie-web` | MIT | 33.372 | đọc tài liệu 2026-11-23 | 22 | Render animation After Effects (Lottie JSON) trên web; |
+| [GSAP](../../19-agentic-video-media/README.md#3h-kiểm-ảnh-ai-video-stack-remotion-skills-blender-và-blender-mcp-faster-whisper-chatterbox-gsap-ảnh-người-dùng-gửi-đọc-mã-8112026) | `greensock/GSAP` | GreenSock Standard License | 32.949 | đọc tài liệu 2026-11-08 | 22 | Timeline animation; |
 | [fabricjs/fabric.js](../../22-motion-design-animation/README.md#ch-fabric) | `fabricjs/fabric.js` | MIT | 31.602 | đọc tài liệu 2026-12-24 | 22 | Thư viện canvas HTML5: đối tượng kéo, xoay, co giãn, nhập xuất SVG/JSON/ảnh; |
-| [GSAP](../../19-agentic-video-media/README.md#3h-kiểm-ảnh-ai-video-stack-remotion-skills-blender-và-blender-mcp-faster-whisper-chatterbox-gsap-ảnh-người-dùng-gửi-đọc-mã-8112026) | `greensock/GSAP` | GreenSock Standard License | 30.295 | đọc tài liệu 2026-11-08 | 22 | Timeline animation; |
 | [React Spring](../../06-ui-ux-design/README.md#anhkysuai-pmndrs-react-spring) | `pmndrs/react-spring` | MIT | 29.325 | đọc tài liệu 2026-11-23 | 06 | Animation React theo mô hình lò xo cho DOM và react-three-fiber. |
 | [Lottie iOS](../../06-ui-ux-design/README.md#anhkysuai-airbnb-lottie-ios) | `airbnb/lottie-ios` | Apache-2.0 cho thư viện; animation asset theo license riêng | 26.950 | đọc tài liệu 2026-11-23 | 06 | Render animation vector bodymovin JSON trên nền tảng Apple. |
 | [p5.js](../../22-motion-design-animation/README.md#anhkysuai-2026-11-23-p5.js) | `processing/p5.js` | LGPL-2.1 | 24.414 | đọc tài liệu 2026-11-23 | 22 | Thư viện JavaScript cho creative coding, hình ảnh và tương tác trong trình duyệt. |
 | [ScrollReveal](../../22-motion-design-animation/README.md#anhkysuai-jlmakes-scrollreveal) | `jlmakes/scrollreveal` | GPL-3.0 theo README/package.json hoặc giấy phép thương mại | 22.472 | đọc tài liệu 2026-11-23 | 22 | Thư viện tạo hiệu ứng khi phần tử cuộn vào vùng nhìn thấy, phù hợp trang giới thiệu và nội dung kể chuyện. |
 | [darkroomengineering/lenis](../../22-motion-design-animation/README.md#ch-lenis) | `darkroomengineering/lenis` | MIT | 18.001 | đọc tài liệu 2026-12-24 | 22 | Thư viện cuộn mượt cho web. |
 | [Konva](../../22-motion-design-animation/README.md#9n-14-repo-animation) | `konvajs/konva` | MIT | 15.168 | đọc mã 2026-12-14 | 22 | Canvas 2D scene graph cho trình chỉnh thiết kế/whiteboard/sơ đồ; |
-| [Tone.js](../../22-motion-design-animation/README.md#ch-tone-js) | `Tonejs/Tone.js` | MIT | 14.944 | đọc tài liệu 2026-11-23 | 22 | Web Audio: nhạc/âm thanh sinh bằng code; |
+| [Tone.js](../../22-motion-design-animation/README.md#ch-tone-js) | `Tonejs/Tone.js` | MIT | 15.141 | đọc tài liệu 2026-11-23 | 22 | Web Audio: nhạc/âm thanh sinh bằng code; |
 | [theatre-js/theatre](../../22-motion-design-animation/README.md#ch-theatre) | `theatre-js/theatre` | Apache-2.0 (`@theatre/core`); `@theatre/studio` là AGPL-3.0 | 13.419 | đọc tài liệu 2026-12-24 | 22 | Trình keyframe trực quan cho hoạt cảnh web và 3D. |
 | [wavesurfer.js](../../22-motion-design-animation/README.md#ch-wavesurfer-js) | `katspaugh/wavesurfer.js` | BSD-3-Clause | 10.480 | đọc tài liệu 2026-11-23 | 22 | Hiển thị waveform audio; |
 | [tweenjs/tween.js](../../22-motion-design-animation/README.md#ch-tween) | `tweenjs/tween.js` | MIT | 10.188 | đọc tài liệu 2026-12-24 | 22 | Engine tween TypeScript với easing Robert Penner, không tự chạy vòng lặp; |

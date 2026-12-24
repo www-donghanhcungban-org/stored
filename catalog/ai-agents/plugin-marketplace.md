@@ -6,7 +6,7 @@
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
-| [anthropics/skills](../../22-motion-design-animation/README.md#ch-anthropics-skills) | `anthropics/skills` | Apache-2.0 theo từng skill (LICENSE.txt trong thư mục skill) | 199.318 | đọc tài liệu 2026-11-23 | 22 | Repo Agent Skills chính thức; |
+| [anthropics/skills](../../22-motion-design-animation/README.md#ch-anthropics-skills) | `anthropics/skills` | Apache-2.0 theo từng skill (LICENSE.txt trong thư mục skill) | 211.517 | đọc tài liệu 2026-11-23 | 22 | Repo Agent Skills chính thức; |
 | [claude-plugins-official](../../20-claude-plugins-ecosystem/README.md#3zd-kiểm-danh-sách-7-plugin-thay-7-vị-trí-quickbooks-stripe-shopify-canva-hubspot-legalzoom-zapier-danh-sách-người-dùng-gửi-đọc-mã-20112026) | `anthropics/claude-plugins-official` | Apache-2.0 | 47.761 | đọc tài liệu 2026-11-20 | 20 | Marketplace mặc định của Claude Code: 31 plugin nội bộ + >135 vendor; |
 | [skills CLI (npx skills)](../../20-claude-plugins-ecosystem/README.md#skill-lifecycle-2026-11-02) | `vercel-labs/skills` | MIT | 38.507 | đọc mã 2026-11-02 | 20 | Đọc sâu lock source/ref/skillPath/content hash, fullSHA fetch và update/remove. |
 | [knowledge-work-plugins](../../20-claude-plugins-ecosystem/README.md#ch-knowledge-work-plugins) | `anthropics/knowledge-work-plugins` | Apache-2.0 | 36.734 | đọc tài liệu 2026-11-23 | 20 | 123 plugin (22 local theo vai trò + 101 vendor) cho Cowork/Claude Code; |
