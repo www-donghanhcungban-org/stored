@@ -2474,3 +2474,7 @@ Cách làm: `git ls-remote` địa chỉ cũ, tìm cùng tên hoặc cùng chủ
 - Không truy cập được công khai: `Bodila51/opus-sound-layer`, `elliottwaves-20/agent-guard`, `KyleSau/reviewbench`.
 - Còn truy cập được nhưng search API không trả số sao, chưa thấy địa chỉ mới: `DAMO-NLP-SG/SeaLLMs`, `HKUDS/OpenOPC`, `JimLiu/open-artifact`, `liberusoftware/project-maintenance-laravel-filament`, `seeker19110/Plugin-4-Hermes`, `seeker19110/projects-template`, `seeker19110/x-shop`, `seeker19110/xboss-manager`.
 - Repo của chủ kho, không kiểm: `donghanhcungban/hermes-agents`, `donghanhcungban/qlkh`, `www-donghanhcungban-org/case-study-ft41`, `www-donghanhcungban-org/reveser`.
+
+## Cập nhật 2026-12-25 (Fragma UI)
+
+- Đọc lại [minh-kendo25/Fragma-UI](https://github.com/minh-kendo25/Fragma-UI) tại `ba1083c52a672e2a2a921634879c43458fcb7bbb`.
