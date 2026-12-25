@@ -2,7 +2,7 @@
 
 # quality-gate — Đánh giá, an toàn & chất lượng
 
-[← Mục lục catalog](../README.md) · 123 hồ sơ.
+[← Mục lục catalog](../README.md) · 124 hồ sơ.
 
 ## Test unit/integration (`unit-integration`, 28)
 
@@ -72,7 +72,7 @@
 | [MotionSpec](../../22-motion-design-animation/README.md#n2-motionspec) | `MasterPlayspots/motionspec` | MIT | 2 | đọc mã 2026-11-23 | 22 | MCP và CLI web animation: biên dịch spec thành GSAP và CSS tất định có reduced-motion mặc định, và kiểm tĩnh CSS của URL theo WCAG 2.2.2 và 2.3.3. |
 | [Motion Reduction Auditor](../../22-motion-design-animation/README.md#n2-motion-reduction-auditor) | `edilec/motion-reduction-auditor` | MIT | 0 | đọc mã 2026-11-23 | 22 | CLI Node đọc kiểm kê hoạt ảnh dạng JSON và kiểm đường reduced-motion theo vai trò, với trạng thái bằng chứng thiếu là kết quả hạng nhất (exit 2). |
 
-## Phân tích tĩnh & lint (`static-analysis`, 23)
+## Phân tích tĩnh & lint (`static-analysis`, 24)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -94,6 +94,7 @@
 | [jscpd](../../13-dev-stack-devops/README.md#ch-jscpd) | `kucherenko/jscpd` | MIT | 6.746 | đọc tài liệu 2026-11-23 | 13 | Phát hiện code trùng lặp; |
 | [actionlint](../../13-dev-stack-devops/README.md#ch-actionlint) | `rhysd/actionlint` | MIT | 4.509 | đọc tài liệu 2026-11-23 | 13 | Lint workflow GitHub Actions: kiểm kiểu ${{ }}, shellcheck/pyflakes; |
 | [@shadcn/lint](../../06-ui-ux-design/README.md#ch-shadcn-lint) | `shadcn-ui/lint` | MIT | 3.885 | đọc tài liệu 2026-11-23 | 06 | 6 luật ESLint/Oxlint cho design system Tailwind v4, thông báo lỗi viết cho agent; |
+| [Google robots.txt](../../39-web-seo-geo/README.md#google-robotstxt) | `google/robotstxt` | Apache-2.0 | 3.483 | đọc tài liệu 2026-12-26 | 39 | Kiểm cặp user-agent và URL bằng bộ phân tích C++ của Google. |
 | [Shadscan](../../06-ui-ux-design/README.md#ux-shadscan) | `TheOrcDev/shadscan` | MIT (Copyright 2026 TheOrcDev) | 566 | đọc mã 2026-11-23 | 06 | CLI audit tĩnh tất định cho app React/shadcn: 62 luật, 6 hạng mục, điểm 0-100 và chia báo cáo thành Fixes/Decisions/Advisories/Not applicable, kèm lệnh --check-ui đo trà… |
 | [squirrelscan](../../06-ui-ux-design/README.md#ux-squirrelscan) | `squirrelscan/squirrelscan` | MIT (Copyright 2026 squirrelscan; tên và logo theo TRADEMARKS.md) | 358 | đọc mã 2026-11-23 | 06 | CLI/Bun audit website 350+ luật trong 22 nhóm (SEO, a11y 63 luật, mobile, content, performance, security, agent experience...), điểm 0-100 theo trọng số luật và xuất báo… |
 | [crapper / dryer / mutator (Uncle Bob)](../../20-claude-plugins-ecosystem/README.md#ch-crapper-dryer-mutator-uncle-bob) | `unclebob/crapper` | 0BSD | 285 | đọc tài liệu 2026-11-23 | 20 | Bộ cổng chất lượng Python của Robert C. |

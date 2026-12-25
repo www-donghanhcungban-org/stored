@@ -2,7 +2,7 @@
 
 # Catalog theo nhóm, danh mục và danh mục con
 
-Sinh từ `data/projects.json` (2844 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
+Sinh từ `data/projects.json` (2850 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
 
 Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính năng đã chắt lọc kèm cách áp dụng) và [GUIDES.md](../GUIDES.md).
 
@@ -43,14 +43,14 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [scheduling](automation/scheduling.md) | 10 | — |
 | [project-management](automation/project-management.md) | 13 | — |
 
-## Đánh giá, an toàn & chất lượng (346)
+## Đánh giá, an toàn & chất lượng (347)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
 | [eval-observability](trust/eval-observability.md) | 79 | Eval LLM/agent (27), Tracing & observability LLM (14), Benchmark (20), Giám sát hệ thống (18) |
 | [security](trust/security.md) | 103 | Quét lỗ hổng ứng dụng (11), Guardrail & an toàn agent (23), Secret & chuỗi cung ứng (34), Pentest & red team (16), Danh tính & truy cập (9), Quyền riêng tư (10) |
 | [policy-as-code](trust/policy-as-code.md) | 11 | — |
-| [quality-gate](trust/quality-gate.md) | 123 | Test unit/integration (28), E2E & trình duyệt (6), Visual regression & accessibility (19), Phân tích tĩnh & lint (23), Eval skill/agent (10), Hợp đồng API & schema (14), Hiệu năng & tải (16), Cổng phát hành & review (7) |
+| [quality-gate](trust/quality-gate.md) | 124 | Test unit/integration (28), E2E & trình duyệt (6), Visual regression & accessibility (19), Phân tích tĩnh & lint (24), Eval skill/agent (10), Hợp đồng API & schema (14), Hiệu năng & tải (16), Cổng phát hành & review (7) |
 | [checklist](trust/checklist.md) | 30 | — |
 
 ## Mô hình, dữ liệu & tài liệu (381)
@@ -82,11 +82,11 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [video-engine](design-media/video-engine.md) | 40 | — |
 | [agentic-video](design-media/agentic-video.md) | 57 | — |
 
-## Kỹ thuật phần mềm & vận hành (507)
+## Kỹ thuật phần mềm & vận hành (512)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
-| [frontend](software/frontend.md) | 90 | Framework UI (23), Build, bundler & monorepo (9), State & data fetching (9), CSS & styling (6), Ngôn ngữ & runtime JS/TS (4), App desktop/đa nền tảng (6), Game engine & đồ họa (4), Thư viện tiện ích (24), Template & starter (5) |
+| [frontend](software/frontend.md) | 94 | Framework UI (23), Build, bundler & monorepo (10), State & data fetching (9), CSS & styling (6), Ngôn ngữ & runtime JS/TS (4), App desktop/đa nền tảng (6), Game engine & đồ họa (4), Thư viện tiện ích (27), Template & starter (5) |
 | [backend](software/backend.md) | 159 | Web framework (30), BaaS & nền tảng backend (6), Xác thực & danh tính (20), API, RPC & client (22), ORM, migration & công cụ CSDL (7), CMS & thương mại điện tử (16), Ứng dụng doanh nghiệp (ERP/CRM) (12), Ngôn ngữ & runtime (14), Microservice, cấu hình & service mesh (13), Ứng dụng tự host (8), Realtime, bot & nhắn tin (11) |
 | [mobile](software/mobile.md) | 40 | — |
 | [devops](software/devops.md) | 169 | Container & Kubernetes (17), IaC & quản lý cấu hình (5), CI/CD & phát hành (8), PaaS tự host & bảng điều khiển server (7), Mạng, proxy, DNS & chứng chỉ (8), Sao lưu, chi phí & vận hành hạ tầng (7), Terminal, shell & công cụ dòng lệnh (43), Editor & IDE (16), Môi trường dev & quản lý toolchain (26), Hệ điều hành & công cụ hệ thống (17), Ứng dụng tự host (ảnh, git, file...) (9), Bảo mật CI & chuỗi cung ứng (6) |
@@ -95,7 +95,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [app-launcher](software/app-launcher.md) | 5 | — |
 | [feature-management](software/feature-management.md) | 6 | — |
 | [product-analytics](software/product-analytics.md) | 12 | — |
-| [product-research](software/product-research.md) | 9 | — |
+| [product-research](software/product-research.md) | 10 | — |
 
 ## Học tập, tài liệu & tri thức (403)
 

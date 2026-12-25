@@ -10,9 +10,11 @@
 
 ## Bắt đầu theo nhu cầu
 
+**Mặc định khi phát triển web** — [SEO, AEO, GEO, AIO và SXO](39-web-seo-geo/README.md) từ thiết kế URL đến nghiệm thu và đo chuyển đổi. Phân loại trang công khai và riêng tư trước khi chọn công cụ.
+
 **Dùng kho cho xưởng phát triển phần mềm:** đọc [FACTORY.md](FACTORY.md) để ghép các chuyên mục thành chín cổng từ nhu cầu → kiến trúc → lập trình → kiểm chứng → phát hành → vận hành. Đợt 2026-11-04 đào sâu 28 mục hiện có và bổ sung sáu mục 29–34 cho các lớp kỹ thuật sản phẩm còn thiếu; hồ sơ mới/đọc lại ghi phạm vi bằng chứng riêng.
 
-Kho hiện có **38 chuyên mục, 2.719 hồ sơ, 72 category trong 9 nhóm**; 13 category lớn chia tiếp thành danh mục con. Xem bảng theo nhóm → danh mục → danh mục con ở [catalog/](catalog/README.md) (sinh tự động từ dữ liệu) các skill/tính năng đã chắt lọc kèm cách áp dụng và đề xuất ở [PLAYBOOK.md](PLAYBOOK.md), và trạng thái các chuẩn và quy định kèm mức xác minh ở [STANDARDS.md](STANDARDS.md). Chọn tuyến đọc ở [GUIDES.md](GUIDES.md); xem [METHOD.md](METHOD.md) để hiểu mức bằng chứng và giới hạn kiểm. Catalog [JSON](data/projects.json) / [CSV](data/projects.csv) có [schema](data/projects.schema.json); cách đóng góp ở [CONTRIBUTING.md](CONTRIBUTING.md).
+Kho hiện có **39 chuyên mục, 2.850 hồ sơ, 72 category trong 9 nhóm**; 13 category lớn chia tiếp thành danh mục con. Xem bảng theo nhóm → danh mục → danh mục con ở [catalog/](catalog/README.md) (sinh tự động từ dữ liệu) các skill/tính năng đã chắt lọc kèm cách áp dụng và đề xuất ở [PLAYBOOK.md](PLAYBOOK.md), và trạng thái các chuẩn và quy định kèm mức xác minh ở [STANDARDS.md](STANDARDS.md). Chọn tuyến đọc ở [GUIDES.md](GUIDES.md); xem [METHOD.md](METHOD.md) để hiểu mức bằng chứng và giới hạn kiểm. Catalog [JSON](data/projects.json) / [CSV](data/projects.csv) có [schema](data/projects.schema.json); cách đóng góp ở [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Chuỗi dữ liệu đến sản phẩm: **[dữ liệu AI](24-ai-data-engineering/README.md) → [model adaptation](25-model-adaptation-post-training/README.md) → [inference](10-local-llm-rag-memory/README.md) → [eval](07-eval-observability/README.md) → [hiệu quả sản phẩm](28-product-discovery-experimentation/README.md)**. Nhánh [OCR/tài liệu](26-document-intelligence-ocr/README.md) và [CAD/BIM](27-3d-cad-bim-engineering/README.md) nối trực tiếp các case study đã có ở mục 23.
 
@@ -60,6 +62,7 @@ Chuỗi dữ liệu đến sản phẩm: **[dữ liệu AI](24-ai-data-engineeri
 | 36 | [Tự host & homelab](36-self-hosting-homelab/README.md) | PaaS/bảng điều khiển (Coolify, Dokploy, 1Panel…), ứng dụng tự host (ảnh, file, tài liệu, chữ ký số), Pi-hole/AdGuard, uptime; trách nhiệm sao lưu và cập nhật thuộc người vận hành |
 | 37 | [Ngôn ngữ & runtime](37-programming-languages-runtimes/README.md) | Repo gốc ngôn ngữ/runtime và trình quản lý phiên bản; chọn theo chính sách phát hành/LTS và tương thích ngược |
 | 38 | [Chất lượng và sản xuất công nghiệp](38-industrial-quality-manufacturing/README.md) | Quản lý chất lượng ISO 9001/14001/45001, SPC, hàn và NDT, hiệu chuẩn, truy xuất serial, MES/ERP nhẹ (OpenQMS, Carbon, OpenMES, OCA...); lập 23/11/2026 cho nhà máy chế tạo thiết bị áp lực và chai khí; nêu rõ mảng chưa có công cụ mã mở |
+| 39 | [SEO và GEO cho web](39-web-seo-geo/README.md) | Mặc định cho web công khai, kiểm crawl, render, schema, AI Search và trải nghiệm sau lượt nhấp |
 | — | [FACTORY.md](FACTORY.md) | Bản đồ 37 mục, vai trò/cổng giao hàng, manifest bằng chứng, mức áp dụng, chi phí và vòng học của xưởng |
 | — | [data/projects.json](data/projects.json) · [data/projects.csv](data/projects.csv) | Catalog máy-đọc-được (tên, repo, loại, license, sao ước lượng, ghi chú) |
 | — | [X-TEMPLATES.md](X-TEMPLATES.md) · [data/xt-handoff.json](data/xt-handoff.json) | **Thư viện cho X-Templates**: hợp đồng đọc kho, tổng hợp chéo telemetry + cổng CI của công cụ agent, bàn giao bài học → ID yêu cầu (ba cột), đề xuất nâng cấp |

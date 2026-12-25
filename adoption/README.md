@@ -2,7 +2,7 @@
 
 # Kho áp dụng: hồ sơ đáng mang sang dự án (từ 6 điểm)
 
-Lớp chắt lọc trên [catalog](../catalog/README.md): chấm 2844 hồ sơ theo thang 1-10 ([RUBRIC](RUBRIC.md)), **chỉ giữ 1057 hồ sơ từ 6 điểm** (trong đó 415 hồ sơ từ 8 điểm). Dành cho agent đang cần tìm skill, công cụ, giao thức hay mẫu để áp dụng vào dự án của mình. Đọc kèm [PLAYBOOK.md](../PLAYBOOK.md) (mục đã viết cách áp dụng chi tiết) và [GUIDES.md](../GUIDES.md).
+Lớp chắt lọc trên [catalog](../catalog/README.md): chấm 2850 hồ sơ theo thang 1-10 ([RUBRIC](RUBRIC.md)), **chỉ giữ 1057 hồ sơ từ 6 điểm** (trong đó 415 hồ sơ từ 8 điểm). Dành cho agent đang cần tìm skill, công cụ, giao thức hay mẫu để áp dụng vào dự án của mình. Đọc kèm [PLAYBOOK.md](../PLAYBOOK.md) (mục đã viết cách áp dụng chi tiết) và [GUIDES.md](../GUIDES.md).
 
 Điểm tính tự động từ dữ liệu đã kiểm trong catalog (khả năng áp dụng, mức bằng chứng, quyền tái dùng, cờ rủi ro), không đọc lại mã nguồn. Hồ sơ dưới 6 điểm không bị loại khỏi catalog; chúng chỉ không nằm trong lớp này. Chỉ số này **không phải phán quyết chất lượng**: nó có thể xếp thấp một công cụ tốt nhưng mới chỉ đọc tài liệu, hoặc xếp cao một công cụ chưa hợp bối cảnh của bạn.
 
@@ -41,8 +41,8 @@ Lớp chắt lọc trên [catalog](../catalog/README.md): chấm 2844 hồ sơ t
 | 8 | 196 |
 | 7 | 147 |
 | 6 | 495 |
-| 5 | 799 |
-| 4 | 552 |
+| 5 | 800 |
+| 4 | 557 |
 | 3 | 229 |
 | 2 | 150 |
 | 1 | 57 |

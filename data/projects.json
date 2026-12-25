@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2844,
+    "count": 2850,
     "schema_version": 2
   },
   "projects": [
@@ -64594,6 +64594,125 @@
         "https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/.claude-plugin/plugin.json",
         "https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/docs/SECURITY.md"
       ]
+    },
+    {
+      "name": "Google robots.txt",
+      "repo": "google/robotstxt",
+      "category": "quality-gate",
+      "license": "Apache-2.0",
+      "stars": 3483,
+      "open_source": true,
+      "notes": "Kiểm cặp user-agent và URL bằng bộ phân tích C++ của Google. Không kiểm noindex, quyền truy cập, CDN hay quyết định của bot khác. Với site nhỏ có thể kiểm thủ công từng mẫu.",
+      "section": "39",
+      "id": "google-robotstxt",
+      "profile_path": "39-web-seo-geo/README.md",
+      "profile_anchor": "39-web-seo-geo/README.md#google-robotstxt",
+      "last_verified_at": "2026-12-26",
+      "verified_ref": "22b355ff855419e6a3ff8ff09c0ad7fdb17116f9",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/google/robotstxt/blob/22b355ff855419e6a3ff8ff09c0ad7fdb17116f9/README.md"
+      ],
+      "subcategory": "static-analysis"
+    },
+    {
+      "name": "sitemap.js",
+      "repo": "ekalinin/sitemap.js",
+      "category": "frontend",
+      "license": "MIT",
+      "stars": 1714,
+      "open_source": true,
+      "notes": "Sinh XML theo luồng từ nguồn URL chuẩn, có thể chia thành nhiều tệp và chỉ mục. Thư viện không biết trang nào riêng tư, trả lỗi hoặc trùng. Nếu framework đã sinh sitemap đúng thì giữ cơ chế đó.",
+      "section": "39",
+      "id": "ekalinin-sitemap-js",
+      "profile_path": "39-web-seo-geo/README.md",
+      "profile_anchor": "39-web-seo-geo/README.md#ekalinin-sitemap-js",
+      "last_verified_at": "2026-12-26",
+      "verified_ref": "9ab308b84ad492e9c2a498cf6ddc8e988ecc9260",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/ekalinin/sitemap.js/blob/9ab308b84ad492e9c2a498cf6ddc8e988ecc9260/README.md"
+      ],
+      "subcategory": "build-tooling"
+    },
+    {
+      "name": "Unhead",
+      "repo": "unjs/unhead",
+      "category": "frontend",
+      "license": "MIT",
+      "stars": 1322,
+      "open_source": true,
+      "notes": "Quản lý head theo trạng thái trang trong ứng dụng có SSR. Không nhận HTML tùy ý từ CMS. Tránh chạy song song với cơ chế metadata sẵn có làm trùng thẻ.",
+      "section": "39",
+      "id": "unjs-unhead",
+      "profile_path": "39-web-seo-geo/README.md",
+      "profile_anchor": "39-web-seo-geo/README.md#unjs-unhead",
+      "last_verified_at": "2026-12-26",
+      "verified_ref": "faad3dd48a8429e3a8ea04d188d88f7997d96711",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/unjs/unhead/blob/faad3dd48a8429e3a8ea04d188d88f7997d96711/README.md"
+      ],
+      "subcategory": "utility-library"
+    },
+    {
+      "name": "schema-dts",
+      "repo": "google/schema-dts",
+      "category": "frontend",
+      "license": "Apache-2.0",
+      "stars": 1278,
+      "open_source": true,
+      "notes": "Kiểu TypeScript cho JSON-LD theo từ vựng Schema.org. Kiểu hợp lệ không xác nhận dữ liệu đúng hoặc đủ tiêu chuẩn Google. Kiểm runtime khi dữ liệu đến từ CMS.",
+      "section": "39",
+      "id": "google-schema-dts",
+      "profile_path": "39-web-seo-geo/README.md",
+      "profile_anchor": "39-web-seo-geo/README.md#google-schema-dts",
+      "last_verified_at": "2026-12-26",
+      "verified_ref": "0dc1d1f518af5a727ada9d162c714ddf74710686",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/google/schema-dts/blob/0dc1d1f518af5a727ada9d162c714ddf74710686/README.md"
+      ],
+      "subcategory": "utility-library"
+    },
+    {
+      "name": "advertools",
+      "repo": "eliasdabbas/advertools",
+      "category": "product-research",
+      "license": "MIT",
+      "stars": 1517,
+      "open_source": true,
+      "notes": "Bộ công cụ Python phân tích crawl, robots, sitemap và dữ liệu SEO. Giới hạn miền, tốc độ và số URL khi crawl site được phép. Tách phân tích offline khỏi API bên ngoài có thể tính phí.",
+      "section": "39",
+      "id": "eliasdabbas-advertools",
+      "profile_path": "39-web-seo-geo/README.md",
+      "profile_anchor": "39-web-seo-geo/README.md#eliasdabbas-advertools",
+      "last_verified_at": "2026-12-26",
+      "verified_ref": "59dc2be7a98ab3bab2a711efacd5023f8ecffa14",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/eliasdabbas/advertools/blob/59dc2be7a98ab3bab2a711efacd5023f8ecffa14/README.rst"
+      ]
+    },
+    {
+      "name": "IndexNow cho WordPress",
+      "repo": "microsoft/indexnow-wordpress-plugin",
+      "category": "frontend",
+      "license": "GPL-2.0",
+      "stars": 44,
+      "open_source": true,
+      "notes": "Plugin của Microsoft báo thay đổi URL WordPress tới các máy tìm kiếm tham gia IndexNow. Không dùng trên staging hay gửi URL cá nhân. Kiểm trùng với plugin SEO đang dùng. Với stack khác dùng giao thức IndexNow trực tiếp.",
+      "section": "39",
+      "id": "microsoft-indexnow-wordpress-plugin",
+      "profile_path": "39-web-seo-geo/README.md",
+      "profile_anchor": "39-web-seo-geo/README.md#microsoft-indexnow-wordpress-plugin",
+      "last_verified_at": "2026-12-26",
+      "verified_ref": "7c0550e37570335c9dcfd3fd1cbcf41d951a639c",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/microsoft/indexnow-wordpress-plugin/blob/7c0550e37570335c9dcfd3fd1cbcf41d951a639c/README.md"
+      ],
+      "subcategory": "utility-library"
     }
   ]
 }
