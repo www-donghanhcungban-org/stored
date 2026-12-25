@@ -3059,6 +3059,8 @@ Mức `docs-read`/`code-read` chỉ áp dụng phạm vi ghi tại mỗi hồ s�
 
 **Repo:** [longbridge/gpui-kit](https://github.com/longbridge/gpui-kit) · **License:** Apache-2.0 cho mã; văn bản và minh họa đủ quyền trong docs còn có lựa chọn CC-BY-4.0 · **Kiểm:** 2026-11-23, `docs-read`, [`48e53b11762a`](https://github.com/longbridge/gpui-kit/tree/48e53b11762a7ac37835acca889a924c569ff681) (commit 2026-11-23). **Sao:** 21,217 tại 2026-11-23 theo [GitHub API](https://api.github.com/repos/longbridge/gpui-kit).
 
+**Đọc lại 25/12/2026** (`docs-read`, [`53e3a0338824`](https://github.com/longbridge/gpui-kit/tree/53e3a0338824f96844d688a38946af66e4421883), chưa build, chưa chạy): 23.923★ (GitHub search API). Từ lần đọc trước có 820 commit, các crate nay ở bản **1.1.0** (tag `v1.1.0`). Thay đổi đáng kể nhất: runtime mặc định chuyển từ các bản chụp `gpui-pre-*` sang bộ GPUI chính thức ghim `=0.3.0`; lịch sử commit cũng nhắc backend tuỳ chọn GPUI Fast. Có thêm crate `native-http` và `gpui_kit::driver` để điều khiển cửa sổ thật khi kiểm thử. Ai đang dùng 0.x nên coi đây là nâng cấp có thể làm vỡ mã và thử trên nhánh riêng; tôi chưa đọc hướng dẫn nâng cấp. LICENSE-APACHE và LICENSE-DOCS.md không đổi. Bảng dưới là đánh giá ở lần đọc 23/11.
+
 | Mục | Đánh giá |
 |---|---|
 | Mục đích | Framework component desktop Rust trên GPUI, có lớp hành vi nền, giao diện có style và gói ghép ứng dụng. |
@@ -3070,6 +3072,8 @@ Mức `docs-read`/`code-read` chỉ áp dụng phạm vi ghi tại mỗi hồ s�
 **Phạm vi bằng chứng:** đã clone, đọc trích đoạn tài liệu, giấy phép và các file cấu hình được dẫn dưới đây; chưa chạy mã, build, benchmark hoặc test upstream. `docs-read` không phải kiểm chứng implementation.
 
 **Nguồn tại cùng SHA:** [README.md](https://github.com/longbridge/gpui-kit/blob/48e53b11762a7ac37835acca889a924c569ff681/README.md) · [LICENSE-APACHE](https://github.com/longbridge/gpui-kit/blob/48e53b11762a7ac37835acca889a924c569ff681/LICENSE-APACHE) · [LICENSE-DOCS.md](https://github.com/longbridge/gpui-kit/blob/48e53b11762a7ac37835acca889a924c569ff681/LICENSE-DOCS.md) · [Cargo.toml](https://github.com/longbridge/gpui-kit/blob/48e53b11762a7ac37835acca889a924c569ff681/Cargo.toml) · [.github/workflows/ci.yml](https://github.com/longbridge/gpui-kit/blob/48e53b11762a7ac37835acca889a924c569ff681/.github/workflows/ci.yml).
+
+**Nguồn lần đọc lại:** [README.md](https://github.com/longbridge/gpui-kit/blob/53e3a0338824f96844d688a38946af66e4421883/README.md) · [LICENSE-APACHE](https://github.com/longbridge/gpui-kit/blob/53e3a0338824f96844d688a38946af66e4421883/LICENSE-APACHE) · [LICENSE-DOCS.md](https://github.com/longbridge/gpui-kit/blob/53e3a0338824f96844d688a38946af66e4421883/LICENSE-DOCS.md) · [Cargo.toml](https://github.com/longbridge/gpui-kit/blob/53e3a0338824f96844d688a38946af66e4421883/Cargo.toml).
 
 <a id="anhkysuai-basecamp-trix"></a>
 

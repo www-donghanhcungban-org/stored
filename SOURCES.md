@@ -2482,3 +2482,7 @@ Cách làm: `git ls-remote` địa chỉ cũ, tìm cùng tên hoặc cùng chủ
 ## Cập nhật 2026-12-25 (VieNeu-TTS-Rust)
 
 - Đọc lại [vuisme/VieNeu-TTS-Rust](https://github.com/vuisme/VieNeu-TTS-Rust) tại `ce1050160097a3ce7b9dddb4010910bd7901f3fb`.
+
+## Cập nhật 2026-12-25 (GPUI Kit)
+
+- Đọc lại [longbridge/gpui-kit](https://github.com/longbridge/gpui-kit) tại `53e3a0338824f96844d688a38946af66e4421883`.
