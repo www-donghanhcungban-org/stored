@@ -1400,6 +1400,15 @@ Các số đo hữu ích gồm tỷ lệ kích hoạt sai trên bộ ca âm, ch�
 
 > Ảnh là phần đầu README: banner "claude-seo, Rank in Google. Get cited by AI.", badge Claude Code Plugin, License MIT, release v2.5.0, tests 1077 passing, stars 26k, "GitHub Trending #3 Repository Of The Day"; mô tả audit trọn website trong 10–15 phút rồi đưa kế hoạch hành động xếp theo mức quan trọng (technical SEO, chất lượng nội dung E-E-A-T, structured data…). Mục 08 §2h trước đây chỉ có một dòng bảng. Đã clone đủ lịch sử, HEAD `6be93f45064ffbadced572b5d5c95f55fd263af0` (22/10/2026, tag v2.5.0). **Không cài, không chạy.**
 
+**Đọc lại 25/12/2026** (`code-read`, [`63e1a5905c70`](https://github.com/AgriciDaniel/claude-seo/tree/63e1a5905c709e2149f0143d6c29b67892baa140), không cài, không chạy): **36.873★** (GitHub search API), bản **3.0.1**, thêm 389 commit so với lần đọc trước. Tiêu đề và bảng bên dưới mô tả bản 2.5.0.
+
+- **Thay đổi phá tương thích (3.0.0):** gỡ extension Ahrefs, SE Ranking, Profound và client Moz, Keywords Everywhere. DataForSEO là nguồn dữ liệu SEO trả phí duy nhất; dùng miễn phí thì `/seo backlinks` hay trả INSUFFICIENT DATA hơn. Cập nhật không tự xoá tệp cũ, phải dọn tay theo CHANGELOG.
+- **Quy mô hiện tại:** 30 skill, 20 agent, 71 tệp Python trong `scripts/`, 8 extension. Badge README ghi 4.773 test (tôi không chạy).
+- **Mới:** `/seo publish` (đẩy bài có sẵn thành nhánh Git và PR, có bước xác nhận); plugin cho Codex và hỗ trợ hook trên Copilot CLI (README của dự án ghi rõ giới hạn).
+- **Hook chặn:** truy vấn PostHog chỉ được đọc; gọi DataForSEO bị hỏi hoặc chặn theo ngân sách; chặn agent đọc kho khoá trong `~/.config/claude-seo/` và `.shopify-env`.
+- **Đính chính mục "Riêng tư":** `PRIVACY.md` mới nói rõ audit đầy đủ, dù không có khoá hay extension, vẫn gọi mạng: tải dữ liệu web-graph của Common Crawl và gửi truy vấn (theo thương hiệu, chủ đề, từ khoá của trang) cùng URL qua WebSearch/WebFetch của phiên Claude Code. Đừng audit trang chưa công khai nếu các dữ liệu đó nhạy cảm. Vẫn không telemetry.
+- **Cài đặt:** `install.sh` tải đúng tag `v3.0.1`; extension ghim `dataforseo-mcp-server@2.8.10`, `firecrawl-mcp@3.11.0`. CI có `pip-audit` (đang bỏ qua một advisory, `GHSA-rr9w-vmjp-9cg9`).
+
 ### 3z.1 Hồ sơ nhanh
 
 | Thuộc tính | Giá trị (5/11/2026) |
@@ -1427,6 +1436,8 @@ Các số đo hữu ích gồm tỷ lệ kích hoạt sai trên bộ ca âm, ch�
 - Cùng nhóm: `zubair-trabzada/geo-seo-claude` (11,5k★, MIT) tập trung vào GEO. Hồ sơ riêng (đọc mã 29/11/2026): [mục 28 §cụm SEO hiện đại](../28-product-discovery-experimentation/README.md#seo-geo-seo-claude).
 
 **Nguồn §3z:** ảnh README người dùng gửi 5/11/2026 · clone https://github.com/AgriciDaniel/claude-seo HEAD `6be93f45064ffbadced572b5d5c95f55fd263af0`: https://github.com/AgriciDaniel/claude-seo/blob/6be93f45064ffbadced572b5d5c95f55fd263af0/README.md · https://github.com/AgriciDaniel/claude-seo/blob/6be93f45064ffbadced572b5d5c95f55fd263af0/PRIVACY.md · https://github.com/AgriciDaniel/claude-seo/blob/6be93f45064ffbadced572b5d5c95f55fd263af0/LICENSE · https://github.com/AgriciDaniel/claude-seo/blob/6be93f45064ffbadced572b5d5c95f55fd263af0/scripts/fetch_page.py · https://github.com/AgriciDaniel/claude-seo/blob/6be93f45064ffbadced572b5d5c95f55fd263af0/skills/seo-programmatic/SKILL.md · https://github.com/AgriciDaniel/claude-seo/blob/6be93f45064ffbadced572b5d5c95f55fd263af0/.github/workflows/ci.yml · `skills/`, `agents/`, `tests/` · GitHub search API `claude-seo` 5/11/2026.
+
+**Nguồn lần đọc lại:** [README.md](https://github.com/AgriciDaniel/claude-seo/blob/63e1a5905c709e2149f0143d6c29b67892baa140/README.md) · [CHANGELOG.md](https://github.com/AgriciDaniel/claude-seo/blob/63e1a5905c709e2149f0143d6c29b67892baa140/CHANGELOG.md) · [PRIVACY.md](https://github.com/AgriciDaniel/claude-seo/blob/63e1a5905c709e2149f0143d6c29b67892baa140/PRIVACY.md) · [LICENSE](https://github.com/AgriciDaniel/claude-seo/blob/63e1a5905c709e2149f0143d6c29b67892baa140/LICENSE) · [scripts/url_safety.py](https://github.com/AgriciDaniel/claude-seo/blob/63e1a5905c709e2149f0143d6c29b67892baa140/scripts/url_safety.py) · [hooks/hooks.json](https://github.com/AgriciDaniel/claude-seo/blob/63e1a5905c709e2149f0143d6c29b67892baa140/hooks/hooks.json) · [hooks/pretool-guard.py](https://github.com/AgriciDaniel/claude-seo/blob/63e1a5905c709e2149f0143d6c29b67892baa140/hooks/pretool-guard.py) · [install.sh](https://github.com/AgriciDaniel/claude-seo/blob/63e1a5905c709e2149f0143d6c29b67892baa140/install.sh) · [.claude-plugin/plugin.json](https://github.com/AgriciDaniel/claude-seo/blob/63e1a5905c709e2149f0143d6c29b67892baa140/.claude-plugin/plugin.json) · [.github/workflows/ci.yml](https://github.com/AgriciDaniel/claude-seo/blob/63e1a5905c709e2149f0143d6c29b67892baa140/.github/workflows/ci.yml).
 
 ## 3za. Hồ sơ garrytan/gstack: "đội kỹ sư ảo" cho Claude Code, `/plan-design-review` chấm thiết kế 0–10 (ảnh thẻ skill người dùng gửi, đọc mã 7/11/2026)
 

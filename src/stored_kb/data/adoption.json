@@ -737,11 +737,11 @@
       "caps": [],
       "license": "MIT",
       "verification_level": "code-read",
-      "verified_ref": "6be93f45064ffbadced572b5d5c95f55fd263af0",
-      "last_verified_at": "2026-11-05",
+      "verified_ref": "63e1a5905c709e2149f0143d6c29b67892baa140",
+      "last_verified_at": "2026-12-25",
       "profile": "20-claude-plugins-ecosystem/README.md#3z-hồ-sơ-agricidanielclaude-seo-claude-seo-plugin-audit-seo-và-geo-cho-claude-code-26-skill--19-agent--1077-test-ảnh-readme-người-dùng-gửi-đọc-mã-5112026",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/20-claude-plugins-ecosystem/README.md#3z-hồ-sơ-agricidanielclaude-seo-claude-seo-plugin-audit-seo-và-geo-cho-claude-code-26-skill--19-agent--1077-test-ảnh-readme-người-dùng-gửi-đọc-mã-5112026",
-      "summary": "Plugin SEO/GEO cho Claude Code (marketplace): 26 skill + 19 agent + ~30 script Python (GSC, GA4, CrUX, Bing, Common Crawl, drift baseline);"
+      "summary": "Plugin SEO/GEO cho Claude Code (marketplace): 30 skill + 20 agent + 71 tệp Python (GSC, GA4, CrUX, Bing, Common Crawl, drift baseline);"
     },
     {
       "id": "craft-skills",
