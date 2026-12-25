@@ -351,15 +351,23 @@ UAX #15 được đọc ở bản revision 58 (12/8/2026); CLDR và runtime đư
 
 > Đọc mã tại `617999fdecdeca3f331b3c804c74e8a6ba2a7558` (Cargo `0.1.2`, commit 19/12/2026 02:52 giờ Việt Nam, tức 18/12 theo UTC). Clone nông rồi `git fetch --depth=1000`: 8 commit trong khoảng 6 giờ, một tác giả, repo tạo ngày 18/12/2026. Số sao lấy từ GitHub search API ngày 18/12/2026; license và revision model đọc từ HuggingFace API cùng ngày. Ngày 19/12/2026 đã **build, chạy test và chạy tổng hợp thật trên CPU** (mục *Tự đo* bên dưới); **không có GPU** nên các số GPU, độ giống giọng (`SECS`) và 4 tệp WAV mẫu chưa kiểm, vẫn là tuyên bố của tác giả **(chưa xác minh)**. Ảnh người dùng gửi là infographic của repo (ghi `v0.1.0`), nội dung trùng `docs/images/benchmark-4k.png` mà README nhúng.
 
+**Đọc lại 25/12/2026** (chỉ đọc mã, chưa build lại, chưa chạy): 59 commit mới, từ 0.1.2 lên 0.2.8. Theo tiêu đề commit, bản mới thêm backend Candle (backend `auto` ưu tiên Candle), model GGUF Q8 và `nano`, gộp batch trên GPU, điều khiển cảm xúc (ghi là thử nghiệm) và `--speed`; cây nay có 220 tệp. Kiểm lại các rủi ro đã ghi:
+
+- **Vẫn còn:** server trả `Access-Control-Allow-Origin: *`; API key là tuỳ chọn; gói ONNX Runtime tải về không kiểm checksum; tệp model đã có trên đĩa chỉ được tính SHA-256 để ghi manifest, không đối chiếu; `HF_TOKEN` được gửi kèm khi tải từ `HF_ENDPOINT` do người dùng đặt; không thấy cổng đồng ý hay watermark khi clone giọng.
+- **Đã đổi:** model tiền xử lý (HTDemucs) nay được đối chiếu SHA-256 với `onnx-manifest.json` trước khi nạp.
+- **Cần để ý với Docker:** ảnh chạy `--host 0.0.0.0`, `docker-compose.yml` mở cổng 8080 trên mọi giao diện mạng và `VIENEU_API_KEY` mặc định rỗng. Đặt khoá, hoặc đổi thành `127.0.0.1:8080:8080`, trước khi chạy.
+
+Số đo và kết quả test trong mục này thuộc bản 0.1.2. Nguồn lần đọc lại: [crates/vieneu-tts/src/engine.rs](https://github.com/vuisme/VieNeu-TTS-Rust/blob/ce1050160097a3ce7b9dddb4010910bd7901f3fb/crates/vieneu-tts/src/engine.rs) · [crates/vieneu-cli/src/server.rs](https://github.com/vuisme/VieNeu-TTS-Rust/blob/ce1050160097a3ce7b9dddb4010910bd7901f3fb/crates/vieneu-cli/src/server.rs) · [Dockerfile](https://github.com/vuisme/VieNeu-TTS-Rust/blob/ce1050160097a3ce7b9dddb4010910bd7901f3fb/Dockerfile) · [docker-compose.yml](https://github.com/vuisme/VieNeu-TTS-Rust/blob/ce1050160097a3ce7b9dddb4010910bd7901f3fb/docker-compose.yml).
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Repo / URL | https://github.com/vuisme/VieNeu-TTS-Rust |
 | Mô tả 1 dòng | Workspace Rust gồm thư viện `vieneu-tts`, CLI `vieneu` và server HTTP `vieneu serve` chạy đồ thị ONNX của VieNeu-TTS v3 Turbo (48 kHz, 25 giọng dựng sẵn, clone giọng zero-shot) trên ONNX Runtime CPU hoặc CUDA; tự tải model từ HuggingFace, không cần Python |
 | Loại | speech / TTS runtime (thư viện + CLI + HTTP API) |
 | License | Apache-2.0 cho mã (`LICENSE` đủ văn bản, không có `NOTICE`; ba `Cargo.toml` không khai trường `license`). Model tải lúc chạy theo thẻ HuggingFace: `pnnbao-ump/VieNeu-TTS-v3-Turbo` Apache-2.0, `OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX` Apache-2.0, `blaze-voice-ai/vienue-v3-turbo-enhanced` Apache-2.0 nhưng `gated: auto` (phải bấm chấp nhận và dùng token). ONNX Runtime và FFmpeg là thành phần ngoài, theo license riêng |
-| Phiên bản đã đọc | `617999fdecdeca3f331b3c804c74e8a6ba2a7558`; tag `v0.1.0` (`001da1d`), `v0.1.1` (`de4f187`), `v0.1.2` (`f5bd7c5`). Model ghim trong mã: base `61b85e3d937fbbacb387714180e8182823512523` (23/9/2026, HEAD của repo HF là `b5daee7` ngày 5/12/2026), enhanced `bb7d6f8e33b464bda42330b57673d82d31d23ede`, codec `ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae` |
+| Phiên bản đã đọc | `ce1050160097a3ce7b9dddb4010910bd7901f3fb` (25/12/2026, Cargo `0.2.8`). Lần đầu đọc, build và đo ở `617999fdecdeca3f331b3c804c74e8a6ba2a7558` (19/12/2026, Cargo `0.1.2`); model ghim trong mã ghi ở lần đó chưa đọc lại |
 | Kiểm chứng | 2026-12-19; checks-run (CPU, 4 vCPU, không GPU): `cargo build --release` (1 phút 57 giây, 1 cảnh báo), `cargo test --workspace` (14 test qua, 0,19 giây), `vieneu info/speak/stream`, so với Python `vieneu 3.8.3` trên cùng máy. Đọc mã 2026-12-18: README, LICENSE, 4 `Cargo.toml`, `ci.yml`, `release.yml`, `.gitignore`, `crates/vieneu-cli/src/main.rs` và `server.rs` (phần phân tích tham số, middleware, route, tải tệp lên, FFmpeg, test), `crates/vieneu-tts/src/engine.rs` (trình tải, hằng revision, luồng clone giọng, test), `ort_runtime.rs`, `demucs.rs`, `lib.rs`, đầu `crates/sea-g2p/src/lib.rs`; đếm trường trong `assets/voices_v3_turbo.json`. Chưa đọc hết vòng suy luận trong `engine.rs` (5.809 dòng) và crate `sea-g2p`. Chưa xem kết quả chạy CI. Chưa chạy: GPU/CUDA, bản enhanced (gated), clone giọng, `serve`, FFmpeg |
-| ★ (ngày) | 30★, 19 fork, 0 issue mở (2026-12-18, GitHub search API). Không có topic |
+| ★ (ngày) | 200★ (GitHub search API, 25/12/2026); ngày 18/12 là 30★, 19 fork |
 | Tác giả | Tài khoản `vuisme`, commit ký tên `RustLogin`. Không phải tác giả VieNeu-TTS (`pnnbao97`); đây là bản chuyển độc lập dùng model và bộ chuẩn hoá văn bản của thượng nguồn |
 
 **Cấu trúc thật (đối chiếu với README)**

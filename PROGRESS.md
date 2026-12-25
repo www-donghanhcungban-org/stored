@@ -16,6 +16,7 @@
 
 ## Quyết định
 
+- 2026-12-25 Chủ dự án: gửi link repo đã có hồ sơ thì tự đọc lại và cập nhật, không hỏi.
 - 2026-12-18 Kho áp dụng `adoption/`: chấm 1-10 từ dữ liệu catalog (khả năng áp dụng 0-3, bằng chứng 0-4, quyền tái dùng 0-2, không cờ rủi ro 0-1; trần archive 5, không quyền 7), chỉ giữ từ 6 điểm (1.039/2.807 hồ sơ) — lý do: lần đầu giữ 65% là quá rộng; chỉ đọc tài liệu cho 0 điểm bằng chứng để ưu tiên mục đã đọc mã. Điểm là chỉ số ưu tiên, không phải phán quyết chất lượng.
 - 2026-12-18 Thư viện Python `stored_kb` (`src/`, `pyproject.toml`, không phụ thuộc ngoài) đóng gói dữ liệu `adoption.json` và `exemplars.json` trong `src/stored_kb/data/`; `CONTRIBUTING.md` ghi ngoại lệ cho thư viện của chính kho — lý do: người dùng muốn kho thành thư viện agent gọi được.
 - 2026-12-18 Thêm kiểm adoption/exemplars/thư viện vào `lint.yml` và `xt.yaml` (chỉ thêm, không nới cổng).

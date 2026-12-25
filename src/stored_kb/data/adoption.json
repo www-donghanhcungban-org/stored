@@ -8,8 +8,8 @@
     "score_distribution": {
       "9": 219,
       "8": 196,
-      "7": 148,
-      "6": 494,
+      "7": 147,
+      "6": 495,
       "5": 799,
       "4": 552,
       "3": 229,
@@ -13543,34 +13543,6 @@
       "summary": "Bộ công cụ PyTorch cho ASR, TTS, nhận dạng người nói, tách nguồn, với hơn 200 recipe huấn luyện dạng cặp `train.py` và `hparams/*.yaml`."
     },
     {
-      "id": "vieneu-tts-rust",
-      "name": "VieNeu-TTS-Rust",
-      "repo": "vuisme/VieNeu-TTS-Rust",
-      "url": null,
-      "group": "models-data",
-      "category": "speech",
-      "use_for": "giọng nói, ASR/TTS",
-      "score": 7,
-      "breakdown": {
-        "applicability": 2,
-        "evidence": 4,
-        "rights": 1,
-        "risk": 0
-      },
-      "flags": [
-        "có điểm ghi (chưa xác minh)",
-        "có phần mang license riêng"
-      ],
-      "caps": [],
-      "license": "Apache-2.0 (mã; model tải từ HuggingFace theo license riêng, bản enhanced là repo gated)",
-      "verification_level": "checks-run",
-      "verified_ref": "617999fdecdeca3f331b3c804c74e8a6ba2a7558",
-      "last_verified_at": "2026-12-19",
-      "profile": "18-vietnam-community/README.md#ch-vieneu-tts-rust",
-      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/18-vietnam-community/README.md#ch-vieneu-tts-rust",
-      "summary": "Bản chuyển độc lập VieNeu-TTS v3 Turbo sang Rust: thư viện `vieneu-tts`, CLI `vieneu`, server HTTP kiểu OpenAI (`/v1/audio/speech`, clone giọng), tự…"
-    },
-    {
       "id": "oca-dms",
       "name": "OCA dms (Odoo 19)",
       "repo": "OCA/dms",
@@ -23350,6 +23322,33 @@
       "profile": "14-voice-multimodal/README.md#ch-nasa8x-voice-studio",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/14-voice-multimodal/README.md#ch-nasa8x-voice-studio",
       "summary": "Xưởng giọng nói desktop (Tauri v2 + React) + engine FastAPI: TTS dài, nhân bản/thiết kế giọng, lồng tiếng SRT, M4B, chép lời;"
+    },
+    {
+      "id": "vieneu-tts-rust",
+      "name": "VieNeu-TTS-Rust",
+      "repo": "vuisme/VieNeu-TTS-Rust",
+      "url": null,
+      "group": "models-data",
+      "category": "speech",
+      "use_for": "giọng nói, ASR/TTS",
+      "score": 6,
+      "breakdown": {
+        "applicability": 2,
+        "evidence": 3,
+        "rights": 1,
+        "risk": 0
+      },
+      "flags": [
+        "có phần mang license riêng"
+      ],
+      "caps": [],
+      "license": "Apache-2.0 (mã; model tải từ HuggingFace theo license riêng, bản enhanced là repo gated)",
+      "verification_level": "code-read",
+      "verified_ref": "ce1050160097a3ce7b9dddb4010910bd7901f3fb",
+      "last_verified_at": "2026-12-25",
+      "profile": "18-vietnam-community/README.md#ch-vieneu-tts-rust",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/18-vietnam-community/README.md#ch-vieneu-tts-rust",
+      "summary": "Bản chuyển VieNeu-TTS v3 Turbo sang Rust (thư viện, CLI, server kiểu OpenAI), bản 0.2.8 có backend Candle và ONNX."
     },
     {
       "id": "bytebase",

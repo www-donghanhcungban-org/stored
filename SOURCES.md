@@ -2478,3 +2478,7 @@ Cách làm: `git ls-remote` địa chỉ cũ, tìm cùng tên hoặc cùng chủ
 ## Cập nhật 2026-12-25 (Fragma UI)
 
 - Đọc lại [minh-kendo25/Fragma-UI](https://github.com/minh-kendo25/Fragma-UI) tại `ba1083c52a672e2a2a921634879c43458fcb7bbb`.
+
+## Cập nhật 2026-12-25 (VieNeu-TTS-Rust)
+
+- Đọc lại [vuisme/VieNeu-TTS-Rust](https://github.com/vuisme/VieNeu-TTS-Rust) tại `ce1050160097a3ce7b9dddb4010910bd7901f3fb`.

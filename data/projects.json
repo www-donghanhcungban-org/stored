@@ -63737,16 +63737,16 @@
       "repo": "vuisme/VieNeu-TTS-Rust",
       "category": "speech",
       "license": "Apache-2.0 (mã; model tải từ HuggingFace theo license riêng, bản enhanced là repo gated)",
-      "stars": 197,
+      "stars": 200,
       "open_source": true,
-      "notes": "Bản chuyển độc lập VieNeu-TTS v3 Turbo sang Rust: thư viện `vieneu-tts`, CLI `vieneu`, server HTTP kiểu OpenAI (`/v1/audio/speech`, clone giọng), tự tải model từ HuggingFace theo revision SHA ghim trong mã; suy luận chạy trong ONNX Runtime nạp động (CPU/CUDA), crate `ort` ghim bản 2.0.0-rc.15; mp3/m4a/opus cần FFmpeg ngoài. Mặc định nghe 127.0.0.1:8080, API key tùy chọn, CORS `*`, không có cổng đồng ý hay watermark khi clone giọng. Trình tải ghi SHA-256 vào manifest nhưng không đối chiếu; gói ONNX Runtime không kiểm checksum; HF_TOKEN gửi tới mọi HF_ENDPOINT. Model tách nhạc nền (HTDemucs, AudioSet) không nằm trong danh sách tải nên bước này bị bỏ qua sau cài đặt chuẩn (suy từ mã). 14 test, CI 4 hệ điều hành không chạy suy luận. README và ảnh ghi 14 Bắc, 9 Nam; JSON giọng có 15 Bắc, 8 Nam, 2 Trung. Số đo 154 ms, 2,43 giây, nhanh 3,9× là tuyên bố của tác giả trên RTX 3060, repo không có script đo; phần GPU chưa kiểm (chưa xác minh); README tự ghi batch GPU của PyTorch nhanh hơn (0,53 so với 1,40 giây). Tự đo 19/12/2026 trên CPU 4 vCPU với cùng model: không tái hiện được lợi thế 2,15× của bản Rust so với Python vieneu 3.8.3 ONNX (âm thanh đầu 463-611 ms so với 471-667 ms, RTF streaming 0,8-1,0 cả hai); khác biệt ổn định là nạp model nhanh hơn 10-20%, RAM đỉnh 1,38 GB so với 1,67 GB, binary 11,3 MB + ORT 28 MB so với venv 770 MB. vieneu download lỗi khi proxy chặn TLS (rustls không đọc SSL_CERT_FILE); vieneu info xác nhận thiếu model tách nhạc nền; pip vieneu 3.8.3 gãy với tokenizers 1.0.0. Repo tạo 18/12/2026, 8 commit, một tác giả, tag v0.1.0 đến v0.1.2. ★ 18/12/2026: 30, 19 fork (GitHub search API); mục 18 §5f. checks-run (CPU): cargo build --release, cargo test (14 qua), vieneu info/speak/stream; đọc README, LICENSE, Cargo.toml, ci.yml, release.yml, main.rs, server.rs, phần tải model và clone giọng của engine.rs, ort_runtime.rs, demucs.rs; chưa chạy GPU, serve, clone giọng, bản enhanced. Kiểm 2026-12-19; commit 617999fdecdeca3f331b3c804c74e8a6ba2a7558.",
+      "notes": "Bản chuyển VieNeu-TTS v3 Turbo sang Rust (thư viện, CLI, server kiểu OpenAI), bản 0.2.8 có backend Candle và ONNX. Apache-2.0 (mã); model theo license riêng. Rủi ro: CORS *, API key tuỳ chọn, Docker mở 0.0.0.0, ONNX Runtime không kiểm checksum, không watermark khi clone giọng. ★ 25/12/2026: 200. Đã build và đo ở bản 0.1.2 (19/12/2026), bản mới chỉ đọc mã; mục 18 §5f. commit ce1050160097a3ce7b9dddb4010910bd7901f3fb.",
       "section": "18",
       "id": "vieneu-tts-rust",
       "profile_path": "18-vietnam-community/README.md",
       "profile_anchor": "18-vietnam-community/README.md#ch-vieneu-tts-rust",
-      "last_verified_at": "2026-12-19",
-      "verified_ref": "617999fdecdeca3f331b3c804c74e8a6ba2a7558",
-      "verification_level": "checks-run",
+      "last_verified_at": "2026-12-25",
+      "verified_ref": "ce1050160097a3ce7b9dddb4010910bd7901f3fb",
+      "verification_level": "code-read",
       "sources": [
         "https://github.com/vuisme/VieNeu-TTS-Rust/blob/617999fdecdeca3f331b3c804c74e8a6ba2a7558/README.md",
         "https://github.com/vuisme/VieNeu-TTS-Rust/blob/617999fdecdeca3f331b3c804c74e8a6ba2a7558/LICENSE",
@@ -63762,7 +63762,11 @@
         "https://github.com/vuisme/VieNeu-TTS-Rust/blob/617999fdecdeca3f331b3c804c74e8a6ba2a7558/.github/workflows/release.yml",
         "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
         "https://huggingface.co/blaze-voice-ai/vienue-v3-turbo-enhanced",
-        "https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX"
+        "https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX",
+        "https://github.com/vuisme/VieNeu-TTS-Rust/blob/ce1050160097a3ce7b9dddb4010910bd7901f3fb/crates/vieneu-tts/src/engine.rs",
+        "https://github.com/vuisme/VieNeu-TTS-Rust/blob/ce1050160097a3ce7b9dddb4010910bd7901f3fb/crates/vieneu-cli/src/server.rs",
+        "https://github.com/vuisme/VieNeu-TTS-Rust/blob/ce1050160097a3ce7b9dddb4010910bd7901f3fb/Dockerfile",
+        "https://github.com/vuisme/VieNeu-TTS-Rust/blob/ce1050160097a3ce7b9dddb4010910bd7901f3fb/docker-compose.yml"
       ]
     },
     {
