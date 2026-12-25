@@ -2423,3 +2423,7 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 ## Bổ sung 2026-12-25 (nanolize)
 
 - [NVlabs/nanolize](https://github.com/NVlabs/nanolize) tại `6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d`.
+
+## Cập nhật 2026-12-25 (nasa8x/voice-studio)
+
+- Đọc lại [nasa8x/voice-studio](https://github.com/nasa8x/voice-studio) tại `ef2d04e5565d4da974dc16c7ef97f623aec2739a`.

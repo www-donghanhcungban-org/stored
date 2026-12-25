@@ -23345,8 +23345,8 @@
       "caps": [],
       "license": "Apache-2.0 (mã; trọng số mô hình theo giấy phép riêng)",
       "verification_level": "code-read",
-      "verified_ref": "cf44ae02702021203dad138d390934871c1ddcbb",
-      "last_verified_at": "2026-12-21",
+      "verified_ref": "ef2d04e5565d4da974dc16c7ef97f623aec2739a",
+      "last_verified_at": "2026-12-25",
       "profile": "14-voice-multimodal/README.md#ch-nasa8x-voice-studio",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/14-voice-multimodal/README.md#ch-nasa8x-voice-studio",
       "summary": "Xưởng giọng nói desktop (Tauri v2 + React) + engine FastAPI: TTS dài, nhân bản/thiết kế giọng, lồng tiếng SRT, M4B, chép lời;"
