@@ -14,6 +14,7 @@
 | [shap](../../07-eval-observability/README.md#chuyen-shap) | `shap/shap` | MIT License | 25.949 | đọc tài liệu 2026-11-18 | 07 | Thư viện giải thích đầu ra của mô hình học máy bằng giá trị Shapley (SHAP), kèm nhiều biểu đồ trực quan hoá. |
 | [DeepEval](../../07-eval-observability/README.md#ch-deepeval) | `confident-ai/deepeval` | Apache-2.0 | 20.473 | đọc tài liệu 2026-11-23 | 07 | . |
 | [Ragas](../../07-eval-observability/README.md#ch-ragas) | `vibrantlabsai/ragas` | Apache-2.0 | 16.685 | đọc tài liệu 2026-11-23 | 07 | ; |
+| [Ragas (số liệu RAG tách retrieval và answer)](../../07-eval-observability/README.md#nt-ragas-rag-metrics) | `explodinggradients/ragas` | Apache-2.0 | 16.685 | đọc mã 2026-11-23 | 07 | Bộ metric chấm ứng dụng RAG/LLM, tách rõ phía truy xuất (context precision, context recall) và phía trả lời (faithfulness, answer relevancy). |
 | [lm-evaluation-harness](../../07-eval-observability/README.md#ch-lm-evaluation-harness) | `EleutherAI/lm-evaluation-harness` | MIT | 14.747 | đọc tài liệu 2026-11-23 | 07 | Backend HF Open LLM Leaderboard; |
 | [OpenPipe ART](../../07-eval-observability/README.md#ch-openpipe-art) | `OpenPipe/ART` | Apache-2.0 | 10.977 | đọc tài liệu 2026-11-23 | 07 | RL (GRPO) huấn luyện agent; |
 | [FailproofAI](../../07-eval-observability/README.md#ch-failproofai) | `FailproofAI/failproofai` | MIT + Commons Clause (không phải OSI) | 10.569 | đọc tài liệu 2026-11-23 | 07 | Hook 12 harness (Claude Code, Codex, Copilot CLI, OpenClaw…), 40 policy chặn tool call + trace phiên; |
@@ -34,7 +35,6 @@
 | [UTMOSv2](../../14-voice-multimodal/README.md#ch-utmosv2) | `sarulab-speech/UTMOSv2` | MIT | 385 | đọc tài liệu 2026-11-23 | 14 | Dự đoán MOS độ tự nhiên giọng tổng hợp; |
 | [UltraEval-Audio](../../14-voice-multimodal/README.md#ch-ultraeval-audio) | `OpenBMB/UltraEval-Audio` | Apache-2.0 | 335 | đọc tài liệu 2026-11-23 | 14 | Khung eval audio foundation model: 34 benchmark, 10 ngôn ngữ, hiểu + sinh giọng, lệnh tái lập kết quả (ACL 2026 demo); |
 | [EVA (ServiceNow)](../../14-voice-multimodal/README.md#ch-eva-servicenow) | `ServiceNow/eva` | MIT | 253 | đọc tài liệu 2026-11-23 | 14 | Eval voice agent nhiều lượt bot-to-bot: EVA-A (đúng việc) + EVA-X (trải nghiệm); |
-| [Ragas (số liệu RAG tách retrieval và answer)](../../07-eval-observability/README.md#nt-ragas-rag-metrics) | `explodinggradients/ragas` | Apache-2.0 | — | đọc mã 2026-11-23 | 07 | Bộ metric chấm ứng dụng RAG/LLM, tách rõ phía truy xuất (context precision, context recall) và phía trả lời (faithfulness, answer relevancy). |
 
 ## Tracing & observability LLM (`tracing`, 14)
 
@@ -43,6 +43,7 @@
 | [Langfuse](../../07-eval-observability/README.md#ch-langfuse) | `langfuse/langfuse` | MIT (Expat) cho phần lõi; thư mục ee/ và các đường dẫn ee kh | 39.037 | đọc tài liệu 2026-11-23 | 07 | . |
 | [MLflow](../../07-eval-observability/README.md#ch-mlflow) | `mlflow/mlflow` | Apache-2.0 | 30.081 | đọc tài liệu 2026-11-23 | 07 | Linux Foundation; |
 | [Opik](../../07-eval-observability/README.md#ch-opik) | `comet-ml/opik` | Apache-2.0 | 23.717 | đọc tài liệu 2026-11-23 | 07 | Trace + LLM-judge; |
+| [ccusage](../../07-eval-observability/README.md#n2-ccusage) | `ccusage/ccusage` | MIT | 20.041 | đọc mã 2026-11-23 | 07 | CLI đọc log cục bộ của hơn 20 coding agent (Claude Code, Codex, OpenCode, Amp, Gemini CLI, Copilot CLI...) và lập báo cáo token và chi phí theo ngày, tuần, tháng, phiên,… |
 | [Arize Phoenix](../../07-eval-observability/README.md#ch-arize-phoenix) | `Arize-ai/phoenix` | Elastic-2.0 (ELv2) | 12.802 | đọc tài liệu 2026-11-23 | 07 | source-available. |
 | [OpenLLMetry](../../07-eval-observability/README.md#ch-openllmetry) | `traceloop/openllmetry` | Apache-2.0 | 7.597 | đọc tài liệu 2026-11-23 | 07 | Instrument GenAI chuẩn OTel; |
 | [Coze Loop](../../07-eval-observability/README.md#ch-coze-loop) | `coze-dev/coze-loop` | Apache-2.0 | 5.831 | đọc tài liệu 2026-11-23 | 07 | Bản mở Coze Loop (ByteDance): playground prompt, bộ eval, trace; |
@@ -53,7 +54,6 @@
 | [OpenInference](../../07-eval-observability/README.md#ch-openinference) | `Arize-ai/openinference` | Apache-2.0 | 1.380 | đọc mã 2026-11-23 | 07 | Đặc tả + instrument (~38 gói Python) cho Phoenix; |
 | [Overmind](../../07-eval-observability/README.md#ch-overmind) | `overmind-core/overmind` | AGPL-3.0 (platform) / MIT (SDK, thư mục overmind/) | 827 | đọc tài liệu 2026-11-23 | 07 | Trace → dataset → eval → fine-tune LoRA (Modal); |
 | [OpenTelemetry GenAI Semantic Conventions](../../07-eval-observability/README.md#ch-opentelemetry-genai-semantic-conventions) | `open-telemetry/semantic-conventions-genai` | Apache-2.0 | 631 | đọc tài liệu 2026-11-23 | 07 | Chuẩn gen_ai.\* đã tách khỏi open-telemetry/semantic-conventions; |
-| [ccusage](../../07-eval-observability/README.md#n2-ccusage) | `ryoppippi/ccusage` | MIT | — | đọc mã 2026-11-23 | 07 | CLI đọc log cục bộ của hơn 20 coding agent (Claude Code, Codex, OpenCode, Amp, Gemini CLI, Copilot CLI...) và lập báo cáo token và chi phí theo ngày, tuần, tháng, phiên,… |
 
 ## Benchmark (`benchmark`, 20)
 
@@ -101,4 +101,4 @@
 | [VictoriaMetrics](../../33-reliability-observability-operations/README.md#chuyen-victoriametrics) | `VictoriaMetrics/VictoriaMetrics` | Apache-2.0 | 18.420 | đọc tài liệu 2026-11-18 | 33 | Cơ sở dữ liệu chuỗi thời gian và giải pháp giám sát nhanh, tiết kiệm, mở rộng được; |
 | [zipkin](../../33-reliability-observability-operations/README.md#chuyen-zipkin) | `openzipkin/zipkin` | Apache-2.0 | 17.478 | đọc tài liệu 2026-11-18 | 33 | Hệ thống truy vết phân tán, thu thập và tra cứu dữ liệu thời gian để gỡ lỗi độ trễ trong kiến trúc dịch vụ, kèm giao diện web và sơ đồ phụ thuộc. |
 | [OpenTelemetry Collector Contrib](../../33-reliability-observability-operations/README.md#otel-collector-egress) | `open-telemetry/opentelemetry-collector-contrib` | Apache-2.0 | 5.120 | đọc mã 2026-11-04 | 33 | Scoped redaction processor: allowlist, ignored keys bypass, allowed values precedence; |
-| [Pyrra](../../33-reliability-observability-operations/README.md#pyrra-slo-operations) | `pyrra-dev/pyrra` | Apache-2.0 | — | đọc mã 2026-11-04 | 33 | SLO UI/operator+filesystem modes; |
+| [Pyrra](../../33-reliability-observability-operations/README.md#pyrra-slo-operations) | `prometheus-community/pyrra` | Apache-2.0 | 1.585 | đọc mã 2026-11-04 | 33 | SLO UI/operator+filesystem modes; |

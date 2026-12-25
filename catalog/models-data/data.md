@@ -88,9 +88,9 @@
 | [Debezium](../../15-ai-for-data/README.md#5-data-ingestion-and-asset-orchestration) | `debezium/debezium` | Apache-2.0 | 13.453 | đọc mã 2026-11-02 | 15 | CDC theo log; |
 | [RisingWave](../../15-ai-for-data/README.md#n2-risingwave) | `risingwavelabs/risingwave` | Apache-2.0 (một số tính năng khoá theo license key thương mại) | 9.479 | đọc mã 2026-11-23 | 15 | Streaming database tương thích Postgres viết bằng Rust, nhận CDC trực tiếp từ Postgres/MySQL (không qua Debezium+Kafka) và duy trì materialized view tăng dần, ghi ra Ice… |
 | [dlt (data load tool)](../../15-ai-for-data/README.md#5-data-ingestion-and-asset-orchestration) | `dlt-hub/dlt` | Apache-2.0 | 6.247 | đọc mã 2026-11-02 | 15 | Ingestion có cursor/state; |
+| [SQLMesh](../../15-ai-for-data/README.md#factory-2026-11-04-sqlmesh) | `SQLMesh/sqlmesh` | Apache-2.0 | 3.398 | đọc mã 2026-11-04 | 15 | Plan/version/test/audit cho mô hình SQL; |
 | [Meltano](../../24-ai-data-engineering/README.md#n2-meltano) | `meltano/meltano` | MIT | 2.706 | đọc mã 2026-11-23 | 24 | ELT khai báo theo Singer trong `meltano.yml`, có lệnh test cho extractor/loader và state backend có khóa; |
 | [Sling CLI](../../15-ai-for-data/README.md#n2-sling-cli) | `slingdata-io/sling-cli` | GPL-3.0 | 937 | đọc mã 2026-11-23 | 15 | CLI Go một file nhị phân chuyển dữ liệu DB, file, API ở dạng Extract-Load, cấu hình bằng YAML/JSON (replication nhiều bảng bằng wildcard) với các chế độ full-refresh, in… |
-| [SQLMesh](../../15-ai-for-data/README.md#factory-2026-11-04-sqlmesh) | `TobikoData/sqlmesh` | Apache-2.0 | — | đọc mã 2026-11-04 | 15 | Plan/version/test/audit cho mô hình SQL; |
 
 ## Lineage, metric & ontology (`semantic-lineage`, 16)
 
@@ -117,7 +117,9 @@
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
+| [Open Interpreter](../../15-ai-for-data/README.md#ch-open-interpreter) | `openinterpreter/open-interpreter` | Apache-2.0 | 69.121 | đọc tài liệu 2026-11-23 | 15 | . |
 | [Scientific Agent Skills](../../15-ai-for-data/README.md#7-đọc-lại-k-dense-aiscientific-agent-skills-cho-phân-tích-dữ-liệu-177-skill-574k-v2720-bài-đăng-người-dùng-gửi-đọc-mã-16112026) | `K-Dense-AI/scientific-agent-skills` | MIT | 61.682 | đọc mã 2026-11-16 | 15 | 177 skill Agent Skills cho khoa học và phân tích dữ liệu (polars, statsmodels, EDA, 100+ CSDL khoa học); |
+| [MindsDB](../../15-ai-for-data/README.md#ch-mindsdb) | `mindsdb/minds` | MIT | 39.921 | đọc tài liệu 2026-11-23 | 15 | ; |
 | [Chat2DB](../../15-ai-for-data/README.md#ch-chat2db) | `OtterMind/Chat2DB` | Apache-2.0 sửa đổi (LicenseRef-Chat2DB) từ v5.3.0; trước đó | 28.398 | đọc tài liệu 2026-11-23 | 15 | Chuyển từ chat2db/Chat2DB; |
 | [PandasAI](../../15-ai-for-data/README.md#ch-pandasai) | `sinaptik-ai/pandas-ai` | MIT (trừ pandasai/ee/ theo license riêng) | 24.004 | đọc tài liệu 2026-11-23 | 15 | ; |
 | [Vanna](../../15-ai-for-data/README.md#ch-vanna) | `vanna-ai/vanna` | MIT | 23.767 | đọc tài liệu 2026-11-23 | 15 | text-to-SQL; |
@@ -129,8 +131,6 @@
 | [DBHub](../../15-ai-for-data/README.md#ch-dbhub) | `bytebase/dbhub` | MIT | 4.191 | đọc tài liệu 2026-11-23 | 15 | MCP CSDL gọn (2 tool) với bộ phân loại SQL read/dml/ddl/admin + giao dịch READ ONLY làm lớp chặn; |
 | [Spider 2.0](../../15-ai-for-data/README.md#ch-spider-2-0) | `xlang-ai/Spider2` | MIT | 901 | đọc tài liệu 2026-11-23 | 15 | Benchmark text-to-SQL doanh nghiệp: Snow 547, Lite 547 (BigQuery 214/Snowflake 198/SQLite 135), DBT 68 task, baseline Spider-Agent; |
 | [BIRD Mini-Dev](../../15-ai-for-data/README.md#ch-bird-mini-dev) | `bird-bench/mini_dev` | — | 199 | đọc tài liệu 2026-11-23 | 15 | 500 câu SELECT trên SQLite/MySQL/PostgreSQL, metric EX + R-VES + Soft F1; |
-| [MindsDB](../../15-ai-for-data/README.md#ch-mindsdb) | `mindsdb/minds` | MIT | — | đọc tài liệu 2026-11-23 | 15 | ; |
-| [Open Interpreter](../../15-ai-for-data/README.md#ch-open-interpreter) | `openinterpreter/open-interpreter` | Apache-2.0 | — | đọc tài liệu 2026-11-23 | 15 | . |
 
 ## Thu thập dữ liệu web (`scraping`, 6)
 

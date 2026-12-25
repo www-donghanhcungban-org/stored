@@ -2434,3 +2434,43 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 - Không tra được, giữ số cũ (44 repo; có thể đã đổi tên, xoá, chuyển riêng tư hoặc không được lập chỉ mục tìm kiếm, chưa kiểm từng repo): `ace-step/ACE-Step-1.5`, `babysor/MockingBird`, `blinko-space/blinko`, `Bodila51/opus-sound-layer`, `bomx/super-video-maker-skill`, `buildingSMART/IFC4.3.x-development`, `chonkie-inc/chonkie`, `dagu-org/dagu`, `Dakkshin/after-effects-mcp`, `DAMO-NLP-SG/SeaLLMs`, `donghanhcungban/hermes-agents`, `donghanhcungban/qlkh`, `Egonex-AI/Understand-Anything`, `elliottwaves-20/agent-guard`, `explodinggradients/ragas`, `Freedombuiders/AIOS-Lite`, `gensecaihq/Shai-Hulud-2.0-Detector`, `HKUDS/OpenOPC`, `huggingface/safetensors`, `JimLiu/open-artifact`, `KyleSau/reviewbench`, `liberusoftware/project-maintenance-laravel-filament`, `mindsdb/minds`, `necolas/react-native-web`, `obielin/skillshield`, `openinterpreter/open-interpreter`, `pyrra-dev/pyrra`, `pytorch/torchtune`, `rednote-hilab/dots.ocr`, `redotvideo/revideo`, `ryoppippi/ccusage`, `Ryze-AI-Adgent/open-seo-mcp-skills`, `seeker19110/Plugin-4-Hermes`, `seeker19110/projects-template`, `seeker19110/x-shop`, `seeker19110/xboss-manager`, `tester-army/e2e`, `TobikoData/sqlmesh`, `vectorize-io/hindsight`, `VoltAgent/awesome-agent-skills`, `www-donghanhcungban-org/case-study-ft41`, `www-donghanhcungban-org/reveser`, `zapier/zapier-mcp`, `ZSeven-W/openpencil`.
 - `RVC-Boss/GPT-SoVITS` trả 332★ (trước 64.420★) và ngày tạo 23/11/2026, sau cả lần đẩy mã cuối (11/11/2026): repo tại địa chỉ này có vẻ đã được tạo lại, cần xác minh trước khi dùng.
 - API báo đã lưu trữ (archived): `anthropics/courses`, `binhvq/news-corpus`, `browserbase/mcp-server-browserbase`, `bytedance/ui-tars-desktop`, `ciur/papermerge`, `datafold/data-diff`, `daytonaio/daytona`, `docker/mcp-gateway`, `flowiseai/flowise`, `google-research/deduplicate-text-datasets`, `google/zx`, `langchain-ai/social-media-agent`, `microsoft/autogen`, `microsoft/table-transformer`, `openkm/document-management-system`, `pocketbase/pocketbase`, `protectai/llm-guard`, `reworkd/agentgpt`, `roocodeinc/roo-code`, `ruinosus/dress-rehearsal`, `shopify/polaris-react-archive`, `slsa-framework/slsa-verifier`, `tabbyml/tabby`, `tambo-ai/tambo`, `vanna-ai/vanna`.
+
+## Xác minh repo không tra được số sao (25/12/2026)
+
+Cách làm: `git ls-remote` địa chỉ cũ, tìm cùng tên hoặc cùng chủ qua GitHub search API, nhận là địa chỉ mới khi HEAD trùng. Đây là suy luận từ HEAD, chưa đọc lại mã.
+
+| Địa chỉ cũ | Địa chỉ mới | ★ |
+|---|---|---|
+| `VoltAgent/awesome-agent-skills` | `VoltAgent/claude-code-skills` | 38554 |
+| `Egonex-AI/Understand-Anything` | `KnowifyLab/Understand-Anything` | 97597 |
+| `redotvideo/revideo` | `midrender/revideo` | 4314 |
+| `Dakkshin/after-effects-mcp` | `DaxPerera/after-effects-mcp` | 1084 |
+| `tester-army/e2e` | `e2e-inc/e2e` | 15379 |
+| `vectorize-io/hindsight` | `hindsightai/hindsight` | 76327 |
+| `ace-step/ACE-Step-1.5` | `ACE-Music/ACE-Step-1.5` | 16606 |
+| `ZSeven-W/openpencil` | `ZSeven-W/op-studio` | 8030 |
+| `necolas/react-native-web` | `react/react-native-web` | 22199 |
+| `chonkie-inc/chonkie` | `feyninc/chonkie` | 4874 |
+| `Freedombuiders/AIOS-Lite` | `Freedombuiders/Agentic-OS` | 2 |
+| `TobikoData/sqlmesh` | `SQLMesh/sqlmesh` | 3398 |
+| `pyrra-dev/pyrra` | `prometheus-community/pyrra` | 1585 |
+| `pytorch/torchtune` | `meta-pytorch/torchtune` | 5841 |
+| `zapier/zapier-mcp` | `zapier/mcp` | 477 |
+| `babysor/MockingBird` | `babysor/UniversalThroat` | 36837 |
+| `bomx/super-video-maker-skill` | `Bomx/OpenVideo` | 382 |
+| `obielin/skillshield` | `skillshield-hq/skillshield` | 499 |
+| `rednote-hilab/dots.ocr` | `studio-dots-ai/dots.ocr` | 9285 |
+| `huggingface/safetensors` | `safetensors/safetensors` | 4097 |
+| `buildingSMART/IFC4.3.x-development` | `buildingSMART/IFC4.x-development` | 249 |
+| `blinko-space/blinko` | `blinkospace/blinko` | 11322 |
+| `gensecaihq/Shai-Hulud-2.0-Detector` | `alokemajumder/Shai-Hulud-2.0-Detector` | 153 |
+| `ryoppippi/ccusage` | `ccusage/ccusage` | 20041 |
+| `dagu-org/dagu` | `dagucloud/dagu` | 4921 |
+| `Ryze-AI-Adgent/open-seo-mcp-skills` | `Ryze-AI-Adgent/open-seo-mcp-claude-skills` | 13154 |
+| `mindsdb/minds` | `mindsdb/mindshub` (đã có hồ sơ riêng, giữ địa chỉ cũ) | 39921 |
+| `openinterpreter/open-interpreter` | `openinterpreter/openinterpreter` (đã có hồ sơ riêng, giữ địa chỉ cũ) | 69121 |
+| `explodinggradients/ragas` | `vibrantlabsai/ragas` (đã có hồ sơ riêng, giữ địa chỉ cũ) | 16685 |
+
+- Không truy cập được công khai: `Bodila51/opus-sound-layer`, `elliottwaves-20/agent-guard`, `KyleSau/reviewbench`.
+- Còn truy cập được nhưng search API không trả số sao, chưa thấy địa chỉ mới: `DAMO-NLP-SG/SeaLLMs`, `HKUDS/OpenOPC`, `JimLiu/open-artifact`, `liberusoftware/project-maintenance-laravel-filament`, `seeker19110/Plugin-4-Hermes`, `seeker19110/projects-template`, `seeker19110/x-shop`, `seeker19110/xboss-manager`.
+- Repo của chủ kho, không kiểm: `donghanhcungban/hermes-agents`, `donghanhcungban/qlkh`, `www-donghanhcungban-org/case-study-ft41`, `www-donghanhcungban-org/reveser`.

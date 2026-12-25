@@ -2796,7 +2796,7 @@
     {
       "id": "ccusage",
       "name": "ccusage",
-      "repo": "ryoppippi/ccusage",
+      "repo": "ccusage/ccusage",
       "url": null,
       "group": "trust",
       "category": "eval-observability",
@@ -5246,7 +5246,7 @@
     {
       "id": "skillshield",
       "name": "SkillShield",
-      "repo": "obielin/skillshield",
+      "repo": "skillshield-hq/skillshield",
       "url": null,
       "group": "trust",
       "category": "security",
@@ -9373,7 +9373,7 @@
     {
       "id": "shai-hulud-2-detector",
       "name": "Shai-Hulud 2.0 Detector",
-      "repo": "gensecaihq/Shai-Hulud-2.0-Detector",
+      "repo": "alokemajumder/Shai-Hulud-2.0-Detector",
       "url": null,
       "group": "software",
       "category": "devops",
@@ -9973,7 +9973,7 @@
     {
       "id": "pyrra",
       "name": "Pyrra",
-      "repo": "pyrra-dev/pyrra",
+      "repo": "prometheus-community/pyrra",
       "url": null,
       "group": "trust",
       "category": "eval-observability",
@@ -10843,7 +10843,7 @@
     {
       "id": "dagu",
       "name": "Dagu",
-      "repo": "dagu-org/dagu",
+      "repo": "dagucloud/dagu",
       "url": null,
       "group": "automation",
       "category": "workflow-automation",
@@ -12269,7 +12269,7 @@
     {
       "id": "blinko",
       "name": "Blinko",
-      "repo": "blinko-space/blinko",
+      "repo": "blinkospace/blinko",
       "url": null,
       "group": "knowledge",
       "category": "docs",
@@ -12854,7 +12854,7 @@
     {
       "id": "sqlmesh",
       "name": "SQLMesh",
-      "repo": "TobikoData/sqlmesh",
+      "repo": "SQLMesh/sqlmesh",
       "url": null,
       "group": "models-data",
       "category": "data",
@@ -13289,7 +13289,7 @@
     {
       "id": "safetensors",
       "name": "safetensors",
-      "repo": "huggingface/safetensors",
+      "repo": "safetensors/safetensors",
       "url": null,
       "group": "models-data",
       "category": "inference",
@@ -15306,7 +15306,7 @@
     {
       "id": "hindsight",
       "name": "Hindsight",
-      "repo": "vectorize-io/hindsight",
+      "repo": "hindsightai/hindsight",
       "url": null,
       "group": "ai-agents",
       "category": "agent-memory",
@@ -15808,7 +15808,7 @@
     {
       "id": "e2e-testerarmy",
       "name": "e2e (TesterArmy)",
-      "repo": "tester-army/e2e",
+      "repo": "e2e-inc/e2e",
       "url": "https://e2e.tester.army/docs",
       "group": "ai-agents",
       "category": "browser-agent",
@@ -16558,7 +16558,7 @@
     {
       "id": "understand-anything",
       "name": "Understand-Anything",
-      "repo": "Egonex-AI/Understand-Anything",
+      "repo": "KnowifyLab/Understand-Anything",
       "url": null,
       "group": "ai-agents",
       "category": "codebase-knowledge",
@@ -19787,7 +19787,7 @@
     {
       "id": "zapier-mcp",
       "name": "Zapier MCP",
-      "repo": "zapier/zapier-mcp",
+      "repo": "zapier/mcp",
       "url": null,
       "group": "ai-agents",
       "category": "protocol",
@@ -23200,7 +23200,7 @@
     {
       "id": "torchtune",
       "name": "torchtune",
-      "repo": "pytorch/torchtune",
+      "repo": "meta-pytorch/torchtune",
       "url": null,
       "group": "models-data",
       "category": "model-training",
