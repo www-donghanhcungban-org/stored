@@ -2490,3 +2490,7 @@ Cách làm: `git ls-remote` địa chỉ cũ, tìm cùng tên hoặc cùng chủ
 ## Web SEO và GEO · 2026-12-26
 
 [Mục 39](39-web-seo-geo/README.md) ghi nguồn tại từng quyết định và sáu README ghim SHA. Đối chiếu [Google AI](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), [Bing](https://www2.bing.com/webmasters/help/Webmaster-Guidelines-30fba23a), [OpenAI](https://developers.openai.com/api/docs/bots), [web.dev](https://web.dev/articles/defining-core-web-vitals-thresholds) và [GEO](https://arxiv.org/abs/2311.09735). Chưa thực nghiệm thứ hạng hay trích dẫn trên site thật.
+
+## Cập nhật 2026-12-25 (Claude SEO)
+
+- Đọc lại [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) tại `63e1a5905c709e2149f0143d6c29b67892baa140`.
