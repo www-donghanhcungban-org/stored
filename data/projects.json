@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2843,
+    "count": 2844,
     "schema_version": 2
   },
   "projects": [
@@ -64560,6 +64560,30 @@
         "https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/AI.md",
         "https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/tools/README.md",
         "https://github.com/21ar/open-ui/blob/9cb21bdeb84792eefdb07a08a99145890113c048/library/index/shots.json"
+      ]
+    },
+    {
+      "name": "NVlabs/nanolize",
+      "repo": "NVlabs/nanolize",
+      "category": "agentic-video",
+      "license": "Apache-2.0",
+      "stars": 2586,
+      "open_source": true,
+      "notes": "Code2Video: agent viết mã dựng phim Blender trên cụm GPU; kèm skill viết mã gọn và công cụ nanolize viết lại repo. Runner tắt hỏi quyền của Codex/Claude; chi phí model tự khai rất cao. ★ 2026-12-25: 2586; docs-read, chưa chạy. commit 6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d.",
+      "section": "22",
+      "id": "nvlabs-nanolize",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#ch-nvlabs-nanolize",
+      "last_verified_at": "2026-12-25",
+      "verified_ref": "6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d",
+      "verification_level": "docs-read",
+      "sources": [
+        "https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/README.md",
+        "https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/nano-skill/SKILL.md",
+        "https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/nano-code2video/harness/node/agent.py",
+        "https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/nanolize/runners/_claude_session.py",
+        "https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/.claude-plugin/plugin.json",
+        "https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/docs/SECURITY.md"
       ]
     }
   ]

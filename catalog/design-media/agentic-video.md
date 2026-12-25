@@ -2,7 +2,7 @@
 
 # agentic-video — Thiết kế, giao diện & media
 
-[← Mục lục catalog](../README.md) · 56 hồ sơ.
+[← Mục lục catalog](../README.md) · 57 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -31,6 +31,7 @@
 | [PySceneDetect](../../19-agentic-video-media/README.md#3e-reproducible-media-pipelines) | `Breakthrough/PySceneDetect` | BSD-3-Clause | 5.315 | đọc mã 2026-11-02 | 19 | Scene detection theo content/adaptive threshold; |
 | [drama-skills](../../19-agentic-video-media/README.md#dr-drama-skills) | `zenstory-ai/drama-skills` | MIT | 4.850 | đọc mã 2026-11-23 | 19 | Bộ 12 skill cho quy trình phim ngắn AI (kịch bản, storyboard, prompt ảnh/video, sản xuất, dựng). |
 | [awesome-claude-video-skills](../../19-agentic-video-media/README.md#ch-awesome-claude-video-skills) | `zhuyansen/awesome-claude-video-skills` | CC0-1.0 | 2.606 | đọc tài liệu 2026-11-23 | 19 | Số từ trendshift, chưa xác minh; |
+| [NVlabs/nanolize](../../22-motion-design-animation/README.md#ch-nvlabs-nanolize) | `NVlabs/nanolize` | Apache-2.0 | 2.586 | đọc tài liệu 2026-12-25 | 22 | Code2Video: agent viết mã dựng phim Blender trên cụm GPU; |
 | [LocalMiniDrama](../../19-agentic-video-media/README.md#ch-localminidrama) | `xuanyustudio/LocalMiniDrama` | MIT | 2.530 | đọc tài liệu 2026-11-23 | 19 | Phim ngắn/truyện tranh động chạy offline, Vue3 + Node + SQLite, hỗ trợ Ollama; |
 | [OpenTimelineIO](../../19-agentic-video-media/README.md#3e-reproducible-media-pipelines) | `AcademySoftwareFoundation/OpenTimelineIO` | Apache-2.0 | 2.052 | đọc mã 2026-11-02 | 19 | Timeline interchange dùng RationalTime/external media; |
 | [Higgsfield AI Skills](../../19-agentic-video-media/README.md#3f-hồ-sơ-higgsfield-aiskills-9-skill-gọi-cli-đóng-của-higgsfield-để-sinh-ảnh-video-brand-kit-và-train-soul-khuôn-mặt-ảnh-readme-người-dùng-gửi-đọc-mã-3112026) | `higgsfield-ai/skills` | MIT | 1.869 | đọc mã 2026-11-03 | 19 | 9 skill (8 riêng + 1 alias) cho Claude Code/Codex/Cursor gọi CLI Higgsfield để sinh ảnh/video (30+ model), brand kit, product photoshoot, website deploy lên Cloudflare W… |

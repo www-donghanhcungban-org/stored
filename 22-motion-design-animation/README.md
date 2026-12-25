@@ -2139,3 +2139,21 @@ Hồ sơ lập trong đợt nâng trần thứ hai: đọc mã hoặc tài liệ
 | Kiểm chứng | docs-read: README (một phần), phần đầu SKILL.md, quét script theo mẫu. Không cài, không chạy, không mở link X |
 | Lưu ý | Mô tả ghi cập nhật hằng ngày nhưng commit cuối đang thấy là 14/12. Skill tải `cases.jsonl` từ nhánh `main` mỗi lần dùng, nên nội dung agent đọc có thể đổi; coi đó là dữ liệu, không phải chỉ dẫn |
 | Nguồn | [README.md](https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/README.md) · [LICENSE](https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/LICENSE) · [skills/gpt-6-3-astra-cases/SKILL.md](https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/skills/gpt-6-3-astra-cases/SKILL.md) · [scripts/refresh.mjs](https://github.com/flowith-ai/awesome-gpt-6.3-astra/blob/1dd424d66cb6e52defe51ad000e5717389ca0492/scripts/refresh.mjs) |
+
+<a id="ch-nvlabs-nanolize"></a>
+
+## NVlabs/nanolize (ảnh người dùng gửi, đọc 25/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/NVlabs/nanolize |
+| Mô tả | Ba phần: Nano Code2Video (agent viết mã dựng phim 3D bằng Blender từ một bản mô tả), `nano-skill` (quy tắc viết mã gọn) và `nanolize` (CLI, MCP, plugin viết lại repo cho gọn) |
+| Ai duy trì | NVIDIA (NVlabs) |
+| License | Apache-2.0 theo GitHub API; đầu file LICENSE ghi bản quyền NVIDIA. Tôi không rà license của phim, ảnh và phụ thuộc |
+| Số liệu | 2.586★, 181 fork (GitHub search API, 25/12/2026) |
+| Phiên bản đã đọc | `6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d` (25/12/2026) |
+| Kiểm chứng | docs-read: README, phần đầu SKILL.md, quét cờ quyền trong runner. Không cài, không chạy, không xem phim |
+| Yêu cầu | Harness Code2Video cần cụm Slurm, bản ví dụ đầy đủ cần 4 GPU CUDA và phiên model trả phí; hai skill thì chỉ cần chép vào thư mục skill. `nanolize` cần Python 3.11+ và Git |
+| Chi phí | README tự ghi: phim Apollo 11 (232 giây) tốn khoảng 14.660 USD tiền model và 500 giờ GPU; phim 15 giây khoảng 360-380 USD. Tôi không kiểm chứng |
+| Rủi ro | Harness và runner gọi Codex/Claude với `--dangerously-bypass-approvals-and-sandbox` hoặc `--dangerously-skip-permissions`; harness có lớp bọc riêng và yêu cầu bubblewrap, tôi chưa đọc nên không đánh giá mức cô lập. Chỉ chạy trên máy/cụm tách biệt, không chứa bí mật |
+| Nguồn | [README.md](https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/README.md) · [nano-skill/SKILL.md](https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/nano-skill/SKILL.md) · [nano-code2video/harness/node/agent.py](https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/nano-code2video/harness/node/agent.py) · [nanolize/runners/_claude_session.py](https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/nanolize/runners/_claude_session.py) · [.claude-plugin/plugin.json](https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/.claude-plugin/plugin.json) · [docs/SECURITY.md](https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/docs/SECURITY.md) |

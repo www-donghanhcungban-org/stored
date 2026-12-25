@@ -2419,3 +2419,7 @@ Nguồn gốc: file xlsx người dùng gửi (tab "Kho Skill Thực Chiến"); 
 ## Bổ sung 2026-12-24 (open-ui)
 
 - [21ar/open-ui](https://github.com/21ar/open-ui) tại `9cb21bdeb84792eefdb07a08a99145890113c048`.
+
+## Bổ sung 2026-12-25 (nanolize)
+
+- [NVlabs/nanolize](https://github.com/NVlabs/nanolize) tại `6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d`.
