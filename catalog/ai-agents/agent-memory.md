@@ -7,8 +7,8 @@
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
 | [claude-mem](../../10-local-llm-rag-memory/README.md#ch-claude-mem) | `thedotmack/claude-mem` | Apache-2.0 | 124.080 | đọc tài liệu 2026-11-23 | 10 | 11 hook/9 sự kiện ghi phiên → worker Bun 127.0.0.1:37777 gọi model nén thành observation; |
+| [Hindsight](../../10-local-llm-rag-memory/README.md#ch-hindsight) | `hindsightai/hindsight` | MIT | 76.327 | đọc tài liệu 2026-11-23 | 10 | Agent memory retain/recall/reflect, 1.0 ngày 15/10/2026; |
 | [Mem0](../../10-local-llm-rag-memory/README.md#ch-mem0) | `mem0ai/mem0` | Apache-2.0 | 70.960 | đọc tài liệu 2026-11-23 | 10 | 18/9/2026; |
-| [Hindsight](../../10-local-llm-rag-memory/README.md#ch-hindsight) | `vectorize-io/hindsight` | MIT | 62.852 | đọc tài liệu 2026-11-23 | 10 | Agent memory retain/recall/reflect, 1.0 ngày 15/10/2026; |
 | [MemPalace](../../10-local-llm-rag-memory/README.md#ch-mempalace) | `MemPalace/mempalace` | MIT | 61.135 | đọc tài liệu 2026-11-23 | 10 | Bộ nhớ local lưu nguyên văn hội thoại, tìm ngữ nghĩa trên Chroma (có Milvus), MCP + hook cho coding agent; |
 | [OpenViking](../../10-local-llm-rag-memory/README.md#ch-openviking) | `volcengine/OpenViking` | AGPL-3.0-only | 44.083 | đọc tài liệu 2026-11-23 | 10 | Context DB cho agent (ByteDance/Volcengine): hệ file ảo viking:// gộp tài liệu, memory, skill với tóm tắt L0/L1/L2; |
 | [cognee](../../10-local-llm-rag-memory/README.md#ch-cognee) | `topoteretes/cognee` | Apache-2.0 | 34.169 | đọc tài liệu 2026-11-23 | 10 | ; |

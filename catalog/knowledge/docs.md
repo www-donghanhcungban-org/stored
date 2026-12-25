@@ -99,12 +99,12 @@
 | [docs](../../36-self-hosting-homelab/README.md#chuyen-docs) | `suitenumerique/docs` | MIT | 17.052 | đọc tài liệu 2026-11-18 | 36 | Trình soạn thảo cộng tác thời gian thực mã nguồn mở (La Suite Docs của chính phủ Pháp), thay thế Notion/Google Docs, hỗ trợ tự host. |
 | [xournalpp](../../35-desktop-productivity-apps/README.md#chuyen-xournalpp) | `xournalpp/xournalpp` | GPL-2.0 | 15.865 | đọc tài liệu 2026-11-18 | 35 | Phần mềm ghi chú viết tay viết bằng C++, hỗ trợ bút cảm ứng lực và chú thích lên PDF. |
 | [notesnook](../../35-desktop-productivity-apps/README.md#chuyen-notesnook) | `streetwriters/notesnook` | GPL-3.0 | 15.115 | đọc tài liệu 2026-11-18 | 35 | Ứng dụng ghi chú mã hoá đầu-cuối, thay thế Evernote, có bản web, desktop và di động. |
+| [Blinko](../../36-self-hosting-homelab/README.md#n2-blinko) | `blinkospace/blinko` | GPL-3.0 | 11.322 | đọc mã 2026-11-23 | 36 | Ghi chú dạng thẻ tự host (Bun, tRPC, Prisma, PostgreSQL), RAG qua Mastra với LibSQLVector và công cụ agent đọc/ghi ghi chú. |
 | [Anytype Desktop](../../35-desktop-productivity-apps/README.md#n2-anytype-ts) | `anyproto/anytype-ts` | Any Source Available License 1.0 (mã nguồn mở rộng, không phải OSI: chỉ phi thương mại hoặc thương mại trên Allowed Networks) | 9.243 | đọc mã 2026-11-23 | 35 | Client desktop Electron/React/MobX của Anytype, PKM local-first nói chuyện với lõi Go (anytype-heart) qua gRPC. |
 | [SilverBullet](../../35-desktop-productivity-apps/README.md#nt-silverbullet) | `silverbulletmd/silverbullet` | MIT | 6.892 | đọc mã 2026-11-23 | 35 | Wiki Markdown có tập lệnh Lua, dữ liệu là file thường (xuất dễ), gộp diff3 và MCP có OAuth và chọn space. |
 | [Standard Notes](../../35-desktop-productivity-apps/README.md#n2-standard-notes) | `standardnotes/app` | AGPL-3.0 | 6.779 | đọc mã 2026-11-23 | 35 | Monorepo client (web, desktop Electron, mobile) của ghi chú mã hóa đầu-cuối có đồng bộ; |
 | [EdgeEver](../../35-desktop-productivity-apps/README.md#nt-edgeever) | `tianma-if/edgeever` | AGPL-3.0 | 4.645 | đọc mã 2026-11-23 | 35 | Ghi chú ba panel kiểu Evernote, đồng bộ theo cursor, xuất Markdown thuần và MCP; |
 | [hoangtien2k3](../../34-backend-data-identity-integration/README.md#ch-hoangtien2k3-hoangtien2k3) | `hoangtien2k3/hoangtien2k3` | MIT (file LICENSE; GitHub báo NOASSERTION) | 9 | đọc tài liệu 2026-11-25 | 34 | Repo README hồ sơ cá nhân (có profile-3d-contrib, ảnh, workflow cập nhật, 1.693 file chủ yếu là tài sản sinh tự động). |
-| [Blinko](../../36-self-hosting-homelab/README.md#n2-blinko) | `blinko-space/blinko` | GPL-3.0 | — | đọc mã 2026-11-23 | 36 | Ghi chú dạng thẻ tự host (Bun, tRPC, Prisma, PostgreSQL), RAG qua Mastra với LibSQLVector và công cụ agent đọc/ghi ghi chú. |
 
 ## Office, bảng tính & PDF (`office-pdf`, 11)
 

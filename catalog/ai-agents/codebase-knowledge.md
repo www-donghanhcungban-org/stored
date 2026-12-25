@@ -7,7 +7,7 @@
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
 | [Graphify](../../16-docs-tools/README.md#ch-graphify) | `Graphify-Labs/graphify` | Apache-2.0 (kèm LICENSE-MIT riêng) | 164.755 | đọc tài liệu 2026-11-23 | 16 | Codebase → knowledge graph truy vấn được cho agent; |
-| [Understand-Anything](../../01-ai-coding-agents/README.md#ch-understand-anything) | `Egonex-AI/Understand-Anything` | MIT | 93.761 | đọc tài liệu 2026-11-23 | 01 | Codebase → knowledge graph: Tree-sitter + LLM, 7 agent, dashboard, đa host, output vi; |
+| [Understand-Anything](../../01-ai-coding-agents/README.md#ch-understand-anything) | `KnowifyLab/Understand-Anything` | MIT | 97.597 | đọc tài liệu 2026-11-23 | 01 | Codebase → knowledge graph: Tree-sitter + LLM, 7 agent, dashboard, đa host, output vi; |
 | [codegraph](../../16-docs-tools/README.md#ch-codegraph) | `colbymchenry/codegraph` | MIT | 81.096 | đọc tài liệu 2026-11-23 | 16 | Code knowledge graph local (SQLite+FTS, kernel Rust) auto-sync qua file-watch cho agent MCP; |
 | [codebase-memory-mcp](../../16-docs-tools/README.md#ch-codebase-memory-mcp) | `DeusData/codebase-memory-mcp` | MIT | 50.364 | đọc tài liệu 2026-11-23 | 16 | MCP server viết bằng C: đồ thị code + docs + hạ tầng, 17 tool, 162 grammar; |
 | [Repomix](../../16-docs-tools/README.md#ch-repomix) | `yamadashy/repomix` | MIT | 30.123 | đọc tài liệu 2026-11-23 | 16 | Gói repo cho AI, Secretlint, MCP (`--sandbox`); |

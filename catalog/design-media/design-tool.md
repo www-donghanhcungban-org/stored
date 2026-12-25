@@ -21,7 +21,7 @@
 | [drawnix](../../06-ui-ux-design/README.md#chuyen-drawnix) | `plait-board/drawnix` | MIT | 15.195 | đọc tài liệu 2026-11-18 | 06 | Bảng trắng mã nguồn mở tất cả trong một: sơ đồ tư duy, lưu đồ, vẽ tay trên canvas vô hạn, xây trên framework Plait. |
 | [OpenPencil (open-pencil)](../../06-ui-ux-design/README.md#ch-openpencil-open-pencil) | `open-pencil/open-pencil` | MIT + Apache-2.0 (phần Cloud, theo REUSE.toml) | 11.077 | đọc tài liệu 2026-11-23 | 06 | Trình thiết kế TS/Vue + Tauri, Skia CanvasKit, đọc/ghi .fig gốc (chưa trọn vẹn, tự ghi trong docs), 127 tool AI, MCP 127.0.0.1 + token + eval tắt; |
 | [Pencil (Evolus)](../../06-ui-ux-design/README.md#ch-pencil-evolus) | `evolus/pencil` | GPL-2.0 | 9.956 | đọc mã 2026-11-23 | 06 | Wireframe Electron của Evolus (Việt Nam); |
-| [OpenPencil (ZSeven-W)](../../06-ui-ux-design/README.md#ch-openpencil-zseven-w) | `ZSeven-W/openpencil` | MIT (kèm thư viện xác thực đóng prebuilt) | 7.335 | đọc tài liệu 2026-11-23 | 06 | Trình vẽ vector AI-native bằng Rust (~1,19 triệu dòng, 53 crate, ~15,7k test), MCP, xuất code 8 nền tảng; |
+| [OpenPencil (ZSeven-W)](../../06-ui-ux-design/README.md#ch-openpencil-zseven-w) | `ZSeven-W/op-studio` | MIT (kèm thư viện xác thực đóng prebuilt) | 8.030 | đọc tài liệu 2026-11-23 | 06 | Trình vẽ vector AI-native bằng Rust (~1,19 triệu dòng, 53 crate, ~15,7k test), MCP, xuất code 8 nền tảng; |
 | [FigCraft](../../06-ui-ux-design/README.md#ch-figcraft) | `storytold/figcraft` | MIT OR Apache-2.0 | 6.229 | đọc tài liệu 2026-11-23 | 06 | Dựng lại Figma bằng Rust, 204k dòng sau 5 ngày, 72% commit Claude đồng tác giả; |
 
 ## Design-to-code & MCP thiết kế (`design-to-code`, 10)
