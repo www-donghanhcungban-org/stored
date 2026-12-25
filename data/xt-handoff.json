@@ -12,18 +12,28 @@
     "updated": "2026-12-26",
     "count": 173,
     "current_batch": {
-      "stored_base": "ed37692..a147236 (24/11–14/12/2026)",
-      "xt_commit": "v3.37.0 (bản cài trong .xtemplates); ff07ef7 (đọc lại control của XT-H-164…167 khi gửi đề xuất)",
+      "stored_base": "0fdd059..f2dd33a",
+      "xt_commit": "dc532e9a",
       "ids": [
-        "XT-H-164",
-        "XT-H-170"
+        "XT-H-173"
       ],
-      "status": "proposal-pr-open",
-      "catalog_count": 2804,
-      "suggest_milestone": 2800,
-      "proposal_pr": "https://github.com/www-donghanhcungban-org/X-Templates/pull/1240"
+      "status": "documented-in-stored",
+      "catalog_count": 2850,
+      "suggest_milestone": 2850
     },
     "previous_batches": [
+      {
+        "stored_base": "ed37692..a147236 (24/11–14/12/2026)",
+        "xt_commit": "v3.37.0 (bản cài trong .xtemplates); ff07ef7 (đọc lại control của XT-H-164…167 khi gửi đề xuất)",
+        "ids": [
+          "XT-H-164",
+          "XT-H-170"
+        ],
+        "status": "proposal-pr-open",
+        "catalog_count": 2804,
+        "suggest_milestone": 2800,
+        "proposal_pr": "https://github.com/www-donghanhcungban-org/X-Templates/pull/1240"
+      },
       {
         "stored_base": "meta/astryx đọc mã (24/11/2026)",
         "xt_commit": "8201df2",
@@ -164,7 +174,7 @@
         "proposal_pr": "https://github.com/seeker19110/X-Templates/pull/657"
       }
     ],
-    "suggest_milestone": 2800
+    "suggest_milestone": 2850
   },
   "items": [
     {

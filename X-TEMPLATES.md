@@ -555,6 +555,10 @@ Bốn dòng `shallower` của đợt này (XT-H-164…167) đều là đề xu�
 
 XT-H-168 và XT-H-169 là deeper (đã có control; ca thực tế dùng làm ví dụ), XT-H-170 là not_adding.
 
+## 5k. Mốc 2850 và nghiệm thu web công khai (26/12/2026)
+
+XT-H-173 đối chiếu X-Templates dc532e9a với [mục 39](39-web-seo-geo/README.md). Khi mở route công khai, ghép ca HTTP và HTML đã render với ca thử URL riêng tư, xác nhận bot tìm kiếm và bot huấn luyện theo chính sách đã duyệt. Sau phát hành, báo riêng số lần hiển thị, tỷ lệ dẫn nguồn trên mẫu có mô tả và chuyển đổi thực. Không dùng điểm GEO tổng hợp để chặn phát hành. Đây là hướng dẫn áp dụng trong stored, chưa thay đổi khung X-Templates.
+
 ## 6. Cách duy trì
 
 - **Mốc 2800 (14/12/2026):** catalog 2.804 hồ sơ; XT-H-164…170 ở §4q, gợi ý và cách áp ở §5j. Đối chiếu bản X-Templates cài sẵn v3.37.0, các control của bốn mục shallower đọc lại ở `ff07ef7` khi gửi: bốn mục shallower, hai deeper, một not_adding. Đã cập nhật `meta.suggest_milestone = 2800` (mốc 2750 gộp vào đợt này). **Đã gửi đề xuất (14/12/2026):** X-Templates PR nháp [#1240](https://github.com/www-donghanhcungban-org/X-Templates/pull/1240) cho XT-H-164…167.
