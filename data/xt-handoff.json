@@ -9,21 +9,31 @@
       "missing",
       "not_adding"
     ],
-    "updated": "2026-12-19",
-    "count": 172,
+    "updated": "2026-12-26",
+    "count": 173,
     "current_batch": {
-      "stored_base": "ed37692..a147236 (24/11–14/12/2026)",
-      "xt_commit": "v3.37.0 (bản cài trong .xtemplates); ff07ef7 (đọc lại control của XT-H-164…167 khi gửi đề xuất)",
+      "stored_base": "0fdd059..f2dd33a",
+      "xt_commit": "dc532e9a",
       "ids": [
-        "XT-H-164",
-        "XT-H-170"
+        "XT-H-173"
       ],
-      "status": "proposal-pr-open",
-      "catalog_count": 2804,
-      "suggest_milestone": 2800,
-      "proposal_pr": "https://github.com/www-donghanhcungban-org/X-Templates/pull/1240"
+      "status": "documented-in-stored",
+      "catalog_count": 2850,
+      "suggest_milestone": 2850
     },
     "previous_batches": [
+      {
+        "stored_base": "ed37692..a147236 (24/11–14/12/2026)",
+        "xt_commit": "v3.37.0 (bản cài trong .xtemplates); ff07ef7 (đọc lại control của XT-H-164…167 khi gửi đề xuất)",
+        "ids": [
+          "XT-H-164",
+          "XT-H-170"
+        ],
+        "status": "proposal-pr-open",
+        "catalog_count": 2804,
+        "suggest_milestone": 2800,
+        "proposal_pr": "https://github.com/www-donghanhcungban-org/X-Templates/pull/1240"
+      },
       {
         "stored_base": "meta/astryx đọc mã (24/11/2026)",
         "xt_commit": "8201df2",
@@ -164,7 +174,7 @@
         "proposal_pr": "https://github.com/seeker19110/X-Templates/pull/657"
       }
     ],
-    "suggest_milestone": 2800
+    "suggest_milestone": 2850
   },
   "items": [
     {
@@ -4832,6 +4842,27 @@
       "existing_coverage": "AI-AGENT-025 xét mức T0–T4 của hành động trên UI theo tác động phần tử đích và đưa qua HITL; chưa grep thêm control riêng về cưỡng chế loại trừ người/agent hay danh sách từ chối lệnh CDP ở bên có thẩm quyền.",
       "xt_evidence": [],
       "note": "Cân nhắc và không đề xuất ngay: dự án 4 tuần 11 sao, chưa chạy mã; ghi để đối chiếu nếu có thêm công cụ cùng mô hình."
+    },
+    {
+      "id": "XT-H-173",
+      "date": "2026-12-26",
+      "stored_ref": [
+        "39 SEO và GEO"
+      ],
+      "profile_anchors": [
+        "39-web-seo-geo/README.md#google-robotstxt"
+      ],
+      "lesson": "Tách kiểm thử URL và quyền bot theo mục đích khỏi đo trích dẫn và chuyển đổi trên web công khai.",
+      "xt_ids": [
+        "FE-RENDER-010",
+        "FE-RENDER-019",
+        "FE-RENDER-020",
+        "FE-RENDER-021"
+      ],
+      "column": "deeper",
+      "existing_coverage": "X-Templates dc532e9a, framework/07-frontend/rendering-and-routing.md đã có metadata, JSON-LD, Search Console và IndexNow.",
+      "xt_evidence": [],
+      "note": "Đề xuất thêm ca kiểm robots theo URL và mục đích, ghi rõ mẫu số và nguồn đo GEO."
     }
   ]
 }

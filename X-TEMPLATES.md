@@ -400,6 +400,7 @@ Phạm vi `stored`: `ed37692..a147236` (49 commit: đọc lại Claude-BugHunter
 | XT-H-170 | Thư viện hoạt hình: đồng hồ thật so với bước tất định; `load()` lọc SVG tách khỏi `interpret()`. Hồ sơ: 22 §9n | `FE-SEC-001`, `SEC-WEB-011` | not_adding: chuyên biệt hẹp, phần bảo mật đã có control |
 | XT-H-171 | Skill dựng video bằng mã: cổng bố cục bằng máy (hai khổ), chỉ dẫn skill nhúng giới thiệu thương mại, mô phỏng phong cách kênh cụ thể. Hồ sơ: 22 §9o | `XC-DOCAI-025` | not_adding: hẹp, repo mới 12 ngày; chỉ theo dõi |
 | XT-H-172 | Agent điều khiển Chrome thật: loại trừ người/agent cưỡng chế ở tiện ích, chính sách CDP ở bên có thẩm quyền, tự cập nhật có chứng thực. Hồ sơ: 11 ub-overtake | `AI-AGENT-025` | not_adding: dự án 4 tuần, chưa chạy mã; chỉ theo dõi |
+| XT-H-173 | [39 SEO và GEO](39-web-seo-geo/README.md) | FE-RENDER-010/019/020/021 | deeper · kiểm URL theo mục đích bot và tách số liệu trích dẫn khỏi chuyển đổi |
 
 ## 5. Gợi ý tích hợp và nâng cấp X-Templates (theo thứ tự lợi ích / công sức)
 
@@ -553,6 +554,10 @@ Bốn dòng `shallower` của đợt này (XT-H-164…167) đều là đề xu�
 4. **XT-H-166, lộ trình cổng AI review trong CI** (công sức lớn nhất). Áp: ra mắt báo cáo-trước một tuần, ba trạng thái, baseline phát hiện có id ổn định, reviewer chỉ đọc. Mở rộng `BASE-GATE-017` và đề xuất control mới ở nhóm review.
 
 XT-H-168 và XT-H-169 là deeper (đã có control; ca thực tế dùng làm ví dụ), XT-H-170 là not_adding.
+
+## 5k. Mốc 2850 và nghiệm thu web công khai (26/12/2026)
+
+XT-H-173 đối chiếu X-Templates dc532e9a với [mục 39](39-web-seo-geo/README.md). Khi mở route công khai, ghép ca HTTP và HTML đã render với ca thử URL riêng tư, xác nhận bot tìm kiếm và bot huấn luyện theo chính sách đã duyệt. Sau phát hành, báo riêng số lần hiển thị, tỷ lệ dẫn nguồn trên mẫu có mô tả và chuyển đổi thực. Không dùng điểm GEO tổng hợp để chặn phát hành. Đây là hướng dẫn áp dụng trong stored, chưa thay đổi khung X-Templates.
 
 ## 6. Cách duy trì
 

@@ -2,7 +2,7 @@
 
 # frontend — Kỹ thuật phần mềm & vận hành
 
-[← Mục lục catalog](../README.md) · 90 hồ sơ.
+[← Mục lục catalog](../README.md) · 94 hồ sơ.
 
 ## Framework UI (`framework`, 23)
 
@@ -32,7 +32,7 @@
 | [Omi](../../06-ui-ux-design/README.md#ch-omi) | `Tencent/omi` | MIT (kèm thành phần bên thứ ba MIT: preact, polyfill) | 13.291 | đọc tài liệu 2026-11-23 | 06 | Framework web components của Tencent; |
 | [Stencil](../../06-ui-ux-design/README.md#ch-stencil) | `stenciljs/core` | MIT | 13.167 | đọc tài liệu 2026-11-23 | 06 | Trình biên dịch web components (nền của Ionic); |
 
-## Build, bundler & monorepo (`build-tooling`, 9)
+## Build, bundler & monorepo (`build-tooling`, 10)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -45,6 +45,7 @@
 | [turborepo](../../13-dev-stack-devops/README.md#chuyen-turborepo) | `vercel/turborepo` | MIT | 31.531 | đọc tài liệu 2026-11-18 | 13 | Hệ thống build cho monorepo JavaScript/TypeScript, tự giới thiệu là "build system for coding agents", lõi viết bằng Rust. |
 | [Angular CLI](../../13-dev-stack-devops/README.md#anhkysuai-angular-angular-cli) | `angular/angular-cli` | MIT | 27.019 | đọc tài liệu 2026-11-23 | 13 | CLI tạo workspace, scaffold, build và nâng cấp ứng dụng Angular. |
 | [Mitosis](../../06-ui-ux-design/README.md#ch-mitosis) | `BuilderIO/mitosis` | MIT | 14.501 | đọc tài liệu 2026-11-23 | 06 | Viết một lần biên dịch ra ~20 framework; |
+| [sitemap.js](../../39-web-seo-geo/README.md#ekalinin-sitemap-js) | `ekalinin/sitemap.js` | MIT | 1.714 | đọc tài liệu 2026-12-26 | 39 | Sinh XML theo luồng từ nguồn URL chuẩn, có thể chia thành nhiều tệp và chỉ mục. |
 
 ## State & data fetching (`state-data`, 9)
 
@@ -100,7 +101,7 @@
 | [raylib](../../06-ui-ux-design/README.md#anhkysuai-raysan5-raylib) | `raysan5/raylib` | Zlib; dependency nhúng có license riêng | 36.111 | đọc tài liệu 2026-11-23 | 06 | Thư viện C99 cho game, đồ họa và công cụ tương tác. |
 | [libGDX](../../06-ui-ux-design/README.md#anhkysuai-libgdx-libgdx) | `libgdx/libgdx` | Apache-2.0; dependency/asset giữ license riêng | 25.674 | đọc tài liệu 2026-11-23 | 06 | Framework game Java 2D/3D dựa trên OpenGL/ES cho nhiều nền. |
 
-## Thư viện tiện ích (`utility-library`, 24)
+## Thư viện tiện ích (`utility-library`, 27)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -128,6 +129,9 @@
 | [modern-web-guidance-src](../../08-awesome-lists-learning/README.md#mwg-reread-2026-11-20) | `GoogleChrome/modern-web-guidance-src` | Apache-2.0 | 13.100 | đọc mã 2026-11-20 | 08 | Repo nguồn của modern-web-guidance: guides/, features/, skills-src/, CLI (search, retrieve, legacy-scan, install), RAG BM25 cục bộ, harness eval, dashboard; |
 | [Golden Layout](../../06-ui-ux-design/README.md#ch-golden-layout) | `golden-layout/golden-layout` | MIT | 6.724 | đọc tài liệu 2026-11-23 | 06 | Docking layout; |
 | [Loro](../../34-backend-data-identity-integration/README.md#nt-loro) | `loro-dev/loro` | MIT (lõi); skills/moonbit dưới Apache-2.0 | 6.388 | đọc mã 2026-11-23 | 34 | Thư viện CRDT (Rust, WASM, Swift) cho dữ liệu JSON, giữ đầy đủ lịch sử để checkout, fork và hoàn tác. |
+| [Unhead](../../39-web-seo-geo/README.md#unjs-unhead) | `unjs/unhead` | MIT | 1.322 | đọc tài liệu 2026-12-26 | 39 | Quản lý head theo trạng thái trang trong ứng dụng có SSR. |
+| [schema-dts](../../39-web-seo-geo/README.md#google-schema-dts) | `google/schema-dts` | Apache-2.0 | 1.278 | đọc tài liệu 2026-12-26 | 39 | Kiểu TypeScript cho JSON-LD theo từ vựng Schema.org. |
+| [IndexNow cho WordPress](../../39-web-seo-geo/README.md#microsoft-indexnow-wordpress-plugin) | `microsoft/indexnow-wordpress-plugin` | GPL-2.0 | 44 | đọc tài liệu 2026-12-26 | 39 | Plugin của Microsoft báo thay đổi URL WordPress tới các máy tìm kiếm tham gia IndexNow. |
 
 ## Template & starter (`starter-template`, 5)
 
