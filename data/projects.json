@@ -45194,14 +45194,14 @@
       "url": "https://github.com/longbridge/gpui-kit",
       "category": "ui-library",
       "license": "Apache-2.0 cho mã; văn bản và minh họa đủ quyền trong docs còn có lựa chọn CC-BY-4.0",
-      "stars": 23892,
+      "stars": 23923,
       "open_source": true,
-      "notes": "Framework component desktop Rust trên GPUI, có lớp hành vi nền, giao diện có style và gói ghép ứng dụng. README phân tách gpui-kit, gpui-base và gpui-component; gói kit khóa GPUI tương ứng, có WASM, AccessKit và runtime extension JavaScript tùy chọn. CI kiểm pin, dependency và tài liệu recipe. Tuyên bố production-ready và hơn 75 component là từ upstream, chưa chạy ứng dụng. License CC-BY bổ sung chỉ áp dụng tài liệu đủ quyền, không đổi license mã, snippet hoặc tài sản bên thứ ba. Điều kiện tích hợp: Khóa đúng bộ crate và GPUI, làm prototype trên từng hệ điều hành; kiểm input, accessibility, font và đóng gói, chỉ bật runtime extension khi có chính sách quyền phù hợp. Mức kiểm: docs-read; đã clone và đọc tài liệu/manifest/CI theo phạm vi trích đoạn, chưa chạy mã hay test upstream. Kiểm 2026-11-23, SHA 48e53b11762a, commit 2026-11-23. ★ 2026-11-23: 21217 (GitHub API).",
+      "notes": "Framework component desktop Rust trên GPUI, có lớp hành vi nền, giao diện có style và gói ghép ứng dụng. README phân tách gpui-kit, gpui-base và gpui-component; gói kit khóa GPUI tương ứng, có WASM, AccessKit và runtime extension JavaScript tùy chọn. CI kiểm pin, dependency và tài liệu recipe. Tuyên bố production-ready và hơn 75 component là từ upstream, chưa chạy ứng dụng. License CC-BY bổ sung chỉ áp dụng tài liệu đủ quyền, không đổi license mã, snippet hoặc tài sản bên thứ ba. Điều kiện tích hợp: Khóa đúng bộ crate và GPUI, làm prototype trên từng hệ điều hành; kiểm input, accessibility, font và đóng gói, chỉ bật runtime extension khi có chính sách quyền phù hợp. Mức kiểm: docs-read; đã clone và đọc tài liệu/manifest/CI theo phạm vi trích đoạn, chưa chạy mã hay test upstream. Kiểm 2026-11-23, SHA 48e53b11762a, commit 2026-11-23. ★ 2026-11-23: 21217 (GitHub API). ★ 25/12/2026: 23923. Đọc lại: crate ở bản 1.1.0, chuyển sang gpui chính thức =0.3.0; docs-read, chưa chạy. commit 53e3a0338824f96844d688a38946af66e4421883.",
       "section": "06",
       "profile_path": "06-ui-ux-design/README.md",
       "profile_anchor": "06-ui-ux-design/README.md#anhkysuai-longbridge-gpui-kit",
-      "last_verified_at": "2026-11-23",
-      "verified_ref": "48e53b11762a7ac37835acca889a924c569ff681",
+      "last_verified_at": "2026-12-25",
+      "verified_ref": "53e3a0338824f96844d688a38946af66e4421883",
       "verification_level": "docs-read",
       "sources": [
         "https://github.com/longbridge/gpui-kit/blob/48e53b11762a7ac37835acca889a924c569ff681/README.md",
@@ -45209,7 +45209,11 @@
         "https://github.com/longbridge/gpui-kit/blob/48e53b11762a7ac37835acca889a924c569ff681/LICENSE-DOCS.md",
         "https://github.com/longbridge/gpui-kit/blob/48e53b11762a7ac37835acca889a924c569ff681/Cargo.toml",
         "https://github.com/longbridge/gpui-kit/blob/48e53b11762a7ac37835acca889a924c569ff681/.github/workflows/ci.yml",
-        "https://api.github.com/repos/longbridge/gpui-kit"
+        "https://api.github.com/repos/longbridge/gpui-kit",
+        "https://github.com/longbridge/gpui-kit/blob/53e3a0338824f96844d688a38946af66e4421883/README.md",
+        "https://github.com/longbridge/gpui-kit/blob/53e3a0338824f96844d688a38946af66e4421883/LICENSE-APACHE",
+        "https://github.com/longbridge/gpui-kit/blob/53e3a0338824f96844d688a38946af66e4421883/LICENSE-DOCS.md",
+        "https://github.com/longbridge/gpui-kit/blob/53e3a0338824f96844d688a38946af66e4421883/Cargo.toml"
       ],
       "subcategory": "tui-native-gui"
     },
