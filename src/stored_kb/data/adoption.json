@@ -7139,11 +7139,11 @@
       "caps": [],
       "license": "MIT (ảnh mẫu theo Unsplash License)",
       "verification_level": "code-read",
-      "verified_ref": "07b1b1ae094394826d9c0aa54882345620ed4fc1",
-      "last_verified_at": "2026-12-21",
+      "verified_ref": "ba1083c52a672e2a2a921634879c43458fcb7bbb",
+      "last_verified_at": "2026-12-25",
       "profile": "06-ui-ux-design/README.md#ch-fragma-ui",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/06-ui-ux-design/README.md#ch-fragma-ui",
-      "summary": "Bộ 195 ví dụ giao diện React 19/TypeScript (header, content, footer, menu, access, background;"
+      "summary": "Bộ 400 ví dụ giao diện React 19/TypeScript, sáu ngôn ngữ, chép mã, CLI, MCP và prompt AI;"
     },
     {
       "id": "dojo-video-engine",
