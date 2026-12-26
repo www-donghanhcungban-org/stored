@@ -2,7 +2,7 @@
 
 # video-engine — Thiết kế, giao diện & media
 
-[← Mục lục catalog](../README.md) · 40 hồ sơ.
+[← Mục lục catalog](../README.md) · 41 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -40,6 +40,7 @@
 | [GPAC (MP4Box, packager DASH/HLS/CMAF)](../../19-agentic-video-media/README.md#n2-gpac) | `gpac/gpac` | LGPL-2.1-or-later (bản thương mại riêng cho phần lớn mã) | 3.343 | đọc mã 2026-11-23 | 19 | Khung đa phương tiện C với công cụ `MP4Box` và `gpac` (đồ thị bộ lọc) để kiểm, nhập, đóng gói và phát trực tuyến MP4/ISOBMFF, DASH, HLS, CMAF, CENC. |
 | [ManimGX](../../22-motion-design-animation/README.md#ch-manimgx) | `academa-labs/manimgx` | MIT (mã nguồn); wheel gộp thành phần bên thứ ba, bản native | 3.149 | đọc tài liệu 2026-11-23 | 22 | API Manim CE trên lõi Rust/wgpu, chạy cả trình duyệt; |
 | [FreeCut](../../19-agentic-video-media/README.md#nt-freecut) | `walterlow/freecut` | MIT | 2.420 | đọc mã 2026-11-23 | 19 | Trình dựng video nhiều track chạy hoàn toàn trong trình duyệt (WebGPU, WebCodecs qua mediabunny, OPFS, File System Access), kèm dịch vụ render headless để agent/CI dựng… |
+| [Bloodshot](../../22-motion-design-animation/README.md#ch-anomalyco-bloodshot) | `anomalyco/bloodshot` | MIT | 2.039 | đọc mã 2026-12-26 | 22 | Studio làm phim bằng mã viết trong ngôn ngữ Blood: 3D, path tracing, motion, dựng và âm thanh; |
 | [FFMetrics](../../19-agentic-video-media/README.md#nt-ffmetrics) | `fifonik/FFMetrics` | — | 1.060 | đọc tài liệu 2026-11-23 | 19 | GUI Windows (.NET Framework 4.8) bọc ffmpeg để tính và vẽ đồ thị PSNR, SSIM, VMAF, XPSNR theo khung cho tối đa 24 file so với bản gốc, có tùy chọn dòng lệnh để chạy tự đ… |
 | [libebur128](../../19-agentic-video-media/README.md#nt-libebur128) | `jiixyj/libebur128` | MIT | 507 | đọc mã 2026-11-23 | 19 | Thư viện C (MIT) cài đặt EBU R128 / ITU-R BS.1770: loudness momentary, short-term, integrated, loudness range, sample peak và true peak, có API đọc theo thời gian thực. |
 | [Tscaps](../../22-motion-design-animation/README.md#n2-tscaps) | `francozanardi/tscaps` | AGPL-3.0 (apps/studio và gốc); MIT (packages/engine, presets, skills); CC0 (apps/studio/public/sounds) | 165 | đọc mã 2026-11-23 | 22 | Trình dựng video trong trình duyệt cho video dọc ngắn: phụ đề động bằng HTML/CSS qua foreignObject, Whisper trên máy, MCP cho agent chỉnh trực tiếp. |

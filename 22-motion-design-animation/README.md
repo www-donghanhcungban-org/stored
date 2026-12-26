@@ -2157,3 +2157,24 @@ Hồ sơ lập trong đợt nâng trần thứ hai: đọc mã hoặc tài liệ
 | Chi phí | README tự ghi: phim Apollo 11 (232 giây) tốn khoảng 14.660 USD tiền model và 500 giờ GPU; phim 15 giây khoảng 360-380 USD. Tôi không kiểm chứng |
 | Rủi ro | Harness và runner gọi Codex/Claude với `--dangerously-bypass-approvals-and-sandbox` hoặc `--dangerously-skip-permissions`; harness có lớp bọc riêng và yêu cầu bubblewrap, tôi chưa đọc nên không đánh giá mức cô lập. Chỉ chạy trên máy/cụm tách biệt, không chứa bí mật |
 | Nguồn | [README.md](https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/README.md) · [nano-skill/SKILL.md](https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/nano-skill/SKILL.md) · [nano-code2video/harness/node/agent.py](https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/nano-code2video/harness/node/agent.py) · [nanolize/runners/_claude_session.py](https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/nanolize/runners/_claude_session.py) · [.claude-plugin/plugin.json](https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/.claude-plugin/plugin.json) · [docs/SECURITY.md](https://github.com/NVlabs/nanolize/blob/6ad505e9a29b263ad7f3f7c7a5762dcbfc845e0d/docs/SECURITY.md) |
+
+<a id="ch-anomalyco-bloodshot"></a>
+
+## anomalyco/bloodshot (ảnh người dùng gửi, đọc mã 26/12/2026)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/anomalyco/bloodshot |
+| Mô tả | Studio làm phim bằng mã, viết trong ngôn ngữ [Blood](https://github.com/anomalyco/blood): dựng 3D, path tracing, mô phỏng, motion 2D, compositing, dựng phim và âm thanh. Mỗi phim biên dịch thành một chương trình native, khung hình render độc lập và tất định (theo README) |
+| Ai duy trì | Anomaly |
+| License | MIT. Font đi kèm theo SIL OFL 1.1, có dữ liệu Mặt Trăng của NASA và bảng tra từ `tizian/ltc-sheen` (Apache-2.0); xem THIRD-PARTY-NOTICES trước khi phát hành lại |
+| Số liệu | 2.039★ (GitHub search API, 26/12/2026). Repo mới công khai: commit đầu 25/12/2026, 75 commit |
+| Phiên bản đã đọc | `d3585dc2473cb2bb86b89c405bec1aa82001fc01` (26/12/2026) |
+| Kiểm chứng | code-read một phần: README, SECURITY, script cài, CI, SKILL.md, ghi chú bên thứ ba. Không cài, không build, không render, không xem phim mẫu |
+| Yêu cầu | Bản dựng sẵn cho macOS arm64 và Linux x86_64; build từ mã cần toolchain Blood ghim SHA. Windows còn thử nghiệm. Path tracing tăng tốc bằng MetalRT trên Apple Silicon; Linux chạy headless. Trên Linux, `docs/setup.md` yêu cầu FFmpeg dù README nói chương trình không cần thư viện runtime bên thứ ba |
+| Độ chín | Bản 0.1.x, README báo sẽ đổi nhiều và không giữ tương thích trước 1.0 |
+| Kiểm thử | Có nhiều khối `test` trong mã (đếm dòng được khoảng 1.959); CI `check.yml` chạy kiểm tĩnh và test, action ghim theo SHA |
+| Rủi ro | **Phim là chương trình**: biên dịch hay chạy một tệp `.blood` là chạy mã với quyền người dùng, không có sandbox. Đừng render phim, cảnh hay repo lạ ngoài môi trường cô lập; xoá `.blood/`, `target/` chép từ nguồn không tin |
+| Cài đặt | `curl … \| sh` từ `anoma.ly`, Homebrew tap hoặc AUR. Script kiểm SHA-256 theo manifest và chữ ký (ed25519 trên Linux, code signature trên macOS); bản thân script vẫn tải từ mạng nên hãy đọc trước khi chạy |
+| Cho agent | Có skill `skills/bloodshot`, `AGENTS.md`, lệnh `catalog` tra API, `verify`, `qa`, `--pick` để tự kiểm khung hình |
+| Nguồn | [README.md](https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/README.md) · [LICENSE](https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/LICENSE) · [THIRD-PARTY-NOTICES.md](https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/THIRD-PARTY-NOTICES.md) · [.github/SECURITY.md](https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/.github/SECURITY.md) · [.github/release/install.sh](https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/.github/release/install.sh) · [.github/workflows/check.yml](https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/.github/workflows/check.yml) · [docs/setup.md](https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/docs/setup.md) · [skills/bloodshot/SKILL.md](https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/skills/bloodshot/SKILL.md) |

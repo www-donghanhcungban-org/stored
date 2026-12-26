@@ -2,13 +2,13 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2850,
+    "source_count": 2851,
     "source_snapshot_date": "2026-12-18",
-    "kept": 1057,
+    "kept": 1058,
     "score_distribution": {
       "9": 219,
       "8": 196,
-      "7": 147,
+      "7": 148,
       "6": 495,
       "5": 800,
       "4": 557,
@@ -11663,6 +11663,31 @@
       "profile": "06-ui-ux-design/README.md#ub-deeix-ai-cpui",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/06-ui-ux-design/README.md#ub-deeix-ai-cpui",
       "summary": "Framework UI immediate-mode Rust vẽ hoàn toàn bằng CPU, hơn 40 widget;"
+    },
+    {
+      "id": "anomalyco-bloodshot",
+      "name": "Bloodshot",
+      "repo": "anomalyco/bloodshot",
+      "url": null,
+      "group": "design-media",
+      "category": "video-engine",
+      "use_for": "dựng video bằng mã",
+      "score": 7,
+      "breakdown": {
+        "applicability": 1,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT",
+      "verification_level": "code-read",
+      "verified_ref": "d3585dc2473cb2bb86b89c405bec1aa82001fc01",
+      "last_verified_at": "2026-12-26",
+      "profile": "22-motion-design-animation/README.md#ch-anomalyco-bloodshot",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/22-motion-design-animation/README.md#ch-anomalyco-bloodshot",
+      "summary": "Studio làm phim bằng mã viết trong ngôn ngữ Blood: 3D, path tracing, motion, dựng và âm thanh;"
     },
     {
       "id": "gpac",
