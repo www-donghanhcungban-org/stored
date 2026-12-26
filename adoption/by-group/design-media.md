@@ -1,10 +1,10 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: Thiết kế, giao diện & media (117 hồ sơ, từ 6 điểm)
+# Kho áp dụng: Thiết kế, giao diện & media (118 hồ sơ, từ 6 điểm)
 
 Sắp xếp theo điểm giảm dần. Điểm là chỉ số ưu tiên theo [RUBRIC](../RUBRIC.md), không phải phán quyết chất lượng; đọc hồ sơ gốc và làm [danh sách kiểm trước khi áp dụng](../README.md#kiểm-trước-khi-áp-dụng) trước khi dùng.
 
-Danh mục: `design-skill` (52), `agentic-video` (22), `animation-library` (14), `video-engine` (12), `design-tool` (7), `motion-design` (6), `ui-library` (4)
+Danh mục: `design-skill` (52), `agentic-video` (22), `animation-library` (14), `video-engine` (13), `design-tool` (7), `motion-design` (6), `ui-library` (4)
 
 | Điểm | Dự án | Dùng cho | License | Bằng chứng | Cờ | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -76,6 +76,7 @@ Danh mục: `design-skill` (52), `agentic-video` (22), `animation-library` (14),
 | 7 | [petergpt/cpp-3d-styles](../../22-motion-design-animation/README.md#astra-cpp-3d-styles) | thiết kế chuyển động | MIT (loại trừ cảnh quay OpenAI và Apple) | đọc mã 2026-12-22 | — | 630 phong cách phim 3D bằng C++ (công thức + mã + phim 6 giây), skill code-to-video-cpp, phim dài dựng lại cảnh Sora và WWDC24 (loại trừ phần gốc, gh… |
 | 7 | [Astryx (Meta)](../../06-ui-ux-design/README.md#ch-astryx-meta) | thư viện thành phần giao diện | MIT | đọc mã 2026-11-24 | có điểm ghi (chưa xác minh) | Design system React 19 + StyleX, Beta 0.7.x; |
 | 7 | [CPUI](../../06-ui-ux-design/README.md#ub-deeix-ai-cpui) | thư viện thành phần giao diện | Apache-2.0; không cấp quyền dùng tên và logo CPUI | đọc mã 2026-12-05 | có điểm ghi (chưa xác minh) | Framework UI immediate-mode Rust vẽ hoàn toàn bằng CPU, hơn 40 widget; |
+| 7 | [Bloodshot](../../22-motion-design-animation/README.md#ch-anomalyco-bloodshot) | dựng video bằng mã | MIT | đọc mã 2026-12-26 | — | Studio làm phim bằng mã viết trong ngôn ngữ Blood: 3D, path tracing, motion, dựng và âm thanh; |
 | 7 | [GPAC (MP4Box, packager DASH/HLS/CMAF)](../../19-agentic-video-media/README.md#n2-gpac) | dựng video bằng mã | LGPL-2.1-or-later (bản thương mại riêng cho phần lớn mã) | đọc mã 2026-11-23 | — | Khung đa phương tiện C với công cụ `MP4Box` và `gpac` (đồ thị bộ lọc) để kiểm, nhập, đóng gói và phát trực tuyến MP4/ISOBMFF, DASH, HLS, CMAF, CENC. |
 | 7 | [SmartSub](../../19-agentic-video-media/README.md#nt-smartsub) | dựng video bằng mã | MIT | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Ứng dụng desktop Electron/Next.js gói cả chuỗi tải video, nhận dạng giọng nói (whisper.cpp, faster-whisper, FunASR...), dịch phụ đề, hiệu đính, lồng… |
 | 7 | [Tscaps](../../22-motion-design-animation/README.md#n2-tscaps) | dựng video bằng mã | AGPL-3.0 (apps/studio và gốc); MIT (packages/engine, presets, skills); CC0 (apps/studio/public/sounds) | đọc mã 2026-11-23 | — | Trình dựng video trong trình duyệt cho video dọc ngắn: phụ đề động bằng HTML/CSS qua foreignObject, Whisper trên máy, MCP cho agent chỉnh trực tiếp. |

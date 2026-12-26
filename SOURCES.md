@@ -2494,3 +2494,7 @@ Cách làm: `git ls-remote` địa chỉ cũ, tìm cùng tên hoặc cùng chủ
 ## Cập nhật 2026-12-25 (Claude SEO)
 
 - Đọc lại [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) tại `63e1a5905c709e2149f0143d6c29b67892baa140`.
+
+## Bổ sung 2026-12-26 (Bloodshot)
+
+- [anomalyco/bloodshot](https://github.com/anomalyco/bloodshot) tại `d3585dc2473cb2bb86b89c405bec1aa82001fc01`.

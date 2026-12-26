@@ -76,7 +76,7 @@
       "quality-mgmt",
       "manufacturing"
     ],
-    "count": 2850,
+    "count": 2851,
     "schema_version": 2
   },
   "projects": [
@@ -64723,6 +64723,32 @@
         "https://github.com/microsoft/indexnow-wordpress-plugin/blob/7c0550e37570335c9dcfd3fd1cbcf41d951a639c/README.md"
       ],
       "subcategory": "utility-library"
+    },
+    {
+      "name": "Bloodshot",
+      "repo": "anomalyco/bloodshot",
+      "category": "video-engine",
+      "license": "MIT",
+      "stars": 2039,
+      "open_source": true,
+      "notes": "Studio làm phim bằng mã viết trong ngôn ngữ Blood: 3D, path tracing, motion, dựng và âm thanh; có skill cho agent. Phim là chương trình, không sandbox; bản 0.1.x đổi nhanh; Linux cần FFmpeg. ★ 2026-12-26: 2039; code-read một phần, chưa build. commit d3585dc2473cb2bb86b89c405bec1aa82001fc01.",
+      "section": "22",
+      "id": "anomalyco-bloodshot",
+      "profile_path": "22-motion-design-animation/README.md",
+      "profile_anchor": "22-motion-design-animation/README.md#ch-anomalyco-bloodshot",
+      "last_verified_at": "2026-12-26",
+      "verified_ref": "d3585dc2473cb2bb86b89c405bec1aa82001fc01",
+      "verification_level": "code-read",
+      "sources": [
+        "https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/README.md",
+        "https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/LICENSE",
+        "https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/THIRD-PARTY-NOTICES.md",
+        "https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/.github/SECURITY.md",
+        "https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/.github/release/install.sh",
+        "https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/.github/workflows/check.yml",
+        "https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/docs/setup.md",
+        "https://github.com/anomalyco/bloodshot/blob/d3585dc2473cb2bb86b89c405bec1aa82001fc01/skills/bloodshot/SKILL.md"
+      ]
     }
   ]
 }
