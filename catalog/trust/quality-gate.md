@@ -2,7 +2,7 @@
 
 # quality-gate — Đánh giá, an toàn & chất lượng
 
-[← Mục lục catalog](../README.md) · 124 hồ sơ.
+[← Mục lục catalog](../README.md) · 127 hồ sơ.
 
 ## Test unit/integration (`unit-integration`, 28)
 
@@ -37,13 +37,14 @@
 | [mutmut](../../30-software-testing-quality/README.md#n2-mutmut) | `boxed/mutmut` | BSD-3-Clause | 1.663 | đọc mã 2026-11-23 | 30 | Mutation testing Python bù cho Stryker (JS) trong kho. |
 | [cargo-mutants](../../30-software-testing-quality/README.md#n2-cargo-mutants) | `sourcefrog/cargo-mutants` | MIT | 1.452 | đọc mã 2026-11-23 | 30 | Mutation testing Rust ít cấu hình với mã thoát phân biệt từng trạng thái cho CI. |
 
-## E2E & trình duyệt (`e2e-browser`, 6)
+## E2E & trình duyệt (`e2e-browser`, 7)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
-| [Playwright](../../11-browser-computer-use-sandbox/README.md#playwright) | `microsoft/playwright` | Apache-2.0 | 103.379 | đọc mã 2026-11-02 | 11 | Runner/library gốc; |
+| [Playwright](../../11-browser-computer-use-sandbox/README.md#playwright) | `microsoft/playwright` | Apache-2.0 | 103.556 | đọc mã 2026-11-02 | 11 | Runner/library gốc; |
 | [Selenium](../../30-software-testing-quality/README.md#anhkysuai-seleniumhq-selenium) | `SeleniumHQ/selenium` | Apache-2.0 | 34.677 | đọc tài liệu 2026-11-23 | 30 | Hạ tầng tự động hóa trình duyệt theo W3C WebDriver. |
 | [Appium](../../30-software-testing-quality/README.md#anhkysuai-appium-appium) | `appium/appium` | Apache-2.0 | 22.382 | đọc tài liệu 2026-11-23 | 30 | Framework tự động hóa kiểm thử ứng dụng native, hybrid, mobile web, desktop và thiết bị qua WebDriver. |
+| [Bombadil](../../30-software-testing-quality/README.md#ch-antithesishq-bombadil) | `antithesishq/bombadil` | MIT | 4.394 | đọc tài liệu 2026-12-27 | 30 | Kiểm thử theo tính chất cho UI web và terminal: khai điều luôn đúng, công cụ tự khám phá tìm vi phạm. |
 | [TestZeus Hercules](../../06-ui-ux-design/README.md#ux-testzeus-hercules) | `test-zeus-ai/testzeus-hercules` | AGPL-3.0-only | 1.297 | đọc mã 2026-11-23 | 06 | Engine QA mã nguồn mở: viết bước kiểm thử bằng ngôn ngữ tự nhiên, model đọc bước và quyết định, mã thực hiện hành động và kiểm kết quả trong Chromium thật, có CLI, UI cụ… |
 | [Harness (user-test agent)](../../06-ui-ux-design/README.md#ux-awizemann-harness) | `awizemann/harness` | MIT | 369 | đọc mã 2026-11-23 | 06 | Ứng dụng macOS (alpha) cho agent LLM đóng vai người dùng thật với persona và mục tiêu, lái iOS Simulator, app macOS hoặc web (WKWebView) qua ảnh chụp màn hình có đánh số… |
 | [WebQA Agent](../../06-ui-ux-design/README.md#ux-webqa-agent) | `MigoXLab/webqa-agent` | Apache-2.0 | 242 | đọc mã 2026-11-23 | 06 | Agent kiểm thử web đa phương thức với ba chế độ (Flash qua chrome-devtools-mcp, Standard Generate, Run YAML) và MCP server cho Cursor/Claude Code. |
@@ -72,7 +73,7 @@
 | [MotionSpec](../../22-motion-design-animation/README.md#n2-motionspec) | `MasterPlayspots/motionspec` | MIT | 2 | đọc mã 2026-11-23 | 22 | MCP và CLI web animation: biên dịch spec thành GSAP và CSS tất định có reduced-motion mặc định, và kiểm tĩnh CSS của URL theo WCAG 2.2.2 và 2.3.3. |
 | [Motion Reduction Auditor](../../22-motion-design-animation/README.md#n2-motion-reduction-auditor) | `edilec/motion-reduction-auditor` | MIT | 0 | đọc mã 2026-11-23 | 22 | CLI Node đọc kiểm kê hoạt ảnh dạng JSON và kiểm đường reduced-motion theo vai trò, với trạng thái bằng chứng thiếu là kết quả hạng nhất (exit 2). |
 
-## Phân tích tĩnh & lint (`static-analysis`, 24)
+## Phân tích tĩnh & lint (`static-analysis`, 26)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -88,12 +89,14 @@
 | [react-doctor](../../30-software-testing-quality/README.md#chuyen-react-doctor) | `millionco/react-doctor` | Modified MIT License | 15.358 | đọc tài liệu 2026-11-18 | 30 | Công cụ quét tĩnh có tính tất định cho dự án React, báo lỗi về state/effect, hiệu năng, kiến trúc, bảo mật, a11y và khả năng bảo trì. |
 | [knip](../../13-dev-stack-devops/README.md#ch-knip) | `webpro-nl/knip` | ISC | 12.897 | đọc tài liệu 2026-11-23 | 13 | Tìm file/export/dependency chết; |
 | [Stylelint](../../06-ui-ux-design/README.md#ch-stylelint) | `stylelint/stylelint` | MIT | 11.582 | đọc tài liệu 2026-11-23 | 06 | 154 luật lint CSS (color-no-hex, declaration-property-value-allowed-list, no-unknown-custom-properties) để cấm giá trị ngoài token; |
+| [Lean 4](../../30-software-testing-quality/README.md#ch-lean4) | `leanprover/lean4` | Apache-2.0 (bản nhị phân kèm thành phần LGPL) | 11.226 | đọc tài liệu 2026-12-27 | 30 | Ngôn ngữ và trợ lý chứng minh; |
 | [SQLFluff](../../15-ai-for-data/README.md#ch-sqlfluff) | `sqlfluff/sqlfluff` | MIT | 10.077 | đọc tài liệu 2026-11-23 | 15 | Linter + auto-fix SQL, 28 file dialect, templater Jinja/dbt, lõi Rust sqlfluffrs; |
 | [dependency-cruiser](../../29-software-architecture-api-contracts/README.md#dependency-cruiser-architecture-gates) | `sverweij/dependency-cruiser` | MIT | 7.571 | đọc mã 2026-11-04 | 29 | Kiểm graph/rule dependency JS/TS; |
 | [zizmor](../../31-software-supply-chain-security/README.md#ch-zizmor) | `zizmorcore/zizmor` | MIT | 7.388 | đọc tài liệu 2026-11-23 | 31 | Phân tích tĩnh bảo mật GitHub Actions, 41 audit, SARIF, offline/online; |
 | [jscpd](../../13-dev-stack-devops/README.md#ch-jscpd) | `kucherenko/jscpd` | MIT | 6.746 | đọc tài liệu 2026-11-23 | 13 | Phát hiện code trùng lặp; |
 | [actionlint](../../13-dev-stack-devops/README.md#ch-actionlint) | `rhysd/actionlint` | MIT | 4.509 | đọc tài liệu 2026-11-23 | 13 | Lint workflow GitHub Actions: kiểm kiểu ${{ }}, shellcheck/pyflakes; |
 | [@shadcn/lint](../../06-ui-ux-design/README.md#ch-shadcn-lint) | `shadcn-ui/lint` | MIT | 3.885 | đọc tài liệu 2026-11-23 | 06 | 6 luật ESLint/Oxlint cho design system Tailwind v4, thông báo lỗi viết cho agent; |
+| [TLA+ (TLC)](../../30-software-testing-quality/README.md#ch-tlaplus) | `tlaplus/tlaplus` | MIT | 3.532 | đọc tài liệu 2026-12-27 | 30 | Ngôn ngữ đặc tả và bộ kiểm mô hình TLC cho hệ đồng thời, phân tán. |
 | [Google robots.txt](../../39-web-seo-geo/README.md#google-robotstxt) | `google/robotstxt` | Apache-2.0 | 3.483 | đọc tài liệu 2026-12-26 | 39 | Kiểm cặp user-agent và URL bằng bộ phân tích C++ của Google. |
 | [Shadscan](../../06-ui-ux-design/README.md#ux-shadscan) | `TheOrcDev/shadscan` | MIT (Copyright 2026 TheOrcDev) | 566 | đọc mã 2026-11-23 | 06 | CLI audit tĩnh tất định cho app React/shadcn: 62 luật, 6 hạng mục, điểm 0-100 và chia báo cáo thành Fixes/Decisions/Advisories/Not applicable, kèm lệnh --check-ui đo trà… |
 | [squirrelscan](../../06-ui-ux-design/README.md#ux-squirrelscan) | `squirrelscan/squirrelscan` | MIT (Copyright 2026 squirrelscan; tên và logo theo TRADEMARKS.md) | 358 | đọc mã 2026-11-23 | 06 | CLI/Bun audit website 350+ luật trong 22 nhóm (SEO, a11y 63 luật, mobile, content, performance, security, agent experience...), điểm 0-100 theo trọng số luật và xuất báo… |

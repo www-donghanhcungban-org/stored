@@ -42,7 +42,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 ### 3. Viết hoặc chọn skill
 
 1. **Chuẩn bị:** việc lặp ít nhất 3 lần và có cách làm đúng ổn định; 5 ca thử.
-2. **Bắt đầu từ:** chọn **một** bộ quy trình: [obra/superpowers](../20-claude-plugins-ecosystem/README.md#ch-superpowers), [addyosmani/agent-skills](../20-claude-plugins-ecosystem/README.md#3zc-kiểm-bài-5-repo-skill-đáng-lưu-matt-pocock-addy-osmani-cloudflare-obsidian-google-egm-bài-người-dùng-gửi-đọc-mã-16112026) hoặc [mattpocock/skills](../20-claude-plugins-ecosystem/README.md#3zc-kiểm-bài-5-repo-skill-đáng-lưu-matt-pocock-addy-osmani-cloudflare-obsidian-google-egm-bài-người-dùng-gửi-đọc-mã-16112026). Tự viết theo [đặc tả Agent Skills](https://agentskills.io/specification).
+2. **Bắt đầu từ:** chọn **một** bộ quy trình: [obra/superpowers](../20-claude-plugins-ecosystem/README.md#ch-superpowers), [addyosmani/agent-skills](../20-claude-plugins-ecosystem/README.md#3zc-kiểm-bài-5-repo-skill-đáng-lưu-matt-pocock-addy-osmani-cloudflare-obsidian-google-egm-bài-người-dùng-gửi-đọc-mã-16112026), [mattpocock/skills](../20-claude-plugins-ecosystem/README.md#3zc-kiểm-bài-5-repo-skill-đáng-lưu-matt-pocock-addy-osmani-cloudflare-obsidian-google-egm-bài-người-dùng-gửi-đọc-mã-16112026) hoặc pstack trong [cursor/plugins](../20-claude-plugins-ecosystem/README.md#ch-cursor-plugins-pstack) (nặng về kiểm chứng, tốn hơn). Tự viết theo [đặc tả Agent Skills](https://agentskills.io/specification).
 3. **Làm:** mô tả nói rõ làm gì và **khi nào dùng** (1–1.024 ký tự) → thân dưới 500 dòng, dưới 5.000 token → phần sâu ở tệp riêng, chỉ một tầng → việc tính toán để script làm → nêu điều kiện dừng.
 4. **Đạt khi:** tự bật ở 5 câu nên bật, im ở 5 câu na ná; kết quả hơn lúc không có skill.
 5. **Bàn giao:** phiên bản, ca thử, giấy phép.
@@ -133,7 +133,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 
 ### 11. Chạy nhiều agent song song
 
-1. **Chuẩn bị:** các việc không chung tệp, mỗi việc có lệnh kiểm riêng.
+1. **Chuẩn bị:** **một** agent đã tự kiểm được việc của nó; lỗi hay lặp đã thành lint hoặc test; các việc không chung tệp, mỗi việc có lệnh kiểm riêng.
 2. **Bắt đầu từ:** hai agent, mỗi agent một [`git worktree`](https://git-scm.com/docs/git-worktree). Quản nhiều phiên: [smtg-ai/claude-squad](../01-ai-coding-agents/README.md#ch-claude-squad) hoặc [BloopAI/vibe-kanban](../01-ai-coding-agents/README.md#ch-vibe-kanban) (xem trạng thái bảo trì).
 3. **Làm:** chốt giao diện chung trước → mỗi agent một nhánh, một cổng mạng, một CSDL thử → gộp tuần tự, kiểm lại sau mỗi lần gộp → giới hạn số việc bằng **sức review** của bạn.
 4. **Đạt khi:** thời gian từ giao tới gộp giảm thật, không chỉ số dòng tăng.

@@ -2,25 +2,25 @@
 
 # Catalog theo nhóm, danh mục và danh mục con
 
-Sinh từ `data/projects.json` (2851 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
+Sinh từ `data/projects.json` (2859 hồ sơ) theo `data/taxonomy.json`. Mỗi dòng dẫn về hồ sơ gốc trong README chuyên mục; số sao và mức bằng chứng chỉ đúng tại ngày ghi trong hồ sơ. Sắp xếp theo ★ giảm dần; ★ để trống là chưa có số tin cậy.
 
 Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính năng đã chắt lọc kèm cách áp dụng) và [GUIDES.md](../GUIDES.md).
 
-## AI agent, skill & điều phối (537)
+## AI agent, skill & điều phối (542)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
 | [coding-agent](ai-agents/coding-agent.md) | 26 | — |
 | [coding-tool-commercial](ai-agents/coding-tool-commercial.md) | 6 | — |
 | [agent-framework](ai-agents/agent-framework.md) | 51 | — |
-| [agent-workspace](ai-agents/agent-workspace.md) | 36 | — |
+| [agent-workspace](ai-agents/agent-workspace.md) | 37 | — |
 | [personal-agent](ai-agents/personal-agent.md) | 23 | — |
 | [autonomous-agent-history](ai-agents/autonomous-agent-history.md) | 3 | — |
 | [pattern-loop](ai-agents/pattern-loop.md) | 15 | — |
 | [reasoning-skill](ai-agents/reasoning-skill.md) | 2 | — |
 | [context-optimization](ai-agents/context-optimization.md) | 7 | — |
-| [agent-memory](ai-agents/agent-memory.md) | 20 | — |
-| [harness-pack](ai-agents/harness-pack.md) | 77 | Quy trình coding/TDD/review (17), Điều phối nhiều agent (9), Văn phòng & tài liệu (2), Marketing, bán hàng & kinh doanh (18), Media & sáng tạo (6), Chuyên ngành (21), Tạo/quản lý skill (4) |
+| [agent-memory](ai-agents/agent-memory.md) | 21 | — |
+| [harness-pack](ai-agents/harness-pack.md) | 79 | Quy trình coding/TDD/review (18), Điều phối nhiều agent (9), Văn phòng & tài liệu (2), Marketing, bán hàng & kinh doanh (18), Media & sáng tạo (6), Chuyên ngành (21), Tạo/quản lý skill (5) |
 | [plugin-marketplace](ai-agents/plugin-marketplace.md) | 17 | — |
 | [protocol](ai-agents/protocol.md) | 56 | — |
 | [llm-gateway](ai-agents/llm-gateway.md) | 20 | — |
@@ -29,7 +29,7 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [sandbox](ai-agents/sandbox.md) | 29 | — |
 | [remote-access](ai-agents/remote-access.md) | 8 | — |
 | [agentic-ui](ai-agents/agentic-ui.md) | 25 | — |
-| [codebase-knowledge](ai-agents/codebase-knowledge.md) | 18 | — |
+| [codebase-knowledge](ai-agents/codebase-knowledge.md) | 19 | — |
 | [spec-driven](ai-agents/spec-driven.md) | 11 | — |
 | [code-review](ai-agents/code-review.md) | 11 | — |
 
@@ -43,14 +43,14 @@ Chọn công cụ theo tác vụ: xem [PLAYBOOK.md](../PLAYBOOK.md) (skill/tính
 | [scheduling](automation/scheduling.md) | 10 | — |
 | [project-management](automation/project-management.md) | 13 | — |
 
-## Đánh giá, an toàn & chất lượng (347)
+## Đánh giá, an toàn & chất lượng (350)
 
 | Danh mục | Số hồ sơ | Danh mục con |
 |---|---|---|
 | [eval-observability](trust/eval-observability.md) | 79 | Eval LLM/agent (27), Tracing & observability LLM (14), Benchmark (20), Giám sát hệ thống (18) |
 | [security](trust/security.md) | 103 | Quét lỗ hổng ứng dụng (11), Guardrail & an toàn agent (23), Secret & chuỗi cung ứng (34), Pentest & red team (16), Danh tính & truy cập (9), Quyền riêng tư (10) |
 | [policy-as-code](trust/policy-as-code.md) | 11 | — |
-| [quality-gate](trust/quality-gate.md) | 124 | Test unit/integration (28), E2E & trình duyệt (6), Visual regression & accessibility (19), Phân tích tĩnh & lint (24), Eval skill/agent (10), Hợp đồng API & schema (14), Hiệu năng & tải (16), Cổng phát hành & review (7) |
+| [quality-gate](trust/quality-gate.md) | 127 | Test unit/integration (28), E2E & trình duyệt (7), Visual regression & accessibility (19), Phân tích tĩnh & lint (26), Eval skill/agent (10), Hợp đồng API & schema (14), Hiệu năng & tải (16), Cổng phát hành & review (7) |
 | [checklist](trust/checklist.md) | 30 | — |
 
 ## Mô hình, dữ liệu & tài liệu (381)

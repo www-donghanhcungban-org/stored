@@ -2,7 +2,7 @@
 
 # codebase-knowledge — AI agent, skill & điều phối
 
-[← Mục lục catalog](../README.md) · 18 hồ sơ.
+[← Mục lục catalog](../README.md) · 19 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -24,3 +24,4 @@
 | [Repowise](../../16-docs-tools/README.md#ch-repowise) | `repowise-dev/repowise` | AGPL-3.0 | 8.687 | đọc tài liệu 2026-11-23 | 16 | Index code + git + test, dashboard, MCP, sinh docs (LLM tuỳ chọn); |
 | [code2prompt](../../16-docs-tools/README.md#ch-code2prompt) | `mufeedvh/code2prompt` | MIT | 7.802 | đọc tài liệu 2026-11-23 | 16 | CLI Rust gói repo thành một prompt có cây thư mục và đếm token; |
 | [CodeFlow](../../16-docs-tools/README.md#ch-codeflow) | `braedonsaunders/codeflow` | MIT | 5.972 | đọc tài liệu 2026-11-23 | 16 | Bản đồ phụ thuộc/blast radius/health score trong một index.html, không LLM, không backend; |
+| [how (poteto)](../../20-claude-plugins-ecosystem/README.md#ch-poteto-how) | `poteto/how` | MIT | 1.264 | đọc mã 2026-12-27 | 20 | Skill /how giải thích kiến trúc một phần mã, có chế độ phê bình 3 model. |

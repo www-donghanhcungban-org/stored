@@ -888,3 +888,66 @@ Hồ sơ lập trong đợt nâng trần thứ hai: đọc mã hoặc tài liệ
 | Giới hạn và rủi ro | Mặc định break bằng 0 nên cổng không chặn gì nếu chưa đặt ngưỡng. Mutation chậm trên solution lớn. Báo cáo lên Stryker Dashboard (https://dashboard.stryker-mutator.io) là tùy chọn, dữ liệu rời máy chỉ khi bật reporter dashboard. README ghi phiên bản .NET tối thiểu cũ (dotnet core 1.1) nhưng tested chỉ tới 3.1 (README lạc hậu so với CI dùng .NET 10; chưa xác minh phạm vi hỗ trợ thật). Bảo trì tích cực. |
 | So với | `strykerjs` (cùng họ, cho JS/TS; cũng đã có trong kho); khác ngôn ngữ nên cơ chế mutator khác (Roslyn so với AST JS). |
 | Nguồn | [README.md](https://github.com/stryker-mutator/stryker-net/blob/8072f0c5cdbb64b35989102ebd45ffdb23f60eba/README.md) · [LICENSE](https://github.com/stryker-mutator/stryker-net/blob/8072f0c5cdbb64b35989102ebd45ffdb23f60eba/LICENSE) · [AGENTS.md](https://github.com/stryker-mutator/stryker-net/blob/8072f0c5cdbb64b35989102ebd45ffdb23f60eba/AGENTS.md) · [BinaryExpressionMutator.cs](https://github.com/stryker-mutator/stryker-net/blob/8072f0c5cdbb64b35989102ebd45ffdb23f60eba/src/Stryker.Core/Stryker.Core/Mutators/BinaryExpressionMutator.cs) · [ThresholdBreakInput.cs](https://github.com/stryker-mutator/stryker-net/blob/8072f0c5cdbb64b35989102ebd45ffdb23f60eba/src/Stryker.Configuration/Options/Inputs/ThresholdBreakInput.cs) · [ExitCodes.cs](https://github.com/stryker-mutator/stryker-net/blob/8072f0c5cdbb64b35989102ebd45ffdb23f60eba/src/Stryker.Configuration/ExitCodes.cs) · [stryker-on-stryker.yaml](https://github.com/stryker-mutator/stryker-net/blob/8072f0c5cdbb64b35989102ebd45ffdb23f60eba/.github/workflows/stryker-on-stryker.yaml) · [unit-test.yaml](https://github.com/stryker-mutator/stryker-net/blob/8072f0c5cdbb64b35989102ebd45ffdb23f60eba/.github/workflows/unit-test.yaml) · [SKILL.md](https://github.com/stryker-mutator/stryker-net/blob/8072f0c5cdbb64b35989102ebd45ffdb23f60eba/.github/skills/run-stryker/SKILL.md) |
+
+## Bổ sung 27/12/2026 (bài 10 repo Software Factory)
+
+Bối cảnh và nhận xét cả danh sách: [mục 20](../20-claude-plugins-ecosystem/README.md#bổ-sung-27122026-bài-10-repo-để-xây-software-factory-của-lauren-tan).
+
+<a id="ch-antithesishq-bombadil"></a>
+
+### Bombadil
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/antithesishq/bombadil |
+| Mô tả | Kiểm thử theo tính chất cho giao diện web và terminal, viết bằng Rust. Bạn khai điều **luôn phải đúng** bằng TypeScript; công cụ tự bấm, gõ, cuộn ngẫu nhiên và báo khi điều đó bị vi phạm |
+| Ai duy trì | Antithesis (công ty bán nền tảng kiểm thử tất định) |
+| License | MIT (tệp `LICENCE`) |
+| Phiên bản | 0.9.0, chưa 1.0, bản này có thay đổi phá vỡ. Commit mới nhất 21/12/2026 |
+| Cài | `npm i -D @antithesishq/bombadil`, có action GitHub và ảnh Docker. macOS và Linux; tài liệu không nêu Windows. Ghim đúng phiên bản |
+| Bắt đầu | `bombadil browser test --time-limit=1m <url>` với bộ tính chất mặc định, xem lại bằng `bombadil browser inspect <tệp vết>`; lịch đêm chạy dài hơn. `bombadil skill` cài hướng dẫn cho agent |
+| Khác Playwright | Playwright kiểm **luồng đã biết**; Bombadil tìm **điều chưa nghĩ tới**. Dùng thêm, không thay. Lỗi tìm được thì viết lại thành test cố định |
+| Rủi ro và giới hạn | - Nó bấm thật vào mọi thứ: chỉ chạy trên môi trường thử, dữ liệu giả, giới hạn bằng `--allow-url`; đừng trỏ vào production.<br>- Phát lại lỗi không chắc luôn thành công (tài liệu nói rõ).<br>- Rút gọn vết lỗi và chạy Firefox qua BiDi còn thử nghiệm.<br>- `--quest-upload` gửi vết ra dịch vụ ngoài, chỉ khi bạn bật |
+| Chưa kiểm | Không cài, không chạy; chưa đọc mã Rust |
+| Số liệu | 4.394★ (GitHub search API, 27/12/2026) |
+| Phiên bản đã đọc | `7e3056c32f31b85a186230ad52d779778df79b29` · docs-read |
+| Nguồn | [README.md](https://github.com/antithesishq/bombadil/blob/7e3056c32f31b85a186230ad52d779778df79b29/README.md) · [LICENCE](https://github.com/antithesishq/bombadil/blob/7e3056c32f31b85a186230ad52d779778df79b29/LICENCE) · [CHANGELOG.md](https://github.com/antithesishq/bombadil/blob/7e3056c32f31b85a186230ad52d779778df79b29/CHANGELOG.md) · [Cargo.toml](https://github.com/antithesishq/bombadil/blob/7e3056c32f31b85a186230ad52d779778df79b29/Cargo.toml) · [docs/manual/src/01-introduction.md](https://github.com/antithesishq/bombadil/blob/7e3056c32f31b85a186230ad52d779778df79b29/docs/manual/src/01-introduction.md) · [docs/manual/src/02-getting-started.md](https://github.com/antithesishq/bombadil/blob/7e3056c32f31b85a186230ad52d779778df79b29/docs/manual/src/02-getting-started.md) · [docs/manual/src/04-workflows.md](https://github.com/antithesishq/bombadil/blob/7e3056c32f31b85a186230ad52d779778df79b29/docs/manual/src/04-workflows.md) · [.agents/skills/fuzzing-with-bombadil/SKILL.md](https://github.com/antithesishq/bombadil/blob/7e3056c32f31b85a186230ad52d779778df79b29/.agents/skills/fuzzing-with-bombadil/SKILL.md) · [.github/workflows/ci.yml](https://github.com/antithesishq/bombadil/blob/7e3056c32f31b85a186230ad52d779778df79b29/.github/workflows/ci.yml) |
+
+<a id="ch-tlaplus"></a>
+
+### TLA+ (TLC)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/tlaplus/tlaplus |
+| Mô tả | Ngôn ngữ mô tả hệ thống và bộ kiểm TLC: viết mô hình các bước, TLC duyệt mọi thứ tự xảy ra trong phạm vi khai báo và in chuỗi bước dẫn tới lỗi |
+| Ai duy trì | TLA⁺ Foundation |
+| License | MIT |
+| Phiên bản | README nói mỗi commit được đẩy lên bản 1.8.0 (vẫn là bản cuốn chiếu); CI nên ghim đúng tệp `tla2tools.jar` kèm mã băm. Commit mới nhất 26/12/2026 |
+| Cài | Java 11 trở lên, một tệp `tla2tools.jar`, hoặc tiện ích VS Code. Toolbox trên Eclipse **không còn được bảo trì** (README) |
+| Dùng khi | Tranh chấp đồng thời, thử lại, khoá, hàng đợi, đồng bộ nhiều nút: chỗ test thường không tạo ra được đúng thứ tự gây lỗi |
+| Giới hạn | - Kiểm **mô hình**, không kiểm mã. Mã lệch mô hình thì kết quả vô nghĩa, nên phải ghi mô hình phủ tệp nào và cập nhật cùng lúc.<br>- Chỉ đúng trong phạm vi đã khai, ví dụ 3 nút, 2 lần thử lại; số trạng thái phình rất nhanh.<br>- TLC không xử lý số lớn hơn 2³¹ − 1 (`current-tools.md`) |
+| Kiểm thử | CI chạy bộ test trên Ubuntu, macOS, Windows; action ghim SHA |
+| Chưa kiểm | Không chạy TLC |
+| Số liệu | 3.532★ (GitHub search API, 27/12/2026) |
+| Phiên bản đã đọc | `52a6ba2d8259ab43c365cc525d4f36e4da2986c9` · docs-read |
+| Nguồn | [README.md](https://github.com/tlaplus/tlaplus/blob/52a6ba2d8259ab43c365cc525d4f36e4da2986c9/README.md) · [LICENSE](https://github.com/tlaplus/tlaplus/blob/52a6ba2d8259ab43c365cc525d4f36e4da2986c9/LICENSE) · [USE.md](https://github.com/tlaplus/tlaplus/blob/52a6ba2d8259ab43c365cc525d4f36e4da2986c9/USE.md) · [CONTRIBUTING.md](https://github.com/tlaplus/tlaplus/blob/52a6ba2d8259ab43c365cc525d4f36e4da2986c9/CONTRIBUTING.md) · [general/docs/current-tools.md](https://github.com/tlaplus/tlaplus/blob/52a6ba2d8259ab43c365cc525d4f36e4da2986c9/general/docs/current-tools.md) · [.github/workflows/pr.yml](https://github.com/tlaplus/tlaplus/blob/52a6ba2d8259ab43c365cc525d4f36e4da2986c9/.github/workflows/pr.yml) |
+
+<a id="ch-lean4"></a>
+
+### Lean 4
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/leanprover/lean4 |
+| Mô tả | Ngôn ngữ lập trình hàm kiêm trợ lý chứng minh: viết định lý về thuật toán, nhân Lean kiểm từng bước chứng minh |
+| License | Apache-2.0. Bản nhị phân đóng kèm GMP và glibc (LGPL), LLVM, CaDiCaL; xem `LICENSES` trước khi phát hành lại |
+| Phiên bản | Nhánh chính đang là 4.39 (chưa phát hành). Ra bản khoảng mỗi tháng, chưa cam kết tương thích ngược mạnh, nên ghim phiên bản |
+| Dùng khi | Một thuật toán nhỏ, sai là rất đắt, và cần đúng ở **mọi** kích thước chứ không chỉ trong giới hạn: tính tiền, mã hoá, trình phân tích. Phần lớn app web không cần |
+| Bẫy khi để AI viết chứng minh | - Lean chỉ xác nhận mệnh đề **đã viết** được chứng minh, không biết đó có phải điều bạn muốn; người phải đọc mệnh đề.<br>- Dấu tích xanh vẫn hiện khi còn `sorry` (chỗ bỏ trống).<br>- Cổng CI nên chạy `#print axioms`: chỉ chấp nhận `propext`, `Classical.choice`, `Quot.sound`; thấy `sorryAx` hoặc tiên đề lạ là trượt ([tài liệu kiểm chứng minh](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)) |
+| Giới hạn | Chứng minh về mô hình viết trong Lean không tự áp vào mã Python hay TypeScript đang chạy |
+| Đóng góp | Repo tự đóng PR của người ngoài nhóm quen; báo lỗi qua issue |
+| Chưa kiểm | Không cài, không chạy |
+| Số liệu | 11.226★ (GitHub search API, 27/12/2026) |
+| Phiên bản đã đọc | `c2d55cda014646dd97e790743207ee6cdfb0f106` · docs-read |
+| Nguồn | [README.md](https://github.com/leanprover/lean4/blob/c2d55cda014646dd97e790743207ee6cdfb0f106/README.md) · [LICENSE](https://github.com/leanprover/lean4/blob/c2d55cda014646dd97e790743207ee6cdfb0f106/LICENSE) · [LICENSES](https://github.com/leanprover/lean4/blob/c2d55cda014646dd97e790743207ee6cdfb0f106/LICENSES) · [CONTRIBUTING.md](https://github.com/leanprover/lean4/blob/c2d55cda014646dd97e790743207ee6cdfb0f106/CONTRIBUTING.md) · [RELEASES.md](https://github.com/leanprover/lean4/blob/c2d55cda014646dd97e790743207ee6cdfb0f106/RELEASES.md) · [src/CMakeLists.txt](https://github.com/leanprover/lean4/blob/c2d55cda014646dd97e790743207ee6cdfb0f106/src/CMakeLists.txt) |

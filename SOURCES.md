@@ -2645,3 +2645,21 @@ Cách làm: `git ls-remote` địa chỉ cũ, tìm cùng tên hoặc cùng chủ
 - [llms.txt](https://llmstxt.org/)
 - [Write the Docs, tài liệu như mã](https://www.writethedocs.org/guide/docs-as-code/)
 - [W3C, cây quyết định cho ảnh](https://www.w3.org/WAI/tutorials/images/decision-tree/)
+
+## Bổ sung 2026-12-27 (bài 10 repo Software Factory)
+
+- [cursor/plugins](https://github.com/cursor/plugins) tại `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1`.
+- [poteto/how](https://github.com/poteto/how) tại `b1ef42969ea7a2bb50aa26c2480274828a0385e7`.
+- [poteto/noodle](https://github.com/poteto/noodle) tại `82d2921c52370f23f29086de81ccfb600939c037`.
+- [poteto/brainmaxxing](https://github.com/poteto/brainmaxxing) tại `ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc`.
+- [poteto/verification-skill-example](https://github.com/poteto/verification-skill-example) tại `d5abe70d0d8c671672b6cef4069363f26c488feb`.
+- [antithesishq/bombadil](https://github.com/antithesishq/bombadil) tại `7e3056c32f31b85a186230ad52d779778df79b29`.
+- [tlaplus/tlaplus](https://github.com/tlaplus/tlaplus) tại `52a6ba2d8259ab43c365cc525d4f36e4da2986c9`.
+- [leanprover/lean4](https://github.com/leanprover/lean4) tại `c2d55cda014646dd97e790743207ee6cdfb0f106`.
+- [react/react, thư mục compiler](https://github.com/react/react/tree/599f5cd016e136d27f191af4312be13d20284397/compiler) tại `599f5cd016e136d27f191af4312be13d20284397`.
+- [microsoft/playwright](https://github.com/microsoft/playwright) tại `08ed21cb8b9bf5257839baf867acffcb5a1e2ad4`.
+- [Claude Code, hook](https://code.claude.com/docs/en/hooks), phần matcher.
+- [React Compiler, giới thiệu](https://react.dev/learn/react-compiler/introduction)
+- [Lean, kiểm chứng minh](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
+- [Bản chép lời buổi trò chuyện của Lauren Tan](<https://mwolf.dev/library/live-poteto-creator-of-pstack-on-shipping-1-000-s-of-pr-s-a-month-at-spacex/live-poteto-creator-of-pstack-on-shipping-1-000-s-of-pr-s-a-month-at-spacex>), bên thứ ba chép tự động, đọc phần đầu.
+- [Redreamality, phân tích bài nói của Lauren Tan](https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/), bên thứ ba.

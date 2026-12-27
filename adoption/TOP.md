@@ -1,6 +1,6 @@
 <!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->
 
-# Kho áp dụng: 415 hồ sơ từ 8 điểm
+# Kho áp dụng: 417 hồ sơ từ 8 điểm
 
 Sắp xếp theo điểm giảm dần. Xem [RUBRIC](RUBRIC.md) để hiểu điểm và giới hạn của nó.
 
@@ -12,6 +12,7 @@ Sắp xếp theo điểm giảm dần. Xem [RUBRIC](RUBRIC.md) để hiểu đi�
 | 9 | [PydanticAI](../02-agent-frameworks/README.md#core-framework-semantics) | dựng agent/đa agent có điều phối | MIT | đọc mã 2026-11-02 | — | typed; |
 | 9 | [QM](../02-agent-frameworks/README.md#anhkysuai-2026-11-23-qm) | dựng agent/đa agent có điều phối | MIT | đọc mã 2026-11-23 | — | Agent cho nhóm dùng qua Slack/web với workspace, lịch chạy và bộ nhớ theo người/phòng. |
 | 9 | [ai-memory](../10-local-llm-rag-memory/README.md#6h-hồ-sơ-akitaonrailsai-memory-bộ-nhớ-dài-hạn-dùng-chung-cho-20-coding-agent-wiki-markdown-trong-git-mặc-định-không-gọi-llm-ảnh-readme-người-dùng-gửi-đọc-mã-8112026) | nhớ giữa các phiên/agent | MIT | đọc mã 2026-11-08 | — | Bộ nhớ dài hạn dùng chung cho 20+ coding agent (Claude Code, Codex, Cursor, Gemini CLI…) của Fabio Akita: một binary Rust, wiki Markdown trong git là… |
+| 9 | [brainmaxxing](../20-claude-plugins-ecosystem/README.md#ch-poteto-brainmaxxing) | nhớ giữa các phiên/agent | MIT | đọc mã 2026-12-27 | — | Bộ nhớ Markdown cho Claude Code (brain/, mở bằng Obsidian), 6 skill và 16 nguyên tắc. |
 | 9 | [agent-desktop](../11-browser-computer-use-sandbox/README.md#3h-hồ-sơ-vercel-labsagent-desktop-computer-use-cho-ai-agent-qua-accessibility-tree-trên-macos-windows-linux-ảnh-readme-người-dùng-gửi-đọc-mã-6112026) | agent điều khiển trình duyệt/máy | Apache-2.0 | đọc mã 2026-11-06 | — | Computer use cho AI agent qua accessibility tree (macOS AX, Windows UI Automation, Linux AT-SPI), không ảnh chụp hay model; |
 | 9 | [Browser Use WebUI](../11-browser-computer-use-sandbox/README.md#anhkysuai-2026-11-23-browser-use-web-ui) | agent điều khiển trình duyệt/máy | MIT | đọc mã 2026-11-23 | — | Giao diện Gradio để cấu hình và chạy tác vụ browser-use với nhiều nhà cung cấp model. |
 | 9 | [morunai/overtake](../11-browser-computer-use-sandbox/README.md#ub-overtake) | agent điều khiển trình duyệt/máy | MIT | đọc mã 2026-12-19 | — | Tiện ích Chrome MV3 + broker cục bộ + MCP server: agent điều khiển cửa sổ 'Space' riêng trong hồ sơ Chrome thật đã đăng nhập, có chuyển quyền người ↔… |
@@ -236,6 +237,7 @@ Sắp xếp theo điểm giảm dần. Xem [RUBRIC](RUBRIC.md) để hiểu đi�
 | 8 | [signoff-ui](../06-ui-ux-design/README.md#n2-signoff-ui) | giao diện cho agent/generative UI | MIT | đọc mã 2026-11-23 | — | Thư viện React duyệt diff nhiều file và duyệt lệnh agent với luật allow/deny có phạm vi, trả kết quả có kiểu cho agent. |
 | 8 | [BrowserAct youtube-api-skill (browser-act/skills)](../19-agentic-video-media/README.md#xlsx-2026-11-23-browser-act-youtube-api-skill) | agent điều khiển trình duyệt/máy | MIT | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Phạm vi youtube-api-skill của browser-act/skills (103 SKILL.md): client Python gọi workflow template đám mây BrowserAct bằng BROWSERACT_API_KEY, poll… |
 | 8 | [Lightpanda](../11-browser-computer-use-sandbox/README.md#anhkysuai-2026-11-23-lightpanda) | agent điều khiển trình duyệt/máy | AGPL-3.0-only | đọc mã 2026-11-23 | — | Trình duyệt headless viết bằng Zig cho tự động hóa và thu thập web. |
+| 8 | [how (poteto)](../20-claude-plugins-ecosystem/README.md#ch-poteto-how) | hiểu repo lớn, đồ thị mã | MIT | đọc mã 2026-12-27 | — | Skill /how giải thích kiến trúc một phần mã, có chế độ phê bình 3 model. |
 | 8 | [Trail-code (graft)](../16-docs-tools/README.md#2j-hồ-sơ-trailhqtrail-code-trail-code-tên-cũ-graft-bản-đồ-code--learnings-cho-coding-agent-telemetry-bật-mặc-định-ảnh-readme-người-dùng-gửi-đọc-mã-3112026) | hiểu repo lớn, đồ thị mã | MIT | đọc mã 2026-11-03 | có điểm ghi (chưa xác minh) | Context layer cho coding agent: graft map (tree-sitter, chỉ mục hàm/caller, markdown dưới graft/, auto-sync) + learnings đội trong .trail/ qua git +… |
 | 8 | [AI Marketing Skills (Single Grain)](../20-claude-plugins-ecosystem/README.md#xlsx-2026-11-23-ericosiu-ai-marketing-skills) | bộ skill/hook/lệnh cho harness (Claude Code, Codex…) | MIT | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | 45 skill marketing/sales-ops của Single Grain, nhiều script Python (enrich, outbound sender, gong); |
 | 8 | [CRA Readiness Skill](../20-claude-plugins-ecosystem/README.md#n2-cra-readiness-skill) | bộ skill/hook/lệnh cho harness (Claude Code, Codex…) | Apache-2.0 | đọc mã 2026-11-23 | có điểm ghi (chưa xác minh) | Skill trung lập agent đánh giá mức sẵn sàng theo Quy định (EU) 2024/2847 (CRA): ghim văn bản Công báo bằng SHA-256, sinh danh mục điều khoản có thể đ… |
