@@ -1,5 +1,7 @@
 # Chọn công cụ theo bài toán
 
+> Cần quy trình đầy đủ cho một nhóm (ngưỡng đạt, các bước, lỗi hay gặp, câu giao việc): xem [recipes/](recipes/README.md).
+
 **Mặc định khi phát triển web** — [SEO, AEO, GEO, AIO và SXO](39-web-seo-geo/README.md) từ thiết kế URL đến nghiệm thu và đo chuyển đổi. Phân loại trang công khai và riêng tư trước khi chọn công cụ.
 
 **Tra nhanh:** [PLAYBOOK.md](PLAYBOOK.md) gom 98 skill/tính năng đã chắt lọc kèm các bước áp dụng cùng đề xuất mới cho UI/UX và mười nhóm khác (hai đợt); [STANDARDS.md](STANDARDS.md) ghi trạng thái chuẩn và quy định kèm mức xác minh; [catalog/](catalog/README.md) liệt kê mọi hồ sơ theo nhóm → danh mục → danh mục con.

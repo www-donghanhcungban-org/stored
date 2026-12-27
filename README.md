@@ -300,7 +300,7 @@ Mở rộng 2/11/2026: cả 23 mục cũ có thêm ma trận chọn, ngữ nghĩ
 - **Sản phẩm và vận hành:** backup job chưa chứng minh restore; exposure khác assignment; i18n fallback/HTTP200 docs chưa chứng minh đúng locale/version; WASM tự host cần cấu hình trước khởi tạo.
 - **Quyền sử dụng:** lakeFS BUSL khác DVC Apache; Unsloth core/Studio/CLI, công cụ analytics core/enterprise và OCR code/weights có license theo thành phần. Mọi hồ sơ mới ghi nguồn tại commit được đọc; chưa chạy mã/benchmark upstream.
 
-[GUIDES.md](GUIDES.md) giúp chọn theo tác vụ; [METHOD.md](METHOD.md) quy định bằng chứng và tuổi dữ liệu. CI kiểm JSON/CSV từng ô, metadata và neo hồ sơ; CI của kho không xác nhận mọi claim upstream.
+**[recipes/](recipes/README.md) là cách làm từng nhóm: ngưỡng đạt, thứ tự bước, công cụ tối thiểu và câu giao việc, phủ đủ 72 category.** [GUIDES.md](GUIDES.md) giúp chọn theo tác vụ; [METHOD.md](METHOD.md) quy định bằng chứng và tuổi dữ liệu. CI kiểm JSON/CSV từng ô, metadata và neo hồ sơ; CI của kho không xác nhận mọi claim upstream.
 
 ### 34. Kiểm ảnh "5 vị trí cần đặt guardrails" (2/11/2026): vị trí đúng, ví dụ công cụ cần đổi, và thiếu điều kiện dừng
 
