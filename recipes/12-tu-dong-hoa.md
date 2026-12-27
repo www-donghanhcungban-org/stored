@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `workflow-automation`, `durable-execution`, `low-code`, `scheduling`, `project-management`.
 
+> Làm một việc cụ thể: xem [tự động hóa theo 13 loại việc](12-tu-dong-hoa-chi-tiet.md) (việc theo lịch, n8n, duyệt nhiều cấp, hóa đơn, email).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |

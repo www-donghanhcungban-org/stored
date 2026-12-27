@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `speech`, `image-gen`, `computer-vision`.
 
+> Làm một việc cụ thể: xem [giọng nói, ảnh, thị giác máy theo 13 loại việc](03-giong-noi-hinh-anh-chi-tiet.md) (chép lời, đọc tiếng Việt, tạo ảnh, kiểm lỗi bằng camera).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |

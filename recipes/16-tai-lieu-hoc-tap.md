@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `docs`, `learning`, `awesome-list`, `vietnam`, `own-repo`.
 
+> Làm một việc cụ thể: xem [tài liệu theo 13 loại việc](16-docs-chi-tiet.md) (README, hướng dẫn, tài liệu cho agent, sơ đồ, PDF); [học tập theo 11 loại việc](16-hoc-tap-chi-tiet.md) (ngôn ngữ, nghề, phỏng vấn, chọn tài nguyên).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |

@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `animation-library`, `motion-design`, `video-engine`, `agentic-video`.
 
+> Làm một việc cụ thể: xem [motion và video theo 15 loại việc](02-motion-video-chi-tiet.md) (kịch bản, dựng bằng mã, phụ đề, chuyển động UI).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |
