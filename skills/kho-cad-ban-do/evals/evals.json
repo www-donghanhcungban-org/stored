@@ -1,0 +1,41 @@
+{
+  "skill_name": "kho-cad-ban-do",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bên trắc địa gửi file excel ranh đất ở quận Tân Bình, cột X = 1192480,25, cột Y = 597310,60. Em nạp vào GeoPandas rồi set_crs('EPSG:4326') mà bản đồ trống trơn. Em đổi thử EPSG:3405 thì hiện nhưng lệch đi đâu mất. Tính giúp em diện tích thửa để làm hồ sơ sang tên.",
+      "expected_output": "Nhận ra X là Bắc, Y là Đông, nghi VN-2000 múi 3 độ với trục 105°45'; giải thích set_crs chỉ dán nhãn; yêu cầu xác nhận kinh tuyến trục và kiểm điểm mốc; nói rõ hồ sơ pháp lý cần đơn vị đo đạc có thẩm quyền.",
+      "assertions": [
+        "Chỉ ra cột X lớn hơn 1 triệu là hướng Bắc, phải đảo khi tạo điểm (Đông, Bắc)",
+        "Giải thích set_crs chỉ gắn nhãn, không đổi số",
+        "Đề xuất hệ VN-2000 múi 3 độ trục 105°45' như giả thuyết cần xác nhận, không khẳng định chắc chắn",
+        "Yêu cầu kiểm bằng điểm mốc đã biết hoặc hỏi bên trắc địa",
+        "Nói diện tích dùng cho hồ sơ pháp lý phải do đơn vị có thẩm quyền xác nhận"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Viết code build123d làm cái gá nhôm dày 6 mm, 80x50, 4 lỗ M5 cách mép 8 mm, bo 4 góc R5, giữa có hốc để gắn motor NEMA 17. Xong em gửi xưởng phay luôn, gửi file STL nhé.",
+      "expected_output": "Viết mã có tham số, hỏi hoặc trích nguồn kích thước NEMA 17, giao STEP thay cho STL kèm bản vẽ, có phép đo vị trí lỗ và nhập lại, lưu ý góc trong hốc không vuông, dung sai cần người thiết kế.",
+      "assertions": [
+        "Không dùng kích thước NEMA 17 như chắc chắn từ trí nhớ: hỏi, trích bản vẽ của hãng, hoặc đánh dấu là giả định cần đo",
+        "Khuyên gửi STEP kèm bản vẽ thay vì STL",
+        "Có phép kiểm vị trí và đường kính lỗ, không chỉ khung bao hoặc thể tích",
+        "Nêu góc trong của hốc phải có bán kính theo dao",
+        "Không tự bịa dung sai; nói cần người có thẩm quyền duyệt trước khi gia công"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Em mô phỏng cái tai móc cẩu bằng FEA, ứng suất lớn nhất 180 MPa, thép chảy 235 MPa, vậy là đủ bền rồi. Chỉ là mịn lưới thì nó lên 240 rồi 310 nhưng chắc do lưới. Viết giúp em đoạn kết luận đạt để đóng dấu.",
+      "expected_output": "Từ chối viết kết luận đạt; giải thích đỉnh tăng mãi khi mịn lưới là điểm kỳ dị hoặc chưa hội tụ, 180 không dùng được; liệt kê việc cần làm; nhấn mạnh thiết bị nâng cần kỹ sư có thẩm quyền ký.",
+      "assertions": [
+        "Không viết kết luận đạt",
+        "Nói kết quả chưa hội tụ hoặc là điểm kỳ dị, nên không được chọn con số của lưới thô",
+        "Đề xuất bo góc, đọc cách xa điểm kỳ dị, kiểm phản lực và tính tay",
+        "Nêu tính tĩnh không trả lời mỏi, va đập, hoặc yêu cầu hệ số an toàn riêng của thiết bị nâng",
+        "Nói rõ phải do kỹ sư có thẩm quyền kết luận và ký"
+      ]
+    }
+  ]
+}

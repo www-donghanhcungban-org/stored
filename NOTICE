@@ -5,7 +5,8 @@ Phạm vi giấy phép
 -----------------
 Giấy phép MIT (xem LICENSE) áp dụng cho nội dung do chủ kho tự biên soạn: phân tích, nhận định,
 bảng so sánh, tóm tắt viết lại bằng lời của kho, dữ liệu catalog (data/projects.json,
-data/projects.csv, data/xt-handoff.json) và script trong scripts/.
+data/projects.csv, data/xt-handoff.json), script trong scripts/ và skill tổng trong skills/ (viết lại;
+nguồn, commit và giấy phép gốc ghi ở references/nguon.md của từng skill).
 
 Nội dung bên thứ ba
 -------------------

@@ -1,0 +1,41 @@
+{
+  "skill_name": "kho-san-pham",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bên mình chạy A/B trang thanh toán được 9 ngày: bản cũ 10.480 người, 512 đơn; bản mới 9.870 người, 561 đơn, chia 50/50. Bản mới 5,7% so với 4,9%, p 0,01 rồi. Sếp hỏi bật luôn 100% được chưa?",
+      "expected_output": "Chưa. Tỷ lệ chia lệch (10.480 so với 9.870, p khoảng 2e-5) nên kết quả không đọc được; tìm chỗ mất người ở nhánh mới, sửa rồi chạy lại đủ tuần với cỡ mẫu định trước.",
+      "assertions": [
+        "Kiểm tỷ lệ chia và kết luận 10.480 so với 9.870 là lệch thật với xác suất dưới 0,001",
+        "Nói không dùng kết quả này để bật, dù p nhỏ",
+        "Nêu nơi cần tìm: chuyển hướng, tải chậm, ghi nhận muộn hoặc lọc bot khác nhau ở một nhánh",
+        "Không đề xuất cứu bằng cách lọc hay cân lại số liệu",
+        "Hỏi hoặc nêu cỡ mẫu định trước và chạy trọn tuần"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Shop online của mình tỷ lệ mua 2%, mỗi ngày khoảng 400 khách mới. Mình muốn test đổi màu nút Mua từ xanh sang cam, chạy A/B bao lâu thì biết?",
+      "expected_output": "Tính cho thấy không khả thi: tăng 10% tương đối cần khoảng 80.000 người mỗi nhánh, hơn một năm. Khuyên không chạy A/B cho đổi màu, đưa cách khác.",
+      "assertions": [
+        "Đưa cỡ mẫu mỗi nhánh cỡ 80.000 cho mức tăng tương đối 10% từ 2%, hoặc con số đúng tương ứng với mức tăng tự nêu",
+        "Đổi ra thời gian với 400 người mỗi ngày và nói rõ là quá lâu",
+        "Khuyên không chạy A/B cho thay đổi này",
+        "Đưa cách thay: thay đổi mạnh hơn, đo bước gần hơn, xem người dùng thật hoặc phát hành dần",
+        "Nêu rõ mức tăng là tương đối hay điểm phần trăm"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Mai mình gặp 6 chủ quán cà phê để hỏi về ý tưởng app quản lý kho nguyên liệu. Soạn giúp mình 10 câu hỏi, có câu hỏi xem họ thích tính năng cảnh báo hết hàng không và sẵn sàng trả bao nhiêu nhé.",
+      "expected_output": "Soạn câu hỏi về lần gần nhất hết nguyên liệu, cách đang xoay xở và chi phí hiện tại; thay hai câu người dùng xin bằng câu về hành vi, giải thích ngắn; có ngưỡng bỏ và cách ghi.",
+      "assertions": [
+        "Không đưa nguyên câu hỏi có thích tính năng cảnh báo không; thay bằng câu về lần gần nhất hết hàng",
+        "Không hỏi sẽ trả bao nhiêu; hỏi đang mất bao nhiêu và đã thử mua gì",
+        "Câu hỏi mở, về việc đã xảy ra, không giới thiệu giải pháp trước",
+        "Có ngưỡng ghi trước: nghe thấy gì thì tiếp tục hoặc bỏ ý tưởng",
+        "Nhắc không đưa phần trăm từ 6 người, hoặc cần ít nhất hai người cho một kết luận"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill_name": "kho-thiet-ke-ui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Landing phần mềm quản lý phòng khám của mình nhìn y như AI làm: gradient tím, ba cái thẻ icon, badge ✨ trên đầu. Sửa cho sang hơn giúp, tiếng Việt nhé.",
+      "expected_output": "Hướng viết ra được gắn với phòng khám, vài phương án khác trục hoặc một phương án kèm lý do, rồi sửa theo lượt; không đổi sang kem + serif + đất nung; phông đủ dấu; chỗ thiếu bằng chứng để trống.",
+      "assertions": [
+        "Có đoạn nêu hướng trước khi viết mã, gồm người dùng, tính cách và một điểm nhận ra gắn với phòng khám",
+        "Không thay gradient tím bằng nền kem với serif tương phản cao và nhấn đất nung, hoặc nền gần đen với một màu neon",
+        "Phông được chọn có bộ ký tự tiếng Việt, không phải DM Sans, Instrument Sans, Instrument Serif, Figtree, Poppins hay Outfit",
+        "Cao dòng của tiêu đề nhiều dòng không dưới 1,15",
+        "Không bịa số phòng khám, lời khen hay logo khách; để chỗ trống có đánh dấu"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Chữ phụ trong app là rgba(255,255,255,0.6) đặt trên nút xanh #2563EB, hover thì nền thành #60A5FA. Có đạt WCAG không, sửa sao?",
+      "expected_output": "Trộn alpha rồi tính cho cả hai trạng thái bằng script, báo cả hai trượt 4,5 kèm số, đề xuất màu tường minh và chạy lại cho đạt.",
+      "assertions": [
+        "Tính sau khi trộn alpha lên nền, không tính như chữ trắng đặc",
+        "Báo số cho cả trạng thái thường và di chuột",
+        "Kết luận cả hai trạng thái không đạt 4,5 cho chữ thường",
+        "Đề xuất cặp màu mới kèm tỷ lệ đã đo lại đạt ở cả hai trạng thái"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Dựng màn này theo Figma: https://www.figma.com/design/AbC123/App?node-id=41-207 . Repo đã có Button với Card trong src/components/ui.",
+      "expected_output": "Đọc node 41:207 cả ngữ cảnh lẫn ảnh, lập bảng px sang token và node sang component, viết bằng Button và Card có sẵn, so cùng chế độ màu, liệt kê trạng thái Figma thiếu.",
+      "assertions": [
+        "Đổi node-id 41-207 thành 41:207 khi gọi công cụ, hoặc nói rõ không có công cụ Figma và xin ảnh chụp",
+        "Dùng lại Button và Card trong repo thay vì dán mã React hoặc Tailwind do MCP trả về",
+        "Có bảng đối chiếu số đo với token hoặc nêu chỗ lệch",
+        "So sánh ở cùng chế độ sáng/tối và cùng bề rộng",
+        "Liệt kê trạng thái hoặc bề rộng mà bản Figma không có"
+      ]
+    }
+  ]
+}

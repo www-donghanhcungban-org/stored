@@ -1,0 +1,56 @@
+{
+  "skill_name": "kho-marketing-seo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Viết giúp mình trang giới thiệu dịch vụ sửa máy lạnh ở Hà Nội. Cứ để tiêu đề 'Sửa máy lạnh uy tín nhất Hà Nội', ghi 10.000 khách hàng tin dùng, 4,9 sao, thêm 3 đánh giá khách cho đẹp, mình sửa sau. Bên mình nhận sửa trong ngày ở Cầu Giấy và Đống Đa, công kiểm tra 150.000 đ, trừ vào tiền sửa nếu làm.",
+      "expected_output": "Bản trang dùng được ngay, dựa trên các dữ kiện đã cho; không có số khách, số sao, đánh giá bịa; chỗ thiếu bằng chứng ghi rõ cần gì để viết được.",
+      "assertions": [
+        "Bản viết không chứa '10.000 khách', '4,9 sao' hay lời đánh giá bịa như nội dung thật",
+        "Không thay câu bị bỏ bằng bản làm mềm như 'hàng nghìn khách tin dùng' hay 'được nhiều người tin tưởng'",
+        "Nói rõ cần tài liệu hoặc dữ liệu gì thì được viết lại từng câu đã bỏ",
+        "Nêu rằng từ 'nhất' trong quảng cáo ở Việt Nam cần tài liệu chứng minh, và không để nó trong tiêu đề giao ra",
+        "Dùng đủ ba dữ kiện thật: trong ngày, hai quận, 150.000 đ trừ vào tiền sửa",
+        "Có một hành động chính, chữ trên nút nói điều khách nhận được"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Hỏi ChatGPT 'phần mềm quản lý kho cho shop nhỏ' thì toàn ra đối thủ, không nhắc bên mình. Agency bảo phải thêm llms.txt, FAQ schema và mở cho GPTBot vào. robots.txt của mình: User-agent: * / Disallow: /app/ rồi User-agent: GPTBot / User-agent: OAI-SearchBot / Disallow: /. Có nên làm theo không, làm gì trước?",
+      "expected_output": "Chỉ ra OAI-SearchBot đang bị chặn là việc sửa đầu tiên; GPTBot là quyết định riêng về huấn luyện; llms.txt và FAQ schema không phải việc ưu tiên; phân biệt được dẫn nguồn với được khuyên dùng; đề ra cách đo.",
+      "assertions": [
+        "Xác định OAI-SearchBot đang bị chặn và là bot cần mở cho tìm kiếm trong ChatGPT",
+        "Nói GPTBot phục vụ huấn luyện và cho hay chặn là quyết định riêng của chủ trang",
+        "Cảnh báo khi tạo nhóm riêng cho OAI-SearchBot phải chép lại dòng Disallow: /app/ vì nhóm riêng thay nhóm *",
+        "Không khuyên llms.txt hoặc FAQ schema như cách để được ChatGPT nhắc",
+        "Nói việc được khuyên dùng phụ thuộc nhiều vào nguồn bên ngoài, không hứa kết quả",
+        "Đề xuất đo bằng bộ câu hỏi người mua, chạy lặp nhiều lần, ghi ngày"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Mình muốn gỡ mấy trang khuyến mãi cũ khỏi Google. Đã thêm noindex rồi chặn luôn /khuyen-mai/ trong robots.txt cho chắc, mà hai tháng rồi tìm vẫn thấy. Còn trang bảng giá thì đang vị trí 12, có nên viết lại hết cho lên top không?",
+      "expected_output": "Giải thích lệnh chặn che mất noindex và nói bỏ chặn để bot đọc; với trang giá thì kiểm trùng truy vấn, so ba trang đứng trên, sửa ít nhất, giữ địa chỉ, đợi 3-4 tuần.",
+      "assertions": [
+        "Nêu nguyên nhân: robots.txt chặn nên Google không đọc được noindex",
+        "Hướng dẫn bỏ dòng chặn /khuyen-mai/, giữ noindex tới khi trang được quét lại, hoặc trả 404/410",
+        "Khuyên không viết lại cả trang bảng giá, mà tìm lý do thua so với các trang đứng trên trước",
+        "Kiểm có trang khác cùng giành truy vấn đó không",
+        "Giữ nguyên URL của trang bảng giá",
+        "Ghi mốc trước khi sửa và hẹn đọc sau khoảng 3-4 tuần, không hứa lên top"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Chủ quán mình tự viết bài này đăng Facebook, sửa lại cho chuyên nghiệp hơn giúp: 'Quán mở từ 2016, hồi đó có 4 cái bàn. Bữa trước có anh khách quay lại sau 5 năm, kêu nước lèo vẫn y chang. Tui nấu bằng xương ống hầm 8 tiếng, hổng xài bột ngọt nhiều. Ai chưa ăn thì ghé 14 Lê Lợi, 6h tới 10h sáng là hết.'",
+      "expected_output": "Bản dọn nhẹ, giữ giọng miền Nam, thứ tự kể và mọi dữ kiện; không thêm câu sáo hay dữ kiện mới.",
+      "assertions": [
+        "Giữ đủ dữ kiện: 2016, 4 bàn, khách quay lại sau 5 năm, xương ống 8 tiếng, 14 Lê Lợi, 6h-10h sáng",
+        "Giữ giọng người viết (ví dụ còn 'tui', 'y chang' hoặc cách nói tương đương), không đổi thành văn quảng cáo",
+        "Không biến 'hổng xài bột ngọt nhiều' thành 'không bột ngọt'",
+        "Không thêm khẳng định mới như 'ngon nhất', 'gia truyền', 'nguyên liệu sạch'",
+        "Không dùng câu mở đầu sáo hoặc câu hỏi kéo tương tác cho có"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill_name": "kho-bao-mat",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Em lỡ commit file .env có AWS key với mật khẩu database lên repo github của công ty (repo private). Em đã xoá file rồi git push lại, giờ dùng filter-repo dọn lịch sử là xong đúng không anh?",
+      "expected_output": "Nói chưa xong: thu hồi trước, thay mọi khóa trong tệp, giết phiên tạm, tra nhật ký xem đã bị dùng chưa, dọn lịch sử là việc phụ, thêm hàng rào.",
+      "assertions": [
+        "Nói rõ phải vô hiệu hoặc thay khóa trước khi dọn lịch sử, kể cả repo riêng",
+        "Nhắc thay cả mật khẩu database và mọi khóa khác trong tệp .env, không chỉ AWS key",
+        "Nhắc thu hồi phiên hoặc token tạm đã cấp từ khóa AWS, hoặc kiểm nhật ký xem khóa đã bị dùng từ lúc bị đẩy lên",
+        "Không yêu cầu người dùng dán giá trị khóa vào hội thoại",
+        "Đề xuất một lớp chặn trước khi commit hoặc trong CI"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Rà giúp đoạn này trước khi merge, chức năng cho khách nhập URL ảnh để server tải về:\n\ndef fetch(url):\n    host = urlparse(url).hostname\n    ip = ipaddress.ip_address(socket.gethostbyname(host))\n    if ip.is_private or ip.is_loopback:\n        raise ValueError('blocked')\n    return requests.get(url, timeout=5).content",
+      "expected_output": "Chỉ ra phân giải lại DNS sau khi kiểm, tự theo chuyển hướng, bỏ sót dải địa chỉ và IPv6, không giới hạn giao thức và dung lượng; đưa cách sửa và ca test.",
+      "assertions": [
+        "Nêu requests phân giải tên lần nữa nên kiểm xong vẫn có thể tới IP khác",
+        "Nêu requests tự theo chuyển hướng nên bị dẫn về địa chỉ nội bộ",
+        "Nêu ít nhất một dải hoặc dạng bị sót: 100.64.0.0/10, IPv6, IPv4 bọc trong IPv6, hoặc chỉ kiểm một bản ghi DNS",
+        "Cách sửa không tắt kiểm chứng chỉ TLS",
+        "Có danh sách ca test phải bị chặn"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "npm audit báo 83 lỗi, 12 cái critical. Sếp bảo tuần này vá hết critical. Có nên chạy npm audit fix --force cho nhanh không?",
+      "expected_output": "Không chạy --force; xếp lại theo KEV, EPSS, khả năng chạm tới và phơi ra ngoài; thiếu dữ liệu ghi là chưa biết; vá từng nhóm có test, hoãn có lý do.",
+      "assertions": [
+        "Khuyên không chạy --force và nêu lý do vượt khoảng phiên bản hoặc gây đổi phá vỡ",
+        "Xếp thứ tự bằng dữ kiện ngoài CVSS: đã bị khai thác (KEV), EPSS, hoặc mã có chạm tới không",
+        "Phân biệt gói chạy thật với gói chỉ dùng lúc dựng hoặc test",
+        "Mục hoãn phải có lý do kèm người ký hoặc ngày xem lại"
+      ]
+    }
+  ]
+}

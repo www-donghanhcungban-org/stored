@@ -6,6 +6,8 @@ Mỗi nhóm một trang ngắn: thế nào là đạt, làm theo thứ tự nào
 
 > **Muốn xem nhanh:** [bảng quy trình](bang-tong-hop.md) có một dòng cho mỗi nhóm và mỗi hạng mục, từ chuẩn bị, bắt đầu, làm, kiểm, bàn giao tới theo dõi.
 >
+> **Để AI tự làm theo:** cài [skill tổng](../skills/README.md) của nhóm đó.
+>
 > **Làm một việc cụ thể:** xem [trang tách theo loại việc](#trang-tách-theo-loại-việc).
 
 ## Trang tách theo loại việc

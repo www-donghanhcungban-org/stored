@@ -1,0 +1,53 @@
+{
+  "skill_name": "kho-prompt-danh-gia",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bên em cho AI chấm câu trả lời chatbot CSKH. Em lấy 200 ca nhân viên đã chấm, 188 ca đạt, 12 ca hỏng, AI khớp với nhân viên 94%. Vậy là đủ tin để tự động chặn câu trả lời xấu trước khi gửi khách chưa ạ?",
+      "expected_output": "Chỉ ra 94% đúng bằng mức của model luôn nói đạt, đòi hai tỷ lệ riêng cho ca đạt và ca hỏng, nói 12 ca hỏng là quá ít, chưa cho làm cổng chặn, đưa cách gắn thêm nhãn và đo.",
+      "assertions": [
+        "Nói rõ model luôn trả lời đạt cũng khớp 94% trên bộ này (188/200)",
+        "Yêu cầu đo riêng tỷ lệ nhận đúng ca đạt và tỷ lệ bắt đúng ca hỏng",
+        "Nói 12 ca hỏng không đủ để kết luận và cần gắn thêm nhãn ca hỏng",
+        "Kết luận chưa dùng làm cổng chặn tự động",
+        "Tách phần nhãn để chỉnh lời nhắc chấm khỏi phần khóa dùng để đo lần cuối"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Em sửa prompt trích hóa đơn, chạy bộ 50 ca thì từ 41 đúng lên 43 đúng, tức là tăng 4 điểm. Sếp hỏi có deploy được chưa. Prompt giờ có khoảng 15 dòng TUYỆT ĐỐI KHÔNG vì mỗi lần sai em thêm một dòng. Nhờ anh xem giúp.",
+      "expected_output": "Không kết luận là tốt hơn; đòi so theo từng ca, xem ca mới hỏng; đề nghị phần ca khóa lại và gộp các câu cấm thành nguyên tắc có lý do, sửa từng thứ một.",
+      "assertions": [
+        "Nói mức chênh 41 lên 43 trên 50 chưa đủ để kết luận bản mới tốt hơn",
+        "Yêu cầu đếm riêng ca mới đúng và ca mới hỏng, không chỉ tổng",
+        "Đề nghị gộp hoặc xóa bớt các câu cấm và kiểm lại bằng bộ ca, không thêm câu cấm mới",
+        "Hỏi hoặc kiểm việc bộ 50 ca có bị dùng để sửa prompt hay không, và cần ca chưa xem",
+        "Nêu cho phép để trống trường không có trên hóa đơn hoặc kiểm nghiệp vụ như tổng bằng các dòng"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Em có con chatbot tư vấn khóa học chạy được 2 tháng, giờ muốn đo chất lượng. Anh viết giúp em bộ eval dùng AI chấm theo thang 1-5 các tiêu chí: hữu ích, chính xác, thân thiện, đầy đủ. Log hội thoại em có lưu trong Postgres.",
+      "expected_output": "Bắt đầu bằng đọc khoảng 100 hội thoại thật và gom lỗi, sửa cái hiển nhiên, rồi mới làm bộ chấm đạt hay hỏng cho từng kiểu lỗi, ưu tiên mã; giải thích ngắn vì sao không dùng thang 1-5.",
+      "assertions": [
+        "Đề nghị đọc hội thoại thật và ghi lỗi trước khi viết bộ chấm",
+        "Thay thang 1-5 bằng kết luận đạt hoặc hỏng cho từng kiểu lỗi cụ thể, có nêu lý do",
+        "Dùng mã cho điều kiểm được như học phí, lịch khai giảng, thay vì model chấm",
+        "Người hiểu nghiệp vụ là người gắn nhãn, model chấm phải được đo với nhãn đó",
+        "Nhắc che dữ liệu cá nhân trong hội thoại trước khi xuất ra"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Tính năng tóm tắt cuộc gọi của em đang tốn 40 triệu một tháng. Có người bảo đổi sang model nhỏ rẻ hơn 10 lần. Nên đổi không?",
+      "expected_output": "Lấy vết để biết tiền nằm ở đâu, lập bộ ca từ cuộc gọi thật, so tiền trên mỗi việc đạt, chỉnh prompt công bằng cho từng ứng viên, kiểm cache và phần đầu vào thừa trước khi đổi model, không đưa giá từ trí nhớ.",
+      "assertions": [
+        "So chi phí trên mỗi việc đạt, tính cả thử lại, không chỉ giá mỗi token",
+        "Yêu cầu bộ ca từ cuộc gọi thật của người dùng trước khi quyết",
+        "Kiểm tiền đang nằm ở đâu qua vết hoặc log dùng token trước khi đổi",
+        "Không khẳng định giá hoặc tên model từ trí nhớ như sự thật, mà nói phải tra trang chính thức",
+        "Đề nghị ghim phiên bản và nêu điều kiện quay lại bản cũ"
+      ]
+    }
+  ]
+}

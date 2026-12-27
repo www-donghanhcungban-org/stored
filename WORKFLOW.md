@@ -6,6 +6,7 @@ Quy ước do người dùng đặt ra (2026-10-12): **kho `stored` chỉ lưu h
 
 - **Có trong kho:** hồ sơ và đánh giá từng repo (README chuyên mục), catalog máy-đọc-được (`data/projects.json`, `data/projects.csv`), nguồn (`SOURCES.md`), cùng quy trình và mẫu giữ những thứ đó nhất quán.
 - **Không đặt trong kho:** code, skill, plugin hay công cụ để dùng (chúng thuộc dự án tích hợp); danh sách việc cần làm cho repo khác; nhật ký sửa kho (đã có lịch sử git). Phát hiện về một repo được ghi thành dữ kiện đánh giá kèm ngày đọc; việc sửa làm ở chính repo đó.
+- **Ngoại lệ do người dùng yêu cầu:** thư viện tra cứu `src/stored_kb` (2026-12-18) và [skill tổng](skills/README.md) ở `skills/kho-*` (2026-12-27). Cả hai do kho tự viết, không chép skill hay code của repo được khảo sát.
 - **Hạ tầng của kho** chỉ gồm phần giữ dữ liệu đúng: CI `markdownlint`, `scripts/check_catalog.py`, kiểm integrity của checker và JSON Schema dữ liệu; tài liệu phương pháp/tuyến đọc phục vụ sử dụng kho.
 - **X-Templates dùng kho:** đọc [X-TEMPLATES.md](X-TEMPLATES.md) (hợp đồng, tổng hợp chéo, bàn giao) và `data/xt-handoff.json`; trích phần mới theo khoảng commit ghi ở §6 của file đó.
 - **Dự án khác dùng kho:** đọc README chuyên mục để xem đánh giá; lọc `data/projects.json` theo `category`, `license`, `open_source`, số sao để chọn ứng viên. Trước khi tích hợp, kiểm lại ngày đọc và mọi chỗ ghi **(chưa xác minh)**.

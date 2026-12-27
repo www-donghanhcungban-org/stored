@@ -2,13 +2,15 @@
 
 > Tổng hợp và phân tích các dự án nổi bật (chủ yếu trên GitHub) về lập trình, AI coding agent, agent framework, agentic loop, giao thức agent, low-code LLM, UI/UX & design, đánh giá/quan sát LLM, và các "awesome list" học tập.
 >
-> **Phạm vi:** kho chỉ lưu hồ sơ repo và đánh giá để các dự án khác tham khảo và tích hợp; không chứa code hay công cụ để dùng (xem [WORKFLOW.md](WORKFLOW.md)).
+> **Phạm vi:** kho chỉ lưu hồ sơ repo và đánh giá để các dự án khác tham khảo và tích hợp; không chứa code hay công cụ của dự án được khảo sát (xem [WORKFLOW.md](WORKFLOW.md)). Ngoại lệ là phần kho tự viết: thư viện tra cứu `src/stored_kb` và [skill tổng](skills/README.md).
 >
 > **Khảo sát ban đầu:** 2026-10-12 · **Catalog cập nhật:** 2026-11-23 · **Phương pháp:** tìm kiếm web + đối chiếu nhiều nguồn (blog so sánh, trang GitHub, tài liệu chính thức, bài báo học thuật). Số sao GitHub là **ước lượng tại thời điểm khảo sát** (Q3–Q4/2026) và sai lệch giữa các nguồn; xem từng mục để biết nguồn.
 
 ---
 
 ## Bắt đầu theo nhu cầu
+
+**Cho AI làm việc luôn:** [28 skill tổng](skills/README.md), mỗi nhóm việc một skill, cài vào Claude Code bằng một dòng lệnh.
 
 **Mặc định khi phát triển web** — [SEO, AEO, GEO, AIO và SXO](39-web-seo-geo/README.md) từ thiết kế URL đến nghiệm thu và đo chuyển đổi. Phân loại trang công khai và riêng tư trước khi chọn công cụ.
 

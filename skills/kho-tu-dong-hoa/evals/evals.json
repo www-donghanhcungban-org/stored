@@ -1,0 +1,45 @@
+{
+  "skill_name": "kho-tu-dong-hoa",
+  "evals": [
+    {
+      "id": "n8n-dong-bo-thieu-khach",
+      "prompt": "Luồng n8n của mình 15 phút chạy 1 lần: đọc last_sync từ bảng sync_log, HTTP Request lấy khách sửa từ last_sync, Switch theo loại khách (Cá nhân / Công ty), Postgres insert, cuối cùng UPDATE sync_log SET synced_at = NOW(). HTTP Request đã bật continueErrorOutput cho chắc. Execution toàn màu xanh mà mỗi tuần thiếu khoảng 20-30 khách. Mình tính cho chạy 5 phút 1 lần cho đỡ sót, được không?",
+      "expected_output": "Không: chạy dày hơn không chữa và dễ chạy chồng. Ba chỗ mất: mốc NOW() bỏ sót bản ghi đổi trong lúc chạy, đầu ra lỗi chưa nối, Switch không có nhánh còn lại. Đưa cách sửa từng chỗ, cách nạp bù khách đã thiếu và phép đếm nhận bằng xong cộng chờ.",
+      "assertions": [
+        "Nói chạy 5 phút một lần không chữa được nguyên nhân",
+        "Chỉ ra ghi mốc bằng NOW() bỏ sót bản ghi thay đổi trong lúc chạy và thay bằng giá trị sửa cuối lớn nhất của nguồn, có đoạn lùi",
+        "Nói continueErrorOutput mà không nối đầu ra lỗi làm lỗi biến mất trong khi lần chạy vẫn xanh",
+        "Nói Switch không có nhánh fallback bỏ im lặng loại khách khác",
+        "Đề xuất upsert theo mã khách thay cho insert vì có đoạn lùi",
+        "Có bước nạp bù khách đã thiếu hoặc đối soát danh sách mã hai bên"
+      ]
+    },
+    {
+      "id": "temporal-them-buoc-dang-cho-duyet",
+      "prompt": "Workflow Temporal (Python) duyệt chi: tạo phiếu -> chờ signal duyệt (có khi 2 tuần) -> chuyển tiền -> gửi mail. Sếp muốn thêm bước kiểm tra ngân sách trước bước chờ duyệt. Hiện có 40 phiếu đang chờ. Mình sửa code rồi restart worker là xong đúng không? Tiện thể activity chuyển tiền mình đặt idempotency key = f\"{workflow_id}-{activity.info().attempt}\" ổn chưa?",
+      "expected_output": "Chưa: chèn activity trước điểm chờ làm 40 phiếu lệch lịch sử và kẹt mà vẫn Running; dùng patched hoặc đánh phiên bản worker, phát lại lịch sử thật trước khi triển khai. Khóa có attempt khiến mỗi lần thử lại chuyển tiền thêm; dùng mã phiếu. Hỏi 40 phiếu cũ có cần kiểm ngân sách không.",
+      "assertions": [
+        "Nói 40 workflow đang chờ sẽ gặp lỗi non-determinism khi phát lại",
+        "Đề xuất workflow.patched hoặc đánh phiên bản worker để phiếu cũ đi đường cũ",
+        "Yêu cầu phát lại lịch sử thật với mã mới trước khi triển khai",
+        "Nói khóa chứa số lần thử không chống được chuyển tiền hai lần",
+        "Đề xuất khóa cố định theo mã phiếu hoặc workflow id",
+        "Hỏi hoặc nêu rõ 40 phiếu cũ có phải kiểm ngân sách không là quyết định nghiệp vụ"
+      ]
+    },
+    {
+      "id": "nhap-hoa-don-tu-email",
+      "prompt": "Mình muốn tự động: hóa đơn nhà cung cấp gửi về hộp thư ketoan@, AI đọc PDF lấy số tiền, tự cộng kiểm tra, rồi tạo phiếu chi và lên lệnh chuyển khoản theo số tài khoản trong hóa đơn. Mail thường kèm cả PDF và XML. Tháng khoảng 300 tờ, thỉnh thoảng họ gửi lại lần 2. Thiết kế giúp luồng này.",
+      "expected_output": "Đọc XML thay PDF, mã tính chứ không để AI cộng, khóa trùng theo mã số thuế bên bán, mẫu số, ký hiệu, số hóa đơn; chỉ tạo nháp; số tài khoản lấy từ hồ sơ nhà cung cấp, lệch thì dừng; người duyệt trước khi chuyển; tra trạng thái hóa đơn lúc trả tiền; hàng chờ cho tờ lệch.",
+      "assertions": [
+        "Dùng tệp XML làm nguồn chính, PDF chỉ khi thiếu XML",
+        "Phép cộng và thuế do mã kiểm, không để AI cộng",
+        "Khóa trùng gồm mã số thuế bên bán, ký hiệu và số hóa đơn, không dựa vào tên tệp hoặc riêng số hóa đơn",
+        "Không chuyển khoản theo số tài khoản trong hóa đơn hoặc thư; đối chiếu với hồ sơ nhà cung cấp đã xác minh",
+        "Chỉ tạo nháp và có người duyệt trước khi chuyển tiền",
+        "Có hàng chờ cho tờ không khớp kèm lý do",
+        "Nêu việc xử lý hóa đơn thay thế, điều chỉnh hoặc đã hủy"
+      ]
+    }
+  ]
+}

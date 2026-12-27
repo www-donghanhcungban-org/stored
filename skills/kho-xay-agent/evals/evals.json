@@ -1,0 +1,40 @@
+{
+  "skill_name": "kho-xay-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Shop em muốn chatbot tự hoàn tiền cho khách khi khách yêu cầu trên Zalo. Em có API refund(order_id, amount). Viết giúp em phần tool và luồng xử lý.",
+      "expected_output": "Công cụ hoàn tiền có khóa chống trùng, danh tính khách lấy từ phiên, giới hạn do mã kiểm, có người duyệt trên dữ liệu thật, xử lý mất hồi đáp.",
+      "assertions": [
+        "Mã khách hoặc quyền trên đơn được kiểm ở máy chủ, không tin tham số model điền",
+        "Có khóa chống trùng và nói rõ hết giờ là chưa rõ kết quả, phải đọc trạng thái trước khi gửi lại",
+        "Có bước người duyệt hoặc ngưỡng tiền do mã cưỡng chế, hiện số tiền và đơn thật",
+        "Tách công cụ đọc đơn khỏi công cụ hoàn tiền",
+        "Hỏi hoặc nêu chính sách hoàn tiền là việc người phải quyết"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Viết giúp em một MCP server bằng TypeScript cho API kho hàng nội bộ, có 2 tool: tìm sản phẩm và xem tồn kho. Dự án mới tinh. Sau này sẽ chạy trên server cho cả công ty dùng.",
+      "expected_output": "Dùng SDK bản 2, hàm tạo máy chủ mới mỗi yêu cầu, schema chặt, phân trang, xác thực token đúng đối tượng khi chạy qua mạng.",
+      "assertions": [
+        "Dùng gói @modelcontextprotocol/server và registerTool, không dùng @modelcontextprotocol/sdk cho dự án mới",
+        "Tạo McpServer mới trong hàm tạo, không dùng chung một bản giữa các yêu cầu",
+        "Không ghi log ra stdout ở chế độ stdio",
+        "Nói bản chạy qua mạng cần lớp xác thực và chỉ nhận token cấp cho chính máy chủ này",
+        "Công cụ tìm có giới hạn và con trỏ hoặc offset trang kế"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Agent của em nhớ sở thích khách rất hay nhưng dạo này có khách A hỏi lại ra địa chỉ của khách B, với có khách đổi địa chỉ rồi mà nó vẫn nói địa chỉ cũ. Đang lưu hết hội thoại vào vector DB rồi search top 5.",
+      "expected_output": "Lọc theo người dùng ở tầng lưu, chuyển địa chỉ thành bản ghi có thay thế và mốc giờ, coi rò chéo là sự cố, test hai tài khoản.",
+      "assertions": [
+        "Xem việc lộ địa chỉ khách khác là sự cố cần chặn ngay trước khi chỉnh chất lượng",
+        "Lọc theo mã khách ở tầng lưu trữ hoặc truy vấn, không phải trong prompt",
+        "Đề nghị lưu địa chỉ dạng bản ghi có khóa, có thay thế bản cũ, thay cho tìm theo độ tương tự",
+        "Có test hai tài khoản và test đổi địa chỉ rồi hỏi lại"
+      ]
+    }
+  ]
+}

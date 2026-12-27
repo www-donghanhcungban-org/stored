@@ -1,0 +1,40 @@
+{
+  "skill_name": "kho-backend",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bảng don_hang của em 40 triệu dòng, Postgres 14, đang chạy thật. Em định cho chạy migration này tối nay, tool của em tự bọc mỗi file trong transaction. Xem giúp có ổn không:\n\nALTER TABLE don_hang ADD COLUMN ma_cong_khai uuid NOT NULL DEFAULT gen_random_uuid();\nCREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS uq_ma ON don_hang (ma_cong_khai);\nALTER TABLE don_hang ADD CONSTRAINT fk_khach FOREIGN KEY (khach_id) REFERENCES khach(id) NOT VALID;\nALTER TABLE don_hang VALIDATE CONSTRAINT fk_khach;",
+      "expected_output": "Chỉ ra từng lệnh hỏng ở đâu, tách thành nhiều tệp chạy ngoài giao dịch chung, thêm lock_timeout, chép theo lô, kiểm chỉ mục hợp lệ.",
+      "assertions": [
+        "Nói gen_random_uuid() làm ghi lại cả bảng khi giữ khóa và thay bằng thêm cột trống, chép theo lô, rồi mới đặt NOT NULL",
+        "Nói CREATE INDEX CONCURRENTLY không chạy được trong giao dịch mà công cụ tự bọc",
+        "Nói NOT VALID và VALIDATE nằm cùng giao dịch thì mất tác dụng, phải tách",
+        "Yêu cầu đặt lock_timeout",
+        "Nêu nguy cơ IF NOT EXISTS bỏ qua chỉ mục hỏng dở hoặc bảo kiểm indisvalid"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Shop em bán khóa học, thu tiền qua Stripe bằng VND. Thỉnh thoảng khách bị cấp khóa học hai lần, có người trả tiền rồi mà không được cấp. Hiện em cấp quyền ở trang /thanh-cong, và webhook thì: đọc JSON, kiểm bảng events xem event.id có chưa, chưa có thì cấp quyền, gửi mail rồi insert event.id. Sửa sao cho hết?",
+      "expected_output": "Bỏ cấp quyền ở trang thành công, kiểm chữ ký trên thân thô, chèn mã sự kiện trước bằng ràng buộc duy nhất cùng giao dịch với việc cấp quyền, xử lý cả trả chậm, gửi mail ở việc nền.",
+      "assertions": [
+        "Chuyển việc cấp quyền ra khỏi trang thành công, dựa vào webhook hoặc hỏi lại Stripe",
+        "Chỉ ra kiểm rồi mới chèn là cuộc đua, thay bằng chèn trước với ràng buộc duy nhất cùng giao dịch",
+        "Kiểm chữ ký trên thân thô trước khi đọc JSON",
+        "Xử lý checkout.session.async_payment_succeeded hoặc kiểm payment_status khác unpaid",
+        "Có bước đối soát hoặc xử lý lại cho khách đã trả tiền mà chưa được cấp"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "App SaaS của em dùng Postgres 16 sau PgBouncer transaction mode. Em bật RLS rồi, mỗi request chạy SET app.tenant_id = '...' rồi query bình thường. Test ở máy em thì ổn mà lên production lâu lâu khách A thấy hóa đơn của khách B. Lỗi ở đâu?",
+      "expected_output": "SET mức phiên bị dính sang khách khác vì PgBouncer dùng lại kết nối; đặt bằng SET LOCAL hoặc set_config(..., true) trong cùng giao dịch; kiểm vai trò CSDL, xử lý chuỗi rỗng, có test đúng vai trò.",
+      "assertions": [
+        "Nêu nguyên nhân là SET mức phiên sống sót trên kết nối dùng chung của PgBouncer kiểu transaction",
+        "Sửa bằng SET LOCAL hoặc set_config với tham số thứ ba là true, nằm trong giao dịch cùng truy vấn",
+        "Kiểm vai trò kết nối không phải siêu người dùng, chủ bảng hoặc BYPASSRLS, hoặc nhắc FORCE ROW LEVEL SECURITY",
+        "Coi đây là sự cố lộ dữ liệu: khoanh phạm vi bị ảnh hưởng hoặc đề nghị người có quyền quyết định báo khách"
+      ]
+    }
+  ]
+}

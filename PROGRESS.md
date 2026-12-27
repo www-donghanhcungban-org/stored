@@ -2,7 +2,7 @@
 
 ## Đang làm
 
-- Không có việc dở. #247 (gộp 11 PR hồ sơ và discovery; `data/discovery.json` là ứng viên chưa kiểm chứng) đã merge; 11 PR thành phần đã đóng.
+- Audit toàn kho sau khi có skill tổng (chủ dự án yêu cầu 27/12): liên kết nội bộ hỏng trên `main`, số đếm cũ trong README, đối chiếu nội dung 28 skill với nguồn. `data/discovery.json` là ứng viên chưa kiểm chứng.
 
 ## Tiếp theo
 
@@ -14,9 +14,11 @@
 5. Chưa xét bài học X-Templates: cụm SEO mục 28, hoangtien2k3 mục 34, AG-UI (04 §4g.1), OpenDesign telemetry, iphone-control (11). Đã thêm hồ sơ docs-read cho lume, tween.js, Fabric.js, gif.js (24/12). Chưa có hồ sơ: `awesome-tested-design-skills` (cùng tác giả stringers).
 6. Test `test_concurrent_decisions_stable` của X-Templates không ổn định (race `mock.patch.dict(os.environ)` giữa các luồng); chưa gửi bản sửa.
 7. `recipes/` (27/12): 17 trang cách làm phủ 72 category; 27 trang `*-chi-tiet.md` tách 394 loại việc, phủ cả 72 category. Ngưỡng ghi "Đề xuất" chưa đo; thêm category mới thì thêm vào bảng ở `recipes/README.md` và `recipes/bang-tong-hop.md`.
+8. `skills/` (27/12): 28 skill tổng `kho-*`, chuẩn ở `skills/CHUAN.md`, kiểm bằng `check_skills.py`, gói cài ở `.claude-plugin/marketplace.json`. Chưa chạy trên dự án thật; khi có lỗi dùng thật thì thêm ca vào `evals.json` trước. Thêm skill: cập nhật `skills/README.md` và `marketplace.json`. Repo skill của hãng đã đọc nhưng chưa có hồ sơ (huggingface/skills, supabase/agent-skills, hashicorp/agent-skills…): xem `nguon.md` từng skill; thêm hồ sơ thì để ý mốc 2.900.
 
 ## Quyết định
 
+- 2026-12-27 Chủ dự án yêu cầu skill tổng cho từng nhóm nhỏ: kho được chứa skill **tự viết** ở `skills/` (ngoại lệ ghi ở `WORKFLOW.md`); không chép skill của repo khác. Nguồn nói trái tài liệu chính thức thì theo tài liệu chính thức và ghi đính chính ở `nguon.md`.
 - 2026-12-25 Chủ dự án: gửi link repo đã có hồ sơ thì tự đọc lại và cập nhật, không hỏi.
 - 2026-12-18 Kho áp dụng `adoption/`: chấm 1-10 từ dữ liệu catalog (khả năng áp dụng 0-3, bằng chứng 0-4, quyền tái dùng 0-2, không cờ rủi ro 0-1; trần archive 5, không quyền 7), chỉ giữ từ 6 điểm (1.039/2.807 hồ sơ) — lý do: lần đầu giữ 65% là quá rộng; chỉ đọc tài liệu cho 0 điểm bằng chứng để ưu tiên mục đã đọc mã. Điểm là chỉ số ưu tiên, không phải phán quyết chất lượng.
 - 2026-12-18 Thư viện Python `stored_kb` (`src/`, `pyproject.toml`, không phụ thuộc ngoài) đóng gói dữ liệu `adoption.json` và `exemplars.json` trong `src/stored_kb/data/`; `CONTRIBUTING.md` ghi ngoại lệ cho thư viện của chính kho — lý do: người dùng muốn kho thành thư viện agent gọi được.

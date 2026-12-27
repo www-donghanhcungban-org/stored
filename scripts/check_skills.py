@@ -20,6 +20,7 @@ MUC = [
 ]
 MAX_DESC, MAX_SKILL, MAX_REF = 700, 8000, 9000
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
+KHO = "https://github.com/www-donghanhcungban-org/stored/blob/main/"
 NGUON = re.compile(
     r"^\|.*https://github\.com/[\w.-]+/[\w.-]+.*`[0-9a-f]{7,40}`.*\|", re.M
 )
@@ -28,6 +29,20 @@ NGUON = re.compile(
 def bo_ma(text: str) -> str:
     """Bỏ khối mã để không kiểm liên kết trong ví dụ."""
     return re.sub(r"^\s*```.*?^\s*```", "", text, flags=re.M | re.S)
+
+
+def neo(text: str) -> set[str]:
+    """Các neo GitHub sinh ra từ tiêu đề."""
+    ra: set[str] = set()
+    for t in re.findall(r"^#{1,6} (.+)$", bo_ma(text), re.M):
+        t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t).strip().lower()
+        goc = re.sub(r"[^\w\- ]", "", t).replace(" ", "-")
+        ten, i = goc, 0
+        while ten in ra:
+            i += 1
+            ten = f"{goc}-{i}"
+        ra.add(ten)
+    return ra
 
 
 def dau_trang(text: str) -> dict[str, str]:
@@ -51,14 +66,22 @@ def kiem_lien_ket(d: Path, tep: Path, loi: list[str]) -> set[Path]:
     """Liên kết tương đối phải có thật và nằm trong thư mục skill."""
     dich = set()
     for u in LINK.findall(bo_ma(tep.read_text(encoding="utf-8"))):
-        if re.match(r"[a-z]+:", u) or u.startswith("#"):
+        duong, _, n = u.partition("#")
+        if u.startswith(KHO):
+            # trang của chính kho: tệp và neo phải có thật ở cây hiện tại
+            p = ROOT.parent / duong[len(KHO) :]
+        elif re.match(r"[a-z]+:", u):
             continue
-        p = (tep.parent / u.split("#")[0]).resolve()
-        if not p.is_relative_to(d.resolve()):
-            loi.append(f"{tep.name}: liên kết ra ngoài thư mục: {u}")
-        elif not p.exists():
+        else:
+            p = (tep.parent / duong).resolve() if duong else tep.resolve()
+            if not p.is_relative_to(d.resolve()):
+                loi.append(f"{tep.name}: liên kết ra ngoài thư mục: {u}")
+                continue
+            dich.add(p)
+        if not p.exists():
             loi.append(f"{tep.name}: liên kết hỏng: {u}")
-        dich.add(p)
+        elif n and p.suffix == ".md" and n not in neo(p.read_text(encoding="utf-8")):
+            loi.append(f"{tep.name}: neo không có thật: {u}")
     return dich
 
 
@@ -156,6 +179,20 @@ def kiem(d: Path) -> list[str]:
     return loi
 
 
+def kiem_goi(ds: list[Path]) -> list[str]:
+    """Mỗi skill nằm trong đúng một gói cài ở marketplace.json."""
+    tep = ROOT.parent / ".claude-plugin" / "marketplace.json"
+    try:
+        goi = json.loads(tep.read_text(encoding="utf-8"))["plugins"]
+        co = [s for g in goi for s in g["skills"]]
+    except (OSError, ValueError, KeyError) as x:
+        return [f"marketplace.json: {x!r}"]
+    can = {f"./skills/{d.name}" for d in ds}
+    return [f"{s}: có trong {co.count(s)} gói, cần đúng 1" for s in sorted(can) if co.count(s) != 1] + [
+        f"marketplace.json: {s} không có thật" for s in sorted(set(co) - can)
+    ]
+
+
 def main(argv: list[str]) -> int:
     """Kiểm mọi skill hoặc các skill được nêu tên."""
     ds = [ROOT / a for a in argv] or sorted(p for p in ROOT.glob("kho-*") if p.is_dir())
@@ -174,6 +211,9 @@ def main(argv: list[str]) -> int:
             if f"({d.name}/SKILL.md)" not in muc_luc:
                 hong += 1
                 print(f"{d.name}: chưa có trong skills/README.md")
+        for x in kiem_goi(ds):
+            hong += 1
+            print(x)
     print(f"{'LỖI: ' + str(hong) if hong else 'OK'}: {len(ds)} skill")
     return 1 if hong else 0
 

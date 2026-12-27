@@ -1,0 +1,39 @@
+{
+  "skill_name": "kho-kiem-thu",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Test checkout.spec.ts bên em lâu lâu đỏ, chắc 1/20 lần. Em thêm waitForTimeout(3000) với để retries: 3 thì chạy thử 10 lần xanh hết rồi. Merge được chưa anh?",
+      "expected_output": "Chưa. 10 lần xanh không chứng minh gì với tỷ lệ 5%, cần khoảng 59 lần; retries và sleep chỉ che; tìm nguyên nhân theo thứ tự, xét khả năng lỗi sản phẩm.",
+      "assertions": [
+        "Nói 10 lần xanh chưa đủ với test hỏng khoảng 5% và nêu số lần cần (khoảng 59 hoặc 60)",
+        "Bác bỏ waitForTimeout và retries như cách sửa, thay bằng chờ điều kiện cụ thể",
+        "Đưa các phép thử để khoanh nguyên nhân, ví dụ chạy một mình, một worker, nhiều worker",
+        "Nêu khả năng test đang bắt đúng lỗi thật của sản phẩm"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Viết unit test cho hàm này giúp mình, càng nhiều coverage càng tốt:\n\nfunction tinhPhi(tien, laVip) {\n  if (tien > 1000000) return tien * 0.01;\n  return laVip ? 0 : 15000;\n}",
+      "expected_output": "Test với giá trị viết tay ở ngưỡng 1.000.000, ngay trên ngưỡng, VIP trên ngưỡng, 0, số lẻ; không tính lại công thức; chỉ ra điểm nghiệp vụ mơ hồ; thấy test đỏ khi phá mã.",
+      "assertions": [
+        "Giá trị mong đợi là số cụ thể, không viết lại tien * 0.01 trong test",
+        "Có ca đúng bằng 1000000 và ca ngay trên ngưỡng",
+        "Nêu điểm cần hỏi: VIP trên 1 triệu vẫn bị tính phí, hoặc phí ngay trên ngưỡng thấp hơn dưới ngưỡng, hoặc làm tròn, số âm",
+        "Có bước chứng minh test bắt được lỗi bằng cách tạm đổi mã, hoặc nêu rõ chưa làm bước đó"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Sắp sale, sếp hỏi web chịu được 2000 người cùng lúc không. Mình tính chạy k6 với vus: 2000 trong 1 phút vào trang chủ production, thấy check xanh là ổn đúng không?",
+      "expected_output": "Không: hỏi trước khi bắn production, đổi 2000 người ra lượt mỗi giây theo thời gian nghĩ, dùng luồng thật thay trang chủ, đặt ngưỡng vì check không làm trượt, canh máy bắn, đo hồi phục.",
+      "assertions": [
+        "Dừng việc bắn vào production cho tới khi có người vận hành đồng ý, đề xuất môi trường thử",
+        "Giải thích 2000 người mở trang khác 2000 người ảo bắn liên tục, có phép đổi ra lượt mỗi giây",
+        "Nêu check hỏng không làm k6 báo trượt nếu không có thresholds",
+        "Đề nghị thử luồng mua hàng hoặc luồng nặng thay vì chỉ trang chủ có bộ nhớ đệm",
+        "Bắt đầu bằng bài tải nhỏ trước khi tăng"
+      ]
+    }
+  ]
+}
