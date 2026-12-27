@@ -6,7 +6,7 @@ Mỗi nhóm một trang ngắn: thế nào là đạt, làm theo thứ tự nào
 
 > **Muốn xem nhanh:** [bảng quy trình](bang-tong-hop.md) có một dòng cho mỗi nhóm và mỗi hạng mục, từ chuẩn bị, bắt đầu, làm, kiểm, bàn giao tới theo dõi.
 >
-> **Hai hạng mục rộng đã tách chi tiết:** [backend theo 18 loại việc](08-backend-chi-tiet.md) và [devops theo 17 loại việc](11-devops-chi-tiet.md).
+> **Năm hạng mục rộng đã tách chi tiết:** [frontend theo 18 loại việc](01-frontend-chi-tiet.md), [backend theo 18 loại việc](08-backend-chi-tiet.md), [dữ liệu theo 18 loại việc](08-data-chi-tiet.md), [bảo mật theo 17 loại việc](09-bao-mat-chi-tiet.md) và [devops theo 17 loại việc](11-devops-chi-tiet.md).
 
 ## Bảy điều chung cho mọi nhóm
 
