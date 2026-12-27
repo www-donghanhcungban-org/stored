@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `rag`, `vector-db`, `document-intelligence`.
 
+> Làm một việc cụ thể: xem [hỏi đáp trên tài liệu theo 17 loại việc](07-rag-chi-tiet.md) (cắt đoạn, tìm lai, quyền, đọc bản scan, bảng).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |

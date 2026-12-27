@@ -4,7 +4,7 @@
 
 Gồm các hạng mục: `workflow-automation`, `durable-execution`, `low-code`, `scheduling`, `project-management`.
 
-> Làm một việc cụ thể: xem [tự động hóa theo 13 loại việc](12-tu-dong-hoa-chi-tiet.md) (việc theo lịch, n8n, duyệt nhiều cấp, hóa đơn, email).
+> Làm một việc cụ thể: xem [tự động hóa theo 13 loại việc](12-tu-dong-hoa-chi-tiet.md) (việc theo lịch, n8n, duyệt nhiều cấp, hóa đơn, email); [quản lý dự án và hỗ trợ khách theo 9 loại việc](12-du-an-ho-tro-chi-tiet.md) (chia việc, bảng Kanban, hộp thư chung, SLA).
 
 ## Thế nào là đạt
 

@@ -4,7 +4,7 @@
 
 Gồm các hạng mục: `security`, `policy-as-code`, `checklist`, `reverse-engineering`.
 
-> Làm một việc cụ thể (vá thư viện, bí mật, tiêm lệnh, bị lộ…): xem [bảo mật theo 17 loại việc](09-bao-mat-chi-tiet.md).
+> Làm một việc cụ thể (vá thư viện, bí mật, tiêm lệnh, bị lộ…): xem [bảo mật theo 17 loại việc](09-bao-mat-chi-tiet.md); [bảng kiểm, luật thành mã, dịch ngược theo 16 loại việc](09-kiem-soat-chi-tiet.md) (ASVS, viết luật và ca từ chối, đọc mẫu lạ).
 
 ## Thế nào là đạt
 

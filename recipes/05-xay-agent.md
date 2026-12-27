@@ -4,7 +4,7 @@
 
 Gồm các hạng mục: `agent-framework`, `personal-agent`, `autonomous-agent-history`, `protocol`, `agent-memory`, `llm-gateway`, `browser-agent`, `sandbox`, `remote-access`.
 
-> Làm một việc cụ thể: xem [xây agent theo 16 loại việc](05-agent-chi-tiet.md) (công cụ, MCP, bộ nhớ, trình duyệt, cô lập mã).
+> Làm một việc cụ thể: xem [xây agent theo 16 loại việc](05-agent-chi-tiet.md) (công cụ, MCP, bộ nhớ, trình duyệt, cô lập mã); [vòng lặp agent theo 12 loại việc](04-vong-lap-chi-tiet.md) (điều kiện dừng, kế hoạch trên đĩa, chọn công cụ trả phí); [ứng dụng máy tính và truy cập từ xa theo 16 loại việc](17-ung-dung-chi-tiet.md) (chụp màn hình, mật khẩu, đồng bộ, điều khiển máy, trang chủ dịch vụ).
 
 ## Thế nào là đạt
 

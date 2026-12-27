@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `product-research`, `product-analytics`, cùng phần SEO, GEO của [mục 39](../39-web-seo-geo/README.md).
 
+> Làm một việc cụ thể: xem [sản phẩm, đo lường, cờ tính năng theo 15 loại việc](15-san-pham-chi-tiet.md) (phỏng vấn, phễu, thử nghiệm A/B, bật dần).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |

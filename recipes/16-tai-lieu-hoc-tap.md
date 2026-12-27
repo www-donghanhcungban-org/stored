@@ -4,7 +4,7 @@
 
 Gồm các hạng mục: `docs`, `learning`, `awesome-list`, `vietnam`, `own-repo`.
 
-> Làm một việc cụ thể: xem [tài liệu theo 13 loại việc](16-docs-chi-tiet.md) (README, hướng dẫn, tài liệu cho agent, sơ đồ, PDF); [học tập theo 11 loại việc](16-hoc-tap-chi-tiet.md) (ngôn ngữ, nghề, phỏng vấn, chọn tài nguyên).
+> Làm một việc cụ thể: xem [tài liệu theo 13 loại việc](16-docs-chi-tiet.md) (README, hướng dẫn, tài liệu cho agent, sơ đồ, PDF); [học tập theo 11 loại việc](16-hoc-tap-chi-tiet.md) (ngôn ngữ, nghề, phỏng vấn, chọn tài nguyên); [tiếng Việt và dữ liệu Việt Nam theo 15 loại việc](16-viet-nam-chi-tiet.md) (chuẩn hóa dấu, tìm không dấu, địa chỉ, số tiền, repo nhà).
 
 ## Thế nào là đạt
 

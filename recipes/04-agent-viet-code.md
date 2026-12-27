@@ -4,7 +4,7 @@
 
 Gồm các hạng mục: `coding-agent`, `coding-tool-commercial`, `agent-workspace`, `harness-pack`, `plugin-marketplace`, `spec-driven`, `code-review`, `codebase-knowledge`, `context-optimization`, `pattern-loop`, `reasoning-skill`.
 
-> Làm một việc cụ thể: xem [dùng AI viết phần mềm theo 15 loại việc](04-agent-code-chi-tiet.md) (tệp luật, skill, sửa lỗi, chạy song song, review).
+> Làm một việc cụ thể: xem [dùng AI viết phần mềm theo 15 loại việc](04-agent-code-chi-tiet.md) (tệp luật, skill, sửa lỗi, chạy song song, review); [vòng lặp agent theo 12 loại việc](04-vong-lap-chi-tiet.md) (điều kiện dừng, kế hoạch trên đĩa, chọn công cụ trả phí).
 
 ## Thế nào là đạt
 
