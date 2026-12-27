@@ -2,7 +2,7 @@
 
 # agent-workspace — AI agent, skill & điều phối
 
-[← Mục lục catalog](../README.md) · 36 hồ sơ.
+[← Mục lục catalog](../README.md) · 37 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -37,6 +37,7 @@
 | [Claude Squad](../../01-ai-coding-agents/README.md#ch-claude-squad) | `smtg-ai/claude-squad` | AGPL-3.0 | 9.019 | đọc tài liệu 2026-11-23 | 01 | TUI tmux + git worktree quản lý nhiều CLI agent; |
 | [ThinkRail](../../01-ai-coding-agents/README.md#3o-hồ-sơ-jetbrainsthinkrail-thinkrail-ide-bọc-agent-pi-workspace-là-git-worktree-analytics-cơ-bản-luôn-bật-phần-bổ-sung-bật-sẵn-ảnh-readme-người-dùng-gửi-đọc-mã-4112026) | `JetBrains/thinkrail` | Apache-2.0 | 8.640 | đọc mã 2026-11-04 | 01 | IDE (Monaco+terminal+diff) bọc agent pi in-process; |
 | [CopilotKit/OpenTag](../../01-ai-coding-agents/README.md#ch-opentag) | `CopilotKit/OpenTag` | MIT | 1.342 | đọc tài liệu 2026-12-24 | 01 | Agent tự host cho Slack và Microsoft Teams, runtime Node và agent LangGraph Python; |
+| [Noodle](../../20-claude-plugins-ecosystem/README.md#ch-poteto-noodle) | `poteto/noodle` | MIT | 1.123 | đọc mã 2026-12-27 | 20 | Điều phối agent bằng skill, viết bằng Go, mỗi việc một worktree, 3 mức tin. |
 | [Pullboard](../../21-autonomous-workflows/README.md#10h-hồ-sơ-pullboard-devpullboard-hàng-đợi-điều-phối-nhiều-agent-sống-trong-repo-agent-thứ-hai-kiểm-tra-thực-thi-bằng-khác-phiên-chạy-ảnh-readme-người-dùng-gửi-đọc-mã-3112026) | `pullboard-dev/pullboard` | MIT | 868 | đọc mã 2026-11-03 | 21 | Hàng đợi điều phối nhiều agent sống trong repo: board SQLite trong .git, SPEC.md/DOCTRINE.md, git hook, worktree mỗi lane, CLI Node 0 phụ thuộc; |
 | [ai-coding-agents-orchestrator](../../01-ai-coding-agents/README.md#ch-ai-coding-agents-orchestrator) | `Open-Makers/ai-coding-agents-orchestrator` | MIT | 43 | đọc tài liệu 2026-11-23 | 01 | CLI Go điều phối PM/Coder/QA/UX/Security trên OpenCode/Claude/Codex/Copilot/Ollama; |
 | [Agent Board](../../01-ai-coding-agents/README.md#ch-agent-board) | `Manto-X/Agent_Board` | MIT | 6 | đọc tài liệu 2026-11-23 | 01 | Blackboard file + gậy BATON.json điều phối Claude/Codex/Antigravity desktop, zero-install (Python stdlib); |

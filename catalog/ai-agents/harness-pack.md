@@ -2,9 +2,9 @@
 
 # harness-pack — AI agent, skill & điều phối
 
-[← Mục lục catalog](../README.md) · 77 hồ sơ.
+[← Mục lục catalog](../README.md) · 79 hồ sơ.
 
-## Quy trình coding/TDD/review (`coding-workflow`, 17)
+## Quy trình coding/TDD/review (`coding-workflow`, 18)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -16,6 +16,7 @@
 | [agent-skills (addyosmani)](../../20-claude-plugins-ecosystem/README.md#3zc-kiểm-bài-5-repo-skill-đáng-lưu-matt-pocock-addy-osmani-cloudflare-obsidian-google-egm-bài-người-dùng-gửi-đọc-mã-16112026) | `addyosmani/agent-skills` | MIT | 126.668 | đọc tài liệu 2026-11-16 | 20 | incremental-implementation, source-driven, doubt-driven development, context-engineering; |
 | [Vercel Agent Skills](../../20-claude-plugins-ecosystem/README.md#ch-vercel-agent-skills) | `vercel-labs/agent-skills` | — | 36.341 | đọc tài liệu 2026-11-23 | 20 | 9 skill chính chủ Vercel: react-best-practices (có build/validate CI), web-design-guidelines, writing-guidelines, react-native, view-transitions, deploy-to-vercel, verce… |
 | [claude-code-templates](../../20-claude-plugins-ecosystem/README.md#ch-claude-code-templates) | `davila7/claude-code-templates` | MIT | 35.220 | đọc tài liệu 2026-11-23 | 20 | CLI cài 100+ thành phần Claude Code; |
+| [pstack (cursor/plugins)](../../20-claude-plugins-ecosystem/README.md#ch-cursor-plugins-pstack) | `cursor/plugins` | MIT (pstack/LICENSE; gốc repo không có LICENSE) | 28.001 | đọc mã 2026-12-27 | 20 | Bộ 60 skill, 22 quy trình của Lauren Tan, vào bằng /poteto-mode; |
 | [skills](../../20-claude-plugins-ecosystem/README.md#chuyen-skills) | `google/skills` | Apache-2.0 | 27.580 | đọc tài liệu 2026-11-18 | 20 | Bộ Agent Skills chính thức của Google, chủ yếu Google Cloud (GKE, Compute Engine, Cloud Storage, BigQuery, Gemini, IAM…) cùng Ads, Analytics, Identity; |
 | [compound-engineering-plugin](../../20-claude-plugins-ecosystem/README.md#ch-compound-engineering-plugin) | `EveryInc/compound-engineering-plugin` | MIT | 26.557 | đọc tài liệu 2026-11-23 | 20 | Plugin research→plan→work→review→compound; |
 | [SuperClaude Framework](../../20-claude-plugins-ecosystem/README.md#ch-superclaude-framework) | `SuperClaude-Org/SuperClaude_Framework` | MIT | 24.032 | đọc tài liệu 2026-11-23 | 20 | 30 command, 20 agent; |
@@ -107,7 +108,7 @@
 | [LegalZoom plugin](../../20-claude-plugins-ecosystem/README.md#3zd-kiểm-danh-sách-7-plugin-thay-7-vị-trí-quickbooks-stripe-shopify-canva-hubspot-legalzoom-zapier-danh-sách-người-dùng-gửi-đọc-mã-20112026) | `legalzoom/claude-plugins` | PROPRIETARY | 1 | đọc tài liệu 2026-11-20 | 20 | Plugin legalzoom 1.0.0: /review-contract (AI chấm rủi ro điều khoản, không gọi MCP, cấm giả lập luật sư) và skill attorney-assist đặt lịch luật sư LegalZoom qua MCP http… |
 | [dress-rehearsal](../../33-reliability-observability-operations/README.md#n2-dress-rehearsal) | `ruinosus/dress-rehearsal` | MIT | 0 | đọc mã 2026-11-23 | 33 | Skill biến runbook sự cố thành buổi diễn tập chơi được: agent viết một file `<id>.drill.yaml` (cảnh, lựa chọn, vai trò, chi phí phút và thiệt hại), `build.mjs` kiểm đồ t… |
 
-## Tạo/quản lý skill (`skill-meta`, 4)
+## Tạo/quản lý skill (`skill-meta`, 5)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
@@ -115,3 +116,4 @@
 | [openai/skills](../../22-motion-design-animation/README.md#astra-skills) | `openai/skills` | Không có LICENSE gốc; license trong từng skill (LICENSE.txt) | 30.779 | đọc mã 2026-12-22 | 22 | Danh mục skill Codex (39 curated + 5 system) nay ĐÃ NGỪNG, README chuyển sang openai/plugins; |
 | [khazix-skills](../../20-claude-plugins-ecosystem/README.md#chuyen-khazix-skills) | `KKKKhazix/khazix-skills` | MIT | 24.656 | đọc tài liệu 2026-11-18 | 20 | Bộ 6 Agent Skill tác giả dùng hằng ngày: leader (biến ý tưởng mơ hồ thành mục tiêu agent chạy được lâu), storage-analyzer (quét ổ đĩa và đề xuất dọn), aihot (lấy tin AI… |
 | [Skill_Seekers](../../20-claude-plugins-ecosystem/README.md#chuyen-skill-seekers) | `yusufkaraaslan/Skill_Seekers` | MIT | 15.550 | đọc tài liệu 2026-11-18 | 20 | Công cụ CLI Python (kèm máy chủ MCP) biến trang tài liệu, repo GitHub, PDF, video, notebook, wiki… (18 loại nguồn) thành tài sản tri thức có cấu trúc để đóng gói thành A… |
+| [verification-skill-example](../../20-claude-plugins-ecosystem/README.md#ch-poteto-verification-skill-example) | `poteto/verification-skill-example` | Không có LICENSE | 357 | đọc tài liệu 2026-12-27 | 20 | Ví dụ hư cấu về skill kiểm chứng kèm bản đồ hơn 30 tính năng; |

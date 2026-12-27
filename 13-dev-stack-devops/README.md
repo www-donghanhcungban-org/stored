@@ -523,6 +523,18 @@ Mức `docs-read`/`code-read` chỉ áp dụng phạm vi ghi tại mỗi hồ s�
 
 **Nguồn:** [README.md](https://github.com/react/react/blob/33e52451f2ab39e0a4d186256b2b4d55277e6041/README.md) · [LICENSE](https://github.com/react/react/blob/33e52451f2ab39e0a4d186256b2b4d55277e6041/LICENSE) · [package.json](https://github.com/react/react/blob/33e52451f2ab39e0a4d186256b2b4d55277e6041/package.json) · [runtime_fuzz_tests.yml](https://github.com/react/react/blob/33e52451f2ab39e0a4d186256b2b4d55277e6041/.github/workflows/runtime_fuzz_tests.yml) · [react](https://api.github.com/repos/react/react) · [react](https://api.github.com/repos/facebook/react).
 
+<a id="sf-react-compiler"></a>
+
+### React Compiler (đọc 27/12/2026)
+
+**Là gì:** trình biên dịch nằm trong repo React, tự thêm ghi nhớ để component chỉ vẽ lại phần cần thiết, và kiểm mã có theo Rules of React không. [react.dev](https://react.dev/learn/react-compiler/introduction) ghi là đã ổn định, vẫn là tuỳ chọn.
+
+**Dùng cho agent viết mã:** phần đáng giá là **luật lint**, vì nó báo sai ngay khi agent sửa trạng thái trong lúc vẽ hoặc gọi hook sai chỗ. Luật của compiler đã gộp vào `eslint-plugin-react-hooks` (CHANGELOG, PR #32416); dùng cấu hình `recommended` của gói này, không cần thêm `eslint-plugin-react-compiler`.
+
+**Giới hạn:** không tối ưu class component và mã phá Rules of React. Mã cũ nên giữ nguyên `useMemo`/`useCallback` vì gỡ có thể đổi kết quả biên dịch. Đo trước và sau khi bật. Repo có thêm bản Rust; chưa kiểm độ chín.
+
+**Phạm vi:** `docs-read` tại commit `599f5cd016e136d27f191af4312be13d20284397`; chưa cài, chưa chạy. **Nguồn:** [compiler/README.md](https://github.com/react/react/blob/599f5cd016e136d27f191af4312be13d20284397/compiler/README.md) · [compiler/docs/DESIGN_GOALS.md](https://github.com/react/react/blob/599f5cd016e136d27f191af4312be13d20284397/compiler/docs/DESIGN_GOALS.md) · [compiler/CHANGELOG.md](https://github.com/react/react/blob/599f5cd016e136d27f191af4312be13d20284397/compiler/CHANGELOG.md) · [packages/eslint-plugin-react-hooks/README.md](https://github.com/react/react/blob/599f5cd016e136d27f191af4312be13d20284397/packages/eslint-plugin-react-hooks/README.md).
+
 <a id="anhkysuai-2026-11-23-identity-react-native"></a>
 
 ### React Native: đối chiếu tên repo

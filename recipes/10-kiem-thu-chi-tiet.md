@@ -57,13 +57,13 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 ### 4. Test theo tính chất
 
 1. **Chuẩn bị:** điều luôn đúng với mọi đầu vào: mã hóa rồi giải mã ra bản gốc; tổng các phần bằng tổng; sắp xếp hai lần như một lần.
-2. **Bắt đầu từ:** [HypothesisWorks/hypothesis](../30-software-testing-quality/README.md#hypothesis-factory) cho Python, [mặc định thử 100 đầu vào ngẫu nhiên](https://hypothesis.readthedocs.io/en/latest/tutorial/introduction.html).
+2. **Bắt đầu từ:** [HypothesisWorks/hypothesis](../30-software-testing-quality/README.md#hypothesis-factory) cho Python, [mặc định thử 100 đầu vào ngẫu nhiên](https://hypothesis.readthedocs.io/en/latest/tutorial/introduction.html). Giao diện: [antithesishq/bombadil](../30-software-testing-quality/README.md#ch-antithesishq-bombadil) tự bấm để tìm chỗ vi phạm, chỉ ở môi trường thử. Tranh chấp đồng thời, thử lại, hàng đợi: mô hình nhỏ bằng [tlaplus/tlaplus](../30-software-testing-quality/README.md#ch-tlaplus).
 3. **Làm:** khai miền đầu vào đúng thực tế → viết tính chất → ca hỏng tìm được thì ghi lại thành test cố định → phần có trạng thái: sinh chuỗi thao tác và so với mô hình đơn giản.
 4. **Đạt khi:** cài một lỗi biên vào mã thì tính chất bắt được.
 5. **Bàn giao:** danh sách tính chất, viết cả bằng lời.
 6. **Theo dõi:** chạy nhiều ca hơn trong lịch hằng đêm.
 
-**Hay hỏng:** tính chất lặp lại chính mã; lọc bỏ gần hết đầu vào; coi nó thay được test ví dụ, trong khi tài liệu nói là [bổ sung](https://hypothesis.readthedocs.io/en/latest/).
+**Hay hỏng:** mô hình TLA+ lệch với mã mà vẫn báo đạt; tính chất lặp lại chính mã; lọc bỏ gần hết đầu vào; coi nó thay được test ví dụ, trong khi tài liệu nói là [bổ sung](https://hypothesis.readthedocs.io/en/latest/).
 
 ### 5. Đo chất lượng của test
 

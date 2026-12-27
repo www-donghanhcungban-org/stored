@@ -2,18 +2,18 @@
   "meta": {
     "rubric_version": "v1",
     "threshold": 6,
-    "source_count": 2851,
+    "source_count": 2859,
     "source_snapshot_date": "2026-12-18",
-    "kept": 1058,
+    "kept": 1061,
     "score_distribution": {
-      "9": 219,
-      "8": 196,
-      "7": 148,
+      "9": 220,
+      "8": 197,
+      "7": 149,
       "6": 495,
-      "5": 800,
-      "4": 557,
+      "5": 803,
+      "4": 558,
       "3": 229,
-      "2": 150,
+      "2": 151,
       "1": 57
     }
   },
@@ -167,6 +167,31 @@
       "profile": "10-local-llm-rag-memory/README.md#6h-hồ-sơ-akitaonrailsai-memory-bộ-nhớ-dài-hạn-dùng-chung-cho-20-coding-agent-wiki-markdown-trong-git-mặc-định-không-gọi-llm-ảnh-readme-người-dùng-gửi-đọc-mã-8112026",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/10-local-llm-rag-memory/README.md#6h-hồ-sơ-akitaonrailsai-memory-bộ-nhớ-dài-hạn-dùng-chung-cho-20-coding-agent-wiki-markdown-trong-git-mặc-định-không-gọi-llm-ảnh-readme-người-dùng-gửi-đọc-mã-8112026",
       "summary": "Bộ nhớ dài hạn dùng chung cho 20+ coding agent (Claude Code, Codex, Cursor, Gemini CLI…) của Fabio Akita: một binary Rust, wiki Markdown trong git là…"
+    },
+    {
+      "id": "poteto-brainmaxxing",
+      "name": "brainmaxxing",
+      "repo": "poteto/brainmaxxing",
+      "url": null,
+      "group": "ai-agents",
+      "category": "agent-memory",
+      "use_for": "nhớ giữa các phiên/agent",
+      "score": 9,
+      "breakdown": {
+        "applicability": 3,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT",
+      "verification_level": "code-read",
+      "verified_ref": "ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc",
+      "last_verified_at": "2026-12-27",
+      "profile": "20-claude-plugins-ecosystem/README.md#ch-poteto-brainmaxxing",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/20-claude-plugins-ecosystem/README.md#ch-poteto-brainmaxxing",
+      "summary": "Bộ nhớ Markdown cho Claude Code (brain/, mở bằng Obsidian), 6 skill và 16 nguyên tắc."
     },
     {
       "id": "agent-desktop",
@@ -5774,6 +5799,31 @@
       "summary": "Trình duyệt headless viết bằng Zig cho tự động hóa và thu thập web."
     },
     {
+      "id": "poteto-how",
+      "name": "how (poteto)",
+      "repo": "poteto/how",
+      "url": null,
+      "group": "ai-agents",
+      "category": "codebase-knowledge",
+      "use_for": "hiểu repo lớn, đồ thị mã",
+      "score": 8,
+      "breakdown": {
+        "applicability": 2,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT",
+      "verification_level": "code-read",
+      "verified_ref": "b1ef42969ea7a2bb50aa26c2480274828a0385e7",
+      "last_verified_at": "2026-12-27",
+      "profile": "20-claude-plugins-ecosystem/README.md#ch-poteto-how",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/20-claude-plugins-ecosystem/README.md#ch-poteto-how",
+      "summary": "Skill /how giải thích kiến trúc một phần mã, có chế độ phê bình 3 model."
+    },
+    {
       "id": "trail-code",
       "name": "Trail-code (graft)",
       "repo": "trailhq/Trail-Code",
@@ -10431,6 +10481,31 @@
       "profile": "12-ai-security-guardrails/README.md#nt-zaproxy",
       "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/12-ai-security-guardrails/README.md#nt-zaproxy",
       "summary": "Máy quét ứng dụng web (DAST) kiểu proxy trung gian, viết bằng Java, chạy được ở chế độ daemon/headless và qua Docker."
+    },
+    {
+      "id": "poteto-noodle",
+      "name": "Noodle",
+      "repo": "poteto/noodle",
+      "url": null,
+      "group": "ai-agents",
+      "category": "agent-workspace",
+      "use_for": "không gian làm việc, giám sát nhiều agent",
+      "score": 7,
+      "breakdown": {
+        "applicability": 1,
+        "evidence": 3,
+        "rights": 2,
+        "risk": 1
+      },
+      "flags": [],
+      "caps": [],
+      "license": "MIT",
+      "verification_level": "code-read",
+      "verified_ref": "82d2921c52370f23f29086de81ccfb600939c037",
+      "last_verified_at": "2026-12-27",
+      "profile": "20-claude-plugins-ecosystem/README.md#ch-poteto-noodle",
+      "profile_url": "https://github.com/www-donghanhcungban-org/stored/blob/main/20-claude-plugins-ecosystem/README.md#ch-poteto-noodle",
+      "summary": "Điều phối agent bằng skill, viết bằng Go, mỗi việc một worktree, 3 mức tin."
     },
     {
       "id": "crbugbench",

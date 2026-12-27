@@ -782,7 +782,7 @@ Ba công cụ đầu viết bằng Python, **chưa phát hành lên PyPI**: clon
 | "ép agent tuân thủ… bộ quy tắc bắt buộc" | Chỉ là văn bản trong SKILL.md, gọi bằng `/ub-mode`; **không có hook hay cổng máy** ép buộc. "Bắt buộc" chỉ khi người dùng tự chạy crapper/dryer/mutator trong CI | ⚠️ |
 | Ba giai đoạn và nội dung từng giai đoạn | Khớp SKILL.md | ✅ |
 | "dựa trên quy tắc của poteto (poteto-mode / pstack)" | README: "loosely based on portions of @poteto's rules… reduced". Tên mục trùng gần nguyên văn các skill `principle-*` của pstack (laziness-protocol, attack-the-premise, build-the-lever, model-the-domain…), rút gọn mỗi mục còn 1–3 câu | ✅ |
-| "pstack… do Lauren Tan tạo cho Cursor" | pstack là bộ skill cá nhân của Lauren (GitHub `poteto`, kỹ sư Cursor), upstream nằm trong `cursor/plugins` (15k★, không khai license), có trang cursor.com/lp-team/lauren "the skills behind 10,000 agent runs". Bản standalone `backnotprop/pstack` (3,2k★, MIT) là **mirror** do bên thứ ba (Plannotator tài trợ) đồng bộ | ✅ |
+| "pstack… do Lauren Tan tạo cho Cursor" | pstack là bộ skill cá nhân của Lauren (GitHub `poteto`, kỹ sư Cursor), upstream nằm trong `cursor/plugins` (15k★, gốc repo không có LICENSE; riêng `pstack/` theo MIT, xem [hồ sơ 27/12](#ch-cursor-plugins-pstack)), có trang cursor.com/lp-team/lauren "the skills behind 10,000 agent runs". Bản standalone `backnotprop/pstack` (3,2k★, MIT) là **mirror** do bên thứ ba (Plannotator tài trợ) đồng bộ | ✅ |
 | "pstack nhấn mạnh giữ con người ở trung tâm, kiểm soát chặt những gì AI được làm" | Ngược phần nào: pstack có principle **`never-block-on-the-human`** và README "không plan mặc định, spec tốt nhất là code". Đó là bộ nguyên tắc tự chủ có kỷ luật, không phải bộ hạn chế quyền | ⚠️ diễn giải sai |
 | "crapper (rủi ro thay đổi code), dryer (trùng lặp), mutator (kiểm thử đột biến)" | Đúng (CRAP = Change Risk Anti-Patterns) | ✅ |
 | "hỗ trợ Clojure, Java, Go, TypeScript, Rust, Python" | Đúng với 3 công cụ | ✅ |
@@ -2828,5 +2828,130 @@ Bài kết luận "mã nguồn công khai, nhưng chạy API vẫn có thể ph�
 | Vì sao đáng tham khảo | - **"Formal verification" ở đây là model checking trạng thái tường minh trên mô hình nhỏ**, không phải chứng minh cả app. Mỗi khối được mô tả bằng sáu câu hỏi (state, transitions, preconditions, postconditions, invariants, liveness); `property-checker.mjs` duyệt mọi trạng thái với chính các hàm thật của dự án làm bước chuyển và in đường ngắn nhất tới lỗi. README tự phân biệt rõ ba mức: **exhaustive** (là chứng minh cho mô hình và biên đã chọn), **bounded** (không phải chứng minh, liveness không kết luận) và **sampled**.<br>- **Sổ kiểm đi theo nhánh**: `verify/ledger.tsv` ghi mỗi thuộc tính kèm hash của đoạn mã nó phủ, sửa mã thì dòng thành `stale`; `verify/history.tsv` chỉ ghi thêm; mỗi thuộc tính phải có một lần **fail trên lỗi cố ý cài** lưu ở `verify/red/<id>.txt` ("một thuộc tính chưa từng fail không chứng minh gì"). Repo tự dùng cơ chế này cho chính mình.<br>- **Không để agent tự chấm**: một model khác duyệt mã và màn hình theo vòng; `100x finish` từ chối viết tổng kết khi một yêu cầu chưa có bằng chứng, và tổng kết được sinh bằng mã từ file đã lưu (ảnh chụp, output test, phát hiện của người duyệt).<br>- **Chuỗi cung ứng cẩn thận**: mọi thứ tải về (Playwright, `@cursor/sdk` và các gói phụ thuộc) ghim phiên bản kèm hash SHA-512, cài với script tắt; SDK chỉ nạp từ `~/.100x` chứ không từ thư mục dự án. CI chạy trên ubuntu và macOS (Node 22, 24) và Windows. |
 | Hạn chế / rủi ro | - **Các tuyên bố lớn chưa có bằng chứng.** "Của một cựu kỹ sư Cursor", "hơn 1.000 PR lên production mỗi tháng, rollback dưới 2%" không có nguồn kèm theo **(chưa xác minh)**; tác giả commit dùng tên "Dead Internet", "numbers", "Alex". Ô tiêu đề benchmark trong README vẫn là chú thích trống, và dòng giới thiệu benchmark đã bị gỡ khỏi README cùng 19 bản dịch (commit 27/11). Giao thức bake-off trong `evals/` chỉ đo chế độ nhanh `100x-mockup` trên prototype web nhỏ, tự nói không áp cho một lượt 100x đầy đủ. Repo 6 ngày tuổi với hơn 2.000 sao và huy hiệu xếp hạng của Upstar: đừng dùng sao làm tín hiệu chất lượng.<br>- **Tốn kém.** Docs ghi một lượt bình thường có 8 lượt chấm, chạy hàng giờ, và có thể dùng hết hạn mức một cửa sổ của gói 20 USD; chế độ `100x-mockup` tốn khoảng 6 lần token so với agent thường trong bake-off.<br>- **Dữ liệu rời máy.** Người chấm phải là model khác người làm; đường mặc định cho helper là Cursor SDK (đăng nhập Cursor hoặc `CURSOR_API_KEY`), nên mã dự án được gửi cho Cursor. Grep không thấy telemetry riêng của 100x; danh sách ghim có `@statsig/js-client` là phụ thuộc của Cursor SDK (chưa kiểm nó gửi gì).<br>- **Mô hình chỉ đúng tới đâu người viết mô hình đúng.** Một lượt pass chỉ phủ mô hình và các hàm thật mà kiểm gọi tới; giao diện và câu chữ được miễn kèm lý do. Hàm phải thuần (pure) mới đưa vào checker được.<br>- Có một repo trùng tên của tài khoản khác (`jazsinedanadyaksa-art/100x-engineer-skill`) đang rỗng: chỉ cài từ repo gốc. |
 | Tích hợp | Cài làm plugin Claude Code từ marketplace của repo hoặc theo `docs/install.md`; CLI `100x` cần Node 22 trở lên. Chạy `100x doctor` trước, chọn preset `lite` khi hạn mức thấp, giữ xác nhận lệnh trong agent và không dùng các cờ bỏ qua phê duyệt. Mẫu `property-checker.mjs` dùng được độc lập (chỉ cần Node) cho logic tiền bạc, trạng thái đơn hàng hay máy trạng thái nhỏ. |
-| Liên quan | [Superpowers](#ch-superpowers), [GSD Core](#ch-gsd-core), [UB Mode](#ch-ub-mode) (cùng nhóm quy trình code); pstack trong `cursor/plugins` (20.286 ★, 2026-11-29) là nguồn gốc nhưng chưa có hồ sơ; công cụ model checking đầy đủ như TLA+ là lựa chọn khi cần đặc tả cả hệ thống |
+| Liên quan | [Superpowers](#ch-superpowers), [GSD Core](#ch-gsd-core), [UB Mode](#ch-ub-mode) (cùng nhóm quy trình code); pstack trong `cursor/plugins` (20.286 ★, 2026-11-29) là nguồn gốc, xem [hồ sơ](#ch-cursor-plugins-pstack); công cụ model checking đầy đủ như TLA+ là lựa chọn khi cần đặc tả cả hệ thống |
 | Nguồn | [README.md](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/README.md) · [LICENSE](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/LICENSE) · [NOTICE.md](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/NOTICE.md) · [UPSTREAM.md](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/UPSTREAM.md) · [package.json](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/package.json) · [ci.yml](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/.github/workflows/ci.yml) · [lib/verify.mjs](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/lib/verify.mjs) · [lib/cursor-sdk.mjs](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/lib/cursor-sdk.mjs) · [lib/pins.mjs](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/lib/pins.mjs) · [property-checker.mjs.md](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/plugins/100x/skills/100x/assets/property-checker.mjs.md) · [evals/PROTOCOL.md](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/evals/PROTOCOL.md) · [docs/plans-and-setup.md](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/ea61fdab6104d2d57c392c79e100fb7ae59dee22/docs/plans-and-setup.md) |
+
+## Bổ sung 27/12/2026 (bài "10 repo để xây Software Factory" của Lauren Tan)
+
+Người dùng gửi bài tiếng Việt liệt kê 10 repo theo 5 lớp. Đọc từng repo ngày 27/12/2026; không cài, không chạy.
+
+**Đối chiếu với lời Lauren Tan:**
+
+- Không tìm thấy nơi nào cô công bố danh sách 10 repo; nhiều khả năng do người đăng ghép lại. Hai nguồn đọc được kể lại cách xếp của cô cũng khác 5 lớp trong bài.
+- Cô **không thích** chữ "software factory", chỉ nhận nó mô tả khá đúng, và chuộng hình ảnh "bếp Michelin" hơn ([bản chép lời buổi trò chuyện 3/10/2026](<https://mwolf.dev/library/live-poteto-creator-of-pstack-on-shipping-1-000-s-of-pr-s-a-month-at-spacex/live-poteto-creator-of-pstack-on-shipping-1-000-s-of-pr-s-a-month-at-spacex>), chép tự động bởi bên thứ ba).
+- Cũng ở đó, cô gọi kiểm chứng là skill quan trọng nhất nên có. Điều này khớp lớp 4 của bài.
+- Theo [bài phân tích của bên thứ ba](https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/), thứ tự ưu tiên của cô là sửa cấu trúc mã → phân tích tĩnh → luật và skill, có đủ rồi mới chạy song song; TLA+ và Lean là phần cô nói **chưa tự dùng**.
+- Chưa đọc được video và bài đăng trên X của cô. Số PR mỗi tháng (2.000 đến 2.500) là cô tự nói, không ai đo độc lập.
+
+**Kết luận:** thông điệp đúng, danh sách thì thừa. Với phần lớn dự án chỉ cần **pstack** và **Playwright**. pstack đã gồm bản mới của `how` và công cụ sinh skill kiểm chứng, nên không cần cài hai repo lẻ đó. `noodle` và `brainmaxxing` đã đứng yên 9 đến 10 tháng.
+
+| Repo trong bài | Thực tế khi đọc | Nên |
+|---|---|---|
+| [pstack](#ch-cursor-plugins-pstack) | Đúng "khoảng 60 skill"; repo có commit ngày 24/12/2026; cài được ở Claude Code | **Dùng**, sau khi chỉnh luật tự làm |
+| [how](#ch-poteto-how) | 1 commit từ tháng 4, bản mới nằm trong pstack | Bỏ qua |
+| [noodle](#ch-poteto-noodle) | Đứng yên từ tháng 3; luôn chạy agent không hỏi quyền | Đọc ý tưởng |
+| [brainmaxxing](#ch-poteto-brainmaxxing) | Đứng yên từ tháng 2; một hook có vẻ không chạy | Đọc ý tưởng |
+| [React Compiler](../13-dev-stack-devops/README.md#sf-react-compiler) | Ổn định, tuỳ chọn. Lợi cho nhà máy là bộ luật lint, không phải tốc độ | Dùng nếu có React |
+| [Verification Skill](#ch-poteto-verification-skill-example) | Ví dụ hư cấu, lược mất script, không có LICENSE | Đọc, rồi sinh bằng pstack |
+| [Playwright](../11-browser-computer-use-sandbox/README.md#playwright) | Đã có hồ sơ; vẫn là nền kiểm giao diện | **Dùng** |
+| [Bombadil](../30-software-testing-quality/README.md#ch-antithesishq-bombadil) | Mới, 0.9.0, đúng mô tả | Thêm khi luồng chính đã có test |
+| [TLA+](../30-software-testing-quality/README.md#ch-tlaplus) | Đúng mô tả; kiểm mô hình, không kiểm mã | Khi có đồng thời, thử lại, hàng đợi |
+| [Lean](../30-software-testing-quality/README.md#ch-lean4) | Đúng mô tả; công sức rất lớn | Hiếm khi cần |
+
+**Thứ tự làm**, khớp với hướng dẫn của chính pstack (`/correct` và `07-overnight.md`):
+
+1. Gom lỗi agent lặp từ 2 lần trở lên trong lịch sử commit và review; biến từng loại thành kiểu dữ liệu, lint hoặc test. Mỗi cổng mới phải đỏ trên lỗi cũ.
+2. Xoá mã chết và cách làm cũ, vì agent chép mẫu gần nhất nó thấy.
+3. Cho **một** agent tự mở app, làm như người dùng và nộp bằng chứng.
+4. Thêm agent song song khi bước 3 ổn định và người vẫn kịp review.
+
+**Đừng** đưa nguyên danh sách cho agent rồi bảo "dựng Software Factory": nó sẽ cài chồng nhiều bộ quy trình nói ngược nhau. Cách làm theo từng việc: [dùng AI viết phần mềm](../recipes/04-agent-code-chi-tiet.md), [kiểm thử](../recipes/10-kiem-thu-chi-tiet.md).
+
+<a id="ch-cursor-plugins-pstack"></a>
+
+### pstack (cursor/plugins)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/cursor/plugins |
+| Mô tả | Bộ skill của Lauren Tan (`poteto`) nằm trong kho plugin chính thức của Cursor. Bản 0.15.51: 60 skill (24 trong đó là nguyên tắc), 22 quy trình mẫu, 2 agent phụ; vào bằng một lệnh `/poteto-mode`, lệnh này tự chọn quy trình theo việc |
+| License | MIT ở `pstack/LICENSE`. Gốc repo `cursor/plugins` không có LICENSE; 17 plugin có tệp riêng, phần còn lại phải xem từng cái |
+| Cài | Cursor: `/add-plugin pstack`. Claude Code: `/plugin marketplace add cursor/plugins` rồi `/plugin install pstack@cursor-plugins`; lệnh có tiền tố, ví dụ `/pstack:poteto-mode`. Claude Code dùng bản sinh sẵn ở `harness/pstack/claude-code`, CI đỏ nếu bản này lệch nguồn |
+| Đáng học nhất | - **`/correct`:** gom lỗi agent lặp ≥ 2 lần rồi sửa ở tầng cao nhất làm được: kiến trúc → kiểu dữ liệu, lint → test → cuối cùng mới tới tài liệu; mỗi cổng mới phải đỏ trên một lỗi thật trong quá khứ.<br>- **`/create-verification-skill`:** sinh skill mở app, thao tác như người dùng, chụp bằng chứng, dọn dẹp, kèm bản đồ tính năng; phải tự chạy một lượt mới được coi là xong.<br>- **`/create-formal-verification-skill`:** chọn một lời hứa quan trọng của mã, kiểm bằng TLA+, Lean hoặc công cụ hợp hơn; bắt buộc thấy phép kiểm **đỏ** khi cố tình phá mã.<br>- Chỉ cho chạy qua đêm khi có đủ 4 điều kiện, trong đó có "đã đọc vài bản ghi và biến lỗi lặp thành công cụ hoặc cổng" (`07-overnight.md`) |
+| Rủi ro | - `poteto-mode` cho làm luôn việc đảo ngược được **và cả hành động ra ngoài** (nhắn chat nhóm, sửa ticket) mà không hỏi; chỉ dừng ở force-push, deploy, xoá dữ liệu, nhắn khách. Repo có luật riêng thì ghi đè trước khi dùng.<br>- Mặc định dùng nhiều model mức suy luận cao và hội đồng nhiều model, nên tốn; đặt ngân sách bằng `/setup-pstack`.<br>- Phần Cursor Automations, Bugbot, cloud agent không chạy ở Claude Code (`docs/harness/claude-code.md`).<br>- Không cài chồng với bộ quy trình khác như Superpowers |
+| Kiểm thử | `validate-plugins.yml` kiểm manifest, bản sinh cho Claude Code và test script của skill; action ghim theo thẻ, không theo SHA. Repo có luồng tự gộp plugin bên thứ ba khi bot duyệt xanh, nên plugin ở `third_party/` cần tự rà |
+| Chưa kiểm | Không cài, không chạy. Chưa thấy số đo độc lập cho việc pstack làm mã tốt hơn |
+| Số liệu | 28.001★ (GitHub search API, 27/12/2026, tính cho cả repo `cursor/plugins`) |
+| Phiên bản đã đọc | `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1` · code-read |
+| Nguồn | [README.md](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/README.md) · [pstack/README.md](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/README.md) · [pstack/LICENSE](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/LICENSE) · [pstack/.cursor-plugin/plugin.json](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/.cursor-plugin/plugin.json) · [pstack/skills/poteto-mode/SKILL.md](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/SKILL.md) · [pstack/skills/how/SKILL.md](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/how/SKILL.md) · [pstack/skills/correct/SKILL.md](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/correct/SKILL.md) · [pstack/skills/create-verification-skill/SKILL.md](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/create-verification-skill/SKILL.md) · [pstack/skills/maintain-verification-skill/SKILL.md](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/maintain-verification-skill/SKILL.md) · [pstack/skills/create-formal-verification-skill/SKILL.md](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/create-formal-verification-skill/SKILL.md) · [pstack/docs/harness/claude-code.md](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/docs/harness/claude-code.md) · [pstack/docs/guide/07-overnight.md](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/docs/guide/07-overnight.md) · [.github/workflows/validate-plugins.yml](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/.github/workflows/validate-plugins.yml) · [.github/workflows/auto-merge-new-plugins.yml](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/.github/workflows/auto-merge-new-plugins.yml) |
+
+<a id="ch-poteto-how"></a>
+
+### how (poteto)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/poteto/how |
+| Mô tả | Một skill `/how` cho Cursor: hỏi một phần mã chạy thế nào, agent đọc mã rồi giải thích theo khung Tổng quan, Khái niệm, Cách chạy, Nằm ở đâu, Chỗ dễ vấp. Có thêm chế độ phê bình kiến trúc bằng 3 model |
+| License | MIT |
+| Trạng thái | **Đứng yên từ 14/4/2026**, chỉ 1 commit. Ghim tên model cũ (`gpt-5.4`, `claude-opus-4.6`, `composer-2`). Tác giả đã đưa bản mới, ngắn hơn, vào pstack (không còn chế độ phê bình) |
+| Nên làm gì | Dùng `/how` trong [pstack](#ch-cursor-plugins-pstack). Chỉ lấy repo này nếu cần rubric phê bình kiến trúc ở `references/` |
+| Chưa kiểm | Không chạy |
+| Số liệu | 1.264★ (GitHub search API, 27/12/2026) |
+| Phiên bản đã đọc | `b1ef42969ea7a2bb50aa26c2480274828a0385e7` · code-read |
+| Nguồn | [README.md](https://github.com/poteto/how/blob/b1ef42969ea7a2bb50aa26c2480274828a0385e7/README.md) · [LICENSE](https://github.com/poteto/how/blob/b1ef42969ea7a2bb50aa26c2480274828a0385e7/LICENSE) · [skills/how/SKILL.md](https://github.com/poteto/how/blob/b1ef42969ea7a2bb50aa26c2480274828a0385e7/skills/how/SKILL.md) · [.cursor-plugin/plugin.json](https://github.com/poteto/how/blob/b1ef42969ea7a2bb50aa26c2480274828a0385e7/.cursor-plugin/plugin.json) |
+
+<a id="ch-poteto-noodle"></a>
+
+### Noodle
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/poteto/noodle |
+| Mô tả | Chương trình Go điều phối agent bằng skill: agent lập lịch đọc danh sách việc, giao từng việc cho Claude Code hoặc Codex chạy trong `git worktree` riêng, rồi gộp. Có giao diện web cục bộ để theo dõi |
+| License | MIT |
+| Trạng thái | **Không có commit mới từ 19/3/2026** (khoảng 9 tháng), bản 0.1.5, 27 issue/PR đang mở. Mẫu cấu hình vẫn ghi model cũ |
+| Đáng học | - Trường `schedule:` trong SKILL.md viết bằng lời; skill có trường này mới tự chạy.<br>- Ba mức tin: `manual` → `supervised` (mặc định, người duyệt gộp) → `auto` |
+| Rủi ro | **Agent luôn chạy bỏ qua mọi hỏi quyền, kể cả ở mức `supervised`:** `dispatcher/command.go` gắn cứng `--permission-mode bypassPermissions` cho Claude và `--dangerously-bypass-approvals-and-sandbox` cho Codex. Mức `supervised` chỉ chặn lúc gộp. Runtime mặc định là tiến trình trên chính máy bạn, nên chỉ chạy trong máy ảo hoặc container không có khoá thật.<br>INSTALL.md cho agent tải script từ nhánh `main` (không ghim) và đọc lịch sử hội thoại ở `~/.claude`, `~/.codex` |
+| Kiểm thử | 125 tệp test Go; CI chạy `go test`, `go vet` và kiểm kiến trúc |
+| Nên làm gì | Đọc để học ý tưởng. Cần quản nhiều phiên thật thì chọn công cụ còn bảo trì ở mục 01 |
+| Chưa kiểm | Không build, không chạy |
+| Số liệu | 1.123★ (GitHub search API, 27/12/2026) |
+| Phiên bản đã đọc | `82d2921c52370f23f29086de81ccfb600939c037` · code-read |
+| Nguồn | [README.md](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/README.md) · [INSTALL.md](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/INSTALL.md) · [LICENSE](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/LICENSE) · [CHANGELOG.md](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/CHANGELOG.md) · [.noodle.toml](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/.noodle.toml) · [dispatcher/command.go](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/dispatcher/command.go) · [docs/concepts/modes.md](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/docs/concepts/modes.md) · [docs/concepts/skills.md](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/docs/concepts/skills.md) · [docs/reference/configuration.md](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/docs/reference/configuration.md) · [.github/workflows/test.yml](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/.github/workflows/test.yml) |
+
+<a id="ch-poteto-brainmaxxing"></a>
+
+### brainmaxxing
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/poteto/brainmaxxing |
+| Mô tả | Bộ nhớ cho Claude Code bằng thư mục Markdown `brain/`, mở được bằng Obsidian. Sáu skill (`reflect` rút bài học, `meditate` dọn, `ruminate` đào lịch sử cũ, `plan`, `review`, `brain`) và 16 nguyên tắc khởi đầu |
+| License | MIT |
+| Trạng thái | **Đứng yên từ 27/2/2026** (khoảng 10 tháng) |
+| Đáng học | `reflect` hỏi trước: bài học này có thành lint, script hay kiểm tra lúc chạy được không? Được thì mã hoá luôn, không ghi vào bộ nhớ. `ruminate` chỉ giữ điều lặp nhiều lần, bỏ sự cố đơn lẻ |
+| Lỗi thấy khi đọc mã | Hook `PostToolUse` đặt `"matcher": "brain/"`, trong khi [tài liệu hook](https://code.claude.com/docs/en/hooks) nói `matcher` so với **tên công cụ**, không so đường dẫn. Suy ra hook dựng lại mục lục không chạy; muốn lọc theo tệp thì dùng trường `if`, ví dụ `Edit(brain/**)`. Chưa chạy thử để xác nhận. Script còn dùng `\U` của GNU sed nên tiêu đề có thể sai trên macOS |
+| Rủi ro | `ruminate` đọc toàn bộ hội thoại cũ của dự án; xem lại trước khi commit `brain/` vì có thể lẫn dữ liệu riêng |
+| Nên làm gì | Lấy ý tưởng `reflect`; Claude Code đã có bộ nhớ tự động riêng nên chưa chắc cần thêm một lớp |
+| Chưa kiểm | Không cài, không chạy |
+| Số liệu | 591★ (GitHub search API, 27/12/2026) |
+| Phiên bản đã đọc | `ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc` · code-read |
+| Nguồn | [README.md](https://github.com/poteto/brainmaxxing/blob/ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc/README.md) · [LICENSE](https://github.com/poteto/brainmaxxing/blob/ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc/LICENSE) · [CLAUDE.md](https://github.com/poteto/brainmaxxing/blob/ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc/CLAUDE.md) · [.claude/settings.json](https://github.com/poteto/brainmaxxing/blob/ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc/.claude/settings.json) · [.claude/hooks/inject-brain.sh](https://github.com/poteto/brainmaxxing/blob/ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc/.claude/hooks/inject-brain.sh) · [.claude/hooks/auto-index-brain.sh](https://github.com/poteto/brainmaxxing/blob/ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc/.claude/hooks/auto-index-brain.sh) · [.agents/skills/reflect/SKILL.md](https://github.com/poteto/brainmaxxing/blob/ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc/.agents/skills/reflect/SKILL.md) · [.agents/skills/ruminate/SKILL.md](https://github.com/poteto/brainmaxxing/blob/ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc/.agents/skills/ruminate/SKILL.md) · [.agents/skills/meditate/SKILL.md](https://github.com/poteto/brainmaxxing/blob/ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc/.agents/skills/meditate/SKILL.md) |
+
+<a id="ch-poteto-verification-skill-example"></a>
+
+### verification-skill-example
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Repo | https://github.com/poteto/verification-skill-example |
+| Mô tả | **Ví dụ để đọc, không phải công cụ.** Skill kiểm chứng của một app desktop hư cấu ("Atlas") kèm bản đồ hơn 30 tệp tính năng |
+| License | **Không có LICENSE** và README ghi "Private reference": đọc để học cấu trúc, đừng chép nguyên văn |
+| Trạng thái | 1 commit, 30/7/2026. Script điều khiển `control-atlas.mjs` bị lược bỏ có chủ đích nên không chạy được |
+| Đáng học | - Mỗi tệp tính năng trả lời 4 câu: có gì, người dùng tới đó thế nào, điều khiển ra sao, chỗ nào hay đánh lừa.<br>- Lệnh `doctor` chạy trước, vì ảnh chụp trên bản dựng cũ không phải bằng chứng.<br>- Bằng chứng phải gồm hành động, trạng thái cuối và tác dụng phụ (tệp, mạng, tải lại trang), không chỉ "mở lên được" |
+| Nên làm gì | Chạy `/create-verification-skill` trong [pstack](#ch-cursor-plugins-pstack) để sinh bản cho dự án của bạn |
+| Chưa kiểm | Đọc SKILL.md và mục lục tính năng, chưa đọc từng tệp tính năng |
+| Số liệu | 357★ (GitHub search API, 27/12/2026) |
+| Phiên bản đã đọc | `d5abe70d0d8c671672b6cef4069363f26c488feb` · docs-read |
+| Nguồn | [README.md](https://github.com/poteto/verification-skill-example/blob/d5abe70d0d8c671672b6cef4069363f26c488feb/README.md) · [.cursor/skills/verify-atlas/SKILL.md](https://github.com/poteto/verification-skill-example/blob/d5abe70d0d8c671672b6cef4069363f26c488feb/.cursor/skills/verify-atlas/SKILL.md) · [.cursor/skills/verify-atlas/references/features/README.md](https://github.com/poteto/verification-skill-example/blob/d5abe70d0d8c671672b6cef4069363f26c488feb/.cursor/skills/verify-atlas/references/features/README.md) |

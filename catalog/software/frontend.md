@@ -8,7 +8,7 @@
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
-| [React](../../13-dev-stack-devops/README.md#anhkysuai-2026-11-23-identity-react) | `react/react` | MIT | 251.574 | đọc tài liệu 2026-11-23 | 13 | 11/10/2026; |
+| [React](../../13-dev-stack-devops/README.md#anhkysuai-2026-11-23-identity-react) | `react/react` | MIT | 251.664 | đọc tài liệu 2026-12-27 | 13 | 11/10/2026; |
 | [Next.js](../../13-dev-stack-devops/README.md#ch-next-js) | `vercel/next.js` | MIT | 144.027 | đọc tài liệu 2026-11-23 | 13 | ; |
 | [Angular](../../13-dev-stack-devops/README.md#ch-angular) | `angular/angular` | MIT | 101.579 | đọc tài liệu 2026-11-23 | 13 | ; |
 | [Svelte](../../13-dev-stack-devops/README.md#ch-svelte) | `sveltejs/svelte` | MIT | 90.366 | đọc tài liệu 2026-11-23 | 13 | ; |
