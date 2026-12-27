@@ -2498,3 +2498,31 @@ Cách làm: `git ls-remote` địa chỉ cũ, tìm cùng tên hoặc cùng chủ
 ## Bổ sung 2026-12-26 (Bloodshot)
 
 - [anomalyco/bloodshot](https://github.com/anomalyco/bloodshot) tại `d3585dc2473cb2bb86b89c405bec1aa82001fc01`.
+
+## Nguồn cho recipes/ (đọc 27/12/2026)
+
+- [Anthropic, evals cho agent](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Anthropic, xây agent](https://www.anthropic.com/engineering/building-effective-agents)
+- [Anthropic, viết công cụ](https://www.anthropic.com/engineering/writing-tools-for-agents)
+- [Anthropic, contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval)
+- [Claude Code, best practices (đọc một phần)](https://code.claude.com/docs/en/best-practices)
+- [Claude Code, skills (đọc một phần)](https://code.claude.com/docs/en/skills)
+- [Google SRE, cảnh báo theo SLO](https://sre.google/workbook/alerting-on-slos/)
+- [Google SRE, toàn vẹn dữ liệu (nửa đầu)](https://sre.google/sre-book/data-integrity/)
+- [DORA](https://dora.dev/guides/dora-metrics/)
+- [GitHub, dùng Actions an toàn](https://docs.github.com/en/actions/reference/security/secure-use)
+- [PostgreSQL, ALTER TABLE (một phần)](https://www.postgresql.org/docs/current/sql-altertable.html)
+- [PostgreSQL, CREATE INDEX](https://www.postgresql.org/docs/current/sql-createindex.html)
+- [OWASP, Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [Playwright, best practices](https://playwright.dev/docs/best-practices)
+- [WCAG 2.2 (một phần)](https://www.w3.org/TR/WCAG22/)
+- [web.dev, Web Vitals](https://web.dev/articles/vitals)
+- [Netflix, phụ đề tiếng Việt](https://partnerhelp.netflixstudios.com/hc/en-us/articles/220447048-Vietnamese-Timed-Text-Style-Guide)
+- [EBU R 128](https://tech.ebu.ch/docs/r/r128.pdf)
+- [NN/g, số người thử](https://www.nngroup.com/articles/how-many-test-users/)
+- [GrowthBook, lỗi thử nghiệm](https://docs.growthbook.io/using/experimentation-problems)
+- [NIST, năng lực quá trình](https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm)
+- [Diátaxis](https://diataxis.fr/)
+- [Unicode UAX #15 (một phần)](https://www.unicode.org/reports/tr15/)
+- [OpenAI, tinh chỉnh có giám sát](https://developers.openai.com/api/docs/guides/supervised-fine-tuning)
+- [Mốc MSA của AIAG](https://www.spcforexcel.com/knowledge/measurement-systems-analysis/acceptance-criteria-for-MSA): nguồn thứ cấp, chỉ đọc qua kết quả tìm kiếm.
