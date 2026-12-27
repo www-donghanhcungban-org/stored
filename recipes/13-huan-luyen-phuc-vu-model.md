@@ -13,7 +13,7 @@ Gồm các hạng mục: `model-training`, `data-curation`, `inference`.
 | Có bộ đánh giá trước | Có trước khi tạo dữ liệu huấn luyện | Xem [nhóm 06](06-prompt-danh-gia-ai.md) | [OpenAI](https://developers.openai.com/api/docs/guides/supervised-fine-tuning): chỉ tinh chỉnh sau khi đã có evals |
 | Thắng mốc gốc | Hơn prompt tốt nhất của model gốc trên tập giữ lại, vượt dao động giữa các lần chạy | Chạy nhiều seed | Đề xuất |
 | Không quên | Khả năng chung không giảm quá mức đã đặt | [EleutherAI/lm-evaluation-harness](../07-eval-observability/README.md#ch-lm-evaluation-harness) cộng bộ ca riêng | Ngưỡng tự đặt |
-| Không rò rỉ | Không có mẫu thử nằm trong tập huấn luyện, kể cả gần giống | [google-research/deduplicate-text-datasets](../24-ai-data-engineering/README.md#n2-deduplicate-text-datasets) | Đề xuất |
+| Không rò rỉ | Không có mẫu thử nằm trong tập huấn luyện, kể cả gần giống | Trùng nguyên văn: [google-research/deduplicate-text-datasets](../24-ai-data-engineering/README.md#n2-deduplicate-text-datasets) (mã nghiên cứu, commit cuối 5/2024). Gần giống: MinHash của [huggingface/datatrove](../24-ai-data-engineering/README.md#datatrove). Câu diễn đạt lại vẫn lọt, phải đọc tay mẫu nghi ngờ | Đề xuất |
 | Phục vụ | Thời gian ra token đầu, tốc độ sinh, thông lượng, ở phân vị 95 và mức tải thật | Thử tải với độ dài thật | Ngưỡng tự đặt |
 | Quyền | Biết license của model gốc, dữ liệu và đầu ra | Phiếu kê khai mô hình | [Hugging Face model card](https://huggingface.co/docs/hub/model-cards) |
 

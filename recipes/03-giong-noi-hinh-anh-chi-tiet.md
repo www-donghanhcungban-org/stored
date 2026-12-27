@@ -20,7 +20,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 ### 1. Chép lời từ tệp ghi âm
 
 1. **Chuẩn bị:** 1 giờ ghi âm thật đã chép tay, đủ vùng giọng và mức ồn; danh sách tên riêng.
-2. **Bắt đầu từ:** [SYSTRAN/faster-whisper](../19-agentic-video-media/README.md#3h-kiểm-ảnh-ai-video-stack-remotion-skills-blender-và-blender-mcp-faster-whisper-chatterbox-gsap-ảnh-người-dùng-gửi-đọc-mã-8112026); riêng tiếng Việt thử thêm [VinAIResearch/PhoWhisper](../18-vietnam-community/README.md#ch-phowhisper) và [dangvansam/viet-asr](../14-voice-multimodal/README.md#n2-viet-asr). Không cài đặt gì: [chidiwilliams/buzz](../08-awesome-lists-learning/README.md#6c51-ai-ảnh-giọng-nói--deepfake).
+2. **Bắt đầu từ:** [SYSTRAN/faster-whisper](../19-agentic-video-media/README.md#3h-kiểm-ảnh-ai-video-stack-remotion-skills-blender-và-blender-mcp-faster-whisper-chatterbox-gsap-ảnh-người-dùng-gửi-đọc-mã-8112026); riêng tiếng Việt thử thêm [VinAIResearch/PhoWhisper](../18-vietnam-community/README.md#ch-phowhisper) và [dangvansam/viet-asr](../14-voice-multimodal/README.md#n2-viet-asr). Cần ứng dụng có giao diện, không viết mã: [chidiwilliams/buzz](../08-awesome-lists-learning/README.md#6c51-ai-ảnh-giọng-nói--deepfake) (bản Windows không ký số nên máy sẽ cảnh báo khi cài).
 3. **Làm:** đưa về 16 kHz một kênh → lọc đoạn im lặng bằng [snakers4/silero-vad](../14-voice-multimodal/README.md#5e-voice-reliability), vì Whisper [có thể viết ra chữ không ai nói và lặp câu](https://huggingface.co/openai/whisper-large-v3) → chép → sửa theo bảng tên riêng → chuẩn hóa số, ngày, NFC → đánh dấu chỗ kém tin cậy.
 4. **Đạt khi:** tỷ lệ lỗi từ đạt mức đặt trước ở **từng** vùng giọng; số tiền và tên riêng đếm riêng.
 5. **Bàn giao:** chữ kèm mốc thời gian, phiên bản model, bộ kiểm.
@@ -55,7 +55,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 ### 4. Đọc văn bản thành tiếng
 
 1. **Chuẩn bị:** 30 câu khó: số tiền, ngày, viết tắt, tên nước ngoài, câu hỏi; giọng vùng nào.
-2. **Bắt đầu từ:** tiếng Việt: [pnnbao97/VieNeu-TTS](../18-vietnam-community/README.md#ch-vieneu-tts), [nguyenthienhy/F5-TTS-Vietnamese](../18-vietnam-community/README.md#ch-f5-tts-vietnamese) (repo không nêu giấy phép trọng số). Tiếng Anh nhẹ máy: [hexgrad/kokoro](../14-voice-multimodal/README.md#ch-kokoro-tts). Sách nói: [DrewThomasson/ebook2audiobook](../08-awesome-lists-learning/README.md#6c51-ai-ảnh-giọng-nói--deepfake).
+2. **Bắt đầu từ:** tiếng Việt: [pnnbao97/VieNeu-TTS](../18-vietnam-community/README.md#ch-vieneu-tts), [nguyenthienhy/F5-TTS-Vietnamese](../18-vietnam-community/README.md#ch-f5-tts-vietnamese) (mã MIT, nhưng trọng số trên Hugging Face là [CC-BY-NC-SA-4.0, cấm dùng thương mại](https://huggingface.co/hynt/F5-TTS-Vietnamese-ViVoice); repo ngừng từ 4/2025). Tiếng Anh nhẹ máy: [hexgrad/kokoro](../14-voice-multimodal/README.md#ch-kokoro-tts). Sách nói: [DrewThomasson/ebook2audiobook](../08-awesome-lists-learning/README.md#6c51-ai-ảnh-giọng-nói--deepfake).
 3. **Làm:** **chuẩn hóa văn bản trước**: "1.500.000đ" thành chữ, "TP.HCM", "3/4" → cắt câu theo dấu → tạo → nghe lại bằng cách chép lời ngược rồi so với chữ gốc → chuẩn độ to.
 4. **Đạt khi:** 30 câu khó đọc đúng 100% số và tên; nghe mù 20 câu đạt mức đặt trước.
 5. **Bàn giao:** luật chuẩn hóa, giọng, giấy phép trọng số.
@@ -66,7 +66,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 ### 5. Nhân bản giọng
 
 1. **Chuẩn bị:** **đồng ý bằng văn bản** của chủ giọng: dùng vào việc gì, bao lâu, thu hồi thế nào. Không có thì dừng.
-2. **Bắt đầu từ:** 10–30 giây thu sạch, thử [OpenBMB/VoxCPM](../14-voice-multimodal/README.md#ch-voxcpm) hoặc [index-tts/index-tts](../08-awesome-lists-learning/README.md#6c51-ai-ảnh-giọng-nói--deepfake); [fishaudio/fish-speech](../14-voice-multimodal/README.md#ch-fish-audio-s2-pro) giới hạn dùng thương mại; giọng chất lượng cao hơn thì tinh chỉnh với [RVC-Boss/GPT-SoVITS](../14-voice-multimodal/README.md#ch-gpt-sovits).
+2. **Bắt đầu từ:** 10–30 giây thu sạch, thử [OpenBMB/VoxCPM](../14-voice-multimodal/README.md#ch-voxcpm) (có tiếng Việt). Hai công cụ sau không có tiếng Việt, chỉ dùng khi làm tiếng Trung, Anh, Nhật: [index-tts/index-tts](../08-awesome-lists-learning/README.md#6c51-ai-ảnh-giọng-nói--deepfake) (giấy phép riêng của bilibili, đọc trước khi bán), cần giọng tốt hơn thì tinh chỉnh với [RVC-Boss/GPT-SoVITS](../14-voice-multimodal/README.md#ch-gpt-sovits). [fishaudio/fish-speech](../14-voice-multimodal/README.md#ch-fish-audio-s2-pro) giới hạn dùng thương mại.
 3. **Làm:** thu nhiều sắc thái → tạo → chủ giọng nghe duyệt → đánh dấu là giọng tổng hợp → giới hạn ai tạo được.
 4. **Đạt khi:** chủ giọng đồng ý với bản cụ thể; có nhật ký ai tạo câu gì.
 5. **Bàn giao:** thư đồng ý, mẫu giọng cất có khóa, cách xóa.
@@ -114,7 +114,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 ### 9. Sửa, phóng to và tách nền
 
 1. **Chuẩn bị:** bản gốc, việc cần đổi và việc **không** được đổi.
-2. **Bắt đầu từ:** tách nền [danielgatis/rembg](../14-voice-multimodal/README.md#anhkysuai-2026-11-23-rembg); phóng to [upscayl/upscayl](../14-voice-multimodal/README.md#anhkysuai-2026-11-23-upscayl) hoặc [xinntao/Real-ESRGAN](../14-voice-multimodal/README.md#anhkysuai-2026-11-23-real-esrgan); hàng loạt [lovell/sharp](../06-ui-ux-design/README.md#anhkysuai-2026-11-23-sharp), [ImageMagick/ImageMagick](../06-ui-ux-design/README.md#anhkysuai-2026-11-23-imagemagick).
+2. **Bắt đầu từ:** tách nền [danielgatis/rembg](../14-voice-multimodal/README.md#anhkysuai-2026-11-23-rembg) (model mặc định của BRIA [phải mua giấy phép khi dùng thương mại](https://github.com/danielgatis/rembg#readme); chọn model khác bằng `-m` và kiểm giấy phép trọng số của nó); phóng to [upscayl/upscayl](../14-voice-multimodal/README.md#anhkysuai-2026-11-23-upscayl) hoặc [xinntao/Real-ESRGAN](../14-voice-multimodal/README.md#anhkysuai-2026-11-23-real-esrgan); hàng loạt [lovell/sharp](../06-ui-ux-design/README.md#anhkysuai-2026-11-23-sharp), [ImageMagick/ImageMagick](../06-ui-ux-design/README.md#anhkysuai-2026-11-23-imagemagick).
 3. **Làm:** thử 20 ảnh khó: tóc, kính, vật trong suốt → chạy lô → máy kiểm cỡ, nền, tệp rỗng → người xem mẫu.
 4. **Đạt khi:** mẫu ngẫu nhiên đạt tỷ lệ đặt trước; số tệp vào bằng số tệp ra cộng số lỗi.
 5. **Bàn giao:** lệnh, tham số, danh sách lỗi.
@@ -174,4 +174,4 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 
 ## Nguồn và giới hạn
 
-Trang model Whisper và tài liệu LiveKit đọc ngày 27/12/2026. Phần lớn ngưỡng phải tự đặt theo giá của lỗi trong việc của bạn. Các mốc 30 câu, 200–500 ảnh, 2–4 tuần là đề xuất. Phần "Hay hỏng" là kinh nghiệm tổng hợp, chưa đo. Chi tiết công cụ: [mục 14](../14-voice-multimodal/README.md).
+Trang model Whisper, F5-TTS-Vietnamese-ViVoice, README của rembg và tài liệu LiveKit đọc ngày 27/12/2026. Phần lớn ngưỡng phải tự đặt theo giá của lỗi trong việc của bạn. Các mốc 30 câu, 200–500 ảnh, 2–4 tuần là đề xuất. Phần "Hay hỏng" là kinh nghiệm tổng hợp, chưa đo. Chi tiết công cụ: [mục 14](../14-voice-multimodal/README.md).

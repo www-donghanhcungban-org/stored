@@ -37,7 +37,7 @@ Thử trên máy thật tầm trung, không chỉ trình giả lập. Kiểm bà
 
 ### Riêng cho đa ngôn ngữ
 
-Không nối chuỗi. Dùng [lingui/js-lingui](../06-ui-ux-design/README.md#i18n-lifecycle-2026-11-02) hoặc [i18next/i18next](../06-ui-ux-design/README.md#i18n-lifecycle-2026-11-02). Chạy thử với ngôn ngữ giả có chữ dài thêm khoảng 30–40% (đề xuất) để lộ chỗ tràn. Chuẩn hóa chữ Việt về NFC, chọn font có đủ dấu, nới dòng cao để dấu chồng không bị cắt.
+Không nối chuỗi. Dùng [lingui/js-lingui](../06-ui-ux-design/README.md#i18n-lifecycle-2026-11-02) hoặc [i18next/i18next](../06-ui-ux-design/README.md#i18n-lifecycle-2026-11-02). Chạy thử với ngôn ngữ giả để lộ chỗ tràn: câu dài thêm 30–40% (đề xuất), nhãn và nút dưới 10 ký tự thử gấp ba, vì từ tiếng Anh sang tiếng châu Âu [chuỗi ngắn có thể dài gấp 2–3 lần](https://www.w3.org/International/articles/article-text-size). Chuẩn hóa chữ Việt về NFC, chọn font có đủ dấu, nới dòng cao để dấu chồng không bị cắt.
 
 ## Công cụ tối thiểu
 
@@ -63,4 +63,4 @@ Không nối chuỗi. Dùng [lingui/js-lingui](../06-ui-ux-design/README.md#i18n
 
 ## Nguồn và giới hạn
 
-WCAG 2.2, web.dev và NN/g đọc ngày 27/12/2026; phần thân tiêu chí WCAG đọc qua bản trích, nên đối chiếu nguyên văn trước khi dùng cho nghiệm thu pháp lý. Chi tiết từng công cụ: [mục 06](../06-ui-ux-design/README.md), [PLAYBOOK §3 và §5](../PLAYBOOK.md#3-thiết-kế-giao-diện-motion--media).
+WCAG 2.2, web.dev, NN/g và W3C đọc ngày 27/12/2026; phần thân tiêu chí WCAG đọc qua bản trích, nên đối chiếu nguyên văn trước khi dùng cho nghiệm thu pháp lý. Chi tiết từng công cụ: [mục 06](../06-ui-ux-design/README.md), [PLAYBOOK §3 và §5](../PLAYBOOK.md#3-thiết-kế-giao-diện-motion--media).

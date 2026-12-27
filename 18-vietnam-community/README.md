@@ -46,7 +46,7 @@
 
 - **Engineering agentic viết bằng tiếng Việt**: 19 repo của `seeker19110`/`donghanhcungban` (xboss, projects-template, X-Agents, dhcb, Dhcb-Tools, Sales-Hunter…) có CLAUDE.md, ADR, TRAPS.md, hook, skill, commit toàn tiếng Việt — bằng chứng rằng harness tiếng Việt chạy được với Claude Code/Codex/Hermes; 7 skill tiếng Việt cho kỹ sư Revit/AutoCAD (`Dhcb-Tools/skills`), 112 SKILL.md trong Hermes-Agents (vendor + tự viết).
 - **AI cho AEC/BIM**: Dhcb-Tools (Revit/AutoCAD MCP + IDS/BCF), xboss (quản lý tiến độ MEP/ACMV) — nhánh ứng dụng theo ngành ít thấy trong các awesome list.
-- **Pháp lý (theo docs nội bộ của các repo, chưa xác minh văn bản gốc):** NĐ 13/2023 bảo vệ dữ liệu cá nhân + DPIA (dhcb `security-audit-20260927.md`); **NĐ 217/2026** BIM bắt buộc công trình cấp II từ 1/7/2026; **NĐ 207/2026** nhật ký thi công điện tử, dấu hoàn công; TT 09/2024; NĐ 70/2025 hoá đơn điện tử; NĐ 06/2021 → 35/2023 quản lý chất lượng công trình. Thanh toán: **SePay** (webhook chuyển khoản VietQR) dùng trong dhcb.
+- **Pháp lý (theo docs nội bộ của các repo, chưa xác minh văn bản gốc):** Luật 91/2025/QH15 và NĐ 356/2025/NĐ-CP về bảo vệ dữ liệu cá nhân (hiệu lực 1/1/2026, thay NĐ 13/2023 mà docs nội bộ còn dẫn cùng DPIA, dhcb `security-audit-20260927.md`; xem [STANDARDS.md](../STANDARDS.md)); **NĐ 217/2026** BIM bắt buộc công trình cấp II từ 1/7/2026; **NĐ 207/2026** nhật ký thi công điện tử, dấu hoàn công; TT 09/2024; NĐ 70/2025 hoá đơn điện tử; NĐ 06/2021 → 35/2023 quản lý chất lượng công trình. Thanh toán: **SePay** (webhook chuyển khoản VietQR) dùng trong dhcb.
 - Model VN nên theo dõi thêm: nhóm Hermes/Antigravity dùng Gemini 3.x làm model chính cho tiếng Việt (quan sát trong config, chưa có benchmark).
 - **Repo VN về video-as-code và đội agent (tìm thấy khi kiểm bài đăng "điền form nhận 4 thứ", mục 22 §9i, 2/11/2026):** `HaiTLU/video-studio` (kho sản xuất video của Trung tâm Đào tạo ngắn hạn ĐH Thăng Long: 52 skill tiếng Việt, bảng đối chiếu nguồn/giấy phép từng skill, **không có LICENSE**), `hdduytran/one-studio-skill` (plugin video trọn gói, TTS tiếng Việt ZeroTTS, không LICENSE), `Freedombuiders/AIOS-Lite` (MIT, "hệ điều hành cho đội agent" có 8 bài học tiếng Việt), `lelongc/tools` (kho cá nhân giữ nguyên văn danh sách 20 repo video). Mẫu chung: viết tiếng Việt toàn bộ, vendor skill mở rồi ghi nguồn, nhưng hai trong bốn kho chưa khai license của chính mình.
 - **`blogminhquy/javis-os` (mục 02 §4f, đọc mã 2/11/2026):** trợ lý tự host tiếng Việt nhiều sao nhất của VN mà kho đọc được (537★, 205 fork, MIT), 1.531 commit trong 4 tháng gần như toàn bộ do agent viết (4.116 trailer Co-Authored-By), nối Zalo/Pancake POS/Meta Ads qua MCP cho chủ shop; mã và comment tiếng Việt không dấu kèm GLOSSARY cho người đọc nước ngoài; README 12 ngôn ngữ có workflow kiểm dịch. Điểm cần đọc trước khi dùng: nhánh `bypassPermissions` khi không có allowlist, plugin Python chạy trong process, cập nhật bằng `git pull` không tag.
@@ -491,7 +491,7 @@ Các hồ sơ dưới đây có từ trước khi kho ghi mức kiểm. Ngày 20
 | Thuộc tính | Giá trị |
 |---|---|
 | Repo / URL | https://github.com/nguyenthienhy/F5-TTS-Vietnamese |
-| License | MIT (mã); weights chưa xác minh từ repo |
+| License | MIT (mã nguồn); model trên Hugging Face theo CC-BY-NC-SA-4.0, chỉ cho nghiên cứu phi thương mại |
 | Phiên bản đã đọc | `e74db9d5a5e521bb930490e7cd7912438bf7ae84` (commit 2025-04-23) |
 | Kiểm chứng | 2026-11-23; docs-read; đã đọc README, LICENSE, pyproject.toml; chưa chạy upstream |
 | Bảo trì | Commit gần nhất 2025-04-23; mức hoạt động thấp. |

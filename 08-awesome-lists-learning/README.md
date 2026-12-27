@@ -275,7 +275,7 @@ Ký hiệu: ✅ đúng · ⚠️ đúng nhưng gây hiểu sai hoặc thiếu ý
 - **Bảo mật chuỗi cung ứng của agent:** MCP server, skill, plugin cài từ nguồn ngoài; bí mật trong cấu hình agent (mục 12 §3e). Ô 06 chỉ nói về input/output của model.
 - **Thiết kế sản phẩm và UX cho AI:** hiển thị độ không chắc chắn, cho người dùng sửa và phản hồi, thu feedback làm dữ liệu eval (chương cuối của sách Chip Huyen).
 - **Dùng coding agent hằng ngày** (Claude Code, Codex, Cursor) — kỹ năng thực tế nhất của AI engineer 2026 nhưng ảnh không nhắc (mục 01).
-- **Pháp lý và quyền riêng tư** khi xử lý dữ liệu người dùng: GDPR, EU AI Act; ở Việt Nam là Nghị định 13/2023 về dữ liệu cá nhân.
+- **Pháp lý và quyền riêng tư** khi xử lý dữ liệu người dùng: GDPR, EU AI Act; ở Việt Nam là Luật 91/2025/QH15 và NĐ 356/2025/NĐ-CP về bảo vệ dữ liệu cá nhân (hiệu lực 1/1/2026, thay NĐ 13/2023; xem [STANDARDS.md](../STANDARDS.md)).
 
 ### 2f.3 Tài liệu tương tự để đối chiếu (★ qua shields.io, 13/10/2026)
 

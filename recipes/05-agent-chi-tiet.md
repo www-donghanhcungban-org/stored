@@ -184,12 +184,12 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 
 1. **Chuẩn bị:** bao nhiêu ứng dụng, nhà cung cấp, ai trả tiền. Một ứng dụng một nhà thì chưa cần.
 2. **Bắt đầu từ:** [BerriAI/litellm](../10-local-llm-rag-memory/README.md#ch-litellm) hoặc [Portkey-AI/gateway](../10-local-llm-rag-memory/README.md#ch-portkey-gateway) tự đặt, [khóa ảo, ngân sách, giới hạn theo nhóm](https://docs.litellm.ai/docs/).
-3. **Làm:** khóa thật chỉ nằm ở cổng → mỗi ứng dụng một khóa ảo có trần → dự phòng sang model đã qua **bộ ca**, không phải model bất kỳ → thử lại có trần → che dữ liệu trong nhật ký → ghim phiên bản và vá nhanh.
+3. **Làm:** khóa thật chỉ nằm ở cổng → mỗi ứng dụng một khóa ảo có trần → dự phòng sang model đã qua **bộ ca**, không phải model bất kỳ → thử lại có trần → che dữ liệu trong nhật ký → ghim phiên bản kèm mã băm, đọc thông báo bảo mật rồi mới nâng.
 4. **Đạt khi:** nhà cung cấp chính chết thì vẫn chạy; vượt ngân sách thì dừng; cổng chết thì có đường thoát.
 5. **Bàn giao:** bảng khóa, trần, luật chuyển.
 6. **Theo dõi:** chi phí theo ứng dụng, độ trễ cổng thêm vào, cảnh báo bảo mật của chính cổng.
 
-**Hay hỏng:** dùng dịch vụ "miễn phí" gom khóa người khác; dự phòng làm chất lượng rơi mà không ai biết; cổng thành điểm hỏng duy nhất.
+**Hay hỏng:** dùng dịch vụ "miễn phí" gom khóa người khác; dự phòng làm chất lượng rơi mà không ai biết; cổng thành điểm hỏng duy nhất; nâng vội trúng bản bị cài mã độc nên lộ mọi khóa: OSV ghi [LiteLLM 1.82.7, 1.82.8 và 1.107.0](https://osv.dev/vulnerability/MAL-2026-2144) trên PyPI, đã cài thì thu hồi và đổi hết khóa.
 
 ### 16. Trợ lý cá nhân chạy suốt
 
@@ -206,4 +206,4 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 
 ## Nguồn và giới hạn
 
-MCP, A2A, AG-UI, Anthropic, LangGraph, Playwright, gVisor, Firecracker và LiteLLM đọc ngày 27/12/2026; trang điều khiển máy tính chỉ đọc nguyên văn phần đầu. Con số 15 lần token và 125 ms là công bố của chính nhà làm, chưa kiểm độc lập. Phần "Hay hỏng" là kinh nghiệm tổng hợp, chưa đo. An toàn: [bảo mật mục 13–15](09-bao-mat-chi-tiet.md#13-ứng-dụng-llm-và-tiêm-lệnh). Chi tiết công cụ: [mục 02](../02-agent-frameworks/README.md), [mục 04](../04-protocols-standards/README.md), [mục 11](../11-browser-computer-use-sandbox/README.md).
+MCP, A2A, AG-UI, Anthropic, LangGraph, Playwright, gVisor, Firecracker, LiteLLM và bản ghi OSV đọc ngày 27/12/2026; trang điều khiển máy tính chỉ đọc nguyên văn phần đầu. Con số 15 lần token và 125 ms là công bố của chính nhà làm, chưa kiểm độc lập. Phần "Hay hỏng" là kinh nghiệm tổng hợp, chưa đo. An toàn: [bảo mật mục 13–15](09-bao-mat-chi-tiet.md#13-ứng-dụng-llm-và-tiêm-lệnh). Chi tiết công cụ: [mục 02](../02-agent-frameworks/README.md), [mục 04](../04-protocols-standards/README.md), [mục 11](../11-browser-computer-use-sandbox/README.md).

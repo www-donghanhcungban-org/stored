@@ -27,6 +27,8 @@ Các mức mô tả việc đã làm trong **phạm vi hồ sơ**, không phải
 - Phân biệt HEAD nhánh mặc định, ngày commit và `pushed_at`; push có thể thuộc nhánh/tag khác. Archive=false không chứng minh dự án được bảo trì tích cực.
 - License tách code, weights, dữ liệu, assets và enterprise subdirectory. `NOASSERTION`, `null`, không có LICENSE và license hạn chế là các trạng thái khác nhau; `open_source` không thay việc đọc điều kiện ở hồ sơ.
 - **Không lọc chỉ bằng `open_source`:** schema hiện yêu cầu boolean nên không biểu diễn được trạng thái chưa rõ. Nếu `license` rỗng hoặc ghi chưa rõ, `open_source: true` không đủ chứng minh quyền sử dụng hoặc phân phối. Cần đọc nguồn ghim và điều kiện áp dụng cho đúng phần tài sản; không tự đổi một trường chưa rõ thành khẳng định là đóng hay mở.
+- **Quy ước `open_source`:** `true` khi phần mã lõi theo giấy phép nguồn mở; thư mục thương mại (`ee/`) và trọng số có điều khoản riêng thì ghi trong `license`. Giấy phép sửa đổi có thêm hạn chế (cấm cạnh tranh, giới hạn số người dùng, phi thương mại) là `false`.
+- **Ba trường tùy chọn:** `maintenance` (`archived` khi GitHub báo repo đã lưu trữ hoặc tác giả tuyên bố đóng, `unmaintained` khi tác giả nói ngừng bảo trì); `integration` (cách gắn vào dự án khác, lấy từ hồ sơ hoặc README/manifest); `summary` (một câu nói dự án làm gì). Thiếu trường nghĩa là chưa xét, hoặc đã xét mà README không nêu. `maintenance` rà theo dữ liệu GitHub ngày `meta.maintenance_checked_at`, không suy từ ngày commit cũ.
 - Nguồn ngoài dùng để kiểm chéo: đặc tả, paper, changelog và tài liệu chính thức. Claim marketing, benchmark do nhà bán tự công bố hoặc docs nội bộ của repo khác phải được nhận diện đúng nguồn.
 - Kết luận quan trọng được người/agent khác cố bác bỏ bằng nguồn gốc. Khi sai một phần, sửa cả README lẫn catalog; giữ giới hạn thay vì làm câu văn mạnh hơn bằng suy đoán.
 
@@ -56,17 +58,19 @@ Catalog có [JSON Schema](data/projects.schema.json); [cổng kiểm](scripts/ch
 
 ### Các hồ sơ cần đối chiếu giấy phép khi lọc nguồn mở
 
-Ảnh chụp catalog ngày 23/11/2026 có 14 hồ sơ mang `open_source: true` nhưng `license` rỗng hoặc
+Ảnh chụp catalog ngày 27/12/2026 có 22 hồ sơ mang `open_source: true` nhưng `license` rỗng hoặc
 chưa rõ: `awesome-ai-tools-for-ui`, `deployment-checklist`, `mcp-project-planner`,
-`owasp-asvs-wstg-checklist`, `babyagi`, `remotion-dev-skills`, `system-design-notes`,
+`owasp-asvs-wstg-checklist`, `babyagi`, `remotion-dev-skills`,
 `ai-red-teaming-guide`, `andrej-karpathy-skills`, `vercel-agent-skills`,
-`marketing-apis-that-drive-roi`, `social-growth-apis-for-creators`, `s-remote`, `bird-mini-dev`.
+`marketing-apis-that-drive-roi`, `social-growth-apis-for-creators`, `s-remote`, `bird-mini-dev`,
+`uxagent`, `happo`, `pi-generative-ui`, `shewhart-mcp`, `hoangtien2k3-programming-books`,
+`claude-agent-sdk-demos`, `cma-chat-sdk`, `openai-plugins`, `openai-skills`
+(hai mục cuối: license theo từng plugin hoặc skill).
 
 Đây là kết quả đối chiếu **trường catalog**, không phải kết luận pháp lý. Nguồn và ghi chú trong
 từng hồ sơ phân biệt trường hợp README hoặc manifest có tuyên bố license với trường hợp chưa thấy
-giấy phép; dataset, mã và tài sản khác nhau có thể có điều kiện khác nhau. `system-design-notes`
-chưa truy cập được để đối chiếu commit. Trước khi dùng lại bất kỳ hồ sơ nào, đọc điều khoản nguồn
-và kiểm phiên bản hiện hành. Ảnh chụp này không thay thế bước kiểm nguồn trực tiếp.
+giấy phép; dataset, mã và tài sản khác nhau có thể có điều kiện khác nhau.
+Trước khi dùng lại bất kỳ hồ sơ nào, đọc điều khoản nguồn và kiểm phiên bản hiện hành. Ảnh chụp này không thay thế bước kiểm nguồn trực tiếp.
 
 ## 6. Phạm vi đợt nghiên cứu xưởng phần mềm 2026-11-04
 

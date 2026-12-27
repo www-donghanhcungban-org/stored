@@ -24,7 +24,7 @@ Runtime/bundler/test runner JS của Anthropic; viết lại bằng Rust (#30412
 
 ### go
 
-`golang/go` · License: BSD 3-Clause · ★ 140.176 · docs-read · 2026-11-18
+`golang/go` · License: BSD-3-Clause; kèm file PATENTS cấp thêm quyền sáng chế của Google · ★ 140.176 · docs-read · 2026-11-18
 
 Mã nguồn ngôn ngữ lập trình Go: trình biên dịch, bộ công cụ và thư viện chuẩn. Có bản phân phối nhị phân chính thức tại go.dev/dl; thư mục api lưu bề mặt API theo từng phiên bản (go1.txt…) để giữ tương thích; doc/next ghi thay đổi cho bản phát hành kế. Điều kiện: Kho GitHub là bản mirror, kho chính tắc ở go.googlesource.com; issue tracker chỉ dành cho báo lỗi và đề xuất. ★ 18/11/2026: 140.176 (GitHub search API), nhóm "Ngôn ngữ & Runtime" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -44,7 +44,7 @@ Node.js: runtime JavaScript mã nguồn mở, đa nền tảng, xây trên V8. Q
 
 ### rust
 
-`rust-lang/rust` · License: Kép MIT hoặc Apache License 2.0 · ★ 122.313 · docs-read · 2026-11-18
+`rust-lang/rust` · License: MIT hoặc Apache-2.0 (tuỳ chọn); một số phần theo giấy phép kiểu BSD · ★ 122.313 · docs-read · 2026-11-18
 
 Kho mã chính của ngôn ngữ Rust: trình biên dịch, thư viện chuẩn và tài liệu. Hệ thống kiểu và mô hình ownership bảo đảm an toàn bộ nhớ và luồng lúc biên dịch; theo dõi giấy phép bằng REUSE (REUSE.toml, license-metadata.json); hệ công cụ đi kèm gồm Cargo, rustfmt, Clippy, rust-analyzer. Điều kiện: Tên và logo Rust/Cargo là nhãn hiệu của Rust Foundation, dùng phải theo chính sách nhãn hiệu; README khuyên không cài từ mã nguồn. ★ 18/11/2026: 122.313 (GitHub search API), nhóm "Ngôn ngữ & Runtime" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -84,7 +84,7 @@ Node Version Manager: công cụ quản lý nhiều phiên bản Node.js, cài t
 
 ### cpython
 
-`python/cpython` · License: PSF License Agreement · ★ 78.497 · docs-read · 2026-11-18
+`python/cpython` · License: PSF-2.0 kèm các giấy phép lịch sử BeOpen, CNRI, CWI; mã trong tài liệu theo 0BSD · ★ 78.497 · docs-read · 2026-11-18
 
 Mã nguồn chính thức của trình thông dịch Python (CPython) cùng thư viện chuẩn và tài liệu; nhánh main đang ở Python 3.16.0 alpha 2+dev. Hướng dẫn build cho Unix, Linux, BSD, macOS, Cygwin và Windows (PCbuild); hỗ trợ build tối ưu PGO/LTO qua --enable-optimizations; CI trên GitHub Actions và Azure Pipelines. Điều kiện: Nhánh main là bản phát triển (3.16 alpha); bản cài sẵn lấy từ python.org. ★ 18/11/2026: 78.497 (GitHub search API), nhóm "Ngôn ngữ & Runtime" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 

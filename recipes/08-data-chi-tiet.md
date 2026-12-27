@@ -27,7 +27,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 5. **Bàn giao:** bảng so sánh có số, lý do chọn, điều kiện sẽ đổi.
 6. **Theo dõi:** dung lượng, truy vấn chậm nhất, chi phí mỗi truy vấn.
 
-**Hay hỏng:** dựng cụm phân tán cho 20 GB; cho nhiều tiến trình cùng ghi một tệp DuckDB, trong khi DuckDB chỉ cho [một tiến trình ghi hoặc nhiều tiến trình chỉ đọc](https://duckdb.org/docs/2.0/connect/concurrency.html); chạy báo cáo nặng trên CSDL đang bán hàng.
+**Hay hỏng:** dựng cụm phân tán cho 20 GB; cho nhiều tiến trình cùng ghi một tệp DuckDB, trong khi ở chế độ nhúng DuckDB chỉ cho [một tiến trình ghi hoặc nhiều tiến trình chỉ đọc](https://duckdb.org/docs/2.0/connect/concurrency.html), nhiều tiến trình cùng ghi phải qua giao thức Quack của bản 2.0; chạy báo cáo nặng trên CSDL đang bán hàng.
 
 ### 2. Tệp Parquet và lakehouse
 

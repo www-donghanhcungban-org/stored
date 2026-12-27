@@ -169,7 +169,7 @@
 | Persistent Volumes EBS/EFS | ⚠️ | Service Go nên stateless; volume chỉ cần nếu tự chạy DB trong cluster, mà khi đó nên dùng dịch vụ quản lý (RDS…) và có backup/PITR |
 | Prometheus + Grafana + ELK/OpenSearch + Jaeger | ✅ | Bộ quan sát chuẩn. Ngày nay nên thu traces/metrics/logs qua OpenTelemetry rồi đẩy vào các backend này |
 | CI/CD: Code Push → Build → Test → Build Image → Deploy | ⚠️ | Thiếu quét bảo mật (SAST, quét image, quét bí mật), migration DB, và môi trường staging trước production |
-| Không có trong ảnh | ❌ | Tìm kiếm khách hàng/full-text (OpenSearch chỉ được vẽ cho log), audit log, backup và khôi phục, quản lý bí mật (Vault/Secrets Manager), multi-tenant nếu bán SaaS, đồng ý/xoá dữ liệu cá nhân (GDPR, Nghị định 13/2023 ở Việt Nam) |
+| Không có trong ảnh | ❌ | Tìm kiếm khách hàng/full-text (OpenSearch chỉ được vẽ cho log), audit log, backup và khôi phục, quản lý bí mật (Vault/Secrets Manager), multi-tenant nếu bán SaaS, đồng ý/xoá dữ liệu cá nhân (GDPR; ở Việt Nam là Luật 91/2025/QH15 và NĐ 356/2025/NĐ-CP, hiệu lực 1/1/2026, thay NĐ 13/2023; mức xác minh ở [STANDARDS.md](../STANDARDS.md)) |
 
 **Tổng:** 2 ✅, 6 ⚠️, 2 ❌. Ảnh dùng được làm **bản đồ thuật ngữ** cho người mới (các lớp trong một hệ thống SaaS điển hình), không dùng được làm bản thiết kế: không có gì riêng của CRM ngoài tên service, và thiếu đúng phần khó nhất là luồng sự kiện giữa các service.
 
@@ -2716,7 +2716,7 @@ Mã nguồn nhân Linux, lõi của mọi hệ điều hành Linux, quản lý p
 
 ### vscode
 
-`microsoft/vscode` · License: MIT · ★ 195.711 · docs-read · 2026-11-18
+`microsoft/vscode` · License: MIT (Code - OSS); bản phân phối Visual Studio Code theo giấy phép sản phẩm Microsoft riêng · ★ 195.711 · docs-read · 2026-11-18
 
 Kho mã nguồn mở "Code - OSS" nơi Microsoft phát triển trình soạn thảo Visual Studio Code cùng cộng đồng. README nêu VS Code cập nhật hằng tháng, chạy trên Windows, macOS và Linux; thư mục extensions chứa các extension tích hợp sẵn (ngữ pháp, snippet nhiều ngôn ngữ); có sẵn dev container và hỗ trợ Codespaces để build. Điều kiện: Bản VS Code do Microsoft phát hành có tuỳ biến riêng và theo giấy phép sản phẩm Microsoft, khác MIT của mã nguồn; build đầy đủ cần ít nhất 4 nhân và 6 GB RAM. ★ 18/11/2026: 195.711 (GitHub search API), nhóm "Editor, Terminal & Dòng lệnh" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -2756,7 +2756,7 @@ Mã nguồn Windows Terminal, Windows Terminal Preview, console host conhost.exe
 
 ### neovim
 
-`neovim/neovim` · License: Apache-2.0 · ★ 103.928 · docs-read · 2026-11-18
+`neovim/neovim` · License: Apache-2.0, trừ các phần đóng góp theo giấy phép Vim · ★ 103.928 · docs-read · 2026-11-18
 
 Neovim là bản tái cấu trúc mạnh của Vim, hướng tới dễ bảo trì, mở rộng và hỗ trợ giao diện nâng cao. API truy cập từ nhiều ngôn ngữ (C, Go, Lua, Python, Rust…) và trình giả lập terminal nhúng; điều khiển job bất đồng bộ; gói dựng sẵn cho Windows, macOS, Linux và có trong Homebrew, Debian, Fedora, Arch…. ★ 18/11/2026: 103.928 (GitHub search API), nhóm "Editor, Terminal & Dòng lệnh" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -2766,7 +2766,7 @@ Neovim là bản tái cấu trúc mạnh của Vim, hướng tới dễ bảo tr
 
 ### zed
 
-`zed-industries/zed` · License: Chủ yếu GPL-3.0-or-later · ★ 95.238 · docs-read · 2026-11-18
+`zed-industries/zed` · License: GPL-3.0-or-later cho phần lớn; một số thành phần theo Apache-2.0 nơi có đánh dấu · ★ 95.238 · docs-read · 2026-11-18
 
 Zed là trình soạn thảo mã hiệu năng cao, hỗ trợ cộng tác nhiều người, từ nhóm tác giả Atom và Tree-sitter. Có bản cho macOS, Linux và Windows; viết bằng Rust (workspace Cargo với thư mục crates); dùng cargo-about để tự động tuân thủ giấy phép phụ thuộc. Điều kiện: Chưa có bản Web; mã chủ yếu GPL-3.0 (copyleft); phát triển bởi công ty vì lợi nhuận Zed Industries. ★ 18/11/2026: 95.238 (GitHub search API), nhóm "Editor, Terminal & Dòng lệnh" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -2946,7 +2946,7 @@ Mẫu khởi đầu SaaS miễn phí dựng trên Wasp (React, Node.js, Prisma),
 
 ### lodash
 
-`lodash/lodash` · License: MIT · ★ 61.453 · docs-read · 2026-11-18
+`lodash/lodash` · License: MIT; mã mẫu trong tài liệu theo CC0; thư viện trong node_modules và vendor giữ giấy phép gốc · ★ 61.453 · docs-read · 2026-11-18
 
 Thư viện tiện ích JavaScript (v4.18.1) cho thao tác mảng, đối tượng, chuỗi, số và ghép hàm. Có nhiều bản dựng: core khoảng 4 kB gzip, full khoảng 24 kB gzip, bản FP tự curry; nạp từng phương thức riêng (lodash/at) để giảm kích thước bundle; được Sovereign Tech Agency hỗ trợ và chuyển sang giai đoạn Feature-Complete để giữ ổn định, an toàn lâu dài. ★ 18/11/2026: 61.453 (GitHub search API), nhóm "Ngôn ngữ & Runtime" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -3016,7 +3016,7 @@ Thư viện giao diện người dùng immediate-mode cho C++, gọn nhẹ, sinh
 
 ### Pake
 
-`tw93/Pake` · License: GPL-3.0 kèm ngoại lệ Pake Output Exception · ★ 63.759 · docs-read · 2026-11-18
+`tw93/Pake` · License: GPL-3.0 kèm Pake Output Exception: ứng dụng sinh ra bằng Pake được phân phối theo giấy phép tuỳ chọn, kể cả độc quyền · ★ 63.759 · docs-read · 2026-11-18
 
 CLI biến bất kỳ trang web nào thành ứng dụng desktop nhẹ bằng một lệnh, dùng Rust Tauri trên WebView hệ thống. Gói cài thường dưới 10 MB vì không kèm Chromium; hỗ trợ macOS, Windows, Linux; có build trực tuyến qua GitHub Actions và gói sẵn cho nhiều trang phổ biến. Điều kiện: Fork hoặc sản phẩm phái sinh không được dùng tên và logo Pake (TRADEMARK.md); ứng dụng desktop đồ hoạ là bản tải riêng từ pake.run. ★ 18/11/2026: 63.759 (GitHub search API), nhóm "Ứng dụng đa nền tảng & Game" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 

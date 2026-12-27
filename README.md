@@ -2,9 +2,9 @@
 
 > Tổng hợp và phân tích các dự án nổi bật (chủ yếu trên GitHub) về lập trình, AI coding agent, agent framework, agentic loop, giao thức agent, low-code LLM, UI/UX & design, đánh giá/quan sát LLM, và các "awesome list" học tập.
 >
-> **Phạm vi:** kho chỉ lưu hồ sơ repo và đánh giá để các dự án khác tham khảo và tích hợp; không chứa code hay công cụ của dự án được khảo sát (xem [WORKFLOW.md](WORKFLOW.md)). Ngoại lệ là phần kho tự viết: thư viện tra cứu `src/stored_kb` và [skill tổng](skills/README.md).
+> **Phạm vi:** kho chỉ lưu hồ sơ repo và đánh giá để các dự án khác tham khảo và tích hợp; không chứa code hay công cụ của dự án được khảo sát (xem [WORKFLOW.md](WORKFLOW.md)). Ngoại lệ là phần kho tự viết: thư viện tra cứu `src/stored_kb` và [skill tổng](skills/README.md). `.xtemplates/` và `.claude/` là bản cài khung X-Templates để vận hành kho.
 >
-> **Khảo sát ban đầu:** 2026-10-12 · **Catalog cập nhật:** 2026-11-23 · **Phương pháp:** tìm kiếm web + đối chiếu nhiều nguồn (blog so sánh, trang GitHub, tài liệu chính thức, bài báo học thuật). Số sao GitHub là **ước lượng tại thời điểm khảo sát** (Q3–Q4/2026) và sai lệch giữa các nguồn; xem từng mục để biết nguồn.
+> **Khảo sát ban đầu:** 2026-10-12 · **Catalog cập nhật:** 2026-12-27 · **Phương pháp:** tìm kiếm web + đối chiếu nhiều nguồn (blog so sánh, trang GitHub, tài liệu chính thức, bài báo học thuật). Số sao GitHub là **ước lượng tại thời điểm khảo sát** (Q3–Q4/2026) và sai lệch giữa các nguồn; xem từng mục để biết nguồn.
 
 ---
 
@@ -16,7 +16,7 @@
 
 **Dùng kho cho xưởng phát triển phần mềm:** đọc [FACTORY.md](FACTORY.md) để ghép các chuyên mục thành chín cổng từ nhu cầu → kiến trúc → lập trình → kiểm chứng → phát hành → vận hành. Đợt 2026-11-04 đào sâu 28 mục hiện có và bổ sung sáu mục 29–34 cho các lớp kỹ thuật sản phẩm còn thiếu; hồ sơ mới/đọc lại ghi phạm vi bằng chứng riêng.
 
-Kho hiện có **39 chuyên mục, 2.850 hồ sơ, 72 category trong 9 nhóm**; 13 category lớn chia tiếp thành danh mục con. Xem bảng theo nhóm → danh mục → danh mục con ở [catalog/](catalog/README.md) (sinh tự động từ dữ liệu) các skill/tính năng đã chắt lọc kèm cách áp dụng và đề xuất ở [PLAYBOOK.md](PLAYBOOK.md), và trạng thái các chuẩn và quy định kèm mức xác minh ở [STANDARDS.md](STANDARDS.md). Chọn tuyến đọc ở [GUIDES.md](GUIDES.md); xem [METHOD.md](METHOD.md) để hiểu mức bằng chứng và giới hạn kiểm. Catalog [JSON](data/projects.json) / [CSV](data/projects.csv) có [schema](data/projects.schema.json); cách đóng góp ở [CONTRIBUTING.md](CONTRIBUTING.md).
+Kho hiện có **39 chuyên mục, 2.857 hồ sơ, 72 category trong 9 nhóm**; 15 category lớn chia tiếp thành danh mục con. Xem bảng theo nhóm → danh mục → danh mục con ở [catalog/](catalog/README.md) (sinh tự động từ dữ liệu), các skill/tính năng đã chắt lọc kèm cách áp dụng và đề xuất ở [PLAYBOOK.md](PLAYBOOK.md), và trạng thái các chuẩn và quy định kèm mức xác minh ở [STANDARDS.md](STANDARDS.md). Chọn tuyến đọc ở [GUIDES.md](GUIDES.md); xem [METHOD.md](METHOD.md) để hiểu mức bằng chứng và giới hạn kiểm. Catalog [JSON](data/projects.json) / [CSV](data/projects.csv) có [schema](data/projects.schema.json); cách đóng góp ở [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Chuỗi dữ liệu đến sản phẩm: **[dữ liệu AI](24-ai-data-engineering/README.md) → [model adaptation](25-model-adaptation-post-training/README.md) → [inference](10-local-llm-rag-memory/README.md) → [eval](07-eval-observability/README.md) → [hiệu quả sản phẩm](28-product-discovery-experimentation/README.md)**. Nhánh [OCR/tài liệu](26-document-intelligence-ocr/README.md) và [CAD/BIM](27-3d-cad-bim-engineering/README.md) nối trực tiếp các case study đã có ở mục 23.
 
@@ -65,7 +65,7 @@ Chuỗi dữ liệu đến sản phẩm: **[dữ liệu AI](24-ai-data-engineeri
 | 37 | [Ngôn ngữ & runtime](37-programming-languages-runtimes/README.md) | Repo gốc ngôn ngữ/runtime và trình quản lý phiên bản; chọn theo chính sách phát hành/LTS và tương thích ngược |
 | 38 | [Chất lượng và sản xuất công nghiệp](38-industrial-quality-manufacturing/README.md) | Quản lý chất lượng ISO 9001/14001/45001, SPC, hàn và NDT, hiệu chuẩn, truy xuất serial, MES/ERP nhẹ (OpenQMS, Carbon, OpenMES, OCA...); lập 23/11/2026 cho nhà máy chế tạo thiết bị áp lực và chai khí; nêu rõ mảng chưa có công cụ mã mở |
 | 39 | [SEO và GEO cho web](39-web-seo-geo/README.md) | Mặc định cho web công khai, kiểm crawl, render, schema, AI Search và trải nghiệm sau lượt nhấp |
-| — | [FACTORY.md](FACTORY.md) | Bản đồ 37 mục, vai trò/cổng giao hàng, manifest bằng chứng, mức áp dụng, chi phí và vòng học của xưởng |
+| — | [FACTORY.md](FACTORY.md) | Bản đồ 39 mục, vai trò/cổng giao hàng, manifest bằng chứng, mức áp dụng, chi phí và vòng học của xưởng |
 | — | [data/projects.json](data/projects.json) · [data/projects.csv](data/projects.csv) | Catalog máy-đọc-được (tên, repo, loại, license, sao ước lượng, ghi chú) |
 | — | [X-TEMPLATES.md](X-TEMPLATES.md) · [data/xt-handoff.json](data/xt-handoff.json) | **Thư viện cho X-Templates**: hợp đồng đọc kho, tổng hợp chéo telemetry + cổng CI của công cụ agent, bàn giao bài học → ID yêu cầu (ba cột), đề xuất nâng cấp |
 | — | [SOURCES.md](SOURCES.md) | Toàn bộ URL nguồn đã dùng |
@@ -630,6 +630,7 @@ Mục 18 có hồ sơ mới (checks-run trên CPU tại `617999f`: build, 14 tes
    Khi gửi link mới, kho được cập nhật theo [WORKFLOW.md](WORKFLOW.md) (đọc nguồn gốc, tác giả, nguồn ngoài, dự án tương tự, phân tích, ghi vào kho).
 4. Mọi nhận định "nổi tiếng/dẫn đầu" đều gắn mốc thời gian 10/2026 – cần cập nhật định kỳ (gợi ý: mỗi quý).
 5. Agent cần tìm skill/công cụ để áp dụng vào dự án của mình: dùng [adoption/](adoption/README.md), lớp chắt lọc chấm điểm 1-10 và chỉ giữ hồ sơ từ 6 điểm ([thang điểm](adoption/RUBRIC.md)), hoặc tra bằng [thư viện `stored_kb`](#thư-viện-stored_kb). Cần khuôn để bắt chước (hệ thiết kế, AGENTS.md/skill viết tốt, repo khởi tạo, chuyển động, tài liệu, API, CI/CD, test, dữ liệu, bảo mật, a11y, CLI, CSDL, mobile, game, quan sát hệ thống, giáo trình, website theo ngành): dùng [exemplars/](exemplars/README.md), 537 mẫu trong 18 hạng mục (17 hạng mục kỹ thuật từ 15 mẫu, cộng website đẹp theo ngành nghề: đang mở rộng dần, tra bằng `stored-kb exemplars --type site --industry <ngành>`), đã đọc mã, có điểm và điều không được sao chép.
+6. Cần chọn repo để đọc tiếp: xem [discovery/](discovery/README.md), danh sách ứng viên chưa đọc mã, không phải hồ sơ. Tra `data/projects.json` trước vì có repo đã được lập hồ sơ sau khi danh sách ra đời.
 
 ## Thư viện `stored_kb`
 
@@ -653,7 +654,7 @@ Chi tiết API và giới hạn: [src/stored_kb/README.md](src/stored_kb/README.
 ## ⚠️ Lưu ý về độ tin cậy
 
 - Nhiều nguồn là blog so sánh/SEO; các con số đã được đối chiếu chéo nhưng vẫn là ước lượng.
-- Một số sự kiện chưa xác minh độc lập được đánh dấu **(chưa xác minh)** trong từng mục (ví dụ: Flowise bị archive 8/2026, A2A chuyển vào AAIF 8/2026).
+- Một số sự kiện chưa xác minh độc lập được đánh dấu **(chưa xác minh)** trong từng mục (ví dụ: điều khoản chi tiết của NĐ 356/2025/NĐ-CP trong [STANDARDS.md](STANDARDS.md), kho chưa đọc văn bản gốc).
 
 ## Ủng hộ và liên hệ
 

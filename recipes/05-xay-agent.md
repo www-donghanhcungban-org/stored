@@ -43,7 +43,7 @@ Chỉ lưu điều đã xác nhận, kèm nguồn và ngày. Có cách sửa, x�
 | Luồng có trạng thái, dừng chờ người | [langchain-ai/langgraph](../02-agent-frameworks/README.md#core-framework-semantics) | Mã trước điểm dừng có thể chạy lại, phải chống trùng |
 | Máy chủ MCP | [modelcontextprotocol/python-sdk](../04-protocols-standards/README.md#core-protocol-boundaries) + [modelcontextprotocol/conformance](../04-protocols-standards/README.md#factory-protocol-conformance-evidence-2026-11-04) | Ghim phiên bản đặc tả |
 | Cổng kiểm soát công cụ | [agentgateway/agentgateway](../04-protocols-standards/README.md#core-protocol-boundaries) | Khi nhiều người dùng chung |
-| Cổng nhiều model | [BerriAI/litellm](../10-local-llm-rag-memory/README.md#ch-litellm) | Giữ khóa, đặt ngân sách; là nơi tập trung rủi ro nên phải vá nhanh |
+| Cổng nhiều model | [BerriAI/litellm](../10-local-llm-rag-memory/README.md#ch-litellm) | Giữ khóa, đặt ngân sách; là nơi tập trung rủi ro nên ghim phiên bản kèm mã băm, đọc thông báo bảo mật rồi mới nâng: OSV ghi [mã độc trong bản 1.82.7, 1.82.8 và 1.107.0](https://osv.dev/vulnerability/MAL-2026-2144) trên PyPI |
 | Trình duyệt | [browser-use/browser-use](../11-browser-computer-use-sandbox/README.md#ch-browser-use) hoặc [microsoft/playwright-mcp](../11-browser-computer-use-sandbox/README.md#ch-playwright-mcp) | Dùng hồ sơ riêng, không dùng phiên đăng nhập cá nhân |
 | Cô lập | [anthropics/sandbox-runtime](../11-browser-computer-use-sandbox/README.md#ch-sandbox-runtime), [e2b-dev/E2B](../11-browser-computer-use-sandbox/README.md#ch-e2b) | Container thường không đủ cho mã thù địch |
 | Bộ nhớ | [akitaonrails/ai-memory](../10-local-llm-rag-memory/README.md#6h-hồ-sơ-akitaonrailsai-memory-bộ-nhớ-dài-hạn-dùng-chung-cho-20-coding-agent-wiki-markdown-trong-git-mặc-định-không-gọi-llm-ảnh-readme-người-dùng-gửi-đọc-mã-8112026) | |
@@ -62,4 +62,4 @@ Chỉ lưu điều đã xác nhận, kèm nguồn và ngày. Có cách sửa, x�
 
 ## Nguồn và giới hạn
 
-Bốn bài của Anthropic và trang OWASP Authorization đọc ngày 27/12/2026. Đây là khuyến nghị của một nhà cung cấp, không phải chuẩn. Phiên bản giao thức: [STANDARDS](../STANDARDS.md#ai-agent-giao-thức-và-định-danh). Chi tiết: [mục 02](../02-agent-frameworks/README.md), [mục 04](../04-protocols-standards/README.md), [mục 12](../12-ai-security-guardrails/README.md).
+Bốn bài của Anthropic và trang OWASP Authorization đọc ngày 27/12/2026; bản ghi OSV về LiteLLM đọc cùng ngày. Các bài của Anthropic là khuyến nghị của một nhà cung cấp, không phải chuẩn. Phiên bản giao thức: [STANDARDS](../STANDARDS.md#ai-agent-giao-thức-và-định-danh). Chi tiết: [mục 02](../02-agent-frameworks/README.md), [mục 04](../04-protocols-standards/README.md), [mục 12](../12-ai-security-guardrails/README.md).

@@ -527,7 +527,7 @@ Công cụ kiểm thử API và tích hợp, ghi lại lưu lượng thật (API
 
 ### react-doctor
 
-`millionco/react-doctor` · License: Modified MIT License · ★ 15.154 · docs-read · 2026-11-18
+`millionco/react-doctor` · License: MIT sửa đổi: phải xin phép bằng văn bản trước khi dùng mã để huấn luyện, tinh chỉnh, đánh giá AI hoặc bán dạng dịch vụ trả phí · ★ 15.154 · docs-read · 2026-11-18
 
 Công cụ quét tĩnh có tính tất định cho dự án React, báo lỗi về state/effect, hiệu năng, kiến trúc, bảo mật, a11y và khả năng bảo trì. Hỗ trợ Next.js, Vite, Astro, TanStack, React Native, Expo; có lệnh cài skill cho agent và lệnh cài quét CI cho từng PR; có plugin eslint và oxlint trong packages. Điều kiện: CLI thu thập báo cáo crash và dữ liệu sử dụng ẩn danh (tắt bằng --no-telemetry); giấy phép cấm dùng làm dữ liệu huấn luyện AI hoặc bán dạng SaaS khi chưa được phép. ★ 18/11/2026: 15.154 (GitHub search API), nhóm "Framework Frontend" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 

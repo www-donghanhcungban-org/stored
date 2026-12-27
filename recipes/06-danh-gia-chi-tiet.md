@@ -151,7 +151,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 
 1. **Chuẩn bị:** dữ liệu nào không được lưu; giữ bao lâu; ai xem được.
 2. **Bắt đầu từ:** [langfuse/langfuse](../07-eval-observability/README.md#ch-langfuse) hoặc [Arize-ai/phoenix](../07-eval-observability/README.md#ch-arize-phoenix) (ELv2) tự đặt; đặt tên theo quy ước [open-telemetry/semantic-conventions-genai](../07-eval-observability/README.md#ch-opentelemetry-genai-semantic-conventions), nơi quy ước GenAI của OpenTelemetry [đã chuyển tới](https://opentelemetry.io/docs/specs/semconv/gen-ai/).
-3. **Làm:** mỗi việc một vết: đầu vào, từng bước, công cụ, token, thời gian, phiên bản prompt → che dữ liệu **trước** khi gửi → gắn phản hồi của người dùng → tính tiền theo việc và theo khách → đặt trần. Phần đầu prompt giữ ổn định để dùng cache; [đọc từ cache tốn 0,1 lần giá đầu vào](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) theo bảng của một nhà cung cấp.
+3. **Làm:** mỗi việc một vết: đầu vào, từng bước, công cụ, token, thời gian, phiên bản prompt → che dữ liệu **trước** khi gửi → gắn phản hồi của người dùng → tính tiền theo việc và theo khách → đặt trần. Phần đầu prompt giữ ổn định để dùng cache; [đọc từ cache thường tốn 0,1 lần giá đầu vào, vài model mới chỉ 0,025–0,05 lần](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) theo bảng của một nhà cung cấp.
 4. **Đạt khi:** từ một lời phàn nàn tìm ra đúng vết trong 2 phút; biết 5 việc tốn nhất.
 5. **Bàn giao:** bảng theo dõi, chính sách lưu.
 6. **Theo dõi:** tiền mỗi việc xong, tỷ lệ trúng cache, vòng lặp bất thường.

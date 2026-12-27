@@ -1151,7 +1151,7 @@ Các hồ sơ dưới đây có từ trước khi kho ghi mức kiểm. Ngày 20
 | Phiên bản đã đọc | `3e27fc2a88d2545a706fb9cc1a85ea99e474f18c` (commit 2026-11-23) |
 | Kiểm chứng | 2026-11-23; docs-read; đã đọc README.md, LICENSE, litellm/enterprise/LICENSE.md; manifest chỉ liệt kê tên, chưa đọc nội dung; chưa chạy upstream |
 | Bảo trì | Commit gần nhất 2026-11-23; nhiều workflow (chỉ liệt kê tên) |
-| Nhận định | AI Gateway/SDK gọi 100+ LLM theo định dạng OpenAI. Phần enterprise không phải mã mở; cần tránh phụ thuộc vào đó. Số sao trong notes là từ docs nội bộ **(chưa xác minh)**. |
+| Nhận định | AI Gateway/SDK gọi 100+ LLM theo định dạng OpenAI. Phần enterprise không phải mã mở; cần tránh phụ thuộc vào đó. Số sao trong notes là từ docs nội bộ **(chưa xác minh)**. OSV [MAL-2026-2144](https://osv.dev/vulnerability/MAL-2026-2144) liệt kê gói PyPI 1.82.7, 1.82.8 và 1.107.0 có mã độc; riêng 1.107.0 nguồn Amazon Inspector trong cùng bản ghi nói không thấy hành vi độc hại (đọc 27/12/2026). Ghim phiên bản và băm trước khi cài. |
 | Nguồn | [README](https://github.com/BerriAI/litellm/blob/3e27fc2a88d2545a706fb9cc1a85ea99e474f18c/README.md) · [LICENSE](https://github.com/BerriAI/litellm/blob/3e27fc2a88d2545a706fb9cc1a85ea99e474f18c/LICENSE) · [litellm/enterprise/LICENSE.md](https://github.com/BerriAI/litellm/blob/3e27fc2a88d2545a706fb9cc1a85ea99e474f18c/litellm/enterprise/LICENSE.md) |
 
 <a id="ch-llama-cpp"></a>

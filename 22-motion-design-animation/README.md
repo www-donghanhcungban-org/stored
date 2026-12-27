@@ -1107,7 +1107,7 @@ Phần này có **2 hồ sơ** từ bảng xlsx người dùng gửi ngày 2026-
 
 **Repo:** [nateherkai/herk-edit-kit](https://github.com/nateherkai/herk-edit-kit) · **License:** MIT cho phần tài liệu gốc (LICENSE, © 2026 Nate Herk); phần "pipeline" theo `licenses/PIPELINE-USE-PERMISSION.txt` (cho học viên dùng/sửa/chia sẻ và làm video thương mại, kèm giữ thông báo); skill HyperFrames bundle theo Apache-2.0 (`licenses/HYPERFRAMES-LICENSE`); GSAP, font, ảnh/video mẫu có quyền riêng · **★ (chưa xác minh; GitHub API bị chặn ngày 2026-11-23)**
 
-**Mục đích:** bộ công cụ biên tập video của Nate Herk cho Codex và Claude Code, xây trên HyperFrames; README ghi "Formerly the HyperFrames Student Kit". **Cùng thực thể với hồ sơ cũ `hyperframes-student-kit` (mục 22 §4.1)**: cùng tác giả, README xác nhận đổi tên và gộp hai bộ kit; cùng repository ID (chưa xác minh vì API bị chặn). 15 skill (bản trong `.agents/skills/` và `.claude/skills/`): `edit-video`, `cut-silences`, `cut-mistakes`, `short-form-edit`, `short-form-video`, `video-storytelling`, `style-library`, `motion-showreel`, `make-a-video`, `website-to-hyperframes`, `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `hyperframes-video-beats`, `gsap`; kèm 406 thẻ motion graphics nháp, 2 template cảnh, 12 dự án mẫu.
+**Mục đích:** bộ công cụ biên tập video của Nate Herk cho Codex và Claude Code, xây trên HyperFrames; README ghi "Formerly the HyperFrames Student Kit". **Đã gộp hồ sơ cũ `hyperframes-student-kit` (mục 22 §4.1)**: cùng tác giả, README xác nhận đổi tên và gộp hai bộ kit; cùng repository ID (chưa xác minh vì API bị chặn). 15 skill (bản trong `.agents/skills/` và `.claude/skills/`): `edit-video`, `cut-silences`, `cut-mistakes`, `short-form-edit`, `short-form-video`, `video-storytelling`, `style-library`, `motion-showreel`, `make-a-video`, `website-to-hyperframes`, `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `hyperframes-video-beats`, `gsap`; kèm 406 thẻ motion graphics nháp, 2 template cảnh, 12 dự án mẫu.
 
 **Giá trị và cơ chế:** (1) cắt khoảng lặng/lỗi **tất định theo transcript từng từ**: `cut-silences.mjs` đọc JSON từ ElevenLabs Scribe (hoặc JSON chung), sinh EDL + transcript đã tái định thời, chỉ chạy ffmpeg khi có `--apply`. (2) Cổng kiểm trong repo: `npm run check` (`check-kit.mjs`), `npm test`, `validate-beats`, `preflight`, `validate:short-form`, `validate:footage`; CI `check.yml` chạy trên ubuntu/windows/macos: `npm ci`, check, test, `npm run demo`, preflight, `hyperframes lint`. (3) `skills-lock.json` ghi hash từng skill HyperFrames/GSAP kéo từ `heygen-com/hyperframes`; `THIRD_PARTY_NOTICES.md` nêu rõ nguồn gốc và không tái cấp phép. (4) Starter cục bộ không cần khóa API.
 
@@ -1131,7 +1131,7 @@ Phần này có **2 hồ sơ** từ bảng xlsx người dùng gửi ngày 2026-
 
 ### godot
 
-`godotengine/godot` · License: MIT · ★ 120.330 · docs-read · 2026-11-18
+`godotengine/godot` · License: MIT; mã bên thứ ba trong thirdparty/ theo giấy phép ghi ở COPYRIGHT.txt · ★ 120.330 · docs-read · 2026-11-18
 
 Engine game 2D và 3D đa nền tảng với giao diện biên tập thống nhất, xuất game một cú bấm ra desktop, di động, web. Giấy phép MIT, không thu phí bản quyền; xuất sang Linux, macOS, Windows, Android, iOS và web; được Godot Foundation phi lợi nhuận hỗ trợ. Điều kiện: Xuất sang console cần qua bên thứ ba (theo trang consoles của Godot, chưa xác minh chi tiết). ★ 18/11/2026: 120.330 (GitHub search API), nhóm "Ứng dụng đa nền tảng & Game" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -1141,7 +1141,7 @@ Engine game 2D và 3D đa nền tảng với giao diện biên tập thống nh�
 
 ### GDevelop
 
-`4ian/GDevelop` · License: MIT cho Core · ★ 29.018 · docs-read · 2026-11-18
+`4ian/GDevelop` · License: MIT cho Core, GDJS, newIDE và Extensions; tên và logo GDevelop không theo MIT · ★ 29.018 · docs-read · 2026-11-18
 
 Phần mềm làm game không cần code, mã nguồn mở, tạo game 2D, 3D và nhiều người chơi cho mobile, desktop và web bằng hệ thống sự kiện và behavior. Engine GDJS viết bằng TypeScript, render bằng PixiJS và Three.js (WebGL); editor newIDE dùng React và Electron, Core gắn sang JavaScript qua WebAssembly; vật lý Box2D và Jolt Physics chạy WebAssembly trong Extensions. Điều kiện: Không được dùng tên/logo GDevelop (tài sản riêng của Florian Rival); dịch vụ online và hỗ trợ thương mại có trả phí. ★ 18/11/2026: 29.018 (GitHub search API), nhóm "Ứng dụng đa nền tảng & Game" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -1353,15 +1353,7 @@ Các hồ sơ dưới đây có từ trước khi kho ghi mức kiểm. Ngày 20
 
 ### hyperframes-student-kit
 
-| Thuộc tính | Giá trị |
-|---|---|
-| Repo / URL | https://github.com/nateherkai/herk-edit-kit |
-| License | MIT (khác catalog cũ: None) |
-| Phiên bản đã đọc | `10511e5af86fc47756ea89803b397422e2d89284` (commit 2026-10-14) |
-| Kiểm chứng | 2026-11-23; docs-read; đã đọc README.md, LICENSE, package.json, .github/workflows/check.yml; chưa chạy upstream |
-| Bảo trì | Commit 2026-10-14; CI chạy check, test, demo, lint trên 3 hệ điều hành (đã mở check.yml) |
-| Nhận định | Bộ 15 skill dựng video cho Codex/Claude Code trên HyperFrames: cắt khoảng lặng/lỗi theo transcript, 406 card motion nháp, hai template cảnh. Repo đã đổi tên thành nateherkai/herk-edit-kit, nên hồ sơ này nên gộp/trỏ sang id mới. |
-| Nguồn | [README.md](https://github.com/nateherkai/herk-edit-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/README.md) · [LICENSE](https://github.com/nateherkai/herk-edit-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/LICENSE) · [package.json](https://github.com/nateherkai/herk-edit-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/package.json) · [check.yml](https://github.com/nateherkai/herk-edit-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.github/workflows/check.yml) |
+Repo đã đổi tên thành [nateherkai/herk-edit-kit](https://github.com/nateherkai/herk-edit-kit); hồ sơ này gộp vào [Herk Edit Kit](#xlsx-2026-11-23-herk-edit-kit) ngày 27/12/2026. Giấy phép có nhiều lớp, không gọi chung là MIT: xem hồ sơ chính.
 
 <a id="ch-img2threejs"></a>
 
@@ -1748,7 +1740,7 @@ Các hồ sơ dưới đây có từ trước khi kho ghi mức kiểm. Ngày 20
 | Thuộc tính | Giá trị |
 |---|---|
 | Repo / URL | https://www.w3.org/TR/mediaqueries-5/ |
-| License | W3C Document License (trang ghi quy tắc giấy phép tài liệu cho phép) |
+| License | W3C Software and Document License |
 | Phiên bản đã đọc | W3C Working Draft 19/02/2026 (không có SHA) |
 | Kiểm chứng | 2026-11-23; docs-read; đã đọc trang Media Queries Level 5; chưa mở WCAG 2.2 |
 | Bảo trì | unknown (bản nháp đang phát triển) |

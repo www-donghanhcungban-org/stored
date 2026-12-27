@@ -1406,7 +1406,7 @@ Các hồ sơ dưới đây có từ trước khi kho ghi mức kiểm. Ngày 20
 | Thuộc tính | Giá trị |
 |---|---|
 | Repo / URL | https://github.com/zai-org/CogVideo |
-| License | Apache-2.0 (code); mô hình CogVideoX-5B theo CogVideoX LICENSE riêng (khác catalog cũ) |
+| License | Apache-2.0 (mã và CogVideoX-2B); CogVideoX-5B theo CogVideoX LICENSE: dùng thương mại phải đăng ký, tối đa 1 triệu lượt/tháng |
 | Phiên bản đã đọc | `7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2` (commit 2025-11-04) |
 | Kiểm chứng | 2026-11-23; docs-read; đã đọc README, LICENSE, MODEL_LICENSE; chưa chạy upstream |
 | Bảo trì | commit cuối 4/11/2025 ("update readme", ~1 năm); mục tin README dừng ở đầu 2025; không có CI |
@@ -1476,7 +1476,7 @@ Các hồ sơ dưới đây có từ trước khi kho ghi mức kiểm. Ngày 20
 | Thuộc tính | Giá trị |
 |---|---|
 | Repo / URL | https://github.com/Tencent-Hunyuan/HunyuanVideo |
-| License | Tencent Hunyuan Community License (không áp dụng tại EU, UK, Hàn Quốc) |
+| License | Tencent Hunyuan Community License: không áp dụng tại EU, UK, Hàn Quốc; trên 100 triệu MAU phải xin phép; cấm dùng để cải thiện AI khác |
 | Phiên bản đã đọc | `4eda9cb44c3be82a6b9c4261897cb6bd3cfb084e` (commit 2026-10-08) |
 | Kiểm chứng | 2026-11-23; docs-read; đã đọc README, LICENSE.txt, Notice; chưa chạy upstream |
 | Bảo trì | commit 8/10/2026 chỉ chỉnh tài liệu cài đặt; mục tin README dừng ở 11/2025 và hướng sang HunyuanVideo-1.5; không có CI |

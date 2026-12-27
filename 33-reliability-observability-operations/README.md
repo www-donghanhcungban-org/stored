@@ -284,7 +284,7 @@ Mức `docs-read`/`code-read` chỉ áp dụng phạm vi ghi tại mỗi hồ s�
 
 ### netdata
 
-`netdata/netdata` · License: GPL-3.0 · ★ 81.458 · docs-read · 2026-11-18
+`netdata/netdata` · License: GPL-3.0-or-later cho Agent; Netdata UI là mã đóng theo NCUL1; Netdata Cloud là mã đóng · ★ 81.458 · docs-read · 2026-11-18
 
 Nền tảng quan sát full-stack thu thập metric theo từng giây, log, trace, luồng mạng, có cảnh báo và học máy, chạy trên Linux, macOS, FreeBSD, Windows, Kubernetes. Hơn 800 tích hợp gồm OpenTelemetry, SNMP, NetFlow/IPFIX/sFlow, IPMI; Agent có máy chủ MCP tích hợp; mở rộng từ một nút tới hàng trăm nghìn nút qua kiến trúc Parent. Điều kiện: Telemetry ẩn danh bật mặc định (tắt bằng --disable-telemetry hoặc file opt-out); giao diện UI mã đóng giấy phép NCUL1; tính năng Cloud (SSO, RBAC, truy cập từ xa) cần tài khoản Netdata Cloud. ★ 18/11/2026: 81.458 (GitHub search API), nhóm "Giám sát, CSDL & Phân tích" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -294,7 +294,7 @@ Nền tảng quan sát full-stack thu thập metric theo từng giây, log, trac
 
 ### grafana
 
-`grafana/grafana` · License: AGPL-3.0-only · ★ 77.975 · docs-read · 2026-11-18
+`grafana/grafana` · License: AGPL-3.0-only (mặc định); một số thư mục như packages/grafana-data, grafana-ui, grafana-runtime, packaging theo Apache-2.0 · ★ 77.975 · docs-read · 2026-11-18
 
 Nền tảng giám sát và quan sát mã nguồn mở để truy vấn, trực quan hoá, cảnh báo trên metric và log từ nhiều nguồn dữ liệu. Dashboard động với biến template, trộn nhiều nguồn dữ liệu trong một biểu đồ; cảnh báo gửi tới Slack, PagerDuty, OpsGenie; có bản demo trực tiếp tại play.grafana.org. Điều kiện: AGPL-3.0: cung cấp bản sửa đổi qua mạng phải công bố mã nguồn. ★ 18/11/2026: 77.975 (GitHub search API), nhóm "Giám sát, CSDL & Phân tích" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -304,7 +304,7 @@ Nền tảng giám sát và quan sát mã nguồn mở để truy vấn, trực 
 
 ### signoz
 
-`SigNoz/signoz` · License: MIT · ★ 32.673 · docs-read · 2026-11-18
+`SigNoz/signoz` · License: MIT (Expat) cho phần lớn mã; ee/ và cmd/enterprise/ theo SigNoz Enterprise License, dùng production phải có giấy phép · ★ 32.673 · docs-read · 2026-11-18
 
 Nền tảng observability mã nguồn mở dựa trên OpenTelemetry, gộp logs, metrics, traces, cảnh báo và dashboard một chỗ. Gộp APM, quản lý log, metrics, distributed tracing và cảnh báo trong một sản phẩm; truy vấn bằng Query Builder, PromQL hoặc ClickHouse SQL; tự host bằng Docker, Kubernetes hoặc Linux. Điều kiện: Mã trong ee/ cần giấy phép SigNoz Enterprise để dùng production; trợ lý Noz chỉ có trên SigNoz Cloud (README). ★ 18/11/2026: 32.673 (GitHub search API), nhóm "Giám sát, CSDL & Phân tích" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -354,7 +354,7 @@ Pipeline dữ liệu observability hiệu năng cao viết bằng Rust, chạy n
 
 ### kibana
 
-`elastic/kibana` · License: Mặc định ba giấy phép AGPL-3.0-only · ★ 21.382 · docs-read · 2026-11-18
+`elastic/kibana` · License: AGPL-3.0-only, SSPL-1.0 hoặc Elastic-2.0 (chọn một); mã trong x-pack chỉ theo Elastic-2.0 · ★ 21.382 · docs-read · 2026-11-18
 
 Giao diện để truy vấn, phân tích, trực quan hoá và quản lý dữ liệu lưu trong Elasticsearch. Là giao diện chính thức của Elastic Stack; README có bảng tương thích phiên bản Kibana–Elasticsearch rõ ràng; có bản tải sẵn và bản hosted trên Elastic Cloud. Điều kiện: Cần Elasticsearch cùng phiên bản major; mã x-pack chỉ theo Elastic License 2.0. ★ 18/11/2026: 21.382 (GitHub search API), nhóm "Giám sát, CSDL & Phân tích" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -364,7 +364,7 @@ Giao diện để truy vấn, phân tích, trực quan hoá và quản lý dữ 
 
 ### VictoriaMetrics
 
-`VictoriaMetrics/VictoriaMetrics` · License: Apache-2.0 · ★ 18.126 · docs-read · 2026-11-18
+`VictoriaMetrics/VictoriaMetrics` · License: Apache-2.0 (bản single-node và cluster); tính năng Enterprise và LTS cần giấy phép thương mại · ★ 18.126 · docs-read · 2026-11-18
 
 Cơ sở dữ liệu chuỗi thời gian và giải pháp giám sát nhanh, tiết kiệm, mở rộng được; dùng làm lưu trữ dài hạn hoặc thay thế Prometheus/Graphite trong Grafana. Hỗ trợ PromQL và MetricsQL; nhận dữ liệu qua Prometheus remote write, InfluxDB line protocol, Graphite, OpenTSDB, DataDog, NewRelic, OpenTelemetry; có bản single-node và cluster cùng bộ công cụ vmagent, vmalert, vmauth, vmbackup. Điều kiện: Tính năng Enterprise và bản LTS cần giấy phép thương mại. ★ 18/11/2026: 18.126 (GitHub search API), nhóm "Giám sát, CSDL & Phân tích" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -457,7 +457,7 @@ Hồ sơ lập trong đợt nâng trần thứ hai: đọc mã hoặc tài liệ
 | Cơ chế đáng học | • Chaos là tài nguyên Kubernetes: ChaosExperiment (mẫu cài đặt của một lỗi), ChaosEngine (gắn lỗi vào workload, kèm giả thuyết trạng thái ổn định), ChaosResult (kết quả) — README.md.<br>• Probe là phép kiểm giả thuyết ổn định: có loại HTTP, lệnh, Prometheus, k8s; mỗi probe có timeout, interval, retry, attempt và cờ `stop_on_failure`; chaoscenter lưu `average_success_percentage` mỗi probe — `probe/schema.go`.<br>• Mỗi lần chạy có `resiliency_score` (điểm khả năng chịu lỗi) lưu theo run và theo experiment — `chaos_experiment_run/schema.go` (đọc qua grep, không mở trọn).<br>• Thang trưởng thành Alpha/Beta/GA cho thí nghiệm (phải có tiêu chí vào/ra, hoàn tác sạch, không để rác, chạy được trên 2 rồi 4 nền k8s) — `CHAOS_EXPERIMENT_MATURITY.md`; dùng được làm checklist viết một thí nghiệm chaos. |
 | Tiêu chí và cách kiểm | Ngưỡng cụ thể nằm ở cấu hình từng probe và thang trưởng thành; test của chính repo: CIFuzz (oss-fuzz, sanitizer address, 120 giây, chỉ khi PR chạm authentication, graphql, subscriber) và workflow e2e kích bằng comment `/run-e2e` trên PR. Đã mở hai workflow; chưa xác minh kết quả chạy. |
 | Giới hạn và rủi ro | Phải chạy trên Kubernetes cùng control plane (GraphQL, MongoDB, auth) — nặng so với công cụ thư viện; thư mục `chaos-engineering/` chỉ có `.gitkeep` nên mã lỗi cụ thể nằm ở repo khác (chưa xác minh repo nào, README nhắc ChaosHub ở repo community-charts). Apache-2.0, NOTICE nói có thành phần bên thứ ba theo license riêng (xem báo cáo FOSSA). Quét từ khóa telemetry và analytics trong mã server không thấy gửi số liệu (grep, chưa chứng minh phủ hết). Dự án CNCF, đẩy mã gần đây (10/2026). |
-| So với | [Toxiproxy](30-software-testing-quality/README.md#nt-shopify-toxiproxy) (chèn lỗi mạng ở mức proxy, nhẹ hơn nhiều) · [Grafana k6](30-software-testing-quality/README.md) (tải, không phải chaos) · [OSS-Fuzz](30-software-testing-quality/README.md#nt-google-oss-fuzz) (fuzz mã, khác tầng) |
+| So với | [Toxiproxy](../30-software-testing-quality/README.md#nt-shopify-toxiproxy) (chèn lỗi mạng ở mức proxy, nhẹ hơn nhiều) · [Grafana k6](../30-software-testing-quality/README.md#k6-factory) (tải, không phải chaos) · [OSS-Fuzz](../30-software-testing-quality/README.md#nt-google-oss-fuzz) (fuzz mã, khác tầng) |
 | Nguồn | [README.md](https://github.com/litmuschaos/litmus/blob/97a397fb2e3cb3e3ab41e9bd301b9143da547b6f/README.md) · [LICENSE](https://github.com/litmuschaos/litmus/blob/97a397fb2e3cb3e3ab41e9bd301b9143da547b6f/LICENSE) · [NOTICE.md](https://github.com/litmuschaos/litmus/blob/97a397fb2e3cb3e3ab41e9bd301b9143da547b6f/NOTICE.md) · [CHAOS_EXPERIMENT_MATURITY.md](https://github.com/litmuschaos/litmus/blob/97a397fb2e3cb3e3ab41e9bd301b9143da547b6f/CHAOS_EXPERIMENT_MATURITY.md) · [schema.go](https://github.com/litmuschaos/litmus/blob/97a397fb2e3cb3e3ab41e9bd301b9143da547b6f/chaoscenter/graphql/server/pkg/database/mongodb/probe/schema.go) · [cifuzz.yml](https://github.com/litmuschaos/litmus/blob/97a397fb2e3cb3e3ab41e9bd301b9143da547b6f/.github/workflows/cifuzz.yml) · [e2e.yml](https://github.com/litmuschaos/litmus/blob/97a397fb2e3cb3e3ab41e9bd301b9143da547b6f/.github/workflows/e2e.yml) |
 
 <a id="n2-dash0-agent-skills"></a>

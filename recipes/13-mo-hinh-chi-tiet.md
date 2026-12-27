@@ -30,7 +30,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 ### 2. Chọn mức lượng tử hóa
 
 1. **Chuẩn bị:** bộ ca của mình, kết quả bản gốc làm mốc.
-2. **Bắt đầu từ:** mức 4 bit cỡ Q4_K_M. Theo bảng của llama.cpp, model 8B giảm từ [32,1 GB xuống 4,9 GB, 70B từ 280,9 xuống 43,1 GB](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md).
+2. **Bắt đầu từ:** mức 4 bit cỡ Q4_K_M. Theo bảng của llama.cpp, model 8B giảm từ [32,1 GB (cỡ 32 bit) xuống 4,9 GB, 70B từ 280,9 xuống 43,1 GB](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md); so với bản 16 bit thường tải về thì khoảng 16 và 140 GB.
 3. **Làm:** thử 4, 5, 8 bit trên **cùng bộ ca** → xem riêng: tiếng Việt, số, mã, ngữ cảnh dài, gọi công cụ → đo tốc độ trên máy thật. Cho vLLM thì nén bằng [vllm-project/llm-compressor](../10-local-llm-rag-memory/README.md#n2-llm-compressor).
 4. **Đạt khi:** giảm chất lượng nằm trong mức đã đặt ở **mọi** nhóm ca.
 5. **Bàn giao:** cách nén, dữ liệu hiệu chỉnh, bảng so.
@@ -64,7 +64,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 
 1. **Chuẩn bị:** ai được gọi, từ mạng nào.
 2. **Bắt đầu từ:** chỉ nghe trong mạng nội bộ, đặt sau cổng có đăng nhập.
-3. **Làm:** với vLLM, [khóa API chỉ che một số đường dẫn, không được dựa vào nó một mình](https://docs.vllm.ai/en/latest/usage/security.html): `/metrics`, `/tokenize`, `/invocations` vẫn mở → chặn các đường đó ở cổng → liên lạc giữa các máy mặc định không an toàn nên cần mạng tách biệt → không bật chế độ phát triển → tải trọng số dạng [safetensors/safetensors](../10-local-llm-rag-memory/README.md#nt-safetensors), tắt mã từ xa → vá nhanh.
+3. **Làm:** với vLLM, [khóa API chỉ che một số đường dẫn, không được dựa vào nó một mình](https://docs.vllm.ai/en/latest/usage/security.html): hơn chục đường như `/metrics`, `/tokenize`, `/invocations` vẫn mở → ở cổng chỉ cho qua danh sách đường cần dùng, mặc định chặn hết → liên lạc giữa các máy mặc định không an toàn nên cần mạng tách biệt → không bật chế độ phát triển → tải trọng số dạng [safetensors/safetensors](../10-local-llm-rag-memory/README.md#nt-safetensors), tắt mã từ xa → vá nhanh.
 4. **Đạt khi:** quét từ ngoài chỉ thấy cổng có đăng nhập; gọi thẳng từng đường quản trị bị từ chối.
 5. **Bàn giao:** sơ đồ mạng, danh sách đường dẫn mở.
 6. **Theo dõi:** gọi lạ, chi phí tăng vọt, bản vá.

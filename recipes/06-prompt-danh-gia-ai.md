@@ -14,13 +14,13 @@ Gồm các hạng mục: `prompt`, `eval-observability` (phần đánh giá, ben
 | Cân bằng | Có ca nên làm và ca không nên làm | Đếm hai phía | Như trên |
 | Độc lập | Mỗi lần chạy bắt đầu từ môi trường sạch | Tạo lại môi trường | Như trên |
 | Chấm kết quả | Chấm sản phẩm cuối, không bắt buộc đường đi | Kiểm trạng thái cuối | Như trên |
-| Người chấm bằng model | Khớp với người trên mẫu đã chấm tay, báo rõ độ khớp | So ít nhất 50 mẫu (đề xuất) | Đề xuất |
+| Người chấm bằng model | Khớp với người trên mẫu đã chấm tay, báo rõ độ khớp | So trên 100–200 ví dụ có nhãn người cho mỗi loại lỗi, ít nhất 50 đạt và 50 không đạt; dưới mức đó chỉ là thăm dò | [Hamel Husain, evals FAQ](https://hamel.dev/blog/posts/evals-faq/) |
 | Tập giữ lại | Không dùng để sửa prompt; chỉ chạy khi chốt | Tách tệp, ghi lần chạy | Đề xuất |
 
 ## Làm theo thứ tự
 
 1. **Định nghĩa "đúng" bằng ví dụ.** Hai người cùng chấm 20 ca. Còn cãi nhau thì tiêu chí chưa rõ, chưa đo được.
-2. **Chọn cách chấm rẻ nhất còn đúng:** so khớp hoặc chạy test → luật kiểm định dạng → model chấm theo thang rõ → người chấm. Ưu tiên bên trái.
+2. **Chọn cách chấm rẻ nhất còn đúng:** so khớp hoặc chạy test → luật kiểm định dạng → model chấm đạt hay không đạt cho từng loại lỗi → người chấm. Ưu tiên bên trái.
 3. **Chạy mốc gốc** với prompt ngắn nhất. Nhiều khi thế là đủ.
 4. **Đọc bản ghi.** Điểm thấp có thể do bộ chấm sai chứ không phải hệ thống.
 5. **Sửa một thứ mỗi lần:** đề bài, ví dụ, ngữ cảnh, công cụ, rồi mới đến model.
@@ -53,8 +53,8 @@ Vai trò và bối cảnh → việc cần làm → dữ liệu đầu vào, có
 
 ## Câu giao việc
 
-> Đây là 30 ca trong `eval/cases.jsonl` và prompt hiện tại. Viết bộ chấm, ưu tiên kiểm bằng mã; chỗ nào phải dùng model chấm thì nêu thang điểm và đo độ khớp với nhãn của tôi. Chạy mốc gốc 5 lần, báo trung bình và dao động. Sau đó thử tối đa 3 thay đổi, mỗi lần một thứ. Giữ 10 ca trong `eval/holdout.jsonl` tới lúc chốt. Bảng cuối nêu cả ca bị tệ đi.
+> Đây là 30 ca trong `eval/cases.jsonl` và prompt hiện tại. Viết bộ chấm, ưu tiên kiểm bằng mã; chỗ nào phải dùng model chấm thì viết một câu hỏi đạt hay không đạt cho từng loại lỗi và đo độ khớp với nhãn của tôi (30 ca mới là thăm dò). Chạy mốc gốc 5 lần, báo trung bình và dao động. Sau đó thử tối đa 3 thay đổi, mỗi lần một thứ. Giữ 10 ca trong `eval/holdout.jsonl` tới lúc chốt. Bảng cuối nêu cả ca bị tệ đi.
 
 ## Nguồn và giới hạn
 
-Bài của Anthropic đọc nguyên văn ngày 27/12/2026. Khung prompt là tổng hợp thực hành, chưa được đo trong kho. Chi tiết: [mục 07](../07-eval-observability/README.md), [mục 17](../17-prompt-engineering/README.md).
+Bài của Anthropic đọc nguyên văn ngày 27/12/2026; trang hỏi đáp của Hamel Husain đọc một phần cùng ngày. Khung prompt là tổng hợp thực hành, chưa được đo trong kho. Chi tiết: [mục 07](../07-eval-observability/README.md), [mục 17](../17-prompt-engineering/README.md).

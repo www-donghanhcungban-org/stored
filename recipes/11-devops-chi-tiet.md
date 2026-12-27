@@ -33,7 +33,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 1. **Chuẩn bị:** lệnh dựng, lệnh chạy, cổng, tệp cần ghi.
 2. **Bắt đầu từ:** Dockerfile nhiều tầng: tầng dựng riêng, tầng chạy chỉ chứa thứ cần.
 3. **Làm:** theo [hướng dẫn của Docker](https://docs.docker.com/build/building/best-practices/): nhiều tầng → `.dockerignore` → ghim image nền bằng digest → chạy bằng người dùng không phải root → dựng lại thường xuyên để nhận bản vá. Xem tầng thừa bằng [wagoodman/dive](../32-platform-delivery-engineering/README.md#anhkysuai-wagoodman-dive).
-4. **Đạt khi:** [aquasecurity/trivy](../12-ai-security-guardrails/README.md#ch-trivy) không còn lỗ hổng nghiêm trọng đã có bản vá; không có bí mật trong tầng nào; dừng êm khi nhận tín hiệu tắt.
+4. **Đạt khi:** [aquasecurity/trivy](../12-ai-security-guardrails/README.md#ch-trivy) không còn lỗ hổng nghiêm trọng đã có bản vá (ghim Action theo SHA và kiểm mã băm bản tải về: Trivy từng bị cài cửa hậu 3/2026, xem [bảo mật mục 8](09-bao-mat-chi-tiet.md#8-chuỗi-cung-ứng-và-ci)); không có bí mật trong tầng nào; dừng êm khi nhận tín hiệu tắt.
 5. **Bàn giao:** image gắn mã commit, danh sách thành phần từ [anchore/syft](../12-ai-security-guardrails/README.md#ch-syft).
 6. **Theo dõi:** cỡ image, tuổi image nền; tự động mở PR khi digest mới.
 
@@ -180,7 +180,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 ### 15. Xử lý sự cố
 
 1. **Chuẩn bị:** ai được gọi, kênh nào, trang trạng thái, quyền khẩn cấp.
-2. **Bắt đầu từ:** khai sự cố **sớm**, rồi hỏi: vừa đổi gì? Lùi lại trước, tìm nguyên nhân sau.
+2. **Bắt đầu từ:** khai sự cố **sớm**, rồi hỏi: vừa đổi gì? Lùi lại trước, tìm nguyên nhân sau. Nghi bị xâm nhập thì **chưa** lùi hay dựng lại: chụp bằng chứng trước, theo [ứng phó khi bị lộ](09-bao-mat-chi-tiet.md#17-ứng-phó-khi-bị-lộ).
 3. **Làm:** một người chỉ huy, một nhóm thao tác, một người báo tin, theo [cách Google chia vai](https://sre.google/sre-book/managing-incidents/) → cầm máu → khôi phục → giữ bằng chứng → ghi dòng thời gian ngay trong lúc làm.
 4. **Đạt khi:** người dùng hết bị ảnh hưởng, có số đo chứng minh, và dữ liệu sai đã được tìm hết.
 5. **Bàn giao:** bản phân tích [không đổ lỗi cá nhân](https://sre.google/sre-book/postmortem-culture/): tác động, diễn biến, nguyên nhân, việc phải làm có người nhận và có hạn.
@@ -203,7 +203,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 
 1. **Chuẩn bị:** hóa đơn 3 tháng, chia theo dịch vụ và môi trường.
 2. **Bắt đầu từ:** đặt cảnh báo ngân sách ở nhà cung cấp, rồi xem 3 khoản lớn nhất.
-3. **Làm:** tắt thứ không ai dùng → hạ cỡ theo số đo → đặt hạn lưu nhật ký và backup → tắt môi trường thử ngoài giờ → cuối cùng mới cam kết dài hạn. Xem trước giá ở PR bằng [infracost/infracost](../33-reliability-observability-operations/README.md#n2-infracost); Kubernetes: [opencost/opencost](../09-engineering-checklists/README.md#operations-recovery-cost-evidence).
+3. **Làm:** tắt thứ không ai dùng → hạ cỡ theo số đo → đặt hạn lưu nhật ký và backup → tắt môi trường thử ngoài giờ → cuối cùng mới cam kết dài hạn. Xem trước giá ở PR bằng [infracost/cli](https://github.com/infracost/cli) (phải đăng nhập, trong CI dùng token); repo cũ [infracost/infracost](../33-reliability-observability-operations/README.md#n2-infracost) là bản 0.10.x [đã hết vòng đời](https://github.com/infracost/infracost/blob/master/AGENTS.md). Kubernetes: [opencost/opencost](../09-engineering-checklists/README.md#operations-recovery-cost-evidence).
 4. **Đạt khi:** biết giá mỗi khách hoặc mỗi đơn, và giảm chi mà không vỡ SLO.
 5. **Bàn giao:** mỗi tài nguyên có nhãn chủ và mục đích.
 6. **Theo dõi:** chênh lệch bất thường theo ngày, không chờ cuối tháng.
@@ -214,4 +214,4 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 
 ## Nguồn và giới hạn
 
-Docker, Let's Encrypt, OpenTofu, Google SRE và OpenTelemetry đọc ngày 27/12/2026. Hai trang Kubernetes và một phần hướng dẫn CISA đọc qua bản trích, nên mở lại nguyên văn trước khi dựa vào. Khóa ghi state của OpenTofu chưa tra. Phần "Hay hỏng" là kinh nghiệm tổng hợp, chưa đo. Công cụ dòng lệnh, editor và hệ điều hành trong hạng mục này xem ở [catalog](../catalog/software/devops.md); chi tiết: [mục 32](../32-platform-delivery-engineering/README.md), [mục 33](../33-reliability-observability-operations/README.md), [mục 36](../36-self-hosting-homelab/README.md).
+Docker, Let's Encrypt, OpenTofu, Google SRE, OpenTelemetry và Infracost đọc ngày 27/12/2026. Hai trang Kubernetes và một phần hướng dẫn CISA đọc qua bản trích, nên mở lại nguyên văn trước khi dựa vào. Khóa ghi state của OpenTofu chưa tra. Phần "Hay hỏng" là kinh nghiệm tổng hợp, chưa đo. Công cụ dòng lệnh, editor và hệ điều hành trong hạng mục này xem ở [catalog](../catalog/software/devops.md); chi tiết: [mục 32](../32-platform-delivery-engineering/README.md), [mục 33](../33-reliability-observability-operations/README.md), [mục 36](../36-self-hosting-homelab/README.md).

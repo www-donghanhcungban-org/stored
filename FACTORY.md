@@ -8,7 +8,7 @@ Một xưởng cần tạo ra phần mềm đáp ứng nghiệp vụ, giao lại
 
 | Tuyến sản phẩm | Mục lõi | Mục bổ sung khi có nhu cầu | Thứ cần chứng minh trước khi giao |
 |---|---|---|---|
-| Web/SaaS nghiệp vụ | 06, 13, 28, 29, 30, 31, 32, 33, 34 | 01–05, 16–18, 20–21 | Luồng người dùng thật, phân quyền theo tenant, giao dịch/migration, khôi phục và vận hành |
+| Web/SaaS nghiệp vụ | 06, 13, 28, 29, 30, 31, 32, 33, 34; 39 khi có trang công khai | 01–05, 16–18, 20–21 | Luồng người dùng thật, phân quyền theo tenant, giao dịch/migration, khôi phục và vận hành |
 | Thư viện/SDK/API dùng chung | 04, 08–09, 16, 29–32 | 01–03, 07, 34 | Tương thích consumer, versioning, license, gói phát hành và nguồn gốc artifact |
 | Sản phẩm AI/RAG/agent | 01–05, 07, 10–12, 17, 21, 24–26 | 14–15, 18, 28–34 | Baseline không agent, eval miền đích, quyền tool/dữ liệu, chi phí và thất bại có kiểm soát |
 | Mobile/desktop | 06, 13, 29–33 | 11, 14, 18, 34 | Thiết bị/OS thật, offline, nâng cấp dữ liệu, ký gói và rollback khả thi |
@@ -16,7 +16,7 @@ Một xưởng cần tạo ra phần mềm đáp ứng nghiệp vụ, giao lại
 
 Các mục 08, 09, 16, 18, 20 và 23 giúp chuẩn hóa cách học, công cụ hỗ trợ và bài học triển khai; chúng phục vụ mọi tuyến nhưng không buộc mọi dự án phải cài thêm công cụ.
 
-## 2. Bản đồ đầy đủ 38 chuyên mục
+## 2. Bản đồ đầy đủ 39 chuyên mục
 
 | Mục | Năng lực xưởng cần lấy | Đầu ra hoặc cổng kiểm nên mang về repo sản phẩm |
 |---|---|---|
@@ -58,8 +58,9 @@ Các mục 08, 09, 16, 18, 20 và 23 giúp chuẩn hóa cách học, công cụ 
 | [36 Tự host & homelab](36-self-hosting-homelab/README.md) | Dịch vụ nội bộ tự vận hành (git, tài liệu, file, giám sát) | Chủ sở hữu dịch vụ, lịch sao lưu và thử khôi phục, chứng chỉ, cổng phơi ra ngoài |
 | [37 Ngôn ngữ & runtime](37-programming-languages-runtimes/README.md) | Chọn và ghim runtime | Phiên bản/LTS ghim trong toolchain, lịch nâng cấp và kiểm tương thích |
 | [38 Chất lượng và sản xuất công nghiệp](38-industrial-quality-manufacturing/README.md) | Hệ thống chất lượng, kiểm soát quá trình, truy xuất và hiệu chuẩn cho xưởng chế tạo | Mức hỗ trợ chuẩn ghi rõ (ISO 9001, IATF 16949...), chứng cứ đo lường, sổ hiệu chuẩn chặn thiết bị quá hạn |
+| [39 SEO và GEO](39-web-seo-geo/README.md) | Trang công khai được tìm thấy và kiểm chứng được | Phân loại URL công khai/riêng tư, HTML sau render, canonical/sitemap/schema, Core Web Vitals và đo chuyển đổi |
 
-Bốn mục 35–38 (lập 23/11/2026 khi chia lại catalog theo `data/taxonomy.json`) gom công cụ người dùng cuối, dịch vụ tự host, runtime và chất lượng sản xuất công nghiệp vốn nằm rải ở mục 08/13; chúng không thêm cổng giao hàng mới mà cung cấp ứng viên cho cổng môi trường và vận hành. Sáu mục 29–34 tách lớp kỹ thuật sản phẩm thông thường khỏi các lớp AI đã có: software testing khác eval model; supply-chain security khác prompt injection; observability production khác trace LLM; dữ liệu giao dịch khác corpus huấn luyện. Chọn một hồ sơ gốc và dẫn chéo để không nhân bản công cụ.
+Bốn mục 35–38 (lập 23/11/2026 khi chia lại catalog theo `data/taxonomy.json`) gom công cụ người dùng cuối, dịch vụ tự host, runtime và chất lượng sản xuất công nghiệp vốn nằm rải ở mục 08/13; chúng không thêm cổng giao hàng mới mà cung cấp ứng viên cho cổng môi trường và vận hành. Mục 39 (lập 26/12/2026) là mặc định khi sản phẩm có trang web công khai; trang quản trị, dữ liệu tài khoản và môi trường thử nghiệm không mở cho bot. Sáu mục 29–34 tách lớp kỹ thuật sản phẩm thông thường khỏi các lớp AI đã có: software testing khác eval model; supply-chain security khác prompt injection; observability production khác trace LLM; dữ liệu giao dịch khác corpus huấn luyện. Chọn một hồ sơ gốc và dẫn chéo để không nhân bản công cụ.
 
 ## 3. Chín cổng giao hàng và trách nhiệm
 

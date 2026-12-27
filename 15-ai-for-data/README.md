@@ -423,7 +423,7 @@ Qlib: nền tảng đầu tư định lượng hướng AI mã nguồn mở củ
 
 ### FinceptTerminal
 
-`Fincept-Corporation/FinceptTerminal` · License: AGPL-3.0-or-later · ★ 33.938 · docs-read · 2026-11-18
+`Fincept-Corporation/FinceptTerminal` · License: AGPL-3.0-or-later; cấm dùng nhãn hiệu Fincept trong bản fork, phái sinh, thương mại khi chưa có phép bằng văn bản · ★ 33.938 · docs-read · 2026-11-18
 
 Fincept Terminal: ứng dụng desktop phân tích tài chính (C++20, Qt6, Python) với nghiên cứu cổ phiếu, danh mục, tin tức, trình soạn node và tự động hóa AI. Có bộ cài Windows, Linux (AppImage, deb, rpm) ở bản v4.5.2; giá lấy trực tiếp trên máy người dùng từ nguồn họ chọn (broker, sàn, Yahoo Finance); toolchain build được ghim phiên bản (CMake 3.27.7, Qt 6.8.3, Python 3.11.9). Điều kiện: AGPL-3.0: phân phối bản sửa hoặc chạy làm dịch vụ phải công bố mã; README khuyên doanh nghiệp dùng bản Enterprise trả phí; tính năng tài khoản Fincept và AI dùng máy chủ Fincept; dữ liệu cần API key/tài khoản nguồn riêng của người dùng. ★ 18/11/2026: 33.938 (GitHub search API), nhóm "Tài chính & Crypto" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 

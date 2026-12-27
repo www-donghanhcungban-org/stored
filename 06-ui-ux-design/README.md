@@ -3143,7 +3143,7 @@ Mức `docs-read`/`code-read` chỉ áp dụng phạm vi ghi tại mỗi hồ s�
 
 ### handsontable
 
-`handsontable/handsontable` · License: Giấy phép riêng của Handsoncode · ★ 22.084 · docs-read · 2026-11-18
+`handsontable/handsontable` · License: Giấy phép riêng của Handsoncode (không phải nguồn mở): cho cá nhân hoặc đánh giá; dùng thương mại phải trả phí; cấm dùng để làm phần mềm cạnh tranh · ★ 22.084 · docs-read · 2026-11-18
 
 Thành phần lưới dữ liệu JavaScript giao diện giống bảng tính, dùng với JavaScript/TypeScript, React, Angular, Vue để nhập, sửa, kiểm hợp lệ và xử lý dữ liệu. README liệt kê khoảng 400 công thức dựng sẵn, ảo hoá hàng, lọc, sắp xếp, định dạng có điều kiện; hỗ trợ IME, đa ngôn ngữ, RTL và nhắm WCAG 2.2 AA; có wrapper React, Angular, Vue3 trong thư mục wrappers. Điều kiện: Cần khoá giấy phép (licenseKey); dùng thương mại phải mua giấy phép; bản dùng thử chỉ để đánh giá ngoài production, hết hạn thì lưới bị chặn; dự án phi thương mại phải xin giấy phép miễn phí; đóng góp cần ký CLA. ★ 18/11/2026: 22.084 (GitHub search API), nhóm "Framework Frontend" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -3173,7 +3173,7 @@ Framework trình soạn thảo văn bản giàu định dạng (rich-text) cho R
 
 ### bootstrap
 
-`twbs/bootstrap` · License: MIT License · ★ 175.080 · docs-read · 2026-11-18
+`twbs/bootstrap` · License: MIT (mã); tài liệu theo CC-BY-3.0 · ★ 175.080 · docs-read · 2026-11-18
 
 Framework front-end CSS/JS để dựng giao diện web responsive nhanh. Phát hành qua npm, yarn, Bun, Composer, NuGet; có test JS, coverage và OpenSSF Scorecard trong README; nhánh v5-dev duy trì Bootstrap 5. Điều kiện: Nhánh mặc định đang phát triển Bootstrap 6 (bản 6.0.0-alpha.1); bản ổn định Bootstrap 5 ở nhánh v5-dev. ★ 18/11/2026: 175.080 (GitHub search API), nhóm "Thư viện giao diện & CSS" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -3183,7 +3183,7 @@ Framework front-end CSS/JS để dựng giao diện web responsive nhanh. Phát 
 
 ### Font-Awesome
 
-`FortAwesome/Font-Awesome` · License: Font Awesome Free License · ★ 77.044 · docs-read · 2026-11-18
+`FortAwesome/Font-Awesome` · License: CC-BY-4.0 (icon), OFL-1.1 (font), MIT (mã); phải giữ chú thích ghi công (Font Awesome Free License) · ★ 77.044 · docs-read · 2026-11-18
 
 Bộ icon và toolkit Font Awesome bản Free (phiên bản 7), cung cấp SVG, webfont, CSS/SCSS và gói JS. Bản 7 hiện hành, bản 6 là LTS chỉ vá lỗi nghiêm trọng; có khoảng 2000 icon SVG nhóm solid cùng nhóm regular và brands; phát hành theo SemVer có ghi chú nâng cấp UPGRADING.md. Điều kiện: Bắt buộc ghi công theo CC BY/OFL/MIT (chú thích có sẵn trong file, không được gỡ); chỉ phần Free, bản Pro cần giấy phép trả phí. ★ 18/11/2026: 77.044 (GitHub search API), nhóm "Thư viện giao diện & CSS" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -5142,7 +5142,7 @@ Nguồn đọc lại: [README](https://github.com/VoltAgent/awesome-design-md/bl
 | Thuộc tính | Giá trị |
 |---|---|
 | Repo / URL | https://github.com/tldraw/tldraw |
-| License | tldraw license |
+| License | tldraw license (không OSI): cấm dùng ở production nếu không có license key hoặc thỏa thuận thương mại |
 | Phiên bản đã đọc | `4aaf272ac8a245e4c875feb668cd9884c475a299` (commit 2026-11-23) |
 | Kiểm chứng | 2026-11-23; docs-read; đã đọc README.md, LICENSE.md, package.json; chưa chạy upstream |
 | Bảo trì | active (đang hoạt động) |

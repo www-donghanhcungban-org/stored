@@ -1,6 +1,6 @@
 # Thư viện cho X-Templates
 
-> Kho `stored` là **nguồn tham khảo** cho khung [`www-donghanhcungban-org/X-Templates`](https://github.com/www-donghanhcungban-org/X-Templates) (v3.29.0, đọc 2026-10-31).
+> Kho `stored` là **nguồn tham khảo** cho khung [`www-donghanhcungban-org/X-Templates`](https://github.com/www-donghanhcungban-org/X-Templates) (viết theo v3.29.0, đọc 2026-10-31; bản đang cài trong kho ghi ở `.xtemplates/VERSION`, 3.48.0 ngày 27/12/2026).
 > X-Templates định kỳ trích "phần mới" của kho theo khoảng commit (`research/YYYY-MM-DD-stored-delta-extraction.md`), đối chiếu ba cột
 > *sâu hơn / nông hơn / chưa có* và chỉ biến cột 2–3 thành ID yêu cầu. File này làm phía `stored` của hợp đồng đó: chỉ cách đọc kho,
 > tổng hợp chéo các hồ sơ, và **bản bàn giao đã đối chiếu sẵn với ID thật của X-Templates**. Bản máy-đọc-được: [`data/xt-handoff.json`](data/xt-handoff.json).
@@ -561,6 +561,8 @@ XT-H-173 đối chiếu X-Templates dc532e9a với [mục 39](39-web-seo-geo/REA
 
 ## 6. Cách duy trì
 
+- **Mốc 2850 (26/12/2026):** XT-H-173 ở §4q, đối chiếu X-Templates `dc532e9a`, phạm vi `stored` `0fdd059..f2dd33a`; gợi ý ở §5k; `meta.suggest_milestone = 2850`. Mốc kế tiếp 2900.
+
 - **Mốc 2800 (14/12/2026):** catalog 2.804 hồ sơ; XT-H-164…170 ở §4q, gợi ý và cách áp ở §5j. Đối chiếu bản X-Templates cài sẵn v3.37.0, các control của bốn mục shallower đọc lại ở `ff07ef7` khi gửi: bốn mục shallower, hai deeper, một not_adding. Đã cập nhật `meta.suggest_milestone = 2800` (mốc 2750 gộp vào đợt này). **Đã gửi đề xuất (14/12/2026):** X-Templates PR nháp [#1240](https://github.com/www-donghanhcungban-org/X-Templates/pull/1240) cho XT-H-164…167.
 
 - **Bàn giao Astryx (24/11/2026):** XT-H-163 ở §4p, đối chiếu X-Templates `8201df2`, cột shallower. **Đã gửi đề xuất (24/11/2026):** X-Templates PR [#782](https://github.com/www-donghanhcungban-org/X-Templates/pull/782) (`research/2026-11-24-stored-delta-xt-h-163.md`, chỉ đề xuất, không đổi `framework/`).
@@ -568,7 +570,7 @@ XT-H-173 đối chiếu X-Templates dc532e9a với [mục 39](39-web-seo-geo/REA
 - **Mốc 2250 (23/11/2026):** catalog 2.268 hồ sơ; XT-H-140…143 ở §4j, gợi ý và cách áp ở §5i. Đối chiếu X-Templates `fae1ca30fdba7aaf14656051a6b87d5df3e1f6bb`: ba mục deeper, một shallower nối đề xuất cũ. Đã cập nhật `meta.suggest_milestone = 2250`; bàn giao được lưu trong stored, chưa mở PR sang X-Templates.
 
 - Mỗi đợt cập nhật `stored` có nội dung đáng bàn giao: thêm dòng vào `data/xt-handoff.json` (và bảng §4 nếu đợt lớn), ghi `date` và `stored_ref`.
-- Đợt trích tiếp theo của X-Templates bắt đầu từ commit **`5f9e546`** (merge PR #99, 2/11/2026).
+- Đợt trích tiếp theo của X-Templates bắt đầu từ commit **`a147236`** (14/12/2026, cuối phạm vi mốc 2800). Đoạn `a147236..0fdd059` mới rút lẻ thành XT-H-171 và XT-H-172, còn phải xét; đoạn `0fdd059..f2dd33a` đã xét ở mốc 2850 (XT-H-173); sau `f2dd33a` chưa xét. Đây là dòng duy nhất ghi điểm bắt đầu; các đợt khác trong mục này chỉ là lịch sử.
 - **Đã đối chiếu lẻ (2/11/2026):** `XT-H-106` (mục 12 §4e, cột deeper, ID ở `fb7b62c`) — chỉ ghi trong `data/xt-handoff.json`, không cần research note riêng; gộp vào đợt bàn giao kế tiếp.
 - **Đã đối chiếu lẻ (2/11/2026):** `XT-H-107` (mục 20 §3f.5, cột shallower, `BASE-DOC-017` ở `ccf980d`: con số trong asset hình và tuyên bố quy mô không có file kết quả) — chỉ ghi trong `data/xt-handoff.json`; gộp vào đợt bàn giao kế tiếp.
 - **Đã đối chiếu lẻ (2/11/2026):** `XT-H-108` (mục 22 §9i, cột shallower, `CMP-LIC-004`/`022` ở `2049135`: asset media bundle theo skill cần manifest license từng file, tách CC0 khỏi royalty-free) — chỉ ghi trong `data/xt-handoff.json`; gộp vào đợt bàn giao kế tiếp.
@@ -580,10 +582,10 @@ XT-H-173 đối chiếu X-Templates dc532e9a với [mục 39](39-web-seo-geo/REA
 - **Đã tiêu thụ (31/10/2026):** X-Templates PR [#364](https://github.com/seeker19110/X-Templates/pull/364) (`research/2026-10-31-stored-delta-autonomy.md`) thêm `LOOP-ORCH-021/022/023`, `SEC-INFRA-027`, `SEC-AI-028`, `QA-E2E-030`, `XC-DOCAI-024/025`, `BASE-DEP-019/020` từ XT-H-001…010 và bẫy cho XT-H-004/010. Máy hoá đi ở PR #366 (doctor + test kích hoạt skill); sáu skill tác vụ ở PR #365 (ADR-0060); nâng nền repo khung ở PR #367.
 - **Đã gửi đề xuất (1/11/2026):** X-Templates PR [#373](https://github.com/seeker19110/X-Templates/pull/373) (`research/2026-11-01-stored-delta-upgrade.md`, chỉ research note — phiên X-Templates tự xác minh và thêm ID cho `XT-H-019…051`).
 - **Đã gửi đề xuất (2/11/2026):** X-Templates PR [#402](https://github.com/seeker19110/X-Templates/pull/402) (`research/2026-11-02-stored-delta-deep.md`, `XT-H-052…060`, chỉ đề xuất).
-- **Đã gửi đề xuất (2/11/2026):** X-Templates PR [#408](https://github.com/seeker19110/X-Templates/pull/408) (`research/2026-11-02-stored-delta-ceiling.md`, `XT-H-061…093`, ID đối chiếu ở `1abbde2`, chỉ đề xuất). Lần trích kế tiếp lấy từ commit sau merge PR #102 của `stored`.
+- **Đã gửi đề xuất (2/11/2026):** X-Templates PR [#408](https://github.com/seeker19110/X-Templates/pull/408) (`research/2026-11-02-stored-delta-ceiling.md`, `XT-H-061…093`, ID đối chiếu ở `1abbde2`, chỉ đề xuất).
 - Khi X-Templates đã xử lý một dòng, ghi lại trong research note phía X-Templates; `stored` không sửa trạng thái thay X-Templates (theo phạm vi kho ở `WORKFLOW.md`).
 
-- **Đợt 10/11/2026:** XT-H-117…125 ở §4f, đối chiếu X-Templates `aeb195c`, phạm vi `stored` `79c8635..4a45f00`; gợi ý ưu tiên ở §5c. **Đã gửi đề xuất (10/11/2026):** X-Templates PR [#494](https://github.com/seeker19110/X-Templates/pull/494) (`research/2026-11-10-stored-delta-nov-5-8.md`, permalink stored `82ab9b2`, chỉ đề xuất, không bật auto-merge). Lần trích kế tiếp của X-Templates bắt đầu từ `82ab9b2`.
+- **Đợt 10/11/2026:** XT-H-117…125 ở §4f, đối chiếu X-Templates `aeb195c`, phạm vi `stored` `79c8635..4a45f00`; gợi ý ưu tiên ở §5c. **Đã gửi đề xuất (10/11/2026):** X-Templates PR [#494](https://github.com/seeker19110/X-Templates/pull/494) (`research/2026-11-10-stored-delta-nov-5-8.md`, permalink stored `82ab9b2`, chỉ đề xuất, không bật auto-merge).
 - **Mốc 1150 (18/11/2026):** XT-H-132…136 ở §4h, đối chiếu X-Templates `3cd50cb`, phạm vi `stored` `c607013..ff5f479`; gợi ý và cách áp ở §5f; `meta.suggest_milestone = 1150`. Mốc kế tiếp 1200.
-- **Đợt 16/11/2026:** XT-H-126…131 ở §4g, đối chiếu X-Templates `efa521a`, phạm vi `stored` `82ab9b2..aad97cf`; gợi ý gộp ở §5d, cách áp lên dự án ở §5e. XT-H-117…125 đã vào X-Templates dạng research note (PR #494), chưa thành ID. **Đã gửi đề xuất (16/11/2026):** X-Templates PR [#597](https://github.com/www-donghanhcungban-org/X-Templates/pull/597) (`research/2026-11-16-stored-delta-nov-11-16.md`, permalink stored `c607013`, chỉ đề xuất, không bật auto-merge). Lần trích kế tiếp bắt đầu từ `c607013`.
+- **Đợt 16/11/2026:** XT-H-126…131 ở §4g, đối chiếu X-Templates `efa521a`, phạm vi `stored` `82ab9b2..aad97cf`; gợi ý gộp ở §5d, cách áp lên dự án ở §5e. XT-H-117…125 đã vào X-Templates dạng research note (PR #494), chưa thành ID. **Đã gửi đề xuất (16/11/2026):** X-Templates PR [#597](https://github.com/www-donghanhcungban-org/X-Templates/pull/597) (`research/2026-11-16-stored-delta-nov-11-16.md`, permalink stored `c607013`, chỉ đề xuất, không bật auto-merge).
 - **Đề xuất đã đối chiếu trong stored (2026-11-02):** XT-H-094…105 ở §4d, từ base `a1413e6`; catalog có 5 chuyên mục mới và 23 mục cũ được mở sâu. Đã gửi [PR đề xuất #410](https://github.com/seeker19110/X-Templates/pull/410) (`research/2026-11-02-stored-delta-28-sections.md`); chờ xem xét, không bật auto-merge.

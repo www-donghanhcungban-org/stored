@@ -54,7 +54,7 @@ App dọn dẹp Linux desktop (Tauri v2+Rust+React19), gỡ app + cập nhật �
 
 ### nextai-translator
 
-`nextai-translator/nextai-translator` · License: AGPL-3.0 · ★ 25.067 · docs-read · 2026-11-18
+`nextai-translator/nextai-translator` · License: AGPL-3.0 (file LICENSE); badge README lại ghi MIT · ★ 25.067 · docs-read · 2026-11-18
 
 Ứng dụng dịch, trau chuốt và tóm tắt văn bản bằng LLM, có tiện ích trình duyệt (Chrome, Firefox) và app desktop Windows/macOS/Linux; trước đây tên openai-translator. Ba chế độ dịch, trau chuốt, tóm tắt cho 55 ngôn ngữ, có streaming và TTS; chạy cả tiện ích trình duyệt lẫn desktop (Tauri) đa nền tảng; hỗ trợ dịch ảnh chụp màn hình và sổ từ vựng. Điều kiện: Cần khoá API OpenAI hoặc Azure OpenAI (hoặc nhà cung cấp LLM khác, README quảng bá TeamoRouter); đổi tên do cảnh báo nhãn hiệu từ OpenAI; app desktop chưa ký nên Windows/macOS cảnh báo khi cài. ★ 18/11/2026: 25.067 (GitHub search API), nhóm "Editor, Terminal & Dòng lệnh" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -74,7 +74,7 @@ Tiện ích trình duyệt bổ sung thư mục, dòng thời gian, xuất hội
 
 ### worldmonitor
 
-`koala73/worldmonitor` · License: AGPL-3.0-only · ★ 90.854 · docs-read · 2026-11-18
+`koala73/worldmonitor` · License: AGPL-3.0-only; dùng mã nguồn đóng hoặc dùng thương hiệu chính thức cần giấy phép thương mại riêng · ★ 90.854 · docs-read · 2026-11-18
 
 Bảng điều khiển tình báo toàn cầu thời gian thực: tổng hợp tin bằng AI, theo dõi địa chính trị, hạ tầng, tài chính trên bản đồ 3D/2D, có web, desktop, terminal, CLI và SDK. Tự host toàn bộ stack bằng Docker (dashboard, Redis, AIS relay); chạy AI cục bộ với Ollama không cần khoá API; app desktop Tauri 2 cho Windows, macOS, Linux và dashboard terminal qua npx. Điều kiện: AGPL-3.0 buộc công bố mã khi chạy dịch vụ mạng; không được trình bày bản fork như trang chính thức (thương hiệu World Monitor); một số nguồn dữ liệu cần thông tin xác thực riêng (.env.example); Node.js 24. ★ 18/11/2026: 90.854 (GitHub search API), nhóm "Năng suất, Ghi chú & Việc làm" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -94,7 +94,7 @@ Không gian làm việc kiểu Notion mã nguồn mở có AI, giữ quyền ki�
 
 ### AFFiNE
 
-`toeverything/AFFiNE` · License: Hỗn hợp · ★ 74.618 · docs-read · 2026-11-18
+`toeverything/AFFiNE` · License: MIT cho phần lớn mã; packages/backend và packages/common/native theo AFFiNE EE License (dùng production ngoài bản Community cần thuê bao) · ★ 74.618 · docs-read · 2026-11-18
 
 Không gian làm việc tất cả trong một, local-first, gộp tài liệu, bảng trắng (canvas) và cơ sở dữ liệu, thay thế Notion và Miro. Tài liệu và bảng trắng hợp nhất trên canvas edgeless dựa trên BlockSuite; local-first kèm đồng bộ và cộng tác thời gian thực; có ứng dụng web, Electron, iOS và Android trong packages/frontend/apps. Điều kiện: Phần backend theo giấy phép EE: dùng production cần thuê bao AFFiNE EE (phần thuộc bản Community thì không); đóng góp cần ký CLA. ★ 18/11/2026: 74.618 (GitHub search API), nhóm "Năng suất, Ghi chú & Việc làm" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -114,7 +114,7 @@ Không gian làm việc tất cả trong một, local-first, gộp tài liệu, 
 
 ### joplin
 
-`laurent22/joplin` · License: AGPL-3.0-or-later mặc định · ★ 57.228 · docs-read · 2026-11-18
+`laurent22/joplin` · License: AGPL-3.0-or-later mặc định; packages/server theo Joplin Server Personal Use License, cấm dùng thương mại; logo và biểu tượng giữ mọi quyền · ★ 57.228 · docs-read · 2026-11-18
 
 Ứng dụng ghi chú và việc cần làm mã nguồn mở, offline-first, ghi chú Markdown sắp theo sổ, đồng bộ có mã hoá đầu cuối. Có bản Windows, Linux, macOS, Android, iOS và Web Clipper cho Firefox/Chrome; đồng bộ mã hoá đầu cuối qua Nextcloud, Dropbox, OneDrive, Joplin Cloud; nhập từ Evernote, tìm kiếm toàn văn, hỗ trợ plugin và theme. Điều kiện: Joplin Server chỉ được dùng phi thương mại cá nhân trừ khi có cho phép bằng văn bản; không dùng logo/biểu tượng khi chưa xin phép. ★ 18/11/2026: 57.228 (GitHub search API), nhóm "Năng suất, Ghi chú & Việc làm" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 

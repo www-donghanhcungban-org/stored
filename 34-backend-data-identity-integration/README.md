@@ -1950,7 +1950,7 @@ Framework ứng dụng web WSGI gọn nhẹ cho Python, xây quanh Werkzeug và 
 
 ### strapi
 
-`strapi/strapi` · License: MIT · ★ 73.510 · docs-read · 2026-11-18
+`strapi/strapi` · License: MIT (Expat) cho Community Edition; mã trong thư mục ee/ theo giấy phép Enterprise riêng · ★ 73.510 · docs-read · 2026-11-18
 
 Headless CMS mã nguồn mở tự host bằng JavaScript/TypeScript, sinh API REST và GraphQL từ mô hình nội dung. Content-Type Builder thiết kế mô hình trực quan không cần code; tự sinh API REST và GraphQL, có Roles và Permissions, Media Library, i18n, Draft và Publish; hỗ trợ SQLite, PostgreSQL, MySQL, MariaDB. Điều kiện: Tính năng trong ee/ cần giấy phép Enterprise; không có ảnh Docker chính thức; Strapi Cloud là dịch vụ trả phí. ★ 18/11/2026: 73.510 (GitHub search API), nhóm "Framework Backend" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -1960,7 +1960,7 @@ Headless CMS mã nguồn mở tự host bằng JavaScript/TypeScript, sinh API R
 
 ### protobuf
 
-`protocolbuffers/protobuf` · License: BSD 3-Clause · ★ 72.179 · docs-read · 2026-11-18
+`protocolbuffers/protobuf` · License: BSD-3-Clause; mã do protoc sinh ra thuộc chủ sở hữu file .proto đầu vào · ★ 72.179 · docs-read · 2026-11-18
 
 Protocol Buffers: cơ chế tuần tự hoá dữ liệu có cấu trúc trung lập ngôn ngữ và nền tảng của Google, gồm trình biên dịch protoc và runtime cho nhiều ngôn ngữ. Runtime trong repo cho C++, Java, Python, Objective-C, C#, Ruby, PHP, Rust (Go, Dart, JavaScript ở repo riêng); hỗ trợ Bazel Bzlmod (Bazel 8+) và CMake; có bảng điểm OpenSSF Scorecard và file version.json theo dõi phiên bản từng ngôn ngữ. Điều kiện: README khuyên dùng bản phát hành, nhánh main có thể hỏng; C++ cần build từ mã nguồn. ★ 18/11/2026: 72.179 (GitHub search API), nhóm "Framework Backend" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -1980,7 +1980,7 @@ Framework web tối giản, không áp đặt cấu trúc cho Node.js, cung cấ
 
 ### directus
 
-`directus/directus` · License: Monospace Sustainable Core License 1.0 · ★ 38.747 · docs-read · 2026-11-18
+`directus/directus` · License: MSCL-1.0-GPL (Monospace, source-available): cấm Competing Use và vượt cơ chế license key; tự chuyển sang GPL-3.0 sau 4 năm kể từ ngày phát hành · ★ 38.747 · docs-read · 2026-11-18
 
 Lớp backend bọc bất kỳ cơ sở dữ liệu SQL nào, tự sinh REST và GraphQL API, kèm Studio quản trị trực quan và MCP server cho tác tử AI. Hỗ trợ Postgres, MySQL, MariaDB, MS SQL, SQLite, OracleDB, CockroachDB; phân quyền theo chính sách tới mức trường; có SDK, Dockerfile và nhiều storage driver (S3, GCS, Azure, Cloudinary, Supabase). Điều kiện: Giấy phép không phải OSI: miễn phí cho tổ chức dưới 5 triệu USD doanh thu năm và 50 nhân viên qua Open Innovation Grant; vượt ngưỡng dùng tính năng nâng cao cần giấy phép thương mại; không được dùng để cạnh tranh với dịch vụ thương mại của Monospace. ★ 18/11/2026: 38.747 (GitHub search API), nhóm "Framework Backend" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -1990,7 +1990,7 @@ Lớp backend bọc bất kỳ cơ sở dữ liệu SQL nào, tự sinh REST và
 
 ### medusa
 
-`medusajs/medusa` · License: MIT cho phần lớn repo · ★ 37.296 · docs-read · 2026-11-18
+`medusajs/medusa` · License: MIT cho phần lớn repo; phần Enterprise Edition (RBAC, SSO, liệt kê trong ENTERPRISE-LICENSE.md) độc quyền, cần hợp đồng thương mại · ★ 37.296 · docs-read · 2026-11-18
 
 Nền tảng thương mại điện tử mã nguồn mở có framework tuỳ biến, dùng để xây cửa hàng B2B/DTC, marketplace, POS. Monorepo Yarn với các Commerce Module (product, cart, order, pricing, payment...); provider có sẵn cho Stripe, S3, SendGrid, Redis, OIDC; có Admin dashboard, design system Medusa UI và bộ integration test trên PostgreSQL. Điều kiện: Cần Node.js v22.22.0 trở lên và PostgreSQL; bật cờ tính năng Enterprise đồng nghĩa khẳng định có hợp đồng thương mại; không được dùng RBAC/SSO khi chưa có giấy phép. ★ 18/11/2026: 37.296 (GitHub search API), nhóm "Framework Backend" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -2090,7 +2090,7 @@ Máy chủ đăng nhập một lần (SSO) và xác thực có bảng điều kh
 
 ### elasticsearch
 
-`elastic/elasticsearch` · License: Mặc định ba giấy phép tuỳ chọn AGPL-3.0-only · ★ 78.816 · docs-read · 2026-11-18
+`elastic/elasticsearch` · License: AGPL-3.0-only, SSPL-1.0 hoặc Elastic-2.0 (chọn một); mã trong x-pack chỉ theo Elastic-2.0 · ★ 78.816 · docs-read · 2026-11-18
 
 Máy tìm kiếm và phân tích phân tán, kho dữ liệu và cơ sở dữ liệu vector, dùng cho full-text search, log, metric, APM, RAG. Hỗ trợ tìm kiếm vector và tìm kiếm gần thời gian thực trên dữ liệu lớn; có script start-local dựng Elasticsearch và Kibana bằng Docker kèm API key; mã nguồn Java build bằng Gradle với bộ test và benchmarks trong repo. Điều kiện: Script start-local chỉ cho phát triển/thử nghiệm (tắt HTTPS), cần Docker (Windows cần WSL); bản cục bộ kèm trial 1 tháng rồi về bậc Basic; tính năng x-pack chịu Elastic License 2.0. ★ 18/11/2026: 78.816 (GitHub search API), nhóm "Giám sát, CSDL & Phân tích" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -2100,7 +2100,7 @@ Máy tìm kiếm và phân tích phân tán, kho dữ liệu và cơ sở dữ l
 
 ### redis
 
-`redis/redis` · License: Từ Redis 8 · ★ 77.671 · docs-read · 2026-11-18
+`redis/redis` · License: AGPL-3.0, RSALv2 hoặc SSPL-1.0 (chọn một, từ Redis 8); BSD-3-Clause cho Redis 7.2 trở về trước · ★ 77.671 · docs-read · 2026-11-18
 
 Kho dữ liệu trong bộ nhớ dùng làm cache, máy chủ cấu trúc dữ liệu, message broker, cơ sở dữ liệu tài liệu và truy vấn vector. Hỗ trợ JSON, time series, Bloom filter, Query Engine với tìm kiếm vector và full-text; có streams, pub/sub, giao dịch và scripting; có API module để mở rộng lệnh. Điều kiện: Giấy phép RSALv2/SSPLv1/AGPLv3 có hạn chế khi cung cấp dạng dịch vụ; dùng tên/logo Redis phải theo chính sách thương hiệu; build đầy đủ module cần CMake 3.25–3.31.6, LLVM 21, Rust. ★ 18/11/2026: 77.671 (GitHub search API), nhóm "Giám sát, CSDL & Phân tích" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -2110,7 +2110,7 @@ Kho dữ liệu trong bộ nhớ dùng làm cache, máy chủ cấu trúc dữ l
 
 ### meilisearch
 
-`meilisearch/meilisearch` · License: MIT AND OpenLDAP AND BUSL-1.1 · ★ 59.889 · docs-read · 2026-11-18
+`meilisearch/meilisearch` · License: MIT (phần lớn); OLDAP-2.8 cho connector LMDB; phần Enterprise theo BUSL-1.1 (chỉ dùng phi sản xuất, chuyển sang MIT sau 4 năm) · ★ 59.889 · docs-read · 2026-11-18
 
 Công cụ tìm kiếm viết bằng Rust cho tìm kiếm toàn văn, ngữ nghĩa và lai, nhúng vào ứng dụng và website qua REST API. Chịu lỗi chính tả, lọc, faceting, sắp xếp và đồng nghĩa có sẵn; tìm kiếm khi gõ trả kết quả dưới 50 ms theo README; tự host bằng một lệnh Docker hoặc binary. Điều kiện: Bản Enterprise Edition (sharding và tính năng nâng cao) cần thỏa thuận thương mại khi dùng production (BUSL-1.1); bản Community MIT dùng tự do. ★ 18/11/2026: 59.889 (GitHub search API), nhóm "Giám sát, CSDL & Phân tích" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -2140,7 +2140,7 @@ Cơ sở dữ liệu SQL tương thích MySQL có quản lý phiên bản kiểu
 
 ### doris
 
-`apache/doris` · License: Apache-2.0 · ★ 16.238 · docs-read · 2026-11-18
+`apache/doris` · License: Apache-2.0; một số phụ thuộc bên thứ ba không tương thích, cần tắt vài tính năng để tuân thủ · ★ 16.238 · docs-read · 2026-11-18
 
 Cơ sở dữ liệu phân tích và tìm kiếm thời gian thực kiến trúc MPP thuộc Apache: phân tích SQL nhanh, tăng tốc truy vấn lakehouse và tìm kiếm hybrid trên dữ liệu có cấu trúc, văn bản, vector. Nạp dữ liệu dạng luồng và truy vấn dưới một giây ở độ đồng thời cao; truy vấn trực tiếp Iceberg, Delta Lake, Hudi; có Kubernetes Operator để triển khai. Điều kiện: Một số phụ thuộc bên thứ ba không tương thích Apache 2.0, cần tắt tính năng tương ứng nếu muốn tuân thủ hoàn toàn. ★ 18/11/2026: 16.238 (GitHub search API), nhóm "Giám sát, CSDL & Phân tích" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -2170,7 +2170,7 @@ Bitcoin Core: phần mềm nút kết nối mạng ngang hàng Bitcoin, tải v�
 
 ### union
 
-`unionlabs/union` · License: Hai file giấy phép ở gốc · ★ 73.711 · docs-read · 2026-11-18
+`unionlabs/union` · License: Apache-2.0 và MIT (LICENSE-APACHE, LICENSE-MIT) · ★ 73.711 · docs-read · 2026-11-18
 
 Union: lớp hạ tầng zero-knowledge cho truyền thông điệp tổng quát, chuyển tài sản, NFT và DeFi giữa các chuỗi, dựa trên xác minh đồng thuận và triển khai IBC. Gồm nút uniond (Go, CometBLS), prover galoisd (Go, Gnark), relayer voyager (Rust), hợp đồng CosmWasm và EVM, TypeScript SDK; build tái lập được bằng Nix (nix build .#uniond); kết nối chuỗi Cosmos và EVM như Ethereum, Arbitrum, Berachain. Điều kiện: Một số thành phần chỉ build được trên Linux (macOS cần VM NixOS); liên quan tài sản tiền mã hóa. ★ 18/11/2026: 73.711 (GitHub search API), nhóm "Tài chính & Crypto" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 

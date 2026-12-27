@@ -644,7 +644,7 @@ Dự án mã nguồn mở do Docker tạo, cung cấp bộ thành phần để l
 
 ### ansible
 
-`ansible/ansible` · License: GNU General Public License v3.0 · ★ 71.623 · docs-read · 2026-11-18
+`ansible/ansible` · License: GPL-3.0-or-later (theo README); một số phần theo Apache, BSD, MIT, PSF trong thư mục licenses/ · ★ 71.623 · docs-read · 2026-11-18
 
 Hệ thống tự động hoá hạ tầng IT (ansible-core): quản lý cấu hình, triển khai ứng dụng, cấp phát cloud, thực thi tác vụ ad-hoc và tự động hoá mạng. Không cần agent, dùng SSH sẵn có; điều phối nhiều node, hỗ trợ cập nhật cuốn chiếu không downtime; được Red Hat tài trợ với hơn 5000 người đóng góp. Điều kiện: GPL v3: phân phối bản sửa đổi phải theo điều khoản copyleft. ★ 18/11/2026: 71.623 (GitHub search API), nhóm "Container & DevOps" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -654,7 +654,7 @@ Hệ thống tự động hoá hạ tầng IT (ansible-core): quản lý cấu h
 
 ### cilium
 
-`cilium/cilium` · License: Apache License 2.0 cho thành phần user space · ★ 25.863 · docs-read · 2026-11-18
+`cilium/cilium` · License: Apache-2.0 cho thành phần user space; mã eBPF trong bpf/ theo GPL-2.0 và BSD-2-Clause · ★ 25.863 · docs-read · 2026-11-18
 
 Giải pháp mạng, quan sát và bảo mật cho Kubernetes dựa trên eBPF: CNI, cân bằng tải, chính sách mạng L3-L7, service mesh. Dự án tốt nghiệp (graduated) của CNCF; có thể thay thế hoàn toàn kube-proxy bằng hash table eBPF; duy trì 3 nhánh ổn định (v1.18 đến v1.20), ảnh có SBOM định dạng SPDX từ 1.13. Điều kiện: Cần nhân Linux hỗ trợ eBPF; ảnh chỉ cho AMD64 và AArch64; ảnh build từ main/RC không dùng cho production. ★ 18/11/2026: 25.863 (GitHub search API), nhóm "Container & DevOps" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -664,7 +664,7 @@ Giải pháp mạng, quan sát và bảo mật cho Kubernetes dựa trên eBPF: 
 
 ### sealos
 
-`labring/sealos` · License: Sealos Sustainable Use License 1.0 · ★ 18.398 · docs-read · 2026-11-18
+`labring/sealos` · License: Sealos Sustainable Use License 1.0: chỉ dùng nội bộ hoặc cá nhân phi thương mại; cấm cung cấp dịch vụ cloud cho bên thứ ba; chỉ phân phối miễn phí · ★ 18.398 · docs-read · 2026-11-18
 
 Hệ điều hành cloud xây trên Kubernetes, gom cloud IDE (DevBox), cơ sở dữ liệu quản lý, object storage và app store để phát triển, triển khai và vận hành ứng dụng. Cloud IDE DevBox truy cập từ VSCode và Cursor; cơ sở dữ liệu quản lý PostgreSQL, MySQL, MongoDB, Redis cùng object storage tương thích S3; đa tenant theo workspace với RBAC và quota tài nguyên. Điều kiện: Giấy phép cấm dùng để cung cấp dịch vụ cloud (công khai, riêng hay managed) cho bên thứ ba và hạn chế phân phối; đóng góp phải đồng ý CLA và điều khoản đổi giấy phép. ★ 18/11/2026: 18.398 (GitHub search API), nhóm "Container & DevOps" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -674,7 +674,7 @@ Hệ điều hành cloud xây trên Kubernetes, gom cloud IDE (DevBox), cơ sở
 
 ### kubesphere
 
-`kubesphere/kubesphere` · License: Apache License 2.0 kèm điều kiện bổ sung · ★ 17.083 · docs-read · 2026-11-18
+`kubesphere/kubesphere` · License: Apache-2.0 kèm điều kiện bổ sung (từ bản 4.x): cung cấp thương mại cho bên thứ ba, làm SaaS hoặc gỡ, sửa logo và tên phải có giấy phép · ★ 17.083 · docs-read · 2026-11-18
 
 Nền tảng container đa thuê bao dùng Kubernetes làm nhân, quản lý ứng dụng cloud-native đa cụm, datacenter và biên qua giao diện web, có kiến trúc mở rộng bằng plugin. Quản lý đa cụm Kubernetes từ một control plane tập trung; tích hợp DevOps (Argo CD, Jenkins), service mesh dựa Istio, App Store cho Helm và biên qua KubeEdge; hỗ trợ cài đặt air-gapped. Điều kiện: Cần cụm Kubernetes; giấy phép v4.x cấm dùng thương mại cho bên thứ ba, SaaS hoặc đổi thương hiệu nếu không có giấy phép thương mại (liên hệ kubesphere@yunify.com). ★ 18/11/2026: 17.083 (GitHub search API), nhóm "Container & DevOps" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 

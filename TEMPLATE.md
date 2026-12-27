@@ -46,4 +46,6 @@ Catalog theo [data/projects.schema.json](data/projects.schema.json), phương ph
 
 Khi đã kiểm hồ sơ, thêm `last_verified_at` (ISO), `verified_ref` (full SHA với GitHub repo), `verification_level`, `sources` (permalink triển khai/LICENSE/CI) và `profile_anchor`. Không backfill các trường kiểm chứng cho hồ sơ cũ chỉ từ metadata API. Mức `code-read` không nói rằng đã chạy test upstream.
 
+Ba trường tùy chọn, nghĩa ở [METHOD.md](METHOD.md) §3: `summary` (một câu nói dự án làm gì, 20–150 ký tự), `integration` (cách gắn vào dự án khác), `maintenance` (chỉ khi đã lưu trữ hoặc tác giả nói ngừng). Hai trường sau ảnh hưởng điểm ở `adoption/`. Tên trường khác lược đồ thì CI báo đỏ.
+
 JSON có metadata đầy đủ; CSV giữ chín cột cũ để consumer không bị đổi contract. Cổng kiểm so từng ô theo đúng thứ tự JSON và kiểm ngày/nguồn/neo của hồ sơ đã chuẩn hóa.

@@ -134,7 +134,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 5. **Bàn giao:** luật, ngoại lệ, cách tắt khẩn.
 6. **Theo dõi:** độ trễ khi tạo tài nguyên, vi phạm mới.
 
-**Hay hỏng:** chặn luôn chính hệ thống cứu hộ; chép ví dụ theo giao diện cũ; quên là bộ chính sách chết thì mặc định cho qua.
+**Hay hỏng:** chặn luôn chính hệ thống cứu hộ; chép ví dụ theo giao diện cũ; quên xem `failurePolicy`: Gatekeeper [mặc định `Ignore`](https://open-policy-agent.github.io/gatekeeper/website/docs/failing-closed/), bộ chính sách chết thì cho qua; Kyverno [mặc định `Fail`](https://kyverno.io/docs/policy-types/cluster-policy/policy-settings/), chết thì chặn và cụm có thể không tạo được pod.
 
 **Cần người quyết:** bật chế độ chặn trên cụm thật.
 
@@ -212,6 +212,6 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 
 ## Nguồn và giới hạn
 
-OPA, Cedar, Gatekeeper, OSPS Baseline, SLSA 1.2 và README của ASVS đọc ngày 27/12/2026. README của ASVS không định nghĩa ba cấp nên trang này không tóm tắt chúng. Các mốc 20–30 mục, 1–2 tuần là đề xuất.
+OPA, Cedar, Gatekeeper, Kyverno, OSPS Baseline, SLSA 1.2 và README của ASVS đọc ngày 27/12/2026. README của ASVS không định nghĩa ba cấp nên trang này không tóm tắt chúng. Các mốc 20–30 mục, 1–2 tuần là đề xuất.
 
 Vài mục trong `checklist` thuộc việc khác: loudness và motion ở [motion, video](02-motion-video-chi-tiet.md), SLO ở [devops mục 13](11-devops-chi-tiet.md#13-cảnh-báo-và-slo), ADR ở [tài liệu mục 5](16-docs-chi-tiet.md#5-giải-thích-và-ghi-quyết-định). Chi tiết: [mục 09](../09-engineering-checklists/README.md), [mục 12](../12-ai-security-guardrails/README.md).

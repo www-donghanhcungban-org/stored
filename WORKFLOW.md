@@ -4,9 +4,9 @@
 
 Quy ước do người dùng đặt ra (2026-10-12): **kho `stored` chỉ lưu hồ sơ repo và đánh giá, để các dự án khác tham khảo và tích hợp.**
 
-- **Có trong kho:** hồ sơ và đánh giá từng repo (README chuyên mục), catalog máy-đọc-được (`data/projects.json`, `data/projects.csv`), nguồn (`SOURCES.md`), cùng quy trình và mẫu giữ những thứ đó nhất quán.
+- **Có trong kho:** hồ sơ và đánh giá từng repo (README chuyên mục), catalog máy-đọc-được (`data/projects.json`, `data/projects.csv`), nguồn (`SOURCES.md`), cùng quy trình và mẫu giữ những thứ đó nhất quán. Bảng sinh tự động từ dữ liệu, không sửa tay: `catalog/`, `adoption/`, `exemplars/`. Hướng dẫn theo nhóm việc: `recipes/`. Ứng viên chưa đọc mã, chỉ để chọn repo đọc tiếp, không phải hồ sơ: `discovery/` và `data/discovery.json`.
 - **Không đặt trong kho:** code, skill, plugin hay công cụ để dùng (chúng thuộc dự án tích hợp); danh sách việc cần làm cho repo khác; nhật ký sửa kho (đã có lịch sử git). Phát hiện về một repo được ghi thành dữ kiện đánh giá kèm ngày đọc; việc sửa làm ở chính repo đó.
-- **Ngoại lệ do người dùng yêu cầu:** thư viện tra cứu `src/stored_kb` (2026-12-18) và [skill tổng](skills/README.md) ở `skills/kho-*` (2026-12-27). Cả hai do kho tự viết, không chép skill hay code của repo được khảo sát.
+- **Ngoại lệ do người dùng yêu cầu:** thư viện tra cứu `src/stored_kb` (2026-12-18) và [skill tổng](skills/README.md) ở `skills/kho-*` (2026-12-27). Cả hai do kho tự viết, không chép skill hay code của repo được khảo sát. Bản cài khung X-Templates ở `.xtemplates/` và `.claude/` là công cụ vận hành kho, không phải nội dung kho; nâng bằng `install.py` hoặc `xt.py upgrade`, không sửa tay.
 - **Hạ tầng của kho** chỉ gồm phần giữ dữ liệu đúng: CI `markdownlint`, `scripts/check_catalog.py`, kiểm integrity của checker và JSON Schema dữ liệu; tài liệu phương pháp/tuyến đọc phục vụ sử dụng kho.
 - **X-Templates dùng kho:** đọc [X-TEMPLATES.md](X-TEMPLATES.md) (hợp đồng, tổng hợp chéo, bàn giao) và `data/xt-handoff.json`; trích phần mới theo khoảng commit ghi ở §6 của file đó.
 - **Dự án khác dùng kho:** đọc README chuyên mục để xem đánh giá; lọc `data/projects.json` theo `category`, `license`, `open_source`, số sao để chọn ứng viên. Trước khi tích hợp, kiểm lại ngày đọc và mọi chỗ ghi **(chưa xác minh)**.
@@ -24,12 +24,12 @@ Quy ước do người dùng đặt ra (2026-10-12): **mọi link gửi lên đ�
 5. **Phân tích**: giá trị cốt lõi, bài học kiến trúc, cách ghép vào các mục khác của kho, hạn chế/rủi ro (license, tuổi đời, bảo trì, mâu thuẫn trong tài liệu), điều kiện khi tích hợp (license khi nhúng, cấu hình an toàn tối thiểu, phương án thay thế).
 6. **Cập nhật kho**:
    - README của chuyên mục phù hợp (hoặc tạo chuyên mục mới `NN-…/README.md`) theo [TEMPLATE.md](TEMPLATE.md);
-   - `data/projects.json` (+ sinh lại `data/projects.csv`);
+   - `data/projects.json` (kèm `subcategory` khi category có danh mục con; sinh lại `data/projects.csv`, rồi chạy `python3 -I scripts/build_catalog_views.py` và `python3 -I scripts/build_adoption.py`);
    - `SOURCES.md`; mục lục & phần tóm tắt trong `README.md` gốc nếu có nhận định mới;
    - ghi ngày khảo sát và đánh dấu **(chưa xác minh)** cho điều chưa kiểm chứng.
    - nếu bài học có thể thành yêu cầu cho khung **X-Templates**: grep ID trong `framework/` của X-Templates, phân cột *deeper/shallower/missing/not_adding*, thêm dòng `XT-H-NNN` vào `data/xt-handoff.json` (và bảng §4 của [X-TEMPLATES.md](X-TEMPLATES.md) với đợt lớn). Chỉ đề xuất, không sửa repo X-Templates.
 7. **Commit & push** lên nhánh làm việc với message mô tả rõ dự án được thêm.
-8. **PR & auto-merge** (quy ước từ 2026-10-12): nhánh mặc định là `main`. Mỗi đợt cập nhật đi qua PR; **luôn bật auto-merge** cho PR ngay khi tạo. Nếu PR đã ở trạng thái "clean" (không có check chờ) thì GitHub không cho bật auto-merge → merge trực tiếp (merge commit). Sau khi merge, tạo lại nhánh làm việc từ `main` cho đợt kế tiếp. Từ 2026-10-12 `main` có required checks `markdownlint` + `catalog (json + csv)` (bật tay trong Settings → Branches), nên auto-merge là đường đi bình thường; lệnh bật phải gọi **ngay sau khi tạo PR**, trước khi check chạy xong (PR #4, #5 bị "already clean" vì gọi muộn).
+8. **PR & merge** (nhánh mặc định là `main`): mỗi đợt cập nhật đi qua PR mở nháp. PR số nhỏ nhất đang mở chuyển `gh pr ready`, chạy `python3 .xtemplates/scripts/xt.py pr next --pr <N>` rồi làm đúng `do` (`merge_actor: session`). Không bật auto-merge của GitHub: guard chặn (ADR-0036 của khung). `main` có required checks `markdownlint` + `catalog (json + csv)`. Sau khi merge, tạo lại nhánh làm việc từ `main` cho đợt kế tiếp.
 
 ### Tiêu chuẩn chất lượng
 
@@ -44,7 +44,7 @@ Quy ước do người dùng đặt ra (2026-10-12): **mọi link gửi lên đ�
 
 ## Phân loại 3 cấp và catalog con (từ 2026-11-23)
 
-- `data/taxonomy.json` chia 70 category vào 9 nhóm; 13 category lớn (devops, learning, backend, data, ui-library, awesome-list, frontend, docs, quality-gate, eval-observability, security, design-tool, harness-pack) có **danh mục con bắt buộc**: hồ sơ thuộc các category này phải có trường `subcategory` hợp lệ. Category đã gộp (`voice`→`speech`, `aec-bim`→`cad-bim`, `vlm`→`computer-vision`) ghi ở `merged_categories`, không dùng lại tên cũ.
+- `data/taxonomy.json` chia 72 category vào 9 nhóm; 15 category lớn (devops, learning, backend, data, ui-library, awesome-list, frontend, docs, quality-gate, eval-observability, security, design-tool, harness-pack, quality-mgmt, manufacturing) có **danh mục con bắt buộc**: hồ sơ thuộc các category này phải có trường `subcategory` hợp lệ. Category đã gộp (`voice`→`speech`, `aec-bim`→`cad-bim`, `vlm`→`computer-vision`) ghi ở `merged_categories`, không dùng lại tên cũ.
 - Thêm danh mục con hoặc category mới: sửa `data/taxonomy.json` cùng PR với hồ sơ dùng nó; không tạo danh mục con cho nhóm dưới ~5 hồ sơ.
 - `catalog/` là bảng sinh tự động, **không sửa tay**: sau khi đổi `projects.json`/`taxonomy.json` chạy `python3 -I scripts/build_catalog_views.py`; CI kiểm bằng `--check`.
 - Đặt hồ sơ vào mục theo chủ đề thật, không theo nguồn nhập. Khi chuyển hồ sơ sang mục khác: chuyển nguyên khối `<a id>` và để lại tại chỗ cũ một đoạn ngắn giữ **cùng neo** dẫn sang chỗ mới; với hồ sơ chỉ là một dòng trong bảng chung, giữ bảng gốc và tạo khối tóm tắt có neo `chuyen-<id>` ở mục mới. Mục 08 chỉ giữ khóa học, lộ trình, sách và awesome list.
@@ -67,7 +67,7 @@ Quy ước do người dùng đặt ra (2026-11-02): **cứ 2 tuần nâng trầ
 Bạn đang chạy đợt "nâng trần" định kỳ 2 tuần/lần cho kho www-donghanhcungban-org/stored (kho tri thức tiếng Việt, chỉ lưu hồ sơ + đánh giá repo). Chạy ở chế độ ultracode trên model Opus: dùng workflow nhiều agent cho mọi bước nặng; mọi agent() trong workflow đặt `effort: "high"` (bước kiểm đối kháng có thể dùng cao hơn). Tìm bằng mọi cách trên internet và GitHub.
 
 0. Chuẩn bị
-- Nếu phiên chưa có checkout của kho: gọi add_repo (owner `www-donghanhcungban-org`, repo `stored`, access `push`), clone theo hướng dẫn trả về và làm việc trong thư mục đó. Nếu công cụ GitHub MCP (tạo PR, bật auto-merge) không có trong phiên thì vẫn làm hết, push nhánh, và ở báo cáo cuối đưa link tạo PR để người dùng bấm.
+- Nếu phiên chưa có checkout của kho: gọi add_repo (owner `www-donghanhcungban-org`, repo `stored`, access `push`), clone theo hướng dẫn trả về và làm việc trong thư mục đó. Nếu công cụ GitHub MCP (tạo PR) không có trong phiên thì vẫn làm hết, push nhánh, và ở báo cáo cuối đưa link tạo PR để người dùng bấm.
 - Đọc WORKFLOW.md (phạm vi kho, quy trình, tiêu chuẩn chất lượng, mục này), TEMPLATE.md và X-TEMPLATES.md.
 - Tìm đợt nâng trần gần nhất: `git log --oneline --grep "nâng trần" -i | head` và các heading "Nâng trần <ngày>" trong `NN-*/README.md`. Mốc thời gian của đợt này = từ ngày đợt trước đến hôm nay.
 - Làm trên nhánh phiên được chỉ định; nếu PR cũ của nhánh đã merge thì tạo lại nhánh từ `main`.
@@ -90,13 +90,13 @@ Không thêm trùng: grep `repo` trong `data/projects.json` trước. Mỗi mụ
 - Điều chưa kiểm được ghi **(chưa xác minh)**.
 
 4. Gộp
-- Gộp projects vào `data/projects.json` (khử trùng theo thực thể/id; cùng repo có thể chứa sản phẩm/plugin/skill khác nhau), sinh lại `data/projects.csv` theo TEMPLATE.md. Thêm mục "Bổ sung <ngày> (nâng trần định kỳ)" vào `SOURCES.md`. Thêm một mục tóm tắt mới vào "Bức tranh tổng thể" của `README.md` gốc.
+- Gộp projects vào `data/projects.json` (khử trùng theo thực thể/id; cùng repo có thể chứa sản phẩm/plugin/skill khác nhau), sinh lại `data/projects.csv` theo TEMPLATE.md, rồi chạy `python3 -I scripts/build_catalog_views.py` và `python3 -I scripts/build_adoption.py` (CI đỏ nếu `catalog/` hoặc `adoption/` lệch dữ liệu). Hồ sơ thuộc category có danh mục con phải có `subcategory` hợp lệ. Hồ sơ mới nên có `summary` và `integration`; đã lưu trữ hoặc tác giả nói ngừng thì đặt `maintenance`. Thêm mục "Bổ sung <ngày> (nâng trần định kỳ)" vào `SOURCES.md`. Thêm một mục tóm tắt mới vào "Bức tranh tổng thể" của `README.md` gốc.
 - X-Templates: clone công khai `https://github.com/www-donghanhcungban-org/x-templates`. Mỗi bài học được một agent grep `framework/` để tìm 1–3 ID thật và xếp cột deeper/shallower/missing/not_adding; dòng trùng XT-H cũ ghi duplicate. Thêm XT-H-NNN vào `data/xt-handoff.json` và một bảng §4x mới trong `X-TEMPLATES.md`, ghi commit X-Templates đã đối chiếu.
-- Chạy `python3 scripts/check_catalog.py` , `python3 -I scripts/test_check_catalog.py` và `npx --yes markdownlint-cli2` trên mọi file đã sửa, sửa đến khi sạch.
+- Chạy đủ các lệnh ở mục Kiểm trước PR của CONTRIBUTING.md, sửa đến khi sạch.
 
 5. Phát hành
-- Commit theo từng nhóm mục rồi push. Mở PR vào `main` và bật auto-merge NGAY sau khi tạo (theo bước 8 của quy trình). Nếu PR đã "clean" thì merge trực tiếp.
-- Bàn giao X-Templates: add_repo push `www-donghanhcungban-org/X-Templates`, thêm `research/<ngày>-stored-delta-ceiling.md` theo mẫu các note `stored-delta` trước. Note chỉ là đề xuất: không sửa `framework/`, không nêu tên model/phiên AI trong nội dung. Mở PR theo template của repo đó, không bật auto-merge. Sau đó ghi "Đã gửi đề xuất" kèm link PR vào §6 `X-TEMPLATES.md` của stored (PR nhỏ, có auto-merge).
+- Commit theo từng nhóm mục rồi push. Mở PR nháp vào `main`, merge theo bước 8 của quy trình; không bật auto-merge.
+- Bàn giao X-Templates: add_repo push `www-donghanhcungban-org/X-Templates`, thêm `research/<ngày>-stored-delta-ceiling.md` theo mẫu các note `stored-delta` trước. Note chỉ là đề xuất: không sửa `framework/`, không nêu tên model/phiên AI trong nội dung. Mở PR theo template của repo đó, không bật auto-merge. Sau đó ghi "Đã gửi đề xuất" kèm link PR vào §6 `X-TEMPLATES.md` của stored (PR nhỏ, merge theo bước 8).
 
 6. Báo cáo cuối (ngắn, tiếng Việt)
 Số mục có phần mới, số dự án thêm (catalog trước → sau), phát hiện quan trọng nhất (license, telemetry, archive, chuẩn mới), kết quả kiểm đối kháng, link các PR, và những gì chưa làm được kèm lý do. Nếu một bước bị chặn quyền thì dừng bước đó, ghi rõ và làm tiếp phần còn lại; không lách quyền.

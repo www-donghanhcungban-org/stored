@@ -134,7 +134,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 ### 11. Chạy nhiều agent song song
 
 1. **Chuẩn bị:** **một** agent đã tự kiểm được việc của nó; lỗi hay lặp đã thành lint hoặc test; các việc không chung tệp, mỗi việc có lệnh kiểm riêng.
-2. **Bắt đầu từ:** hai agent, mỗi agent một [`git worktree`](https://git-scm.com/docs/git-worktree). Quản nhiều phiên: [smtg-ai/claude-squad](../01-ai-coding-agents/README.md#ch-claude-squad) hoặc [BloopAI/vibe-kanban](../01-ai-coding-agents/README.md#ch-vibe-kanban) (xem trạng thái bảo trì).
+2. **Bắt đầu từ:** hai agent, mỗi agent một [`git worktree`](https://git-scm.com/docs/git-worktree). Quản nhiều phiên: [smtg-ai/claude-squad](../01-ai-coding-agents/README.md#ch-claude-squad). [BloopAI/vibe-kanban](../01-ai-coding-agents/README.md#ch-vibe-kanban) [đang đóng dự án](https://github.com/BloopAI/vibe-kanban#readme), chỉ tham khảo thiết kế.
 3. **Làm:** chốt giao diện chung trước → mỗi agent một nhánh, một cổng mạng, một CSDL thử → gộp tuần tự, kiểm lại sau mỗi lần gộp → giới hạn số việc bằng **sức review** của bạn.
 4. **Đạt khi:** thời gian từ giao tới gộp giảm thật, không chỉ số dòng tăng.
 5. **Bàn giao:** bảng việc: ai, nhánh, trạng thái.

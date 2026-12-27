@@ -14,7 +14,7 @@ Mục được lập ngày 2026-11-23 khi chia lại catalog; hồ sơ bên dư�
 
 ### LibreTranslate
 
-`LibreTranslate/LibreTranslate` · License: GNU Affero General Public License v3 · ★ 17.783 · docs-read · 2026-11-18
+`LibreTranslate/LibreTranslate` · License: AGPL-3.0; TRADEMARK.md hạn chế dùng tên và logo LibreTranslate · ★ 17.783 · docs-read · 2026-11-18
 
 API dịch máy mã nguồn mở, tự host hoàn toàn, không phụ thuộc dịch vụ độc quyền như Google hay Azure. Động cơ dịch dựa trên thư viện mã nguồn mở Argos Translate; Có sẵn docker-compose (kể cả bản CUDA) và manifest k8s.yaml để tự triển khai; Có CI chạy test, phát hành gói PyPI và Docker image (theo badge workflow trong README), phiên bản hiện tại 1.9.6. Điều kiện: AGPL-3.0: cung cấp qua mạng bản đã sửa phải công khai mã nguồn; dùng tên/logo LibreTranslate cho bản sửa đổi hoặc trong tên miền cần xin phép bằng văn bản theo TRADEMARK.md. ★ 18/11/2026: 17.783 (GitHub search API), nhóm "API & Dịch vụ dữ liệu" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -84,7 +84,7 @@ Phương án mã nguồn mở, tự host thay cho Google NotebookLM: tổ chức
 
 ### outline
 
-`outline/outline` · License: Business Source License 1.1 · ★ 41.292 · docs-read · 2026-11-18
+`outline/outline` · License: BUSL-1.1 (không phải nguồn mở): cấm dùng làm Document Service thương mại cho bên thứ ba; chuyển sang Apache-2.0 ngày 2030-11-15 · ★ 41.292 · docs-read · 2026-11-18
 
 Cơ sở tri thức (wiki) cộng tác nhanh cho nhóm, viết bằng React và Node.js; có bản hosted tại getoutline.com hoặc tự host. Có image container chính thức outlinewiki/outline trên Docker Hub; test bằng Vitest, migration bằng Sequelize; có tài liệu kiến trúc docs/ARCHITECTURE.md. Điều kiện: BSL 1.1: không được cung cấp Outline như dịch vụ tài liệu thương mại cho bên thứ ba; dự án yêu cầu không gửi PR do AI tạo và phải thảo luận qua issue trước khi gửi PR. ★ 18/11/2026: 41.292 (GitHub search API), nhóm "Năng suất, Ghi chú & Việc làm" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -94,7 +94,7 @@ Cơ sở tri thức (wiki) cộng tác nhanh cho nhóm, viết bằng React và 
 
 ### docmost
 
-`docmost/docmost` · License: AGPL-3.0 cho phần lõi · ★ 22.367 · docs-read · 2026-11-18
+`docmost/docmost` · License: AGPL-3.0 cho phần lõi; apps/server/src/ee, apps/client/src/ee và packages/ee theo giấy phép Docmost Enterprise · ★ 22.367 · docs-read · 2026-11-18
 
 Phần mềm wiki và tài liệu cộng tác mã nguồn mở, tự host được. Cộng tác thời gian thực, lịch sử trang, quản lý quyền theo space và nhóm; vẽ sơ đồ bằng Draw.io, Excalidraw và Mermaid; giao diện hơn 10 ngôn ngữ. Điều kiện: Lõi AGPL-3.0; tính năng Enterprise cần giấy phép Enterprise riêng. ★ 18/11/2026: 22.367 (GitHub search API), nhóm "Năng suất, Ghi chú & Việc làm" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -104,7 +104,7 @@ Phần mềm wiki và tài liệu cộng tác mã nguồn mở, tự host đư�
 
 ### docuseal
 
-`docusealco/docuseal` · License: AGPL-3.0 kèm điều khoản bổ sung mục 7(b) · ★ 19.082 · docs-read · 2026-11-18
+`docusealco/docuseal` · License: AGPL-3.0 kèm điều khoản bổ sung mục 7(b): phải giữ ghi công DocuSeal gốc trong giao diện tương tác · ★ 19.082 · docs-read · 2026-11-18
 
 Nền tảng mã nguồn mở để tạo biểu mẫu PDF, điền và ký điện tử tài liệu trực tuyến, có API và webhook để tích hợp. Trình dựng trường biểu mẫu PDF kiểu WYSIWYG với 12 loại trường và nhiều người ký mỗi tài liệu; tự động ký điện tử PDF và xác minh chữ ký; chạy một lệnh Docker, mặc định SQLite, hỗ trợ PostgreSQL/MySQL qua DATABASE_URL. Điều kiện: AGPL-3.0 và bắt buộc giữ ghi công DocuSeal trong UI; một số tính năng (white-label, SSO/SAML, nhắc tự động, xác minh SMS, gửi hàng loạt, nhúng form) chỉ có ở bản Pro trả phí; gửi email cần cấu hình SMTP. ★ 18/11/2026: 19.082 (GitHub search API), nhóm "Năng suất, Ghi chú & Việc làm" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -114,7 +114,7 @@ Nền tảng mã nguồn mở để tạo biểu mẫu PDF, điền và ký đi�
 
 ### docs
 
-`suitenumerique/docs` · License: MIT · ★ 16.995 · docs-read · 2026-11-18
+`suitenumerique/docs` · License: MIT; một số tính năng (như xuất PDF) dùng gói XL của BlockNote theo GPL, bỏ được khi build bằng PUBLISH_AS_MIT=true · ★ 16.995 · docs-read · 2026-11-18
 
 Trình soạn thảo cộng tác thời gian thực mã nguồn mở (La Suite Docs của chính phủ Pháp), thay thế Notion/Google Docs, hỗ trợ tự host. Cộng tác thời gian thực với con trỏ, bình luận và phân quyền chi tiết, có soạn thảo ngoại tuyến; nhập .docx/.md và xuất .docx/.odt/.pdf; tự host qua Kubernetes, Docker Compose, Nix hoặc YunoHost. Điều kiện: Gói BlockNote XL theo GPL cho một số tính năng nâng cao; tính năng AI tuỳ chọn cần URL và API key của nhà cung cấp; lưu trữ cần dịch vụ tương thích S3. ★ 18/11/2026: 16.995 (GitHub search API), nhóm "Năng suất, Ghi chú & Việc làm" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -134,7 +134,7 @@ Trình soạn thảo cộng tác thời gian thực mã nguồn mở (La Suite D
 
 ### documenso
 
-`documenso/documenso` · License: AGPL-3.0 · ★ 15.813 · docs-read · 2026-11-18
+`documenso/documenso` · License: AGPL-3.0; packages/ee theo Documenso Commercial License, dùng production cần gói Enterprise · ★ 15.813 · docs-read · 2026-11-18
 
 Nền tảng ký tài liệu điện tử mã nguồn mở, thay thế DocuSign, có thể tự host. Tự host được bằng Docker hoặc Docker Compose theo tài liệu chính thức; stack TypeScript, React Router v7, Hono, Prisma, tRPC; ký PDF bằng @libpdf/core. Điều kiện: AGPL-3.0 buộc công khai mã sửa đổi khi cung cấp qua mạng; tính năng trong packages/ee cần gói Enterprise trả phí để dùng production; không nhận PR từ bên ngoài. ★ 18/11/2026: 15.813 (GitHub search API), nhóm "Năng suất, Ghi chú & Việc làm" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -144,7 +144,7 @@ Nền tảng ký tài liệu điện tử mã nguồn mở, thay thế DocuSign,
 
 ### TREK
 
-`liketrek/TREK` · License: AGPL-3.0 · ★ 15.737 · docs-read · 2026-11-18
+`liketrek/TREK` · License: AGPL-3.0; dữ liệu bên thứ ba theo CC-BY-4.0; có chính sách thương hiệu (TRADEMARKS.md) · ★ 15.737 · docs-read · 2026-11-18
 
 Ứng dụng lập kế hoạch du lịch tự host: lên lịch trình cộng tác thời gian thực trên bản đồ, tour đi bộ/đạp xe, đặt chỗ, chia chi phí, nhật ký và trợ lý AI. Bản đồ Leaflet/MapLibre với OpenFreeMap, không cần token; dự báo thời tiết 16 ngày từ Open-Meteo, không cần khoá; triển khai bằng Docker, Docker Compose, Helm, TrueNAS SCALE. Điều kiện: Cần ENCRYPTION_KEY; Google Places/Amap cần khoá API; tên và logo TREK chịu chính sách thương hiệu riêng; dữ liệu ranh giới CC BY 4.0 phải ghi nguồn. ★ 18/11/2026: 15.737 (GitHub search API), nhóm "Năng suất, Ghi chú & Việc làm" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -214,7 +214,7 @@ Trang chủ/dashboard tự host cho homelab, tập hợp liên kết ứng dụn
 
 ### seafile
 
-`haiwen/seafile` · License: GPL v2 kèm ngoại lệ cho phép liên kết với OpenSSL · ★ 15.468 · docs-read · 2026-11-18
+`haiwen/seafile` · License: GPL-2.0 kèm ngoại lệ liên kết OpenSSL; server core AGPL-3.0, Seahub và client iOS Apache-2.0, client Android GPL-3.0 · ★ 15.468 · docs-read · 2026-11-18
 
 Repo daemon client đồng bộ của Seafile, hệ thống lưu trữ đám mây mã nguồn mở có mã hoá thư viện và cộng tác nhóm. Đồng bộ chọn lọc, chỉ truyền phần thay đổi và tiếp tục được khi gián đoạn; mã hoá thư viện bằng mật khẩu người dùng, mã hoá phía client khi đồng bộ desktop; xử lý xung đột dựa trên lịch sử thay vì dấu thời gian. Điều kiện: Repo này chỉ là daemon client; server, web UI và app di động nằm ở repo riêng với giấy phép khác; khách hàng Pro liên hệ qua email. ★ 18/11/2026: 15.468 (GitHub search API), nhóm "Tự host & Nhà thông minh" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 

@@ -116,7 +116,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 
 1. **Chuẩn bị:** ngôn ngữ, ai dịch, chuỗi nào pháp lý; phông có đủ dấu tiếng Việt không.
 2. **Bắt đầu từ:** tách chuỗi ngay từ đầu với [lingui/js-lingui](../06-ui-ux-design/README.md#i18n-lifecycle-2026-11-02); định dạng ngày, số, tiền bằng `Intl` của trình duyệt.
-3. **Làm:** cả câu là một chuỗi có biến, không nối mảnh → chuỗi dài hơn 30% không vỡ → `lang` đúng → kiểm chữ có hai dấu ("Ế", "Ậ") không bị cắt ở dòng hẹp → so sánh chuỗi sau khi chuẩn hóa Unicode.
+3. **Làm:** cả câu là một chuỗi có biến, không nối mảnh → câu dài thêm 30–40% không vỡ, nhãn và nút [dưới 10 ký tự](https://www.w3.org/International/articles/article-text-size) thử gấp ba → `lang` đúng → kiểm chữ có hai dấu ("Ế", "Ậ") không bị cắt ở dòng hẹp → so sánh chuỗi sau khi chuẩn hóa Unicode.
 4. **Đạt khi:** chạy với chuỗi giả kéo dài không vỡ; 0 chuỗi cứng trong mã; tìm "Nguyen" và "Nguyễn" ra kết quả như đã định.
 5. **Bàn giao:** bảng thuật ngữ, cách thêm ngôn ngữ, ngữ cảnh cho người dịch.
 6. **Theo dõi:** chuỗi thiếu, ký tự rơi sang phông dự phòng.
@@ -228,7 +228,7 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 1. **Chuẩn bị:** 5 luồng mà hỏng là mất tiền hoặc mất người dùng.
 2. **Bắt đầu từ:** [microsoft/playwright](../11-browser-computer-use-sandbox/README.md#playwright) cho 5 luồng đó, tìm phần tử theo vai trò và tên như người dùng thấy.
 3. **Làm:** logic thuần bằng [vitest-dev/vitest](../30-software-testing-quality/README.md#vitest-factory) → component và mọi trạng thái trong [storybookjs/storybook](../06-ui-ux-design/README.md#storybook-addon-vitest-factory) → giả API ở tầng mạng bằng [mswjs/msw](../30-software-testing-quality/README.md#n2-msw), gồm lỗi và chậm → so ảnh cho vài màn ổn định → axe chạy trong từng luồng.
-4. **Đạt khi:** phá một luồng thì test đỏ; chạy 10 lần liên tiếp đều xanh; bộ chạy trước khi gộp xong dưới 10 phút.
+4. **Đạt khi:** phá một luồng thì test đỏ; chạy 20 lần liên tiếp đều xanh; bộ chạy trước khi gộp xong dưới 10 phút.
 5. **Bàn giao:** luồng nào đã phủ, luồng nào kiểm tay, cách chạy ở máy.
 6. **Theo dõi:** test chập chờn và thời gian chạy; lỗi lọt ra thật thì thêm một test.
 
@@ -236,4 +236,4 @@ Số có liên kết là lấy từ nguồn đó. Số không có liên kết l�
 
 ## Nguồn và giới hạn
 
-web.dev, React, W3C, Next.js và MDN đọc ngày 27/12/2026; lời khuyên cho HTML của MDN lấy qua bản tóm tắt. Tỷ lệ bốn phần của LCP là hướng dẫn, không phải ngưỡng đạt. Các mốc 30%, 10 phút, 10 lần là đề xuất. Phần "Hay hỏng" là kinh nghiệm tổng hợp, chưa đo. Game trên web như [phaserjs/phaser](../06-ui-ux-design/README.md#anhkysuai-phaserjs-phaser) chưa tách thành loại việc riêng. Chi tiết công cụ: [mục 6](../06-ui-ux-design/README.md), [mục 37](../37-programming-languages-runtimes/README.md).
+web.dev, React, W3C, Next.js và MDN đọc ngày 27/12/2026; lời khuyên cho HTML của MDN lấy qua bản tóm tắt. Tỷ lệ bốn phần của LCP là hướng dẫn, không phải ngưỡng đạt. Các mốc 30–40%, 10 phút, 20 lần là đề xuất. Phần "Hay hỏng" là kinh nghiệm tổng hợp, chưa đo. Game trên web như [phaserjs/phaser](../06-ui-ux-design/README.md#anhkysuai-phaserjs-phaser) chưa tách thành loại việc riêng. Chi tiết công cụ: [mục 6](../06-ui-ux-design/README.md), [mục 37](../37-programming-languages-runtimes/README.md).

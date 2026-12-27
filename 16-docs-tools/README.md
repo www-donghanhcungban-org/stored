@@ -953,7 +953,7 @@ Công cụ tạo slide thuyết trình cho lập trình viên từ Markdown, ch�
 
 ### banana-slides
 
-`Anionex/banana-slides` · License: AGPL-3.0 · ★ 16.025 · docs-read · 2026-11-18
+`Anionex/banana-slides` · License: AGPL-3.0; README yêu cầu xin phép tác giả khi dùng thương mại mã đóng · ★ 16.025 · docs-read · 2026-11-18
 
 Ứng dụng tạo slide AI-native dựa trên mô hình sinh ảnh, tạo bài trình chiếu từ ý tưởng, dàn ý, tài liệu hoặc mẫu và sửa bằng ngôn ngữ tự nhiên. Ba điểm bắt đầu: ý tưởng, dàn ý, mô tả từng trang; phân tích tài liệu PDF, Docx, MD, Txt làm nguồn; xuất PPTX hoặc PDF và PPTX chỉnh sửa được (đang beta), có Docker Compose, bản desktop và CLI. Điều kiện: Cần khoá API mô hình văn bản và sinh ảnh (Google, OpenAI, Volcengine… hoặc OAuth OpenAI); xuất PPTX chỉnh sửa tốt hơn cần khoá Baidu AI Cloud; bản phát hành mới nhất là v0.9.0-rc.8; AGPL và dùng thương mại mã đóng cần xin phép. ★ 18/11/2026: 16.025 (GitHub search API), nhóm "Dựng video & Slide tự động" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -963,7 +963,7 @@ Công cụ tạo slide thuyết trình cho lập trình viên từ Markdown, ch�
 
 ### pandoc
 
-`jgm/pandoc` · License: GPL-2.0-or-later · ★ 46.954 · docs-read · 2026-11-18
+`jgm/pandoc` · License: GPL-2.0-or-later; một số phần mã theo giấy phép khác liệt kê trong COPYRIGHT · ★ 46.954 · docs-read · 2026-11-18
 
 Thư viện Haskell và công cụ dòng lệnh chuyển đổi tài liệu giữa rất nhiều định dạng markup (Markdown, HTML, LaTeX, docx, EPUB, JATS…). Hỗ trợ hàng chục định dạng đầu vào và đầu ra (README liệt kê từ asciidoc, docx, epub, ipynb tới jira, latex); có pandoc-lua-engine cho filter Lua, pandoc-server và bản wasm trong repo; phát hành qua Hackage, Homebrew, Chocolatey và bộ cài cho Windows/macOS/Linux. Điều kiện: Giấy phép GPL-2.0-or-later (copyleft) khi phân phối hoặc nhúng thư viện. ★ 18/11/2026: 46.954 (GitHub search API), nhóm "Editor, Terminal & Dòng lệnh" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -983,7 +983,7 @@ Hệ thống dàn trang dựa trên Markdown mở rộng có hàm (Turing-comple
 
 ### bentopdf
 
-`alam00000/bentopdf` · License: AGPL-3.0 · ★ 16.388 · docs-read · 2026-11-18
+`alam00000/bentopdf` · License: AGPL-3.0 hoặc giấy phép thương mại riêng (COMMERCIAL-LICENSE.md, 79 USD trọn đời cho một sản phẩm) · ★ 16.388 · docs-read · 2026-11-18
 
 Bộ công cụ PDF chạy hoàn toàn phía trình duyệt, tự host được: gộp, tách, sửa, chuyển đổi, bảo mật PDF mà không tải tệp lên máy chủ. Tài liệu nêu hơn 50 công cụ PDF theo nhóm (sắp xếp, sửa, chuyển đổi, bảo mật); có ảnh Docker ghcr.io và hướng dẫn tự host gồm Docker Compose, Podman, hosting tĩnh và triển khai air-gapped; xử lý trong trình duyệt bằng WASM, tệp không rời máy người dùng. Điều kiện: AGPL-3.0: dùng trong sản phẩm đóng nguồn phải mua giấy phép thương mại; các thư viện AGPL (PyMuPDF, Ghostscript, CPDF) tải từ CDN jsDelivr lúc chạy, môi trường offline phải tự cấu hình; Hyper Compress và Kura cấp phép riêng. ★ 18/11/2026: 16.388 (GitHub search API), nhóm "Editor, Terminal & Dòng lệnh" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 
@@ -1003,7 +1003,7 @@ Công cụ dòng lệnh cho AI agent tạo, đọc, sửa tài liệu Word, Exce
 
 ### Awesome-CV
 
-`posquit0/Awesome-CV` · License: LaTeX Project Public License · ★ 28.975 · docs-read · 2026-11-18
+`posquit0/Awesome-CV` · License: LPPL-1.3c · ★ 28.975 · docs-read · 2026-11-18
 
 Mẫu LaTeX cho CV, résumé và thư xin việc, dễ tuỳ biến. Build bằng LuaLaTeX qua latexmk, có Dockerfile ghim digest làm môi trường chuẩn; có bộ test make test kiểm số trang, liên kết, font nhúng; có mẫu trên Overleaf. Điều kiện: Cần TeX Live đầy đủ (khuyến nghị 2026) với lualatex, latexmk, fontawesome6 và font Source Sans 3, Roboto; không hỗ trợ XeLaTeX và pdfLaTeX. ★ 18/11/2026: 28.975 (GitHub search API), nhóm "Năng suất, Ghi chú & Việc làm" trong kho-repo của Phan Đông Giang, mục 08 §6c.5
 

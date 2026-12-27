@@ -5,8 +5,14 @@ Phạm vi giấy phép
 -----------------
 Giấy phép MIT (xem LICENSE) áp dụng cho nội dung do chủ kho tự biên soạn: phân tích, nhận định,
 bảng so sánh, tóm tắt viết lại bằng lời của kho, dữ liệu catalog (data/projects.json,
-data/projects.csv, data/xt-handoff.json), script trong scripts/ và skill tổng trong skills/ (viết lại;
-nguồn, commit và giấy phép gốc ghi ở references/nguon.md của từng skill).
+data/projects.csv, data/xt-handoff.json), script trong scripts/, thư viện tra cứu src/stored_kb
+và skill tổng trong skills/ (viết lại; nguồn, commit và giấy phép gốc ghi ở references/nguon.md
+của từng skill).
+
+Bản cài khung X-Templates
+-------------------------
+.xtemplates/ và .claude/ là bản cài khung X-Templates, nguồn và phiên bản xem
+.xtemplates/README.md; không thuộc phạm vi giấy phép của kho cho tới khi chủ kho xác nhận.
 
 Nội dung bên thứ ba
 -------------------
