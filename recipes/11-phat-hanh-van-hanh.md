@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `devops`, `feature-management`, `eval-observability` (phần giám sát hệ thống).
 
+> Làm một việc cụ thể (CI, image, máy chủ, backup, sự cố…): xem [devops theo 17 loại việc](11-devops-chi-tiet.md).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |
