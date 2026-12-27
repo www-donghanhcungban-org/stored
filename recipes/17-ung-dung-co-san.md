@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `desktop-utility`, `app-launcher`, cùng phần ứng dụng tự host của `devops` và `backend`.
 
+> Làm một việc cụ thể: xem [ứng dụng máy tính và truy cập từ xa theo 16 loại việc](17-ung-dung-chi-tiet.md) (chụp màn hình, mật khẩu, đồng bộ, điều khiển máy, trang chủ dịch vụ).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |

@@ -5,6 +5,8 @@
 Gồm các hạng mục: `cad-bim`, `geospatial`, `simulation`, `quality-mgmt`, `manufacturing`.
 
 > AI ở nhóm này chỉ soạn, kiểm chéo và tính lại. Bản vẽ, quy trình hàn, tính bền, kết quả thử áp và phát hành sản phẩm phải do người đủ năng lực duyệt theo tiêu chuẩn và quy chuẩn áp dụng.
+>
+> Làm một việc cụ thể: xem [CAD, bản đồ, mô phỏng theo 17 loại việc](14-cad-ban-do-chi-tiet.md) (mô hình tham số, IFC, VN-2000, ảnh bay, kiểm lưới); [chất lượng và nhà xưởng theo 14 loại việc](14-xuong-chat-luong-chi-tiet.md) (MSA, biểu đồ kiểm soát, OEE, truy xuất, bảo trì).
 
 ## Thế nào là đạt
 
@@ -54,7 +56,7 @@ Kho Việt Nam thường gặp VN-2000 và WGS 84. Ghi rõ mã hệ tọa độ,
 | IFC | [IfcOpenShell/IfcOpenShell](../27-3d-cad-bim-engineering/README.md#ifcopenshell) | LGPL; phần Blender là GPL |
 | Bản đồ bằng Python | [geopandas/geopandas](../27-3d-cad-bim-engineering/README.md#anhkysuai-2026-11-23-geopandas-geopandas) | |
 | Mô phỏng ghép nối FMI | [CATIA-Systems/FMPy](../27-3d-cad-bim-engineering/README.md#n2-fmpy) | |
-| SPC | [huft-jonathan/pyshewhart](../38-industrial-quality-manufacturing/README.md#nt-huft-jonathan-pyshewhart) | Ít người dùng: đối chiếu với bảng tính đã thẩm định |
+| SPC | Bảng tính đã thẩm định; [huft-jonathan/pyshewhart](../38-industrial-quality-manufacturing/README.md#nt-huft-jonathan-pyshewhart) để tham khảo | Đọc mã thấy điều kiện đếm luật bị lệch một và luật 8 điểm không thể báo: đừng tin cảnh báo của nó khi chưa tự thử |
 | Bảo trì thiết bị | [Grashjs/cmms](../38-industrial-quality-manufacturing/README.md#n2-atlas-cmms) | AGPL, có bản thương mại |
 
 Kho chưa tìm được công cụ mã mở đủ chất lượng cho WPS/PQR, chứng chỉ thợ hàn, hiệu chuẩn và NDT. Nên mua hoặc xây với quy tắc do kỹ sư hàn duyệt.

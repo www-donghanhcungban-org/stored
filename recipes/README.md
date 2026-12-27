@@ -10,27 +10,37 @@ Mỗi nhóm một trang ngắn: thế nào là đạt, làm theo thứ tự nào
 
 ## Trang tách theo loại việc
 
-17 trang, 250 loại việc. Mỗi loại đi đủ: chuẩn bị, bắt đầu từ, làm, đạt khi, bàn giao, theo dõi, và lỗi hay gặp.
+27 trang, 394 loại việc, phủ cả 72 hạng mục. Mỗi loại đi đủ: chuẩn bị, bắt đầu từ, làm, đạt khi, bàn giao, theo dõi, và lỗi hay gặp.
 
 | Trang | Số loại việc | Ví dụ | Hạng mục |
 |---|---|---|---|
 | [Frontend](01-frontend-chi-tiet.md) | 18 | form, bảng lớn, tốc độ, SEO, kiểm thử | `frontend` |
+| [Mẫu trang, AI sinh giao diện, đa ngôn ngữ](01-mau-ngon-ngu-chi-tiet.md) | 13 | chọn mẫu, dựng từ ảnh, tách chuỗi, dấu tiếng Việt | `layout-template` `ai-ui-generator` `localization` |
 | [App di động](01-mobile-chi-tiet.md) | 11 | chọn cách làm, thông báo, lên App Store và Google Play | `mobile` |
 | [Thiết kế giao diện](01-thiet-ke-chi-tiet.md) | 15 | phong cách, màu, chữ, dashboard, Figma | `design-skill` `design-tool` `ui-library` `agentic-ui` |
 | [Motion và video](02-motion-video-chi-tiet.md) | 15 | kịch bản, dựng bằng mã, phụ đề, chuyển động UI | `animation-library` `motion-design` `video-engine` `agentic-video` |
 | [Giọng nói, ảnh, thị giác máy](03-giong-noi-hinh-anh-chi-tiet.md) | 13 | chép lời, đọc tiếng Việt, tạo ảnh, kiểm lỗi bằng camera | `speech` `image-gen` `computer-vision` |
 | [Dùng AI viết phần mềm](04-agent-code-chi-tiet.md) | 15 | tệp luật, skill, sửa lỗi, chạy song song, review | `coding-agent` `agent-workspace` `harness-pack` `plugin-marketplace` `spec-driven` `code-review` `codebase-knowledge` `context-optimization` |
+| [Vòng lặp agent](04-vong-lap-chi-tiet.md) | 12 | điều kiện dừng, kế hoạch trên đĩa, chọn công cụ trả phí | `pattern-loop` `reasoning-skill` `coding-tool-commercial` `autonomous-agent-history` |
 | [Xây agent](05-agent-chi-tiet.md) | 16 | công cụ, MCP, bộ nhớ, trình duyệt, cô lập mã | `agent-framework` `personal-agent` `protocol` `agent-memory` `llm-gateway` `browser-agent` `sandbox` |
 | [Prompt và đánh giá AI](06-danh-gia-chi-tiet.md) | 13 | bộ ca, cách chấm, RAG, agent, chọn model, ghi vết | `prompt` `eval-observability` |
+| [Hỏi đáp trên tài liệu](07-rag-chi-tiet.md) | 17 | cắt đoạn, tìm lai, quyền, đọc bản scan, bảng | `rag` `vector-db` `document-intelligence` |
 | [Backend](08-backend-chi-tiet.md) | 18 | đăng nhập, thanh toán, hàng đợi, migration | `backend` |
 | [Dữ liệu](08-data-chi-tiet.md) | 18 | nạp, kiểm, chỉ số, dashboard, dự báo | `data` |
 | [Bảo mật](09-bao-mat-chi-tiet.md) | 17 | phân quyền, vá thư viện, tiêm lệnh, bị lộ | `security` |
+| [Bảng kiểm, luật thành mã, dịch ngược](09-kiem-soat-chi-tiet.md) | 16 | ASVS, viết luật và ca từ chối, đọc mẫu lạ | `checklist` `policy-as-code` `reverse-engineering` |
 | [Kiểm thử](10-kiem-thu-chi-tiet.md) | 15 | cổng CI, E2E, kiểm tải, so ảnh, test chập chờn | `quality-gate` |
 | [Devops](11-devops-chi-tiet.md) | 17 | CI, image, máy chủ, backup, sự cố | `devops` |
+| [Quản lý dự án và hỗ trợ khách](12-du-an-ho-tro-chi-tiet.md) | 9 | chia việc, bảng Kanban, hộp thư chung, SLA | `project-management` |
 | [Tự động hóa](12-tu-dong-hoa-chi-tiet.md) | 13 | việc theo lịch, n8n, duyệt nhiều cấp, hóa đơn, email | `workflow-automation` `durable-execution` `low-code` `scheduling` |
 | [Huấn luyện, phục vụ mô hình](13-mo-hinh-chi-tiet.md) | 12 | chạy tại máy, nén, phục vụ, dữ liệu, LoRA | `model-training` `data-curation` `inference` |
+| [CAD, bản đồ, mô phỏng](14-cad-ban-do-chi-tiet.md) | 17 | mô hình tham số, IFC, VN-2000, ảnh bay, kiểm lưới | `cad-bim` `geospatial` `simulation` |
+| [Chất lượng và nhà xưởng](14-xuong-chat-luong-chi-tiet.md) | 14 | MSA, biểu đồ kiểm soát, OEE, truy xuất, bảo trì | `quality-mgmt` `manufacturing` |
+| [Sản phẩm, đo lường, cờ tính năng](15-san-pham-chi-tiet.md) | 15 | phỏng vấn, phễu, thử nghiệm A/B, bật dần | `product-research` `product-analytics` `feature-management` |
 | [Tài liệu](16-docs-chi-tiet.md) | 13 | README, hướng dẫn, tài liệu cho agent, sơ đồ, PDF | `docs` |
 | [Học tập](16-hoc-tap-chi-tiet.md) | 11 | ngôn ngữ, nghề, phỏng vấn, chọn tài nguyên | `learning` `awesome-list` |
+| [Tiếng Việt và dữ liệu Việt Nam](16-viet-nam-chi-tiet.md) | 15 | chuẩn hóa dấu, tìm không dấu, địa chỉ, số tiền, repo nhà | `vietnam` `own-repo` |
+| [Ứng dụng máy tính và truy cập từ xa](17-ung-dung-chi-tiet.md) | 16 | chụp màn hình, mật khẩu, đồng bộ, điều khiển máy, trang chủ dịch vụ | `desktop-utility` `app-launcher` `remote-access` |
 
 ## Bảy điều chung cho mọi nhóm
 
