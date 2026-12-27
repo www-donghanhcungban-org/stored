@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `model-training`, `data-curation`, `inference`.
 
+> Làm một việc cụ thể: xem [huấn luyện, phục vụ mô hình theo 12 loại việc](13-mo-hinh-chi-tiet.md) (chạy tại máy, nén, phục vụ, dữ liệu, LoRA).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |

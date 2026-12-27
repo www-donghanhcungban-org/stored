@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `prompt`, `eval-observability` (phần đánh giá, benchmark và tracing LLM).
 
+> Làm một việc cụ thể: xem [prompt và đánh giá AI theo 13 loại việc](06-danh-gia-chi-tiet.md) (bộ ca, cách chấm, RAG, agent, chọn model, ghi vết).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |

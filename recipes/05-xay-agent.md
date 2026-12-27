@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `agent-framework`, `personal-agent`, `autonomous-agent-history`, `protocol`, `agent-memory`, `llm-gateway`, `browser-agent`, `sandbox`, `remote-access`.
 
+> Làm một việc cụ thể: xem [xây agent theo 16 loại việc](05-agent-chi-tiet.md) (công cụ, MCP, bộ nhớ, trình duyệt, cô lập mã).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |

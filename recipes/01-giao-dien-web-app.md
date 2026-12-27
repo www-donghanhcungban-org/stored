@@ -4,7 +4,7 @@
 
 Gồm các hạng mục: `design-skill`, `design-tool`, `ui-library`, `layout-template`, `ai-ui-generator`, `agentic-ui`, `frontend`, `mobile`, `localization`.
 
-> Làm một việc cụ thể (form, bảng lớn, tốc độ, đa ngôn ngữ…): xem [frontend theo 18 loại việc](01-frontend-chi-tiet.md).
+> Làm một việc cụ thể (form, bảng lớn, tốc độ, đa ngôn ngữ…): xem [frontend theo 18 loại việc](01-frontend-chi-tiet.md); [thiết kế giao diện theo 15 loại việc](01-thiet-ke-chi-tiet.md) (phong cách, màu, chữ, dashboard, Figma); [app di động theo 11 loại việc](01-mobile-chi-tiet.md) (chọn cách làm, thông báo, lên App Store và Google Play).
 
 ## Thế nào là đạt
 

@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `quality-gate`.
 
+> Làm một việc cụ thể: xem [kiểm thử theo 15 loại việc](10-kiem-thu-chi-tiet.md) (cổng CI, E2E, kiểm tải, so ảnh, test chập chờn).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |

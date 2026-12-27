@@ -6,7 +6,31 @@ Mỗi nhóm một trang ngắn: thế nào là đạt, làm theo thứ tự nào
 
 > **Muốn xem nhanh:** [bảng quy trình](bang-tong-hop.md) có một dòng cho mỗi nhóm và mỗi hạng mục, từ chuẩn bị, bắt đầu, làm, kiểm, bàn giao tới theo dõi.
 >
-> **Năm hạng mục rộng đã tách chi tiết:** [frontend theo 18 loại việc](01-frontend-chi-tiet.md), [backend theo 18 loại việc](08-backend-chi-tiet.md), [dữ liệu theo 18 loại việc](08-data-chi-tiet.md), [bảo mật theo 17 loại việc](09-bao-mat-chi-tiet.md) và [devops theo 17 loại việc](11-devops-chi-tiet.md).
+> **Làm một việc cụ thể:** xem [trang tách theo loại việc](#trang-tách-theo-loại-việc).
+
+## Trang tách theo loại việc
+
+17 trang, 250 loại việc. Mỗi loại đi đủ: chuẩn bị, bắt đầu từ, làm, đạt khi, bàn giao, theo dõi, và lỗi hay gặp.
+
+| Trang | Số loại việc | Ví dụ | Hạng mục |
+|---|---|---|---|
+| [Frontend](01-frontend-chi-tiet.md) | 18 | form, bảng lớn, tốc độ, SEO, kiểm thử | `frontend` |
+| [App di động](01-mobile-chi-tiet.md) | 11 | chọn cách làm, thông báo, lên App Store và Google Play | `mobile` |
+| [Thiết kế giao diện](01-thiet-ke-chi-tiet.md) | 15 | phong cách, màu, chữ, dashboard, Figma | `design-skill` `design-tool` `ui-library` `agentic-ui` |
+| [Motion và video](02-motion-video-chi-tiet.md) | 15 | kịch bản, dựng bằng mã, phụ đề, chuyển động UI | `animation-library` `motion-design` `video-engine` `agentic-video` |
+| [Giọng nói, ảnh, thị giác máy](03-giong-noi-hinh-anh-chi-tiet.md) | 13 | chép lời, đọc tiếng Việt, tạo ảnh, kiểm lỗi bằng camera | `speech` `image-gen` `computer-vision` |
+| [Dùng AI viết phần mềm](04-agent-code-chi-tiet.md) | 15 | tệp luật, skill, sửa lỗi, chạy song song, review | `coding-agent` `agent-workspace` `harness-pack` `plugin-marketplace` `spec-driven` `code-review` `codebase-knowledge` `context-optimization` |
+| [Xây agent](05-agent-chi-tiet.md) | 16 | công cụ, MCP, bộ nhớ, trình duyệt, cô lập mã | `agent-framework` `personal-agent` `protocol` `agent-memory` `llm-gateway` `browser-agent` `sandbox` |
+| [Prompt và đánh giá AI](06-danh-gia-chi-tiet.md) | 13 | bộ ca, cách chấm, RAG, agent, chọn model, ghi vết | `prompt` `eval-observability` |
+| [Backend](08-backend-chi-tiet.md) | 18 | đăng nhập, thanh toán, hàng đợi, migration | `backend` |
+| [Dữ liệu](08-data-chi-tiet.md) | 18 | nạp, kiểm, chỉ số, dashboard, dự báo | `data` |
+| [Bảo mật](09-bao-mat-chi-tiet.md) | 17 | phân quyền, vá thư viện, tiêm lệnh, bị lộ | `security` |
+| [Kiểm thử](10-kiem-thu-chi-tiet.md) | 15 | cổng CI, E2E, kiểm tải, so ảnh, test chập chờn | `quality-gate` |
+| [Devops](11-devops-chi-tiet.md) | 17 | CI, image, máy chủ, backup, sự cố | `devops` |
+| [Tự động hóa](12-tu-dong-hoa-chi-tiet.md) | 13 | việc theo lịch, n8n, duyệt nhiều cấp, hóa đơn, email | `workflow-automation` `durable-execution` `low-code` `scheduling` |
+| [Huấn luyện, phục vụ mô hình](13-mo-hinh-chi-tiet.md) | 12 | chạy tại máy, nén, phục vụ, dữ liệu, LoRA | `model-training` `data-curation` `inference` |
+| [Tài liệu](16-docs-chi-tiet.md) | 13 | README, hướng dẫn, tài liệu cho agent, sơ đồ, PDF | `docs` |
+| [Học tập](16-hoc-tap-chi-tiet.md) | 11 | ngôn ngữ, nghề, phỏng vấn, chọn tài nguyên | `learning` `awesome-list` |
 
 ## Bảy điều chung cho mọi nhóm
 

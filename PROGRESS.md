@@ -13,7 +13,7 @@
 4. Mỗi lần catalog đổi: chạy `python3 -I scripts/build_adoption.py` rồi commit (CI đỏ nếu `adoption/` lệch).
 5. Chưa xét bài học X-Templates: cụm SEO mục 28, hoangtien2k3 mục 34, AG-UI (04 §4g.1), OpenDesign telemetry, iphone-control (11). Đã thêm hồ sơ docs-read cho lume, tween.js, Fabric.js, gif.js (24/12). Chưa có hồ sơ: `awesome-tested-design-skills` (cùng tác giả stringers).
 6. Test `test_concurrent_decisions_stable` của X-Templates không ổn định (race `mock.patch.dict(os.environ)` giữa các luồng); chưa gửi bản sửa.
-7. `recipes/` (27/12): 17 trang cách làm phủ 72 category; `backend`, `devops`, `security`, `data`, `frontend` có trang tách theo loại việc. Ngưỡng ghi "Đề xuất" chưa đo; thêm category mới thì thêm vào bảng ở `recipes/README.md` và `recipes/bang-tong-hop.md`.
+7. `recipes/` (27/12): 17 trang cách làm phủ 72 category; 17 trang `*-chi-tiet.md` tách 250 loại việc (hạng mục từ 40 hồ sơ trở lên). Ngưỡng ghi "Đề xuất" chưa đo; thêm category mới thì thêm vào bảng ở `recipes/README.md` và `recipes/bang-tong-hop.md`.
 
 ## Quyết định
 
