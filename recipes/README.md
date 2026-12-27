@@ -4,6 +4,8 @@ Mỗi nhóm một trang ngắn: thế nào là đạt, làm theo thứ tự nào
 
 **Không có cách làm hoàn hảo cho mọi hoàn cảnh.** Mục tiêu ở đây là kết quả *kiểm chứng được*: biết nó đạt tới đâu, còn thiếu gì, và khi nào nên dừng.
 
+> **Muốn xem nhanh:** [bảng quy trình](bang-tong-hop.md) có một dòng cho mỗi nhóm và mỗi hạng mục, từ chuẩn bị, bắt đầu, làm, kiểm, bàn giao tới theo dõi.
+
 ## Bảy điều chung cho mọi nhóm
 
 1. **Chốt cách kiểm trước khi làm.** Không đo được thì chưa bắt đầu.
