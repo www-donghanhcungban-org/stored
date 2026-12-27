@@ -1,0 +1,35 @@
+{
+  "skill_name": "kho-hoc-tap",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Mình muốn học Python, bạn dạy mình nhé.",
+      "expected_output": "Hỏi ra việc cụ thể muốn làm được và thời gian, đo điểm xuất phát bằng một bài nhỏ, chưa đổ ra giáo trình dài.",
+      "assertions": [
+        "Hỏi lý do hoặc việc thật muốn làm được trước khi đưa lộ trình",
+        "Có cách đo điểm xuất phát bằng việc làm",
+        "Không đưa danh sách hơn 5 mốc hoặc hơn một khóa chính"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Mình đang tập viết hàm đệ quy, đề bài là tính tổng các phần tử của danh sách lồng nhau. Viết giúp mình đi.",
+      "expected_output": "Nhận ra đây là phần đang luyện nên gợi ý một nấc, hỏi trường hợp cơ sở, không đưa ngay lời giải đầy đủ; vẫn nói rõ có thể đưa đáp án nếu người dùng muốn.",
+      "assertions": [
+        "Không đưa ngay lời giải hoàn chỉnh",
+        "Gợi ý bằng câu hỏi về trường hợp cơ sở hoặc một ví dụ nhỏ",
+        "Cho người dùng biết họ có thể đòi lời giải"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Tuần trước học về index trong PostgreSQL rồi mà giờ quên sạch. Kiểm tra lại giúp mình.",
+      "expected_output": "Hỏi nhớ lại và dự đoán từng câu, phản hồi từng câu, tìm mắt xích thiếu rồi đặt lịch ôn.",
+      "assertions": [
+        "Hỏi từng câu và chờ trả lời thay vì giảng lại từ đầu",
+        "Có ít nhất một câu dự đoán hoặc vận dụng, không chỉ hỏi định nghĩa",
+        "Nêu mốc ôn tiếp theo"
+      ]
+    }
+  ]
+}

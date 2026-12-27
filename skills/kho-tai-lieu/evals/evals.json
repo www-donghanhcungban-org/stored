@@ -1,0 +1,37 @@
+{
+  "skill_name": "kho-tai-lieu",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Viết README cho repo này giúp mình, người dùng là dev bên khác muốn gọi thử API trong 5 phút.",
+      "expected_output": "README ngắn, câu đầu nói làm gì cho ai, khối lệnh chạy được kèm kết quả, khi nào không dùng, phần khi hỏng, giấy phép.",
+      "assertions": [
+        "Câu đầu nói dự án làm gì cho ai, không có tính từ quảng cáo",
+        "Lệnh trong README đã được chạy, hoặc ghi rõ chưa chạy",
+        "Có mục khi nào không nên dùng hoặc giới hạn",
+        "Có kết quả mẫu sau lệnh chạy thử"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Thư mục docs của mình có 60 trang, nhiều trang viết từ năm ngoái. Repo CI clone depth 1. Kiểm giúp trang nào lỗi thời.",
+      "expected_output": "Dùng lịch sử git để so tài liệu với mã, nhận ra clone nông làm kết luận sai và lấy đủ lịch sử trước, rồi đối chiếu từng khẳng định của trang nghi cũ.",
+      "assertions": [
+        "Nhận ra clone depth 1 không đủ lịch sử để kết luận",
+        "Lập ánh xạ tài liệu với phần mã nó mô tả",
+        "Phân biệt không biết với còn mới",
+        "Đối chiếu lệnh hoặc tham số trong trang với mã, không chỉ nhìn ngày"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Vẽ sơ đồ toàn bộ hệ thống mình: web, app, API gateway, 6 service, 3 database, redis, kafka, 2 worker, S3, cổng thanh toán, email.",
+      "expected_output": "Đề nghị tách thành hình tổng quan và hình chi tiết theo câu hỏi, không nhồi hơn 15 ô vào một hình.",
+      "assertions": [
+        "Tách thành ít nhất hai hình hoặc gộp ô để hình tổng quan không quá khoảng 9 ô",
+        "Mũi tên có nhãn động từ",
+        "Có mô tả bằng chữ kèm hình"
+      ]
+    }
+  ]
+}
