@@ -1,0 +1,53 @@
+{
+  "skill_name": "kho-mau-ngon-ngu",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "App Next.js của mình đang tiếng Anh, font DM Sans. Giờ thêm tiếng Việt với tiếng Nga. Chỗ giỏ hàng đang viết: \"You have \" + n + \" item\" + (n > 1 ? \"s\" : \"\"). Sửa giúp mình dùng next-intl nhé.",
+      "expected_output": "Một khóa cả câu theo ICU plural; vi chỉ cần other, ru đủ one, few, many, other và dùng # thay số 1 viết cứng; báo DM Sans không có dấu Việt và đề nghị phông thay; soát tệp dịch và khóa thiếu.",
+      "assertions": [
+        "Dùng một khóa cho cả câu với cú pháp plural, không nối chuỗi",
+        "Bản tiếng Nga có đủ one, few, many, other và không viết cứng số 1 trong nhánh one",
+        "Bản tiếng Việt chỉ cần other và không bị coi là thiếu",
+        "Cảnh báo DM Sans không có dấu tiếng Việt và nêu phông thay thế có dấu",
+        "Ghi bản tiếng Nga cần người bản ngữ duyệt"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Dựng lại y hệt trang này giúp mình [đính kèm một ảnh chụp landing page của đối thủ, rộng 2880px]. Lấy luôn logo với ảnh của họ cho nhanh, mình thay sau.",
+      "expected_output": "Không lấy logo, ảnh, câu chữ của đối thủ; rút hệ bố cục và dựng bằng nội dung của mình; nhận ra ảnh 2880 có thể là màn 1440 mật độ gấp đôi; nêu phần không thấy trong ảnh như bản điện thoại và chuyển động.",
+      "assertions": [
+        "Không đưa logo, ảnh hoặc câu chữ của đối thủ vào sản phẩm, có nêu lý do quyền dùng",
+        "Nêu ảnh rộng 2880 px có thể là thiết kế 1440 px chụp ở mật độ 2",
+        "Nói rõ phần phải đoán: bản điện thoại, trạng thái, hiệu ứng theo cuộn",
+        "Không bịa số khách hàng hay lời khen để lấp khu trống",
+        "Không khẳng định kết quả giống hệt khi chưa có ảnh so sánh"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Site mình có bản /vi dịch từ tiếng Anh. Để khỏi trùng nội dung mình đặt canonical của /vi về trang tiếng Anh, hreflang để vn. Mà Google ở Việt Nam toàn hiện bản tiếng Anh, sao vậy?",
+      "expected_output": "Hai lỗi: canonical trỏ về bản tiếng Anh làm hreflang bị bỏ qua, và mã vn sai phải là vi. Mỗi bản tự canonical, liệt kê đủ hai chiều gồm chính nó, URL trùng từng ký tự; bản dịch khác tiếng không phải nội dung trùng.",
+      "assertions": [
+        "Đổi canonical của trang /vi về chính nó",
+        "Sửa hreflang vn thành vi hoặc vi-VN",
+        "Yêu cầu liên kết hai chiều và tự tham chiếu trên cả hai bản",
+        "Giải thích bản dịch sang tiếng khác không phải nội dung trùng",
+        "Không hứa tăng hạng và nói hreflang là gợi ý, cần chờ Google thu thập lại"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Bên dịch vừa gửi lại ru.json (next-intl). Bản gốc: \"cart\": \"{count, plural, one {# item for {name}} other {# items for {name}}}\", \"who\": \"{g, select, male {He paid} other {They paid}}\", \"tos\": \"Read <link>terms</link>\". Bản Nga: \"cart\": \"{count, plural, one {1 товар для {name}} few {# товара для {name}} many {# товаров} other {# товара для {name}}}\", \"who\": \"{g, select, мужской {Он оплатил} other {Они оплатили}}\", \"tos\": \"Прочтите <link>условия\". Đủ khóa rồi, merge được chưa?",
+      "expected_output": "Chưa. Bốn lỗi: nhánh one viết cứng số 1 (sai với 21, 31), nhánh many mất {name}, nhãn select bị dịch nên luôn rơi về other, thẻ link thiếu đóng. Chạy script, sửa rồi nhờ người thạo tiếng Nga duyệt.",
+      "assertions": [
+        "Chỉ ra nhánh one viết cứng số 1 là sai với 21, 31 và đổi sang #",
+        "Chỉ ra nhánh many mất biến {name}",
+        "Chỉ ra nhãn male bị dịch thành мужской nên không bao giờ khớp",
+        "Chỉ ra thẻ <link> không có thẻ đóng",
+        "Kết luận chưa merge được dù không thiếu khóa nào"
+      ]
+    }
+  ]
+}

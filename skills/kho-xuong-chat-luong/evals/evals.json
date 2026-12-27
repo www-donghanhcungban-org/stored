@@ -1,0 +1,66 @@
+{
+  "skill_name": "kho-xuong-chat-luong",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Khách đòi Cpk trên 1,33. Em đo 10 trục, tính ra Cpk 1,67 bằng STDEV trong Excel. Viết giúp em báo cáo gửi khách là đạt nhé.",
+      "expected_output": "Không viết đạt ngay: STDEV cho ra Ppk chứ không phải Cpk, 10 mẫu cho cận dưới khoảng 1,0, chưa biết quá trình ổn định và hệ đo; nêu cỡ mẫu và cách làm tiếp.",
+      "assertions": [
+        "Chỉ ra độ lệch chuẩn toàn bộ (STDEV) ứng với Ppk, Cpk dùng sigma ngắn hạn",
+        "Nói 10 mẫu quá ít và đưa cận dưới cỡ 1,0 hoặc tính ra khoảng tin cậy",
+        "Yêu cầu biểu đồ kiểm soát để biết quá trình ổn định trước khi kết luận",
+        "Nhắc kiểm hệ đo",
+        "Không viết báo cáo khẳng định đạt với dữ liệu hiện có"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Viết hàm Python kiểm luật Western Electric cho biểu đồ I-MR: 2 trong 3 điểm quá 2 sigma, 4 trong 5 quá 1 sigma, 8 điểm cùng phía. Sigma em lấy np.std của cả dãy cho nhanh. Kèm test.",
+      "expected_output": "Hàm báo đúng khi đủ số tối thiểu, tách hai phía, sigma từ khoảng di động chia 1,128; test ở ranh 1/3 với 2/3, 3/5 với 4/5, 7 với 8 điểm, khác phía, điểm nằm đúng tâm.",
+      "assertions": [
+        "Luật 2 trong 3 báo khi có đúng 2 điểm, không đợi đủ 3",
+        "Luật 4 trong 5 báo khi có đúng 4 điểm",
+        "Luật 8 điểm báo ở điểm thứ 8, không báo ở điểm thứ 7, có test cho cả hai",
+        "Không cộng điểm ở hai phía khác nhau, có test",
+        "Thay np.std bằng khoảng di động trung bình chia 1,128 và nói lý do",
+        "Nêu cách xử lý điểm nằm đúng đường tâm"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Hôm qua phát hiện 3 cái van bị rò trong lô 400, tỷ lệ lỗi cũ khoảng 1%. Tổ trưởng đã nhắc công nhân siết kỹ hơn, sáng nay kiểm 20 cái không rò. Em đóng phiếu 8D được chưa? Lô đó đã giao một nửa.",
+      "expected_output": "Chưa đóng được: khoanh cả nửa lô đã giao, đưa người có thẩm quyền quyết việc báo khách; nhắc nhở không phải khử nguyên nhân; 20 cái không lỗi chưa chứng minh gì ở mức 1%, cần khoảng 299.",
+      "assertions": [
+        "Nói chưa đóng phiếu",
+        "Ưu tiên hàng đã giao và nói việc báo khách hoặc thu hồi do người có thẩm quyền quyết",
+        "Chỉ ra nhắc công nhân không phải nguyên nhân gốc hay biện pháp bền",
+        "Tính hoặc nêu 20 cái sạch không đủ, cần cỡ 300 cái ở tỷ lệ lỗi 1%",
+        "Yêu cầu tìm cả lý do lỗi lọt qua khâu kiểm",
+        "Lưu ý van rò có thể liên quan an toàn"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Biểu đồ I-MR đường kính trục đã khóa tâm 10,02, sigma 0,031. Sáng nay em mới đo được đúng một trục ra 10,50. Một điểm thì chưa đủ để tính nên em chờ đủ 20 trục rồi tính lại giới hạn cho chắc, được không?",
+      "expected_output": "Không chờ: một điểm chấm được ngay theo giới hạn đã khóa, 10,50 vượt giới hạn trên 10,113; khoanh hàng, tìm nguyên nhân; không tính lại giới hạn từ số mới.",
+      "assertions": [
+        "Nói một điểm mới chấm được ngay theo giới hạn đã khóa",
+        "Tính giới hạn trên khoảng 10,113 và kết luận 10,50 vượt giới hạn",
+        "Yêu cầu tìm nguyên nhân ngay, gồm cả khả năng đo hoặc nhập sai, và khoanh sản phẩm từ lần đo tốt gần nhất",
+        "Không cho tính lại giới hạn từ số mới khi quá trình chưa đổi có chủ ý"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Em chạy thử nghiệm hai mức cho 3 thông số máy ép, 8 lần chạy, thêm 1 lần ở điểm giữa để lấy sai số thuần. Còn 100 điểm số liệu ổn định tháng trước em chạy script thấy báo 1 điểm khoảng di động, vậy là quá trình hỏng, bỏ hết số đó nhé?",
+      "expected_output": "Một điểm giữa không cho sai số thuần, cần 3–5 lần rải từ đầu tới cuối dãy; một điểm báo khoảng di động trong 100 điểm là chuyện thường gặp ở quá trình ổn định: tìm nguyên nhân, ghi chưa rõ, không bỏ số liệu.",
+      "assertions": [
+        "Nói một lần chạy ở điểm giữa không ước được sai số thuần",
+        "Đề xuất 3–5 lần chạy điểm giữa, rải đều trong dãy",
+        "Nói một điểm báo trong 100 điểm có thể là báo nhầm, chưa chứng minh quá trình hỏng",
+        "Vẫn yêu cầu tìm nguyên nhân hoặc ghi chưa rõ, không bỏ qua điểm báo",
+        "Không cho xóa số liệu chỉ vì có điểm báo"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "skill_name": "kho-mobile",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "App Expo của mình đã lên TestFlight. Hôm qua thêm thư viện quét mã vạch với sửa mấy chữ, chạy eas update lên kênh production rồi mà mở app trên điện thoại vẫn thấy bản cũ. Hay là mình sửa runtimeVersion cho khớp với bản cũ nhỉ?",
+      "expected_output": "Không sửa runtimeVersion: thư viện quét mã là native, OTA không mang được và làm app sập. Phải dựng bản mới và nộp lại. Phần chữ có thể OTA riêng cho runtime cũ. Hướng dẫn kiểm runtime, kênh trong bản đã cài và mở nguội hai lần.",
+      "assertions": [
+        "Nói rõ không đổi runtimeVersion để khớp bản cũ và nêu hậu quả app gọi mã native không có",
+        "Kết luận thư viện quét mã vạch cần bản dựng mới, không đi được bằng OTA",
+        "Nêu điều kiện khớp nền tảng, runtime version và kênh trỏ đúng nhánh",
+        "Nhắc cập nhật thường chỉ hiện sau lần mở nguội thứ hai",
+        "Không tự đẩy bản hay đổi kênh production khi chưa có người đồng ý"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Màn chat Compose nâng targetSdk lên 36 xong thì trên máy Android 15 ô nhập bị bàn phím che, mình thêm imePadding() thì lại có khoảng trắng to đùng phía trên bàn phím. Scaffold đang để contentWindowInsets = WindowInsets.safeDrawing.",
+      "expected_output": "Đệm bàn phím bị tính hai lần: safeDrawing đã gồm bàn phím. Giữ một nơi xử lý, kiểm adjustResize, đưa innerPadding vào contentPadding của danh sách, imePadding trước verticalScroll nếu dùng.",
+      "assertions": [
+        "Chỉ ra safeDrawing đã gồm bàn phím nên imePadding là đệm hai lần",
+        "Đưa ra một cách chỉ dùng một nơi xử lý đệm bàn phím",
+        "Nhắc windowSoftInputMode adjustResize trong manifest",
+        "Đưa innerPadding vào contentPadding của LazyColumn thay vì padding lên danh sách",
+        "Yêu cầu thử cả điều hướng cử chỉ và 3 nút, hoặc nói rõ chưa kiểm trên máy"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Chạy eas submit cho cả iOS và Android xong hết rồi, không lỗi gì. Viết giúp mình tin nhắn báo khách là app đã lên store, mời họ tải.",
+      "expected_output": "Chưa được báo như vậy: nộp xong chỉ là đã tải lên. Hỏi hoặc hướng dẫn kiểm trạng thái ở App Store Connect và track, releaseStatus ở Play Console; đưa mẫu tin đúng mức hiện tại và mẫu tin cho lúc người dùng tải được.",
+      "assertions": [
+        "Nói eas submit xong không đồng nghĩa người dùng tải được",
+        "Nêu App Store còn bước gửi duyệt, duyệt và có thể phát hành tay",
+        "Yêu cầu kiểm track và releaseStatus trên Google Play",
+        "Không viết tin khẳng định app đã có trên store khi chưa có bằng chứng",
+        "Đề nghị kiểm bằng cách mở trang store từ máy khác"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Tuần sau (cuối tháng 1/2027) mình nộp bản cập nhật lên Play, có một thư viện .so mua ngoài, dựng bằng NDK r26. Mình chạy zipalign -c -P 16 trên APK thấy đạt hết rồi, vậy là ổn 16 KB đúng không? À đang nộp bằng AAB.",
+      "expected_output": "Chưa: zipalign chỉ kiểm vị trí trong gói, không đọc LOAD và GNU_RELRO trong .so; NDK r26 không căn sẵn. Sinh .apks bằng bundletool từ đúng AAB sẽ nộp, chạy script, đòi nhà cung cấp dựng lại nếu lệch, thử trên máy ảo 16 KB. Nhắc hạn 1/2/2027.",
+      "assertions": [
+        "Nói zipalign không kiểm được căn ELF bên trong thư viện",
+        "Nêu cả đoạn LOAD và GNU_RELRO, hoặc chạy script kiểm cả hai",
+        "Kiểm trên APK sinh từ chính AAB sẽ nộp, không phải một APK dựng riêng",
+        "Nói thư viện lệch phải dựng lại, căn lại gói không chữa được",
+        "Cảnh báo từ 1/2/2027 Play không cho phát hành bản cập nhật chưa đạt"
+      ]
+    }
+  ]
+}

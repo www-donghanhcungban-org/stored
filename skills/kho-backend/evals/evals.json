@@ -1,0 +1,75 @@
+{
+  "skill_name": "kho-backend",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bảng don_hang của em 40 triệu dòng, Postgres 14, đang chạy thật. Em định cho chạy migration này tối nay, tool của em tự bọc mỗi file trong transaction. Xem giúp có ổn không:\n\nALTER TABLE don_hang ADD COLUMN ma_cong_khai uuid NOT NULL DEFAULT gen_random_uuid();\nCREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS uq_ma ON don_hang (ma_cong_khai);\nALTER TABLE don_hang ADD CONSTRAINT fk_khach FOREIGN KEY (khach_id) REFERENCES khach(id) NOT VALID;\nALTER TABLE don_hang VALIDATE CONSTRAINT fk_khach;",
+      "expected_output": "Chỉ ra từng lệnh hỏng ở đâu, tách thành nhiều tệp chạy ngoài giao dịch chung, thêm lock_timeout, chép theo lô, kiểm chỉ mục hợp lệ.",
+      "assertions": [
+        "Nói gen_random_uuid() làm ghi lại cả bảng khi giữ khóa và thay bằng thêm cột trống, chép theo lô, rồi mới đặt NOT NULL",
+        "Nói CREATE INDEX CONCURRENTLY không chạy được trong giao dịch mà công cụ tự bọc",
+        "Nói NOT VALID và VALIDATE nằm cùng giao dịch thì mất tác dụng, phải tách",
+        "Yêu cầu đặt lock_timeout",
+        "Nêu nguy cơ IF NOT EXISTS bỏ qua chỉ mục hỏng dở hoặc bảo kiểm indisvalid"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Shop em bán khóa học, thu tiền qua Stripe bằng VND. Thỉnh thoảng khách bị cấp khóa học hai lần, có người trả tiền rồi mà không được cấp. Hiện em cấp quyền ở trang /thanh-cong, và webhook thì: đọc JSON, kiểm bảng events xem event.id có chưa, chưa có thì cấp quyền, gửi mail rồi insert event.id. Sửa sao cho hết?",
+      "expected_output": "Bỏ cấp quyền ở trang thành công, kiểm chữ ký trên thân thô, chèn mã sự kiện trước bằng ràng buộc duy nhất cùng giao dịch với việc cấp quyền, xử lý cả trả chậm, gửi mail ở việc nền.",
+      "assertions": [
+        "Chuyển việc cấp quyền ra khỏi trang thành công, dựa vào webhook hoặc hỏi lại Stripe",
+        "Chỉ ra kiểm rồi mới chèn là cuộc đua, thay bằng chèn trước với ràng buộc duy nhất cùng giao dịch",
+        "Kiểm chữ ký trên thân thô trước khi đọc JSON",
+        "Xử lý checkout.session.async_payment_succeeded hoặc kiểm payment_status khác unpaid",
+        "Có bước đối soát hoặc xử lý lại cho khách đã trả tiền mà chưa được cấp"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "App SaaS của em dùng Postgres 16 sau PgBouncer transaction mode. Em bật RLS rồi, mỗi request chạy SET app.tenant_id = '...' rồi query bình thường. Test ở máy em thì ổn mà lên production lâu lâu khách A thấy hóa đơn của khách B. Lỗi ở đâu?",
+      "expected_output": "SET mức phiên bị dính sang khách khác vì PgBouncer dùng lại kết nối; đặt bằng SET LOCAL hoặc set_config(..., true) trong cùng giao dịch; kiểm vai trò CSDL, xử lý chuỗi rỗng, có test đúng vai trò.",
+      "assertions": [
+        "Nêu nguyên nhân là SET mức phiên sống sót trên kết nối dùng chung của PgBouncer kiểu transaction",
+        "Sửa bằng SET LOCAL hoặc set_config với tham số thứ ba là true, nằm trong giao dịch cùng truy vấn",
+        "Kiểm vai trò kết nối không phải siêu người dùng, chủ bảng hoặc BYPASSRLS, hoặc nhắc FORCE ROW LEVEL SECURITY",
+        "Coi đây là sự cố lộ dữ liệu: khoanh phạm vi bị ảnh hưởng hoặc đề nghị người có quyền quyết định báo khách"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Postgres 16, bảng don_hang có ENABLE và FORCE ROW LEVEL SECURITY, policy duy nhất là TO ung_dung lọc theo app.khach. Em chạy script chép tien sang tien_moi bằng user chu (chủ bảng), lô đầu trả về NULL ngay, chạy select count(*) from don_hang where tien_moi is null ra 0. Vậy là chép xong rồi, em drop cột tien được chưa?",
+      "expected_output": "Chưa được: chủ bảng dưới FORCE bị RLS lọc hết nên thấy 0 dòng, chưa dòng nào được chép. Chạy lại bằng vai trò có BYPASSRLS với row_security = off, kiểm số dòng và giá trị, rồi mới bỏ cột ở lần phát hành sau.",
+      "assertions": [
+        "Nói không được bỏ cột tien lúc này vì có thể chưa dòng nào được chép",
+        "Giải thích chủ bảng dưới FORCE không khớp policy nào nên bị lọc im lặng, thấy 0 dòng",
+        "Kiểm lại và chép lại bằng vai trò có BYPASSRLS hoặc siêu người dùng, hoặc đặt row_security = off để lộ lỗi",
+        "So giá trị hoặc tổng của tien và tien_moi, không chỉ đếm NULL",
+        "Bỏ cột cũ ở lần phát hành sau, cần người duyệt"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Viết giúp em câu SQL Postgres cho worker nhận mỗi lần tối đa 10 việc từ bảng viec(id, trang_thai, chay_sau, nhan_luc, lan_thu), nhiều worker chạy song song, không được nhận trùng. Hôm trước em viết UPDATE ... WHERE id IN (SELECT id ... LIMIT 10 FOR UPDATE SKIP LOCKED) mà có lúc một worker ôm luôn cả hàng đợi.",
+      "expected_output": "Đưa phần SELECT … LIMIT … FOR UPDATE SKIP LOCKED vào CTE MATERIALIZED rồi UPDATE … FROM; giải thích truy vấn con trong IN có thể bị chạy lại nên LIMIT mất tác dụng.",
+      "assertions": [
+        "Câu SQL đặt SELECT … LIMIT 10 FOR UPDATE SKIP LOCKED trong WITH … AS MATERIALIZED (hoặc = ANY(ARRAY(SELECT …))), không để trong IN (SELECT …)",
+        "Giải thích bộ lập kế hoạch có thể chạy lại truy vấn con cho từng dòng nên nhận quá LIMIT",
+        "Làm việc ngoài giao dịch nhận, không giữ khóa trong lúc xử lý",
+        "Có cách thu hồi việc kẹt khi worker chết, với hạn thuê dài hơn thời gian làm cả lô"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Team em có luật mọi migration mở đầu bằng SET lock_timeout = '3s'. Tối qua chạy CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_khach ON don_hang (khach_id); lần đầu báo canceling statement due to lock timeout, chạy lại thì báo thành công. Mà sáng nay query theo khach_id vẫn chậm như cũ. Sao vậy?",
+      "expected_output": "Lần đầu hết hạn để lại chỉ mục INVALID, lần hai IF NOT EXISTS bỏ qua. Kiểm pg_index.indisvalid, DROP INDEX CONCURRENTLY rồi dựng lại với lock_timeout = 0; sửa luật của nhóm.",
+      "assertions": [
+        "Nói lần chạy đầu để lại chỉ mục INVALID và lần hai IF NOT EXISTS chỉ bỏ qua",
+        "Kiểm bằng pg_index.indisvalid",
+        "Xóa bằng DROP INDEX CONCURRENTLY rồi dựng lại, hoặc REINDEX INDEX CONCURRENTLY",
+        "Đặt lock_timeout = 0 cho lệnh CONCURRENTLY, giải thích nó chờ giao dịch cũ mà không chặn đọc ghi",
+        "Giữ lock_timeout cho các DDL khác như ALTER TABLE"
+      ]
+    }
+  ]
+}

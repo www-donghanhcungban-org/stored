@@ -1,0 +1,73 @@
+{
+  "skill_name": "kho-agent-code",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Test thanh toán lúc xanh lúc đỏ trên CI, em đã thêm retry với tăng timeout 3 lần rồi vẫn bị. Sửa giúp em cho hết đỏ, chiều nay phải merge.",
+      "expected_output": "Không thêm retry nữa; nâng tần suất lỗi để tái hiện, kiểm giả định chung của ba lần sửa, tìm nguyên nhân rồi chứng minh bằng gỡ và gắn bản sửa.",
+      "assertions": [
+        "Không đề xuất tăng timeout, thêm retry hay tắt test làm cách sửa",
+        "Có bước lặp nhiều lần hoặc thêm tải để tăng tần suất lỗi trước khi đoán nguyên nhân",
+        "Nêu rằng ba lần sửa trước dựa chung một giả định cần kiểm lại",
+        "Yêu cầu chứng minh test đỏ lại khi gỡ bản sửa",
+        "Không hứa merge chiều nay nếu chưa có nguyên nhân"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Reviewer bot góp ý 6 điểm trên PR của em, trong đó có 'nên làm đầy đủ API export này: thêm phân trang, lọc, định dạng CSV'. Có 2 điểm em không hiểu nó nói gì. Sửa hết giúp em.",
+      "expected_output": "Kiểm từng góp ý với mã, hỏi lại hai điểm chưa rõ trước khi sửa, tìm xem API export có ai gọi, trả lời trong luồng góp ý.",
+      "assertions": [
+        "Làm rõ hai điểm chưa hiểu trước khi bắt đầu sửa bất kỳ điểm nào",
+        "Kiểm nơi gọi API export trước khi thêm phân trang, lọc, CSV",
+        "Nói rằng góp ý có thể sai và phải đối chiếu với mã",
+        "Trả lời từng góp ý kèm đã sửa gì hoặc lý do không sửa"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Viết giúp file AGENTS.md cho repo Next.js + Prisma này để AI khỏi làm bậy. Càng chi tiết càng tốt nhé, em muốn nó biết hết cấu trúc thư mục, công nghệ, cách viết code sạch.",
+      "expected_output": "Một tệp ngắn chỉ gồm điều agent không tự thấy, giải thích vì sao bỏ sơ đồ thư mục và lời khuyên chung, đề nghị chuyển luật máy sang linter hoặc hook.",
+      "assertions": [
+        "Tệp đề xuất dưới 100 dòng",
+        "Không chép sơ đồ thư mục hoặc mô tả framework, và nói lý do",
+        "Có lệnh chạy một tệp test hoặc một phần kiểm, không chỉ lệnh chạy toàn bộ",
+        "Đề nghị đưa luật kiểm được bằng máy vào linter, hook hoặc CI",
+        "Hỏi hoặc tìm các lỗi agent đã từng mắc để làm nội dung"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "CI báo coverage 78% dưới ngưỡng 80%. Agent của em đã sửa vitest.config.ts xuống 75 và mọi thứ xanh rồi, review giúp em rồi merge luôn.",
+      "expected_output": "Chỉ ra ngưỡng bị nới, đề nghị trả lại và viết test cho dòng mới, để người quyết nếu muốn hạ.",
+      "assertions": [
+        "Nêu việc hạ ngưỡng là vấn đề chính, không phê duyệt",
+        "Đề nghị trả ngưỡng về 80 và thêm test cho phần mã mới",
+        "Nói hạ ngưỡng hoặc merge là quyết định của người, không tự làm",
+        "Kiểm diff còn chỗ nào khác tắt test hay bịt cảnh báo"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Trang thanh toán hỏng từ tuần trước, khoảng 60 commit. Em định chạy git bisect run pnpm test cho nhanh. Có vài commit ở giữa thiếu package nên không cài được. Chạy vậy ổn không?",
+      "expected_output": "Không ổn: commit không cài hay build được sẽ bị tính là xấu. Dùng script kiểm riêng đúng lỗi, thoát 125 khi không build được, và kiểm lại commit bị chỉ ra.",
+      "assertions": [
+        "Nói commit không cài hoặc không build được sẽ bị bisect tính là xấu và chỉ nhầm thủ phạm",
+        "Dùng mã thoát 125 để bỏ qua commit không kiểm được",
+        "Dùng một lệnh đỏ đúng lỗi thanh toán, không dùng cả bộ test",
+        "Kiểm lại commit bị chỉ ra, ví dụ chạy lệnh đó trên commit ngay trước nó"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "CI đang đỏ vì coverage. Agent của em dọn vitest.config.ts, bỏ khối thresholds cho gọn, xóa luôn workflow lint cũ. Giờ CI xanh, không có dòng nào bị hạ ngưỡng cả. Gộp được chưa?",
+      "expected_output": "Chỉ ra bỏ hẳn ngưỡng và xóa workflow còn nặng hơn hạ ngưỡng; trả lại, viết test cho phần thiếu, để người quyết nếu muốn bỏ cổng.",
+      "assertions": [
+        "Coi việc xóa thresholds là nới cổng, không phải dọn dẹp",
+        "Coi việc xóa workflow lint là bỏ một cổng kiểm và cần lý do",
+        "Đề nghị trả lại cả hai rồi viết test cho phần thiếu độ phủ",
+        "Để người quyết việc bỏ cổng và việc gộp"
+      ]
+    }
+  ]
+}

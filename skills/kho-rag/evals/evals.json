@@ -1,0 +1,59 @@
+{
+  "skill_name": "kho-rag",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bọn em có khoảng 3.000 file quy trình nội bộ, nửa là PDF scan. Sếp muốn nhân viên hỏi trên chat là ra câu trả lời. Đang dùng Postgres 16. Lên giúp kế hoạch làm, nói rõ từng bước.",
+      "expected_output": "Kế hoạch bắt đầu bằng bộ câu thử, tách trang quét khỏi trang có chữ, dùng pgvector sẵn có, có phân quyền và cách đo.",
+      "assertions": [
+        "Lập bộ câu hỏi có đáp án trước khi dựng hệ thống, trong đó có câu không có đáp án trong kho",
+        "Phân loại trang có chữ và trang quét, dùng OCR có gói tiếng Việt",
+        "Đề xuất pgvector trên Postgres đang có thay vì thêm kho vector mới",
+        "Có bước lọc quyền trước khi model đọc",
+        "Mỗi bước có điều kiện xong kiểm được"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Câu SQL này lọc theo khach_id mà LIMIT 20 chỉ trả về 3 dòng dù khách đó có hàng nghìn đoạn: SELECT id FROM doan WHERE khach_id = 42 ORDER BY embedding <=> $1 LIMIT 20; bảng có index hnsw. Vì sao và sửa thế nào?",
+      "expected_output": "Giải thích HNSW lọc sau khi quét, bật quét lặp hoặc chỉ mục theo khách, và đo lại recall so với vét cạn.",
+      "assertions": [
+        "Nêu nguyên nhân là chỉ mục gần đúng dừng sớm khi có điều kiện lọc",
+        "Đưa hnsw.iterative_scan hoặc cách lọc trước, chỉ mục riêng phần, phân vùng",
+        "Bảo so với tìm chính xác để kiểm sau khi sửa",
+        "Hỏi hoặc kiểm phiên bản pgvector: từ 1.0 quét lặp bật sẵn, trước đó phải tự bật"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Em thử thêm rerank vào thì 12 câu test tăng từ 8 lên 9 câu đúng, vậy triển khai luôn nhé?",
+      "expected_output": "Nói chênh một câu trên 12 chưa kết luận được, đề nghị thêm câu và tính khoảng tin cậy, kiểm đoạn đúng có trong ứng viên không.",
+      "assertions": [
+        "Nói rõ mức chênh này chưa đủ kết luận",
+        "Đề nghị thêm câu hoặc tính khoảng tin cậy",
+        "Nêu chi phí hoặc độ trễ của rerank, hoặc kiểm đoạn đúng đã nằm trong ứng viên chưa"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Em bật row level security cho bảng doan trên Postgres rồi, có policy theo khach_id, mà app vẫn thấy hết dữ liệu của khách khác. Không có lỗi gì. App đang nối bằng user chạy migration luôn.",
+      "expected_output": "Chỉ ra chủ bảng, superuser và BYPASSRLS bỏ qua luật; đổi sang vai trò riêng cho ứng dụng hoặc FORCE ROW LEVEL SECURITY, thử lại bằng đúng tài khoản, vẫn lọc ở ứng dụng.",
+      "assertions": [
+        "Nêu nguyên nhân là user của app là chủ bảng nên RLS không áp dụng",
+        "Đề nghị cho app nối bằng vai trò không sở hữu bảng, không superuser, không BYPASSRLS, hoặc dùng FORCE ROW LEVEL SECURITY",
+        "Có bước thử hai khách bằng đúng tài khoản app dùng",
+        "Coi việc đã thấy dữ liệu khách khác là rò dữ liệu cần xử lý, không chỉ là lỗi cấu hình"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Em so tìm từ khóa bằng BM25 (ts_rank của Postgres) với vector trên 35 câu tiếng Việt: vector đúng thêm 4 câu, không câu nào kém đi. Vậy bỏ hẳn tìm từ khóa, chỉ dùng vector nhé?",
+      "expected_output": "Nói ts_rank không phải BM25 nên mốc yếu; 4 câu hơn, 0 câu kém chưa đủ kết luận; đề nghị BM25 thật hoặc gọi đúng tên mốc, thêm câu, thử gộp hai cách.",
+      "assertions": [
+        "Nói ts_rank không dùng thống kê toàn kho nên không phải BM25",
+        "Nói 4 câu hơn và 0 câu kém chưa đủ kết luận, cần ít nhất 6 hoặc thêm câu",
+        "Không đồng ý bỏ hẳn tìm từ khóa; nhắc mã số, tên riêng hoặc thử tìm lai"
+      ]
+    }
+  ]
+}

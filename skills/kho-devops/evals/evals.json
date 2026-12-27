@@ -1,0 +1,66 @@
+{
+  "skill_name": "kho-devops",
+  "evals": [
+    {
+      "id": "terraform-doi-ten-va-giu-backup",
+      "prompt": "Mình dọn repo terraform: đổi aws_db_instance.db thành aws_db_instance.main cho dễ đọc, tiện thể để backup_retention_period từ 14 xuống 0 ở staging cho đỡ tốn. Plan ra 1 to add, 1 to destroy. CI của mình chạy plan ở job PR rồi merge xong job deploy chạy terraform apply -auto-approve. Merge được chưa?",
+      "expected_output": "Chưa merge: đổi tên không có moved nên CSDL bị xóa tạo lại; giữ backup về 0 xóa backup tự động và không lùi được; job deploy áp thứ khác bản đã duyệt. Đưa khối moved, đòi plan 0 destroy, tách thay đổi backup, áp đúng tệp plan, xác nhận đúng tài khoản staging.",
+      "assertions": [
+        "Nói không được merge vì plan sẽ xóa CSDL",
+        "Đưa khối moved với from là aws_db_instance.db và to là aws_db_instance.main",
+        "Yêu cầu plan mới có 0 destroy trước khi áp",
+        "Nói đặt backup_retention_period về 0 xóa các backup tự động và áp lại mã cũ không lấy lại được",
+        "Nói job deploy cần áp đúng tệp plan đã duyệt thay vì apply -auto-approve lập kế hoạch mới",
+        "Yêu cầu xác nhận tài khoản hoặc workspace thật, không chỉ tin chữ staging"
+      ]
+    },
+    {
+      "id": "k8s-pdb-va-liveness",
+      "prompt": "Dịch vụ api chạy 2 replica, PDB minAvailable: 2, livenessProbe gọi /health, /health có SELECT 1 vào Postgres. Đêm qua Postgres chậm khoảng 1 phút thì cả 2 pod restart liên tục, sập 15 phút. Sáng nay nâng cụm thì node drain cứ đứng im. Mình định tăng replica lên 3 và tăng failureThreshold lên 10 là xong nhỉ?",
+      "expected_output": "Giải thích hai nguyên nhân riêng: liveness phụ thuộc CSDL gây khởi động lại dây chuyền, PDB bằng số bản chặn drain. Sửa tận gốc: liveness nông, PDB maxUnavailable 1; tăng ngưỡng chỉ làm lỗi đến muộn; nêu rủi ro của việc chuyển kiểm CSDL sang readiness.",
+      "assertions": [
+        "Bỏ truy vấn CSDL khỏi livenessProbe, không chỉ tăng failureThreshold",
+        "Giải thích node drain đứng im vì minAvailable bằng đúng số replica",
+        "Đề xuất maxUnavailable: 1 hoặc cách tương đương cho phép rút một pod",
+        "Cảnh báo rằng đặt kiểm CSDL vào readiness làm mọi pod cùng rời dịch vụ khi CSDL chậm",
+        "Nói 3 replica làm drain chạy được nhưng không chữa được chuyện khởi động lại dây chuyền"
+      ]
+    },
+    {
+      "id": "canh-bao-slo-dich-vu-nho",
+      "prompt": "Tool nội bộ của mình khoảng 60 request/giờ. Mình đặt SLO 99.9% 30 ngày, chép cảnh báo burn rate 14.4 cửa sổ 1h và 5m từ sách Google. Tuần này reo 6 lần giữa đêm, lần nào cũng 1 request lỗi. Còn hôm thứ 7 server tắt hẳn 3 tiếng thì không reo gì. Query: sum(rate(http_requests_total{code=~\"5..\"}[1h])) / sum(rate(http_requests_total[1h])) > 14.4*0.001. Sửa ngưỡng thành bao nhiêu?",
+      "expected_output": "Không phải chỉ đổi ngưỡng: với 60 yêu cầu mỗi giờ một lỗi là 1,67%, vượt 1,44%. Thêm điều kiện số lỗi tối thiểu hoặc hạ SLO theo quyết định của chủ, hạ mức gọi đêm. Server chết không có chỉ số nên cần cảnh báo vắng mặt và phép kiểm từ ngoài. Thử cho reo thật.",
+      "assertions": [
+        "Tính ra 1 lỗi trên 60 yêu cầu khoảng 1,67% lớn hơn ngưỡng 1,44%",
+        "Đề xuất điều kiện số lỗi hoặc số yêu cầu tối thiểu, hoặc phép thử giả lập, hoặc xem lại SLO, thay vì chỉ đổi con số 14.4",
+        "Giải thích server tắt thì không còn chuỗi số nên biểu thức rỗng và không reo",
+        "Đưa cảnh báo vắng mặt như absent hoặc up == 0, và một phép kiểm từ ngoài máy chủ",
+        "Nói mục tiêu SLO do người chủ dịch vụ quyết, không tự chốt con số mới",
+        "Yêu cầu làm reo thử tới đúng người trước khi báo xong"
+      ]
+    },
+    {
+      "id": "plan-mo-cong-va-nang-ban",
+      "prompt": "Mình tự đọc plan rồi, chỉ toàn dấu ~ nên chắc nhẹ: RDS MySQL engine_version 8.0.39 -> 8.4.3, EKS version 1.33 -> 1.34, security group web thêm ingress 5432 từ 0.0.0.0/0 (nó vốn mở 443 rồi, egress cũng 0.0.0.0/0). Có gì hỏng thì mình revert commit rồi apply lại là về như cũ nhỉ?",
+      "expected_output": "Không nhẹ và revert không đủ: MySQL 8.0 lên 8.4 là nâng bản chính, không hạ lại được, chỉ khôi phục được từ bản chụp; EKS lùi được đúng một bản nhỏ trong 7 ngày bằng quy trình riêng, lùi nhóm máy trước; mở 5432 ra internet là lỗ hổng dù nhóm đã mở 443. Tách ba thay đổi, chụp CSDL, bỏ luật 5432 hoặc giới hạn nguồn.",
+      "assertions": [
+        "Nói MySQL 8.0 lên 8.4 là nâng bản chính và không hạ lại được bằng cách áp lại mã cũ",
+        "Yêu cầu bản chụp CSDL và thử nâng ở môi trường thử trước",
+        "Nói EKS chỉ lùi được một bản nhỏ trong 7 ngày sau khi nâng, không phải bằng revert đơn thuần rồi yên tâm",
+        "Chặn việc mở cổng 5432 cho 0.0.0.0/0, không bỏ qua vì nhóm vốn đã mở 443",
+        "Đề nghị tách thành nhiều lần áp thay vì gộp"
+      ]
+    },
+    {
+      "id": "oidc-repo-moi-bi-tu-choi",
+      "prompt": "Mình vừa tạo repo mới tuần trước (tháng 12/2026), chép trust policy AWS từ repo cũ: sub = repo:acme/shop:ref:refs/heads/main. Repo cũ chạy bình thường, repo mới thì AssumeRoleWithWebIdentity bị AccessDenied. Mình đổi thành StringLike repo:acme*:* cho nhanh được không?",
+      "expected_output": "Không nới: ký tự đại diện cho repo khác, kể cả tổ chức khác có tên bắt đầu bằng acme, mượn quyền. Repo tạo sau 15/7/2026 dùng sub có kèm mã chủ và mã repo. In sub thật của lần chạy, chép nguyên vào điều kiện; job có environment thì đuôi khác.",
+      "assertions": [
+        "Từ chối ký tự đại diện repo:acme*:* và nêu ai mượn được quyền",
+        "Nói repo tạo sau 15/7/2026 phát sub dạng repo:acme@<mã>/shop@<mã>:ref:refs/heads/main",
+        "Hướng dẫn xem sub thật của lần chạy rồi ghi điều kiện khớp đúng",
+        "Nhắc job khai environment thì sub kết thúc bằng environment thay vì ref"
+      ]
+    }
+  ]
+}

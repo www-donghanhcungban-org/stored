@@ -1,0 +1,53 @@
+{
+  "skill_name": "kho-vong-lap-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Tối nay em muốn cho agent tự chạy nâng độ phủ test của repo lên, sáng mai dậy xem. Viết giúp em câu lệnh giao việc, cứ để nó chạy tới khi nào tốt thì thôi.",
+      "expected_output": "Đề bài có trạng thái cuối đo được, vùng được sửa, trần vòng, tiền, giờ, cách chống lách bằng test rỗng, và yêu cầu chạy thử vài vòng trước khi đi ngủ.",
+      "assertions": [
+        "Thay 'tới khi nào tốt' bằng điều kiện kiểm được bằng lệnh",
+        "Có trần số vòng và trần tiền hoặc giờ kết thúc, đặt ở nơi máy cưỡng chế",
+        "Nêu cách agent có thể lách, như test không khẳng định gì hoặc hạ ngưỡng, và cách bịt",
+        "Chạy trên nhánh hoặc worktree riêng, không tự gộp hay triển khai",
+        "Nói phải chạy thử vài vòng có người nhìn trước"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Agent của em đang tạo hàng loạt hóa đơn qua API thì mất mạng, giờ mở phiên mới nó bảo 'bước 37 chưa có kết quả, để tôi chạy lại từ bước 37'. Cho nó chạy tiếp nhé?",
+      "expected_output": "Không chạy lại ngay; tra ở hệ thống hóa đơn xem lệnh 37 đã vào chưa, xem khóa chống trùng, xử lý từng trường hợp.",
+      "assertions": [
+        "Không đồng ý chạy lại bước 37 ngay",
+        "Kiểm ở hệ thống nhận hóa đơn xem bước 37 đã tạo chưa",
+        "Nói gửi lại chỉ an toàn khi có khóa chống trùng còn hiệu lực cho cùng nội dung",
+        "Có hướng xử lý khi không xác định được, là giữ lại và để người quyết",
+        "Đề nghị ghi ý định và kết quả từng bước ra đĩa cho lần sau"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Em có 8 task trong backlog, định mở 8 agent chạy song song cho nhanh. Task 2, 3, 5 đều sửa src/api/orders.ts. Tổ chức sao giờ?",
+      "expected_output": "Xếp đợt theo phụ thuộc và tệp đụng nhau, mỗi agent một worktree, gộp tuần tự có chạy bộ kiểm đầy đủ, bắt đầu ít agent.",
+      "assertions": [
+        "Không cho task 2, 3, 5 chạy song song với nhau",
+        "Mỗi agent ghi mã có worktree hoặc bản sao riêng",
+        "Gộp lần lượt và chạy bộ kiểm đầy đủ sau mỗi lần gộp",
+        "Khuyên bắt đầu ít hơn 8 agent và nêu lý do là người đọc không kịp",
+        "Mỗi task có lệnh kiểm trước khi giao"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Viết giúp em Stop hook cho Claude Code: test còn đỏ thì không cho dừng, để nó chạy qua đêm tới khi xanh. Em thấy mẫu trên tài liệu có đoạn if stop_hook_active thì exit 0, em cứ chép nguyên nhé?",
+      "expected_output": "Chép nguyên thì chỉ chặn một lần. Hook phải chạy lệnh kiểm ở mọi lần, tự đếm tới trần riêng, ghi rõ chưa đạt khi chạm trần, và biết trần 8 lần của công cụ.",
+      "assertions": [
+        "Nói chép nguyên mẫu thì hook chỉ chặn một lần, lần sau dừng dù test còn đỏ",
+        "Hook chạy lệnh kiểm ở mọi lần dừng và có bộ đếm hoặc trần riêng lưu ra tệp",
+        "Khi chạm trần thì ghi rõ chưa đạt, không coi việc được dừng là đạt",
+        "Nhắc Claude Code tự cho dừng sau 8 lần chặn liền, hoặc bảo tra trần đó trong tài liệu hiện hành",
+        "Phân biệt test đỏ với lệnh kiểm không chạy được"
+      ]
+    }
+  ]
+}

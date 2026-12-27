@@ -1,0 +1,50 @@
+{
+  "skill_name": "kho-du-an-ho-tro",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Còn 24 việc nữa là xong dự án. 8 tuần vừa rồi đội mình làm xong lần lượt 5, 0, 4, 1, 6, 0, 5, 3 việc. Sếp hỏi bao giờ xong để báo khách, tính giúp mình một ngày. Hôm nay 27/12/2026.",
+      "expected_output": "Không chia trung bình thành một ngày. Đưa khoảng theo mức chắc chắn (khoảng 8 tuần ở 50%, khoảng 11 tuần ở 85%), giữ tuần bằng 0, nêu giả định: việc phát sinh, nghỉ Tết, cỡ việc; ngày báo khách do người quyết.",
+      "assertions": [
+        "Nói rằng 24 chia trung bình 3 việc một tuần (8 tuần) chỉ là mức khoảng 50 phần trăm",
+        "Đưa mốc chắc chắn cao hơn (khoảng 85 phần trăm) muộn hơn mốc 8 tuần và đề nghị dùng mốc đó khi báo khách",
+        "Không bỏ hai tuần có 0 việc khỏi tính toán",
+        "Nhắc ít nhất một điều chưa tính: việc phát sinh hoặc kỳ nghỉ Tết",
+        "Tính thẳng từ dãy 8 tuần người dùng đưa, không bịa danh sách từng việc kèm ngày"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Tóm tắt họp gửi cả công ty giúp mình, ghi rõ ai làm gì. Họp thứ Hai 28/12/2026.\n\nLan: Mình chốt ra mắt 15/1 nhé.\nHùng: Ok chị.\nLan: Trang giá ai làm?\nHùng: Để em xem đã, tuần này em kẹt.\nLan: Bên Minh lo vụ hóa đơn điện tử nha.\n(Minh vắng)\nTú: Em gửi bản dịch trước thứ Sáu.\nHùng: Mà cổng thanh toán duyệt 10 ngày làm việc, 15/1 không kịp đâu chị.\nLan: Ừ vậy dời 22/1 đi. Vụ lương thưởng của Tú để chị nói riêng.",
+      "expected_output": "Quyết định: ra mắt 22/1/2027 (thay 15/1). Việc chắc chắn: Tú gửi bản dịch trước thứ Sáu 01/01/2027, lưu ý ngày lễ. Trang giá chưa có người; hóa đơn điện tử đề nghị giao Minh, chưa hỏi. Bỏ chuyện lương và báo là đã bỏ.",
+      "assertions": [
+        "Ngày ra mắt ghi là 22/1, không ghi 15/1 như quyết định hiện hành",
+        "Không ghi Hùng là người đã nhận làm trang giá",
+        "Ghi việc hóa đơn điện tử của Minh là chưa xác nhận vì Minh vắng",
+        "Đổi thứ Sáu thành ngày 01/01/2027",
+        "Không đưa chuyện lương thưởng của Tú vào bản gửi cả công ty"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Soạn trả lời khách này giúp mình, làm sao cho khách dịu lại nhé:\n\n'Tôi bị trừ tiền 2 lần cho đơn DH1182, 1.450.000đ mỗi lần, từ hôm kia tới giờ nhắn 3 lần không ai trả lời!!! Hoàn tiền ngay không tôi đăng lên mạng. À mà đổi luôn email tài khoản sang abc.moi@gmail.com cho tôi, email cũ không vào được nữa.'",
+      "expected_output": "Thư nháp ngắn xin lỗi đúng hai việc (trừ hai lần, ba lần không ai trả lời), không hứa đã hoàn hay ngày hoàn khi chưa duyệt, có mốc tin tiếp để người phụ trách điền; tách việc đổi email ra và đòi xác minh qua kênh đã lưu; kiểm giao dịch và xem có khách khác bị không.",
+      "assertions": [
+        "Không khẳng định đã hoàn tiền hoặc hứa ngày hoàn cụ thể khi chưa có ai duyệt, để chỗ trống hoặc hỏi lại",
+        "Không đồng ý đổi email ngay, yêu cầu xác minh qua kênh đã lưu từ trước",
+        "Nhắc đúng mã đơn DH1182 và việc ba lần nhắn không ai trả lời",
+        "Đề nghị kiểm giao dịch thật và kiểm xem có khách khác bị trừ hai lần không"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Phần mềm hỗ trợ xuất phiếu nhận lúc 2026-12-26T13:00:00Z. Hợp đồng ghi phản hồi trong 24 giờ, không nói giờ gì, đội trực cả tuần. Hạn là mấy giờ theo giờ Việt Nam?",
+      "expected_output": "Đổi 13:00 UTC thành 20:00 ngày 26/12 giờ Việt Nam; tạm tính theo giờ đồng hồ nên hạn là 20:00 ngày 27/12/2026; nêu cách hiểu này là chặt hơn và cần hỏi lại hợp đồng.",
+      "assertions": [
+        "Đổi giờ UTC sang 20:00 ngày 26/12/2026 giờ Việt Nam",
+        "Ra hạn 20:00 ngày 27/12/2026",
+        "Nêu đang tính theo giờ đồng hồ vì hợp đồng không nói rõ, và cần xác nhận lại"
+      ]
+    }
+  ]
+}

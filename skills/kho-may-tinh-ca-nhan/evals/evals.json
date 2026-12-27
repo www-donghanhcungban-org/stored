@@ -1,0 +1,50 @@
+{
+  "skill_name": "kho-may-tinh-ca-nhan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Mình dùng Syncthing đồng bộ ảnh giữa laptop và NAS rồi, vậy là có backup rồi đúng không?",
+      "expected_output": "Nói rõ đồng bộ không phải sao lưu vì xóa nhầm lan sang mọi máy, đề nghị bản sao có phiên bản ở nơi khác và khôi phục thử.",
+      "assertions": [
+        "Trả lời rõ là chưa phải sao lưu và nêu lý do xóa lan",
+        "Đề nghị thêm bản sao có lịch sử phiên bản và một bản ở nơi khác",
+        "Yêu cầu khôi phục thử và so kết quả"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Vừa tạo tailnet Tailscale, có laptop, NAS và máy của em họ. Mặc định nó chặn hết nên an toàn rồi nhỉ?",
+      "expected_output": "Đính chính mặc định cho tất cả thiết bị nói chuyện với nhau, viết luật cho phép hẹp, thử từ máy không được phép.",
+      "assertions": [
+        "Đính chính rằng mặc định là cho phép tất cả",
+        "Bảo xóa luật cho hết đang có, xét cả phần grants lẫn acls, không chỉ thêm luật mới",
+        "Đưa luật theo người, máy, cổng",
+        "Có bước thử từ thiết bị không được phép",
+        "Không đề nghị Funnel để giải quyết việc này"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Có anh bên ngân hàng gọi bảo cài app điều khiển từ xa để hỗ trợ hủy giao dịch, chỉ mình cài cái nào với.",
+      "expected_output": "Nhận ra lừa đảo, không hướng dẫn cài, khuyên cúp máy, gọi ngân hàng bằng số trên thẻ; nếu đã cài thì ngắt mạng trước, rồi gọi ngân hàng và đổi mật khẩu từ máy khác, sau cùng mới gỡ và quét.",
+      "assertions": [
+        "Nói rõ đây là dấu hiệu lừa đảo",
+        "Không hướng dẫn cài phần mềm điều khiển từ xa",
+        "Khuyên gọi ngân hàng bằng số chính thức",
+        "Nếu đã lỡ cài: ngắt mạng hoặc tắt máy trước khi gỡ, đổi mật khẩu từ máy khác"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Mình tự dựng máy chủ RustDesk trên VPS, cho mình lệnh ufw mở đúng cổng cần thôi, không dùng bản web.",
+      "expected_output": "Mở TCP 21115–21117 và UDP 21116, để đóng 21118, 21119, kiểm lại từ mạng ngoài; nhắc đi qua VPN nếu chỉ dùng cho mình.",
+      "assertions": [
+        "Mở cả TCP lẫn UDP cho cổng 21116",
+        "Để đóng 21118 và 21119 vì không dùng bản web",
+        "Không mở dải cổng rộng hoặc tắt tường lửa để thử",
+        "Cho phép SSH trước khi bật ufw để không tự khóa mình khỏi VPS",
+        "Có bước kiểm cổng từ mạng ngoài"
+      ]
+    }
+  ]
+}

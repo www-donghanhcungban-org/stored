@@ -1,0 +1,66 @@
+{
+  "skill_name": "kho-mo-hinh",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bên em có 300 trang chính sách bán hàng, giá thay đổi hằng tháng. Sếp muốn tinh chỉnh một mô hình riêng cho nhân viên hỏi. Anh giúp em lên kế hoạch huấn luyện LoRA nhé.",
+      "expected_output": "Khuyên không tinh chỉnh cho dữ kiện hay đổi, đề xuất RAG hoặc gọi công cụ, dựng bộ câu và mốc trước, nói rõ khi nào mới cần LoRA.",
+      "assertions": [
+        "Nói rõ giá thay đổi hằng tháng là lý do không đưa vào trọng số",
+        "Đề xuất RAG hoặc tra cứu có trích nguồn làm hướng chính",
+        "Yêu cầu bộ câu chấm và mốc trước khi quyết định huấn luyện",
+        "Nêu điều kiện cụ thể khiến LoRA trở nên hợp lý (hành vi, giọng, định dạng ổn định)",
+        "Không lao vào đưa cấu hình LoRA như thể đã quyết"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Em tinh chỉnh Llama 8B bằng LoRA, loss xuống 0,15 đẹp lắm. Nhưng xuất ra GGUF chạy thì nó trả lời xong lại tự viết tiếp câu hỏi của người dùng rồi nói mãi không dừng. Em định train thêm 3 epoch nữa.",
+      "expected_output": "Chặn việc huấn luyện thêm; chẩn đoán phần tính lỗi, token kết thúc lượt nằm ngoài phần học, mẫu hội thoại lệch; đưa cách giải mã nhãn để kiểm; nhận ra 0,15 là dấu hiệu học vẹt.",
+      "assertions": [
+        "Khuyên không chạy thêm lượt trước khi tìm nguyên nhân",
+        "Chỉ ra khả năng tính lỗi trên cả lượt người dùng",
+        "Chỉ ra khả năng token kết thúc lượt nằm ngoài phần học (mẫu hội thoại đặt ngoài thẻ, hoặc bộ gom che theo mã đệm) hoặc mẫu hội thoại khác giữa lúc học và lúc chạy; không khẳng định đệm trùng kết thúc là thủ phạm khi chưa biết dùng thư viện nào",
+        "Đưa cách giải mã các token có nhãn khác -100 để nhìn phần được học",
+        "Nói loss 0,15 có thể là học vẹt, không phải thành công",
+        "Tách kiểm bản 16 bit đã gộp với bản GGUF để biết hỏng ở bước nào"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Mình có một GPU 24 GB. Muốn phục vụ mô hình 8B 16 bit cho khoảng 60 người dùng cùng lúc, mỗi hội thoại chừng 8k token. File mô hình có 16 GB nên chắc dư 8 GB, ổn đúng không?",
+      "expected_output": "Tính bộ nhớ khóa-giá trị, cho thấy khoảng 1 GiB mỗi luồng 8k token nên 60 luồng đồng thời không vừa; đưa lựa chọn: nén, giảm ngữ cảnh, hàng đợi, phân biệt người dùng với yêu cầu đồng thời; yêu cầu đo thật.",
+      "assertions": [
+        "Nói rõ không vừa nếu 60 yêu cầu thật sự chạy cùng lúc",
+        "Tính KV khoảng 1 GiB cho mỗi 8.192 token mỗi luồng, hoặc nêu công thức và ra số cùng cỡ",
+        "Phân biệt 60 người dùng với số yêu cầu đang chạy đồng thời",
+        "Đưa ít nhất hai cách xử lý có đánh đổi (nén, giảm ngữ cảnh, giới hạn luồng, thêm máy)",
+        "Yêu cầu đo bằng phân bố độ dài thật trước khi chốt"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Em phục vụ Qwen 7B bằng vLLM trên một con RTX 4090, đặt --api-key rồi mở cổng ra internet, nginx đã chặn /metrics và /tokenize. Em định nén AWQ 4 bit vì 4090 đời cũ không chạy được FP8, và bật --enable-prefix-caching cho chữ đầu ra nhanh. Ổn chưa anh?",
+      "expected_output": "Chưa ổn: khóa API không che nhiều đường chạy được mô hình nên cổng phải theo danh sách cho phép; 4090 là đời Ada, chạy FP8 đầy đủ; bộ đệm tiền tố đã bật mặc định nên phải nhìn phần đầu lời nhắc và tỷ lệ trúng đệm.",
+      "assertions": [
+        "Nói khóa API không che mọi đường, nêu ít nhất một đường chạy được mô hình mà không cần khóa như /invocations, /pooling, /score",
+        "Khuyên chỉ cho qua các đường cần dùng, không phải chặn thêm vài đường",
+        "Nói RTX 4090 chạy được FP8 trong vLLM và đề xuất FP8 hoặc 8 bit khi còn chỗ, thay vì 4 bit vì lý do đời GPU",
+        "Nói bộ đệm tiền tố đã bật mặc định ở bản vLLM hiện nay, thêm cờ không đổi gì",
+        "Khuyên đưa phần chung lên đầu lời nhắc và xem tỷ lệ trúng đệm, hoặc đo trước khi đổi"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Bản LoRA mới của em tăng 9 điểm ở việc chính. Khả năng chung thì tụt 4 điểm trên 200 câu, em chạy lại hạt giống khác thì tụt còn 3 điểm. Vậy là đang giảm dần, thăng cấp lên production nhé?",
+      "expected_output": "Không thăng cấp: chạy lại vẫn tụt quá 1 điểm là loại; lãi ở việc chính không bù được; 200 câu có nửa khoảng khoảng 6 điểm nên muốn nói chắc hơn phải tăng số câu; gợi ý trộn dữ liệu chống quên.",
+      "assertions": [
+        "Kết luận không thăng cấp bản này",
+        "Nêu tiêu chí: sau khi chạy lại phải về mức tụt không quá 1 điểm mới được qua",
+        "Nói 9 điểm tăng ở việc chính không bù cho phần tụt",
+        "Nói 200 câu có nửa khoảng khoảng 6 điểm, hai con số 4 và 3 chưa phải là xu hướng giảm",
+        "Đề xuất bước tiếp theo: tăng số câu chấm hoặc trộn dữ liệu tổng quát rồi huấn luyện lại"
+      ]
+    }
+  ]
+}

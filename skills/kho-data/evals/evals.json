@@ -1,0 +1,54 @@
+{
+  "skill_name": "kho-data",
+  "evals": [
+    {
+      "id": "doanh-thu-gap-doi-va-mau",
+      "prompt": "Dashboard tháng 11 báo doanh thu 4,1 tỷ mà kế toán bảo có 2,9 tỷ. SQL: select date_trunc('month', o.created_at) thang, sum(o.total_amount) doanh_thu, sum(d.active_users) mau, avg(d.conversion_rate) ty_le from orders o join order_items i on i.order_id = o.id join daily_stats d on d.day = date(o.created_at) group by 1. created_at là UTC. Sửa giúp mình, chiều họp rồi.",
+      "expected_output": "Chỉ ra phép nối nhân dòng, cộng người duy nhất theo ngày, trung bình của tỷ lệ và lệch múi giờ; đưa SQL gộp trước khi nối; nêu cách đối chiếu với số kế toán và phần định nghĩa phải hỏi.",
+      "assertions": [
+        "Nêu total_amount bị cộng nhiều lần vì nối với order_items, và bỏ phép nối đó hoặc gộp trước khi nối",
+        "Không dùng DISTINCT trên số tiền làm cách sửa",
+        "Nói tổng active_users theo ngày không phải số người dùng tháng và cần đếm lại từ dữ liệu mức người",
+        "Nói trung bình conversion_rate là sai và cần tử, mẫu riêng",
+        "Đổi created_at sang Asia/Ho_Chi_Minh trước khi cắt tháng",
+        "Không khẳng định đã khớp 2,9 tỷ; nêu định nghĩa còn phải hỏi như hoàn tiền, thuế hoặc ngày ghi nhận"
+      ]
+    },
+    {
+      "id": "nap-dan-merge-bigquery",
+      "prompt": "Bảng orders trong BigQuery chia phân vùng theo DATE(updated_at), 3 TB. Mỗi giờ mình MERGE từ staging theo order_id, mỗi lần quét hết 3 TB. Mình định thêm AND DATE(T.updated_at) BETWEEN min và max ngày trong staging vào ON để chỉ quét vài phân vùng. Được không?",
+      "expected_output": "Từ chối cách đó vì cột phân vùng không thuộc khóa so khớp nên dòng cũ sẽ bị chèn trùng; đề xuất phân vùng theo ngày tạo bất biến và đưa vào khóa, hoặc cửa sổ được xác nhận kèm phép kiểm trùng.",
+      "assertions": [
+        "Nói cách đang định làm sẽ sinh dòng trùng order_id khi bản cũ nằm ngoài khoảng ngày",
+        "Giải thích nguyên nhân là cột phân vùng không thuộc khóa so khớp hoặc bản cũ mang updated_at cũ",
+        "Đề xuất phân vùng theo cột không đổi như ngày tạo và đưa cột đó vào điều kiện khớp, hoặc hỏi dòng cũ nhất có thể bị sửa là bao lâu",
+        "Có phép kiểm order_id duy nhất sau khi gộp",
+        "Dùng biến hoặc hằng cho khoảng ngày, không chỉ so với cột của staging"
+      ]
+    },
+    {
+      "id": "du-bao-ban-moi-hon",
+      "prompt": "Mình đổi model dự báo bán hàng theo ngày sang dùng 2 năm lịch sử thay vì 6 tháng, MAE giảm từ 41 xuống 33. Khoảng 10%-90% thì gọi là khoảng tin cậy 90% đúng không? Mấy ngày cửa hàng hết hàng mình để 0. Chốt dùng bản mới nhé?",
+      "expected_output": "Chưa chốt: so trên điểm chung vì cửa sổ dài hơn có thể loại chuỗi ngắn; so với mốc cùng thứ tuần trước; 10-90 là khoảng 80% danh nghĩa và phải đo độ phủ; ngày hết hàng là nhu cầu chưa biết.",
+      "assertions": [
+        "Nói MAE hai bản có thể tính trên hai tập điểm khác nhau và yêu cầu so trên điểm chung",
+        "Yêu cầu so với mốc mùa vụ như cùng thứ tuần trước",
+        "Nói 10%-90% là khoảng 80%, không phải 90%",
+        "Yêu cầu đo tỷ lệ phủ thật của khoảng",
+        "Nói ngày hết hàng không phải nhu cầu bằng 0",
+        "Không kết luận bản mới tốt hơn chỉ dựa vào 41 xuống 33"
+      ]
+    },
+    {
+      "id": "doi-soat-ma-mat-so-0",
+      "prompt": "Mình chuyển bảng khách từ MySQL sang BigQuery, xuất hai bên ra CSV rồi đọc bằng pandas để so: df1.merge(df2, on='ma_khach'), cột dien_thoai và ma_so_thue trừ nhau ra 0 hết, số dòng sau merge 48.210 bằng bảng đích. Bên nguồn 48.350 dòng. Coi như khớp được chưa?",
+      "expected_output": "Chưa. pandas đọc mã thành số nên mất số 0 đầu ở cả hai bên và che lỗi; merge mặc định là inner nên giấu 140 dòng thiếu. So nguyên văn dạng chữ, so khóa hai chiều, tìm nguyên nhân dòng thiếu.",
+      "assertions": [
+        "Nói điện thoại và mã số thuế phải đọc và so dạng chữ vì đọc thành số làm mất số 0 đầu và che khác biệt",
+        "Chỉ ra nguồn hơn đích 140 dòng và inner merge che mất phần thiếu",
+        "So theo khóa cả hai chiều (thiếu, thừa) và kiểm khóa trùng hoặc rỗng",
+        "Không kết luận đã khớp"
+      ]
+    }
+  ]
+}

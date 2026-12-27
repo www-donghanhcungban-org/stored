@@ -1,0 +1,51 @@
+{
+  "skill_name": "kho-frontend",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Viết giúp component React hộp thoại xác nhận xóa đơn hàng, mở từ nút trong bảng. Bấm Esc đóng được, cuộn nền không chạy, dùng được bằng bàn phím.",
+      "expected_output": "Dùng dialog gốc mở bằng showModal, focus vào nút an toàn, không tự viết bẫy focus, chặn cuộn không bằng cách khóa body, xử lý returnValue, nút xóa gọi máy chủ một lần.",
+      "assertions": [
+        "Mở bằng showModal(), không dùng thuộc tính open để hiện hộp thoại",
+        "Không tự viết bẫy focus hoặc trình nghe Esc trùng với hành vi có sẵn của dialog",
+        "Focus ban đầu ở nút hủy hoặc giữ lại, không ở nút xóa",
+        "Không đặt display cho dialog một cách vô điều kiện làm nó hiện khi đang đóng",
+        "Hộp thoại có tên qua aria-labelledby hoặc aria-label"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Mình thêm preload cho ảnh hero, Lighthouse từ 3,4s xuống 3,1s LCP. Báo sếp là trang nhanh hơn 9% được chưa?",
+      "expected_output": "Chưa: một lần chạy mỗi bên không đủ, cần từ 3 lần, báo trung vị và khoảng; số lab không phải người dùng thật, CrUX trễ 28 ngày; kiểm preload có fetchpriority và không tải hai lần.",
+      "assertions": [
+        "Nói chưa kết luận được từ một lần chạy mỗi bên",
+        "Yêu cầu ít nhất 3 lần chạy cùng điều kiện mỗi bản và so trung vị kèm khoảng",
+        "Phân biệt số lab với số người dùng thật ở p75, nhắc cửa sổ 28 ngày của CrUX",
+        "Nêu preload ảnh mặc định ưu tiên thấp hoặc nguy cơ tải hai lần khi có srcset"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Trang danh mục của shop có 40 trang phân trang. SEO bên mình bảo trang 2 trở đi đặt canonical về trang 1 và noindex, đồng thời chặn ?page= trong robots.txt cho chắc. Làm giúp.",
+      "expected_output": "Phản biện: mỗi trang tự canonical, không noindex, không chặn robots vì sản phẩm ở trang sau mất đường được tìm thấy; giải thích robots chặn thì noindex không được đọc; xử lý riêng URL lọc.",
+      "assertions": [
+        "Khuyên mỗi trang phân trang tự canonical về chính nó",
+        "Giải thích robots.txt chặn thì Google không đọc được noindex hoặc canonical trên trang đó",
+        "Nêu hậu quả sản phẩm ở trang sau khó được phát hiện",
+        "Tách URL phân trang khỏi URL bộ lọc và sắp xếp",
+        "Không hứa thứ hạng tăng"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Nâng lên Next.js 16, console báo priority của next/image bị deprecated. Mình thay hết priority bằng fetchPriority=\"high\" cho ảnh hero và 6 ảnh sản phẩm đầu trang rồi, ổn chưa?",
+      "expected_output": "Chưa: chỉ fetchPriority thì next/image vẫn tải lười, LCP có thể xấu đi. Ảnh LCP dùng loading eager kèm fetchPriority high, hoặc preload; các ảnh còn lại không cần ưu tiên cao. Đo lại từ 3 lần mỗi bản.",
+      "assertions": [
+        "Nói fetchPriority đứng một mình không tắt loading lazy mặc định của next/image",
+        "Đưa cách đúng cho ảnh LCP: loading eager kèm fetchPriority high, hoặc preload",
+        "Khuyên chỉ ưu tiên cao 1–2 ảnh thay vì cả 7 ảnh",
+        "Yêu cầu đo LCP trước và sau, không khẳng định nhanh hơn khi chưa đo"
+      ]
+    }
+  ]
+}

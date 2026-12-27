@@ -1,0 +1,101 @@
+{
+  "name": "stored",
+  "description": "Skill tổng tiếng Việt cho từng nhóm việc, chắt từ các repo đã đọc trong kho stored",
+  "owner": {
+    "name": "www-donghanhcungban-org"
+  },
+  "plugins": [
+    {
+      "name": "kho-giao-dien",
+      "description": "Thiết kế UI, frontend, app di động, mẫu trang và đa ngôn ngữ",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/kho-thiet-ke-ui",
+        "./skills/kho-frontend",
+        "./skills/kho-mobile",
+        "./skills/kho-mau-ngon-ngu"
+      ]
+    },
+    {
+      "name": "kho-noi-dung",
+      "description": "Motion và video, âm thanh và hình ảnh, marketing và SEO, tài liệu",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/kho-motion-video",
+        "./skills/kho-am-thanh-hinh-anh",
+        "./skills/kho-marketing-seo",
+        "./skills/kho-tai-lieu"
+      ]
+    },
+    {
+      "name": "kho-agent",
+      "description": "Dùng AI viết phần mềm, vòng lặp agent, xây agent, prompt và đánh giá, hỏi đáp trên tài liệu",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/kho-agent-code",
+        "./skills/kho-vong-lap-agent",
+        "./skills/kho-xay-agent",
+        "./skills/kho-prompt-danh-gia",
+        "./skills/kho-rag"
+      ]
+    },
+    {
+      "name": "kho-he-thong",
+      "description": "Backend, dữ liệu, devops, tự động hóa",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/kho-backend",
+        "./skills/kho-data",
+        "./skills/kho-devops",
+        "./skills/kho-tu-dong-hoa"
+      ]
+    },
+    {
+      "name": "kho-an-toan",
+      "description": "Bảo mật, bảng kiểm và luật thành mã, kiểm thử",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/kho-bao-mat",
+        "./skills/kho-kiem-soat",
+        "./skills/kho-kiem-thu"
+      ]
+    },
+    {
+      "name": "kho-san-xuat",
+      "description": "Mô hình AI tự chạy, CAD và bản đồ, chất lượng và nhà xưởng",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/kho-mo-hinh",
+        "./skills/kho-cad-ban-do",
+        "./skills/kho-xuong-chat-luong"
+      ]
+    },
+    {
+      "name": "kho-quan-ly",
+      "description": "Nghiên cứu sản phẩm và đo lường, quản lý dự án và hỗ trợ khách",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/kho-san-pham",
+        "./skills/kho-du-an-ho-tro"
+      ]
+    },
+    {
+      "name": "kho-ca-nhan",
+      "description": "Học tập, tiếng Việt và dữ liệu Việt Nam, máy tính cá nhân",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/kho-hoc-tap",
+        "./skills/kho-viet-nam",
+        "./skills/kho-may-tinh-ca-nhan"
+      ]
+    }
+  ]
+}

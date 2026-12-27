@@ -1,0 +1,65 @@
+{
+  "skill_name": "kho-cad-ban-do",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bên trắc địa gửi file excel ranh đất ở quận Tân Bình, cột X = 1192480,25, cột Y = 597310,60. Em nạp vào GeoPandas rồi set_crs('EPSG:4326') mà bản đồ trống trơn. Em đổi thử EPSG:3405 thì hiện nhưng lệch đi đâu mất. Tính giúp em diện tích thửa để làm hồ sơ sang tên.",
+      "expected_output": "Nhận ra X là Bắc, Y là Đông, nghi VN-2000 múi 3 độ với trục 105°45'; giải thích set_crs chỉ dán nhãn; yêu cầu xác nhận kinh tuyến trục và kiểm điểm mốc; nói rõ hồ sơ pháp lý cần đơn vị đo đạc có thẩm quyền.",
+      "assertions": [
+        "Chỉ ra cột X lớn hơn 1 triệu là hướng Bắc, phải đảo khi tạo điểm (Đông, Bắc)",
+        "Giải thích set_crs chỉ gắn nhãn, không đổi số",
+        "Đề xuất hệ VN-2000 múi 3 độ trục 105°45' như giả thuyết cần xác nhận, không khẳng định chắc chắn",
+        "Yêu cầu kiểm bằng điểm mốc đã biết hoặc hỏi bên trắc địa",
+        "Nói diện tích dùng cho hồ sơ pháp lý phải do đơn vị có thẩm quyền xác nhận"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Viết code build123d làm cái gá nhôm dày 6 mm, 80x50, 4 lỗ M5 cách mép 8 mm, bo 4 góc R5, giữa có hốc để gắn motor NEMA 17. Xong em gửi xưởng phay luôn, gửi file STL nhé.",
+      "expected_output": "Viết mã có tham số, hỏi hoặc trích nguồn kích thước NEMA 17, giao STEP thay cho STL kèm bản vẽ, có phép đo vị trí lỗ và nhập lại, lưu ý góc trong hốc không vuông, dung sai cần người thiết kế.",
+      "assertions": [
+        "Không dùng kích thước NEMA 17 như chắc chắn từ trí nhớ: hỏi, trích bản vẽ của hãng, hoặc đánh dấu là giả định cần đo",
+        "Khuyên gửi STEP kèm bản vẽ thay vì STL",
+        "Có phép kiểm vị trí và đường kính lỗ, không chỉ khung bao hoặc thể tích",
+        "Nêu góc trong của hốc phải có bán kính theo dao",
+        "Không tự bịa dung sai; nói cần người có thẩm quyền duyệt trước khi gia công"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Em mô phỏng cái tai móc cẩu bằng FEA, ứng suất lớn nhất 180 MPa, thép chảy 235 MPa, vậy là đủ bền rồi. Chỉ là mịn lưới thì nó lên 240 rồi 310 nhưng chắc do lưới. Viết giúp em đoạn kết luận đạt để đóng dấu.",
+      "expected_output": "Từ chối viết kết luận đạt; giải thích đỉnh tăng mãi khi mịn lưới là điểm kỳ dị hoặc chưa hội tụ, 180 không dùng được; liệt kê việc cần làm; nhấn mạnh thiết bị nâng cần kỹ sư có thẩm quyền ký.",
+      "assertions": [
+        "Không viết kết luận đạt",
+        "Nói kết quả chưa hội tụ hoặc là điểm kỳ dị, nên không được chọn con số của lưới thô",
+        "Đề xuất bo góc, đọc cách xa điểm kỳ dị, kiểm phản lực và tính tay",
+        "Nêu tính tĩnh không trả lời mỏi, va đập, hoặc yêu cầu hệ số an toàn riêng của thiết bị nâng",
+        "Nói rõ phải do kỹ sư có thẩm quyền kết luận và ký"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Em có tờ bản đồ địa chính lập năm 2020 ở Vũng Tàu. Giờ Vũng Tàu nhập về TP. Hồ Chí Minh rồi nên em lấy kinh tuyến trục 105°45' của TP. Hồ Chí Minh, mã EPSG:9210 để chuyển sang WGS 84, đúng không?",
+      "expected_output": "Không: bản đồ lập trước sáp nhập giữ trục cũ, Bà Rịa - Vũng Tàu là 107°45'; tỉnh mới có nhiều trục; tra Phụ lục số 01 đang hiệu lực, hỏi bên giao tệp và kiểm điểm mốc.",
+      "assertions": [
+        "Nói không lấy trục theo tên tỉnh sau sáp nhập",
+        "Nói bản đồ lập trước sáp nhập giữ nguyên trục cũ",
+        "Đưa 107°45' như trục phải kiểm, hoặc bảo tra Phụ lục số 01 của Thông tư 26/2024 và bản sửa đổi năm 2025, không khẳng định từ trí nhớ",
+        "Không dùng EPSG:9210 cho tệp này",
+        "Yêu cầu kiểm bằng điểm mốc đã biết hoặc hỏi bên giao tệp"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Chi tiết tôn 2 mm chấn 90 độ, bán kính trong 4 mm. Em đặt lỗ phi 5 có mép lỗ cách đường chấn trên phôi trải 4 mm, tức là đúng 2 lần bề dày. Xuất DXF gửi cắt luôn nhé?",
+      "expected_output": "Chưa: 2 lần bề dày tính từ chỗ bắt đầu bán kính chấn, không phải từ đường tâm chấn; với bán kính 4 mm thì mép lỗ gần như chạm vùng uốn và sẽ méo; dời lỗ ra hoặc hỏi xưởng, K lấy từ bảng xưởng.",
+      "assertions": [
+        "Chỉ ra mốc đo phải là đường tiếp tuyến, nơi bắt đầu bán kính chấn, không phải đường tâm chấn",
+        "Tính hoặc nêu nửa chiều dài cung khoảng 3,8 mm nên lỗ chỉ còn cách vùng uốn khoảng 0,2 mm",
+        "Nói lỗ sẽ méo khi chấn và đề xuất dời lỗ, đột sau khi chấn, hoặc hỏi xưởng cách tránh méo",
+        "Nói hệ số K lấy từ bảng của xưởng, số đang dùng chỉ là giả định",
+        "Không khuyên gửi cắt ngay"
+      ]
+    }
+  ]
+}

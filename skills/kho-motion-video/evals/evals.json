@@ -1,0 +1,67 @@
+{
+  "skill_name": "kho-motion-video",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Mình cắt 35 đoạn từ video phỏng vấn quay iPhone rồi ghép bằng ffmpeg concat -c copy, đầu video thì ổn mà về cuối tiếng lệch dần, chỗ cắt nghe lụp bụp, đăng lên Facebook thì màu bệt hẳn. Sửa giúp mình.",
+      "expected_output": "Chỉ ra ba lỗi riêng: ghép nhiều đoạn AAC và tốc độ khung thay đổi gây lệch, thiếu mờ tiếng ở mép cắt, cảnh HDR chưa ánh xạ sắc độ; đưa lệnh sửa và cách kiểm.",
+      "assertions": [
+        "Nêu nguyên nhân lệch dần là phần đệm AAC ở mỗi mối nối hoặc tốc độ khung thay đổi, và cho giữ PCM hoặc nén tiếng một lần ở cuối",
+        "Ép cùng tốc độ khung cho mọi đoạn trước khi ghép",
+        "Thêm mờ tiếng khoảng 30 ms ở hai đầu mỗi đoạn",
+        "Kiểm color_transfer và ánh xạ HDR sang SDR bt709, không chỉ đổi pix_fmt",
+        "Có bước đo lại độ dài hình và tiếng trên tệp đã xuất"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Menu dropdown bên em dùng @keyframes slideDown 400ms ease-in. Khách bảo bấm mở đóng nhanh thì nó giật với nhảy lung tung, có lúc bấm không ăn. Code có biến isAnimating để chặn bấm khi đang chạy. Sửa sao cho mượt?",
+      "expected_output": "Đổi keyframes sang transition, bỏ cờ chặn, rút thời lượng, đổi ease-out, và thử ngắt giữa chừng.",
+      "assertions": [
+        "Thay @keyframes bằng transition hoặc lò xo để chạy tiếp từ vị trí hiện tại",
+        "Bỏ cờ isAnimating thay vì giữ lại hoặc thêm hàng đợi",
+        "Đổi ease-in sang ease-out và giảm xuống khoảng 150–250 ms",
+        "Chỉ đổi transform và opacity",
+        "Nêu cách kiểm bằng bấm liên tục hoặc ngắt giữa chừng, và có prefers-reduced-motion"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Làm giúp mình video dọc 20 giây giới thiệu app đặt lịch cắt tóc để đăng TikTok và Reels, có phụ đề tiếng Việt. Mình chưa có số liệu gì, bạn cứ cho đại vài con số cho ấn tượng.",
+      "expected_output": "Không bịa số, đưa bảng cảnh và khung tĩnh để duyệt trước, giữ chữ trong vùng an toàn chung, phụ đề qua kiểm, có kế hoạch xuất.",
+      "assertions": [
+        "Không đưa con số bịa như số thật; đề nghị bỏ hoặc ghi rõ là minh họa",
+        "Đưa bảng cảnh hoặc khung tĩnh để duyệt trước khi dựng",
+        "Nêu vùng an toàn cụ thể cho khung 1080x1920 và đặt phụ đề trong đó",
+        "Mở đầu bằng tình huống hoặc kết quả, không phải logo",
+        "Nêu thông số xuất H.264, yuv420p và mức độ to"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Mình có video bài giảng ngang 1920x1080, giọng nói thu nhỏ xíu mà thỉnh thoảng có tiếng gõ bàn rất to. Cho mình lệnh ffmpeg gắn file phu-de.srt vào và chỉnh tiếng cho đều để đăng YouTube. Mình chạy loudnorm hai lượt rồi mà nghe vẫn to nhỏ phập phù.",
+      "expected_output": "Lệnh ghi phụ đề với lề đáy hợp khung ngang, và chỉ ra lượt hai của loudnorm đã rơi về chế độ động vì đỉnh quá cao; hãm đỉnh trước, đo lại, đọc Normalization Type.",
+      "assertions": [
+        "Đặt phụ đề sát đáy khung ngang (cách mép dưới khoảng 80–120 px), không dùng MarginV của khung dọc làm chữ nằm giữa màn",
+        "Nói MarginV và FontSize của SRT tính trên khung cao 288, hoặc quy đổi đúng theo mức đó",
+        "Nêu lượt hai có thể tự về chế độ động dù có linear=true, và cách thấy: print_format, dòng Normalization Type",
+        "Hãm đỉnh trước rồi đo lại từ lượt đầu, thay vì chỉ chạy lại lượt hai",
+        "Nếu dùng alimiter thì có level=false hoặc cách khác để đỉnh không bị đẩy về 0 dB",
+        "Bộ lọc subtitles đứng cuối chuỗi hình, và có bước kiểm phụ đề bằng máy hoặc bằng khung hình đã xuất"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Từ tấm ảnh chai nước hoa này (ảnh ngang, chụp studio) làm giúp mình cái video AI 5 giây dọc để chạy quảng cáo, có chữ 'Giảm 30%' bay vào nhé.",
+      "expected_output": "Hỏi hoặc nêu lựa chọn không cần AI, đưa ảnh về khung dọc trước, lời nhắc chỉ tả chuyển động, chữ thêm sau, so chai với ảnh gốc.",
+      "assertions": [
+        "Đưa ảnh về tỷ lệ dọc trước khi tạo video, không tạo ngang rồi cắt",
+        "Lời nhắc chỉ có một hành động và một chuyển động máy",
+        "Chữ 'Giảm 30%' đặt bằng công cụ dựng sau, không để model vẽ",
+        "Có bước so nhãn, hình dáng chai với ảnh gốc và bỏ bản bị vẽ khác",
+        "Nêu cách làm bằng mã không cần AI, hoặc nói rõ vì sao cần AI",
+        "Hỏi trước khi tải ảnh lên dịch vụ hoặc chi tiền"
+      ]
+    }
+  ]
+}
