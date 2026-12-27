@@ -11,11 +11,14 @@ from pathlib import Path
 import re
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_catalog_views import cell, summary  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 THRESHOLD = 6
 DATA_PATH = "src/stored_kb/data/adoption.json"
 REPO_BLOB = "https://github.com/www-donghanhcungban-org/stored/blob/main/"
-RUBRIC_VERSION = "v1"
+RUBRIC_VERSION = "v2"
 HEADER = "<!-- File sinh tự động bởi scripts/build_adoption.py; sửa data/projects.json rồi chạy lại. -->\n\n"
 LEVEL_VI = {
     "code-read": "đọc mã",
@@ -152,44 +155,76 @@ INTEGRATION = re.compile(
     r"SKILL\.md|\bMCP\b|\bCLI\b|\bhook\b|plugin|\bSDK\b|\bAPI\b|docker|\bnpm\b|\bpip\b|\bcargo\b",
     re.I,
 )
-FLAGS = [
-    (
-        "archived",
-        "đã archive / ngừng bảo trì",
-        re.compile(r"archived|ngừng bảo trì|deprecated|bị archive|đã archive", re.I),
-    ),
-    ("unverified", "có điểm ghi (chưa xác minh)", re.compile(r"chưa xác minh", re.I)),
-    (
-        "own-license",
-        "có phần mang license riêng",
-        re.compile(r"license riêng|giấy phép riêng|license tùy chỉnh", re.I),
-    ),
-    (
-        "no-license",
-        "không có license rõ",
-        re.compile(r"không có LICENSE|chưa thấy LICENSE", re.I),
-    ),
-]
-NO_RIGHTS = re.compile(
-    r"proprietary|không có license|không rõ|(^|[^a-z])nc([^a-z]|$)|non-?commercial|-nd|busl|elastic|sustainable use|"
-    r"commons clause|tùy chỉnh|source-available|fair-code",
+# "GitHub API" trong ghi chú là nơi lấy số sao, không phải bề mặt tích hợp của dự án.
+SOURCE_API = re.compile(r"GitHub (search |REST )?API|API (của )?GitHub", re.I)
+# Trạng thái bảo trì là trường `maintenance` do người điền; không suy từ câu chữ của ghi chú
+# (chữ "deprecated" hay nói về một thành phần cũ, và nhiều câu là phủ định).
+MAINTENANCE = {
+    "archived": "đã lưu trữ (archived)",
+    "unmaintained": "ngừng bảo trì",
+}
+UNVERIFIED = re.compile(r"chưa xác minh", re.I)
+
+# Giấy phép xét theo phần đứng đầu chuỗi (phần lõi), rồi mới xét điều kiện đi kèm.
+PREFIX = re.compile(r"^(the |song giấy phép |giấy phép kép |kép |chủ yếu |mã )", re.I)
+PERMISSIVE = re.compile(
+    r"^(mit|apache|bsd|isc|unlicense|cc0|0bsd|wtfpl|zlib|bsl-1\.0|boost|postgresql|psf|python-2|sil open font|ofl|"
+    r"ms-pl|mulanpsl|blueoak|ncsa|ruby license)\b",
     re.I,
 )
-PARTIAL = re.compile(r"gpl|agpl|lgpl|mpl|epl|eupl|cc-by|creative commons|riêng", re.I)
-PERMISSIVE = re.compile(
-    r"^(mit|apache|bsd|isc|unlicense|cc0|0bsd|wtfpl|zlib|mit-0)", re.I
+COPYLEFT = re.compile(
+    r"^((gnu )?(affero |lesser )?general public|gnu |[al]?gpl|mpl|mozilla public|epl|eclipse public|eupl|osl-|afl-|cecill|osmc-pl|"
+    r"cc[- ]by(?![- ](nc|nd))|creative commons (attribution|by)(?!.{0,20}(non|nc|nd)))",
+    re.I,
 )
+# Điều khoản phủ lên cả phần lõi: không còn là quyền tái dùng tự do.
+WHOLE = re.compile(r"commons clause|chỉ dùng cá nhân|chỉ phi thương mại", re.I)
+MIXED = re.compile(
+    r"gpl|enterprise|commercial|thương mại|source[- ]available|polyform|busl|bsl-1\.1|business source|sspl|\bfsl|elastic|"
+    r"openrail|proprietary|độc quyền|đóng nguồn|\bđóng\b(?! góp)|\bee\b|\bn[cd]\b|riêng|sửa đổi|modified|điều kiện|điều khoản bổ sung|chưa rõ|không có license|"
+    r"mpl|model (open source )?license|(?<!specification )community license|license agreement|timescale|tailwind ui|bpmn\.io|©|không phải nguồn mở",
+    re.I,
+)
+# Người dùng được chọn một trong các giấy phép.
+CHOICE = re.compile(r"\bhoặc\b|\bOR\b|tu[ỳỷ] chọn|tùy chọn|chọn một")
+
+
+# Tên, logo là nhãn hiệu: không làm hẹp quyền dùng mã.
+BRAND = re.compile(r"(tài sản thương hiệu|tên và logo)[^;,)]*", re.I)
+
+
+def mixed(lic):
+    """Lõi dễ dãi nhưng có phần theo giấy phép khác. Quyền chọn giấy phép chỉ miễn cho chính phần được chọn."""
+    lic = BRAND.sub("", PREFIX.sub("", lic.strip()))
+    first = re.split(r"[;,(+]", lic, maxsplit=1)[0]
+    rest = lic[len(first) :] if CHOICE.search(first) else lic
+    return bool(PERMISSIVE.match(lic) and MIXED.search(rest))
 
 
 def rights(p):
+    lic = PREFIX.sub("", (p.get("license") or "").strip())
+    if not p.get("open_source") or not lic or WHOLE.search(lic):
+        return 0
+    if PERMISSIVE.match(lic):
+        return 1 if mixed(lic) else 2
+    return 1 if COPYLEFT.match(lic) else 0
+
+
+def flags_of(p, rt):
+    """Cờ rủi ro: (khóa, nhãn)."""
     lic = p.get("license") or ""
-    if not p.get("open_source") or not lic:
-        return 0
-    if NO_RIGHTS.search(lic):
-        return 0
-    if PERMISSIVE.match(lic) and not re.search(r"riêng", lic):
-        return 2
-    return 1 if PARTIAL.search(lic) or PERMISSIVE.match(lic) else 0
+    out = []
+    if p.get("maintenance") in MAINTENANCE:
+        out.append((p["maintenance"], MAINTENANCE[p["maintenance"]]))
+    if UNVERIFIED.search(f"{p.get('notes') or ''} {lic}"):
+        out.append(("unverified", "có điểm ghi (chưa xác minh)"))
+    if mixed(lic) or re.search(r"license riêng|giấy phép riêng|license tùy chỉnh", lic, re.I):
+        out.append(("own-license", "có phần mang license riêng"))
+    if rt == 0 and (
+        not lic or re.search(r"không có|chưa thấy|không rõ|chưa rõ", lic, re.I)
+    ):
+        out.append(("no-license", "không có license rõ"))
+    return out
 
 
 def tier(category):
@@ -198,20 +233,17 @@ def tier(category):
 
 def score(p):
     notes = p.get("notes") or ""
-    applic = min(3, tier(p["category"]) + bool(INTEGRATION.search(notes)))
+    surface = p.get("integration") or INTEGRATION.search(SOURCE_API.sub("", notes))
+    applic = min(3, tier(p["category"]) + bool(surface))
     evidence = LEVEL_PTS.get(p.get("verification_level") or "", 0)
     rt = rights(p)
-    flags = [
-        (k, label)
-        for k, label, rx in FLAGS
-        if rx.search(notes) or rx.search(p.get("license") or "")
-    ]
+    flags = flags_of(p, rt)
     risk = 0 if flags else 1
     total = applic + evidence + rt + risk
     caps = []
-    if any(k == "archived" for k, _ in flags) and total > 5:
+    if any(k in MAINTENANCE for k, _ in flags) and total > 5:
         total = 5
-        caps.append("archived → tối đa 5")
+        caps.append("đã lưu trữ hoặc ngừng bảo trì → tối đa 5")
     if rt == 0 and total > 7:
         total = 7
         caps.append("không có quyền tái dùng rõ → tối đa 7")
@@ -226,22 +258,6 @@ def score(p):
         "flags": [label for _, label in flags],
         "caps": caps,
     }
-
-
-def cell(text):
-    return (
-        str(text)
-        .replace("\\", "\\\\")
-        .replace("*", "\\*")
-        .replace("|", "\\|")
-        .replace("\n", " ")
-        .strip()
-    )
-
-
-def summary(notes, limit=150):
-    s = re.split(r"(?<=[.;])\s", (notes or "").strip(), maxsplit=1)[0]
-    return s if len(s) <= limit else s[: limit - 1].rstrip() + "…"
 
 
 def build(root):
@@ -275,7 +291,7 @@ def build(root):
                 "profile": p.get("profile_anchor") or p.get("profile_path"),
                 "profile_url": REPO_BLOB
                 + (p.get("profile_anchor") or p.get("profile_path")),
-                "summary": summary(p.get("notes")),
+                "summary": summary(p, 150),
             }
         )
     items.sort(
@@ -288,6 +304,7 @@ def build(root):
         "source_count": len(data["projects"]),
         "source_snapshot_date": data["meta"]["snapshot_date"],
         "kept": len(items),
+        "taxonomy": {g: sorted(gv["categories"]) for g, gv in sorted(tax["groups"].items())},
         "score_distribution": {str(k): dist[k] for k in sorted(dist, reverse=True)},
     }
     files[DATA_PATH] = (
@@ -385,12 +402,12 @@ Xem [TOP.md](TOP.md) cho các mục từ 8 điểm. Dữ liệu máy đọc: [ad
 
 | Tiêu chí | Điểm | Cách tính |
 |---|---|---|
-| Khả năng áp dụng | 0-3 | Hạng danh mục: A = 2 (skill, harness, giao thức, cổng chất lượng, bộ nhớ, sandbox, eval, bảo mật, agent, quy trình), B = 1 (công cụ/thư viện tích hợp được), C = 0 (tài liệu học, danh sách tuyển chọn, miền chuyên biệt, công cụ đóng, huấn luyện model). Cộng 1 nếu ghi chú nêu bề mặt tích hợp (SKILL.md, MCP, CLI, hook, plugin, SDK, API, docker, npm, pip). Tối đa 3 |
+| Khả năng áp dụng | 0-3 | Hạng danh mục: A = 2 (skill, harness, giao thức, cổng chất lượng, bộ nhớ, sandbox, eval, bảo mật, agent, quy trình), B = 1 (công cụ/thư viện tích hợp được), C = 0 (tài liệu học, danh sách tuyển chọn, miền chuyên biệt, công cụ đóng, huấn luyện model). Cộng 1 nếu trường `integration` hoặc ghi chú nêu bề mặt tích hợp (SKILL.md, MCP, CLI, hook, plugin, SDK, API, docker, npm, pip); chữ “GitHub API” ghi nguồn số sao không tính. Tối đa 3 |
 | Bằng chứng | 0-4 | `docs-read` 0 (mới đọc tài liệu, chưa đủ để áp dụng), `code-read` 3, `checks-run`/`reproduced` 4 |
-| Quyền tái dùng | 0-2 | Mã nguồn mở, license dễ dãi (MIT, Apache, BSD, ISC, CC0, Unlicense…) 2; copyleft hoặc có phần license riêng 1; không license, độc quyền, phi thương mại, source-available 0 |
-| Không có cờ rủi ro | 0-1 | 1 nếu ghi chú không có: đã archive/ngừng bảo trì, "(chưa xác minh)", phần mang license riêng, không có LICENSE |
+| Quyền tái dùng | 0-2 | Xét phần lõi đứng đầu chuỗi license: dễ dãi (MIT, Apache, BSD, ISC, CC0, Unlicense…) hoặc được chọn một giấy phép dễ dãi 2; copyleft, hay lõi dễ dãi nhưng có thư mục hoặc phần theo giấy phép khác (enterprise, thương mại, GPL, model, bị sửa đổi) 1; không license, độc quyền, phi thương mại, source-available 0 |
+| Không có cờ rủi ro | 0-1 | 1 nếu không có cờ nào: trường `maintenance` là `archived` hoặc `unmaintained`, ghi chú hoặc license có "(chưa xác minh)", lõi dễ dãi nhưng có phần theo giấy phép khác, không có license rõ |
 
-**Trần:** hồ sơ có cờ archive tối đa 5; không có quyền tái dùng rõ (0 điểm quyền) tối đa 7. Mọi điểm nằm trong khoảng 1-10.
+**Trần:** hồ sơ đã lưu trữ hoặc ngừng bảo trì tối đa 5; không có quyền tái dùng rõ (0 điểm quyền) tối đa 7. Mọi điểm nằm trong khoảng 1-10.
 
 **Giới hạn đã biết**
 
@@ -398,6 +415,8 @@ Xem [TOP.md](TOP.md) cho các mục từ 8 điểm. Dữ liệu máy đọc: [ad
 - Số sao không được tính (catalog ghi rõ sao không đại diện chất lượng).
 - Hồ sơ cũ mới ở mức `docs-read` có điểm bằng chứng thấp hơn mã đã đọc; đọc mã thêm sẽ nâng điểm, đây là chủ ý để ưu tiên việc đọc lại.
 - Hạng danh mục là xấp xỉ: một công cụ hạng C có thể rất hợp một dự án cụ thể. Tra catalog đầy đủ khi tác vụ của bạn không có trong lớp này.
+- `maintenance` lấy từ trạng thái archived của GitHub ở ngày `meta.maintenance_checked_at` và từ câu của chính tác giả; repo ngừng sau ngày đó hoặc ngừng mà không nói thì chưa có cờ.
+- Bề mặt tích hợp ưu tiên trường `integration`; hồ sơ chưa có trường thì dò chữ trong ghi chú, nên vài mục được cộng nhầm vì ghi chú nhắc tên tệp như `Cargo.toml`. Mọi hồ sơ từ 5 điểm mà ghi chú không nhắc bề mặt nào đã được đọc README để điền trường (27/12/2026).
 - Chuỗi license và ghi chú là văn bản tự do; phân loại bằng mẫu chuỗi có thể sai ở ca lạ. Sai lệch thì sửa hồ sơ gốc, không sửa điểm bằng tay.
 """
     )
@@ -406,21 +425,23 @@ Xem [TOP.md](TOP.md) cho các mục từ 8 điểm. Dữ liệu máy đọc: [ad
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--root", type=Path, default=ROOT)
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    files = build(ROOT)
-    out = ROOT / "adoption"
+    root = args.root.resolve()
+    files = build(root)
+    out = root / "adoption"
     if args.check:
         bad = []
         for rel, text in files.items():
-            f = ROOT / rel
+            f = root / rel
             if not f.exists() or f.read_text(encoding="utf-8") != text:
                 bad.append(rel)
         if out.exists():
             bad += [
-                str(f.relative_to(ROOT))
+                str(f.relative_to(root))
                 for f in out.rglob("*")
-                if f.is_file() and str(f.relative_to(ROOT)) not in files
+                if f.is_file() and str(f.relative_to(root)) not in files
             ]
         if bad:
             print(
@@ -434,11 +455,11 @@ def main():
     removed = 0
     if out.exists():
         for f in out.rglob("*"):
-            if f.is_file() and str(f.relative_to(ROOT)) not in files:
+            if f.is_file() and str(f.relative_to(root)) not in files:
                 f.unlink()
                 removed += 1
     for rel, text in files.items():
-        f = ROOT / rel
+        f = root / rel
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(text, encoding="utf-8")
     print(f"Đã ghi {len(files)} file, xóa {removed} file thừa.")

@@ -38,6 +38,11 @@
         },
         "note": {
           "type": "string"
+        },
+        "maintenance_checked_at": {
+          "type": "string",
+          "format": "date",
+          "description": "Ngày đối chiếu trạng thái archived của mọi repo với GitHub."
         }
       }
     },
@@ -134,6 +139,37 @@
               "type": "string",
               "format": "uri"
             }
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 150,
+            "description": "Một câu: dự án là gì, dùng để làm gì. Có trường này thì catalog/ và adoption/ dùng nó thay cho câu đầu của notes."
+          },
+          "maintenance": {
+            "enum": [
+              "archived",
+              "unmaintained"
+            ],
+            "description": "archived: GitHub báo repo đã lưu trữ, hoặc tác giả tuyên bố đóng. unmaintained: tác giả nói ngừng bảo trì. Repo còn sống thì không có trường này."
+          },
+          "integration": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "skill",
+                "plugin",
+                "mcp",
+                "cli",
+                "sdk",
+                "api",
+                "docker",
+                "ci"
+              ]
+            },
+            "description": "Cách gắn vào dự án khác, lấy từ hồ sơ hoặc README/manifest của dự án. Không có trường nghĩa là chưa xét hoặc README không nêu, không phải không gắn được."
           }
         },
         "anyOf": [
@@ -204,7 +240,8 @@
               ]
             }
           }
-        ]
+        ],
+        "additionalProperties": false
       }
     }
   }

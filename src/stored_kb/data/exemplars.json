@@ -680,7 +680,7 @@
       "type": "test",
       "name": "Playwright: bố cục test, quy tắc một khía cạnh một test, ranh giới DEPS",
       "repo": "microsoft/playwright",
-      "url": "https://github.com/microsoft/playwright/blob/main/AGENTS.md",
+      "url": "https://github.com/microsoft/playwright/blob/41a99d723a042d28b14f413bf5c13fea2d487f71/AGENTS.md",
       "exemplar_of": "Khuôn chỉ dẫn agent chọn thư mục test theo fixture cần dùng và viết test hồi quy không có setup thủ công.",
       "why_good": [
         "AGENTS.md có bảng thư mục test (page, library, playwright-test, mcp) với cột import và fixture chính, kèm một Decision rule chọn thư mục theo việc test cần browser/context hay chỉ page + server.",
@@ -1111,7 +1111,7 @@
       "type": "docs",
       "name": "Prometheus: AGENTS.md rút từ review của maintainer + docs/stability.md",
       "repo": "prometheus/prometheus",
-      "url": "https://github.com/prometheus/prometheus/blob/main/AGENTS.md",
+      "url": "https://github.com/prometheus/prometheus/blob/153df76876f37533bff564c74e361a04578ae3dd/AGENTS.md",
       "exemplar_of": "Khuôn hướng dẫn đóng góp cho agent gồm tiền tố tiêu đề PR, khối release-notes, luật benchmark, kèm tài liệu cam kết ổn định API.",
       "why_good": [
         "AGENTS.md (176 dòng) tự nêu nguồn: các mẫu rút từ review PR đã merge; tiêu đề PR theo `area: short description` kèm danh sách tiền tố vùng (tsdb, promql, discovery/<name>...).",
@@ -1212,7 +1212,7 @@
       "type": "edu",
       "name": "Rustlings: bài tập lỗi biên dịch + lời giải có chú thích + info.toml",
       "repo": "rust-lang/rustlings",
-      "url": "https://github.com/rust-lang/rustlings/blob/main/CONTRIBUTING.md",
+      "url": "https://github.com/rust-lang/rustlings/blob/e636ebeffee74f77b0bb1d6efa6e3f530447fa51/CONTRIBUTING.md",
       "exemplar_of": "Khuôn bài tập lập trình tự học: một tệp lỗi có dấu TODO, một tệp lời giải giải thích, một bản ghi metadata kèm gợi ý.",
       "why_good": [
         "Thấy đúng 95 tệp .rs trong exercises/ (25 thư mục chủ đề 00_intro..24_async), 95 tệp trong solutions/ và 95 khối [[exercises]] trong info.toml: ba nơi khớp 1-1.",
@@ -1800,7 +1800,7 @@
       "type": "test",
       "name": "Jest: chỉ dẫn agent tách test đơn vị và e2e, cạm bẫy snapshot/Windows",
       "repo": "jestjs/jest",
-      "url": "https://github.com/jestjs/jest/blob/main/.github/copilot-instructions.md",
+      "url": "https://github.com/jestjs/jest/blob/a47fa649a8f20e79f7740d59941e2388cfe89a51/.github/copilot-instructions.md",
       "exemplar_of": "Khuôn chỉ dẫn ghi những cạm bẫy test có thật (snapshot ANSI, đường dẫn Windows, flake) và quy tắc riêng cho e2e.",
       "why_good": [
         "copilot-instructions.md (CLAUDE.md chỉ import nó) nói rõ test đơn vị chạy từ src qua babel-jest còn e2e chạy trên build, nên phải yarn build:js sau khi sửa gói khác.",
@@ -2041,7 +2041,7 @@
       "type": "security",
       "name": "Trivy secret scanner: quét luồng có chồng lấn, lọc từ khoá Aho-Corasick và allow-rule",
       "repo": "aquasecurity/trivy",
-      "url": "https://github.com/aquasecurity/trivy/tree/main/pkg/fanal/secret",
+      "url": "https://github.com/aquasecurity/trivy/tree/d44b6ba48c7fcb34d97fb7e79295697a1aab8678/pkg/fanal/secret",
       "exemplar_of": "Khuôn bộ quét bí mật hiệu năng cao trong công cụ lớn: quét theo khối có chồng lấn, lọc quy tắc bằng từ khoá trước regex, bỏ qua đường dẫn nhiễu và che bí mật khi in.",
       "why_good": [
         "scanner.go đặt hằng có lý do ngay trên đầu: DefaultBufferSize = 64 * 1024 và DefaultOverlap = 4096, chú thích rằng chồng lấn 4 KB đủ cho khoá RSA 4096-bit nên bí mật nằm ngang ranh giới khối không bị bỏ sót.",
@@ -2088,7 +2088,7 @@
       "type": "security",
       "name": "Trivy: nguyên tắc dự án + kiểm thử tích hợp bằng golden file",
       "repo": "aquasecurity/trivy",
-      "url": "https://github.com/aquasecurity/trivy/blob/main/integration/README.md",
+      "url": "https://github.com/aquasecurity/trivy/blob/d44b6ba48c7fcb34d97fb7e79295697a1aab8678/integration/README.md",
       "exemplar_of": "Khuôn quản trị công cụ bảo mật: nguyên tắc từ chối tính năng, quy tắc review PR, và chiến lược golden file một-nguồn-chính.",
       "why_good": [
         "docs/community/principles.md nêu 5 nguyên tắc cốt lõi (phân tích tĩnh, một binary không phụ thuộc, không cần cài đặt, tập trung bảo mật, phát hiện trạng thái không chủ ý) và mục 'Out of Scope Features' để từ chối đề xuất.",
@@ -2235,7 +2235,7 @@
       "type": "test",
       "name": "GoogleTest: primer assertion fatal/nonfatal và mô hình kỳ vọng của gMock",
       "repo": "google/googletest",
-      "url": "https://github.com/google/googletest/blob/main/docs/primer.md",
+      "url": "https://github.com/google/googletest/blob/784e0bed096412f1ce2e623283478ad0019411a8/docs/primer.md",
       "exemplar_of": "Khuôn tài liệu và mẫu test C++: ASSERT dừng, EXPECT tiếp tục, kỳ vọng mock dính (sticky) và quy ước ca biên.",
       "why_good": [
         "docs/primer.md giải thích cặp ASSERT_* (fatal, dừng hàm) và EXPECT_* (nonfatal) kèm lý do: ưu tiên EXPECT để báo nhiều lỗi một lượt, ASSERT khi không thể tiếp tục.",
@@ -2573,7 +2573,7 @@
       "type": "game",
       "name": "raylib — CONVENTIONS.md (quy ước mã C và bố cục tài nguyên game)",
       "repo": "raysan5/raylib",
-      "url": "https://github.com/raysan5/raylib/blob/master/CONVENTIONS.md",
+      "url": "https://github.com/raysan5/raylib/blob/2b48faf0e3e8aeea97e0e4c5df8b47b586baf49f/CONVENTIONS.md",
       "exemplar_of": "Khuôn quy ước đặt tên/định dạng cho thư viện C game dạy học, kèm cách chia thư mục tài nguyên theo thời điểm nạp.",
       "why_good": [
         "CONVENTIONS.md mở đầu bằng bảng một dòng cho mỗi phần tử mã (Defines, Macros, Variables, Struct, Functions...) với cột Convention và Example, nên agent tra được ngay không phải suy luận; ví dụ hàm TitleCase (InitWindow), biến lowerCase, hằng enum ALL_CAPS.",
@@ -2618,7 +2618,7 @@
       "type": "game",
       "name": "raylib — mẫu ví dụ một tệp (core_2d_camera.c) và bảng chỉ mục ví dụ",
       "repo": "raysan5/raylib",
-      "url": "https://github.com/raysan5/raylib/blob/master/examples/core/core_2d_camera.c",
+      "url": "https://github.com/raysan5/raylib/blob/2b48faf0e3e8aeea97e0e4c5df8b47b586baf49f/examples/core/core_2d_camera.c",
       "exemplar_of": "Khuôn một ví dụ game C tự đủ trong một tệp: header có mức độ khó, vòng lặp Initialization/Update/Draw/De-Initialization, và bảng chỉ mục ví dụ theo module.",
       "why_good": [
         "examples/core/core_2d_camera.c mở bằng khối chú thích cố định: tên module, `Example complexity rating: [★★☆☆] 2/4`, phiên bản tạo/cập nhật và dòng license zlib, nên người đọc biết độ khó và quyền dùng trước khi đọc mã.",
@@ -2760,7 +2760,7 @@
       "type": "security",
       "name": "Gitleaks: luật phát hiện bí mật sinh từ Go, bắt buộc có ca đúng/sai",
       "repo": "gitleaks/gitleaks",
-      "url": "https://github.com/gitleaks/gitleaks/blob/master/CONTRIBUTING.md",
+      "url": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/CONTRIBUTING.md",
       "exemplar_of": "Khuôn định nghĩa luật quét bí mật bằng mã: mỗi luật tự kiểm true/false positive khi sinh cấu hình TOML.",
       "why_good": [
         "cmd/generate/config/rules/ có 132 tệp mỗi nhà cung cấp; mỗi hàm luật gồm RuleID, Description, Regex, Keywords rồi `utils.Validate(r, tps, fps)`.",
@@ -2932,7 +2932,7 @@
         "docs/index.html",
         "LICENSE"
       ],
-      "catalog_id": null,
+      "catalog_id": "docsify",
       "sources": [
         "https://github.com/docsifyjs/docsify/blob/c424cd544220fe0764e4be8016a011a19a1bef0c/src/themes/shared/_vars.css",
         "https://github.com/docsifyjs/docsify/blob/c424cd544220fe0764e4be8016a011a19a1bef0c/src/themes/shared/_mq.css",
@@ -3242,7 +3242,7 @@
       "type": "test",
       "name": "Locust: ví dụ locustfile (kiểm phản hồi, hình dạng tải, dừng theo ngưỡng)",
       "repo": "locustio/locust",
-      "url": "https://github.com/locustio/locust/blob/master/examples/response_validations.py",
+      "url": "https://github.com/locustio/locust/blob/95cad0ba06979bcaacdcfd595d3bcc7c0567b601/examples/response_validations.py",
       "exemplar_of": "Khuôn viết kịch bản kiểm tải: xác nhận phản hồi có lý do, hình dạng tải theo giai đoạn và dừng khi vượt ngưỡng lỗi.",
       "why_good": [
         "examples/response_validations.py đối chiếu BadUser (không kiểm gì) với GoodUser dùng resp.failure(...) kèm lý do cụ thể cho từng bước, và RescheduleTask để bỏ tác vụ khi có request lỗi.",
@@ -3337,7 +3337,7 @@
       "type": "test",
       "name": "testify: một bộ assertion sinh ra nhiều biến thể bằng codegen, cùng suite và mock",
       "repo": "stretchr/testify",
-      "url": "https://github.com/stretchr/testify/blob/master/assert/assertions.go",
+      "url": "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/assert/assertions.go",
       "exemplar_of": "Khuôn thư viện assertion Go: giao diện TestingT tối thiểu, bản require sinh từ bản assert, và suite/mock có hook tùy chọn.",
       "why_good": [
         "assert/assertions.go định nghĩa giao diện TestingT nhỏ và tHelper tùy chọn; mọi assertion nhận TestingT nên dùng được với mock của testing.T.",
@@ -3367,7 +3367,7 @@
         "mock/mock.go",
         "assert/assertion_format.go.tmpl"
       ],
-      "catalog_id": null,
+      "catalog_id": "stretchr-testify",
       "sources": [
         "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/assert/assertions.go",
         "https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/require/require.go.tmpl",
@@ -3389,7 +3389,7 @@
       "type": "game",
       "name": "libGDX — ApplicationListener/Gdx và backend headless để test",
       "repo": "libgdx/libgdx",
-      "url": "https://github.com/libgdx/libgdx/blob/master/gdx/src/com/badlogic/gdx/ApplicationListener.java",
+      "url": "https://github.com/libgdx/libgdx/blob/3879c4e3d59ce0bb483fa0d4c1e751c6748daf73/gdx/src/com/badlogic/gdx/ApplicationListener.java",
       "exemplar_of": "Khuôn trừu tượng hóa nền tảng cho game đa nền: một giao diện vòng đời, các hệ con truy cập tĩnh qua Gdx, và backend giả để chạy không đồ họa.",
       "why_good": [
         "ApplicationListener.java chỉ có sáu hàm vòng đời (create, resize, render, pause, resume, dispose) và ghi rõ mọi hàm chạy ở luồng có OpenGL context, vòng đời theo Android activity và mô phỏng lại trên desktop.",
@@ -4050,7 +4050,7 @@
       "type": "test",
       "name": "Catch2: baseline approval có chuẩn hóa và test script cho hành vi runner",
       "repo": "catchorg/Catch2",
-      "url": "https://github.com/catchorg/Catch2/blob/devel/tools/scripts/approvalTests.py",
+      "url": "https://github.com/catchorg/Catch2/blob/d516f21139b479f28b4feb20829e8bb77c602bda/tools/scripts/approvalTests.py",
       "exemplar_of": "Khuôn kiểm thử đầu ra reporter bằng file approved.txt, chuẩn hóa phần dao động, cộng test script cho thứ tự ngẫu nhiên.",
       "why_good": [
         "tools/scripts/approvalTests.py so đầu ra thật của SelfTest với tests/SelfTest/Baselines/*.approved.txt, trước đó chuẩn hóa số dòng, hex, thời lượng (junitDurationsParser), timestamp, phiên bản.",
@@ -4077,7 +4077,7 @@
         "tests/TestScripts/testRandomOrder.py",
         "docs/test-cases-and-sections.md"
       ],
-      "catalog_id": null,
+      "catalog_id": "catchorg-catch2",
       "sources": [
         "https://github.com/catchorg/Catch2/blob/d516f21139b479f28b4feb20829e8bb77c602bda/tools/scripts/approvalTests.py",
         "https://github.com/catchorg/Catch2/blob/d516f21139b479f28b4feb20829e8bb77c602bda/tests/CMakeLists.txt",
@@ -4486,7 +4486,7 @@
       "type": "prompt",
       "name": "React Email: skill cho agent kèm kịch bản test baseline/regression",
       "repo": "resend/react-email",
-      "url": "https://github.com/resend/react-email/tree/canary/skills/react-email",
+      "url": "https://github.com/resend/react-email/tree/d8f229df6afcb7d7ed3bd552650ab1f04b44bcf4/skills/react-email",
       "exemplar_of": "Khuôn skill miền hẹp (email HTML): quy tắc cứng theo giới hạn client, câu hỏi làm rõ trước khi viết mã, và TESTS.md đo hành vi agent có/không có skill.",
       "why_good": [
         "SKILL.md (400 dòng) có frontmatter name/description kèm giấy phép và version, mô tả liệt kê tình huống kích hoạt (welcome, reset mật khẩu, đơn hàng...).",
@@ -4720,7 +4720,7 @@
       "type": "game",
       "name": "SDL3 — luật viết tài liệu API trong header (wikiheaders)",
       "repo": "libsdl-org/SDL",
-      "url": "https://github.com/libsdl-org/SDL/blob/main/docs/README-documentation-rules.md",
+      "url": "https://github.com/libsdl-org/SDL/blob/bc7c64216940c5ee76ac3664de43e0b229cefded/docs/README-documentation-rules.md",
       "exemplar_of": "Khuôn tài liệu tham chiếu API C một nguồn: bình luận trong header đồng bộ hai chiều với wiki, có tag bắt buộc và quy tắc ngắn gọn.",
       "why_good": [
         "docs/README-documentation-rules.md (481 dòng) coi tài liệu là mã có bộ phân tích: tiêu đề 'Don't taunt wikiheaders', bình luận `/**` phải bắt đầu ở cột đầu, chỉ hỗ trợ tập tag nhỏ (`\\param`, `\\returns`, `\\sa`, `\\since`, `\\threadsafety`, `\\deprecated`).",
@@ -4767,7 +4767,7 @@
       "type": "game",
       "name": "SDL3 — vòng đời ứng dụng bằng callback và khuôn example template.c",
       "repo": "libsdl-org/SDL",
-      "url": "https://github.com/libsdl-org/SDL/blob/main/docs/README-main-functions.md",
+      "url": "https://github.com/libsdl-org/SDL/blob/bc7c64216940c5ee76ac3664de43e0b229cefded/docs/README-main-functions.md",
       "exemplar_of": "Khuôn chia chương trình game thành bốn callback (khởi tạo, sự kiện, một frame, dọn dẹp) chạy được trên mọi nền tảng kể cả web.",
       "why_good": [
         "docs/README-main-functions.md mô tả bốn hàm SDL_AppInit, SDL_AppEvent, SDL_AppIterate, SDL_AppQuit và quy ước trả về SDL_APP_CONTINUE/SUCCESS/FAILURE; nói rõ không tự gọi SDL_PollEvent mà để SDL quản lý.",
@@ -4956,7 +4956,7 @@
       "type": "game",
       "name": "EnTT — Crash Course ECS (docs/md/entity.md): quyết định thiết kế và đánh đổi",
       "repo": "skypjack/entt",
-      "url": "https://github.com/skypjack/entt/blob/master/docs/md/entity.md",
+      "url": "https://github.com/skypjack/entt/blob/ace774301958a876175cf65e6987f8c9a922788a/docs/md/entity.md",
       "exemplar_of": "Khuôn tài liệu hướng dẫn thư viện ECS: mở bằng 'Design decisions' có đánh đổi rõ, rồi đi từ registry tới storage, view và group.",
       "why_good": [
         "docs/md/entity.md (2444 dòng) có mục lục và mở bằng bốn quyết định thiết kế đặt tên cụ thể: 'Type-less and bitset-free', 'Build your own', 'Pay per use', 'All or nothing', mỗi mục giải thích đánh đổi bộ nhớ/hiệu năng.",
@@ -5001,7 +5001,7 @@
       "type": "game",
       "name": "EnTT — test cái chết (death test) cho assert và macro ENTT_ASSERT",
       "repo": "skypjack/entt",
-      "url": "https://github.com/skypjack/entt/blob/master/test/entt/entity/sparse_set.cpp",
+      "url": "https://github.com/skypjack/entt/blob/ace774301958a876175cf65e6987f8c9a922788a/test/entt/entity/sparse_set.cpp",
       "exemplar_of": "Khuôn test thư viện C++ cho tiền điều kiện: assert có thể tắt, test chết chỉ chạy ở bản debug, phủ mọi chính sách xóa.",
       "why_good": [
         "src/entt/config/config.h cho `ENTT_ASSERT(condition, msg)` mặc định là `assert(((condition) && (msg)))` và biến thành `(void(0))` khi định nghĩa ENTT_DISABLE_ASSERT, nên thông điệp lỗi đi kèm điều kiện và người dùng tắt/ghi đè được.",
@@ -5244,7 +5244,7 @@
       "type": "obs",
       "name": "OpenTelemetry semantic-conventions: chính sách Rego cục bộ có test",
       "repo": "open-telemetry/semantic-conventions",
-      "url": "https://github.com/open-telemetry/semantic-conventions/tree/main/policies",
+      "url": "https://github.com/open-telemetry/semantic-conventions/tree/5f5350e159024f28fee9ed7eae5e525671677d6b/policies",
       "exemplar_of": "Khuôn viết quy ước đặt tên/telemetry như dữ liệu YAML, cộng luật kiểm bằng Rego có unit test riêng.",
       "why_good": [
         "policies/README.md phân định rõ: phần lớn luật uỷ quyền cho gói weaver-packages dùng chung (naming_conventions, stability, backwards-compatibility...); chỉ giữ 5 luật cục bộ (brief, reference_attributes, metric_instrument_async, unbounded_attributes, namespace_ownership) và giải thích vì sao từng luật ở lại.",
@@ -5600,7 +5600,7 @@
       "type": "edu",
       "name": "Generative AI for Beginners: cấu trúc bài học + AGENTS.md cho giáo trình",
       "repo": "microsoft/generative-ai-for-beginners",
-      "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/AGENTS.md",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/899f0de456385848e639b37ec639ad6ea097f97a/AGENTS.md",
       "exemplar_of": "Khuôn giáo trình nhiều bài (Learn/Build) với mẫu README bài học cố định, hướng dẫn học và test cho tiện ích dùng chung.",
       "why_good": [
         "Có 22 thư mục bài đánh số 00-21; STUDY_GUIDE.md gán mỗi bài nhãn Learn hoặc Build và đưa 5 lộ trình (Foundations, Build your first apps, Low code, Ship responsibly, Go further) kèm quy trình học 5 bước.",
@@ -5742,7 +5742,7 @@
       "type": "edu",
       "name": "ML for Beginners: thư mục bài học, quiz kiểm dữ liệu, báo cáo sức khoẻ trung thực",
       "repo": "microsoft/ML-For-Beginners",
-      "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/AGENTS.md",
+      "url": "https://github.com/microsoft/ML-For-Beginners/blob/85988824debace5f01a9fef79f1f5cb9f862f81a/AGENTS.md",
       "exemplar_of": "Khuôn giáo trình ML: mỗi bài một thư mục chuẩn (README, notebook, solution, assignment, quiz), có quy tắc cho agent và báo cáo kiểm kê sạch lỗi.",
       "why_good": [
         "AGENTS.md (141 dòng) mô tả thư mục bài chuẩn: README.md, notebook.ipynb, solution/ (Python và R), assignment.md, images/; cấm sửa translations/ do công cụ dịch sinh; giữ ID quiz, số bài, tên dataset ổn định.",
@@ -6342,7 +6342,7 @@
       "type": "docs",
       "name": "Google docguide: hướng dẫn viết Markdown, README và tài liệu sống",
       "repo": "google/styleguide",
-      "url": "https://github.com/google/styleguide/tree/gh-pages/docguide",
+      "url": "https://github.com/google/styleguide/tree/c0dac57f2c52b7ddd228d5ffdf4040436f4d8880/docguide",
       "exemplar_of": "Bộ quy tắc viết tài liệu Markdown trong repo mã: tài liệu tối thiểu, cập nhật cùng thay đổi mã, quy ước README, tiêu đề, danh sách, liên kết.",
       "why_good": [
         "docguide/best_practices.md (136 dòng) đưa quy tắc kiểm được trong review: sửa tài liệu trong cùng CL với mã, xóa tài liệu chết, ưu tiên tài liệu ít mà đúng.",
@@ -6419,7 +6419,7 @@
         "assets/stylesheets/components/_sidebar.scss",
         "views/app.erb"
       ],
-      "catalog_id": null,
+      "catalog_id": "freecodecamp-devdocs",
       "sources": [
         "https://github.com/freeCodeCamp/devdocs/blob/55e9fce9002af50793b0134545e21e28c93c1c64/assets/stylesheets/global/_variables.scss",
         "https://github.com/freeCodeCamp/devdocs/blob/55e9fce9002af50793b0134545e21e28c93c1c64/assets/stylesheets/global/_variables-light.scss",
@@ -6574,7 +6574,7 @@
       "type": "security",
       "name": "TruffleHog: hợp đồng detector bí mật (chỉ để học cách viết)",
       "repo": "trufflesecurity/trufflehog",
-      "url": "https://github.com/trufflesecurity/trufflehog/blob/main/hack/docs/Adding_Detectors_external.md",
+      "url": "https://github.com/trufflesecurity/trufflehog/blob/1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821/hack/docs/Adding_Detectors_external.md",
       "exemplar_of": "Khuôn viết bộ phát hiện bí mật: giao diện tối thiểu, tiền lọc từ khoá, xác minh không phá huỷ, phân biệt lỗi xác định và bất định.",
       "why_good": [
         "pkg/detectors/detectors.go định nghĩa giao diện Detector gồm FromData, Keywords, Type, Description; ghi rõ FromData có thể gọi đồng thời nên không sửa trạng thái chung.",
@@ -7345,7 +7345,7 @@
       "type": "test",
       "name": "MSW: ma trận test theo môi trường và nhật ký quyết định",
       "repo": "mswjs/msw",
-      "url": "https://github.com/mswjs/msw/tree/main/test",
+      "url": "https://github.com/mswjs/msw/tree/abc8e47049c033ce4db6f178bbb74a306c50ed05/test",
       "exemplar_of": "Khuôn chuẩn cho bộ test của thư viện chạy nhiều môi trường (Node, trình duyệt, Playwright, bộ nhớ, kiểu), với quy ước đặt tên file quyết định nơi test chạy.",
       "why_good": [
         "test/README.md: hậu tố quyết định môi trường (*.test.ts chạy Node và Vitest Browser Mode, *.node.test.ts chỉ Node, *.browser.test.ts chỉ trình duyệt, *.pw.test.ts dùng Playwright), thư mục chia theo protocols/ và msw-api/; dưới test/ có 250 file *.test.ts.",
@@ -7441,7 +7441,7 @@
       "type": "obs",
       "name": "MJML: thành phần email khai báo kiểu thuộc tính + validator",
       "repo": "mjmlio/mjml",
-      "url": "https://github.com/mjmlio/mjml/tree/master/packages/mjml-button/src",
+      "url": "https://github.com/mjmlio/mjml/tree/b1483fabafd3414f4d2f2bae7e4cca14a251396e/packages/mjml-button/src",
       "exemplar_of": "Khuôn một thành phần email: danh sách thuộc tính có kiểu, mặc định, bảng style tách khỏi render, HTML dạng bảng cho client cũ.",
       "why_good": [
         "packages/mjml-button/src/index.js (168 dòng) khai báo `allowedAttributes` với kiểu chuỗi như `unit(px,%){1,4}`, `enum(left,center,right)`, `color` và `defaultAttributes` riêng.",
@@ -7516,7 +7516,7 @@
         "packages/core/src/lenis.ts",
         "packages/core/src/maths.ts"
       ],
-      "catalog_id": null,
+      "catalog_id": "darkroomengineering-lenis",
       "sources": [
         "https://github.com/darkroomengineering/lenis/blob/8ad191a7ac511db8a93efc1864d03fcd88daafe3/LICENSE",
         "https://github.com/darkroomengineering/lenis/blob/8ad191a7ac511db8a93efc1864d03fcd88daafe3/packages/core/src/animate.ts",
@@ -7585,7 +7585,7 @@
       "type": "test",
       "name": "Vitest: luật viết test cho agent (AGENTS.md + test-utils)",
       "repo": "vitest-dev/vitest",
-      "url": "https://github.com/vitest-dev/vitest/blob/main/AGENTS.md",
+      "url": "https://github.com/vitest-dev/vitest/blob/eb03e649296d7eb08716bb824542d7056e13d74d/AGENTS.md",
       "exemplar_of": "Khuôn chỉ dẫn agent viết test e2e ổn định: dựng fixture bằng hàm tiện ích, không mock, snapshot thay cho toContain.",
       "why_good": [
         "AGENTS.md cấm mock trong test (\"No mocking policy\") và bắt dùng runInlineTests khi fixture có hơn một file, nên test chạy trên hành vi thật.",
@@ -7633,7 +7633,7 @@
       "type": "game",
       "name": "PlayCanvas Engine — AGENTS.md (phân tầng module, hiệu năng, lộ trình ngừng dùng API)",
       "repo": "playcanvas/engine",
-      "url": "https://github.com/playcanvas/engine/blob/main/AGENTS.md",
+      "url": "https://github.com/playcanvas/engine/blob/02f355152a79ec95c50d1f9e6c80790df963746d/AGENTS.md",
       "exemplar_of": "Khuôn AGENTS.md cho engine game hiệu năng cao: luật phân tầng import, quy tắc vòng nóng, hỗ trợ hai backend đồ họa và quy trình deprecate/removed.",
       "why_good": [
         "AGENTS.md khai tầng phụ thuộc cứng `core → platform → scene → framework`, cấm tầng thấp import tầng cao, ghi thẳng ngoại lệ duy nhất đã biết (CameraComponent) và 'Do not introduce new exceptions'.",
@@ -7825,7 +7825,7 @@
       "type": "docs",
       "name": "Best-README-Template: README rỗng có mốc tiêu đề, placeholder và nút về đầu trang",
       "repo": "othneildrew/Best-README-Template",
-      "url": "https://github.com/othneildrew/Best-README-Template/blob/main/BLANK_README.md",
+      "url": "https://github.com/othneildrew/Best-README-Template/blob/fc444eb7b04b2e4863f6080b1507a219e95103fa/BLANK_README.md",
       "exemplar_of": "Khuôn README dự án mã nguồn mở: thứ tự mục cố định, placeholder viết thường dễ tìm-thay, chú thích HTML đánh dấu từng khối.",
       "why_good": [
         "BLANK_README.md (259 dòng) có chuỗi mục cố định: About, Built With, Getting Started (Prerequisites, Installation), Usage, Roadmap, Contributing, License, Contact, Acknowledgments, kèm mục lục trong thẻ details.",
@@ -8513,7 +8513,7 @@
       "type": "test",
       "name": "nock: cô lập test HTTP bằng reset toàn cục sau mỗi test",
       "repo": "nock/nock",
-      "url": "https://github.com/nock/nock/blob/main/tests/setup.js",
+      "url": "https://github.com/nock/nock/blob/6a4ef3428b461fb0722fe7a359a9909bc39678c5/tests/setup.js",
       "exemplar_of": "Khuôn test HTTP chạy offline: reset trạng thái mock sau mỗi test, kiểm rò bộ nhớ, dùng tên miền dành riêng cho test.",
       "why_good": [
         "tests/setup.js đăng ký afterEach toàn cục: restore, abortPendingRequests, cleanAll, enableNetConnect, gỡ listener, sau đó sinon.restore() rồi nock.activate(); comment giải thích vì sao thứ tự này.",
@@ -8665,7 +8665,7 @@
       "type": "ops",
       "name": "GitHub starter-workflows: mẫu workflow CI kèm siêu dữ liệu và validator",
       "repo": "actions/starter-workflows",
-      "url": "https://github.com/actions/starter-workflows/tree/main/ci",
+      "url": "https://github.com/actions/starter-workflows/tree/e3c451d60f119b71caebf13c98ac45da6e15b4b7/ci",
       "exemplar_of": "Khuôn chuẩn cho một thư viện workflow GitHub Actions theo ngôn ngữ: mỗi mẫu là một cặp file YAML và JSON mô tả, có validator chạy trong CI.",
       "why_good": [
         "ci/ có 53 file .yml và 53 file properties/*.properties.json tương ứng: mỗi workflow luôn đi kèm name, description, iconName, categories (ci/properties/node.js.properties.json).",
@@ -8716,7 +8716,7 @@
       "type": "security",
       "name": "osv-scanner: workflow CI quyền tối thiểu, ghim SHA, zizmor và cassette cập nhật tự động",
       "repo": "google/osv-scanner",
-      "url": "https://github.com/google/osv-scanner/tree/main/.github/workflows",
+      "url": "https://github.com/google/osv-scanner/tree/b5292fe571d91ff2d0d048dc1650b14c48f3e32f/.github/workflows",
       "exemplar_of": "Khuôn cấu hình GitHub Actions an toàn cho một công cụ bảo mật: quyền rỗng mặc định, mọi action ghim SHA, quét workflow bằng zizmor, test ghi lại phản hồi mạng (cassette) cập nhật có người duyệt.",
       "why_good": [
         "Các workflow đặt 'permissions: {}' ở cấp file (zizmor.yml, cassettes.yml, tests.yml) kèm chú thích rằng quyền cấp riêng từng job, rồi mỗi job khai đúng quyền cần (ví dụ cassettes.yml chỉ job update có contents/actions/pull-requests write).",
@@ -9049,7 +9049,7 @@
       "industry": "ecom",
       "name": "dotnet/eShop WebApp (cửa hàng AdventureWorks)",
       "repo": "dotnet/eShop",
-      "url": "https://github.com/dotnet/eShop/tree/main/src/WebApp",
+      "url": "https://github.com/dotnet/eShop/tree/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp",
       "exemplar_of": "khuôn trang cửa hàng thể thao ngoài trời kết xuất phía máy chủ: header + hero theo trang, danh mục có lọc/sắp xếp/phân trang, trạng thái rỗng và skeleton",
       "why_good": [
         "app.css khai báo hệ token trong :root: thang trung tính --neutral-0...900, màu thương hiệu --brand-green, lớp ngữ nghĩa --color-surface/ink/muted/line, --radius-sm 8px/--radius-md 12px, thang khoảng cách --space-1..9, --content-max: 120rem và --page-pad: clamp(1rem, 5vw, 10rem).",
@@ -9178,7 +9178,7 @@
         "dev-docs/08-timescaler.md",
         ".github/workflows/tests.yml"
       ],
-      "catalog_id": null,
+      "catalog_id": "tweenjs-tween-js",
       "sources": [
         "https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/AGENTS.md",
         "https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/NOTES.md",
@@ -9199,7 +9199,7 @@
       "type": "security",
       "name": "Syft: cataloger SBOM theo glob, metadata năng lực sinh tự động và fuzz mọi parser",
       "repo": "anchore/syft",
-      "url": "https://github.com/anchore/syft/tree/main/syft/pkg/cataloger",
+      "url": "https://github.com/anchore/syft/tree/6b7b3655fb71da19e737c16a159809062c90ad65/syft/pkg/cataloger",
       "exemplar_of": "Khuôn thêm một bộ nhận diện gói (cataloger) cho công cụ SBOM: khai parser theo glob, bảng năng lực tách phần tự sinh/phần tay, và bài fuzz giới hạn tài nguyên cho mọi parser.",
       "why_good": [
         "githubactions/cataloger.go khai cataloger trong vài dòng: generic.NewCataloger(...).WithParserByGlobs(parseWorkflowForActionUsage, \"**/.github/workflows/*.yaml\", ...), nên thêm hệ sinh thái mới là thêm tên, hàm parser và glob.",
@@ -9372,7 +9372,7 @@
         "packages/starlight/src/components/SkipLink.astro",
         "packages/starlight/src/style/layers.css"
       ],
-      "catalog_id": null,
+      "catalog_id": "starlight",
       "sources": [
         "https://github.com/withastro/starlight/blob/38ba094af1d8ce0568a3c4ebe75d30bb953e251b/packages/starlight/src/style/props.css",
         "https://github.com/withastro/starlight/blob/38ba094af1d8ce0568a3c4ebe75d30bb953e251b/packages/starlight/src/components/Page.astro",
@@ -9640,7 +9640,7 @@
       "type": "game",
       "name": "Flecs — 'Designing with Flecs' và cây ví dụ C/C++ theo chủ đề",
       "repo": "SanderMertens/flecs",
-      "url": "https://github.com/SanderMertens/flecs/blob/master/docs/DesignWithFlecs.md",
+      "url": "https://github.com/SanderMertens/flecs/blob/3f1850fc6fa8e1b94bb79d5822c7307a1f83704e/docs/DesignWithFlecs.md",
       "exemplar_of": "Khuôn hướng dẫn thiết kế game bằng ECS: lời khuyên có lý do (cỡ component, loại query, pha pipeline) cộng bộ ví dụ nhỏ theo chủ đề.",
       "why_good": [
         "docs/DesignWithFlecs.md (203 dòng) tự nhận là ý kiến riêng và nói rõ không phải tài liệu tính năng, rồi chia mục Entities, Components, Queries, Systems, Phases and Pipelines, Modules, Relationships.",
@@ -9826,7 +9826,7 @@
       "type": "docs",
       "name": "Read the Docs: style guide áp Diátaxis kèm bảng từ vựng và docs nhiều dự án",
       "repo": "readthedocs/readthedocs.org",
-      "url": "https://github.com/readthedocs/readthedocs.org/blob/main/docs/dev/style-guide.rst",
+      "url": "https://github.com/readthedocs/readthedocs.org/blob/6bf287910ec97e59e3afed4451555150bd8c28c1/docs/dev/style-guide.rst",
       "exemplar_of": "Style guide tài liệu của một sản phẩm thật: quy ước tiêu đề, bảng từ vựng thống nhất, và checklist cho từng loại bài theo Diátaxis.",
       "why_good": [
         "docs/dev/style-guide.rst (276 dòng) có các mục cụ thể: tên thương hiệu, sentence case cho tiêu đề kèm ví dụ Good/Bad, vai trò Sphinx cho nút/menu, mỗi mục bullet đều kết thúc bằng dấu chấm, xuống dòng theo ngữ nghĩa thay vì 80 ký tự.",
@@ -9919,7 +9919,7 @@
       "type": "docs",
       "name": "Semantic Versioning 2.0.0: đặc tả đánh số MUST/MAY, FAQ và quy trình RFC",
       "repo": "semver/semver",
-      "url": "https://github.com/semver/semver/blob/master/semver.md",
+      "url": "https://github.com/semver/semver/blob/f99d5485190a47c0863949e7da810a5553e0ed4d/semver.md",
       "exemplar_of": "Cách viết một đặc tả ngắn có thể thực thi: mục tiêu trước, điều khoản đánh số dùng từ khóa RFC 2119, văn phạm hình thức, FAQ cho ca biên, quy trình thay đổi riêng.",
       "why_good": [
         "semver.md (373 dòng) đi theo thứ tự Summary, Introduction, Specification (điều khoản đánh số, mỗi điều khoản một quy tắc dùng MUST/MUST NOT/MAY), Backus-Naur grammar, FAQ, About, License.",
@@ -9963,7 +9963,7 @@
       "type": "ops",
       "name": "release-please: cấu hình manifest cho phát hành bằng Release PR",
       "repo": "googleapis/release-please",
-      "url": "https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md",
+      "url": "https://github.com/googleapis/release-please/blob/5a80913c74c1eba59edc23631dbd0b77fec09f46/docs/manifest-releaser.md",
       "exemplar_of": "Khuôn chuẩn để tự động hóa phát hành từ Conventional Commits bằng hai file cấu hình trong repo (config và manifest), kể cả monorepo.",
       "why_good": [
         "docs/manifest-releaser.md (687 dòng) giải thích cặp release-please-config.json và .release-please-manifest.json, tối thiểu chỉ cần một khóa packages; có bootstrap thủ công lẫn bằng CLI.",
@@ -10601,7 +10601,7 @@
       "type": "game",
       "name": "melonJS — AGENTS.md cho agent làm việc trong repo engine game",
       "repo": "melonjs/melonJS",
-      "url": "https://github.com/melonjs/melonJS/blob/master/AGENTS.md",
+      "url": "https://github.com/melonjs/melonJS/blob/6279d05112db5a219601ac8424dcea8af2f5db6c/AGENTS.md",
       "exemplar_of": "Khuôn AGENTS.md cho monorepo engine game: buộc đọc skill trước khi viết mã, bảng gói, lệnh thật, và luật 'skill là một phần của thay đổi'.",
       "why_good": [
         "AGENTS.md buộc đọc router `packages/melonjs/skills/melonjs/SKILL.md` trước khi viết ví dụ/plugin/test, và liệt kê những thứ không được tự viết lại (ParticleEmitter, Tween, TextureAtlas, ShaderEffect, UI widget...), vì ví dụ viết lại chúng sẽ dạy sai.",
@@ -10648,7 +10648,7 @@
       "type": "game",
       "name": "melonJS — bộ 28 skill định tuyến kèm bảng 'triệu chứng → nguyên nhân'",
       "repo": "melonjs/melonJS",
-      "url": "https://github.com/melonjs/melonJS/tree/master/packages/melonjs/skills",
+      "url": "https://github.com/melonjs/melonJS/tree/6279d05112db5a219601ac8424dcea8af2f5db6c/packages/melonjs/skills",
       "exemplar_of": "Khuôn tài liệu agent cho một engine game: một skill router chọn đúng skill chuyên đề, mỗi skill kết thúc bằng bảng triệu chứng-nguyên nhân.",
       "why_good": [
         "skills/melonjs/SKILL.md là router: frontmatter có name/description/license, mục 'What melonJS is the right engine for' kèm danh sách 'Not the tool when' (không có trình soạn cảnh, không có mạng, 3D không thực tế), nên agent biết khi nào đừng dùng engine.",
@@ -10746,7 +10746,7 @@
       "type": "ops",
       "name": "Cosign: workflow quyền tối thiểu, ghim SHA, kiểm lệch tài liệu sinh",
       "repo": "sigstore/cosign",
-      "url": "https://github.com/sigstore/cosign/tree/main/.github/workflows",
+      "url": "https://github.com/sigstore/cosign/tree/c7ceaa8c6b6783b1cecb9e2193fd3fb7dce3c775/.github/workflows",
       "exemplar_of": "Khuôn CI cho công cụ bảo mật chuỗi cung ứng: permissions rỗng mặc định, action ghim SHA, kiểm tài liệu sinh tự động không lệch.",
       "why_good": [
         "Trong .github/workflows (19 tệp), 12 tệp khai `permissions: {}` ở mức workflow rồi cấp `contents: read` theo job (xem verify-docgen.yaml, donotsubmit.yaml).",
@@ -11186,7 +11186,7 @@
       "type": "test",
       "name": "cucumber-js: kiểm thử chấp nhận bằng feature tự mô tả và bộ CCK",
       "repo": "cucumber/cucumber-js",
-      "url": "https://github.com/cucumber/cucumber-js/blob/main/features/fail_fast.feature",
+      "url": "https://github.com/cucumber/cucumber-js/blob/0369d75277c58194a269cc632ce7c87478e354ac/features/fail_fast.feature",
       "exemplar_of": "Khuôn acceptance test cho CLI: tạo file trong thư mục tạm, chạy công cụ thật, kiểm trạng thái; cộng bộ tương thích dùng chung.",
       "why_good": [
         "features/fail_fast.feature dựng file feature và step bằng bước 'a file named ... with:' rồi 'I run cucumber-js with `--fail-fast`' và kiểm trạng thái skipped; bước nằm trong features/step_definitions/cli_steps.ts, file_steps.ts.",
@@ -12017,7 +12017,7 @@
       "type": "test",
       "name": "StrykerJS: tự chạy mutation testing, cấu hình chung và e2e có snapshot điểm",
       "repo": "stryker-mutator/stryker-js",
-      "url": "https://github.com/stryker-mutator/stryker-js/blob/master/stryker.parent.conf.json",
+      "url": "https://github.com/stryker-mutator/stryker-js/blob/e2c69b1387be02ca72bfa5516c055bb6c07c659e/stryker.parent.conf.json",
       "exemplar_of": "Khuôn cấu hình mutation testing dùng chung cho monorepo, chạy tăng dần trong CI và kiểm e2e bằng snapshot số liệu.",
       "why_good": [
         "stryker.parent.conf.json đặt coverageAnalysis: perTest, ignoreStatic: true, checker typescript; mỗi gói (packages/core/stryker.conf.js) đọc file cha rồi chỉ ghi đè tên module dashboard.",
@@ -12047,7 +12047,7 @@
         "e2e/test/command/verify/verify.js",
         "CONTRIBUTING.md"
       ],
-      "catalog_id": null,
+      "catalog_id": "strykerjs",
       "sources": [
         "https://github.com/stryker-mutator/stryker-js/blob/e2c69b1387be02ca72bfa5516c055bb6c07c659e/stryker.parent.conf.json",
         "https://github.com/stryker-mutator/stryker-js/blob/e2c69b1387be02ca72bfa5516c055bb6c07c659e/packages/core/stryker.conf.js",
@@ -12069,7 +12069,7 @@
       "type": "obs",
       "name": "OpenTelemetry Demo: telemetry-schema (Weaver registry) kèm luật AGENTS.md",
       "repo": "open-telemetry/opentelemetry-demo",
-      "url": "https://github.com/open-telemetry/opentelemetry-demo/tree/main/telemetry-schema",
+      "url": "https://github.com/open-telemetry/opentelemetry-demo/tree/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/telemetry-schema",
       "exemplar_of": "Khuôn khai báo thuộc tính/metric tuỳ biến của một ứng dụng nhiều dịch vụ thành registry YAML có kiểm tra bằng Weaver trong CI.",
       "why_good": [
         "telemetry-schema/manifest.yaml ghim semconv_version: 1.46.0 và khai báo 3 dependencies (otel, otel-genai, otel-client-side) bằng URL tag cố định: registry riêng kế thừa semconv có phiên bản.",
@@ -12120,7 +12120,7 @@
       "type": "test",
       "name": "DOM Testing Library: thứ tự ưu tiên query được mã hóa thành gợi ý",
       "repo": "testing-library/dom-testing-library",
-      "url": "https://github.com/testing-library/dom-testing-library/blob/main/src/suggestions.js",
+      "url": "https://github.com/testing-library/dom-testing-library/blob/6049cc0bc7cf2201625c476c95fa6299d0e2fa8b/src/suggestions.js",
       "exemplar_of": "Khuôn biến nguyên tắc 'truy vấn như người dùng' thành mã: query theo role trước, test id sau cùng, và gợi ý khi viết sai.",
       "why_good": [
         "src/suggestions.js xếp thứ tự thử query cố định: Role, rồi LabelText, PlaceholderText, Text, DisplayValue, AltText, Title, và TestId cuối cùng; mỗi bước qua canSuggest.",
@@ -12375,7 +12375,7 @@
       "type": "obs",
       "name": "Project Fluent: đặc tả EBNF sinh từ ngữ pháp + fixture ftl/json",
       "repo": "projectfluent/fluent",
-      "url": "https://github.com/projectfluent/fluent/tree/main/spec",
+      "url": "https://github.com/projectfluent/fluent/tree/3dbb402ed5af6b64f5c09faeb067acff127a0f34/spec",
       "exemplar_of": "Khuôn đặc tả định dạng i18n: ngữ pháp là mã, EBNF được sinh ra và kiểm đồng bộ, fixture cặp nguồn/AST làm hợp đồng cho mọi bộ phân tích.",
       "why_good": [
         "package.json có `generate:ebnf` sinh spec/fluent.ebnf từ syntax/grammar.js và `test:ebnf` so lại: tài liệu ngữ pháp không lệch khỏi mã.",
@@ -12786,7 +12786,7 @@
       "type": "docs",
       "name": "opensource.guide: mô hình nội dung, front matter có schema và test lint",
       "repo": "github/opensource.guide",
-      "url": "https://github.com/github/opensource.guide/tree/main/docs",
+      "url": "https://github.com/github/opensource.guide/tree/e7ac98e94600c5eea834f9a026c000d26b28df24/docs",
       "exemplar_of": "Cách vận hành một bộ hướng dẫn dài: định nghĩa loại nội dung, nguyên tắc giọng văn, và kiểm front matter bằng test.",
       "why_good": [
         "docs/content-model.md chỉ cho phép hai loại nội dung (concept guide đọc tuần tự, FAQ đọc nhảy) và liệt kê phần tử thiết kế (pull quote, vignette dữ liệu, vignette lịch sử, danh sách) kèm vai trò của từng cái.",
@@ -12836,7 +12836,7 @@
       "type": "prompt",
       "name": "FormatJS: AGENTS.md + knowledge-base theo tầng phụ thuộc",
       "repo": "formatjs/formatjs",
-      "url": "https://github.com/formatjs/formatjs/blob/main/AGENTS.md",
+      "url": "https://github.com/formatjs/formatjs/blob/010ef07ce7f64ceeb6bcf15d4c5dee9576b2199a/AGENTS.md",
       "exemplar_of": "Khuôn AGENTS.md cho monorepo đa ngôn ngữ (TS/Rust/Python/C++) trỏ vào knowledge-base đánh số, luật ranh giới package và luật giữ tương đương giữa các bản cài đặt.",
       "why_good": [
         "AGENTS.md (251 dòng) mở đầu bằng 'Start With The Knowledge Base' trỏ tới các trang đánh số (001-repo-layout, 002, 003, 010, 011, 012...); knowledge-base có 37 mục.",
@@ -12955,7 +12955,7 @@
         "packages/studio/package.json",
         "LICENSE"
       ],
-      "catalog_id": null,
+      "catalog_id": "theatre-js-theatre",
       "sources": [
         "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/interpolationTripleAtPosition.ts",
         "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/playbackControllers/DefaultPlaybackController.ts",
@@ -13065,7 +13065,7 @@
       "type": "test",
       "name": "Hypothesis: triết lý test coverage 100% và bố cục thư mục test",
       "repo": "HypothesisWorks/hypothesis",
-      "url": "https://github.com/HypothesisWorks/hypothesis/blob/master/guides/testing-hypothesis.rst",
+      "url": "https://github.com/HypothesisWorks/hypothesis/blob/446ed4f00e18c003aeb0883e8d507e3bf7bfaedc/guides/testing-hypothesis.rst",
       "exemplar_of": "Khuôn chuẩn cho cách một thư viện property-based tự kiểm thử: coi mọi bug là bug của bộ test, ép 100% branch coverage làm điểm xuất phát, và có sổ tay chỉ chỗ đặt test.",
       "why_good": [
         "guides/testing-hypothesis.rst (55 dòng) nêu thái độ: lỗi thư viện cũng là lỗi bộ test; yêu cầu 100% branch coverage 'as a starting point'; CI chạy format, import order, lint, mypy để người review khỏi soi lỗi cú pháp.",
@@ -13311,7 +13311,7 @@
       "type": "security",
       "name": "OWASP Top 10 (2025): khuôn một trang rủi ro và quy trình thu dữ liệu",
       "repo": "OWASP/Top10",
-      "url": "https://github.com/OWASP/Top10/tree/master/2025",
+      "url": "https://github.com/OWASP/Top10/tree/3a31f35346c3f4e90f350395124382fa53af2afe/2025",
       "exemplar_of": "Khuôn viết tài liệu xếp hạng rủi ro bảo mật dựa trên dữ liệu: mỗi hạng mục cùng một bố cục cố định, số đo thật và kế hoạch thu thập dữ liệu công khai.",
       "why_good": [
         "Mỗi trang rủi ro (2025/docs/en/A01_2025-Broken_Access_Control.md, 224 dòng) có cùng bộ mục: Background, Score table, Description, How to prevent, Example attack scenarios, References, List of Mapped CWEs, nên người đọc và agent biết chỗ tìm từng thông tin.",
@@ -13358,7 +13358,7 @@
       "type": "docs",
       "name": "VS Code docs: sổ vòng đời tính năng và máy kiểm tuyên bố tài liệu",
       "repo": "microsoft/vscode-docs",
-      "url": "https://github.com/microsoft/vscode-docs/blob/main/CONTRIBUTING.md",
+      "url": "https://github.com/microsoft/vscode-docs/blob/0f8c8340ba4c3cfeee0946b69cc1eae0b6f192bc/CONTRIBUTING.md",
       "exemplar_of": "Cách giữ tài liệu sản phẩm đúng và nhất quán ở quy mô lớn: một sổ JSON làm nguồn sự thật cho nhãn Preview/Experimental/Deprecated, siêu dữ liệu bài, và bộ kiểm tuyên bố/liên kết chỉ báo cáo.",
       "why_good": [
         "CONTRIBUTING.md (888 dòng) nêu build/feature-lifecycle.json là nguồn sự thật cho trạng thái tính năng (experimental, preview, deprecated, pending-deprecation); tiêu đề H1 không được gõ tay nhãn, build tự thêm.",
@@ -13865,7 +13865,7 @@
       "type": "docs",
       "name": "Vue docs: style guide chia bốn bậc ưu tiên, ví dụ Bad/Good, neo ổn định",
       "repo": "vuejs/docs",
-      "url": "https://github.com/vuejs/docs/tree/main/src/style-guide",
+      "url": "https://github.com/vuejs/docs/tree/f66b5825d64a722ea6abc6eaae9974aa09c0c109/src/style-guide",
       "exemplar_of": "Cách viết hướng dẫn quy ước mã có xếp hạng ưu tiên (ngăn lỗi, nên làm, chọn mặc định, dùng thận trọng) để người đọc biết quy tắc nào cứng.",
       "why_good": [
         "src/style-guide/index.md chia quy tắc thành 4 bậc A Essential, B Strongly Recommended, C Recommended, D Use with Caution, mỗi bậc nói rõ hậu quả khi vi phạm (ví dụ bậc A: ngoại lệ rất hiếm, chỉ người có kiến thức chuyên gia).",
@@ -14066,7 +14066,7 @@
       "type": "docs",
       "name": "MADR: mẫu ADR có phần tùy chọn đánh dấu rõ và bốn biến thể",
       "repo": "adr/madr",
-      "url": "https://github.com/adr/madr/tree/develop/template",
+      "url": "https://github.com/adr/madr/tree/0aeec91ad7d208ecc1e8244b4d8b73ee11aeb26d/template",
       "exemplar_of": "Khuôn bản ghi quyết định kiến trúc (ADR) bằng Markdown: front matter YAML tùy chọn, phần bắt buộc tách bạch khỏi phần tùy chọn, có bản đầy đủ lẫn bản tối giản.",
       "why_good": [
         "template/adr-template.md (81 dòng) đặt 7 chú thích \"This is an optional element. Feel free to remove\" ngay trên từng phần không bắt buộc (Decision Drivers, Consequences, Confirmation, Pros and Cons, More Information), nên người viết biết ngay phần nào được bỏ.",
@@ -14415,7 +14415,7 @@
       "type": "security",
       "name": "SLSA: ma trận yêu cầu theo cấp + danh mục mối đe doạ đánh mã",
       "repo": "slsa-framework/slsa",
-      "url": "https://github.com/slsa-framework/slsa/tree/main/spec",
+      "url": "https://github.com/slsa-framework/slsa/tree/e5abc362ba194c88ce50c7953d73773c41609d7d/spec",
       "exemplar_of": "Khuôn đặc tả bảo mật có cấp độ: bảng yêu cầu theo level, danh mục threat đánh chữ-số kèm giảm thiểu, schema chứng thực.",
       "why_good": [
         "spec/build-requirements.md (406 dòng) mở đầu bằng khai báo RFC 2119 (MUST/SHOULD...) và bảng HTML người thực hiện x yêu cầu x cấp L1-L4 bằng dấu ✓, nên 'cấp nào cần gì' kiểm được ở một nhìn.",
@@ -14619,7 +14619,7 @@
       "type": "game",
       "name": "KAPLAY — khuôn component (id/require/add/serialize) và test tích hợp bằng Playwright",
       "repo": "kaplayjs/kaplay",
-      "url": "https://github.com/kaplayjs/kaplay/blob/master/src/ecs/components/misc/lifespan.ts",
+      "url": "https://github.com/kaplayjs/kaplay/blob/a46f6bd5fba2a53aa28178e1643dfc53c9a0e2da/src/ecs/components/misc/lifespan.ts",
       "exemplar_of": "Khuôn viết một component game 2D bằng hàm tạo trả về đối tượng khai báo phụ thuộc và tuần tự hóa, kèm test chạy trong trình duyệt.",
       "why_good": [
         "src/ecs/components/misc/lifespan.ts: hàm `lifespan(time, opt)` kiểm tra tham số (`throw new Error(\"lifespan() requires time\")`), trả đối tượng có `id`, `require: [\"opacity\"]`, `add()` và `serialize()`; kiểu Comp/Opt/Serialized tách riêng và gắn `@group Components`, `@subgroup` cho JSDoc.",
@@ -15020,7 +15020,7 @@
       "industry": "ecom",
       "name": "Relivator: trang chủ cửa hàng Next.js với Tailwind v4 và oklch",
       "repo": "reliverse/relivator",
-      "url": "https://github.com/reliverse/relivator/blob/cec98a9cab382d28dfe5b4ed0de444f33c455cb5/src/app/page.tsx",
+      "url": "https://github.com/reliverse/relivator/blob/a1871b006ab09df647b99fc71d3c080acd797e24/src/app/page.tsx",
       "exemplar_of": "khuôn trang chủ và trang chi tiết sản phẩm cửa hàng Next.js App Router: hero, lưới danh mục, sản phẩm nổi bật, khối thân thiện a11y",
       "why_good": [
         "src/app/page.tsx chia trang thành các <section> theo thứ tự: banner, hero (py-24 md:py-32 với lớp lưới nền), Shop by Category, Featured Products (bg-muted/50), rồi các khối còn lại; nhịp đệm đọc từ py-12 md:py-16 lặp lại.",
@@ -15310,7 +15310,7 @@
       "type": "docs",
       "name": "arc42: mẫu tài liệu kiến trúc 12 mục, hướng dẫn nằm trong khối bật/tắt",
       "repo": "arc42/arc42-template",
-      "url": "https://github.com/arc42/arc42-template/tree/main/EN/adoc",
+      "url": "https://github.com/arc42/arc42-template/tree/b0620339647143e1f15a689a97e36ab7fd886b74/EN/adoc",
       "exemplar_of": "Khuôn tài liệu kiến trúc phần mềm 12 mục cố định, mỗi mục kèm hướng dẫn Content/Motivation/Form có thể bật hoặc tắt khi dựng.",
       "why_good": [
         "EN/adoc có 12 file đánh số 01 đến 12 (bối cảnh và mục tiêu, ràng buộc, phạm vi, chiến lược, khối xây dựng, runtime, triển khai, khái niệm xuyên suốt, quyết định, chất lượng, rủi ro, thuật ngữ), mỗi mục một file nên ghép/bỏ từng mục dễ.",
@@ -19657,7 +19657,7 @@
       "industry": "ecom",
       "name": "Ecommerce CodeIgniter Bootstrap: cửa hàng PHP nhiều template",
       "repo": "kirilkirkov/Ecommerce-CodeIgniter-Bootstrap",
-      "url": "https://github.com/kirilkirkov/Ecommerce-CodeIgniter-Bootstrap/tree/a15c61f7c150f70805514667e2d293d1beaabb7b/application/views/templates/clothesshop",
+      "url": "https://github.com/kirilkirkov/Ecommerce-CodeIgniter-Bootstrap/tree/ab4665a254206b2d625999786822be54da888e04/application/views/templates/clothesshop",
       "exemplar_of": "khuôn trang cửa hàng PHP truyền thống nhiều template thay được, trang chủ có carousel, lọc danh mục/thương hiệu, lưới sản phẩm và phân trang",
       "why_good": [
         "application/views/templates có 5 template (clothesshop, greenlabel, onepage, redlabel, wind2026), mỗi template cùng bộ trang: home, view_product, shopping_cart, checkout, blog, contacts, vendor; thư mục _parts giữ header/footer.",
@@ -23516,7 +23516,7 @@
       "url": "https://github.com/matiassingers/awesome-readme/blob/49fcdc2e30d9224fca37a03dc30f00c2fa1c3a0c/readme.md",
       "exemplar_of": "Danh mục ví dụ README kèm lý do chọn, dùng để học các yếu tố bố cục README.",
       "why_good": [
-        "readme.md liệt kê 143 mục dạng '- [repo](link#readme) - lý do', mỗi lý do nêu yếu tố cụ thể: logo, mô tả rõ, ảnh/GIF, TOC, huy hiệu, hướng dẫn cài đặt.",
+        "readme.md liệt kê 143 mục dạng `- [repo](link#readme) - lý do`, mỗi lý do nêu yếu tố cụ thể: logo, mô tả rõ, ảnh/GIF, TOC, huy hiệu, hướng dẫn cài đặt.",
         "Có mục riêng 'Architecture Examples' (README có sơ đồ kiến trúc) và 'Creating GIFs' (công cụ làm GIF demo).",
         "contributing.md đặt quy tắc: mô tả tập trung vào README chứ không phải dự án, do người viết, link dùng neo #readme, xếp thứ tự chữ cái."
       ],

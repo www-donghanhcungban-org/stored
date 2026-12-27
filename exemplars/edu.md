@@ -32,6 +32,8 @@ Hồ sơ đầy đủ trong kho: [python](../08-awesome-lists-learning/README.md
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `pyproject.toml`, `searches/binary_search.py`, `.github/workflows/directory_writer.yml`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/AGENTS.md>), [pyproject.toml](<https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/pyproject.toml>), [searches/binary\_search.py](<https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/searches/binary_search.py>), [.github/workflows/directory\_writer.yml](<https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/.github/workflows/directory_writer.yml>).
+
 ## ossu/computer-science: giáo trình tự học dạng bảng khoá, thời lượng, tiền đề và trang khoá riêng (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn lộ trình tự học dài hạn gồm các khoá miễn phí có sẵn, mỗi khoá ghi thời lượng, cường độ, tiền đề và đối chiếu với chuẩn chương trình.
@@ -59,6 +61,8 @@ Hồ sơ đầy đủ trong kho: [computer-science](../08-awesome-lists-learning
 **Tránh/giới hạn:** Repo chỉ trỏ tới khoá của bên thứ ba; mỗi khoá có license và điều khoản riêng, không chép nội dung khoá. Link ngoài có thể chết, chưa kiểm. Giấy phép MIT áp lên phần tài liệu của OSSU, không áp lên khoá được liên kết.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `README.md`, `coursepages/ostep/README.md`, `CURRICULAR_GUIDELINES.md`.
+
+Nguồn ghim: [README.md](<https://github.com/ossu/computer-science/blob/17275e47f3279992637d35383e6ac103f153d56e/README.md>), [coursepages/ostep/README.md](<https://github.com/ossu/computer-science/blob/17275e47f3279992637d35383e6ac103f153d56e/coursepages/ostep/README.md>), [CURRICULAR\_GUIDELINES.md](<https://github.com/ossu/computer-science/blob/17275e47f3279992637d35383e6ac103f153d56e/CURRICULAR_GUIDELINES.md>).
 
 ## trekhleb/javascript-algorithms: bộ ba README, mã, test mỗi thuật toán và ngưỡng coverage (10/10)
 
@@ -88,6 +92,8 @@ Hồ sơ đầy đủ trong kho: [javascript-algorithms](../08-awesome-lists-lea
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/algorithms/search/binary-search/binarySearch.js`, `src/algorithms/search/binary-search/__test__/binarySearch.test.js`, `src/algorithms/search/binary-search/README.md`, `jest.config.js`, `README.md`.
 
+Nguồn ghim: [src/algorithms/search/binary-search/binarySearch.js](<https://github.com/trekhleb/javascript-algorithms/blob/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/search/binary-search/binarySearch.js>), [src/algorithms/search/binary-search/\_\_test\_\_/binarySearch.test.js](<https://github.com/trekhleb/javascript-algorithms/blob/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/search/binary-search/__test__/binarySearch.test.js>), [src/algorithms/search/binary-search/README.md](<https://github.com/trekhleb/javascript-algorithms/blob/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/search/binary-search/README.md>), [jest.config.js](<https://github.com/trekhleb/javascript-algorithms/blob/85293e3e2b88f4d2ce330d956b139cf628aa1e82/jest.config.js>), [README.md](<https://github.com/trekhleb/javascript-algorithms/blob/85293e3e2b88f4d2ce330d956b139cf628aa1e82/README.md>).
+
 ## Web-Dev-For-Beginners: manifest bài học điều khiển CI và thư mục your-work/solution (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn giáo trình lập trình theo dự án trong đó một file manifest quyết định mỗi bài chạy kiểm tra nào, và AGENTS.md dặn agent sửa nguồn thật thay vì bản dịch sinh tự động.
@@ -115,6 +121,8 @@ Hồ sơ đầy đủ trong kho: [web-dev-for-beginners](../08-awesome-lists-lea
 **Tránh/giới hạn:** Repo rất lớn (hàng nghìn file dịch, ảnh); không sao chép sketchnote, ảnh, logo Microsoft hay nhãn hiệu. Chưa chạy workflow nên chưa kiểm cách lesson-ci.yml dùng manifest ngoài mô tả trong README.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `tests/lessons.json`, `tests/README.md`, `lesson-template/README.md`.
+
+Nguồn ghim: [AGENTS.md](<https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/AGENTS.md>), [tests/lessons.json](<https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/tests/lessons.json>), [tests/README.md](<https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/tests/README.md>), [lesson-template/README.md](<https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/lesson-template/README.md>).
 
 ## AI-For-Beginners: AGENTS.md nhãn bằng chứng chạy notebook và quy tắc mô hình còn hỗ trợ (10/10)
 
@@ -144,11 +152,13 @@ Hồ sơ đầy đủ trong kho: [ai-for-beginners](../08-awesome-lists-learning
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `study_guide.md`, `etc/notebook-tests/README.md`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/AGENTS.md>), [study\_guide.md](<https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/study_guide.md>), [etc/notebook-tests/README.md](<https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/etc/notebook-tests/README.md>).
+
 ## Rustlings: bài tập lỗi biên dịch + lời giải có chú thích + info.toml (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn bài tập lập trình tự học: một tệp lỗi có dấu TODO, một tệp lời giải giải thích, một bản ghi metadata kèm gợi ý.
 
-[liên kết](https://github.com/rust-lang/rustlings/blob/main/CONTRIBUTING.md) · `rust-lang/rustlings` · license: MIT (LICENSE đã đọc) · ★ 65.082 (2026-12-18) · đọc mã tại `e636ebef`
+[liên kết](https://github.com/rust-lang/rustlings/blob/e636ebeffee74f77b0bb1d6efa6e3f530447fa51/CONTRIBUTING.md) · `rust-lang/rustlings` · license: MIT (LICENSE đã đọc) · ★ 65.082 (2026-12-18) · đọc mã tại `e636ebef`
 
 Hồ sơ đầy đủ trong kho: [rust-lang-rustlings](../08-awesome-lists-learning/README.md#anhkysuai-2026-11-23-rust-lang-rustlings).
 
@@ -172,6 +182,8 @@ Hồ sơ đầy đủ trong kho: [rust-lang-rustlings](../08-awesome-lists-learn
 **Tránh/giới hạn:** Một số bài chuyển thể từ tác giả khác (README 06\_move\_semantics ghi nguồn pnkfelix): giữ ghi công. Tên/logo Rust và hình cua là nhãn hiệu, không sao chép. Chưa chạy công cụ hoặc test.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `CONTRIBUTING.md`, `info.toml`, `exercises/06_move_semantics/move_semantics2.rs`, `solutions/06_move_semantics/move_semantics2.rs`, `exercises/06_move_semantics/README.md`, `tests/integration_tests.rs`.
+
+Nguồn ghim: [CONTRIBUTING.md](<https://github.com/rust-lang/rustlings/blob/e636ebeffee74f77b0bb1d6efa6e3f530447fa51/CONTRIBUTING.md>), [info.toml](<https://github.com/rust-lang/rustlings/blob/e636ebeffee74f77b0bb1d6efa6e3f530447fa51/info.toml>), [exercises/06\_move\_semantics/move\_semantics2.rs](<https://github.com/rust-lang/rustlings/blob/e636ebeffee74f77b0bb1d6efa6e3f530447fa51/exercises/06_move_semantics/move_semantics2.rs>), [solutions/06\_move\_semantics/move\_semantics2.rs](<https://github.com/rust-lang/rustlings/blob/e636ebeffee74f77b0bb1d6efa6e3f530447fa51/solutions/06_move_semantics/move_semantics2.rs>), [tests/integration\_tests.rs](<https://github.com/rust-lang/rustlings/blob/e636ebeffee74f77b0bb1d6efa6e3f530447fa51/tests/integration_tests.rs>).
 
 ## donnemartin/system-design-primer: quy trình bốn bước và lời giải mẫu có tính toán công suất (9/10)
 
@@ -201,11 +213,13 @@ Hồ sơ đầy đủ trong kho: [system-design-primer](../08-awesome-lists-lear
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `README.md`, `solutions/system_design/pastebin/README.md`, `LICENSE.txt`.
 
+Nguồn ghim: [README.md](<https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/README.md>), [solutions/system\_design/pastebin/README.md](<https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/pastebin/README.md>), [LICENSE.txt](<https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/LICENSE.txt>).
+
 ## Generative AI for Beginners: cấu trúc bài học + AGENTS.md cho giáo trình (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn giáo trình nhiều bài (Learn/Build) với mẫu README bài học cố định, hướng dẫn học và test cho tiện ích dùng chung.
 
-[liên kết](https://github.com/microsoft/generative-ai-for-beginners/blob/main/AGENTS.md) · `microsoft/generative-ai-for-beginners` · license: MIT (LICENSE đã đọc: Copyright (c) Microsoft Corporation); ảnh/nhãn hiệu chưa kiểm · ★ 125.625 (2026-12-18) · đọc mã tại `899f0de4`
+[liên kết](https://github.com/microsoft/generative-ai-for-beginners/blob/899f0de456385848e639b37ec639ad6ea097f97a/AGENTS.md) · `microsoft/generative-ai-for-beginners` · license: MIT (LICENSE đã đọc: Copyright (c) Microsoft Corporation); ảnh/nhãn hiệu chưa kiểm · ★ 125.625 (2026-12-18) · đọc mã tại `899f0de4`
 
 Hồ sơ đầy đủ trong kho: [generative-ai-for-beginners](../08-awesome-lists-learning/README.md#ch-generative-ai-for-beginners).
 
@@ -230,11 +244,13 @@ Hồ sơ đầy đủ trong kho: [generative-ai-for-beginners](../08-awesome-lis
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `AGENTS.md`, `STUDY_GUIDE.md`, `04-prompt-engineering-fundamentals/README.md`, `tests/test_input_validation.py`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/microsoft/generative-ai-for-beginners/blob/899f0de456385848e639b37ec639ad6ea097f97a/AGENTS.md>), [STUDY\_GUIDE.md](<https://github.com/microsoft/generative-ai-for-beginners/blob/899f0de456385848e639b37ec639ad6ea097f97a/STUDY_GUIDE.md>), [04-prompt-engineering-fundamentals/README.md](<https://github.com/microsoft/generative-ai-for-beginners/blob/899f0de456385848e639b37ec639ad6ea097f97a/04-prompt-engineering-fundamentals/README.md>), [tests/test\_input\_validation.py](<https://github.com/microsoft/generative-ai-for-beginners/blob/899f0de456385848e639b37ec639ad6ea097f97a/tests/test_input_validation.py>).
+
 ## ML for Beginners: thư mục bài học, quiz kiểm dữ liệu, báo cáo sức khoẻ trung thực (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn giáo trình ML: mỗi bài một thư mục chuẩn (README, notebook, solution, assignment, quiz), có quy tắc cho agent và báo cáo kiểm kê sạch lỗi.
 
-[liên kết](https://github.com/microsoft/ML-For-Beginners/blob/main/AGENTS.md) · `microsoft/ML-For-Beginners` · license: MIT (LICENSE gốc đã đọc: Copyright (c) Microsoft Corporation); quiz-app/LICENSE MIT riêng (2020 Arpan Adhikari); ảnh/dataset chưa kiểm · ★ 92.898 (2026-12-18) · đọc mã tại `85988824`
+[liên kết](https://github.com/microsoft/ML-For-Beginners/blob/85988824debace5f01a9fef79f1f5cb9f862f81a/AGENTS.md) · `microsoft/ML-For-Beginners` · license: MIT (LICENSE gốc đã đọc: Copyright (c) Microsoft Corporation); quiz-app/LICENSE MIT riêng (2020 Arpan Adhikari); ảnh/dataset chưa kiểm · ★ 92.898 (2026-12-18) · đọc mã tại `85988824`
 
 Hồ sơ đầy đủ trong kho: [ml-for-beginners](../08-awesome-lists-learning/README.md#6c512-học-ai--machine-learning).
 
@@ -258,6 +274,8 @@ Hồ sơ đầy đủ trong kho: [ml-for-beginners](../08-awesome-lists-learning
 **Tránh/giới hạn:** Không sao chép sketchnote (tác giả ngoài, ví dụ Tomomi Imura) và hình ảnh. quiz-app có LICENSE riêng (MIT, Copyright 2020 Arpan Adhikari). Dữ liệu bài có thể lệ thuộc nguồn ngoài (Kaggle) với điều kiện riêng. Số kiểm kê trong REVIEW\_REPORT.md là tuyên bố của repo → chưa tự đo. Không đọc thư mục translations theo luật của AGENTS.md; chưa chạy test.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `AGENTS.md`, `for-teachers.md`, `2-Regression/1-Tools/README.md`, `quiz-app/tests/quizzes.test.mjs`, `REVIEW_REPORT.md`.
+
+Nguồn ghim: [AGENTS.md](<https://github.com/microsoft/ML-For-Beginners/blob/85988824debace5f01a9fef79f1f5cb9f862f81a/AGENTS.md>), [for-teachers.md](<https://github.com/microsoft/ML-For-Beginners/blob/85988824debace5f01a9fef79f1f5cb9f862f81a/for-teachers.md>), [2-Regression/1-Tools/README.md](<https://github.com/microsoft/ML-For-Beginners/blob/85988824debace5f01a9fef79f1f5cb9f862f81a/2-Regression/1-Tools/README.md>), [quiz-app/tests/quizzes.test.mjs](<https://github.com/microsoft/ML-For-Beginners/blob/85988824debace5f01a9fef79f1f5cb9f862f81a/quiz-app/tests/quizzes.test.mjs>), [REVIEW\_REPORT.md](<https://github.com/microsoft/ML-For-Beginners/blob/85988824debace5f01a9fef79f1f5cb9f862f81a/REVIEW_REPORT.md>).
 
 ## d2l-ai/d2l-en: sách tương tác viết bằng Markdown chạy được, một nguồn nhiều framework (9/10)
 
@@ -287,6 +305,8 @@ Hồ sơ đầy đủ trong kho: [dive-into-deep-learning](../08-awesome-lists-l
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `STYLE_GUIDE.md`, `config.ini`, `chapter_linear-regression/linear-regression-scratch.md`, `LICENSE`.
 
+Nguồn ghim: [STYLE\_GUIDE.md](<https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/STYLE_GUIDE.md>), [config.ini](<https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/config.ini>), [chapter\_linear-regression/linear-regression-scratch.md](<https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_linear-regression/linear-regression-scratch.md>), [LICENSE](<https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/LICENSE>).
+
 ## karpathy/nn-zero-to-hero: notebook theo bài giảng, mỗi bước đối chiếu gradient tự viết với autograd (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn dạy mạng nơ-ron bằng cách tự viết từ đầu rồi đối chiếu từng đạo hàm với kết quả của framework.
@@ -315,6 +335,8 @@ Hồ sơ đầy đủ trong kho: [nn-zero-to-hero](../08-awesome-lists-learning/
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `README.md`, `lectures/makemore/makemore_part4_backprop.ipynb`, `lectures/makemore/makemore_part1_bigrams.ipynb`.
 
+Nguồn ghim: [README.md](<https://github.com/karpathy/nn-zero-to-hero/blob/73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde/README.md>), [lectures/makemore/makemore\_part4\_backprop.ipynb](<https://github.com/karpathy/nn-zero-to-hero/blob/73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde/lectures/makemore/makemore_part4_backprop.ipynb>), [lectures/makemore/makemore\_part1\_bigrams.ipynb](<https://github.com/karpathy/nn-zero-to-hero/blob/73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde/lectures/makemore/makemore_part1_bigrams.ipynb>).
+
 ## huggingface/deep-rl-class: mỗi unit có quiz giải thích từng đáp án và hands-on có ngưỡng đạt (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn khoá học theo unit: lý thuyết, quiz tự kiểm, hands-on notebook có tiêu chí đạt đo được, glossary do cộng đồng góp.
@@ -340,6 +362,8 @@ Hồ sơ đầy đủ trong kho: [nn-zero-to-hero](../08-awesome-lists-learning/
 **Tránh/giới hạn:** Hands-on gắn với Hugging Face Hub, Discord và Colab của bên thứ ba; ảnh nằm ở dataset ngoài, không sao chép. Chưa chạy notebook trong notebooks/.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `units/en/_toctree.yml`, `units/en/unit1/quiz.mdx`, `units/en/unit1/hands-on.mdx`, `units/en/unit1/glossary.mdx`.
+
+Nguồn ghim: [units/en/\_toctree.yml](<https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/_toctree.yml>), [units/en/unit1/quiz.mdx](<https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit1/quiz.mdx>), [units/en/unit1/hands-on.mdx](<https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit1/hands-on.mdx>), [units/en/unit1/glossary.mdx](<https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit1/glossary.mdx>).
 
 ## huggingface/course: một nguồn MDX sinh notebook và kiểm bản dịch thiếu mục (9/10)
 
@@ -369,6 +393,8 @@ Hồ sơ đầy đủ trong kho: [hugging-face-course](../08-awesome-lists-learn
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `utils/validate_translation.py`, `utils/generate_notebooks.py`, `Makefile`, `.github/workflows/quality.yml`.
 
+Nguồn ghim: [utils/validate\_translation.py](<https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/utils/validate_translation.py>), [utils/generate\_notebooks.py](<https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/utils/generate_notebooks.py>), [Makefile](<https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/Makefile>), [.github/workflows/quality.yml](<https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/.github/workflows/quality.yml>).
+
 ## jlevy/the-art-of-command-line: một trang cô đọng với phạm vi rõ và quy tắc dịch có người duy trì (8/10)
 
 **Là khuôn chuẩn cho:** Khuôn tài liệu học một công cụ (dòng lệnh) cô đọng trong một trang: nêu phạm vi, ba mục tiêu và cách chia mục từ cơ bản đến hiếm dùng.
@@ -395,6 +421,8 @@ Hồ sơ đầy đủ trong kho: [hugging-face-course](../08-awesome-lists-learn
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `README.md`, `CONTRIBUTING.md`.
 
+Nguồn ghim: [README.md](<https://github.com/jlevy/the-art-of-command-line/blob/6b50745d2e788add2e8f1ed29010e72659a9a074/README.md>), [CONTRIBUTING.md](<https://github.com/jlevy/the-art-of-command-line/blob/6b50745d2e788add2e8f1ed29010e72659a9a074/CONTRIBUTING.md>).
+
 ## TheOdinProject/curriculum: hướng dẫn bố cục bài học và luật markdownlint tự viết (7/10)
 
 **Là khuôn chuẩn cho:** Khuôn viết bài học Markdown thống nhất: bố cục bài, dự án và hướng dẫn được mô tả bằng mẫu, và các luật bố cục được lint bằng máy.
@@ -420,3 +448,5 @@ Hồ sơ đầy đủ trong kho: [hugging-face-course](../08-awesome-lists-learn
 **Tránh/giới hạn:** Giấy phép CC BY-NC-SA 4.0: phi thương mại, phải ghi công và chia sẻ tương tự; điều khoản sử dụng riêng của The Odin Project. Chỉ học cách làm, không chép nội dung bài, không dùng tên và logo. Chưa chạy markdownlint.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `LAYOUT_STYLE_GUIDE.md`, `templates/lesson-template.md`, `package.json`, `license.md`.
+
+Nguồn ghim: [LAYOUT\_STYLE\_GUIDE.md](<https://github.com/TheOdinProject/curriculum/blob/821dca6e574d634ad8dbeefea98043176766b665/LAYOUT_STYLE_GUIDE.md>), [templates/lesson-template.md](<https://github.com/TheOdinProject/curriculum/blob/821dca6e574d634ad8dbeefea98043176766b665/templates/lesson-template.md>), [package.json](<https://github.com/TheOdinProject/curriculum/blob/821dca6e574d634ad8dbeefea98043176766b665/package.json>), [license.md](<https://github.com/TheOdinProject/curriculum/blob/821dca6e574d634ad8dbeefea98043176766b665/license.md>).

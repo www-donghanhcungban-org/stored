@@ -2,11 +2,10 @@
 
 Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). ⚠ = tạo trong năm 2026 và đã trên 10.000★, cần kiểm sao trước khi tin.
 
-## awesome-list/ai-agent-skills (20/20)
+## awesome-list/ai-agent-skills (19/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
-| [VoltAgent/claude-code-skills](https://github.com/VoltAgent/claude-code-skills) | 38,500 | MIT | Claude Code skills: a curated collection of 1000+ agent skills from official dev teams and the community, compatible with Claude Code, Codex, Gemini CLI, Cursor |
 | [heilcheng/awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills) | 6,527 | MIT | Tutorials, Guides and Agent Skills Directories |
 | [walkinglabs/awesome-harness-engineering](https://github.com/walkinglabs/awesome-harness-engineering) | 4,928 | CC0-1.0 | 🛠️ Awesome tools & guides for harness engineering. |
 | [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) | 5,416 | NOASSERTION | Awesome list for AI agent harness engineering: tools, patterns, evals, memory, MCP, permissions, observability, and orchestration. |

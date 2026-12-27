@@ -4,7 +4,9 @@
 import copy
 import json
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -120,6 +122,19 @@ class Validate(unittest.TestCase):
             )
         )
 
+    def test_loose_sources_urls_and_dates_rejected(self):
+        for change in (
+            {"sources": [f"https://github.com/o/n/tree/{SHA}/a"]},
+            {"sources": ["https://raw.githubusercontent.com/o/n/main/a"]},
+            {"sources": [f"https://github.com/khac/repo/blob/{SHA}/a"]},
+            {"url": "https://github.com/o/n/blob/main/a"},
+            {"url": f"https://github.com/o/n/tree/{'b' * 40}/a"},
+            {"stars_date": "hôm qua"},
+            {"stars": True},
+        ):
+            self.assertTrue(errs(item(**change)), change)
+        self.assertEqual(errs(item(url=f"https://github.com/o/n/tree/{SHA}/a")), [])
+
     def test_bad_sha_and_dupe_id_and_catalog_id(self):
         self.assertTrue(
             any("verified_ref" in x for x in errs(item(verified_ref="abc")))
@@ -158,6 +173,37 @@ class Generated(unittest.TestCase):
         have = {e["type"] for e in DATA["items"]}
         self.assertTrue(have <= set(b.TYPES))
         self.assertTrue({"ui", "prompt", "code", "motion"} <= have)
+
+    def test_pages_link_every_pinned_source(self):
+        page = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "exemplars").glob("*.md"))
+        for e in DATA["items"]:
+            for s in e["sources"]:
+                self.assertIn(f"(<{s}>)", page, e["id"])
+
+    def test_check_exit_code(self):
+        def run(root, *extra):
+            return subprocess.run(
+                [sys.executable, "-I", b.__file__, "--root", str(root), *extra],
+                capture_output=True,
+                check=False,
+            ).returncode
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "data").mkdir()
+            data = {"meta": {"as_of": "2026-01-01"}, "items": [item()]}
+            (root / "data/projects.json").write_text('{"projects": []}', encoding="utf-8")
+            (root / b.SRC).write_text(json.dumps(data), encoding="utf-8")
+            self.assertEqual(run(root, "--check"), 1)
+            self.assertEqual(run(root), 0)
+            self.assertEqual(run(root, "--check"), 0)
+            (root / "exemplars/thua.md").write_text("x", encoding="utf-8")
+            self.assertEqual(run(root, "--check"), 1)
+            (root / "exemplars/thua.md").unlink()
+            data["items"][0]["stars"] = -1
+            (root / b.SRC).write_text(json.dumps(data), encoding="utf-8")
+            self.assertEqual(run(root, "--check"), 1)
+            self.assertEqual(run(root), 1)
 
     def test_matches_data(self):
         catalog_pf = {

@@ -77,14 +77,13 @@ Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). �
 | [Quantco/dataframely](https://github.com/Quantco/dataframely) | 632 | BSD-3-Clause | A declarative, 🐻‍❄️-native data frame validation library. |
 | [posit-dev/great-tables](https://github.com/posit-dev/great-tables) | 2,943 | MIT | Make awesome display tables using Python |
 
-## data/pipeline-orchestration (20/20)
+## data/pipeline-orchestration (19/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
 | [apache/seatunnel](https://github.com/apache/seatunnel) | 9,898 | Apache-2.0 | SeaTunnel is a multimodal, high-performance, distributed, massive data integration tool. |
 | [mage-ai/mage-ai](https://github.com/mage-ai/mage-ai) | 8,865 | Apache-2.0 | 🧙 Build, run, and manage data pipelines for integrating and transforming data. |
 | [apache/flink-cdc](https://github.com/apache/flink-cdc) | 6,502 | Apache-2.0 | Flink CDC is a streaming data integration tool |
-| [SQLMesh/sqlmesh](https://github.com/SQLMesh/sqlmesh) | 3,395 | Apache-2.0 | Scalable and efficient data transformation framework - backwards compatible with dbt. |
 | [apache/hamilton](https://github.com/apache/hamilton) | 2,659 | Apache-2.0 | Apache Hamilton helps data scientists and engineers define testable, modular, self-documenting dataflows, that encode lineage/tracing and metadata. Runs and sca |
 | [apache/hop](https://github.com/apache/hop) | 1,572 | Apache-2.0 | Hop Orchestration Platform |
 | [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) | 3,347 | AGPL-3.0 | Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage |

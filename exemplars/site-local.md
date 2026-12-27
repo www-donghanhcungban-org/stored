@@ -29,6 +29,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `README.md`, `LEARN.md`, `LICENCE.md`, `index.html`, `css/style.css`.
 
+Nguồn ghim: [README.md](<https://github.com/mian-ali/GymWebsite/blob/be586430be5136954ec574dbae2c4d0fc6f5ca48/README.md>), [LEARN.md](<https://github.com/mian-ali/GymWebsite/blob/be586430be5136954ec574dbae2c4d0fc6f5ca48/LEARN.md>), [index.html](<https://github.com/mian-ali/GymWebsite/blob/be586430be5136954ec574dbae2c4d0fc6f5ca48/index.html>), [css/style.css](<https://github.com/mian-ali/GymWebsite/blob/be586430be5136954ec574dbae2c4d0fc6f5ca48/css/style.css>).
+
 ## Orion-Ink: site studio xăm cuộn điện ảnh React + GSAP + WebGL, nạp trễ các section và tự giảm hiệu ứng theo cấu hình máy (5/10)
 
 **Là khuôn chuẩn cho:** khuôn site tiệm/studio có thương hiệu mạnh: hero video sang shader WebGL, phần tác phẩm, đặt lịch hai bước bằng modal, chân trang; hiệu năng có ngân sách theo hạng máy
@@ -53,3 +55,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức, không sao chép mã, shader, nội dung hay asset. Ít sao (18); hiệu ứng WebGL và grain nặng, cần tự đánh giá truy cập và hiệu năng trước khi dùng.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `src/App.jsx`, `src/lib/performance.js`, `src/components/DeferredSection.jsx`, `src/components/Section3/BookingModal.jsx`, `src/components/SiteNotice.jsx`, `src/index.css`.
+
+Nguồn ghim: [README.md](<https://github.com/VedantGupta19402/Orion-Ink/blob/ae5cbbe2a573dd75fda8bca5019ca431007c7dc1/README.md>), [src/App.jsx](<https://github.com/VedantGupta19402/Orion-Ink/blob/ae5cbbe2a573dd75fda8bca5019ca431007c7dc1/src/App.jsx>), [src/lib/performance.js](<https://github.com/VedantGupta19402/Orion-Ink/blob/ae5cbbe2a573dd75fda8bca5019ca431007c7dc1/src/lib/performance.js>), [src/components/DeferredSection.jsx](<https://github.com/VedantGupta19402/Orion-Ink/blob/ae5cbbe2a573dd75fda8bca5019ca431007c7dc1/src/components/DeferredSection.jsx>), [src/components/Section3/BookingModal.jsx](<https://github.com/VedantGupta19402/Orion-Ink/blob/ae5cbbe2a573dd75fda8bca5019ca431007c7dc1/src/components/Section3/BookingModal.jsx>), [src/components/SiteNotice.jsx](<https://github.com/VedantGupta19402/Orion-Ink/blob/ae5cbbe2a573dd75fda8bca5019ca431007c7dc1/src/components/SiteNotice.jsx>), [src/index.css](<https://github.com/VedantGupta19402/Orion-Ink/blob/ae5cbbe2a573dd75fda8bca5019ca431007c7dc1/src/index.css>).

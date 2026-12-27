@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `templates/dev-portfolio/content/_index.md`, `modules/blox/blox/dev-hero/block.html`, `modules/blox/blox/dev-hero/manifest.json`, `modules/blox/blox/features/component.jsx`, `modules/blox/assets/css/config/theme.css`, `LICENSE.md`.
 
+Nguồn ghim: [templates/dev-portfolio/content/\_index.md](<https://github.com/HugoBlox/kit/blob/68cbf3353012a6f962093df1dac3ed571df7b93d/templates/dev-portfolio/content/_index.md>), [modules/blox/blox/dev-hero/block.html](<https://github.com/HugoBlox/kit/blob/68cbf3353012a6f962093df1dac3ed571df7b93d/modules/blox/blox/dev-hero/block.html>), [modules/blox/blox/features/component.jsx](<https://github.com/HugoBlox/kit/blob/68cbf3353012a6f962093df1dac3ed571df7b93d/modules/blox/blox/features/component.jsx>), [modules/blox/assets/css/config/theme.css](<https://github.com/HugoBlox/kit/blob/68cbf3353012a6f962093df1dac3ed571df7b93d/modules/blox/assets/css/config/theme.css>).
+
 ## vCard: portfolio một trang sidebar + tab thuần HTML/CSS/JS (9/10)
 
 **Là khuôn chuẩn cho:** khuôn trang portfolio cá nhân sáng tạo kiểu danh thiếp: sidebar thông tin cố định, năm tab (About, Resume, Portfolio, Blog, Contact), lọc dự án theo danh mục, không framework
@@ -55,6 +57,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, avatar, logo khách hàng, tên và nội dung mẫu. Điều hướng chỉ là nút (button) không có URL/hash cho từng tab nên không chia sẻ/SEO được từng mục; phụ thuộc Ionicons và Poppins từ CDN. License MIT: giữ thông báo bản quyền khi dùng phần lớn mã.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `index.html`, `assets/css/style.css`, `assets/js/script.js`, `LICENSE`.
+
+Nguồn ghim: [index.html](<https://github.com/codewithsadee/vcard-personal-portfolio/blob/927f09a6ef894a24cc8aef7a2e51f8e93ac306f7/index.html>), [assets/css/style.css](<https://github.com/codewithsadee/vcard-personal-portfolio/blob/927f09a6ef894a24cc8aef7a2e51f8e93ac306f7/assets/css/style.css>), [assets/js/script.js](<https://github.com/codewithsadee/vcard-personal-portfolio/blob/927f09a6ef894a24cc8aef7a2e51f8e93ac306f7/assets/js/script.js>).
 
 ## devportfolio: portfolio Astro một trang điều khiển bằng một file config (9/10)
 
@@ -82,6 +86,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/config.ts`, `src/pages/index.astro`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/styles/global.css`, `CLAUDE.md`, `LICENSE.md`.
 
+Nguồn ghim: [src/config.ts](<https://github.com/RyanFitzgerald/devportfolio/blob/852d650fb0a8cf0c98f874af5a56a0a9b7d7d4b7/src/config.ts>), [src/pages/index.astro](<https://github.com/RyanFitzgerald/devportfolio/blob/852d650fb0a8cf0c98f874af5a56a0a9b7d7d4b7/src/pages/index.astro>), [src/components/Header.astro](<https://github.com/RyanFitzgerald/devportfolio/blob/852d650fb0a8cf0c98f874af5a56a0a9b7d7d4b7/src/components/Header.astro>), [CLAUDE.md](<https://github.com/RyanFitzgerald/devportfolio/blob/852d650fb0a8cf0c98f874af5a56a0a9b7d7d4b7/CLAUDE.md>).
+
 ## vivek9patel.github.io: portfolio mô phỏng desktop Ubuntu bằng Next.js (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang portfolio trải nghiệm lạ: desktop giả lập với màn khởi động, khóa màn hình, dock, cửa sổ ứng dụng, trong đó các ứng dụng chứa CV/dự án/kỹ năng
@@ -108,6 +114,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `apps.config.js`, `tailwind.config.js`, `components/ubuntu.js`, `components/apps/vivek.js`, `components/SEO/Meta.js`, `LICENSE`.
 
+Nguồn ghim: [apps.config.js](<https://github.com/vivek9patel/vivek9patel.github.io/blob/df42a171d42789a576de91cf83fc48b85dbfbc00/apps.config.js>), [tailwind.config.js](<https://github.com/vivek9patel/vivek9patel.github.io/blob/df42a171d42789a576de91cf83fc48b85dbfbc00/tailwind.config.js>), [components/ubuntu.js](<https://github.com/vivek9patel/vivek9patel.github.io/blob/df42a171d42789a576de91cf83fc48b85dbfbc00/components/ubuntu.js>), [components/apps/vivek.js](<https://github.com/vivek9patel/vivek9patel.github.io/blob/df42a171d42789a576de91cf83fc48b85dbfbc00/components/apps/vivek.js>), [components/SEO/Meta.js](<https://github.com/vivek9patel/vivek9patel.github.io/blob/df42a171d42789a576de91cf83fc48b85dbfbc00/components/SEO/Meta.js>).
+
 ## react-resume-template: resume một trang Next.js với điều hướng theo section (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang resume/portfolio cá nhân một trang: hero ảnh nền, giới thiệu, timeline, kỹ năng, portfolio, lời giới thiệu, liên hệ, nội dung tách khỏi component
@@ -133,6 +141,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, nội dung và tên tác giả. Chỉ có aria-label cho nút menu (ít thuộc tính a11y khác), chưa kiểm contrast; Next pages router bản cũ. License MIT.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/pages/index.tsx`, `src/data/data.tsx`, `src/data/dataDef.ts`, `src/components/Layout/Section.tsx`, `src/components/Layout/Page.tsx`, `src/hooks/useNavObserver.tsx`, `tailwind.config.js`, `LICENSE`.
+
+Nguồn ghim: [src/pages/index.tsx](<https://github.com/tbakerx/react-resume-template/blob/49ce16c0dd1b382edc1ec2cef6120345776d19b9/src/pages/index.tsx>), [src/data/data.tsx](<https://github.com/tbakerx/react-resume-template/blob/49ce16c0dd1b382edc1ec2cef6120345776d19b9/src/data/data.tsx>), [src/components/Layout/Section.tsx](<https://github.com/tbakerx/react-resume-template/blob/49ce16c0dd1b382edc1ec2cef6120345776d19b9/src/components/Layout/Section.tsx>), [src/hooks/useNavObserver.tsx](<https://github.com/tbakerx/react-resume-template/blob/49ce16c0dd1b382edc1ec2cef6120345776d19b9/src/hooks/useNavObserver.tsx>).
 
 ## portfolYOU (theme Jekyll portfolio) (8/10)
 
@@ -161,6 +171,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `_sass/_variables.scss`, `_sass/_theme.scss`, `_sass/_theme-dark.scss`, `assets/js/theme.js`, `_includes/head.html`, `_includes/landing.html`, `_includes/projects/project-card.html`, `docs/_data/timeline.yml`.
 
+Nguồn ghim: [\_sass/\_theme.scss](<https://github.com/yousinix/portfolYOU/blob/7a3e795d385e2dcd5bcd284f4862e1314efd1336/_sass/_theme.scss>), [assets/js/theme.js](<https://github.com/yousinix/portfolYOU/blob/7a3e795d385e2dcd5bcd284f4862e1314efd1336/assets/js/theme.js>), [\_includes/projects/project-card.html](<https://github.com/yousinix/portfolYOU/blob/7a3e795d385e2dcd5bcd284f4862e1314efd1336/_includes/projects/project-card.html>), [\_sass/\_variables.scss](<https://github.com/yousinix/portfolYOU/blob/7a3e795d385e2dcd5bcd284f4862e1314efd1336/_sass/_variables.scss>).
+
 ## React Portfolio (nhiều trang, chuyển trang tự dựng, con trỏ tùy biến) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn portfolio nhiều trang (home/about/portfolio/contact) nền tối, chuyển trang bằng lớp CSS và dữ liệu nằm trong một file content\_option.js
@@ -186,6 +198,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Ảnh unsplash và tên mẫu là của bên khác, không sao chép. Một số thuộc tính dùng click trên div (themetoggle là div có onClick, không phải button) nên chưa đạt a11y bàn phím; con trỏ tùy biến (components/cursor) phát hiện thiết bị bằng userAgent. Chưa kiểm chạy thật. License MIT.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/content_option.js`, `src/app/routes.jsx`, `src/index.css`, `src/components/themetoggle/index.jsx`, `src/pages/portfolio/index.jsx`, `src/components/cursor/index.jsx`, `index.html`.
+
+Nguồn ghim: [src/app/routes.jsx](<https://github.com/ubaimutl/react-portfolio/blob/ceb60ff0b3786a4be66841978906648d21808830/src/app/routes.jsx>), [src/index.css](<https://github.com/ubaimutl/react-portfolio/blob/ceb60ff0b3786a4be66841978906648d21808830/src/index.css>), [src/content\_option.js](<https://github.com/ubaimutl/react-portfolio/blob/ceb60ff0b3786a4be66841978906648d21808830/src/content_option.js>), [src/pages/portfolio/index.jsx](<https://github.com/ubaimutl/react-portfolio/blob/ceb60ff0b3786a4be66841978906648d21808830/src/pages/portfolio/index.jsx>).
 
 ## Hugo Profile (theme portfolio mobile-first, đa ngôn ngữ) (8/10)
 
@@ -214,6 +228,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `layouts/index.html`, `layouts/partials/sections/projects.html`, `layouts/partials/head.html`, `static/css/theme.css`, `static/css/index.css`, `exampleSite/hugo.yaml`.
 
+Nguồn ghim: [layouts/index.html](<https://github.com/gurusabarish/hugo-profile/blob/5fc40a91d6bab447e6e8685e05bbf47f39b214dd/layouts/index.html>), [layouts/partials/sections/projects.html](<https://github.com/gurusabarish/hugo-profile/blob/5fc40a91d6bab447e6e8685e05bbf47f39b214dd/layouts/partials/sections/projects.html>), [layouts/partials/head.html](<https://github.com/gurusabarish/hugo-profile/blob/5fc40a91d6bab447e6e8685e05bbf47f39b214dd/layouts/partials/head.html>), [exampleSite/hugo.yaml](<https://github.com/gurusabarish/hugo-profile/blob/5fc40a91d6bab447e6e8685e05bbf47f39b214dd/exampleSite/hugo.yaml>).
+
 ## Cleanfolio (portfolio React điều khiển bằng một file dữ liệu) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang portfolio một trang React nhỏ gọn: toàn bộ nội dung nằm trong một file JS, section rỗng tự ẩn, chủ đề sáng/tối theo hệ điều hành
@@ -241,6 +257,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/portfolio.js`, `src/App.js`, `src/contexts/theme.js`, `src/components/Projects/Projects.css`, `src/components/Projects/Projects.js`.
 
+Nguồn ghim: [src/portfolio.js](<https://github.com/rjshkhr/cleanfolio/blob/d8b1b55a7eb2407815159bef83d710f7319a2282/src/portfolio.js>), [src/App.js](<https://github.com/rjshkhr/cleanfolio/blob/d8b1b55a7eb2407815159bef83d710f7319a2282/src/App.js>), [src/contexts/theme.js](<https://github.com/rjshkhr/cleanfolio/blob/d8b1b55a7eb2407815159bef83d710f7319a2282/src/contexts/theme.js>), [src/components/Projects/Projects.css](<https://github.com/rjshkhr/cleanfolio/blob/d8b1b55a7eb2407815159bef83d710f7319a2282/src/components/Projects/Projects.css>).
+
 ## Developer Portfolio (React, 16 bảng màu theme, 13 file dữ liệu) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang portfolio nhiều section (về tôi, học vấn, kỹ năng, kinh nghiệm, dự án, thành tích, dịch vụ, đánh giá, blog, liên hệ) với bộ theme đổi bằng một dòng cấu hình
@@ -266,6 +284,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Style trộn Material UI makeStyles khai báo trong thân component (tạo lại mỗi lần render) và console.log ở App.js, không nên bắt chước. Ảnh SVG minh họa theo theme là tài sản của tác giả: không sao chép. Dùng react-router v5, CRA cũ. License Apache-2.0: giữ NOTICE/thông báo.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/App.js`, `src/pages/Main/Main.js`, `src/theme/theme.js`, `src/data/themeData.js`, `src/data/projectsData.js`, `src/components/Projects/Projects.js`, `src/components/Projects/Projects.css`, `src/components/Landing/Landing.js`, `public/index.html`.
+
+Nguồn ghim: [src/pages/Main/Main.js](<https://github.com/hhhrrrttt222111/developer-portfolio/blob/fbb3b053a617abb946a36abb4af574182e57f4a2/src/pages/Main/Main.js>), [src/theme/theme.js](<https://github.com/hhhrrrttt222111/developer-portfolio/blob/fbb3b053a617abb946a36abb4af574182e57f4a2/src/theme/theme.js>), [src/data/themeData.js](<https://github.com/hhhrrrttt222111/developer-portfolio/blob/fbb3b053a617abb946a36abb4af574182e57f4a2/src/data/themeData.js>), [src/data/projectsData.js](<https://github.com/hhhrrrttt222111/developer-portfolio/blob/fbb3b053a617abb946a36abb4af574182e57f4a2/src/data/projectsData.js>).
 
 ## Astro Sphere (portfolio + blog Astro tối giản) (8/10)
 
@@ -294,6 +314,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/content/config.ts`, `src/pages/index.astro`, `src/components/BaseHead.astro`, `src/components/Header.astro`, `src/consts.ts`, `public/js/animate.js`, `public/js/theme.js`, `tailwind.config.mjs`.
 
+Nguồn ghim: [src/content/config.ts](<https://github.com/markhorn-dev/astro-sphere/blob/f7e3a40f20e1267d7fbbb7b6dd868df1845e1d82/src/content/config.ts>), [src/pages/index.astro](<https://github.com/markhorn-dev/astro-sphere/blob/f7e3a40f20e1267d7fbbb7b6dd868df1845e1d82/src/pages/index.astro>), [public/js/animate.js](<https://github.com/markhorn-dev/astro-sphere/blob/f7e3a40f20e1267d7fbbb7b6dd868df1845e1d82/public/js/animate.js>), [src/components/BaseHead.astro](<https://github.com/markhorn-dev/astro-sphere/blob/f7e3a40f20e1267d7fbbb7b6dd868df1845e1d82/src/components/BaseHead.astro>).
+
 ## Portfolio HTML thuần (CommunityPro) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang portfolio một trang HTML/CSS/JS thuần: hero, lưới dự án, chân trang, chủ đề sáng/tối bằng biến CSS, menu hamburger
@@ -319,6 +341,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Đây là mẫu cộng đồng: nav có link `#` giả, breakpoint 768 để trống, hai hàm switchTheme trùng tên trong script.js, ảnh logo/profile thay bằng của bạn. Menu và công tắc chủ đề thiếu aria. License MIT: giữ thông báo.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/index.html`, `src/css/style.css`, `src/css/utilities.css`, `src/js/script.js`, `Metatags.md`.
+
+Nguồn ghim: [src/index.html](<https://github.com/CommunityPro/portfolio-html/blob/6a3ea3f1a087475dc0081d7b8d9ebcc880e3616a/src/index.html>), [src/css/style.css](<https://github.com/CommunityPro/portfolio-html/blob/6a3ea3f1a087475dc0081d7b8d9ebcc880e3616a/src/css/style.css>), [src/css/utilities.css](<https://github.com/CommunityPro/portfolio-html/blob/6a3ea3f1a087475dc0081d7b8d9ebcc880e3616a/src/css/utilities.css>), [src/js/script.js](<https://github.com/CommunityPro/portfolio-html/blob/6a3ea3f1a087475dc0081d7b8d9ebcc880e3616a/src/js/script.js>).
 
 ## WowFolio (portfolio HTML/CSS/JS thuần, BEM, một biến màu RGB) (8/10)
 
@@ -346,6 +370,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `style.css`, `index.html`, `script.js`.
 
+Nguồn ghim: [style.css](<https://github.com/rammcodes/WowFolio/blob/a18a1635363c7127b81ad68cf5dd0c2afc86a034/style.css>), [index.html](<https://github.com/rammcodes/WowFolio/blob/a18a1635363c7127b81ad68cf5dd0c2afc86a034/index.html>), [script.js](<https://github.com/rammcodes/WowFolio/blob/a18a1635363c7127b81ad68cf5dd0c2afc86a034/script.js>).
+
 ## Space Portfolio (Next.js 14, nền vũ trụ, chuyển động Framer) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang portfolio tối giàu hiệu ứng: hero có video nền, canvas sao, các biến thể chuyển động dùng lại, thẻ dự án đơn giản
@@ -371,6 +397,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không thấy prefers-reduced-motion (đã grep app/ và components/), video nền autoPlay tốn băng thông. Không sao chép video, ảnh, logo kỹ năng, nội dung thương hiệu. Màu viết cứng dạng mã hex trong className, chưa có token đặt tên. License MIT: giữ thông báo.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/page.tsx`, `app/layout.tsx`, `app/globals.css`, `lib/motion.ts`, `components/main/hero.tsx`, `components/sub/project-card.tsx`, `constants/index.ts`.
+
+Nguồn ghim: [app/page.tsx](<https://github.com/sanidhyy/space-portfolio/blob/a97fc010e773b4d8ebe75316db49c7ac68539f7e/app/page.tsx>), [lib/motion.ts](<https://github.com/sanidhyy/space-portfolio/blob/a97fc010e773b4d8ebe75316db49c7ac68539f7e/lib/motion.ts>), [components/main/hero.tsx](<https://github.com/sanidhyy/space-portfolio/blob/a97fc010e773b4d8ebe75316db49c7ac68539f7e/components/main/hero.tsx>), [components/sub/project-card.tsx](<https://github.com/sanidhyy/space-portfolio/blob/a97fc010e773b4d8ebe75316db49c7ac68539f7e/components/sub/project-card.tsx>).
 
 ## chanhdai.com: portfolio Next.js dạng panel kẻ đường với dữ liệu theo tính năng (7/10)
 
@@ -398,6 +426,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `AGENTS.md`, `TRADEMARK.md`, `src/features/portfolio/components/panel.tsx`, `src/features/portfolio/data/numbers.ts`, `src/features/portfolio/data/projects.tsx`, `src/styles/globals.css`, `LICENSE`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/ncdai/chanhdai.com/blob/85c6801fb40b8b00740d3d017a1742b10d375f01/AGENTS.md>), [TRADEMARK.md](<https://github.com/ncdai/chanhdai.com/blob/85c6801fb40b8b00740d3d017a1742b10d375f01/TRADEMARK.md>), [src/features/portfolio/components/panel.tsx](<https://github.com/ncdai/chanhdai.com/blob/85c6801fb40b8b00740d3d017a1742b10d375f01/src/features/portfolio/components/panel.tsx>), [src/styles/globals.css](<https://github.com/ncdai/chanhdai.com/blob/85c6801fb40b8b00740d3d017a1742b10d375f01/src/styles/globals.css>).
+
 ## vscode-portfolio: portfolio dạng cửa sổ IDE có theme và command palette (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang portfolio lập trình viên dựng như giao diện VS Code: activity bar, explorer, tab, status bar, command palette, 12 theme đổi được
@@ -423,6 +453,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép tên, nội dung, ảnh tác giả; tên và biểu tượng VS Code/GitHub là nhãn hiệu của bên khác, màu theme gắn tên (Dracula, Nord...) có license riêng chưa kiểm. Mô phỏng IDE tốn công trên mobile (chỉ thấy vài mốc max-width 480-640px). AGENTS.md trong repo là khối tự sinh của Next, không phải luật dự án.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `portfolio.config.ts`, `styles/themes.css`, `lib/themes.ts`, `lib/bootScript.ts`, `components/ActivityBar.tsx`, `components/CommandPalette.tsx`, `app/sitemap.ts`, `styles/globals.css`, `LICENSE`.
+
+Nguồn ghim: [portfolio.config.ts](<https://github.com/itsnitinr/vscode-portfolio/blob/8862ca269bdf06caebef6dc960b168cfe4bc17d1/portfolio.config.ts>), [styles/themes.css](<https://github.com/itsnitinr/vscode-portfolio/blob/8862ca269bdf06caebef6dc960b168cfe4bc17d1/styles/themes.css>), [lib/themes.ts](<https://github.com/itsnitinr/vscode-portfolio/blob/8862ca269bdf06caebef6dc960b168cfe4bc17d1/lib/themes.ts>), [lib/bootScript.ts](<https://github.com/itsnitinr/vscode-portfolio/blob/8862ca269bdf06caebef6dc960b168cfe4bc17d1/lib/bootScript.ts>), [components/ActivityBar.tsx](<https://github.com/itsnitinr/vscode-portfolio/blob/8862ca269bdf06caebef6dc960b168cfe4bc17d1/components/ActivityBar.tsx>).
 
 ## theodorusclarence.com (bản cũ: website cá nhân Next.js + Tailwind) (7/10)
 
@@ -450,6 +482,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `tailwind.config.js`, `src/styles/globals.css`, `src/pages/index.tsx`.
 
+Nguồn ghim: [tailwind.config.js](<https://github.com/theodorusclarence/theodorusclarence.com/blob/60e77f197368a03f93808f615d91a0b74199b7aa/tailwind.config.js>), [src/styles/globals.css](<https://github.com/theodorusclarence/theodorusclarence.com/blob/60e77f197368a03f93808f615d91a0b74199b7aa/src/styles/globals.css>), [src/pages/index.tsx](<https://github.com/theodorusclarence/theodorusclarence.com/blob/60e77f197368a03f93808f615d91a0b74199b7aa/src/pages/index.tsx>).
+
 ## Portfolio Template (HTML/CSS thuần, chú trọng ngữ nghĩa và focus) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang portfolio tĩnh một trang có ngữ nghĩa ARIA landmark, focus chỉ hiện cho người dùng bàn phím và thang cỡ chữ bằng biến
@@ -476,6 +510,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `index.html`, `index.css`, `index.js`, `LICENSE.md`, `images/LICENSE.txt`.
 
+Nguồn ghim: [index.html](<https://github.com/nisarhassan12/portfolio-template/blob/f3ed88590be4f2b68ef952430d42cb3b0476b745/index.html>), [index.css](<https://github.com/nisarhassan12/portfolio-template/blob/f3ed88590be4f2b68ef952430d42cb3b0476b745/index.css>), [index.js](<https://github.com/nisarhassan12/portfolio-template/blob/f3ed88590be4f2b68ef952430d42cb3b0476b745/index.js>).
+
 ## Portfolio 3D (Three.js + GSAP, phòng 3D cuộn theo trang) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang giới thiệu sáng tạo có cảnh 3D: lớp Experience (Three.js) tách module, tải tài nguyên có preloader, cuộn trang điều khiển camera bằng GSAP ScrollTrigger
@@ -501,6 +537,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Đây là bản dựng lại thiết kế của một tác giả khác (ghi trong mô tả), nên không sao chép thiết kế, mô hình 3D (.glb), ảnh, văn bản; chỉ học kiến trúc. Đã không đọc tài nguyên nhị phân. Nặng, cần dự phòng cho thiết bị yếu và prefers-reduced-motion (chưa thấy). License MIT: giữ thông báo.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `Experience/Experience.js`, `Experience/Utils/Sizes.js`, `Experience/Preloader.js`, `Experience/World/Controls.js`, `style.css`, `index.html`.
+
+Nguồn ghim: [Experience/Experience.js](<https://github.com/andrewwoan/abigail-bloom-portolio-bokoko33/blob/3402ac0a989a38b7f9a221ee968836e223062e0d/Experience/Experience.js>), [Experience/Utils/Sizes.js](<https://github.com/andrewwoan/abigail-bloom-portolio-bokoko33/blob/3402ac0a989a38b7f9a221ee968836e223062e0d/Experience/Utils/Sizes.js>), [Experience/World/Controls.js](<https://github.com/andrewwoan/abigail-bloom-portolio-bokoko33/blob/3402ac0a989a38b7f9a221ee968836e223062e0d/Experience/World/Controls.js>), [style.css](<https://github.com/andrewwoan/abigail-bloom-portolio-bokoko33/blob/3402ac0a989a38b7f9a221ee968836e223062e0d/style.css>).
 
 ## aulianza.id (website cá nhân Next.js chia theo module) (7/10)
 
@@ -529,6 +567,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `src/modules/contact/index.ts`, `src/modules/contact/components/Contact.tsx`, `src/common/constant/menu.tsx`, `src/common/components/layouts/index.tsx`, `src/common/components/elements/Card.tsx`, `src/common/styles/globals.css`, `tailwind.config.js`, `next-seo.config.js`.
 
+Nguồn ghim: [src/modules/contact/components/Contact.tsx](<https://github.com/aulianza/aulianza.id/blob/e80405a8f5aeb87b0446ed60955310701044f88f/src/modules/contact/components/Contact.tsx>), [tailwind.config.js](<https://github.com/aulianza/aulianza.id/blob/e80405a8f5aeb87b0446ed60955310701044f88f/tailwind.config.js>), [next-seo.config.js](<https://github.com/aulianza/aulianza.id/blob/e80405a8f5aeb87b0446ed60955310701044f88f/next-seo.config.js>), [src/common/components/layouts/index.tsx](<https://github.com/aulianza/aulianza.id/blob/e80405a8f5aeb87b0446ed60955310701044f88f/src/common/components/layouts/index.tsx>).
+
 ## Devfolio (Gatsby + Tailwind, trang một cột tối giản) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang cá nhân tối giản kiểu tài liệu: tiêu đề section ở cột trái, nội dung bên phải, dữ liệu trong gatsby-config
@@ -555,6 +595,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/components/section/index.jsx`, `src/components/section-projects/index.jsx`, `src/pages/index.jsx`, `src/components/seo/index.jsx`, `gatsby-config.js`, `tailwind.config.js`, `src/css/index.css`.
 
+Nguồn ghim: [src/components/section/index.jsx](<https://github.com/RyanFitzgerald/devfolio/blob/66a7342adace2f6872443eaf0ab673f0a9bed322/src/components/section/index.jsx>), [src/pages/index.jsx](<https://github.com/RyanFitzgerald/devfolio/blob/66a7342adace2f6872443eaf0ab673f0a9bed322/src/pages/index.jsx>), [gatsby-config.js](<https://github.com/RyanFitzgerald/devfolio/blob/66a7342adace2f6872443eaf0ab673f0a9bed322/gatsby-config.js>), [tailwind.config.js](<https://github.com/RyanFitzgerald/devfolio/blob/66a7342adace2f6872443eaf0ab673f0a9bed322/tailwind.config.js>).
+
 ## Portfolio Next.js điều khiển bằng file cấu hình + token HSL (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang portfolio/blog cá nhân: toàn bộ nội dung nằm trong src/config/\*.ts, trang chủ ghép từ các thẻ lặp
@@ -580,6 +622,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Có analytics, GitHub snake, tweet grid phụ thuộc dịch vụ ngoài; icon cloud và logo công ty là tài sản riêng của tác giả. Chưa kiểm test và hiệu năng.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/page.tsx`, `src/app/layout.tsx`, `src/components/home/Career.tsx`, `src/styles/tailwind.css`, `src/config/infoConfig.ts`.
+
+Nguồn ghim: [src/app/page.tsx](<https://github.com/iAmCorey/coreychiu-portfolio-template/blob/170f9e201cdd54f5ccacfaf387bf73eecbdf6ade/src/app/page.tsx>), [src/app/layout.tsx](<https://github.com/iAmCorey/coreychiu-portfolio-template/blob/170f9e201cdd54f5ccacfaf387bf73eecbdf6ade/src/app/layout.tsx>), [src/components/home/Career.tsx](<https://github.com/iAmCorey/coreychiu-portfolio-template/blob/170f9e201cdd54f5ccacfaf387bf73eecbdf6ade/src/components/home/Career.tsx>), [src/styles/tailwind.css](<https://github.com/iAmCorey/coreychiu-portfolio-template/blob/170f9e201cdd54f5ccacfaf387bf73eecbdf6ade/src/styles/tailwind.css>), [src/config/infoConfig.ts](<https://github.com/iAmCorey/coreychiu-portfolio-template/blob/170f9e201cdd54f5ccacfaf387bf73eecbdf6ade/src/config/infoConfig.ts>).
 
 ## Portfolio dev tối với Reveal framer-motion và font co theo màn hình (7/10)
 
@@ -608,6 +652,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `pages/index.js`, `tailwind.config.js`, `styles/globals.scss`, `components/Reveal/Reveal.js`, `components/Loader/Loader.module.scss`.
 
+Nguồn ghim: [pages/index.js](<https://github.com/shubh73/devfolio/blob/5b0b0dad6ee3c3eb68c9b26fff5115211155a228/pages/index.js>), [tailwind.config.js](<https://github.com/shubh73/devfolio/blob/5b0b0dad6ee3c3eb68c9b26fff5115211155a228/tailwind.config.js>), [styles/globals.scss](<https://github.com/shubh73/devfolio/blob/5b0b0dad6ee3c3eb68c9b26fff5115211155a228/styles/globals.scss>), [components/Reveal/Reveal.js](<https://github.com/shubh73/devfolio/blob/5b0b0dad6ee3c3eb68c9b26fff5115211155a228/components/Reveal/Reveal.js>), [components/Loader/Loader.module.scss](<https://github.com/shubh73/devfolio/blob/5b0b0dad6ee3c3eb68c9b26fff5115211155a228/components/Loader/Loader.module.scss>).
+
 ## Portfolio backend: token chữ clamp, kiểm tương phản, chuyển chế độ (7/10)
 
 **Là khuôn chuẩn cho:** khuôn site portfolio có hệ token chữ co giãn, kiểm tương phản bằng script và công tắc 'chế độ' bằng link thật
@@ -633,6 +679,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Repo có kho tài liệu quy trình và CLAUDE.md riêng của tác giả; không sao chép nội dung/kế hoạch đó. Font Geist/Archivo có giấy phép OFL riêng. Chưa chạy test hay CI.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/globals.css`, `docs/design/v2/tokens.css`, `scripts/check-contrast.ts`, `src/components/layout/mode-switch.tsx`.
+
+Nguồn ghim: [src/app/globals.css](<https://github.com/randifajar/developer-portfolio/blob/38684d562e0ed9a07a52f82e9986023a0853dba0/src/app/globals.css>), [docs/design/v2/tokens.css](<https://github.com/randifajar/developer-portfolio/blob/38684d562e0ed9a07a52f82e9986023a0853dba0/docs/design/v2/tokens.css>), [scripts/check-contrast.ts](<https://github.com/randifajar/developer-portfolio/blob/38684d562e0ed9a07a52f82e9986023a0853dba0/scripts/check-contrast.ts>), [src/components/layout/mode-switch.tsx](<https://github.com/randifajar/developer-portfolio/blob/38684d562e0ed9a07a52f82e9986023a0853dba0/src/components/layout/mode-switch.tsx>).
 
 ## Portfolio + blog Next.js/Sanity với hiện dần Slide và nền noise (7/10)
 
@@ -660,6 +708,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/page.tsx`, `app/components/pages/Heroes.tsx`, `app/animation/Slide.tsx`, `app/styles/globals.css`, `app/layout.tsx`.
 
+Nguồn ghim: [app/page.tsx](<https://github.com/Evavic44/victoreke.com/blob/9ec78cabd00e36c758bb7f82e628d385b11dfa04/app/page.tsx>), [app/components/pages/Heroes.tsx](<https://github.com/Evavic44/victoreke.com/blob/9ec78cabd00e36c758bb7f82e628d385b11dfa04/app/components/pages/Heroes.tsx>), [app/animation/Slide.tsx](<https://github.com/Evavic44/victoreke.com/blob/9ec78cabd00e36c758bb7f82e628d385b11dfa04/app/animation/Slide.tsx>), [app/styles/globals.css](<https://github.com/Evavic44/victoreke.com/blob/9ec78cabd00e36c758bb7f82e628d385b11dfa04/app/styles/globals.css>), [app/layout.tsx](<https://github.com/Evavic44/victoreke.com/blob/9ec78cabd00e36c758bb7f82e628d385b11dfa04/app/layout.tsx>).
+
 ## Portfolio freelancer: atomic design, case study, trang recruiter (7/10)
 
 **Là khuôn chuẩn cho:** khuôn site freelancer/tư vấn có trang case study xen kẽ trái-phải, trang dành cho nhà tuyển dụng, tổ chức component atomic
@@ -685,6 +735,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Dữ liệu lấy từ Sanity CMS (cần tài khoản), có Sentry; logo khách hàng và nội dung case study là của tác giả. Chưa chạy test.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/(user)/page.tsx`, `src/components/molecules/CaseStudy/CaseStudy.tsx`, `src/components/atoms/SkipToContent/SkipToContent.tsx`, `tailwind.config.js`.
+
+Nguồn ghim: [src/app/(user)/page.tsx](<https://github.com/jakeherp/portfolio/blob/e358167f06a9fd24d1ab796e3a5bb249d472c927/src/app/(user)/page.tsx>), [src/components/molecules/CaseStudy/CaseStudy.tsx](<https://github.com/jakeherp/portfolio/blob/e358167f06a9fd24d1ab796e3a5bb249d472c927/src/components/molecules/CaseStudy/CaseStudy.tsx>), [src/components/atoms/SkipToContent/SkipToContent.tsx](<https://github.com/jakeherp/portfolio/blob/e358167f06a9fd24d1ab796e3a5bb249d472c927/src/components/atoms/SkipToContent/SkipToContent.tsx>), [tailwind.config.js](<https://github.com/jakeherp/portfolio/blob/e358167f06a9fd24d1ab796e3a5bb249d472c927/tailwind.config.js>).
 
 ## Trang cá nhân Next.js: tile cuộn, con trỏ splash có kiểm tra giảm chuyển động (7/10)
 
@@ -712,6 +764,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/tailwind.css`, `app/components/splash-cursor.tsx`, `app/components/tiles/tile.tsx`, `app/components/hero/hero.tsx`, `app/page.tsx`.
 
+Nguồn ghim: [app/tailwind.css](<https://github.com/dlarroder/dalelarroder/blob/ab7ea07e6b76c90278d92bfba625f0ef75af96ba/app/tailwind.css>), [app/components/splash-cursor.tsx](<https://github.com/dlarroder/dalelarroder/blob/ab7ea07e6b76c90278d92bfba625f0ef75af96ba/app/components/splash-cursor.tsx>), [app/components/tiles/tile.tsx](<https://github.com/dlarroder/dalelarroder/blob/ab7ea07e6b76c90278d92bfba625f0ef75af96ba/app/components/tiles/tile.tsx>), [app/components/hero/hero.tsx](<https://github.com/dlarroder/dalelarroder/blob/ab7ea07e6b76c90278d92bfba625f0ef75af96ba/app/components/hero/hero.tsx>), [app/page.tsx](<https://github.com/dlarroder/dalelarroder/blob/ab7ea07e6b76c90278d92bfba625f0ef75af96ba/app/page.tsx>).
+
 ## Portfolio kiểu bento bằng Astro (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang chủ portfolio một trang dạng lưới bento các thẻ Card (works, blog, travel, guestbook)
@@ -737,6 +791,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Nhiều trang trí (avatar dither blender, đèn Giáng sinh, sprite pixel) và font Departure Mono có license riêng ở src/assets/fonts: không sao chép. Guestbook cần backend. Chưa chạy build.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/pages/index.astro`, `src/components/Card/index.astro`, `src/components/AvatarCompanion.astro`.
+
+Nguồn ghim: [src/pages/index.astro](<https://github.com/Ladvace/astro-bento-portfolio/blob/e01ff42dad0647f0e369422111232c571784b8ae/src/pages/index.astro>), [src/components/Card/index.astro](<https://github.com/Ladvace/astro-bento-portfolio/blob/e01ff42dad0647f0e369422111232c571784b8ae/src/components/Card/index.astro>), [src/components/AvatarCompanion.astro](<https://github.com/Ladvace/astro-bento-portfolio/blob/e01ff42dad0647f0e369422111232c571784b8ae/src/components/AvatarCompanion.astro>).
 
 ## Portfolio React điều khiển bằng JSON, theme sáng/tối (7/10)
 
@@ -764,6 +820,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/MainApp.jsx`, `src/theme/themes.js`, `src/constants/endpoints.js`, `src/components/projects/ProjectCard.jsx`, `src/hooks/useDarkMode.js`.
 
+Nguồn ghim: [src/MainApp.jsx](<https://github.com/mayankagarwal09/dev-portfolio/blob/b079d4a5b0a145623b6e4c87672788b56dde7fe6/src/MainApp.jsx>), [src/theme/themes.js](<https://github.com/mayankagarwal09/dev-portfolio/blob/b079d4a5b0a145623b6e4c87672788b56dde7fe6/src/theme/themes.js>), [src/constants/endpoints.js](<https://github.com/mayankagarwal09/dev-portfolio/blob/b079d4a5b0a145623b6e4c87672788b56dde7fe6/src/constants/endpoints.js>), [src/components/projects/ProjectCard.jsx](<https://github.com/mayankagarwal09/dev-portfolio/blob/b079d4a5b0a145623b6e4c87672788b56dde7fe6/src/components/projects/ProjectCard.jsx>), [src/hooks/useDarkMode.js](<https://github.com/mayankagarwal09/dev-portfolio/blob/b079d4a5b0a145623b6e4c87672788b56dde7fe6/src/hooks/useDarkMode.js>).
+
 ## Portfolio sáng tạo 3D với menu tròn (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang chủ portfolio sáng tạo một màn hình: mô hình 3D nền, điều hướng tròn đặt theo góc, trang phụ về/dự án/liên hệ
@@ -789,6 +847,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Mô hình 3D (wizard, mũ, gậy), ảnh nền và âm thanh là tài sản riêng của tác giả/tutorial; LICENSE.md ghi 'CODEBUCKS' nên kiểm lại phạm vi trước khi dùng thương mại. Nặng, cần WebGL; chưa kiểm hiệu năng và a11y.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/page.js`, `src/app/data.js`, `tailwind.config.js`, `src/components/navigation/index.jsx`.
+
+Nguồn ghim: [src/app/page.js](<https://github.com/codebucks27/Next.js-Creative-Portfolio-Website/blob/1afc669bc6018a0700a3a711f521f38771b8749f/src/app/page.js>), [src/app/data.js](<https://github.com/codebucks27/Next.js-Creative-Portfolio-Website/blob/1afc669bc6018a0700a3a711f521f38771b8749f/src/app/data.js>), [tailwind.config.js](<https://github.com/codebucks27/Next.js-Creative-Portfolio-Website/blob/1afc669bc6018a0700a3a711f521f38771b8749f/tailwind.config.js>), [src/components/navigation/index.jsx](<https://github.com/codebucks27/Next.js-Creative-Portfolio-Website/blob/1afc669bc6018a0700a3a711f521f38771b8749f/src/components/navigation/index.jsx>).
 
 ## Trang bio-link (thay Linktree) Next.js (7/10)
 
@@ -816,6 +876,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `data/BioData.js`, `data/LinksData.js`, `components/Seo.js`, `styles/theme.config.js`, `public/noflash.js`, `components/WebLinks.js`.
 
+Nguồn ghim: [data/BioData.js](<https://github.com/realvjy/nxt-lnk/blob/660fc4b468f9c9443bad54cef5d34676d6474336/data/BioData.js>), [data/LinksData.js](<https://github.com/realvjy/nxt-lnk/blob/660fc4b468f9c9443bad54cef5d34676d6474336/data/LinksData.js>), [components/Seo.js](<https://github.com/realvjy/nxt-lnk/blob/660fc4b468f9c9443bad54cef5d34676d6474336/components/Seo.js>), [styles/theme.config.js](<https://github.com/realvjy/nxt-lnk/blob/660fc4b468f9c9443bad54cef5d34676d6474336/styles/theme.config.js>), [public/noflash.js](<https://github.com/realvjy/nxt-lnk/blob/660fc4b468f9c9443bad54cef5d34676d6474336/public/noflash.js>), [components/WebLinks.js](<https://github.com/realvjy/nxt-lnk/blob/660fc4b468f9c9443bad54cef5d34676d6474336/components/WebLinks.js>).
+
 ## Website nhiếp ảnh: nửa trái cố định, nửa phải cuộn, thẻ thành phố (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang chủ nhiếp ảnh chia đôi (slider ảnh cố định + cột thẻ cuộn) kèm bản đồ khám phá, ảnh theo thành phố, dashboard
@@ -841,6 +903,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). DESIGN.md trong repo là tài liệu mô tả ngôn ngữ thiết kế của một hãng khác: không sao chép nội dung hay nhận diện đó. Cần S3, Mapbox, CMS tự dựng. Chưa kiểm dashboard.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/(home)/page.tsx`, `src/modules/home/ui/components/city-card.tsx`, `src/components/photo-carousel.tsx`, `src/app/globals.css`.
+
+Nguồn ghim: [src/app/(home)/page.tsx](<https://github.com/ECarry/photography-website/blob/1808bad0bb2ae083a2eab0d72df76e1565448d70/src/app/(home)/page.tsx>), [src/modules/home/ui/components/city-card.tsx](<https://github.com/ECarry/photography-website/blob/1808bad0bb2ae083a2eab0d72df76e1565448d70/src/modules/home/ui/components/city-card.tsx>), [src/components/photo-carousel.tsx](<https://github.com/ECarry/photography-website/blob/1808bad0bb2ae083a2eab0d72df76e1565448d70/src/components/photo-carousel.tsx>), [src/app/globals.css](<https://github.com/ECarry/photography-website/blob/1808bad0bb2ae083a2eab0d72df76e1565448d70/src/app/globals.css>).
 
 ## Starter portfolio tối giản với hiện dần stagger và mục lục bài (7/10)
 
@@ -868,6 +932,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `components/screens/home/index.tsx`, `components/motion/staggers/fade/index.tsx`, `components/on-this-page/index.tsx`, `app/page.tsx`.
 
+Nguồn ghim: [components/screens/home/index.tsx](<https://github.com/raphaelsalaja/sylph/blob/f6da0a7389dc447ce95dd003836d6b54e69520bd/components/screens/home/index.tsx>), [components/motion/staggers/fade/index.tsx](<https://github.com/raphaelsalaja/sylph/blob/f6da0a7389dc447ce95dd003836d6b54e69520bd/components/motion/staggers/fade/index.tsx>), [components/on-this-page/index.tsx](<https://github.com/raphaelsalaja/sylph/blob/f6da0a7389dc447ce95dd003836d6b54e69520bd/components/on-this-page/index.tsx>), [app/page.tsx](<https://github.com/raphaelsalaja/sylph/blob/f6da0a7389dc447ce95dd003836d6b54e69520bd/app/page.tsx>).
+
 ## Trang cá nhân/notebook với DESIGN.md và token oklch (7/10)
 
 **Là khuôn chuẩn cho:** khuôn site cá nhân dạng sổ ghi chú: một cột, token oklch sáng/tối, ghi lại luật thiết kế trong DESIGN.md, JSON-LD và llms.txt
@@ -893,6 +959,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Font Geist Pixel/Mono là của Vercel (kiểm giấy phép riêng). Nền backdrop từ dữ liệu GitHub và Clock không phù hợp mọi ngành. Chưa kiểm phần demo trong docs/ai-series.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `DESIGN.md`, `src/styles/index.css`, `src/components/PageShell.tsx`, `src/pages/index.tsx`.
+
+Nguồn ghim: [DESIGN.md](<https://github.com/BartoszJarocki/jarocki.me/blob/1e9115924cde0849e051116021a0e688c8282eb5/DESIGN.md>), [src/styles/index.css](<https://github.com/BartoszJarocki/jarocki.me/blob/1e9115924cde0849e051116021a0e688c8282eb5/src/styles/index.css>), [src/components/PageShell.tsx](<https://github.com/BartoszJarocki/jarocki.me/blob/1e9115924cde0849e051116021a0e688c8282eb5/src/components/PageShell.tsx>), [src/pages/index.tsx](<https://github.com/BartoszJarocki/jarocki.me/blob/1e9115924cde0849e051116021a0e688c8282eb5/src/pages/index.tsx>).
 
 ## Portfolio nhiếp ảnh Tailwind tĩnh (lưới ảnh + lightbox) (6/10)
 
@@ -920,3 +988,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu (tên, bài viết, dự án của tác giả). Trang chạy Tailwind CDN `cdn.tailwindcss.com` kèm jQuery chỉ để Fancybox: không dùng cho sản xuất. Ảnh là Unsplash (bản quyền riêng); kích thước lưới viết tay lặp từng ô, không tách dữ liệu.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `index.html`, `src/input.css`, `dist/fade_in.js`, `dist/menu.js`, `dist/contact.html`.
+
+Nguồn ghim: [index.html](<https://github.com/JoaoFranco03/photography-portfolio/blob/9de2a6633f4bca2c2166ff788c132fc2cf2564d9/index.html>), [src/input.css](<https://github.com/JoaoFranco03/photography-portfolio/blob/9de2a6633f4bca2c2166ff788c132fc2cf2564d9/src/input.css>), [dist/fade\_in.js](<https://github.com/JoaoFranco03/photography-portfolio/blob/9de2a6633f4bca2c2166ff788c132fc2cf2564d9/dist/fade_in.js>), [dist/menu.js](<https://github.com/JoaoFranco03/photography-portfolio/blob/9de2a6633f4bca2c2166ff788c132fc2cf2564d9/dist/menu.js>), [dist/contact.html](<https://github.com/JoaoFranco03/photography-portfolio/blob/9de2a6633f4bca2c2166ff788c132fc2cf2564d9/dist/contact.html>).

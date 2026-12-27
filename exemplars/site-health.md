@@ -29,6 +29,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `index.html`, `assets/css/style.css`, `assets/js/script.js`.
 
+Nguồn ghim: [index.html](<https://github.com/codewithsadee/doclab/blob/2e80bf4bda924222a785cb8ac1a0c3217d7de61e/index.html>), [assets/css/style.css](<https://github.com/codewithsadee/doclab/blob/2e80bf4bda924222a785cb8ac1a0c3217d7de61e/assets/css/style.css>), [assets/js/script.js](<https://github.com/codewithsadee/doclab/blob/2e80bf4bda924222a785cb8ac1a0c3217d7de61e/assets/js/script.js>).
+
 ## Hospital-Website: landing bệnh viện React + TypeScript + Tailwind, dữ liệu trong Consts (5/10)
 
 **Là khuôn chuẩn cho:** landing bệnh viện một trang: header/điều hướng, giới thiệu có số liệu, dịch vụ, bác sĩ, đánh giá, footer, dựng bằng Vite
@@ -53,3 +55,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên chỉ tham khảo bố cục, không sao chép mã, ảnh bác sĩ hay logo. Mới là landing một trang, chưa có đặt lịch, đa ngôn ngữ, SEO hay kiểm thử; useMediaQuery gắn listener resize không dùng addEventListener change của MediaQueryList.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `src/Components/Main/Main.tsx`, `src/Components/Main/SectionWrapper.tsx`, `src/Components/Shared/Consts.ts`, `tailwind.config.js`, `src/Hooks/useMediaQuery.ts`.
+
+Nguồn ghim: [src/Components/Main/Main.tsx](<https://github.com/RomanLetodiani/Hospital-Website/blob/accc81f2c74b34e96ba435977bc599c4ff50e9e3/src/Components/Main/Main.tsx>), [src/Components/Main/SectionWrapper.tsx](<https://github.com/RomanLetodiani/Hospital-Website/blob/accc81f2c74b34e96ba435977bc599c4ff50e9e3/src/Components/Main/SectionWrapper.tsx>), [src/Components/Shared/Consts.ts](<https://github.com/RomanLetodiani/Hospital-Website/blob/accc81f2c74b34e96ba435977bc599c4ff50e9e3/src/Components/Shared/Consts.ts>), [tailwind.config.js](<https://github.com/RomanLetodiani/Hospital-Website/blob/accc81f2c74b34e96ba435977bc599c4ff50e9e3/tailwind.config.js>).

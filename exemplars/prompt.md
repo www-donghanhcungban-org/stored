@@ -32,6 +32,8 @@ Hồ sơ đầy đủ trong kho: [mattpocock-skills](../20-claude-plugins-ecosys
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `SCOPE.md`, `skills/engineering/tdd/SKILL.md`, `skills/productivity/writing-for-agents/SKILL.md`, `LICENSE`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/AGENTS.md>), [SCOPE.md](<https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/SCOPE.md>), [skills/engineering/tdd/SKILL.md](<https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/skills/engineering/tdd/SKILL.md>).
+
 ## Skill `writing-for-agents` (viết tài liệu cho agent) của mattpocock (10/10)
 
 **Là khuôn chuẩn cho:** Tài liệu tham chiếu về cách viết skill, AGENTS.md và CLAUDE.md: con trỏ ngữ cảnh, tầng thông tin, tiêu chí hoàn thành, từ dẫn, cắt tỉa.
@@ -60,6 +62,8 @@ Hồ sơ đầy đủ trong kho: [mattpocock-skills](../20-claude-plugins-ecosys
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `skills/productivity/writing-for-agents/SKILL.md`, `skills/engineering/tdd/SKILL.md`, `AGENTS.md`, `SCOPE.md`.
 
+Nguồn ghim: [skills/productivity/writing-for-agents/SKILL.md](<https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/skills/productivity/writing-for-agents/SKILL.md>), [skills/engineering/tdd/SKILL.md](<https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/skills/engineering/tdd/SKILL.md>), [AGENTS.md](<https://github.com/mattpocock/skills/blob/349eb107553f051004ac8fb48323ba4e0e804193/AGENTS.md>).
+
 ## Superpowers: skill test-driven-development và verification-before-completion (10/10)
 
 **Là khuôn chuẩn cho:** Skill kỷ luật: một luật bất di bất dịch, quy trình có cổng, bảng 'lý do bào chữa và thực tế', danh sách dấu hiệu dừng.
@@ -87,6 +91,8 @@ Hồ sơ đầy đủ trong kho: [superpowers](../20-claude-plugins-ecosystem/RE
 **Tránh/giới hạn:** Giọng văn rất cưỡng chế (nhắc 'human partner', 'no exceptions', 'delete means delete'); AGENTS.md của repo cấm sửa lại danh sách Red Flags và rationalization nếu không có eval. Nên dùng như mẫu cấu trúc, không dán nguyên văn. Hiệu quả tuyên bố trong tests/ chưa tự đo. Tài sản nhận diện (assets/) và tên 'Superpowers' không nên sao chép.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `skills/test-driven-development/SKILL.md`, `skills/verification-before-completion/SKILL.md`, `skills/systematic-debugging/SKILL.md`, `AGENTS.md`, `LICENSE`.
+
+Nguồn ghim: [skills/test-driven-development/SKILL.md](<https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md>), [skills/verification-before-completion/SKILL.md](<https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md>), [skills/systematic-debugging/SKILL.md](<https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md>).
 
 ## huggingface/transformers: AGENTS.md chặn PR rác do agent + luật reviewer tự động (10/10)
 
@@ -117,6 +123,8 @@ Hồ sơ đầy đủ trong kho: [transformers](../08-awesome-lists-learning/REA
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `CLAUDE.md`, `.ai/review-rules.md`, `.ai/skills/add-or-fix-type-checking/SKILL.md`, `LICENSE`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/huggingface/transformers/blob/70b261191081f938bff8c7548c88d5b04be72ac8/AGENTS.md>), [.ai/review-rules.md](<https://github.com/huggingface/transformers/blob/70b261191081f938bff8c7548c88d5b04be72ac8/.ai/review-rules.md>), [.ai/skills/add-or-fix-type-checking/SKILL.md](<https://github.com/huggingface/transformers/blob/70b261191081f938bff8c7548c88d5b04be72ac8/.ai/skills/add-or-fix-type-checking/SKILL.md>).
+
 ## Next.js: REVIEW.md và review/rules cho agent duyệt PR (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn viết chỉ dẫn cho agent review PR: mức nghiêm trọng, quy tắc theo dấu hiệu, chống prompt injection, cách đổi luật.
@@ -146,6 +154,8 @@ Hồ sơ đầy đủ trong kho: [next-js](../13-dev-stack-devops/README.md#ch-n
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `REVIEW.md`, `review/rules/no-fake-greens.md`, `review/rule-changes.md`.
 
+Nguồn ghim: [REVIEW.md](<https://github.com/vercel/next.js/blob/b63ece139494b6ff80981d8e42c5b2aeb8e350e0/REVIEW.md>), [review/rules/no-fake-greens.md](<https://github.com/vercel/next.js/blob/b63ece139494b6ff80981d8e42c5b2aeb8e350e0/review/rules/no-fake-greens.md>), [review/rule-changes.md](<https://github.com/vercel/next.js/blob/b63ece139494b6ff80981d8e42c5b2aeb8e350e0/review/rule-changes.md>).
+
 ## AGENTS.md lồng theo thư mục trong openai/codex (sandbox_integrity, ui_tree, rollout-trace, bottom_pane) (10/10)
 
 **Là khuôn chuẩn cho:** AGENTS.md cục bộ theo thư mục: mỗi file ngắn, chỉ nói luật của module đó (phạm vi, ranh giới, đồng bộ tài liệu, ca xấp xỉ chấp nhận được).
@@ -174,6 +184,8 @@ Hồ sơ đầy đủ trong kho: [openai-codex-cli](../01-ai-coding-agents/READM
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `codex-rs/exec-server/src/sandbox_integrity/AGENTS.md`, `codex-rs/tui/src/ui_tree/AGENTS.md`, `codex-rs/rollout-trace/AGENTS.md`, `codex-rs/tui/src/bottom_pane/AGENTS.md`, `codex-rs/code-mode-host/AGENTS.md`, `docs/agents_md.md`, `LICENSE`, `NOTICE`.
 
+Nguồn ghim: [codex-rs/exec-server/src/sandbox\_integrity/AGENTS.md](<https://github.com/openai/codex/blob/137c8858bf9db9b120d68c4b96ac8f54fa4eb2b2/codex-rs/exec-server/src/sandbox_integrity/AGENTS.md>), [codex-rs/tui/src/ui\_tree/AGENTS.md](<https://github.com/openai/codex/blob/137c8858bf9db9b120d68c4b96ac8f54fa4eb2b2/codex-rs/tui/src/ui_tree/AGENTS.md>), [codex-rs/rollout-trace/AGENTS.md](<https://github.com/openai/codex/blob/137c8858bf9db9b120d68c4b96ac8f54fa4eb2b2/codex-rs/rollout-trace/AGENTS.md>), [codex-rs/tui/src/bottom\_pane/AGENTS.md](<https://github.com/openai/codex/blob/137c8858bf9db9b120d68c4b96ac8f54fa4eb2b2/codex-rs/tui/src/bottom_pane/AGENTS.md>).
+
 ## agent-skills: SKILL.md có Rationalizations/Red Flags + tài liệu skill-anatomy (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn một skill quy trình: Overview, When to Use, Process, Common Rationalizations, Red Flags, Verification; cùng quy tắc giải thích phân tầng skill/persona/command.
@@ -201,6 +213,8 @@ Hồ sơ đầy đủ trong kho: [agent-skills-addyosmani](../20-claude-plugins-
 **Tránh/giới hạn:** Skill nặng văn bản; description của chính TDD SKILL dài, ngược với lời khuyên ngắn trong skill-anatomy. Chỉ đọc 1/26 skill. Số eval/hook (thư mục evals/, hooks/) chưa kiểm; validator chưa chạy. AGENTS.md tự ghi chỉ áp dụng cho chính repo, không sao chép nguyên. Không sao chép tên tác giả. Trùng chủ đề với mẫu anthropics/skills, mattpocock/skills đã có; mẫu này khác ở khuôn Rationalizations/Red Flags.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `docs/skill-anatomy.md`, `skills/test-driven-development/SKILL.md`.
+
+Nguồn ghim: [AGENTS.md](<https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/AGENTS.md>), [docs/skill-anatomy.md](<https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/docs/skill-anatomy.md>), [skills/test-driven-development/SKILL.md](<https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/test-driven-development/SKILL.md>).
 
 ## Pydantic AI: AGENTS.md gốc + AGENTS.md lồng theo thư mục (10/10)
 
@@ -231,11 +245,13 @@ Hồ sơ đầy đủ trong kho: [pydanticai](../02-agent-frameworks/README.md#c
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `pydantic_ai_slim/pydantic_ai/models/AGENTS.md`, `tests/AGENTS.md`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/pydantic/pydantic-ai/blob/a5f762af146fd87e2b72269d11d7a5ed0a0d63f7/AGENTS.md>), [pydantic\_ai\_slim/pydantic\_ai/models/AGENTS.md](<https://github.com/pydantic/pydantic-ai/blob/a5f762af146fd87e2b72269d11d7a5ed0a0d63f7/pydantic_ai_slim/pydantic_ai/models/AGENTS.md>), [tests/AGENTS.md](<https://github.com/pydantic/pydantic-ai/blob/a5f762af146fd87e2b72269d11d7a5ed0a0d63f7/tests/AGENTS.md>).
+
 ## React Email: skill cho agent kèm kịch bản test baseline/regression (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn skill miền hẹp (email HTML): quy tắc cứng theo giới hạn client, câu hỏi làm rõ trước khi viết mã, và TESTS.md đo hành vi agent có/không có skill.
 
-[liên kết](https://github.com/resend/react-email/tree/canary/skills/react-email) · `resend/react-email` · license: MIT (LICENSE.md đã đọc: Copyright 2024 Plus Five Five, Inc; SKILL.md frontmatter ghi license: MIT) · ★ 20.074 (2026-12-18) · đọc mã tại `d8f229df`
+[liên kết](https://github.com/resend/react-email/tree/d8f229df6afcb7d7ed3bd552650ab1f04b44bcf4/skills/react-email) · `resend/react-email` · license: MIT (LICENSE.md đã đọc: Copyright 2024 Plus Five Five, Inc; SKILL.md frontmatter ghi license: MIT) · ★ 20.074 (2026-12-18) · đọc mã tại `d8f229df`
 
 **Vì sao hay:**
 
@@ -257,6 +273,8 @@ Hồ sơ đầy đủ trong kho: [pydanticai](../02-agent-frameworks/README.md#c
 **Tránh/giới hạn:** Skill gắn thương hiệu Resend (metadata, link tài liệu, gửi qua Resend): không sao chép phần thương hiệu và tên sản phẩm. Số tuyên bố 'pass' trong TESTS.md chưa tự đo: tuyên bố → chưa tự đo.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `skills/react-email/SKILL.md`, `skills/react-email/TESTS.md`, `skills/react-email/references/STYLING.md`, `skills/react-email/README.md`, `AGENTS.md`.
+
+Nguồn ghim: [skills/react-email/SKILL.md](<https://github.com/resend/react-email/blob/d8f229df6afcb7d7ed3bd552650ab1f04b44bcf4/skills/react-email/SKILL.md>), [skills/react-email/TESTS.md](<https://github.com/resend/react-email/blob/d8f229df6afcb7d7ed3bd552650ab1f04b44bcf4/skills/react-email/TESTS.md>), [skills/react-email/references/STYLING.md](<https://github.com/resend/react-email/blob/d8f229df6afcb7d7ed3bd552650ab1f04b44bcf4/skills/react-email/references/STYLING.md>), [skills/react-email/README.md](<https://github.com/resend/react-email/blob/d8f229df6afcb7d7ed3bd552650ab1f04b44bcf4/skills/react-email/README.md>), [AGENTS.md](<https://github.com/resend/react-email/blob/d8f229df6afcb7d7ed3bd552650ab1f04b44bcf4/AGENTS.md>).
 
 ## AGENTS.md của Superpowers (cổng đóng góp dành cho agent) (9/10)
 
@@ -286,6 +304,8 @@ Hồ sơ đầy đủ trong kho: [superpowers](../20-claude-plugins-ecosystem/RE
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `skills/test-driven-development/SKILL.md`, `skills/verification-before-completion/SKILL.md`, `LICENSE`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/AGENTS.md>), [LICENSE](<https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE>).
+
 ## Skill `frontend-design` của Anthropic (chỉ dẫn thiết kế giao diện có chủ đích) (9/10)
 
 **Là khuôn chuẩn cho:** Chỉ dẫn thiết kế (không phải quy trình kỹ thuật) giúp agent tránh giao diện máy móc: một file 71 dòng, có quy trình hai lượt và danh sách dấu hiệu mặc định cần né.
@@ -313,6 +333,8 @@ Hồ sơ đầy đủ trong kho: [anthropics-skills](../22-motion-design-animati
 **Tránh/giới hạn:** Không có references/ hay script kiểm tự động: các tiêu chí chất lượng chỉ là lời hướng dẫn, không có kiểm đo được. Có nhắc màu cụ thể của thương hiệu Anthropic làm ví dụ về 'dấu hiệu mặc định': không dùng như palette. Trường license chỉ trỏ LICENSE.txt (Apache-2.0).
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `skills/frontend-design/SKILL.md`, `skills/frontend-design/LICENSE.txt`, `skills/pdf/SKILL.md`.
+
+Nguồn ghim: [skills/frontend-design/SKILL.md](<https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md>), [skills/frontend-design/LICENSE.txt](<https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/LICENSE.txt>).
 
 ## Skill `pdf` của Anthropic (SKILL.md + REFERENCE.md + FORMS.md) (9/10)
 
@@ -342,6 +364,8 @@ Hồ sơ đầy đủ trong kho: [anthropics-skills](../22-motion-design-animati
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `skills/pdf/SKILL.md`, `skills/pdf/LICENSE.txt`, `skills/skill-creator/SKILL.md`.
 
+Nguồn ghim: [skills/pdf/SKILL.md](<https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/SKILL.md>), [skills/pdf/LICENSE.txt](<https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/LICENSE.txt>).
+
 ## Skill `skill-creator` của Anthropic (hướng dẫn viết và đo skill) (9/10)
 
 **Là khuôn chuẩn cho:** Meta-skill mô tả quy trình tạo skill: lấy ý định, viết, thử bằng prompt mẫu, đo, lặp, rồi tối ưu description.
@@ -370,6 +394,8 @@ Hồ sơ đầy đủ trong kho: [anthropics-skills](../22-motion-design-animati
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `skills/skill-creator/SKILL.md`, `skills/skill-creator/LICENSE.txt`, `template/SKILL.md`.
 
+Nguồn ghim: [skills/skill-creator/SKILL.md](<https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md>), [skills/skill-creator/LICENSE.txt](<https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/LICENSE.txt>).
+
 ## LangChain: AGENTS.md cho monorepo Python nhiều gói (9/10)
 
 **Là khuôn chuẩn cho:** Chỉ dẫn agent cho monorepo không có workspace gốc: lệnh theo gói, quy ước tiêu đề/nhánh/mô tả PR, giữ ổn định API công khai.
@@ -397,6 +423,8 @@ Hồ sơ đầy đủ trong kho: [langchain](../02-agent-frameworks/README.md#ch
 **Tránh/giới hạn:** Chỉ đọc nửa đầu + một phần giữa (~260 dòng trên 376), một file duy nhất nên quality ≤2; phần CI/CD, release, LangSmith chưa đọc. Có quy tắc riêng (tên scope, partner) không dùng chung. Mục yêu cầu ghi chú AI-involvement trong PR: tuỳ quy ước dự án.
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`.
+
+Nguồn ghim: [AGENTS.md](<https://github.com/langchain-ai/langchain/blob/849d7189db394b0287395d54f295448929a2f0b3/AGENTS.md>).
 
 ## modelcontextprotocol/servers: AGENTS.md phân tách luật (luôn nạp) và thủ tục (skill nạp theo nhu cầu) (9/10)
 
@@ -427,6 +455,8 @@ Hồ sơ đầy đủ trong kho: [mcp-servers-reference](../04-protocols-standar
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `AGENTS.md`, `src/everything/AGENTS.md`, `LICENSE`, `.claude/skills/pre-push-gate/SKILL.md`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/modelcontextprotocol/servers/blob/27190e142ff46b7795382ebdb54bff916d751726/AGENTS.md>), [src/everything/AGENTS.md](<https://github.com/modelcontextprotocol/servers/blob/27190e142ff46b7795382ebdb54bff916d751726/src/everything/AGENTS.md>), [.claude/skills/pre-push-gate/SKILL.md](<https://github.com/modelcontextprotocol/servers/blob/27190e142ff46b7795382ebdb54bff916d751726/.claude/skills/pre-push-gate/SKILL.md>), [LICENSE](<https://github.com/modelcontextprotocol/servers/blob/27190e142ff46b7795382ebdb54bff916d751726/LICENSE>).
+
 ## Prompt-Engineering-Guide: các thành phần prompt, mẹo thiết kế, chuỗi prompt (9/10)
 
 **Là khuôn chuẩn cho:** Tài liệu giảng dạy prompt theo kiểu 'khái niệm, Prompt, Output' có ví dụ so sánh tốt/xấu.
@@ -454,6 +484,8 @@ Hồ sơ đầy đủ trong kho: [prompt-engineering-guide](../17-prompt-enginee
 **Tránh/giới hạn:** Nội dung viết cho mô hình đời cũ (ví dụ gpt-4-1106-preview), kết luận về few-shot ngẫu nhiên nhãn có thể đã lỗi thời; nhiều trang dựa trên bài báo bên thứ ba và ảnh/iframe video, không sao chép ảnh, video, nội dung khoá học. Mỗi trang gắn CourseCard/CoursePromo với mã khuyến mãi `PROMPTING20` (quảng bá, bỏ khi học). Chưa kiểm các trang kỹ thuật nâng cao (cot, react, rag...).
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `pages/introduction/elements.en.mdx`, `pages/introduction/tips.en.mdx`, `pages/techniques/prompt_chaining.en.mdx`, `pages/techniques/fewshot.en.mdx`, `LICENSE.md`.
+
+Nguồn ghim: [pages/introduction/elements.en.mdx](<https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/introduction/elements.en.mdx>), [pages/introduction/tips.en.mdx](<https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/introduction/tips.en.mdx>), [pages/techniques/prompt\_chaining.en.mdx](<https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/prompt_chaining.en.mdx>), [pages/techniques/fewshot.en.mdx](<https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/pages/techniques/fewshot.en.mdx>).
 
 ## CLAUDE.md của anthropics/claude-cookbooks (9/10)
 
@@ -483,6 +515,8 @@ Hồ sơ đầy đủ trong kho: [claude-cookbooks](../17-prompt-engineering/REA
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `CLAUDE.md`, `LICENSE`.
 
+Nguồn ghim: [CLAUDE.md](<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/CLAUDE.md>), [LICENSE](<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/LICENSE>).
+
 ## AGENTS.md của github/awesome-copilot (hợp đồng đóng góp theo loại tài sản) (9/10)
 
 **Là khuôn chuẩn cho:** AGENTS.md cho repo kho cộng đồng: cấu trúc thư mục, lệnh cài/build/validate, và yêu cầu metadata từng loại tài sản (agent, instruction, skill, hook, workflow, plugin).
@@ -510,6 +544,8 @@ Hồ sơ đầy đủ trong kho: [awesome-github-copilot](../08-awesome-lists-le
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `LICENSE`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/github/awesome-copilot/blob/b90a917abab5938d6769ccc57ac4d4ef5dfc1172/AGENTS.md>), [LICENSE](<https://github.com/github/awesome-copilot/blob/b90a917abab5938d6769ccc57ac4d4ef5dfc1172/LICENSE>).
+
 ## awesome-cursorrules: luật kiến trúc FastAPI nhiều lớp có GOOD/BAD và anti-pattern (9/10)
 
 **Là khuôn chuẩn cho:** Một file rules cho agent mã hoá kiến trúc router/service/repository bằng luật import cấm, ngưỡng cỡ file và ví dụ GOOD/BAD.
@@ -536,6 +572,8 @@ Hồ sơ đầy đủ trong kho: [patrickjs-awesome-cursorrules](../08-awesome-l
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `rules/fastapi-production-architecture-cursorrules-prompt-file.mdc`, `rules/anti-overengineering.mdc`, `contributing.md`, `LICENSE`.
 
+Nguồn ghim: [rules/fastapi-production-architecture-cursorrules-prompt-file.mdc](<https://github.com/PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/fastapi-production-architecture-cursorrules-prompt-file.mdc>), [contributing.md](<https://github.com/PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/contributing.md>).
+
 ## awesome-cursorrules: luật kỷ luật phạm vi và trung thực (anti-overengineering, anti-sycophancy) (9/10)
 
 **Là khuôn chuẩn cho:** Hai file .mdc ngắn, không gắn stack, dạy agent giữ đúng phạm vi và báo cáo trung thực.
@@ -561,6 +599,8 @@ Hồ sơ đầy đủ trong kho: [patrickjs-awesome-cursorrules](../08-awesome-l
 **Tránh/giới hạn:** Đây là bộ sưu tập cộng đồng, chất lượng từng file rất khác nhau (chỉ đọc 4 file); luật 'refuse to validate' có thể quá cứng với tác vụ nhỏ. Không có cơ chế cưỡng chế tự động. Repo chứa logo/ảnh nhãn hiệu (cr\_logo.png, cursor-ai-logo.png, Unblocked): không sao chép.
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `rules/anti-overengineering.mdc`, `rules/anti-sycophancy-code-discipline-cursorrules-prompt-file.mdc`, `contributing.md`, `LICENSE`.
+
+Nguồn ghim: [rules/anti-overengineering.mdc](<https://github.com/PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/anti-overengineering.mdc>), [rules/anti-sycophancy-code-discipline-cursorrules-prompt-file.mdc](<https://github.com/PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/anti-sycophancy-code-discipline-cursorrules-prompt-file.mdc>), [contributing.md](<https://github.com/PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/contributing.md>).
 
 ## AGENTS.md của chính repo agents.md (hướng dẫn dev server Next.js) (9/10)
 
@@ -590,6 +630,8 @@ Hồ sơ đầy đủ trong kho: [agents-md](../04-protocols-standards/README.md
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `README.md`, `package.json`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/agentsmd/agents.md/blob/d001185d792eb6402a58e4cbef1c228b309ec25d/AGENTS.md>), [README.md](<https://github.com/agentsmd/agents.md/blob/d001185d792eb6402a58e4cbef1c228b309ec25d/README.md>), [package.json](<https://github.com/agentsmd/agents.md/blob/d001185d792eb6402a58e4cbef1c228b309ec25d/package.json>).
+
 ## Gemini CLI: GEMINI.md ngữ cảnh dự án ngắn gọn (8/10)
 
 **Là khuôn chuẩn cho:** File ngữ cảnh agent ngắn (96 dòng): kiến trúc monorepo, lệnh build/test, chỉ rõ khi nào chạy kiểm tra nặng.
@@ -616,6 +658,8 @@ Hồ sơ đầy đủ trong kho: [gemini-cli](../01-ai-coding-agents/README.md#c
 **Tránh/giới hạn:** Chỉ đọc một file nên quality ≤2. Prompt hệ thống thật nằm trong packages/core, chưa đọc. Tên 'Gemini', 'Google CLA' là nhãn hiệu/quy ước riêng; không sao chép. Có yêu cầu header license Apache năm hiện tại, chỉ hợp lệ nếu dự án bạn cũng Apache-2.0.
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `GEMINI.md`.
+
+Nguồn ghim: [GEMINI.md](<https://github.com/google-gemini/gemini-cli/blob/d2cc59adf56107c77deb2bf633a1d4e4886e954a/GEMINI.md>).
 
 ## openai-cookbook: AGENTS.md cho kho ví dụ có registry và kiểm notebook (8/10)
 
@@ -644,11 +688,13 @@ Hồ sơ đầy đủ trong kho: [openai-cookbook](../17-prompt-engineering/READ
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `.github/registry_schema.json`, `.github/scripts/check_notebooks.py`, `LICENSE`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/openai/openai-cookbook/blob/e072c7cf5ba84d0a63ca509ecb797e194715c4e9/AGENTS.md>), [.github/registry\_schema.json](<https://github.com/openai/openai-cookbook/blob/e072c7cf5ba84d0a63ca509ecb797e194715c4e9/.github/registry_schema.json>), [.github/scripts/check\_notebooks.py](<https://github.com/openai/openai-cookbook/blob/e072c7cf5ba84d0a63ca509ecb797e194715c4e9/.github/scripts/check_notebooks.py>).
+
 ## FormatJS: AGENTS.md + knowledge-base theo tầng phụ thuộc (8/10)
 
 **Là khuôn chuẩn cho:** Khuôn AGENTS.md cho monorepo đa ngôn ngữ (TS/Rust/Python/C++) trỏ vào knowledge-base đánh số, luật ranh giới package và luật giữ tương đương giữa các bản cài đặt.
 
-[liên kết](https://github.com/formatjs/formatjs/blob/main/AGENTS.md) · `formatjs/formatjs` · license: Không có LICENSE gốc; theo package: MIT (packages/cli/LICENSE.md, đã đọc), BSD-3-Clause (packages/react-intl/package.json); chưa kiểm các package còn lại · ★ 14.770 (2026-12-18) · đọc mã tại `010ef07c`
+[liên kết](https://github.com/formatjs/formatjs/blob/010ef07ce7f64ceeb6bcf15d4c5dee9576b2199a/AGENTS.md) · `formatjs/formatjs` · license: Không có LICENSE gốc; theo package: MIT (packages/cli/LICENSE.md, đã đọc), BSD-3-Clause (packages/react-intl/package.json); chưa kiểm các package còn lại · ★ 14.770 (2026-12-18) · đọc mã tại `010ef07c`
 
 Hồ sơ đầy đủ trong kho: [formatjs](../13-dev-stack-devops/README.md#anhkysuai-2026-11-23-formatjs).
 
@@ -672,3 +718,5 @@ Hồ sơ đầy đủ trong kho: [formatjs](../13-dev-stack-devops/README.md#anh
 **Tránh/giới hạn:** Gắn chặt với Bazel (không phải dự án nào cũng hợp). Repo không có LICENSE ở gốc: license theo từng package (packages/cli/LICENSE.md là MIT; packages/react-intl/package.json ghi BSD-3-Clause); chưa kiểm hết các package. CLAUDE.md và AGENTS.md có lặp nội dung, khuôn tốt hơn là chỉ import.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `AGENTS.md`, `CLAUDE.md`, `knowledge-base/002-ts-package-dependency-hierarchy.md`, `knowledge-base/010-script-conventions.md`, `packages/cli/LICENSE.md`.
+
+Nguồn ghim: [AGENTS.md](<https://github.com/formatjs/formatjs/blob/010ef07ce7f64ceeb6bcf15d4c5dee9576b2199a/AGENTS.md>), [CLAUDE.md](<https://github.com/formatjs/formatjs/blob/010ef07ce7f64ceeb6bcf15d4c5dee9576b2199a/CLAUDE.md>), [knowledge-base/002-ts-package-dependency-hierarchy.md](<https://github.com/formatjs/formatjs/blob/010ef07ce7f64ceeb6bcf15d4c5dee9576b2199a/knowledge-base/002-ts-package-dependency-hierarchy.md>), [knowledge-base/010-script-conventions.md](<https://github.com/formatjs/formatjs/blob/010ef07ce7f64ceeb6bcf15d4c5dee9576b2199a/knowledge-base/010-script-conventions.md>).

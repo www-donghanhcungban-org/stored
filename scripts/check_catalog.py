@@ -2,7 +2,8 @@
 """Kiểm catalog, CSV từng ô, ngày/nguồn và neo hồ sơ; chỉ chạy offline."""
 import argparse
 import csv
-from datetime import date
+from collections import Counter
+from datetime import date, timedelta
 import json
 from pathlib import Path
 import re
@@ -12,6 +13,18 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 CSV_FIELDS = ['name', 'repo', 'url', 'category', 'license', 'stars_est', 'open_source', 'section', 'notes']
 LEVELS = {'unassessed', 'docs-read', 'code-read', 'checks-run', 'reproduced'}
+MAINTENANCE = {'archived', 'unmaintained'}
+INTEGRATION = {'skill', 'plugin', 'mcp', 'cli', 'sdk', 'api', 'docker', 'ci'}
+# Giấy phép mà phần lõi đã hạn chế: README quy ước đặt open_source = false.
+RESTRICTED = re.compile(
+    r'(giấy phép |the )?((busl|bsl[- ]1\.1|business source|sspl(v1)?|(server side|functional source|fsl|elastic|polyform|proprietary|sustainable use)|cc[- ]by[- ]n[cd]|cc[- ]by[- ]sa[- ]nc)\b'
+    r'|creative commons (attribution|by)[- ](non|no)|không có (file |tệp )?licen[sc]e\b(?! gốc))|.*commons clause', re.I)
+# Trường được phép trong một hồ sơ; test_check_catalog.py giữ danh sách này khớp data/projects.schema.json.
+FIELDS = {'id', 'name', 'repo', 'url', 'category', 'subcategory', 'section', 'license', 'open_source', 'stars', 'notes', 'summary',
+          'maintenance', 'integration', 'profile_path', 'profile_anchor', 'verification_level', 'last_verified_at', 'verified_ref',
+          'sources'}
+# (repo chữ thường, category) được phép có nhiều hồ sơ vì là các thành phần khác nhau; hiện chưa có.
+REPO_NHIEU_HO_SO = set()
 
 
 def csv_row(p):
@@ -147,9 +160,15 @@ def validate(root=ROOT):
         schema_version = 2
     if not valid_date(meta.get('snapshot_date')):
         fail('meta.snapshot_date phải là ngày ISO hợp lệ')
+    if 'maintenance_checked_at' in meta and not valid_date(meta['maintenance_checked_at']):
+        fail('meta.maintenance_checked_at phải là ngày ISO hợp lệ')
     sections = {p.name[:2] for p in root.iterdir() if p.is_dir() and re.match(r'^\d{2}-', p.name)}
     subcats = taxonomy_subcategories(root, categories, fail)
-    names, ids = set(), set()
+    if not ps:
+        fail('projects rỗng')
+    names, ids, homes = set(), set(), Counter()
+    # Chừa một ngày vì người kiểm có thể ở múi giờ sớm hơn máy CI.
+    tomorrow = (date.today() + timedelta(days=1)).isoformat()
     if type(meta.get('count')) is not int or meta['count'] != len(ps):
         fail('meta.count không khớp số hồ sơ')
     for i, p in enumerate(ps):
@@ -165,6 +184,9 @@ def validate(root=ROOT):
         if not name.strip() or name in names:
             fail(f'{label}: tên rỗng hoặc trùng')
         names.add(name)
+        la = sorted(set(p) - FIELDS)
+        if la:
+            fail(f'{label}: trường lạ {", ".join(la)}; gõ sai tên, hoặc khai ở FIELDS và projects.schema.json')
         if p.get('category') not in categories:
             fail(f'{label}: category chưa đăng ký')
         if subcats is not None:
@@ -184,8 +206,27 @@ def validate(root=ROOT):
             fail(f'{label}: cần repo hoặc url')
         if p.get('url') is not None and not valid_url(p['url']):
             fail(f'{label}: url không hợp lệ')
-        if p.get('license') is not None and not isinstance(p['license'], str):
+        lic = p.get('license')
+        if lic is not None and not isinstance(lic, str):
             fail(f'{label}: license phải là chuỗi hoặc null')
+        elif lic is not None:
+            if not lic or lic != lic.strip() or lic.endswith((',', ';', ':', '(')) or lic.count('(') != lic.count(')'):
+                fail(f'{label}: license rỗng, lệch ngoặc hoặc bị cắt giữa chừng: {lic!r}')
+            if p.get('open_source') is True and RESTRICTED.match(lic):
+                fail(f'{label}: license hạn chế mà open_source = true: {lic!r}')
+        if isinstance(p.get('notes'), str) and re.match(r'\s*([;,:]|\.\s)', p['notes']):
+            fail(f'{label}: notes mất phần đầu (bắt đầu bằng dấu câu)')
+        if 'summary' in p and (not isinstance(p['summary'], str) or not 20 <= len(p['summary'].strip()) <= 150 or '\n' in p['summary']):
+            fail(f'{label}: summary cần một dòng 20–150 ký tự')
+        if 'maintenance' in p and (not isinstance(p['maintenance'], str) or p['maintenance'] not in MAINTENANCE):
+            fail(f'{label}: maintenance phải thuộc {sorted(MAINTENANCE)}; repo còn sống thì bỏ trường này')
+        if isinstance(p.get('notes'), str) and 'Đã lưu trữ trên GitHub (' in p['notes'] and p.get('maintenance') != 'archived':
+            fail(f'{label}: notes ghi đã lưu trữ trên GitHub mà maintenance không phải archived')
+        surface = p.get('integration')
+        if 'integration' in p and (not isinstance(surface, list) or not surface or len(surface) != len(set(map(str, surface))) or any(not isinstance(x, str) or x not in INTEGRATION for x in surface)):
+            fail(f'{label}: integration cần list không rỗng, không trùng, thuộc {sorted(INTEGRATION)}')
+        if isinstance(repo, str):
+            homes[(repo.lower(), str(p.get('category')))] += 1
         if p.get('stars') is not None and (type(p['stars']) is not int or p['stars'] < 0):
             fail(f'{label}: stars phải là số nguyên không âm hoặc null')
         if schema_version >= 2 or 'id' in p:
@@ -196,6 +237,8 @@ def validate(root=ROOT):
                 fail(f'{label}: id trùng {pid}')
             else:
                 ids.add(pid)
+        if not p.get('profile_path') and not p.get('profile_anchor'):
+            fail(f'{label}: cần profile_path hoặc profile_anchor')
         if 'profile_path' in p:
             profile(p['profile_path'], label)
         if 'profile_anchor' in p:
@@ -205,6 +248,11 @@ def validate(root=ROOT):
             fail(f'{label}: verification_level không hợp lệ')
         if 'last_verified_at' in p and not valid_date(p['last_verified_at']):
             fail(f'{label}: last_verified_at sai ngày ISO')
+        elif 'last_verified_at' in p:
+            if p['last_verified_at'] > tomorrow:
+                fail(f'{label}: last_verified_at ở tương lai')
+            if valid_date(meta.get('snapshot_date')) and p['last_verified_at'] > meta['snapshot_date']:
+                fail(f'{label}: last_verified_at sau meta.snapshot_date; cập nhật snapshot_date')
         sources = p.get('sources')
         if 'sources' in p and (not isinstance(sources, list) or not sources or any(not valid_url(u) for u in sources)):
             fail(f'{label}: sources cần list URL hợp lệ không rỗng')
@@ -215,6 +263,23 @@ def validate(root=ROOT):
                 fail(f'{label}: mức kiểm cần ngày, nguồn và profile_anchor')
             if repo and (not isinstance(p.get('verified_ref'), str) or not re.fullmatch(r'[a-f0-9]{40}', p['verified_ref'])):
                 fail(f'{label}: verified_ref cần full commit SHA')
+    for (repo, category), n in homes.items():
+        if n > 1 and (repo, category) not in REPO_NHIEU_HO_SO:
+            fail(f'{repo}: {n} hồ sơ cùng danh mục {category}; gộp lại, hoặc khai ở REPO_NHIEU_HO_SO nếu là các thành phần khác nhau')
+    known = {repo for repo, _ in homes}
+    dp = root / 'data/discovery.json'
+    if dp.exists():
+        d = read_json(dp)
+        entries = d.get('entries') if isinstance(d, dict) else None
+        if not isinstance(entries, list):
+            fail('discovery.json cần entries là list')
+        else:
+            dem = d['meta'].get('count') if isinstance(d.get('meta'), dict) else None
+            if dem is not None and dem != len(entries):
+                fail(f'discovery.json: meta.count {dem} khác {len(entries)} entries')
+            done = sorted(e['repo'] for e in entries if isinstance(e, dict) and str(e.get('repo')).lower() in known)
+            if done:
+                fail(f'discovery.json còn repo đã có hồ sơ: {", ".join(done[:5])}')
     try:
         with (root / 'data/projects.csv').open(encoding='utf-8', newline='') as f:
             rows = list(csv.reader(f))
@@ -257,6 +322,8 @@ def validate(root=ROOT):
             for xid in xt_ids:
                 if not isinstance(xid, str) or not re.fullmatch(r'[A-Z]+-[A-Z0-9]+-\d{3}', xid):
                     fail(f'{hid}: xt_id sai dạng')
+                elif xid.startswith('XT-H-'):
+                    fail(f'{hid}: {xid} là mã handoff, không phải mã yêu cầu; ghi ở related_handoffs')
             if (item.get('column') in ['shallower', 'missing']) != ('proposal' in item):
                 fail(f'{hid}: proposal không khớp column')
             if 'proposal' in item and (not isinstance(item['proposal'], dict) or not isinstance(item['proposal'].get('text'), str) or not item['proposal']['text'].strip()):

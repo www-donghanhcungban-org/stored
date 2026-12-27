@@ -2,11 +2,12 @@
 
 # durable-execution — Tự động hóa & quy trình
 
-[← Mục lục catalog](../README.md) · 15 hồ sơ.
+[← Mục lục catalog](../README.md) · 16 hồ sơ.
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
 | [Conductor OSS](../../21-autonomous-workflows/README.md#ch-conductor-oss) | `conductor-oss/conductor` | Apache-2.0 | 32.608 | đọc tài liệu 2026-11-23 | 21 | Engine workflow gốc Netflix (2016), nay có task LLM/MCP/A2A, SWITCH theo quyết định model, DO_WHILE có trần vòng; |
+| [Celery](../../21-autonomous-workflows/README.md#anhkysuai-celery-celery) | `celery/celery` | BSD-3-Clause | 29.434 | đọc tài liệu 2026-11-23 | 21 | Task queue phân tán cho công việc nền trong hệ Python. |
 | [dapr](../../08-awesome-lists-learning/README.md#6c55-container--devops) | `dapr/dapr` | Apache License 2.0 | 26.268 | đọc tài liệu 2026-11-18 | 08 | Runtime chạy dạng sidecar cho ứng dụng phân tán, workflow bền vững và AI agent, cung cấp API thống nhất qua HTTP/gRPC. |
 | [Temporal](../../21-autonomous-workflows/README.md#ch-temporal) | `temporalio/temporal` | MIT | 25.265 | đọc tài liệu 2026-11-23 | 21 | Durable workflow + activity, worker dài hạn; |
 | [iii engine](../../10-local-llm-rag-memory/README.md#ch-iii-engine) | `iii-hq/iii` | Elastic-2.0 (engine/) và Apache-2.0 (SDK, docs, workers) | 19.005 | đọc tài liệu 2026-11-23 | 10 | Runtime worker/function/trigger thay Express+DB+queue+OTEL; |

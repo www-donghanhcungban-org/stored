@@ -33,6 +33,8 @@ Hồ sơ đầy đủ trong kho: [fastapi](../13-dev-stack-devops/README.md#ch-f
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `pyproject.toml`, `.github/workflows/test.yml`, `.github/workflows/guard-dependencies.yml`, `docs_src/additional_responses/tutorial001.py`, `tests/test_tutorial/test_additional_responses/test_tutorial001.py`, `fastapi/telemetry/__init__.py`, `LICENSE`.
 
+Nguồn ghim: [pyproject.toml](<https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/pyproject.toml>), [.github/workflows/test.yml](<https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/.github/workflows/test.yml>), [.github/workflows/guard-dependencies.yml](<https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/.github/workflows/guard-dependencies.yml>), [tests/test\_tutorial/test\_additional\_responses/test\_tutorial001.py](<https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/tests/test_tutorial/test_additional_responses/test_tutorial001.py>).
+
 ## create-vite (packages/create-vite/template-*) (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn dự án frontend tối giản chính thức: mỗi framework một template nhỏ, cùng cấu trúc, cùng lệnh dev/build/lint.
@@ -60,6 +62,8 @@ Hồ sơ đầy đủ trong kho: [vite](../13-dev-stack-devops/README.md#ch-vite
 **Tránh/giới hạn:** Template dùng phiên bản rất mới (TypeScript ~7.0.2, Vite ^8.4.3, oxlint) cần kiểm khớp hệ sinh thái của bạn; ngày xác minh 2026-12-18, chưa chạy build. Logo vite.svg, react.svg, hero.png, favicon.svg trong template là tài sản thương hiệu riêng, không sao chép. Hồ sơ catalog 'vite' đã có (nói về Vite chung); mục này chỉ nói về template khởi tạo.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/create-vite/template-react-ts/package.json`, `packages/create-vite/template-react-ts/tsconfig.app.json`, `packages/create-vite/package.json`, `.github/workflows/ci.yml`, `.oxfmtrc.json`, `LICENSE`.
+
+Nguồn ghim: [packages/create-vite/template-react-ts/package.json](<https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/packages/create-vite/template-react-ts/package.json>), [packages/create-vite/template-react-ts/tsconfig.app.json](<https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/packages/create-vite/template-react-ts/tsconfig.app.json>), [packages/create-vite/package.json](<https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/packages/create-vite/package.json>), [.github/workflows/ci.yml](<https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/.github/workflows/ci.yml>), [.oxfmtrc.json](<https://github.com/vitejs/vite/blob/e89f649086e1fe3b5a8fa73185bffafdae01ed41/.oxfmtrc.json>).
 
 ## ripgrep: workspace Rust tách crate thư viện, quy trình phát hành thành văn bản (10/10)
 
@@ -90,6 +94,8 @@ Hồ sơ đầy đủ trong kho: [burntsushi-ripgrep](../13-dev-stack-devops/REA
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `Cargo.toml`, `RELEASE-CHECKLIST.md`, `AI_POLICY.md`, `crates/matcher/Cargo.toml`, `UNLICENSE`.
 
+Nguồn ghim: [Cargo.toml](<https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/Cargo.toml>), [RELEASE-CHECKLIST.md](<https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/RELEASE-CHECKLIST.md>), [AI\_POLICY.md](<https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/AI_POLICY.md>), [crates/matcher/Cargo.toml](<https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/matcher/Cargo.toml>).
+
 ## rich: giao thức render bằng duck typing và cấu hình kiểu strict với uv (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn cho thư viện Python mở rộng bằng giao thức (\_\_rich\_\_, \_\_rich\_console\_\_), kèm cấu hình dự án hiện đại (uv\_build, mypy strict).
@@ -118,6 +124,8 @@ Hồ sơ đầy đủ trong kho: [textualize-rich](../13-dev-stack-devops/README
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `rich/protocol.py`, `rich/console.py`, `pyproject.toml`, `Makefile`, `LICENSE`.
 
+Nguồn ghim: [rich/protocol.py](<https://github.com/Textualize/rich/blob/7d1483398facc2a90e7dd247cf5a355980fb2d97/rich/protocol.py>), [rich/console.py](<https://github.com/Textualize/rich/blob/7d1483398facc2a90e7dd247cf5a355980fb2d97/rich/console.py>), [pyproject.toml](<https://github.com/Textualize/rich/blob/7d1483398facc2a90e7dd247cf5a355980fb2d97/pyproject.toml>), [Makefile](<https://github.com/Textualize/rich/blob/7d1483398facc2a90e7dd247cf5a355980fb2d97/Makefile>).
+
 ## React Router: thư mục decisions (ADR) và AGENTS.md theo chế độ API (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn ghi quyết định kiến trúc thư viện thành ADR trong repo, và AGENTS.md nêu chế độ/ranh giới ổn định của API.
@@ -143,6 +151,8 @@ Hồ sơ đầy đủ trong kho: [textualize-rich](../13-dev-stack-devops/README
 **Tránh/giới hạn:** Số thứ tự ADR có trùng (hai file 0001, hai file 0002, hai file 0003 theo ls-tree), đừng bắt chước. Một ADR có giọng đùa ('Lol context'). Thư mục .agents/skills và các workflow aw-\*.md (tự động hóa agent) chưa đọc. Không sao chép logo React Router/Remix. Chưa có hồ sơ catalog cho repo này (không tìm thấy khi tra).
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `decisions/template.md`, `decisions/0009-do-not-rely-on-treeshaking-for-correctness.md`, `decisions/0014-context-middleware.md`, `AGENTS.md`, `LICENSE.md`.
+
+Nguồn ghim: [decisions/template.md](<https://github.com/remix-run/react-router/blob/6cde6e7d6c6069e64b8aa108e261b6e494aa760e/decisions/template.md>), [decisions/0009-do-not-rely-on-treeshaking-for-correctness.md](<https://github.com/remix-run/react-router/blob/6cde6e7d6c6069e64b8aa108e261b6e494aa760e/decisions/0009-do-not-rely-on-treeshaking-for-correctness.md>), [decisions/0014-context-middleware.md](<https://github.com/remix-run/react-router/blob/6cde6e7d6c6069e64b8aa108e261b6e494aa760e/decisions/0014-context-middleware.md>), [AGENTS.md](<https://github.com/remix-run/react-router/blob/6cde6e7d6c6069e64b8aa108e261b6e494aa760e/AGENTS.md>).
 
 ## requests: thư viện Python src-layout có kiểu, cây ngoại lệ và CI/phát hành siết chặt (10/10)
 
@@ -174,6 +184,8 @@ Hồ sơ đầy đủ trong kho: [psf-requests](../34-backend-data-identity-inte
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/requests/exceptions.py`, `.github/workflows/run-tests.yml`, `.github/workflows/publish.yml`, `.github/workflows/zizmor.yml`, `LICENSE`.
 
+Nguồn ghim: [src/requests/exceptions.py](<https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/exceptions.py>), [.github/workflows/run-tests.yml](<https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/.github/workflows/run-tests.yml>), [.github/workflows/publish.yml](<https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/.github/workflows/publish.yml>), [.github/workflows/zizmor.yml](<https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/.github/workflows/zizmor.yml>).
+
 ## fastapi/full-stack-fastapi-template (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn full-stack FastAPI + SQLModel + React (Vite) với kiểm kiểu nghiêm, migration, test có ngưỡng coverage và CI chia việc.
@@ -202,6 +214,8 @@ Hồ sơ đầy đủ trong kho: [fastapi-full-stack-fastapi-template](../34-bac
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `backend/pyproject.toml`, `.python-version`, `.pre-commit-config.yaml`, `.github/workflows/test-backend.yml`, `backend/app/api/deps.py`, `backend/app/api/routes/items.py`, `backend/tests/conftest.py`, `backend/tests/api/routes/test_items.py`, `LICENSE`.
 
+Nguồn ghim: [backend/pyproject.toml](<https://github.com/fastapi/full-stack-fastapi-template/blob/a79cf1cd4c4b3884b24a9361844726736ae423fb/backend/pyproject.toml>), [backend/app/api/deps.py](<https://github.com/fastapi/full-stack-fastapi-template/blob/a79cf1cd4c4b3884b24a9361844726736ae423fb/backend/app/api/deps.py>), [backend/tests/conftest.py](<https://github.com/fastapi/full-stack-fastapi-template/blob/a79cf1cd4c4b3884b24a9361844726736ae423fb/backend/tests/conftest.py>), [.github/workflows/test-backend.yml](<https://github.com/fastapi/full-stack-fastapi-template/blob/a79cf1cd4c4b3884b24a9361844726736ae423fb/.github/workflows/test-backend.yml>), [.pre-commit-config.yaml](<https://github.com/fastapi/full-stack-fastapi-template/blob/a79cf1cd4c4b3884b24a9361844726736ae423fb/.pre-commit-config.yaml>).
+
 ## bubbletea: kiến trúc Model-Update-View và Cmd trả Msg cho TUI (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn thiết kế giao diện terminal theo Elm: trạng thái bất biến, thay đổi chỉ qua thông điệp, I/O qua Cmd.
@@ -229,6 +243,8 @@ Hồ sơ đầy đủ trong kho: [charmbracelet-bubbletea](../06-ui-ux-design/RE
 **Tránh/giới hạn:** Nhánh hiện tại là v2 (import charm.land/bubbletea/v2, View trả tea.View, KeyPressMsg): đoạn mã v1 trong blog/tutorial cũ không khớp. Chưa đọc renderer và xử lý terminal từng nền tảng. Không sao chép tên/logo Charm hay ảnh demo. Đã có hồ sơ catalog.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `tea.go`, `commands.go`, `examples/simple/main.go`, `Taskfile.yaml`, `LICENSE`.
+
+Nguồn ghim: [tea.go](<https://github.com/charmbracelet/bubbletea/blob/5fa601554ac54b88b389c6a313866229d1f07bac/tea.go>), [commands.go](<https://github.com/charmbracelet/bubbletea/blob/5fa601554ac54b88b389c6a313866229d1f07bac/commands.go>), [examples/simple/main.go](<https://github.com/charmbracelet/bubbletea/blob/5fa601554ac54b88b389c6a313866229d1f07bac/examples/simple/main.go>), [Taskfile.yaml](<https://github.com/charmbracelet/bubbletea/blob/5fa601554ac54b88b389c6a313866229d1f07bac/Taskfile.yaml>).
 
 ## cobra: cây lệnh CLI với vòng đời hook và bộ kiểm tra đối số/cờ khai báo (10/10)
 
@@ -260,6 +276,8 @@ Hồ sơ đầy đủ trong kho: [spf13-cobra](../13-dev-stack-devops/README.md#
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `command.go`, `args.go`, `flag_groups.go`, `.golangci.yml`, `Makefile`, `LICENSE.txt`.
 
+Nguồn ghim: [command.go](<https://github.com/spf13/cobra/blob/27be41434d8149d6d08273b751ec070ad9bf6479/command.go>), [args.go](<https://github.com/spf13/cobra/blob/27be41434d8149d6d08273b751ec070ad9bf6479/args.go>), [flag\_groups.go](<https://github.com/spf13/cobra/blob/27be41434d8149d6d08273b751ec070ad9bf6479/flag_groups.go>), [.golangci.yml](<https://github.com/spf13/cobra/blob/27be41434d8149d6d08273b751ec070ad9bf6479/.golangci.yml>).
+
 ## alan2207/bulletproof-react (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn kiến trúc React theo feature, ép chiều phụ thuộc bằng ESLint, kèm AGENTS.md và bộ tài liệu docs/.
@@ -285,6 +303,8 @@ Hồ sơ đầy đủ trong kho: [spf13-cobra](../13-dev-stack-devops/README.md#
 **Tránh/giới hạn:** Cấu hình ESLint kiểu .eslintrc.cjs là định dạng cũ (chưa kiểm việc có chạy với ESLint hiện hành); CI dùng actions/checkout@v4 và node lts/\*, chưa ghim phiên bản cụ thể. Có 3 app (Vite, Next App, Next Pages), không phải mọi tài liệu đều cập nhật đồng đều. Lần push cuối 2026-05-14. Ảnh trong docs/assets và logo app là tài sản riêng.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `apps/react-vite/.eslintrc.cjs`, `apps/react-vite/src/app/routes/app/discussions/__tests__/discussions.test.tsx`, `apps/react-vite/src/testing/test-utils.tsx`, `apps/react-vite/src/features/discussions/api/get-discussions.ts`, `LICENSE`.
+
+Nguồn ghim: [AGENTS.md](<https://github.com/alan2207/bulletproof-react/blob/9506629ed003a561c6627735480cce4994244bb4/AGENTS.md>), [apps/react-vite/.eslintrc.cjs](<https://github.com/alan2207/bulletproof-react/blob/9506629ed003a561c6627735480cce4994244bb4/apps/react-vite/.eslintrc.cjs>), [apps/react-vite/src/app/routes/app/discussions/\_\_tests\_\_/discussions.test.tsx](<https://github.com/alan2207/bulletproof-react/blob/9506629ed003a561c6627735480cce4994244bb4/apps/react-vite/src/app/routes/app/discussions/__tests__/discussions.test.tsx>), [docs/project-structure.md](<https://github.com/alan2207/bulletproof-react/blob/9506629ed003a561c6627735480cce4994244bb4/docs/project-structure.md>).
 
 ## turborepo: chính sách lint/giấy phép như cấu hình (clippy, cargo-deny) và đồ thị tác vụ turbo.json (10/10)
 
@@ -315,6 +335,8 @@ Hồ sơ đầy đủ trong kho: [turborepo](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `clippy.toml`, `deny.toml`, `.cargo/config.toml`, `turbo.json`, `REVIEW.md`, `AGENTS.md`, `LICENSE`.
 
+Nguồn ghim: [clippy.toml](<https://github.com/vercel/turborepo/blob/f927dc7ef44dfde0391facff369a080ea2618494/clippy.toml>), [deny.toml](<https://github.com/vercel/turborepo/blob/f927dc7ef44dfde0391facff369a080ea2618494/deny.toml>), [.cargo/config.toml](<https://github.com/vercel/turborepo/blob/f927dc7ef44dfde0391facff369a080ea2618494/.cargo/config.toml>), [turbo.json](<https://github.com/vercel/turborepo/blob/f927dc7ef44dfde0391facff369a080ea2618494/turbo.json>), [REVIEW.md](<https://github.com/vercel/turborepo/blob/f927dc7ef44dfde0391facff369a080ea2618494/REVIEW.md>).
+
 ## SvelteKit: monorepo JS gõ kiểu bằng JSDoc, changeset và AGENTS.md có thời lượng lệnh (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn cho monorepo pnpm viết JS thuần được kiểm kiểu bằng tsc (checkJs), phát hành bằng changeset, và file hướng dẫn agent liệt kê lệnh kèm thời gian.
@@ -344,6 +366,8 @@ Hồ sơ đầy đủ trong kho: [sveltejs-kit](../13-dev-stack-devops/README.md
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `CLAUDE.md`, `packages/kit/tsconfig.json`, `.github/workflows/ci.yml`, `.changeset/config.json`, `LICENSE`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/sveltejs/kit/blob/7fdeddd2283edc46067fc08b8576da2182dee0c4/AGENTS.md>), [packages/kit/tsconfig.json](<https://github.com/sveltejs/kit/blob/7fdeddd2283edc46067fc08b8576da2182dee0c4/packages/kit/tsconfig.json>), [.github/workflows/ci.yml](<https://github.com/sveltejs/kit/blob/7fdeddd2283edc46067fc08b8576da2182dee0c4/.github/workflows/ci.yml>), [.changeset/config.json](<https://github.com/sveltejs/kit/blob/7fdeddd2283edc46067fc08b8576da2182dee0c4/.changeset/config.json>).
+
 ## t3-oss/create-t3-app (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn CLI scaffold theo từng 'installer' có thể ghép, dựng ứng dụng Next.js typesafe với biến môi trường được kiểm bằng schema.
@@ -369,6 +393,8 @@ Hồ sơ đầy đủ trong kho: [sveltejs-kit](../13-dev-stack-devops/README.md
 **Tránh/giới hạn:** Lần push cuối 2025-12-13, cách 12 tháng so với 2026-12-18, nên phiên bản phụ thuộc trong template có thể cũ (chưa kiểm dependencyVersionMap.ts). Chạy trên pnpm 10.8.0, Node >=20 (package.json). Logo/tên T3 là nhãn của cộng đồng, không dùng lại. Chưa đọc test của cli.
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `cli/src/installers/index.ts`, `cli/template/base/src/env.js`, `cli/template/base/tsconfig.json`, `.github/workflows/ci.yml`, `package.json`, `cli/package.json`, `LICENSE`.
+
+Nguồn ghim: [cli/src/installers/index.ts](<https://github.com/t3-oss/create-t3-app/blob/4709861f7e67a15564c0460c13e7b4b6cfcae40d/cli/src/installers/index.ts>), [cli/template/base/src/env.js](<https://github.com/t3-oss/create-t3-app/blob/4709861f7e67a15564c0460c13e7b4b6cfcae40d/cli/template/base/src/env.js>), [cli/template/base/tsconfig.json](<https://github.com/t3-oss/create-t3-app/blob/4709861f7e67a15564c0460c13e7b4b6cfcae40d/cli/template/base/tsconfig.json>), [.github/workflows/ci.yml](<https://github.com/t3-oss/create-t3-app/blob/4709861f7e67a15564c0460c13e7b4b6cfcae40d/.github/workflows/ci.yml>).
 
 ## cookiecutter-django: template sinh dự án có hook kiểm tra và ma trận tổ hợp (9/10)
 
@@ -397,6 +423,8 @@ Hồ sơ đầy đủ trong kho: [sveltejs-kit](../13-dev-stack-devops/README.md
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `hooks/pre_gen_project.py`, `tests/test_cookiecutter_generation.py`, `.github/workflows/ci.yml`, `AGENTS.md`, `LICENSE`.
 
+Nguồn ghim: [hooks/pre\_gen\_project.py](<https://github.com/cookiecutter/cookiecutter-django/blob/d39a4b9dd0da9edf7c65fd4426476dc2e37f2bd8/hooks/pre_gen_project.py>), [tests/test\_cookiecutter\_generation.py](<https://github.com/cookiecutter/cookiecutter-django/blob/d39a4b9dd0da9edf7c65fd4426476dc2e37f2bd8/tests/test_cookiecutter_generation.py>), [.github/workflows/ci.yml](<https://github.com/cookiecutter/cookiecutter-django/blob/d39a4b9dd0da9edf7c65fd4426476dc2e37f2bd8/.github/workflows/ci.yml>), [AGENTS.md](<https://github.com/cookiecutter/cookiecutter-django/blob/d39a4b9dd0da9edf7c65fd4426476dc2e37f2bd8/AGENTS.md>).
+
 ## go-clean-arch: interface do tầng dùng định nghĩa, domain tách riêng (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn nhỏ, đọc hết được, cho Clean Architecture trong Go: domain, service, adapter, composition root.
@@ -423,6 +451,8 @@ Hồ sơ đầy đủ trong kho: [sveltejs-kit](../13-dev-stack-devops/README.md
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `article/service.go`, `domain/errors.go`, `app/main.go`, `.github/workflows/gotest.yml`, `LICENSE`.
 
+Nguồn ghim: [article/service.go](<https://github.com/bxcodec/go-clean-arch/blob/e06c6d0cb37069b0ef56e3df67f80ca130a1ab82/article/service.go>), [domain/errors.go](<https://github.com/bxcodec/go-clean-arch/blob/e06c6d0cb37069b0ef56e3df67f80ca130a1ab82/domain/errors.go>), [app/main.go](<https://github.com/bxcodec/go-clean-arch/blob/e06c6d0cb37069b0ef56e3df67f80ca130a1ab82/app/main.go>), [.github/workflows/gotest.yml](<https://github.com/bxcodec/go-clean-arch/blob/e06c6d0cb37069b0ef56e3df67f80ca130a1ab82/.github/workflows/gotest.yml>).
+
 ## evrone/go-clean-template (Clean Architecture cho dịch vụ Go) (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn tách lớp entity/usecase/repo/controller cho một dịch vụ Go, kèm AGENTS.md hướng dẫn agent.
@@ -448,6 +478,8 @@ Hồ sơ đầy đủ trong kho: [sveltejs-kit](../13-dev-stack-devops/README.md
 **Tránh/giới hạn:** Template dựng 4 transport cùng lúc nên thừa với dịch vụ nhỏ. Logo docs/img/logo.svg và ảnh trong docs/img thuộc nhãn Evrone, không sao chép. Go 1.27 và action v7 (ci.yml) cần khớp toolchain của bạn. Chưa chạy make test/lint (tuyên bố chưa tự đo).
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `Makefile`, `.golangci.yml`, `.github/workflows/ci.yml`, `go.mod`, `internal/usecase/contracts.go`, `internal/usecase/task_test.go`, `LICENSE`.
+
+Nguồn ghim: [AGENTS.md](<https://github.com/evrone/go-clean-template/blob/6ec2e3ed3d22a209b88561a203dc8567c84b3962/AGENTS.md>), [internal/usecase/contracts.go](<https://github.com/evrone/go-clean-template/blob/6ec2e3ed3d22a209b88561a203dc8567c84b3962/internal/usecase/contracts.go>), [internal/usecase/task\_test.go](<https://github.com/evrone/go-clean-template/blob/6ec2e3ed3d22a209b88561a203dc8567c84b3962/internal/usecase/task_test.go>), [.golangci.yml](<https://github.com/evrone/go-clean-template/blob/6ec2e3ed3d22a209b88561a203dc8567c84b3962/.golangci.yml>), [.github/workflows/ci.yml](<https://github.com/evrone/go-clean-template/blob/6ec2e3ed3d22a209b88561a203dc8567c84b3962/.github/workflows/ci.yml>).
 
 ## create-vue: bộ khởi tạo ghép template theo tính năng và kiểm bằng playground (9/10)
 
@@ -476,6 +508,8 @@ Hồ sơ đầy đủ trong kho: [sveltejs-kit](../13-dev-stack-devops/README.md
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `utils/renderTemplate.ts`, `utils/deepMerge.ts`, `__test__/resolveFeatures.spec.ts`, `.github/workflows/ci.yml`, `LICENSE`.
 
+Nguồn ghim: [utils/renderTemplate.ts](<https://github.com/vuejs/create-vue/blob/857c0d15b0ad76a662cd5105e87742494f106735/utils/renderTemplate.ts>), [utils/deepMerge.ts](<https://github.com/vuejs/create-vue/blob/857c0d15b0ad76a662cd5105e87742494f106735/utils/deepMerge.ts>), [.github/workflows/ci.yml](<https://github.com/vuejs/create-vue/blob/857c0d15b0ad76a662cd5105e87742494f106735/.github/workflows/ci.yml>), [LICENSE](<https://github.com/vuejs/create-vue/blob/857c0d15b0ad76a662cd5105e87742494f106735/LICENSE>).
+
 ## pypa/sampleproject: pyproject.toml có chú giải, nox kiểm gói và workflow phát hành PyPI (8/10)
 
 **Là khuôn chuẩn cho:** Gói Python tối thiểu do PyPA duy trì làm mẫu cho pyproject.toml chú giải từng trường, src-layout, và kiểm tra gói trước khi phát hành.
@@ -502,6 +536,8 @@ Hồ sơ đầy đủ trong kho: [sveltejs-kit](../13-dev-stack-devops/README.md
 
 Điểm: nổi tiếng 2/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `pyproject.toml`, `noxfile.py`, `.github/workflows/release.yml`, `LICENSE.txt`.
 
+Nguồn ghim: [pyproject.toml](<https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/pyproject.toml>), [noxfile.py](<https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/noxfile.py>), [.github/workflows/release.yml](<https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/.github/workflows/release.yml>).
+
 ## golang-standards/project-layout: bản đồ thư mục Go (bố cục cộng đồng, không chính thức) (6/10)
 
 **Là khuôn chuẩn cho:** Tài liệu tham khảo cho ý nghĩa từng thư mục cấp cao của ứng dụng Go cỡ lớn (cmd, internal, pkg, api, configs...).
@@ -526,3 +562,5 @@ Hồ sơ đầy đủ trong kho: [sveltejs-kit](../13-dev-stack-devops/README.md
 **Tránh/giới hạn:** Không được coi là chuẩn chính thức (README tự nói vậy). LICENSE.md chỉ chứa dòng 'Hacker license!' (không phải license chuẩn, API/probe ghi NOASSERTION) nên quyền chép/sao chép không rõ: chỉ học ý tưởng, không chép nội dung README hay cây thư mục nguyên văn. Cộng đồng Go từng chỉ trích bố cục này là nặng nề cho dự án nhỏ (chưa kiểm ở đây). Đã đọc tài liệu, chưa đọc code vì repo hầu như chỉ có README và .keep.
 
 Điểm: nổi tiếng 3/3 · chất lượng 1/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `cmd/README.md`, `internal/README.md`, `LICENSE.md`.
+
+Nguồn ghim: [README.md](<https://github.com/golang-standards/project-layout/blob/a9d6fae7015527b10550ebb6d6b71a71b1ef5ea7/README.md>), [cmd/README.md](<https://github.com/golang-standards/project-layout/blob/a9d6fae7015527b10550ebb6d6b71a71b1ef5ea7/cmd/README.md>), [internal/README.md](<https://github.com/golang-standards/project-layout/blob/a9d6fae7015527b10550ebb6d6b71a71b1ef5ea7/internal/README.md>), [LICENSE.md](<https://github.com/golang-standards/project-layout/blob/a9d6fae7015527b10550ebb6d6b71a71b1ef5ea7/LICENSE.md>).

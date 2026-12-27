@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `theme.toml`, `layouts/index.html`, `layouts/partials/course-card.html`, `assets/scss/_variables.scss`, `.sitepins/schema/course.json`.
 
+Nguồn ghim: [LICENSE](<https://github.com/themefisher/educenter-hugo/blob/c88000a032f5acce45ddb8c57042a97d283263aa/LICENSE>), [theme.toml](<https://github.com/themefisher/educenter-hugo/blob/c88000a032f5acce45ddb8c57042a97d283263aa/theme.toml>), [layouts/index.html](<https://github.com/themefisher/educenter-hugo/blob/c88000a032f5acce45ddb8c57042a97d283263aa/layouts/index.html>), [layouts/partials/course-card.html](<https://github.com/themefisher/educenter-hugo/blob/c88000a032f5acce45ddb8c57042a97d283263aa/layouts/partials/course-card.html>), [assets/scss/\_variables.scss](<https://github.com/themefisher/educenter-hugo/blob/c88000a032f5acce45ddb8c57042a97d283263aa/assets/scss/_variables.scss>), [.sitepins/schema/course.json](<https://github.com/themefisher/educenter-hugo/blob/c88000a032f5acce45ddb8c57042a97d283263aa/.sitepins/schema/course.json>).
+
 ## Jekyll course website template: trang môn học với lịch học tự sinh từ bài giảng và bài tập (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang môn học/lớp học trên GitHub Pages: thông báo, bài giảng, bài tập, lịch học tự ghép, danh sách giảng viên và trợ giảng
@@ -54,6 +56,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Theo LICENSE MIT được dùng lại mã; không sao chép nội dung mẫu (chủ đề Hogwarts), ảnh nhân vật và tên tác giả. Giao diện đơn giản, đã cũ so với chuẩn hiện nay, nên chỉ học cấu trúc dữ liệu.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `_layouts/schedule.html`, `_includes/schedule_row_lecture.html`, `_data/people.yml`, `_config.yml`.
+
+Nguồn ghim: [README.md](<https://github.com/kazemnejad/jekyll-course-website-template/blob/7a8d270c4eb46503a0246509e3d1b0ba31f84352/README.md>), [\_layouts/schedule.html](<https://github.com/kazemnejad/jekyll-course-website-template/blob/7a8d270c4eb46503a0246509e3d1b0ba31f84352/_layouts/schedule.html>), [\_includes/schedule\_row\_lecture.html](<https://github.com/kazemnejad/jekyll-course-website-template/blob/7a8d270c4eb46503a0246509e3d1b0ba31f84352/_includes/schedule_row_lecture.html>), [\_data/people.yml](<https://github.com/kazemnejad/jekyll-course-website-template/blob/7a8d270c4eb46503a0246509e3d1b0ba31f84352/_data/people.yml>), [\_config.yml](<https://github.com/kazemnejad/jekyll-course-website-template/blob/7a8d270c4eb46503a0246509e3d1b0ba31f84352/_config.yml>).
 
 ## Coursespace: landing page khoá học online bằng Next.js và Material UI (6/10)
 
@@ -81,6 +85,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `src/components/home/hero.tsx`, `src/components/course/course-card-item.tsx`, `src/config/theme/palette-light.ts`, `src/interfaces/course.ts`.
 
+Nguồn ghim: [README.md](<https://github.com/hiriski/coursespace-landing-page/blob/a80b98e4aa3150b1f8970597abb767654f36a686/README.md>), [src/components/home/hero.tsx](<https://github.com/hiriski/coursespace-landing-page/blob/a80b98e4aa3150b1f8970597abb767654f36a686/src/components/home/hero.tsx>), [src/components/course/course-card-item.tsx](<https://github.com/hiriski/coursespace-landing-page/blob/a80b98e4aa3150b1f8970597abb767654f36a686/src/components/course/course-card-item.tsx>), [src/config/theme/palette-light.ts](<https://github.com/hiriski/coursespace-landing-page/blob/a80b98e4aa3150b1f8970597abb767654f36a686/src/config/theme/palette-light.ts>), [src/interfaces/course.ts](<https://github.com/hiriski/coursespace-landing-page/blob/a80b98e4aa3150b1f8970597abb767654f36a686/src/interfaces/course.ts>).
+
 ## StudentiUniMi: cổng sinh viên đa ngôn ngữ (IT/EN) dựng bằng Next.js và Chakra UI (5/10)
 
 **Là khuôn chuẩn cho:** khuôn cổng thông tin sinh viên: tìm kiếm ngành học và nhóm, thẻ ngành/nhóm, danh mục dịch vụ, quy định, trang giới thiệu, hai ngôn ngữ
@@ -106,3 +112,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức, không sao chép mã, nội dung hay asset. README có badge nhắc MIT nhưng repo không có file LICENSE nên không coi là cấp phép. Trang cần backend API riêng, tên và logo Network Studenti UniMi thuộc tổ chức.
 
 Điểm: nổi tiếng 1/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `components/degree-card/index.tsx`, `lib/seo.config.ts`, `data/services.ts`.
+
+Nguồn ghim: [README.md](<https://github.com/StudentiUniMi/website/blob/adc125fe77b1f081302f975ccef4742853291abb/README.md>), [components/degree-card/index.tsx](<https://github.com/StudentiUniMi/website/blob/adc125fe77b1f081302f975ccef4742853291abb/components/degree-card/index.tsx>), [lib/seo.config.ts](<https://github.com/StudentiUniMi/website/blob/adc125fe77b1f081302f975ccef4742853291abb/lib/seo.config.ts>), [data/services.ts](<https://github.com/StudentiUniMi/website/blob/adc125fe77b1f081302f975ccef4742853291abb/data/services.ts>).

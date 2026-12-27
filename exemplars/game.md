@@ -32,11 +32,13 @@ Hồ sơ đầy đủ trong kho: [bevyengine-bevy](../13-dev-stack-devops/README
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE-MIT`, `examples/ecs/ecs_guide.rs`, `examples/ecs/fixed_timestep.rs`, `Cargo.toml`.
 
+Nguồn ghim: [examples/ecs/ecs\_guide.rs](<https://github.com/bevyengine/bevy/blob/2dd36e64b87b39adcb0282fd1cac282c1588819d/examples/ecs/ecs_guide.rs>), [examples/ecs/fixed\_timestep.rs](<https://github.com/bevyengine/bevy/blob/2dd36e64b87b39adcb0282fd1cac282c1588819d/examples/ecs/fixed_timestep.rs>), [Cargo.toml](<https://github.com/bevyengine/bevy/blob/2dd36e64b87b39adcb0282fd1cac282c1588819d/Cargo.toml>), [LICENSE-MIT](<https://github.com/bevyengine/bevy/blob/2dd36e64b87b39adcb0282fd1cac282c1588819d/LICENSE-MIT>).
+
 ## raylib — CONVENTIONS.md (quy ước mã C và bố cục tài nguyên game) (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn quy ước đặt tên/định dạng cho thư viện C game dạy học, kèm cách chia thư mục tài nguyên theo thời điểm nạp.
 
-[liên kết](https://github.com/raysan5/raylib/blob/master/CONVENTIONS.md) · `raysan5/raylib` · license: Zlib (đọc LICENSE: phần mềm cung cấp nguyên trạng, cho phép dùng thương mại, không được nhận là tác giả gốc, bản sửa phải ghi chú) · ★ 36.020 (2026-12-18) · đọc mã tại `2b48faf0`
+[liên kết](https://github.com/raysan5/raylib/blob/2b48faf0e3e8aeea97e0e4c5df8b47b586baf49f/CONVENTIONS.md) · `raysan5/raylib` · license: Zlib (đọc LICENSE: phần mềm cung cấp nguyên trạng, cho phép dùng thương mại, không được nhận là tác giả gốc, bản sửa phải ghi chú) · ★ 36.020 (2026-12-18) · đọc mã tại `2b48faf0`
 
 Hồ sơ đầy đủ trong kho: [raysan5-raylib](../06-ui-ux-design/README.md#anhkysuai-raysan5-raylib).
 
@@ -60,11 +62,13 @@ Hồ sơ đầy đủ trong kho: [raysan5-raylib](../06-ui-ux-design/README.md#a
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `CONVENTIONS.md`, `CONTRIBUTING.md`, `src/raylib.h`.
 
+Nguồn ghim: [CONVENTIONS.md](<https://github.com/raysan5/raylib/blob/2b48faf0e3e8aeea97e0e4c5df8b47b586baf49f/CONVENTIONS.md>), [CONTRIBUTING.md](<https://github.com/raysan5/raylib/blob/2b48faf0e3e8aeea97e0e4c5df8b47b586baf49f/CONTRIBUTING.md>), [src/raylib.h](<https://github.com/raysan5/raylib/blob/2b48faf0e3e8aeea97e0e4c5df8b47b586baf49f/src/raylib.h>).
+
 ## raylib — mẫu ví dụ một tệp (core_2d_camera.c) và bảng chỉ mục ví dụ (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn một ví dụ game C tự đủ trong một tệp: header có mức độ khó, vòng lặp Initialization/Update/Draw/De-Initialization, và bảng chỉ mục ví dụ theo module.
 
-[liên kết](https://github.com/raysan5/raylib/blob/master/examples/core/core_2d_camera.c) · `raysan5/raylib` · license: Zlib (mỗi ví dụ ghi 'unmodified zlib/libpng license') · ★ 36.020 (2026-12-18) · đọc mã tại `2b48faf0`
+[liên kết](https://github.com/raysan5/raylib/blob/2b48faf0e3e8aeea97e0e4c5df8b47b586baf49f/examples/core/core_2d_camera.c) · `raysan5/raylib` · license: Zlib (mỗi ví dụ ghi 'unmodified zlib/libpng license') · ★ 36.020 (2026-12-18) · đọc mã tại `2b48faf0`
 
 Hồ sơ đầy đủ trong kho: [raysan5-raylib](../06-ui-ux-design/README.md#anhkysuai-raysan5-raylib).
 
@@ -88,11 +92,13 @@ Hồ sơ đầy đủ trong kho: [raysan5-raylib](../06-ui-ux-design/README.md#a
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `examples/core/core_2d_camera.c`, `examples/core/core_2d_camera_platformer.c`, `examples/README.md`, `examples/CMakeLists.txt`.
 
+Nguồn ghim: [examples/core/core\_2d\_camera.c](<https://github.com/raysan5/raylib/blob/2b48faf0e3e8aeea97e0e4c5df8b47b586baf49f/examples/core/core_2d_camera.c>), [examples/core/core\_2d\_camera\_platformer.c](<https://github.com/raysan5/raylib/blob/2b48faf0e3e8aeea97e0e4c5df8b47b586baf49f/examples/core/core_2d_camera_platformer.c>), [examples/README.md](<https://github.com/raysan5/raylib/blob/2b48faf0e3e8aeea97e0e4c5df8b47b586baf49f/examples/README.md>), [examples/CMakeLists.txt](<https://github.com/raysan5/raylib/blob/2b48faf0e3e8aeea97e0e4c5df8b47b586baf49f/examples/CMakeLists.txt>).
+
 ## libGDX — ApplicationListener/Gdx và backend headless để test (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn trừu tượng hóa nền tảng cho game đa nền: một giao diện vòng đời, các hệ con truy cập tĩnh qua Gdx, và backend giả để chạy không đồ họa.
 
-[liên kết](https://github.com/libgdx/libgdx/blob/master/gdx/src/com/badlogic/gdx/ApplicationListener.java) · `libgdx/libgdx` · license: Apache-2.0 (LICENSE là Apache 2.0; CC-LICENSE riêng cho một số tài nguyên) · ★ 25.628 (2026-12-18) · đọc mã tại `3879c4e3`
+[liên kết](https://github.com/libgdx/libgdx/blob/3879c4e3d59ce0bb483fa0d4c1e751c6748daf73/gdx/src/com/badlogic/gdx/ApplicationListener.java) · `libgdx/libgdx` · license: Apache-2.0 (LICENSE là Apache 2.0; CC-LICENSE riêng cho một số tài nguyên) · ★ 25.628 (2026-12-18) · đọc mã tại `3879c4e3`
 
 Hồ sơ đầy đủ trong kho: [libgdx-libgdx](../06-ui-ux-design/README.md#anhkysuai-libgdx-libgdx).
 
@@ -116,11 +122,13 @@ Hồ sơ đầy đủ trong kho: [libgdx-libgdx](../06-ui-ux-design/README.md#an
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `gdx/src/com/badlogic/gdx/ApplicationListener.java`, `gdx/src/com/badlogic/gdx/Gdx.java`, `gdx/src/com/badlogic/gdx/Game.java`, `backends/gdx-backend-headless/src/com/badlogic/gdx/backends/headless/HeadlessApplication.java`.
 
+Nguồn ghim: [gdx/src/com/badlogic/gdx/ApplicationListener.java](<https://github.com/libgdx/libgdx/blob/3879c4e3d59ce0bb483fa0d4c1e751c6748daf73/gdx/src/com/badlogic/gdx/ApplicationListener.java>), [gdx/src/com/badlogic/gdx/Gdx.java](<https://github.com/libgdx/libgdx/blob/3879c4e3d59ce0bb483fa0d4c1e751c6748daf73/gdx/src/com/badlogic/gdx/Gdx.java>), [gdx/src/com/badlogic/gdx/Game.java](<https://github.com/libgdx/libgdx/blob/3879c4e3d59ce0bb483fa0d4c1e751c6748daf73/gdx/src/com/badlogic/gdx/Game.java>), [backends/gdx-backend-headless/src/com/badlogic/gdx/backends/headless/HeadlessApplication.java](<https://github.com/libgdx/libgdx/blob/3879c4e3d59ce0bb483fa0d4c1e751c6748daf73/backends/gdx-backend-headless/src/com/badlogic/gdx/backends/headless/HeadlessApplication.java>).
+
 ## SDL3 — luật viết tài liệu API trong header (wikiheaders) (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn tài liệu tham chiếu API C một nguồn: bình luận trong header đồng bộ hai chiều với wiki, có tag bắt buộc và quy tắc ngắn gọn.
 
-[liên kết](https://github.com/libsdl-org/SDL/blob/main/docs/README-documentation-rules.md) · `libsdl-org/SDL` · license: Zlib (LICENSE.txt) · ★ 17.230 (2026-12-18) · đọc mã tại `bc7c6421`
+[liên kết](https://github.com/libsdl-org/SDL/blob/bc7c64216940c5ee76ac3664de43e0b229cefded/docs/README-documentation-rules.md) · `libsdl-org/SDL` · license: Zlib (LICENSE.txt) · ★ 17.230 (2026-12-18) · đọc mã tại `bc7c6421`
 
 **Vì sao hay:**
 
@@ -142,11 +150,13 @@ Hồ sơ đầy đủ trong kho: [libgdx-libgdx](../06-ui-ux-design/README.md#an
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `docs/README-documentation-rules.md`, `docs/README-contributing.md`, `include/SDL3/SDL_atomic.h`, `include/SDL3/SDL_audio.h`.
 
+Nguồn ghim: [docs/README-documentation-rules.md](<https://github.com/libsdl-org/SDL/blob/bc7c64216940c5ee76ac3664de43e0b229cefded/docs/README-documentation-rules.md>), [docs/README-contributing.md](<https://github.com/libsdl-org/SDL/blob/bc7c64216940c5ee76ac3664de43e0b229cefded/docs/README-contributing.md>), [include/SDL3/SDL\_atomic.h](<https://github.com/libsdl-org/SDL/blob/bc7c64216940c5ee76ac3664de43e0b229cefded/include/SDL3/SDL_atomic.h>), [include/SDL3/SDL\_audio.h](<https://github.com/libsdl-org/SDL/blob/bc7c64216940c5ee76ac3664de43e0b229cefded/include/SDL3/SDL_audio.h>).
+
 ## SDL3 — vòng đời ứng dụng bằng callback và khuôn example template.c (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn chia chương trình game thành bốn callback (khởi tạo, sự kiện, một frame, dọn dẹp) chạy được trên mọi nền tảng kể cả web.
 
-[liên kết](https://github.com/libsdl-org/SDL/blob/main/docs/README-main-functions.md) · `libsdl-org/SDL` · license: Zlib (LICENSE.txt: nguyên trạng, cho phép dùng thương mại, không được nhận là tác giả gốc); các ví dụ ghi public domain · ★ 17.230 (2026-12-18) · đọc mã tại `bc7c6421`
+[liên kết](https://github.com/libsdl-org/SDL/blob/bc7c64216940c5ee76ac3664de43e0b229cefded/docs/README-main-functions.md) · `libsdl-org/SDL` · license: Zlib (LICENSE.txt: nguyên trạng, cho phép dùng thương mại, không được nhận là tác giả gốc); các ví dụ ghi public domain · ★ 17.230 (2026-12-18) · đọc mã tại `bc7c6421`
 
 **Vì sao hay:**
 
@@ -168,11 +178,13 @@ Hồ sơ đầy đủ trong kho: [libgdx-libgdx](../06-ui-ux-design/README.md#an
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `docs/README-main-functions.md`, `examples/README.md`, `examples/template.c`, `AGENTS.md`.
 
+Nguồn ghim: [docs/README-main-functions.md](<https://github.com/libsdl-org/SDL/blob/bc7c64216940c5ee76ac3664de43e0b229cefded/docs/README-main-functions.md>), [examples/README.md](<https://github.com/libsdl-org/SDL/blob/bc7c64216940c5ee76ac3664de43e0b229cefded/examples/README.md>), [examples/template.c](<https://github.com/libsdl-org/SDL/blob/bc7c64216940c5ee76ac3664de43e0b229cefded/examples/template.c>), [AGENTS.md](<https://github.com/libsdl-org/SDL/blob/bc7c64216940c5ee76ac3664de43e0b229cefded/AGENTS.md>).
+
 ## EnTT — Crash Course ECS (docs/md/entity.md): quyết định thiết kế và đánh đổi (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn tài liệu hướng dẫn thư viện ECS: mở bằng 'Design decisions' có đánh đổi rõ, rồi đi từ registry tới storage, view và group.
 
-[liên kết](https://github.com/skypjack/entt/blob/master/docs/md/entity.md) · `skypjack/entt` · license: MIT (LICENSE: The MIT License, bản quyền Michele Caini) · ★ 13.331 (2026-12-18) · đọc mã tại `ace77430`
+[liên kết](https://github.com/skypjack/entt/blob/ace774301958a876175cf65e6987f8c9a922788a/docs/md/entity.md) · `skypjack/entt` · license: MIT (LICENSE: The MIT License, bản quyền Michele Caini) · ★ 13.331 (2026-12-18) · đọc mã tại `ace77430`
 
 **Vì sao hay:**
 
@@ -194,11 +206,13 @@ Hồ sơ đầy đủ trong kho: [libgdx-libgdx](../06-ui-ux-design/README.md#an
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `docs/md/entity.md`, `CONTRIBUTING.md`, `src/entt/config/config.h`.
 
+Nguồn ghim: [docs/md/entity.md](<https://github.com/skypjack/entt/blob/ace774301958a876175cf65e6987f8c9a922788a/docs/md/entity.md>), [CONTRIBUTING.md](<https://github.com/skypjack/entt/blob/ace774301958a876175cf65e6987f8c9a922788a/CONTRIBUTING.md>), [src/entt/config/config.h](<https://github.com/skypjack/entt/blob/ace774301958a876175cf65e6987f8c9a922788a/src/entt/config/config.h>).
+
 ## EnTT — test cái chết (death test) cho assert và macro ENTT_ASSERT (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn test thư viện C++ cho tiền điều kiện: assert có thể tắt, test chết chỉ chạy ở bản debug, phủ mọi chính sách xóa.
 
-[liên kết](https://github.com/skypjack/entt/blob/master/test/entt/entity/sparse_set.cpp) · `skypjack/entt` · license: MIT (LICENSE) · ★ 13.331 (2026-12-18) · đọc mã tại `ace77430`
+[liên kết](https://github.com/skypjack/entt/blob/ace774301958a876175cf65e6987f8c9a922788a/test/entt/entity/sparse_set.cpp) · `skypjack/entt` · license: MIT (LICENSE) · ★ 13.331 (2026-12-18) · đọc mã tại `ace77430`
 
 **Vì sao hay:**
 
@@ -219,6 +233,8 @@ Hồ sơ đầy đủ trong kho: [libgdx-libgdx](../06-ui-ux-design/README.md#an
 **Tránh/giới hạn:** Test chết chỉ có ý nghĩa với build có assert bật. Phụ thuộc GoogleTest. Kích thước tệp test rất lớn, không học bằng cách chép. Chưa chạy test.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `test/common/config.h`, `test/entt/entity/sparse_set.cpp`, `src/entt/config/config.h`, `test/entt/entity/BUILD.bazel`.
+
+Nguồn ghim: [test/common/config.h](<https://github.com/skypjack/entt/blob/ace774301958a876175cf65e6987f8c9a922788a/test/common/config.h>), [test/entt/entity/sparse\_set.cpp](<https://github.com/skypjack/entt/blob/ace774301958a876175cf65e6987f8c9a922788a/test/entt/entity/sparse_set.cpp>), [src/entt/config/config.h](<https://github.com/skypjack/entt/blob/ace774301958a876175cf65e6987f8c9a922788a/src/entt/config/config.h>), [test/entt/entity/BUILD.bazel](<https://github.com/skypjack/entt/blob/ace774301958a876175cf65e6987f8c9a922788a/test/entt/entity/BUILD.bazel>).
 
 ## Phaser: kiến trúc plugin Global/CoreScene/DefaultScene và vòng đời ScenePlugin (9/10)
 
@@ -248,11 +264,13 @@ Hồ sơ đầy đủ trong kho: [phaserjs-phaser](../06-ui-ux-design/README.md#
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `src/plugins/DefaultPlugins.js`, `src/plugins/ScenePlugin.js`, `src/plugins/PluginManager.js`.
 
+Nguồn ghim: [src/plugins/DefaultPlugins.js](<https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/plugins/DefaultPlugins.js>), [src/plugins/ScenePlugin.js](<https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/plugins/ScenePlugin.js>), [src/plugins/PluginManager.js](<https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/plugins/PluginManager.js>).
+
 ## PlayCanvas Engine — AGENTS.md (phân tầng module, hiệu năng, lộ trình ngừng dùng API) (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn AGENTS.md cho engine game hiệu năng cao: luật phân tầng import, quy tắc vòng nóng, hỗ trợ hai backend đồ họa và quy trình deprecate/removed.
 
-[liên kết](https://github.com/playcanvas/engine/blob/main/AGENTS.md) · `playcanvas/engine` · license: MIT (LICENSE: Copyright PlayCanvas Ltd.) · ★ 17.518 (2026-12-18) · đọc mã tại `02f35515`
+[liên kết](https://github.com/playcanvas/engine/blob/02f355152a79ec95c50d1f9e6c80790df963746d/AGENTS.md) · `playcanvas/engine` · license: MIT (LICENSE: Copyright PlayCanvas Ltd.) · ★ 17.518 (2026-12-18) · đọc mã tại `02f35515`
 
 **Vì sao hay:**
 
@@ -273,6 +291,8 @@ Hồ sơ đầy đủ trong kho: [phaserjs-phaser](../06-ui-ux-design/README.md#
 **Tránh/giới hạn:** Luật không dùng try/catch và đặc thù GLSL/WGSL chỉ hợp engine này. Không sao chép logo, tên PlayCanvas hay asset ví dụ. Chưa đọc các mục Commit/PR chi tiết.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `src/core/debug.js`, `src/platform/graphics/null/null-graphics-device.js`, `package.json`.
+
+Nguồn ghim: [AGENTS.md](<https://github.com/playcanvas/engine/blob/02f355152a79ec95c50d1f9e6c80790df963746d/AGENTS.md>), [src/core/debug.js](<https://github.com/playcanvas/engine/blob/02f355152a79ec95c50d1f9e6c80790df963746d/src/core/debug.js>), [src/platform/graphics/null/null-graphics-device.js](<https://github.com/playcanvas/engine/blob/02f355152a79ec95c50d1f9e6c80790df963746d/src/platform/graphics/null/null-graphics-device.js>), [package.json](<https://github.com/playcanvas/engine/blob/02f355152a79ec95c50d1f9e6c80790df963746d/package.json>).
 
 ## Godot demo projects: bộ điều khiển nhân vật 2D platformer (9/10)
 
@@ -301,11 +321,13 @@ Hồ sơ đầy đủ trong kho: [phaserjs-phaser](../06-ui-ux-design/README.md#
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE.md`, `CONTRIBUTING.md`, `2d/platformer/README.md`, `2d/platformer/player/player.gd`.
 
+Nguồn ghim: [2d/platformer/player/player.gd](<https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/platformer/player/player.gd>), [2d/platformer/README.md](<https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/platformer/README.md>), [CONTRIBUTING.md](<https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/CONTRIBUTING.md>), [LICENSE.md](<https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/LICENSE.md>).
+
 ## Flecs — 'Designing with Flecs' và cây ví dụ C/C++ theo chủ đề (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn hướng dẫn thiết kế game bằng ECS: lời khuyên có lý do (cỡ component, loại query, pha pipeline) cộng bộ ví dụ nhỏ theo chủ đề.
 
-[liên kết](https://github.com/SanderMertens/flecs/blob/master/docs/DesignWithFlecs.md) · `SanderMertens/flecs` · license: MIT (LICENSE: MIT License, kèm 'Portions Copyright Meta Platforms, Inc.') · ★ 8.906 (2026-12-18) · đọc mã tại `3f1850fc`
+[liên kết](https://github.com/SanderMertens/flecs/blob/3f1850fc6fa8e1b94bb79d5822c7307a1f83704e/docs/DesignWithFlecs.md) · `SanderMertens/flecs` · license: MIT (LICENSE: MIT License, kèm 'Portions Copyright Meta Platforms, Inc.') · ★ 8.906 (2026-12-18) · đọc mã tại `3f1850fc`
 
 **Vì sao hay:**
 
@@ -327,11 +349,13 @@ Hồ sơ đầy đủ trong kho: [phaserjs-phaser](../06-ui-ux-design/README.md#
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `docs/DesignWithFlecs.md`, `examples/README.md`, `examples/c/hello_world/src/main.c`, `LICENSE`.
 
+Nguồn ghim: [docs/DesignWithFlecs.md](<https://github.com/SanderMertens/flecs/blob/3f1850fc6fa8e1b94bb79d5822c7307a1f83704e/docs/DesignWithFlecs.md>), [examples/README.md](<https://github.com/SanderMertens/flecs/blob/3f1850fc6fa8e1b94bb79d5822c7307a1f83704e/examples/README.md>), [examples/c/hello\_world/src/main.c](<https://github.com/SanderMertens/flecs/blob/3f1850fc6fa8e1b94bb79d5822c7307a1f83704e/examples/c/hello_world/src/main.c>), [LICENSE](<https://github.com/SanderMertens/flecs/blob/3f1850fc6fa8e1b94bb79d5822c7307a1f83704e/LICENSE>).
+
 ## melonJS — AGENTS.md cho agent làm việc trong repo engine game (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn AGENTS.md cho monorepo engine game: buộc đọc skill trước khi viết mã, bảng gói, lệnh thật, và luật 'skill là một phần của thay đổi'.
 
-[liên kết](https://github.com/melonjs/melonJS/blob/master/AGENTS.md) · `melonjs/melonJS` · license: MIT (LICENSE.md: The MIT License, bản quyền Olivier Biot/AltByte) · ★ 6.562 (2026-12-18) · đọc mã tại `6279d051`
+[liên kết](https://github.com/melonjs/melonJS/blob/6279d05112db5a219601ac8424dcea8af2f5db6c/AGENTS.md) · `melonjs/melonJS` · license: MIT (LICENSE.md: The MIT License, bản quyền Olivier Biot/AltByte) · ★ 6.562 (2026-12-18) · đọc mã tại `6279d051`
 
 **Vì sao hay:**
 
@@ -353,11 +377,13 @@ Hồ sơ đầy đủ trong kho: [phaserjs-phaser](../06-ui-ux-design/README.md#
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `CLAUDE.md`, `packages/melonjs/skills/AGENTS.md`, `packages/melonjs/skills/melonjs/SKILL.md`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/melonjs/melonJS/blob/6279d05112db5a219601ac8424dcea8af2f5db6c/AGENTS.md>), [CLAUDE.md](<https://github.com/melonjs/melonJS/blob/6279d05112db5a219601ac8424dcea8af2f5db6c/CLAUDE.md>), [packages/melonjs/skills/AGENTS.md](<https://github.com/melonjs/melonJS/blob/6279d05112db5a219601ac8424dcea8af2f5db6c/packages/melonjs/skills/AGENTS.md>), [packages/melonjs/skills/melonjs/SKILL.md](<https://github.com/melonjs/melonJS/blob/6279d05112db5a219601ac8424dcea8af2f5db6c/packages/melonjs/skills/melonjs/SKILL.md>).
+
 ## melonJS — bộ 28 skill định tuyến kèm bảng 'triệu chứng → nguyên nhân' (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn tài liệu agent cho một engine game: một skill router chọn đúng skill chuyên đề, mỗi skill kết thúc bằng bảng triệu chứng-nguyên nhân.
 
-[liên kết](https://github.com/melonjs/melonJS/tree/master/packages/melonjs/skills) · `melonjs/melonJS` · license: MIT (LICENSE.md; frontmatter skill ghi license: MIT) · ★ 6.562 (2026-12-18) · đọc mã tại `6279d051`
+[liên kết](https://github.com/melonjs/melonJS/tree/6279d05112db5a219601ac8424dcea8af2f5db6c/packages/melonjs/skills) · `melonjs/melonJS` · license: MIT (LICENSE.md; frontmatter skill ghi license: MIT) · ★ 6.562 (2026-12-18) · đọc mã tại `6279d051`
 
 **Vì sao hay:**
 
@@ -379,11 +405,13 @@ Hồ sơ đầy đủ trong kho: [phaserjs-phaser](../06-ui-ux-design/README.md#
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/melonjs/skills/melonjs/SKILL.md`, `packages/melonjs/skills/melonjs-events/SKILL.md`, `packages/melonjs/skills/AGENTS.md`.
 
+Nguồn ghim: [packages/melonjs/skills/melonjs/SKILL.md](<https://github.com/melonjs/melonJS/blob/6279d05112db5a219601ac8424dcea8af2f5db6c/packages/melonjs/skills/melonjs/SKILL.md>), [packages/melonjs/skills/melonjs-events/SKILL.md](<https://github.com/melonjs/melonJS/blob/6279d05112db5a219601ac8424dcea8af2f5db6c/packages/melonjs/skills/melonjs-events/SKILL.md>), [packages/melonjs/skills/AGENTS.md](<https://github.com/melonjs/melonJS/blob/6279d05112db5a219601ac8424dcea8af2f5db6c/packages/melonjs/skills/AGENTS.md>).
+
 ## KAPLAY — khuôn component (id/require/add/serialize) và test tích hợp bằng Playwright (8/10)
 
 **Là khuôn chuẩn cho:** Khuôn viết một component game 2D bằng hàm tạo trả về đối tượng khai báo phụ thuộc và tuần tự hóa, kèm test chạy trong trình duyệt.
 
-[liên kết](https://github.com/kaplayjs/kaplay/blob/master/src/ecs/components/misc/lifespan.ts) · `kaplayjs/kaplay` · license: MIT (LICENSE: MIT License, bản quyền KAPLAY Team) · ★ 1.862 (2026-12-18) · đọc mã tại `a46f6bd5`
+[liên kết](https://github.com/kaplayjs/kaplay/blob/a46f6bd5fba2a53aa28178e1643dfc53c9a0e2da/src/ecs/components/misc/lifespan.ts) · `kaplayjs/kaplay` · license: MIT (LICENSE: MIT License, bản quyền KAPLAY Team) · ★ 1.862 (2026-12-18) · đọc mã tại `a46f6bd5`
 
 **Vì sao hay:**
 
@@ -404,3 +432,5 @@ Hồ sơ đầy đủ trong kho: [phaserjs-phaser](../06-ui-ux-design/README.md#
 **Tránh/giới hạn:** Chưa chạy test. Đăng ký factory tập trung ở engine.ts là điểm phải nhớ khi thêm component. Không sao chép tên KAPLAY, linh vật hay asset ảnh trong repo.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/ecs/components/misc/lifespan.ts`, `src/core/engine.ts`, `tests/integration/components/missingComps.spec.ts`, `CONTRIBUTING.md`, `playwright.config.ts`.
+
+Nguồn ghim: [src/ecs/components/misc/lifespan.ts](<https://github.com/kaplayjs/kaplay/blob/a46f6bd5fba2a53aa28178e1643dfc53c9a0e2da/src/ecs/components/misc/lifespan.ts>), [src/core/engine.ts](<https://github.com/kaplayjs/kaplay/blob/a46f6bd5fba2a53aa28178e1643dfc53c9a0e2da/src/core/engine.ts>), [tests/integration/components/missingComps.spec.ts](<https://github.com/kaplayjs/kaplay/blob/a46f6bd5fba2a53aa28178e1643dfc53c9a0e2da/tests/integration/components/missingComps.spec.ts>), [CONTRIBUTING.md](<https://github.com/kaplayjs/kaplay/blob/a46f6bd5fba2a53aa28178e1643dfc53c9a0e2da/CONTRIBUTING.md>), [playwright.config.ts](<https://github.com/kaplayjs/kaplay/blob/a46f6bd5fba2a53aa28178e1643dfc53c9a0e2da/playwright.config.ts>).

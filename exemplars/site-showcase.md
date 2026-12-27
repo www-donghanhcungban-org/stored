@@ -29,6 +29,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `src/components/ModelView.jsx`, `src/utils/animations.js`, `src/components/VideoCarousel.jsx`.
 
+Nguồn ghim: [src/components/ModelView.jsx](<https://github.com/sanidhyy/apple-clone/blob/5acb5180996fd04387db71d4cbcddc0b0b9ed91f/src/components/ModelView.jsx>), [src/utils/animations.js](<https://github.com/sanidhyy/apple-clone/blob/5acb5180996fd04387db71d4cbcddc0b0b9ed91f/src/utils/animations.js>), [src/components/VideoCarousel.jsx](<https://github.com/sanidhyy/apple-clone/blob/5acb5180996fd04387db71d4cbcddc0b0b9ed91f/src/components/VideoCarousel.jsx>), [LICENSE](<https://github.com/sanidhyy/apple-clone/blob/5acb5180996fd04387db71d4cbcddc0b0b9ed91f/LICENSE>).
+
 ## fizzifresh: landing sản phẩm đồ uống Next.js + Prismic slice, lon 3D bay theo cuộn và dự phòng khi không có WebGL (8/10)
 
 **Là khuôn chuẩn cho:** khuôn landing sản phẩm quản trị nội dung bằng slice (Hero, AlternatingText, BigText, Carousel, SkyDive) kết hợp cảnh 3D theo cuộn
@@ -53,6 +55,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Mã MIT, nhưng tên Fizzi, nhãn lon (public/labels), model Soda-can.gltf và nội dung Prismic là của tác giả khác: không sao chép và đừng giữ thương hiệu. Cần Prismic (dịch vụ ngoài) để chạy đầy đủ.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `src/components/ViewCanvas.tsx`, `src/slices/Hero/Scene.tsx`, `src/components/SodaCan.tsx`, `src/slices/SkyDive/index.tsx`.
+
+Nguồn ghim: [src/components/ViewCanvas.tsx](<https://github.com/TheNeovimmer/fizzifresh/blob/09365dd245c0e9cb17998614a3ec9d4f8458bad1/src/components/ViewCanvas.tsx>), [src/slices/Hero/Scene.tsx](<https://github.com/TheNeovimmer/fizzifresh/blob/09365dd245c0e9cb17998614a3ec9d4f8458bad1/src/slices/Hero/Scene.tsx>), [src/components/SodaCan.tsx](<https://github.com/TheNeovimmer/fizzifresh/blob/09365dd245c0e9cb17998614a3ec9d4f8458bad1/src/components/SodaCan.tsx>), [src/slices/SkyDive/index.tsx](<https://github.com/TheNeovimmer/fizzifresh/blob/09365dd245c0e9cb17998614a3ec9d4f8458bad1/src/slices/SkyDive/index.tsx>), [LICENSE](<https://github.com/TheNeovimmer/fizzifresh/blob/09365dd245c0e9cb17998614a3ec9d4f8458bad1/LICENSE>).
 
 ## gsap_macbook_landing: landing sản phẩm với bộ xem 3D đổi màu/kích cỡ và section ghim khi cuộn (6/10)
 
@@ -79,6 +83,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `src/components/ProductViewer.jsx`, `src/components/three/ModelSwitcher.jsx`, `src/store/index.js`, `src/components/Showcase.jsx`.
 
+Nguồn ghim: [src/components/ProductViewer.jsx](<https://github.com/adrianhajdin/gsap_macbook_landing/blob/5312059f07a5311503927158f87c984962b40f44/src/components/ProductViewer.jsx>), [src/components/three/ModelSwitcher.jsx](<https://github.com/adrianhajdin/gsap_macbook_landing/blob/5312059f07a5311503927158f87c984962b40f44/src/components/three/ModelSwitcher.jsx>), [src/store/index.js](<https://github.com/adrianhajdin/gsap_macbook_landing/blob/5312059f07a5311503927158f87c984962b40f44/src/store/index.js>), [src/components/Showcase.jsx](<https://github.com/adrianhajdin/gsap_macbook_landing/blob/5312059f07a5311503927158f87c984962b40f44/src/components/Showcase.jsx>).
+
 ## drill-webgi-tutorial: trang cuộn điều khiển camera quanh model 3D sản phẩm bằng GSAP + Lenis + WEBGi (6/10)
 
 **Là khuôn chuẩn cho:** khuôn landing sản phẩm thuần TypeScript (không framework UI): camera 3D bay qua các section khi cuộn, có màn hình tải và chế độ tuỳ biến
@@ -103,6 +109,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách làm, không sao chép mã, nội dung hay asset. Chạy được cần thư viện webgi (engine của bên khác, điều khoản riêng chưa xác minh) và file drill3.glb, tên tác giả trong tiêu đề: không dùng lại các thứ đó.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `Readme.md`, `src/index.ts`, `index.html`.
+
+Nguồn ghim: [Readme.md](<https://github.com/ektogamat/drill-webgi-tutorial/blob/3c77f76bdfb75c5926f0f7c7d668c3b38ded5110/Readme.md>), [src/index.ts](<https://github.com/ektogamat/drill-webgi-tutorial/blob/3c77f76bdfb75c5926f0f7c7d668c3b38ded5110/src/index.ts>), [index.html](<https://github.com/ektogamat/drill-webgi-tutorial/blob/3c77f76bdfb75c5926f0f7c7d668c3b38ded5110/index.html>).
 
 ## 3D-Clothing-Configurator: tuỳ biến áo 3D (màu, logo, chữ, texture) với valtio và react-three-fiber (6/10)
 
@@ -129,6 +137,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `src/store/index.js`, `src/canvas/Shirt.jsx`, `src/canvas/CameraRig.jsx`, `src/pages/Customizer.jsx`.
 
+Nguồn ghim: [src/store/index.js](<https://github.com/afilahkle/3D-Clothing-Configurator/blob/bae45842ad70a07fd39e3d7149c7348ecd2a8ef4/src/store/index.js>), [src/canvas/Shirt.jsx](<https://github.com/afilahkle/3D-Clothing-Configurator/blob/bae45842ad70a07fd39e3d7149c7348ecd2a8ef4/src/canvas/Shirt.jsx>), [src/canvas/CameraRig.jsx](<https://github.com/afilahkle/3D-Clothing-Configurator/blob/bae45842ad70a07fd39e3d7149c7348ecd2a8ef4/src/canvas/CameraRig.jsx>), [src/pages/Customizer.jsx](<https://github.com/afilahkle/3D-Clothing-Configurator/blob/bae45842ad70a07fd39e3d7149c7348ecd2a8ef4/src/pages/Customizer.jsx>).
+
 ## awwwards-adidas: landing áo thun Next.js với một Canvas cố định, các khung View theo section và route từng mẫu (6/10)
 
 **Là khuôn chuẩn cho:** khuôn trang sản phẩm quần áo 3D kiểu Awwwards: một Canvas fixed phủ toàn trang, mỗi section có View riêng, route động /shirts/[slug] chọn biến thể
@@ -154,6 +164,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `components/ViewCanvas.tsx`, `components/Scene.tsx`, `lib/patchThreeLoadingManager.ts`, `app/shirts/[slug]/page.tsx`.
 
+Nguồn ghim: [components/ViewCanvas.tsx](<https://github.com/Ali-Sanati/awwwards-adidas/blob/5723cd28590eb021e2573b06d853fc24f25df3ca/components/ViewCanvas.tsx>), [components/Scene.tsx](<https://github.com/Ali-Sanati/awwwards-adidas/blob/5723cd28590eb021e2573b06d853fc24f25df3ca/components/Scene.tsx>), [lib/patchThreeLoadingManager.ts](<https://github.com/Ali-Sanati/awwwards-adidas/blob/5723cd28590eb021e2573b06d853fc24f25df3ca/lib/patchThreeLoadingManager.ts>), [app/shirts/\\[slug\\]/page.tsx](<https://github.com/Ali-Sanati/awwwards-adidas/blob/5723cd28590eb021e2573b06d853fc24f25df3ca/app/shirts/[slug]/page.tsx>).
+
 ## 3D-Landing-page-for-Apple-iPhone: landing điện thoại có chọn màu đồng bộ nền section và camera 3D theo cuộn (5/10)
 
 **Là khuôn chuẩn cho:** khuôn landing sản phẩm theo từng section (thiết kế, màn hình, camera, pin, màu, giá) với context màu đổi vật liệu model và nền
@@ -178,3 +190,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách làm, không sao chép mã, nội dung hay asset. Model iPhone 13 Pro Max của DatSketch theo CC-BY-4.0 (phải ghi công), tên và nội dung Apple là nhãn hiệu: không dùng lại. Còn mã isMobile viết thiếu dấu ngoặc ở media query, đừng chép nguyên.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 0/2. Đã đọc: `pleaseReadThis.txt`, `src/sections/ColorSection.js`, `src/context/ColorContext.js`, `src/components/Scene.js`.
+
+Nguồn ghim: [pleaseReadThis.txt](<https://github.com/codebucks27/3D-Landing-page-for-Apple-iPhone/blob/d778d6596609b0d8967297b2e2242cd50e679c51/pleaseReadThis.txt>), [src/sections/ColorSection.js](<https://github.com/codebucks27/3D-Landing-page-for-Apple-iPhone/blob/d778d6596609b0d8967297b2e2242cd50e679c51/src/sections/ColorSection.js>), [src/context/ColorContext.js](<https://github.com/codebucks27/3D-Landing-page-for-Apple-iPhone/blob/d778d6596609b0d8967297b2e2242cd50e679c51/src/context/ColorContext.js>), [src/components/Scene.js](<https://github.com/codebucks27/3D-Landing-page-for-Apple-iPhone/blob/d778d6596609b0d8967297b2e2242cd50e679c51/src/components/Scene.js>).

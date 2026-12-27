@@ -29,6 +29,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `README.md`, `LICENSE`, `index.html`, `sass/partials/_colors.scss`, `js/scripts.js`, `gulpfile.js`.
 
+Nguồn ghim: [README.md](<https://github.com/rampatra/wedding-website/blob/ee75a270e460436935f9a3a931c4e1d6621153d6/README.md>), [index.html](<https://github.com/rampatra/wedding-website/blob/ee75a270e460436935f9a3a931c4e1d6621153d6/index.html>), [sass/partials/\_colors.scss](<https://github.com/rampatra/wedding-website/blob/ee75a270e460436935f9a3a931c4e1d6621153d6/sass/partials/_colors.scss>), [js/scripts.js](<https://github.com/rampatra/wedding-website/blob/ee75a270e460436935f9a3a931c4e1d6621153d6/js/scripts.js>), [gulpfile.js](<https://github.com/rampatra/wedding-website/blob/ee75a270e460436935f9a3a931c4e1d6621153d6/gulpfile.js>).
+
 ## undangan: thiệp cưới online HTML/Bootstrap có màn chào theo tên khách, đếm ngược, sáng/tối tự động, nhạc nền và lời chúc (8/10)
 
 **Là khuôn chuẩn cho:** khuôn thiệp cưới một trang: màn mở thiệp ghi tên khách từ tham số URL, đếm ngược ngày cưới, thư viện ảnh, mừng cưới (chuyển khoản/QRIS), sổ lời chúc có xác nhận tham dự
@@ -53,6 +55,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Ảnh trong dự án lấy từ Pixabay (README ghi nguồn) nên kiểm lại điều khoản từng ảnh, không sao chép ảnh hay nhạc nền mẫu. Tính năng lời chúc cần backend riêng (data-url, data-key) hoặc dịch vụ thử; README cảnh báo nhánh phiên bản 4 còn đang phát triển, nên bám bản 3.14.0.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `README.md`, `index.html`, `css/common.css`, `css/guest.css`, `js/app/guest/guest.js`, `js/common/theme.js`, `js/common/language.js`, `LICENSE`.
+
+Nguồn ghim: [README.md](<https://github.com/dewanakl/undangan/blob/99e7c2d141858455a96ed1af58a129cea002c3b0/README.md>), [index.html](<https://github.com/dewanakl/undangan/blob/99e7c2d141858455a96ed1af58a129cea002c3b0/index.html>), [css/common.css](<https://github.com/dewanakl/undangan/blob/99e7c2d141858455a96ed1af58a129cea002c3b0/css/common.css>), [css/guest.css](<https://github.com/dewanakl/undangan/blob/99e7c2d141858455a96ed1af58a129cea002c3b0/css/guest.css>), [js/app/guest/guest.js](<https://github.com/dewanakl/undangan/blob/99e7c2d141858455a96ed1af58a129cea002c3b0/js/app/guest/guest.js>), [js/common/theme.js](<https://github.com/dewanakl/undangan/blob/99e7c2d141858455a96ed1af58a129cea002c3b0/js/common/theme.js>), [js/common/language.js](<https://github.com/dewanakl/undangan/blob/99e7c2d141858455a96ed1af58a129cea002c3b0/js/common/language.js>).
 
 ## sakeenah: nền tảng thiệp cưới React + Vite + Tailwind v4 nhiều đám cưới trên một bản triển khai, có hệ chuyển động dùng chung và i18n (8/10)
 
@@ -79,6 +83,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `README.md`, `LICENSE`, `src/config/config.js`, `src/features/invitation/components/hero.jsx`, `src/lib/motion.js`, `src/lib/i18n.jsx`, `src/index.css`, `src/server/features/wishes/wishes.schema.js`.
 
+Nguồn ghim: [README.md](<https://github.com/sakeenah-wedding/template/blob/eab94c072d818f2627bf75e2456d88816da5eeff/README.md>), [src/config/config.js](<https://github.com/sakeenah-wedding/template/blob/eab94c072d818f2627bf75e2456d88816da5eeff/src/config/config.js>), [src/features/invitation/components/hero.jsx](<https://github.com/sakeenah-wedding/template/blob/eab94c072d818f2627bf75e2456d88816da5eeff/src/features/invitation/components/hero.jsx>), [src/lib/motion.js](<https://github.com/sakeenah-wedding/template/blob/eab94c072d818f2627bf75e2456d88816da5eeff/src/lib/motion.js>), [src/lib/i18n.jsx](<https://github.com/sakeenah-wedding/template/blob/eab94c072d818f2627bf75e2456d88816da5eeff/src/lib/i18n.jsx>), [src/index.css](<https://github.com/sakeenah-wedding/template/blob/eab94c072d818f2627bf75e2456d88816da5eeff/src/index.css>), [src/server/features/wishes/wishes.schema.js](<https://github.com/sakeenah-wedding/template/blob/eab94c072d818f2627bf75e2456d88816da5eeff/src/server/features/wishes/wishes.schema.js>).
+
 ## simple-wedding-invitation: landing thiệp cưới Bulma với hero phủ lớp màu, đếm ngược, giờ giấc, bản đồ và nút WhatsApp xác nhận (7/10)
 
 **Là khuôn chuẩn cho:** khuôn thiệp cưới một trang nhỏ gọn: hero có lớp phủ màu hồng và tiêu đề viết tay nghiêng, đếm ngược, thời gian và địa điểm, thông tin cặp đôi, xác nhận tham dự qua WhatsApp
@@ -104,6 +110,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `README.md`, `LICENSE`, `index.html`, `css/menikah.css`, `js/menikah.js`.
 
+Nguồn ghim: [README.md](<https://github.com/retros-id/simple-wedding-invitation/blob/fc084ab1bd3de79b1614d49128fc5e0461ce7c33/README.md>), [index.html](<https://github.com/retros-id/simple-wedding-invitation/blob/fc084ab1bd3de79b1614d49128fc5e0461ce7c33/index.html>), [css/menikah.css](<https://github.com/retros-id/simple-wedding-invitation/blob/fc084ab1bd3de79b1614d49128fc5e0461ce7c33/css/menikah.css>), [js/menikah.js](<https://github.com/retros-id/simple-wedding-invitation/blob/fc084ab1bd3de79b1614d49128fc5e0461ce7c33/js/menikah.js>).
+
 ## wedding-invitation-website: thiệp cưới HTML/CSS/JS thuần có hero ảnh chạy parallax, dòng thời gian nghi lễ và hiện dần khi cuộn (7/10)
 
 **Là khuôn chuẩn cho:** khuôn thiệp cưới một trang thuần HTML/CSS/JS: tiêu đề cỡ lớn, hero ảnh cuộn ngang theo parallax, dòng thời gian nghi lễ, mục du lịch và lưu trú, lời hứa, hiện dần khi cuộn
@@ -128,3 +136,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Hệ số parallax trong main.js trừ cố định 3100 và 4800 px nên vỡ khi đổi độ dài trang; ảnh lấy từ Firebase của tác giả và theo mẫu Wix, không sao chép ảnh hay bố cục chi tiết của mẫu Wix.
 
 Điểm: nổi tiếng 1/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `README.md`, `LICENSE`, `index.html`, `style.css`, `main.js`.
+
+Nguồn ghim: [README.md](<https://github.com/archakNath/wedding-invitation-website/blob/1b549022cf61c1ac4a9092fa65d5bc615b2de3bd/README.md>), [index.html](<https://github.com/archakNath/wedding-invitation-website/blob/1b549022cf61c1ac4a9092fa65d5bc615b2de3bd/index.html>), [style.css](<https://github.com/archakNath/wedding-invitation-website/blob/1b549022cf61c1ac4a9092fa65d5bc615b2de3bd/style.css>), [main.js](<https://github.com/archakNath/wedding-invitation-website/blob/1b549022cf61c1ac4a9092fa65d5bc615b2de3bd/main.js>).

@@ -31,6 +31,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `_layouts/default.html`, `_includes/section-list.html`, `_sass/modern-resume-theme.scss`, `_sass/dark.scss`, `_config.yml`.
 
+Nguồn ghim: [\_layouts/default.html](<https://github.com/sproogen/modern-resume-theme/blob/8901c8bcd4713b5a1fafcf0cccb130b840a8519d/_layouts/default.html>), [\_includes/section-list.html](<https://github.com/sproogen/modern-resume-theme/blob/8901c8bcd4713b5a1fafcf0cccb130b840a8519d/_includes/section-list.html>), [\_sass/modern-resume-theme.scss](<https://github.com/sproogen/modern-resume-theme/blob/8901c8bcd4713b5a1fafcf0cccb130b840a8519d/_sass/modern-resume-theme.scss>), [\_sass/dark.scss](<https://github.com/sproogen/modern-resume-theme/blob/8901c8bcd4713b5a1fafcf0cccb130b840a8519d/_sass/dark.scss>).
+
 ## jglovier/resume-template - CV một trang, dữ liệu YAML, in được (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang hồ sơ xin việc (CV) một trang dựng bằng Jekyll: mỗi mục kinh nghiệm/học vấn/dự án là một file dữ liệu YAML, bật tắt mục bằng cờ cấu hình, có bản in riêng
@@ -59,6 +61,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `_layouts/resume.html`, `_sass/_resume.scss`, `_sass/_variables.scss`, `_sass/_mixins.scss`, `_data/experience.yml`, `_config.yml`.
 
+Nguồn ghim: [\_layouts/resume.html](<https://github.com/jglovier/resume-template/blob/1884d91e36887002cca3d8287cdd634930a6f7be/_layouts/resume.html>), [\_sass/\_resume.scss](<https://github.com/jglovier/resume-template/blob/1884d91e36887002cca3d8287cdd634930a6f7be/_sass/_resume.scss>), [\_sass/\_variables.scss](<https://github.com/jglovier/resume-template/blob/1884d91e36887002cca3d8287cdd634930a6f7be/_sass/_variables.scss>), [\_config.yml](<https://github.com/jglovier/resume-template/blob/1884d91e36887002cca3d8287cdd634930a6f7be/_config.yml>).
+
 ## zero-to-mastery/ZtM-Job-Board - bảng lập trình viên sẵn sàng nhận việc (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang cổng/bảng ứng viên cho nhà tuyển dụng: lưới thẻ hồ sơ, bộ lọc nhiều chiều lưu trên URL, command palette, so sánh hồ sơ, bản đồ, giao diện sáng/tối
@@ -86,6 +90,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/util/profileQueryState.ts`, `src/components/Card.tsx`, `src/components/CommandPalette.tsx`, `src/components/ProfileFilters.tsx`, `src/index.scss`, `src/util/theme.ts`, `package.json`.
 
+Nguồn ghim: [src/util/profileQueryState.ts](<https://github.com/zero-to-mastery/ZtM-Job-Board/blob/f3052a19834ed99efef4aa8938b4d04a22d53e7c/src/util/profileQueryState.ts>), [src/components/Card.tsx](<https://github.com/zero-to-mastery/ZtM-Job-Board/blob/f3052a19834ed99efef4aa8938b4d04a22d53e7c/src/components/Card.tsx>), [src/components/CommandPalette.tsx](<https://github.com/zero-to-mastery/ZtM-Job-Board/blob/f3052a19834ed99efef4aa8938b4d04a22d53e7c/src/components/CommandPalette.tsx>), [src/index.scss](<https://github.com/zero-to-mastery/ZtM-Job-Board/blob/f3052a19834ed99efef4aa8938b4d04a22d53e7c/src/index.scss>), [src/util/theme.ts](<https://github.com/zero-to-mastery/ZtM-Job-Board/blob/f3052a19834ed99efef4aa8938b4d04a22d53e7c/src/util/theme.ts>).
+
 ## murraco/jekyll-theme-minimal-resume - hero + dải số liệu + SEO (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang cá nhân/hồ sơ ứng viên một trang gồm hero có typewriter và huy hiệu 'open to work', dải số liệu, giới thiệu, kèm metadata SEO đầy đủ
@@ -112,3 +118,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, tên, văn bản, số liệu mẫu trong \_data/stats.yml; font devicon/fontawesome trong src/fonts và các font Montserrat/Inter có giấy phép riêng - kiểm tra trước khi dùng. Khối stats trong default.html đang bị comment tắt (<!-- -->): cần tự bật. Phụ thuộc particles.js. License MIT (Copyright 2017 Mauricio Urraco): giữ thông báo bản quyền. Chưa kiểm contrast màu.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `_layouts/default.html`, `_includes/head.html`, `_includes/header.html`, `_includes/stats.html`, `_data/stats.yml`, `src/styles/_stats.scss`, `src/styles/_vars.scss`, `src/js/app.js`.
+
+Nguồn ghim: [\_layouts/default.html](<https://github.com/murraco/jekyll-theme-minimal-resume/blob/21f924a4671a24c8ea03b34ae0bcc35066d96a86/_layouts/default.html>), [\_includes/head.html](<https://github.com/murraco/jekyll-theme-minimal-resume/blob/21f924a4671a24c8ea03b34ae0bcc35066d96a86/_includes/head.html>), [\_includes/header.html](<https://github.com/murraco/jekyll-theme-minimal-resume/blob/21f924a4671a24c8ea03b34ae0bcc35066d96a86/_includes/header.html>), [src/styles/\_stats.scss](<https://github.com/murraco/jekyll-theme-minimal-resume/blob/21f924a4671a24c8ea03b34ae0bcc35066d96a86/src/styles/_stats.scss>), [src/js/app.js](<https://github.com/murraco/jekyll-theme-minimal-resume/blob/21f924a4671a24c8ea03b34ae0bcc35066d96a86/src/js/app.js>).

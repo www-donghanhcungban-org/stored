@@ -32,6 +32,8 @@ Hồ sơ đầy đủ trong kho: [d3](../06-ui-ux-design/README.md#chuyen-d3).
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/index.js`, `test/d3-test.js`, `test/docs-test.js`, `docs/d3-scale/linear.md`, `package.json`, `LICENSE`.
 
+Nguồn ghim: [src/index.js](<https://github.com/d3/d3/blob/04628441044a8259892ea722146872eb7c58a41e/src/index.js>), [test/d3-test.js](<https://github.com/d3/d3/blob/04628441044a8259892ea722146872eb7c58a41e/test/d3-test.js>), [test/docs-test.js](<https://github.com/d3/d3/blob/04628441044a8259892ea722146872eb7c58a41e/test/docs-test.js>), [docs/d3-scale/linear.md](<https://github.com/d3/d3/blob/04628441044a8259892ea722146872eb7c58a41e/docs/d3-scale/linear.md>).
+
 ## nanoGPT: kịch bản huấn luyện GPT một file, cấu hình bằng biến toàn cục (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn cho mã ML nhỏ đọc hết được: mô hình, vòng huấn luyện, chuẩn bị dữ liệu và cấu hình mỗi thứ một file ngắn.
@@ -57,6 +59,8 @@ Hồ sơ đầy đủ trong kho: [d3](../06-ui-ux-design/README.md#chuyen-d3).
 **Tránh/giới hạn:** README ghi (cập nhật Nov 2025) repo đã 'very old and deprecated', người dùng nên xem nanochat. configurator.py dùng exec nên không an toàn với cấu hình không tin cậy; torch.cuda.amp.GradScaler là API cũ so với PyTorch hiện hành (chưa kiểm). Chưa huấn luyện hay chạy lại số tuyên bố trong README. Trọng số GPT-2 và dữ liệu OpenWebText có điều khoản riêng, chưa kiểm.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `model.py`, `train.py`, `configurator.py`, `config/train_shakespeare_char.py`, `data/shakespeare_char/prepare.py`.
+
+Nguồn ghim: [LICENSE](<https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/LICENSE>), [README.md](<https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/README.md>), [model.py](<https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/model.py>), [train.py](<https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/train.py>), [configurator.py](<https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/configurator.py>), [config/train\_shakespeare\_char.py](<https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/config/train_shakespeare_char.py>), [data/shakespeare\_char/prepare.py](<https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/data/shakespeare_char/prepare.py>).
 
 ## llm.c dev/cuda: mỗi kernel một file, nhiều phiên bản tăng dần (10/10)
 
@@ -84,6 +88,8 @@ Hồ sơ đầy đủ trong kho: [d3](../06-ui-ux-design/README.md#chuyen-d3).
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `dev/cuda/README.md`, `dev/cuda/layernorm_forward.cu`, `dev/cuda/common.h`, `LICENSE`.
 
+Nguồn ghim: [dev/cuda/README.md](<https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/dev/cuda/README.md>), [dev/cuda/layernorm\_forward.cu](<https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/dev/cuda/layernorm_forward.cu>), [dev/cuda/common.h](<https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/dev/cuda/common.h>).
+
 ## llm.c: test đối chiếu C với PyTorch từng tensor và từng bước (10/10)
 
 **Là khuôn chuẩn cho:** Kiểm chứng một bản cài lại huấn luyện LLM bằng C so với bản tham chiếu PyTorch: logits, loss và toàn bộ gradient, rồi chạy trong CI đa nền tảng.
@@ -110,6 +116,8 @@ Hồ sơ đầy đủ trong kho: [d3](../06-ui-ux-design/README.md#chuyen-d3).
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `test_gpt2.c`, `dev/loss_checker_ci.py`, `.github/workflows/ci.yml`, `LICENSE`.
 
+Nguồn ghim: [test\_gpt2.c](<https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/test_gpt2.c>), [.github/workflows/ci.yml](<https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/.github/workflows/ci.yml>), [dev/loss\_checker\_ci.py](<https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/dev/loss_checker_ci.py>).
+
 ## minGPT: GPT tối giản, config cây + Trainer có callback (10/10)
 
 **Là khuôn chuẩn cho:** Cài lại một mô hình ngôn ngữ trong khoảng 300 dòng PyTorch, tách model, vòng huấn luyện và cấu hình để đọc hiểu và kiểm chứng được.
@@ -135,6 +143,8 @@ Hồ sơ đầy đủ trong kho: [d3](../06-ui-ux-design/README.md#chuyen-d3).
 **Tránh/giới hạn:** Repo không cập nhật từ 2024-08; dùng NewGELU tự viết và dropout cố định, chưa có flash attention hay mixed precision. Test phải tải trọng số từ mạng nên không chạy được offline; tôi không chạy test này. Không sao chép ảnh mingpt.jpg.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `mingpt/model.py`, `mingpt/trainer.py`, `tests/test_huggingface_import.py`, `projects/chargpt/chargpt.py`, `LICENSE`.
+
+Nguồn ghim: [mingpt/model.py](<https://github.com/karpathy/minGPT/blob/37baab71b9abea1b76ab957409a1cc2fbfba8a26/mingpt/model.py>), [mingpt/trainer.py](<https://github.com/karpathy/minGPT/blob/37baab71b9abea1b76ab957409a1cc2fbfba8a26/mingpt/trainer.py>), [tests/test\_huggingface\_import.py](<https://github.com/karpathy/minGPT/blob/37baab71b9abea1b76ab957409a1cc2fbfba8a26/tests/test_huggingface_import.py>).
 
 ## Prefect: chính sách cache ghép bằng toán tử + và - (10/10)
 
@@ -165,6 +175,8 @@ Hồ sơ đầy đủ trong kho: [prefect](../08-awesome-lists-learning/README.m
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/prefect/cache_policies.py`, `tests/test_cache_policies.py`, `src/prefect/AGENTS.md`, `LICENSE`.
 
+Nguồn ghim: [src/prefect/cache\_policies.py](<https://github.com/PrefectHQ/prefect/blob/e70f2bdb0582e263b51a18cf38f2d11def74e329/src/prefect/cache_policies.py>), [tests/test\_cache\_policies.py](<https://github.com/PrefectHQ/prefect/blob/e70f2bdb0582e263b51a18cf38f2d11def74e329/tests/test_cache_policies.py>), [src/prefect/AGENTS.md](<https://github.com/PrefectHQ/prefect/blob/e70f2bdb0582e263b51a18cf38f2d11def74e329/src/prefect/AGENTS.md>).
+
 ## datasets: khuôn builder đọc CSV sang Arrow theo lô (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn thêm một định dạng dữ liệu vào thư viện: BuilderConfig dataclass + ArrowBasedBuilder với \_split\_generators và \_generate\_tables, sinh bảng Arrow theo lô.
@@ -192,6 +204,8 @@ Hồ sơ đầy đủ trong kho: [datasets](../25-model-adaptation-post-training
 **Tránh/giới hạn:** Phụ thuộc nhiều vào builder.py (1.934 dòng, tôi chỉ duyệt các điểm gọi hook bằng grep). Kho có AGENTS.md riêng chặn PR rà lỗi tĩnh: nếu agent đóng góp phải theo đó. Không chạy test.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/datasets/packaged_modules/csv/csv.py`, `tests/packaged_modules/test_csv.py`, `src/datasets/builder.py`, `AGENTS.md`, `LICENSE`.
+
+Nguồn ghim: [src/datasets/packaged\_modules/csv/csv.py](<https://github.com/huggingface/datasets/blob/d3e75e657a64c552c5f1588f213d8629cb2de681/src/datasets/packaged_modules/csv/csv.py>), [tests/packaged\_modules/test\_csv.py](<https://github.com/huggingface/datasets/blob/d3e75e657a64c552c5f1588f213d8629cb2de681/tests/packaged_modules/test_csv.py>), [src/datasets/builder.py](<https://github.com/huggingface/datasets/blob/d3e75e657a64c552c5f1588f213d8629cb2de681/src/datasets/builder.py>).
 
 ## Bokeh: test bất biến toàn kho, baseline mặc định và CI định tuyến (10/10)
 
@@ -221,6 +235,8 @@ Hồ sơ đầy đủ trong kho: [bokeh](../15-ai-for-data/README.md#anhkysuai-2
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `tests/codebase/test_license.py`, `tests/codebase/test_ruff.py`, `tests/codebase/test_ci_workflows.py`, `tests/codebase/test_no_request_host.py`, `tests/test_defaults.py`, `tests/examples.yaml`, `LICENSE.txt`.
 
+Nguồn ghim: [tests/codebase/test\_license.py](<https://github.com/bokeh/bokeh/blob/6776dbedb04d486bef4bbefc1aae244e504164c3/tests/codebase/test_license.py>), [tests/codebase/test\_ruff.py](<https://github.com/bokeh/bokeh/blob/6776dbedb04d486bef4bbefc1aae244e504164c3/tests/codebase/test_ruff.py>), [tests/codebase/test\_ci\_workflows.py](<https://github.com/bokeh/bokeh/blob/6776dbedb04d486bef4bbefc1aae244e504164c3/tests/codebase/test_ci_workflows.py>), [tests/test\_defaults.py](<https://github.com/bokeh/bokeh/blob/6776dbedb04d486bef4bbefc1aae244e504164c3/tests/test_defaults.py>).
+
 ## LLMs-from-scratch: gói thư viện + test song song từng chương + CI chọn lọc (9/10)
 
 **Là khuôn chuẩn cho:** Cách một kho giáo trình mã nguồn giữ cho notebook, script chương và gói pip nhất quán bằng test tham số hóa và CI.
@@ -248,6 +264,8 @@ Hồ sơ đầy đủ trong kho: [llms-from-scratch](../08-awesome-lists-learnin
 **Tránh/giới hạn:** License Apache-2.0 loại trừ rõ sách và hình ảnh liên quan (LICENSE.txt, mục định nghĩa Source): chỉ học khuôn mã/CI, không sao chép nội dung sách hay hình. Test tải trọng số/dữ liệu từ ngoài nên tôi không chạy.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `pkg/llms_from_scratch/tests/test_ch04.py`, `ch04/03_kv-cache/tests.py`, `.github/workflows/basic-tests-linux-uv.yml`, `LICENSE.txt`.
+
+Nguồn ghim: [pkg/llms\_from\_scratch/tests/test\_ch04.py](<https://github.com/rasbt/LLMs-from-scratch/blob/5c086406c49b09a1186f2a68c6db92d343b038ef/pkg/llms_from_scratch/tests/test_ch04.py>), [ch04/03\_kv-cache/tests.py](<https://github.com/rasbt/LLMs-from-scratch/blob/5c086406c49b09a1186f2a68c6db92d343b038ef/ch04/03_kv-cache/tests.py>), [.github/workflows/basic-tests-linux-uv.yml](<https://github.com/rasbt/LLMs-from-scratch/blob/5c086406c49b09a1186f2a68c6db92d343b038ef/.github/workflows/basic-tests-linux-uv.yml>).
 
 ## PEFT: một bộ test chung chạy cho mọi phương pháp tinh chỉnh (9/10)
 
@@ -277,6 +295,8 @@ Hồ sơ đầy đủ trong kho: [peft](../25-model-adaptation-post-training/REA
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `tests/README.md`, `tests/testing_common.py`, `tests/test_custom_models.py`, `LICENSE`.
 
+Nguồn ghim: [tests/README.md](<https://github.com/huggingface/peft/blob/30d89ba9b2925fa0c4aa45b3afa0c66651141c9d/tests/README.md>), [tests/testing\_common.py](<https://github.com/huggingface/peft/blob/30d89ba9b2925fa0c4aa45b3afa0c66651141c9d/tests/testing_common.py>), [tests/test\_custom\_models.py](<https://github.com/huggingface/peft/blob/30d89ba9b2925fa0c4aa45b3afa0c66651141c9d/tests/test_custom_models.py>).
+
 ## micrograd: autograd 94 dòng được kiểm bằng PyTorch làm chuẩn (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn cho cài đặt tối giản dễ đọc của một thuật toán lõi (lan truyền ngược) kèm kiểm thử đối chiếu với thư viện tham chiếu.
@@ -302,6 +322,8 @@ Hồ sơ đầy đủ trong kho: [peft](../25-model-adaptation-post-training/REA
 **Tránh/giới hạn:** Chỉ vô hướng, không vector hóa nên chậm; không đủ cho dùng thực tế. Chỉ hỗ trợ lũy thừa int/float (assert trong \_\_pow\_\_). Chưa chạy test (cần torch). Ảnh puppy.jpg, moon\_mlp.png, gout.svg và notebook không sao chép.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `micrograd/engine.py`, `micrograd/nn.py`, `test/test_engine.py`.
+
+Nguồn ghim: [LICENSE](<https://github.com/karpathy/micrograd/blob/7bc720e951fe422b8f8814aa5aa1b64121d26b4c/LICENSE>), [micrograd/engine.py](<https://github.com/karpathy/micrograd/blob/7bc720e951fe422b8f8814aa5aa1b64121d26b4c/micrograd/engine.py>), [micrograd/nn.py](<https://github.com/karpathy/micrograd/blob/7bc720e951fe422b8f8814aa5aa1b64121d26b4c/micrograd/nn.py>), [test/test\_engine.py](<https://github.com/karpathy/micrograd/blob/7bc720e951fe422b8f8814aa5aa1b64121d26b4c/test/test_engine.py>).
 
 ## seaborn.objects: ngữ pháp đồ thị bất biến Plot + Mark + Stat + Move (9/10)
 
@@ -329,6 +351,8 @@ Hồ sơ đầy đủ trong kho: [peft](../25-model-adaptation-post-training/REA
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `seaborn/_core/plot.py`, `seaborn/_stats/base.py`, `seaborn/_marks/base.py`, `tests/_core/test_plot.py`, `Makefile`, `LICENSE.md`.
 
+Nguồn ghim: [seaborn/\_core/plot.py](<https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/seaborn/_core/plot.py>), [seaborn/\_stats/base.py](<https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/seaborn/_stats/base.py>), [seaborn/\_marks/base.py](<https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/seaborn/_marks/base.py>), [tests/\_core/test\_plot.py](<https://github.com/mwaskom/seaborn/blob/c1cb287835852406691aed60ea0c62710f2c6b18/tests/_core/test_plot.py>).
+
 ## Vega-Lite: kho ví dụ đặc tả được kiểm bằng schema và biên dịch (9/10)
 
 **Là khuôn chuẩn cho:** Dùng một kho đặc tả ví dụ làm bộ test hồi quy: mỗi ví dụ phải hợp lệ theo JSON Schema, biên dịch không cảnh báo và cho Vega hợp lệ.
@@ -355,6 +379,8 @@ Hồ sơ đầy đủ trong kho: [peft](../25-model-adaptation-post-training/REA
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `examples/examples.test.ts`, `examples/specs/bar.vl.json`, `scripts/build-example.sh`, `test/compile/mark/bar.test.ts`, `package.json`, `LICENSE`.
 
+Nguồn ghim: [examples/examples.test.ts](<https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/examples/examples.test.ts>), [scripts/build-example.sh](<https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/scripts/build-example.sh>), [test/compile/mark/bar.test.ts](<https://github.com/vega/vega-lite/blob/3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc/test/compile/mark/bar.test.ts>).
+
 ## Observable Plot: test snapshot SVG cho thư viện biểu đồ (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn cho kiểm thử thư viện trực quan hóa: mỗi biểu đồ là một hàm xác định, đầu ra SVG so với snapshot trong repo, cộng test đơn vị cho helper.
@@ -380,6 +406,8 @@ Hồ sơ đầy đủ trong kho: [peft](../25-model-adaptation-post-training/REA
 **Tránh/giới hạn:** CONTRIBUTING.md vẫn nói unit test viết bằng Mocha trong khi vitest.config.ts dùng Vitest, nên tài liệu lệch cấu hình. Snapshot cần canvas native nên môi trường cài đặt có thể khó. Chưa chạy test. Tên và logo Observable không sao chép; dữ liệu mẫu trong test/data chưa kiểm license.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `CONTRIBUTING.md`, `test/plot-snapshot.js`, `test/plots/aapl-candlestick.ts`, `vitest.config.ts`, `src/marks/dot.js`.
+
+Nguồn ghim: [LICENSE](<https://github.com/observablehq/plot/blob/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/LICENSE>), [CONTRIBUTING.md](<https://github.com/observablehq/plot/blob/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/CONTRIBUTING.md>), [test/plot-snapshot.js](<https://github.com/observablehq/plot/blob/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/plot-snapshot.js>), [test/plots/aapl-candlestick.ts](<https://github.com/observablehq/plot/blob/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/plots/aapl-candlestick.ts>), [vitest.config.ts](<https://github.com/observablehq/plot/blob/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/vitest.config.ts>), [src/marks/dot.js](<https://github.com/observablehq/plot/blob/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/src/marks/dot.js>).
 
 ## pandera: schema tách khỏi backend kiểm, đăng ký lúc chạy (9/10)
 
@@ -409,6 +437,8 @@ Hồ sơ đầy đủ trong kho: [pandera](../15-ai-for-data/README.md#n2-pander
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `pandera/api/base/schema.py`, `pandera/backends/pandas/register.py`, `pandera/backends/pandas/builtin_checks.py`, `adrs/20260819-02-dataframe-model-optionality.md`, `LICENSE.txt`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/unionai-oss/pandera/blob/e48026352e03f0d17c6631d5ea94a61fdd97d33b/AGENTS.md>), [pandera/api/base/schema.py](<https://github.com/unionai-oss/pandera/blob/e48026352e03f0d17c6631d5ea94a61fdd97d33b/pandera/api/base/schema.py>), [pandera/backends/pandas/register.py](<https://github.com/unionai-oss/pandera/blob/e48026352e03f0d17c6631d5ea94a61fdd97d33b/pandera/backends/pandas/register.py>), [adrs/20260819-02-dataframe-model-optionality.md](<https://github.com/unionai-oss/pandera/blob/e48026352e03f0d17c6631d5ea94a61fdd97d33b/adrs/20260819-02-dataframe-model-optionality.md>).
+
 ## makemore: một file, sáu họ mô hình chuỗi cùng một giao diện (8/10)
 
 **Là khuôn chuẩn cho:** Một script duy nhất so sánh Bigram, MLP, RNN, GRU, BoW và Transformer trên cùng dữ liệu, cùng vòng huấn luyện và cùng CLI.
@@ -435,6 +465,8 @@ Hồ sơ đầy đủ trong kho: [pandera](../15-ai-for-data/README.md#n2-pander
 
 Điểm: nổi tiếng 2/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `makemore.py`, `LICENSE`.
 
+Nguồn ghim: [makemore.py](<https://github.com/karpathy/makemore/blob/988aa59e4d8fefa526d06f3b453ad116258398d4/makemore.py>).
+
 ## Hands-On ML 3: notebook dự án ML đầu-cuối và checklist 8 bước (7/10)
 
 **Là khuôn chuẩn cho:** Khuôn trình bày một dự án ML đầu-cuối (dữ liệu -> tập kiểm -> pipeline -> tinh chỉnh -> lưu mô hình) trong notebook có kiểm phiên bản và seed.
@@ -460,3 +492,5 @@ Hồ sơ đầy đủ trong kho: [pandera](../15-ai-for-data/README.md#n2-pander
 **Tránh/giới hạn:** Notebook kèm nội dung sách thương mại và hình ảnh trong images/: chỉ học cấu trúc, không chép văn bản hay hình. Dùng API scikit-learn 1.x và monkey patch cho 1.0.\*, có thể cũ. Tôi chỉ đọc cấu trúc cell, không chạy.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 1/2. Đã đọc: `02_end_to_end_machine_learning_project.ipynb`, `ml-project-checklist.md`, `requirements.txt`, `LICENSE`.
+
+Nguồn ghim: [02\_end\_to\_end\_machine\_learning\_project.ipynb](<https://github.com/ageron/handson-ml3/blob/ef1c9f5ab11083584635b9b3a7846f49c58a6084/02_end_to_end_machine_learning_project.ipynb>), [ml-project-checklist.md](<https://github.com/ageron/handson-ml3/blob/ef1c9f5ab11083584635b9b3a7846f49c58a6084/ml-project-checklist.md>).

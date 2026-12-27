@@ -29,6 +29,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `src/App.jsx`, `src/components/useLocoScroll.js`, `src/sections/Shop.jsx`, `src/sections/NewArrival.jsx`, `src/sections/Home.jsx`, `src/sections/Marquee.jsx`, `src/styles/Themes.js`.
 
+Nguồn ghim: [src/App.jsx](<https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/App.jsx>), [src/components/useLocoScroll.js](<https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/components/useLocoScroll.js>), [src/sections/Shop.jsx](<https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/sections/Shop.jsx>), [src/sections/NewArrival.jsx](<https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/sections/NewArrival.jsx>), [src/sections/Home.jsx](<https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/sections/Home.jsx>), [src/sections/Marquee.jsx](<https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/sections/Marquee.jsx>), [src/styles/Themes.js](<https://github.com/codebucks27/wibe-studio/blob/1d3c35fc515c60e761f6ec1125365062562f09fd/src/styles/Themes.js>).
+
 ## haru-fashion: shop thời trang Next.js + Tailwind với slideshow ba kích cỡ ảnh, thẻ sản phẩm đổi ảnh khi rê chuột và đa ngôn ngữ (6/10)
 
 **Là khuôn chuẩn cho:** khuôn trang chủ shop thời trang: slideshow hero, lưới banner danh mục, mục bán chạy, thẻ sản phẩm có yêu thích, giỏ hàng và wishlist bằng context
@@ -53,6 +55,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức, không sao chép mã, nội dung hay asset. Repo gọi backend riêng (biến NEXT\_PUBLIC\_PROD\_BACKEND\_URL) nên cần tự dựng API; Next/Tailwind bản cũ (purge, swiper/core); ảnh trong public/bg-img là tài sản của tác giả.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `pages/index.tsx`, `components/HeroSection/Slideshow.tsx`, `components/Card/Card.tsx`, `tailwind.config.js`, `messages/common/en.json`.
+
+Nguồn ghim: [pages/index.tsx](<https://github.com/satnaing/haru-fashion/blob/672e10cc499a938221716941de7460f2a7a4aef5/pages/index.tsx>), [components/HeroSection/Slideshow.tsx](<https://github.com/satnaing/haru-fashion/blob/672e10cc499a938221716941de7460f2a7a4aef5/components/HeroSection/Slideshow.tsx>), [components/Card/Card.tsx](<https://github.com/satnaing/haru-fashion/blob/672e10cc499a938221716941de7460f2a7a4aef5/components/Card/Card.tsx>), [tailwind.config.js](<https://github.com/satnaing/haru-fashion/blob/672e10cc499a938221716941de7460f2a7a4aef5/tailwind.config.js>), [messages/common/en.json](<https://github.com/satnaing/haru-fashion/blob/672e10cc499a938221716941de7460f2a7a4aef5/messages/common/en.json>).
 
 ## Fashion-eCommerce-Shop-in-React: cửa hàng thời trang React + Tailwind với banner ảnh lớn và lưới sản phẩm tối giản (6/10)
 
@@ -79,6 +83,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 2/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `src/pages/Landing.tsx`, `src/components/Banner.tsx`, `src/components/ProductItem.tsx`, `src/components/CategoriesSection.tsx`, `src/features/cart/cartSlice.tsx`, `src/components/ShopFilterAndSort.tsx`, `tailwind.config.js`.
 
+Nguồn ghim: [src/pages/Landing.tsx](<https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/src/pages/Landing.tsx>), [src/components/Banner.tsx](<https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/src/components/Banner.tsx>), [src/components/ProductItem.tsx](<https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/src/components/ProductItem.tsx>), [src/components/CategoriesSection.tsx](<https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/src/components/CategoriesSection.tsx>), [src/features/cart/cartSlice.tsx](<https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/src/features/cart/cartSlice.tsx>), [src/components/ShopFilterAndSort.tsx](<https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/src/components/ShopFilterAndSort.tsx>), [tailwind.config.js](<https://github.com/Kuzma02/Fashion-eCommerce-Shop-in-React/blob/b3e363dafda6864f4347ef57ab8b23133e5ac5fc/tailwind.config.js>).
+
 ## clothing-store (Rumusha): cửa hàng quần áo Next.js headless Shopify với video hero, slider tùy biến và hiệu ứng reveal (6/10)
 
 **Là khuôn chuẩn cho:** khuôn shop thời trang headless: dữ liệu sản phẩm/menu/trang từ Shopify Storefront GraphQL, trang chủ ghép nhiều section tải động
@@ -104,6 +110,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE`, `README.md`, `src/app/page.tsx`, `src/components/sections/HomeVideo.tsx`, `src/components/product/ProductCard.tsx`, `src/settings/colors.ts`, `src/lib/shopify/queries/product.ts`.
 
+Nguồn ghim: [README.md](<https://github.com/rashidshamloo/clothing-store/blob/d6a564245f51dc5aa981efab7a4b4070d3080823/README.md>), [src/app/page.tsx](<https://github.com/rashidshamloo/clothing-store/blob/d6a564245f51dc5aa981efab7a4b4070d3080823/src/app/page.tsx>), [src/components/sections/HomeVideo.tsx](<https://github.com/rashidshamloo/clothing-store/blob/d6a564245f51dc5aa981efab7a4b4070d3080823/src/components/sections/HomeVideo.tsx>), [src/components/product/ProductCard.tsx](<https://github.com/rashidshamloo/clothing-store/blob/d6a564245f51dc5aa981efab7a4b4070d3080823/src/components/product/ProductCard.tsx>), [src/settings/colors.ts](<https://github.com/rashidshamloo/clothing-store/blob/d6a564245f51dc5aa981efab7a4b4070d3080823/src/settings/colors.ts>), [src/lib/shopify/queries/product.ts](<https://github.com/rashidshamloo/clothing-store/blob/d6a564245f51dc5aa981efab7a4b4070d3080823/src/lib/shopify/queries/product.ts>).
+
 ## Fashe: theme Shopify Online Store 2.0 cho thời trang, một file CSS, không phụ thuộc, token thiết kế sinh từ cài đặt theme (5/10)
 
 **Là khuôn chuẩn cho:** khuôn theme cửa hàng thời trang/phụ kiện: section hero ảnh hoặc video, bộ sưu tập nổi bật dạng lưới/carousel, thẻ sản phẩm tỉ lệ ảnh cấu hình được
@@ -128,3 +136,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo KHÔNG có LICENSE (README tự ghi chưa nêu điều khoản và dặn không giả định MIT): chỉ tham khảo bố cục, không sao chép mã, nội dung hay asset; cần hỏi tác giả nếu muốn dùng lại.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `sections/hero.liquid`, `sections/featured-collection.liquid`, `snippets/product-card.liquid`, `snippets/theme-styles.liquid`, `assets/base.css`.
+
+Nguồn ghim: [README.md](<https://github.com/ColorlibHQ/Fashe/blob/9306b1a21648abce218f74f75e95b93ee2bbf77a/README.md>), [sections/hero.liquid](<https://github.com/ColorlibHQ/Fashe/blob/9306b1a21648abce218f74f75e95b93ee2bbf77a/sections/hero.liquid>), [sections/featured-collection.liquid](<https://github.com/ColorlibHQ/Fashe/blob/9306b1a21648abce218f74f75e95b93ee2bbf77a/sections/featured-collection.liquid>), [snippets/product-card.liquid](<https://github.com/ColorlibHQ/Fashe/blob/9306b1a21648abce218f74f75e95b93ee2bbf77a/snippets/product-card.liquid>), [snippets/theme-styles.liquid](<https://github.com/ColorlibHQ/Fashe/blob/9306b1a21648abce218f74f75e95b93ee2bbf77a/snippets/theme-styles.liquid>), [assets/base.css](<https://github.com/ColorlibHQ/Fashe/blob/9306b1a21648abce218f74f75e95b93ee2bbf77a/assets/base.css>).

@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `README.md`, `MIT-LICENSE`, `.claude/skills/theme-creation/SKILL.md`, `app/themes/config.json`, `app/services/pwb/color_utils.rb`, `app/stylesheets/pwb/themes/default.scss`.
 
+Nguồn ghim: [app/themes/config.json](<https://github.com/etewiah/property_web_builder/blob/34ed1756762bf3d4ba55b4eabda93e798e9ca6aa/app/themes/config.json>), [.claude/skills/theme-creation/SKILL.md](<https://github.com/etewiah/property_web_builder/blob/34ed1756762bf3d4ba55b4eabda93e798e9ca6aa/.claude/skills/theme-creation/SKILL.md>), [app/services/pwb/color\_utils.rb](<https://github.com/etewiah/property_web_builder/blob/34ed1756762bf3d4ba55b4eabda93e798e9ca6aa/app/services/pwb/color_utils.rb>), [app/stylesheets/pwb/themes/default.scss](<https://github.com/etewiah/property_web_builder/blob/34ed1756762bf3d4ba55b4eabda93e798e9ca6aa/app/stylesheets/pwb/themes/default.scss>).
+
 ## Hozn: bộ trang bất động sản Next.js với hàng chục biến thể listing và chi tiết (6/10)
 
 **Là khuôn chuẩn cho:** kho trang bất động sản đầy đủ: trang chủ, nhiều biến thể danh sách và chi tiết tin, đại lý, dự án, so sánh, bảng điều khiển người dùng
@@ -55,6 +57,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE`, `README.md`, `package.json`, `src/app/layout.tsx`, `src/app/listing_01/page.tsx`, `public/assets/scss/_variables.scss`.
 
+Nguồn ghim: [src/app/layout.tsx](<https://github.com/AHMAD-JX/Hozn-RealEstate-Fullstack/blob/146f804de9b7fc09eb3ead9da71826e979794978/src/app/layout.tsx>), [src/app/listing\_01/page.tsx](<https://github.com/AHMAD-JX/Hozn-RealEstate-Fullstack/blob/146f804de9b7fc09eb3ead9da71826e979794978/src/app/listing_01/page.tsx>), [public/assets/scss/\_variables.scss](<https://github.com/AHMAD-JX/Hozn-RealEstate-Fullstack/blob/146f804de9b7fc09eb3ead9da71826e979794978/public/assets/scss/_variables.scss>), [package.json](<https://github.com/AHMAD-JX/Hozn-RealEstate-Fullstack/blob/146f804de9b7fc09eb3ead9da71826e979794978/package.json>).
+
 ## Homeverse: landing bất động sản tĩnh HTML/CSS/JS thuần với token HSL và thẻ bất động sản (5/10)
 
 **Là khuôn chuẩn cho:** khuôn landing trang đại lý bất động sản một trang: hero, giới thiệu, dịch vụ, danh sách bất động sản dạng thẻ, tính năng, blog, CTA, footer; không framework
@@ -79,3 +83,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức, không sao chép mã, nội dung hay ảnh/asset. Nội dung mẫu là lorem ipsum; dùng ionicons qua CDN unpkg; chưa có form gửi được, chưa có tìm kiếm hay lọc thật.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `index.html`, `assets/css/style.css`, `assets/js/script.js`, `style-guide.md`.
+
+Nguồn ghim: [index.html](<https://github.com/codewithsadee/homeverse/blob/24db592aecf03f0caef6b038674ec0e07f91a5dd/index.html>), [assets/css/style.css](<https://github.com/codewithsadee/homeverse/blob/24db592aecf03f0caef6b038674ec0e07f91a5dd/assets/css/style.css>), [assets/js/script.js](<https://github.com/codewithsadee/homeverse/blob/24db592aecf03f0caef6b038674ec0e07f91a5dd/assets/js/script.js>), [style-guide.md](<https://github.com/codewithsadee/homeverse/blob/24db592aecf03f0caef6b038674ec0e07f91a5dd/style-guide.md>).

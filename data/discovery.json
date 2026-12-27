@@ -1,7 +1,7 @@
 {
  "meta": {
   "checked": "2026-12-23",
-  "count": 3338,
+  "count": 3335,
   "leaves": 173,
   "verification_level": "metadata",
   "note": "Ứng viên từ GitHub search API, lọc bằng agent và phản biện; chưa đọc mã."
@@ -6401,18 +6401,6 @@
    "pushed": "2026-12-23",
    "language": "Go",
    "description": "Open source workflow engine for building your software factory.",
-   "fast_star_growth": false
-  },
-  {
-   "repo": "dagucloud/dagu",
-   "category": "workflow-automation",
-   "subcategory": null,
-   "stars": 4904,
-   "license": "GPL-3.0",
-   "created": "2022-04-22",
-   "pushed": "2026-12-23",
-   "language": "Go",
-   "description": "Self-hostable workflow orchestrator for teams whose main work isn't orchestration. Declarative YAML over your scripts, SSH commands, containers, etc; keep workf",
    "fast_star_growth": false
   },
   {
@@ -14321,18 +14309,6 @@
    "pushed": "2026-12-23",
    "language": "Java",
    "description": "Flink CDC is a streaming data integration tool",
-   "fast_star_growth": false
-  },
-  {
-   "repo": "SQLMesh/sqlmesh",
-   "category": "data",
-   "subcategory": "pipeline-orchestration",
-   "stars": 3395,
-   "license": "Apache-2.0",
-   "created": "2022-09-23",
-   "pushed": "2026-12-21",
-   "language": "Python",
-   "description": "Scalable and efficient data transformation framework - backwards compatible with dbt.",
    "fast_star_growth": false
   },
   {
@@ -34277,18 +34253,6 @@
    "pushed": "2026-01-03",
    "language": "Kotlin",
    "description": "🗺 The Kotlin Multiplatform Developer Roadmap offers comprehensive learning paths to help you understand KMP ecosystems.",
-   "fast_star_growth": false
-  },
-  {
-   "repo": "VoltAgent/claude-code-skills",
-   "category": "awesome-list",
-   "subcategory": "ai-agent-skills",
-   "stars": 38500,
-   "license": "MIT",
-   "created": "2025-10-28",
-   "pushed": "2026-12-21",
-   "language": null,
-   "description": "Claude Code skills: a curated collection of 1000+ agent skills from official dev teams and the community, compatible with Claude Code, Codex, Gemini CLI, Cursor",
    "fast_star_growth": false
   },
   {

@@ -8,7 +8,7 @@ Mẫu tài liệu, README, changelog, quy ước commit và khung viết để a
 
 **Là khuôn chuẩn cho:** Khuôn hướng dẫn đóng góp cho agent gồm tiền tố tiêu đề PR, khối release-notes, luật benchmark, kèm tài liệu cam kết ổn định API.
 
-[liên kết](https://github.com/prometheus/prometheus/blob/main/AGENTS.md) · `prometheus/prometheus` · license: Apache-2.0 (LICENSE đã đọc) · ★ 68.427 (2026-12-18) · đọc mã tại `153df768`
+[liên kết](https://github.com/prometheus/prometheus/blob/153df76876f37533bff564c74e361a04578ae3dd/AGENTS.md) · `prometheus/prometheus` · license: Apache-2.0 (LICENSE đã đọc) · ★ 68.427 (2026-12-18) · đọc mã tại `153df768`
 
 Hồ sơ đầy đủ trong kho: [prometheus](../33-reliability-observability-operations/README.md#n2-prometheus).
 
@@ -32,6 +32,8 @@ Hồ sơ đầy đủ trong kho: [prometheus](../33-reliability-observability-op
 **Tránh/giới hạn:** Luật là của Prometheus (Go, DCO sign-off, golangci-lint): không áp nguyên. Chỉ đọc tiêu đề của documentation/internal\_architecture.md. Không sao chép logo/thương hiệu.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `CLAUDE.md`, `docs/stability.md`, `documentation/internal_architecture.md`.
+
+Nguồn ghim: [AGENTS.md](<https://github.com/prometheus/prometheus/blob/153df76876f37533bff564c74e361a04578ae3dd/AGENTS.md>), [CLAUDE.md](<https://github.com/prometheus/prometheus/blob/153df76876f37533bff564c74e361a04578ae3dd/CLAUDE.md>), [docs/stability.md](<https://github.com/prometheus/prometheus/blob/153df76876f37533bff564c74e361a04578ae3dd/docs/stability.md>), [documentation/internal\_architecture.md](<https://github.com/prometheus/prometheus/blob/153df76876f37533bff564c74e361a04578ae3dd/documentation/internal_architecture.md>).
 
 ## Material for MkDocs: bộ tài liệu có ký hiệu chuẩn cho từng thuộc tính (10/10)
 
@@ -61,6 +63,8 @@ Hồ sơ đầy đủ trong kho: [material-for-mkdocs](../16-docs-tools/README.m
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `docs/conventions.md`, `docs/setup/changing-the-fonts.md`, `docs/contributing/reporting-a-docs-issue.md`, `mkdocs.yml`, `LICENSE`.
 
+Nguồn ghim: [docs/conventions.md](<https://github.com/squidfunk/mkdocs-material/blob/0bc75cdecc0dc64f10283c97cfbc438e484cefed/docs/conventions.md>), [docs/setup/changing-the-fonts.md](<https://github.com/squidfunk/mkdocs-material/blob/0bc75cdecc0dc64f10283c97cfbc438e484cefed/docs/setup/changing-the-fonts.md>), [docs/contributing/reporting-a-docs-issue.md](<https://github.com/squidfunk/mkdocs-material/blob/0bc75cdecc0dc64f10283c97cfbc438e484cefed/docs/contributing/reporting-a-docs-issue.md>), [mkdocs.yml](<https://github.com/squidfunk/mkdocs-material/blob/0bc75cdecc0dc64f10283c97cfbc438e484cefed/mkdocs.yml>).
+
 ## tldr-pages: khuôn trang cheat-sheet và style guide có linter (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn trang tham khảo ngắn: tiêu đề, mô tả một dòng, tối đa 8 ví dụ lệnh với chỗ giữ chỗ chuẩn hoá, có linter cưỡng chế.
@@ -89,11 +93,13 @@ Hồ sơ đầy đủ trong kho: [tldr-pages-tldr](../08-awesome-lists-learning/
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `contributing-guides/style-guide.md`, `CONTRIBUTING.md`, `pages/common/tar.md`, `contributing-guides/AI-policy.md`, `LICENSE.md`.
 
+Nguồn ghim: [contributing-guides/style-guide.md](<https://github.com/tldr-pages/tldr/blob/05bc9770b4da88407ddec298cd313fc71c10d3c6/contributing-guides/style-guide.md>), [CONTRIBUTING.md](<https://github.com/tldr-pages/tldr/blob/05bc9770b4da88407ddec298cd313fc71c10d3c6/CONTRIBUTING.md>), [pages/common/tar.md](<https://github.com/tldr-pages/tldr/blob/05bc9770b4da88407ddec298cd313fc71c10d3c6/pages/common/tar.md>), [contributing-guides/AI-policy.md](<https://github.com/tldr-pages/tldr/blob/05bc9770b4da88407ddec298cd313fc71c10d3c6/contributing-guides/AI-policy.md>).
+
 ## Google docguide: hướng dẫn viết Markdown, README và tài liệu sống (9/10)
 
 **Là khuôn chuẩn cho:** Bộ quy tắc viết tài liệu Markdown trong repo mã: tài liệu tối thiểu, cập nhật cùng thay đổi mã, quy ước README, tiêu đề, danh sách, liên kết.
 
-[liên kết](https://github.com/google/styleguide/tree/gh-pages/docguide) · `google/styleguide` · license: Creative Commons Attribution 3.0 Unported (LICENSE); API báo NOASSERTION · ★ 39.952 (2026-12-18) · đọc mã tại `c0dac57f`
+[liên kết](https://github.com/google/styleguide/tree/c0dac57f2c52b7ddd228d5ffdf4040436f4d8880/docguide) · `google/styleguide` · license: Creative Commons Attribution 3.0 Unported (LICENSE); API báo NOASSERTION · ★ 39.952 (2026-12-18) · đọc mã tại `c0dac57f`
 
 **Vì sao hay:**
 
@@ -114,6 +120,8 @@ Hồ sơ đầy đủ trong kho: [tldr-pages-tldr](../08-awesome-lists-learning/
 **Tránh/giới hạn:** Nội dung theo CC BY 3.0 (LICENSE trong repo), mã mẫu có thể theo license khác: phải ghi công khi dùng lại văn bản. Nhiều quy tắc gắn với công cụ nội bộ Google (CL, Gitiles, TOC directive): đừng áp nguyên. Chưa đọc các style guide ngôn ngữ lập trình khác trong repo.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `docguide/best_practices.md`, `docguide/style.md`, `docguide/READMEs.md`, `LICENSE`.
+
+Nguồn ghim: [docguide/best\_practices.md](<https://github.com/google/styleguide/blob/c0dac57f2c52b7ddd228d5ffdf4040436f4d8880/docguide/best_practices.md>), [docguide/style.md](<https://github.com/google/styleguide/blob/c0dac57f2c52b7ddd228d5ffdf4040436f4d8880/docguide/style.md>), [docguide/READMEs.md](<https://github.com/google/styleguide/blob/c0dac57f2c52b7ddd228d5ffdf4040436f4d8880/docguide/READMEs.md>).
 
 ## The Rust Book: ví dụ mã tách file, CI chạy test và kiểm link (9/10)
 
@@ -141,11 +149,13 @@ Hồ sơ đầy đủ trong kho: [tldr-pages-tldr](../08-awesome-lists-learning/
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `style-guide.md`, `book.toml`, `src/ch04-01-what-is-ownership.md`, `listings/ch04-understanding-ownership/listing-04-01/src/main.rs`, `ci/validate.sh`, `.github/workflows/main.yml`, `CONTRIBUTING.md`, `COPYRIGHT`, `LICENSE-MIT`.
 
+Nguồn ghim: [style-guide.md](<https://github.com/rust-lang/book/blob/c976903459e37407cfa6964530ea3469957b3549/style-guide.md>), [book.toml](<https://github.com/rust-lang/book/blob/c976903459e37407cfa6964530ea3469957b3549/book.toml>), [src/ch04-01-what-is-ownership.md](<https://github.com/rust-lang/book/blob/c976903459e37407cfa6964530ea3469957b3549/src/ch04-01-what-is-ownership.md>), [.github/workflows/main.yml](<https://github.com/rust-lang/book/blob/c976903459e37407cfa6964530ea3469957b3549/.github/workflows/main.yml>), [ci/validate.sh](<https://github.com/rust-lang/book/blob/c976903459e37407cfa6964530ea3469957b3549/ci/validate.sh>).
+
 ## Best-README-Template: README rỗng có mốc tiêu đề, placeholder và nút về đầu trang (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn README dự án mã nguồn mở: thứ tự mục cố định, placeholder viết thường dễ tìm-thay, chú thích HTML đánh dấu từng khối.
 
-[liên kết](https://github.com/othneildrew/Best-README-Template/blob/main/BLANK_README.md) · `othneildrew/Best-README-Template` · license: Unlicense (public domain, LICENSE.txt) · ★ 16.527 (2026-12-18) · đọc mã tại `fc444eb7`
+[liên kết](https://github.com/othneildrew/Best-README-Template/blob/fc444eb7b04b2e4863f6080b1507a219e95103fa/BLANK_README.md) · `othneildrew/Best-README-Template` · license: Unlicense (public domain, LICENSE.txt) · ★ 16.527 (2026-12-18) · đọc mã tại `fc444eb7`
 
 **Vì sao hay:**
 
@@ -167,11 +177,13 @@ Hồ sơ đầy đủ trong kho: [tldr-pages-tldr](../08-awesome-lists-learning/
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `BLANK_README.md`, `CHANGELOG.md`, `LICENSE.txt`.
 
+Nguồn ghim: [BLANK\_README.md](<https://github.com/othneildrew/Best-README-Template/blob/fc444eb7b04b2e4863f6080b1507a219e95103fa/BLANK_README.md>), [CHANGELOG.md](<https://github.com/othneildrew/Best-README-Template/blob/fc444eb7b04b2e4863f6080b1507a219e95103fa/CHANGELOG.md>), [LICENSE.txt](<https://github.com/othneildrew/Best-README-Template/blob/fc444eb7b04b2e4863f6080b1507a219e95103fa/LICENSE.txt>).
+
 ## Read the Docs: style guide áp Diátaxis kèm bảng từ vựng và docs nhiều dự án (9/10)
 
 **Là khuôn chuẩn cho:** Style guide tài liệu của một sản phẩm thật: quy ước tiêu đề, bảng từ vựng thống nhất, và checklist cho từng loại bài theo Diátaxis.
 
-[liên kết](https://github.com/readthedocs/readthedocs.org/blob/main/docs/dev/style-guide.rst) · `readthedocs/readthedocs.org` · license: MIT (LICENSE: Copyright 2010-2021 Read the Docs, Inc. & contributors) · ★ 8.416 (2026-12-18) · đọc mã tại `6bf28791`
+[liên kết](https://github.com/readthedocs/readthedocs.org/blob/6bf287910ec97e59e3afed4451555150bd8c28c1/docs/dev/style-guide.rst) · `readthedocs/readthedocs.org` · license: MIT (LICENSE: Copyright 2010-2021 Read the Docs, Inc. & contributors) · ★ 8.416 (2026-12-18) · đọc mã tại `6bf28791`
 
 Hồ sơ đầy đủ trong kho: [readthedocs-platform](../16-docs-tools/README.md#n2-readthedocs-platform).
 
@@ -195,11 +207,13 @@ Hồ sơ đầy đủ trong kho: [readthedocs-platform](../16-docs-tools/README.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `docs/dev/style-guide.rst`, `docs/dev/docs.rst`, `docs/conf.py`, `LICENSE`.
 
+Nguồn ghim: [docs/dev/style-guide.rst](<https://github.com/readthedocs/readthedocs.org/blob/6bf287910ec97e59e3afed4451555150bd8c28c1/docs/dev/style-guide.rst>), [docs/dev/docs.rst](<https://github.com/readthedocs/readthedocs.org/blob/6bf287910ec97e59e3afed4451555150bd8c28c1/docs/dev/docs.rst>), [docs/conf.py](<https://github.com/readthedocs/readthedocs.org/blob/6bf287910ec97e59e3afed4451555150bd8c28c1/docs/conf.py>).
+
 ## Semantic Versioning 2.0.0: đặc tả đánh số MUST/MAY, FAQ và quy trình RFC (9/10)
 
 **Là khuôn chuẩn cho:** Cách viết một đặc tả ngắn có thể thực thi: mục tiêu trước, điều khoản đánh số dùng từ khóa RFC 2119, văn phạm hình thức, FAQ cho ca biên, quy trình thay đổi riêng.
 
-[liên kết](https://github.com/semver/semver/blob/master/semver.md) · `semver/semver` · license: Creative Commons CC BY 3.0 (ghi ở mục License của semver.md; repo không có file LICENSE, API báo null) · ★ 7.897 (2026-12-18) · đọc mã tại `f99d5485`
+[liên kết](https://github.com/semver/semver/blob/f99d5485190a47c0863949e7da810a5553e0ed4d/semver.md) · `semver/semver` · license: Creative Commons CC BY 3.0 (ghi ở mục License của semver.md; repo không có file LICENSE, API báo null) · ★ 7.897 (2026-12-18) · đọc mã tại `f99d5485`
 
 **Vì sao hay:**
 
@@ -220,6 +234,8 @@ Hồ sơ đầy đủ trong kho: [readthedocs-platform](../16-docs-tools/README.
 **Tránh/giới hạn:** Nội dung theo CC BY 3.0 (ghi ở cuối semver.md; repo không có file LICENSE riêng): phải ghi công khi dùng lại văn bản. Không sao chép logo semver.svg. Chưa đọc các bản dịch (nằm ở repo khác).
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `semver.md`, `CONTRIBUTING.md`, `README.md`.
+
+Nguồn ghim: [semver.md](<https://github.com/semver/semver/blob/f99d5485190a47c0863949e7da810a5553e0ed4d/semver.md>), [CONTRIBUTING.md](<https://github.com/semver/semver/blob/f99d5485190a47c0863949e7da810a5553e0ed4d/CONTRIBUTING.md>).
 
 ## Keep a Changelog 2.0.0: hướng dẫn changelog cho người đọc và giọng văn dễ dịch (9/10)
 
@@ -247,11 +263,13 @@ Hồ sơ đầy đủ trong kho: [readthedocs-platform](../16-docs-tools/README.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `source/en/2.0.0/index.html.md`, `docs/tone-and-voice.md`, `AGENTS.md`, `CHANGELOG.md`, `LICENSE`.
 
+Nguồn ghim: [source/en/2.0.0/index.html.md](<https://github.com/olivierlacan/keep-a-changelog/blob/08d0df5a7e93b71d902def8be0f0d40025b56289/source/en/2.0.0/index.html.md>), [docs/tone-and-voice.md](<https://github.com/olivierlacan/keep-a-changelog/blob/08d0df5a7e93b71d902def8be0f0d40025b56289/docs/tone-and-voice.md>), [AGENTS.md](<https://github.com/olivierlacan/keep-a-changelog/blob/08d0df5a7e93b71d902def8be0f0d40025b56289/AGENTS.md>), [CHANGELOG.md](<https://github.com/olivierlacan/keep-a-changelog/blob/08d0df5a7e93b71d902def8be0f0d40025b56289/CHANGELOG.md>).
+
 ## opensource.guide: mô hình nội dung, front matter có schema và test lint (8/10)
 
 **Là khuôn chuẩn cho:** Cách vận hành một bộ hướng dẫn dài: định nghĩa loại nội dung, nguyên tắc giọng văn, và kiểm front matter bằng test.
 
-[liên kết](https://github.com/github/opensource.guide/tree/main/docs) · `github/opensource.guide` · license: Creative Commons Attribution 4.0 International (LICENSE) · ★ 15.873 (2026-12-18) · đọc mã tại `e7ac98e9`
+[liên kết](https://github.com/github/opensource.guide/tree/e7ac98e94600c5eea834f9a026c000d26b28df24/docs) · `github/opensource.guide` · license: Creative Commons Attribution 4.0 International (LICENSE) · ★ 15.873 (2026-12-18) · đọc mã tại `e7ac98e9`
 
 Hồ sơ đầy đủ trong kho: [github-opensource.guide](../08-awesome-lists-learning/README.md#anhkysuai-2026-11-23-github-opensource.guide).
 
@@ -274,6 +292,8 @@ Hồ sơ đầy đủ trong kho: [github-opensource.guide](../08-awesome-lists-l
 **Tránh/giới hạn:** Nội dung CC BY 4.0: phải ghi công, và logo/ảnh avatar trích dẫn, ảnh card trong assets không được sao chép. Phần test/prose rỗng trong bản clone nên chưa kiểm cách thực thi luật văn phong. Test viết bằng Ruby/minitest gắn với Jekyll.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `docs/content-model.md`, `docs/styleguide.md`, `_data/fields.yml`, `test/lint_test.rb`, `CONTRIBUTING.md`, `_articles/starting-a-project.md`, `LICENSE`.
+
+Nguồn ghim: [docs/content-model.md](<https://github.com/github/opensource.guide/blob/e7ac98e94600c5eea834f9a026c000d26b28df24/docs/content-model.md>), [docs/styleguide.md](<https://github.com/github/opensource.guide/blob/e7ac98e94600c5eea834f9a026c000d26b28df24/docs/styleguide.md>), [\_data/fields.yml](<https://github.com/github/opensource.guide/blob/e7ac98e94600c5eea834f9a026c000d26b28df24/_data/fields.yml>), [test/lint\_test.rb](<https://github.com/github/opensource.guide/blob/e7ac98e94600c5eea834f9a026c000d26b28df24/test/lint_test.rb>).
 
 ## Conventional Commits 1.0.0: đặc tả quy ước commit theo RFC 2119 (8/10)
 
@@ -301,11 +321,13 @@ Hồ sơ đầy đủ trong kho: [github-opensource.guide](../08-awesome-lists-l
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `content/v1.0.0/index.md`, `CONTRIBUTING.md`, `config.yaml`, `LICENSE`.
 
+Nguồn ghim: [content/v1.0.0/index.md](<https://github.com/conventional-commits/conventionalcommits.org/blob/7d293dc59e88abc8ce6c6698344d4da518ff3f27/content/v1.0.0/index.md>), [CONTRIBUTING.md](<https://github.com/conventional-commits/conventionalcommits.org/blob/7d293dc59e88abc8ce6c6698344d4da518ff3f27/CONTRIBUTING.md>), [config.yaml](<https://github.com/conventional-commits/conventionalcommits.org/blob/7d293dc59e88abc8ce6c6698344d4da518ff3f27/config.yaml>).
+
 ## VS Code docs: sổ vòng đời tính năng và máy kiểm tuyên bố tài liệu (8/10)
 
 **Là khuôn chuẩn cho:** Cách giữ tài liệu sản phẩm đúng và nhất quán ở quy mô lớn: một sổ JSON làm nguồn sự thật cho nhãn Preview/Experimental/Deprecated, siêu dữ liệu bài, và bộ kiểm tuyên bố/liên kết chỉ báo cáo.
 
-[liên kết](https://github.com/microsoft/vscode-docs/blob/main/CONTRIBUTING.md) · `microsoft/vscode-docs` · license: Tài liệu: Creative Commons Attribution 3.0 US; mã: MIT; loại trừ nhãn hiệu Microsoft (LICENSE.md) · ★ 6.726 (2026-12-18) · đọc mã tại `0f8c8340`
+[liên kết](https://github.com/microsoft/vscode-docs/blob/0f8c8340ba4c3cfeee0946b69cc1eae0b6f192bc/CONTRIBUTING.md) · `microsoft/vscode-docs` · license: Tài liệu: Creative Commons Attribution 3.0 US; mã: MIT; loại trừ nhãn hiệu Microsoft (LICENSE.md) · ★ 6.726 (2026-12-18) · đọc mã tại `0f8c8340`
 
 **Vì sao hay:**
 
@@ -327,11 +349,13 @@ Hồ sơ đầy đủ trong kho: [github-opensource.guide](../08-awesome-lists-l
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `CONTRIBUTING.md`, `DOCS-AGENT-WORKFLOW.md`, `build/feature-lifecycle.json`, `build/feature-lifecycle.schema.json`, `LICENSE.md`.
 
+Nguồn ghim: [CONTRIBUTING.md](<https://github.com/microsoft/vscode-docs/blob/0f8c8340ba4c3cfeee0946b69cc1eae0b6f192bc/CONTRIBUTING.md>), [DOCS-AGENT-WORKFLOW.md](<https://github.com/microsoft/vscode-docs/blob/0f8c8340ba4c3cfeee0946b69cc1eae0b6f192bc/DOCS-AGENT-WORKFLOW.md>), [build/feature-lifecycle.schema.json](<https://github.com/microsoft/vscode-docs/blob/0f8c8340ba4c3cfeee0946b69cc1eae0b6f192bc/build/feature-lifecycle.schema.json>).
+
 ## Vue docs: style guide chia bốn bậc ưu tiên, ví dụ Bad/Good, neo ổn định (8/10)
 
 **Là khuôn chuẩn cho:** Cách viết hướng dẫn quy ước mã có xếp hạng ưu tiên (ngăn lỗi, nên làm, chọn mặc định, dùng thận trọng) để người đọc biết quy tắc nào cứng.
 
-[liên kết](https://github.com/vuejs/docs/tree/main/src/style-guide) · `vuejs/docs` · license: CC BY 4.0 cho nội dung trừ mọi file ảnh (LICENSE); API báo NOASSERTION · ★ 3.245 (2026-12-18) · đọc mã tại `f66b5825`
+[liên kết](https://github.com/vuejs/docs/tree/f66b5825d64a722ea6abc6eaae9974aa09c0c109/src/style-guide) · `vuejs/docs` · license: CC BY 4.0 cho nội dung trừ mọi file ảnh (LICENSE); API báo NOASSERTION · ★ 3.245 (2026-12-18) · đọc mã tại `f66b5825`
 
 **Vì sao hay:**
 
@@ -353,11 +377,13 @@ Hồ sơ đầy đủ trong kho: [github-opensource.guide](../08-awesome-lists-l
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `src/style-guide/index.md`, `src/style-guide/rules-essential.md`, `src/error-reference/index.md`, `src/translations/index.md`, `LICENSE`.
 
+Nguồn ghim: [src/style-guide/index.md](<https://github.com/vuejs/docs/blob/f66b5825d64a722ea6abc6eaae9974aa09c0c109/src/style-guide/index.md>), [src/style-guide/rules-essential.md](<https://github.com/vuejs/docs/blob/f66b5825d64a722ea6abc6eaae9974aa09c0c109/src/style-guide/rules-essential.md>), [src/error-reference/index.md](<https://github.com/vuejs/docs/blob/f66b5825d64a722ea6abc6eaae9974aa09c0c109/src/error-reference/index.md>).
+
 ## MADR: mẫu ADR có phần tùy chọn đánh dấu rõ và bốn biến thể (8/10)
 
 **Là khuôn chuẩn cho:** Khuôn bản ghi quyết định kiến trúc (ADR) bằng Markdown: front matter YAML tùy chọn, phần bắt buộc tách bạch khỏi phần tùy chọn, có bản đầy đủ lẫn bản tối giản.
 
-[liên kết](https://github.com/adr/madr/tree/develop/template) · `adr/madr` · license: MIT OR CC0-1.0 (file LICENSE ghi đúng chuỗi này, kèm LICENSE.MIT và LICENSE.CC0-1.0) · ★ 2.738 (2026-12-18) · đọc mã tại `0aeec91a`
+[liên kết](https://github.com/adr/madr/tree/0aeec91ad7d208ecc1e8244b4d8b73ee11aeb26d/template) · `adr/madr` · license: MIT OR CC0-1.0 (file LICENSE ghi đúng chuỗi này, kèm LICENSE.MIT và LICENSE.CC0-1.0) · ★ 2.738 (2026-12-18) · đọc mã tại `0aeec91a`
 
 Hồ sơ đầy đủ trong kho: [madr-markdown-adr](../09-engineering-checklists/README.md#ch-madr-markdown-adr).
 
@@ -380,6 +406,8 @@ Hồ sơ đầy đủ trong kho: [madr-markdown-adr](../09-engineering-checklist
 **Tránh/giới hạn:** Giấy phép kép MIT OR CC0-1.0 cho phép dùng tự do nhưng nên giữ ghi công tên MADR khi dùng nguyên mẫu. Chưa đọc thư mục template/i18n và công cụ trong docs/. Không phải hệ thống quản lý ADR (đánh số, mục lục) mà chỉ là khuôn nội dung.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `template/adr-template.md`, `template/adr-template-minimal.md`, `template/README.md`, `CHANGELOG.md`, `LICENSE`.
+
+Nguồn ghim: [template/adr-template.md](<https://github.com/adr/madr/blob/0aeec91ad7d208ecc1e8244b4d8b73ee11aeb26d/template/adr-template.md>), [template/adr-template-minimal.md](<https://github.com/adr/madr/blob/0aeec91ad7d208ecc1e8244b4d8b73ee11aeb26d/template/adr-template-minimal.md>), [template/README.md](<https://github.com/adr/madr/blob/0aeec91ad7d208ecc1e8244b4d8b73ee11aeb26d/template/README.md>), [CHANGELOG.md](<https://github.com/adr/madr/blob/0aeec91ad7d208ecc1e8244b4d8b73ee11aeb26d/CHANGELOG.md>).
 
 ## Excalibur: STYLEGUIDE + CHANGELOG Unreleased + test visual (8/10)
 
@@ -408,11 +436,13 @@ Hồ sơ đầy đủ trong kho: [madr-markdown-adr](../09-engineering-checklist
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE.md`, `STYLEGUIDE.md`, `CHANGELOG.md`, `vitest.config.ts`.
 
+Nguồn ghim: [STYLEGUIDE.md](<https://github.com/excaliburjs/Excalibur/blob/24ecb2fd840a8d0fb388b674ca4ee2f63c9083b9/STYLEGUIDE.md>), [CHANGELOG.md](<https://github.com/excaliburjs/Excalibur/blob/24ecb2fd840a8d0fb388b674ca4ee2f63c9083b9/CHANGELOG.md>), [vitest.config.ts](<https://github.com/excaliburjs/Excalibur/blob/24ecb2fd840a8d0fb388b674ca4ee2f63c9083b9/vitest.config.ts>), [LICENSE.md](<https://github.com/excaliburjs/Excalibur/blob/24ecb2fd840a8d0fb388b674ca4ee2f63c9083b9/LICENSE.md>).
+
 ## arc42: mẫu tài liệu kiến trúc 12 mục, hướng dẫn nằm trong khối bật/tắt (8/10)
 
 **Là khuôn chuẩn cho:** Khuôn tài liệu kiến trúc phần mềm 12 mục cố định, mỗi mục kèm hướng dẫn Content/Motivation/Form có thể bật hoặc tắt khi dựng.
 
-[liên kết](https://github.com/arc42/arc42-template/tree/main/EN/adoc) · `arc42/arc42-template` · license: Creative Commons Attribution-ShareAlike 4.0 International (LICENSE.txt); API báo NOASSERTION · ★ 1.350 (2026-12-18) · đọc mã tại `b0620339`
+[liên kết](https://github.com/arc42/arc42-template/tree/b0620339647143e1f15a689a97e36ab7fd886b74/EN/adoc) · `arc42/arc42-template` · license: Creative Commons Attribution-ShareAlike 4.0 International (LICENSE.txt); API báo NOASSERTION · ★ 1.350 (2026-12-18) · đọc mã tại `b0620339`
 
 **Vì sao hay:**
 
@@ -433,6 +463,8 @@ Hồ sơ đầy đủ trong kho: [madr-markdown-adr](../09-engineering-checklist
 **Tránh/giới hạn:** CC BY-SA 4.0 có điều khoản chia sẻ tương tự: tài liệu phái sinh công bố ra ngoài tổ chức phải dùng cùng license, và phải ghi công arc42. Không sao chép logo/tên thương hiệu arc42. Chưa đọc các bản dịch và định dạng other-formats; chỉ đọc bản EN/adoc.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `EN/adoc/config.adoc`, `EN/adoc/01_introduction_and_goals.adoc`, `EN/adoc/09_architecture_decisions.adoc`, `EN/adoc/10_quality_requirements.adoc`, `LICENSE.txt`.
+
+Nguồn ghim: [EN/adoc/config.adoc](<https://github.com/arc42/arc42-template/blob/b0620339647143e1f15a689a97e36ab7fd886b74/EN/adoc/config.adoc>), [EN/adoc/01\_introduction\_and\_goals.adoc](<https://github.com/arc42/arc42-template/blob/b0620339647143e1f15a689a97e36ab7fd886b74/EN/adoc/01_introduction_and_goals.adoc>), [EN/adoc/09\_architecture\_decisions.adoc](<https://github.com/arc42/arc42-template/blob/b0620339647143e1f15a689a97e36ab7fd886b74/EN/adoc/09_architecture_decisions.adoc>), [EN/adoc/10\_quality\_requirements.adoc](<https://github.com/arc42/arc42-template/blob/b0620339647143e1f15a689a97e36ab7fd886b74/EN/adoc/10_quality_requirements.adoc>).
 
 ## Diátaxis: bốn loại tài liệu và la bàn phân loại (7/10)
 
@@ -462,6 +494,8 @@ Hồ sơ đầy đủ trong kho: [diataxis](../16-docs-tools/README.md#ch-diatax
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `source/compass.rst`, `source/how-to-guides.rst`, `source/reference.rst`, `source/quality.rst`, `LICENSE.rst`.
 
+Nguồn ghim: [source/compass.rst](<https://github.com/evildmp/diataxis-documentation-framework/blob/957c09ca40b4a1edc23874f713e01937d50d54d5/source/compass.rst>), [source/how-to-guides.rst](<https://github.com/evildmp/diataxis-documentation-framework/blob/957c09ca40b4a1edc23874f713e01937d50d54d5/source/how-to-guides.rst>), [source/reference.rst](<https://github.com/evildmp/diataxis-documentation-framework/blob/957c09ca40b4a1edc23874f713e01937d50d54d5/source/reference.rst>), [source/quality.rst](<https://github.com/evildmp/diataxis-documentation-framework/blob/957c09ca40b4a1edc23874f713e01937d50d54d5/source/quality.rst>).
+
 ## Awesome README: các yếu tố của README tốt, rút từ danh sách tuyển chọn (6/10)
 
 **Là khuôn chuẩn cho:** Danh mục ví dụ README kèm lý do chọn, dùng để học các yếu tố bố cục README.
@@ -472,7 +506,7 @@ Hồ sơ đầy đủ trong kho: [matiassingers-awesome-readme](../08-awesome-li
 
 **Vì sao hay:**
 
-- readme.md liệt kê 143 mục dạng '- [repo](link#readme) - lý do', mỗi lý do nêu yếu tố cụ thể: logo, mô tả rõ, ảnh/GIF, TOC, huy hiệu, hướng dẫn cài đặt.
+- readme.md liệt kê 143 mục dạng `- [repo](link#readme) - lý do`, mỗi lý do nêu yếu tố cụ thể: logo, mô tả rõ, ảnh/GIF, TOC, huy hiệu, hướng dẫn cài đặt.
 - Có mục riêng 'Architecture Examples' (README có sơ đồ kiến trúc) và 'Creating GIFs' (công cụ làm GIF demo).
 - contributing.md đặt quy tắc: mô tả tập trung vào README chứ không phải dự án, do người viết, link dùng neo #readme, xếp thứ tự chữ cái.
 
@@ -487,3 +521,5 @@ Hồ sơ đầy đủ trong kho: [matiassingers-awesome-readme](../08-awesome-li
 **Tránh/giới hạn:** Repo không có giấy phép (API trả null, không thấy file LICENSE): quyền = 0, chỉ học khuôn, không chép văn bản mô tả. Chỉ đọc 2 file nên mức đọc là docs-read; không kiểm chất lượng từng README được dẫn. Huy hiệu ở đầu là hình ngoài; không sao chép logo/icon.png.
 
 Điểm: nổi tiếng 3/3 · chất lượng 1/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `readme.md`, `contributing.md`.
+
+Nguồn ghim: [readme.md](<https://github.com/matiassingers/awesome-readme/blob/49fcdc2e30d9224fca37a03dc30f00c2fa1c3a0c/readme.md>), [contributing.md](<https://github.com/matiassingers/awesome-readme/blob/49fcdc2e30d9224fca37a03dc30f00c2fa1c3a0c/contributing.md>).

@@ -29,6 +29,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 2/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `src/App.jsx`, `src/components/header.jsx`, `src/data/data.json`, `public/css/style.css`.
 
+Nguồn ghim: [src/App.jsx](<https://github.com/issaafalkattan/React-Landing-Page-Template/blob/25b0a543b9d676d85218eb8decf7b20d51008dfb/src/App.jsx>), [src/components/header.jsx](<https://github.com/issaafalkattan/React-Landing-Page-Template/blob/25b0a543b9d676d85218eb8decf7b20d51008dfb/src/components/header.jsx>), [src/data/data.json](<https://github.com/issaafalkattan/React-Landing-Page-Template/blob/25b0a543b9d676d85218eb8decf7b20d51008dfb/src/data/data.json>), [public/css/style.css](<https://github.com/issaafalkattan/React-Landing-Page-Template/blob/25b0a543b9d676d85218eb8decf7b20d51008dfb/public/css/style.css>).
+
 ## odyssey-theme: theme Astro cho website doanh nghiệp, token giao diện bằng biến CSS và bộ chuyển theme có sẵn (8/10)
 
 **Là khuôn chuẩn cho:** khuôn website marketing của công ty: hero văn bản + ảnh, section thẻ, trang landing, blog có tag, trang About/Contact/Legal, cấu hình nav/footer tách file
@@ -53,6 +55,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Hero đang quảng cáo theme và có Plug (showPlug) cần tắt; ảnh trong public/assets/images là tài sản tác giả, thay mới, không sao chép; chưa đọc phần blog/MDX chi tiết.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `src/config/settings.js`, `src/config/nav.js`, `src/styles/theme.css`, `src/components/sections/heros/HomeHeroSection.astro`.
+
+Nguồn ghim: [README.md](<https://github.com/treefarmstudio/odyssey-theme/blob/d191e5715a2519e25be4629b933189c421b30a1a/README.md>), [src/config/settings.js](<https://github.com/treefarmstudio/odyssey-theme/blob/d191e5715a2519e25be4629b933189c421b30a1a/src/config/settings.js>), [src/config/nav.js](<https://github.com/treefarmstudio/odyssey-theme/blob/d191e5715a2519e25be4629b933189c421b30a1a/src/config/nav.js>), [src/styles/theme.css](<https://github.com/treefarmstudio/odyssey-theme/blob/d191e5715a2519e25be4629b933189c421b30a1a/src/styles/theme.css>), [src/components/sections/heros/HomeHeroSection.astro](<https://github.com/treefarmstudio/odyssey-theme/blob/d191e5715a2519e25be4629b933189c421b30a1a/src/components/sections/heros/HomeHeroSection.astro>).
 
 ## astro-theme-stone: theme Astro + Tailwind cho doanh nghiệp, một tông màu stone, sáng/tối, năm trang chuẩn (7/10)
 
@@ -79,6 +83,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `src/pages/index.astro`, `src/components/home/Services.astro`, `tailwind.config.cjs`, `src/layouts/Layout.astro`.
 
+Nguồn ghim: [README.md](<https://github.com/m6v3l9/astro-theme-stone/blob/0fafbf273e2e021f9227c6ba86c1b68d5b1c3935/README.md>), [src/pages/index.astro](<https://github.com/m6v3l9/astro-theme-stone/blob/0fafbf273e2e021f9227c6ba86c1b68d5b1c3935/src/pages/index.astro>), [src/components/home/Services.astro](<https://github.com/m6v3l9/astro-theme-stone/blob/0fafbf273e2e021f9227c6ba86c1b68d5b1c3935/src/components/home/Services.astro>), [tailwind.config.cjs](<https://github.com/m6v3l9/astro-theme-stone/blob/0fafbf273e2e021f9227c6ba86c1b68d5b1c3935/tailwind.config.cjs>), [src/layouts/Layout.astro](<https://github.com/m6v3l9/astro-theme-stone/blob/0fafbf273e2e021f9227c6ba86c1b68d5b1c3935/src/layouts/Layout.astro>).
+
 ## navigator-hugo: theme Hugo cho công ty/doanh nghiệp, mỗi khối trang chủ là partial dữ liệu theo YAML, hai ngôn ngữ en/fr (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang công ty nhiều khối trên Hugo: hero, về chúng tôi, tính năng, quy trình làm việc, portfolio, đội ngũ, bảng giá, cảm nhận, blog, liên hệ
@@ -103,6 +109,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Thư mục exampleSite/public chứa bản dựng sẵn làm repo nặng (hơn 400 tệp); nội dung mẫu Lorem ipsum, ảnh trong static/images thay mới, không sao chép asset gốc; form liên hệ cần PHP/dịch vụ ngoài; chưa kiểm tra a11y.
 
 Điểm: nổi tiếng 1/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `layouts/index.html`, `exampleSite/data/en/service.yml`, `exampleSite/config/_default/params.toml`, `assets/css/style.css`.
+
+Nguồn ghim: [layouts/index.html](<https://github.com/themefisher/navigator-hugo/blob/d32ca1ea2339c02432d5f4d37995174a26d0b70d/layouts/index.html>), [exampleSite/data/en/service.yml](<https://github.com/themefisher/navigator-hugo/blob/d32ca1ea2339c02432d5f4d37995174a26d0b70d/exampleSite/data/en/service.yml>), [exampleSite/config/\_default/params.toml](<https://github.com/themefisher/navigator-hugo/blob/d32ca1ea2339c02432d5f4d37995174a26d0b70d/exampleSite/config/_default/params.toml>), [assets/css/style.css](<https://github.com/themefisher/navigator-hugo/blob/d32ca1ea2339c02432d5f4d37995174a26d0b70d/assets/css/style.css>).
 
 ## vue-quasar-company-profile-website (Kudos): hồ sơ công ty một trang Vue + Quasar với carousel hero và đổi màu chủ đạo (6/10)
 
@@ -129,6 +137,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 2/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `src/pages/Index.vue`, `src/layouts/MainLayout.vue`, `src/css/quasar.variables.sass`, `src/i18n/en-us/index.js`.
 
+Nguồn ghim: [README.md](<https://github.com/mayank091193/vue-quasar-company-profile-website/blob/2cf4fa2b4712a40102326ae82bf0425d18e304b0/README.md>), [src/pages/Index.vue](<https://github.com/mayank091193/vue-quasar-company-profile-website/blob/2cf4fa2b4712a40102326ae82bf0425d18e304b0/src/pages/Index.vue>), [src/layouts/MainLayout.vue](<https://github.com/mayank091193/vue-quasar-company-profile-website/blob/2cf4fa2b4712a40102326ae82bf0425d18e304b0/src/layouts/MainLayout.vue>), [src/css/quasar.variables.sass](<https://github.com/mayank091193/vue-quasar-company-profile-website/blob/2cf4fa2b4712a40102326ae82bf0425d18e304b0/src/css/quasar.variables.sass>), [src/i18n/en-us/index.js](<https://github.com/mayank091193/vue-quasar-company-profile-website/blob/2cf4fa2b4712a40102326ae82bf0425d18e304b0/src/i18n/en-us/index.js>).
+
 ## Collosal: hồ sơ công ty phần mềm Next.js + Tailwind nền tối, thiết kế atomic với 15 trang (6/10)
 
 **Là khuôn chuẩn cho:** khuôn website công ty dịch vụ phần mềm nhiều trang: hero có huy hiệu, ba bước Design/Develop/Ship, bảng giá, dự án, blog, FAQ, báo giá, điều khoản
@@ -153,3 +163,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức, không sao chép mã, nội dung hay asset. Thiết kế UI gốc là của Muhamad Nauval Azhar (Figma Community), mã của Eko Susilo: cả hai bên đều không cấp quyền; Next.js/Tailwind bản cũ; nội dung giả định.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `pages/index.tsx`, `components/templates/PageTemplate/index.tsx`, `components/organisms/NavBar/index.tsx`, `components/molecules/Card/FeatureCard/index.tsx`, `tailwind.config.js`.
+
+Nguồn ghim: [README.md](<https://github.com/rei1406/collosal/blob/798e7a0568089b491c9045f2d999f6de6b16778c/README.md>), [pages/index.tsx](<https://github.com/rei1406/collosal/blob/798e7a0568089b491c9045f2d999f6de6b16778c/pages/index.tsx>), [components/templates/PageTemplate/index.tsx](<https://github.com/rei1406/collosal/blob/798e7a0568089b491c9045f2d999f6de6b16778c/components/templates/PageTemplate/index.tsx>), [components/organisms/NavBar/index.tsx](<https://github.com/rei1406/collosal/blob/798e7a0568089b491c9045f2d999f6de6b16778c/components/organisms/NavBar/index.tsx>), [components/molecules/Card/FeatureCard/index.tsx](<https://github.com/rei1406/collosal/blob/798e7a0568089b491c9045f2d999f6de6b16778c/components/molecules/Card/FeatureCard/index.tsx>), [tailwind.config.js](<https://github.com/rei1406/collosal/blob/798e7a0568089b491c9045f2d999f6de6b16778c/tailwind.config.js>).

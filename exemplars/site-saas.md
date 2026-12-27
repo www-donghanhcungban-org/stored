@@ -33,6 +33,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `template/app/src/landing-page/LandingPage.tsx`, `template/app/src/landing-page/contentSections.tsx`, `template/app/src/landing-page/components/FeaturesGrid.tsx`, `template/app/src/landing-page/components/SchemaMarkup.tsx`, `template/app/src/landing-page/components/FAQ.tsx`, `template/app/src/client/Main.css`.
 
+Nguồn ghim: [template/app/src/landing-page/LandingPage.tsx](<https://github.com/wasp-lang/open-saas/blob/147f8683acd30a21deaacefe94327436ea3f02d8/template/app/src/landing-page/LandingPage.tsx>), [template/app/src/landing-page/contentSections.tsx](<https://github.com/wasp-lang/open-saas/blob/147f8683acd30a21deaacefe94327436ea3f02d8/template/app/src/landing-page/contentSections.tsx>), [template/app/src/landing-page/components/FeaturesGrid.tsx](<https://github.com/wasp-lang/open-saas/blob/147f8683acd30a21deaacefe94327436ea3f02d8/template/app/src/landing-page/components/FeaturesGrid.tsx>), [template/app/src/landing-page/components/SchemaMarkup.tsx](<https://github.com/wasp-lang/open-saas/blob/147f8683acd30a21deaacefe94327436ea3f02d8/template/app/src/landing-page/components/SchemaMarkup.tsx>), [template/app/src/landing-page/components/FAQ.tsx](<https://github.com/wasp-lang/open-saas/blob/147f8683acd30a21deaacefe94327436ea3f02d8/template/app/src/landing-page/components/FAQ.tsx>).
+
 ## SaaS-Boilerplate (landing đa ngôn ngữ, giá lấy từ dữ liệu gói) (9/10)
 
 **Là khuôn chuẩn cho:** khuôn trang SaaS đa ngôn ngữ: Navbar, Hero, Sponsors, Features, Pricing, FAQ, CTA, Footer với chữ nằm hết trong file locale.
@@ -57,6 +59,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Không chép tên, nội dung quảng bá, hình/logo nhà tài trợ. License MIT (Copyright Remi W.). Giao diện mặc định shadcn khá trung tính; chưa đọc Hero.tsx và FAQ.tsx chi tiết.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/[locale]/(marketing)/page.tsx`, `src/templates/Pricing.tsx`, `src/features/billing/PricingCard.tsx`, `src/utils/PricingPlans.ts`, `src/locales/en.json`, `src/templates/Features.tsx`, `src/styles/global.css`.
+
+Nguồn ghim: [src/app/\\[locale\\]/(marketing)/page.tsx](<https://github.com/ixartz/SaaS-Boilerplate/blob/e3952a7ed5b0ef172ac4363c4644b8c334d1094b/src/app/[locale]/(marketing)/page.tsx>), [src/templates/Pricing.tsx](<https://github.com/ixartz/SaaS-Boilerplate/blob/e3952a7ed5b0ef172ac4363c4644b8c334d1094b/src/templates/Pricing.tsx>), [src/features/billing/PricingCard.tsx](<https://github.com/ixartz/SaaS-Boilerplate/blob/e3952a7ed5b0ef172ac4363c4644b8c334d1094b/src/features/billing/PricingCard.tsx>), [src/utils/PricingPlans.ts](<https://github.com/ixartz/SaaS-Boilerplate/blob/e3952a7ed5b0ef172ac4363c4644b8c334d1094b/src/utils/PricingPlans.ts>), [src/locales/en.json](<https://github.com/ixartz/SaaS-Boilerplate/blob/e3952a7ed5b0ef172ac4363c4644b8c334d1094b/src/locales/en.json>).
 
 ## AstroWind (landing SaaS dựng bằng widget Astro + Tailwind 4) (9/10)
 
@@ -85,6 +89,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/pages/homes/saas.astro`, `src/components/ui/WidgetWrapper.astro`, `src/components/widgets/Pricing.astro`, `src/components/CustomStyles.astro`, `src/assets/styles/tailwind.css`, `src/config.yaml`, `LICENSE.md`.
 
+Nguồn ghim: [src/pages/homes/saas.astro](<https://github.com/arthelokyo/astrowind/blob/14e1a691f80548dcc36370847b1a02c0d0b12821/src/pages/homes/saas.astro>), [src/components/ui/WidgetWrapper.astro](<https://github.com/arthelokyo/astrowind/blob/14e1a691f80548dcc36370847b1a02c0d0b12821/src/components/ui/WidgetWrapper.astro>), [src/components/widgets/Pricing.astro](<https://github.com/arthelokyo/astrowind/blob/14e1a691f80548dcc36370847b1a02c0d0b12821/src/components/widgets/Pricing.astro>), [src/components/CustomStyles.astro](<https://github.com/arthelokyo/astrowind/blob/14e1a691f80548dcc36370847b1a02c0d0b12821/src/components/CustomStyles.astro>).
+
 ## next-saas-stripe-starter (marketing lưới rail + trang giá có Stripe) (9/10)
 
 **Là khuôn chuẩn cho:** khuôn trang marketing SaaS dạng giấy kẻ ô với thanh dọc (rail) và trang giá chuyển tháng/năm, giá lấy từ nhà thanh toán.
@@ -112,6 +118,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/(marketing)/page.tsx`, `components/marketing/grid-section.tsx`, `components/marketing/pricing/data.ts`, `components/marketing/pricing/pricing-plans.tsx`, `components/marketing/reveal.tsx`, `app/globals.css`, `config/nav.ts`.
 
+Nguồn ghim: [app/(marketing)/page.tsx](<https://github.com/mickasmt/next-saas-stripe-starter/blob/c6df229ae73c207e87356d5e592779c511a9b56d/app/(marketing)/page.tsx>), [components/marketing/grid-section.tsx](<https://github.com/mickasmt/next-saas-stripe-starter/blob/c6df229ae73c207e87356d5e592779c511a9b56d/components/marketing/grid-section.tsx>), [components/marketing/pricing/data.ts](<https://github.com/mickasmt/next-saas-stripe-starter/blob/c6df229ae73c207e87356d5e592779c511a9b56d/components/marketing/pricing/data.ts>), [components/marketing/reveal.tsx](<https://github.com/mickasmt/next-saas-stripe-starter/blob/c6df229ae73c207e87356d5e592779c511a9b56d/components/marketing/reveal.tsx>), [app/globals.css](<https://github.com/mickasmt/next-saas-stripe-starter/blob/c6df229ae73c207e87356d5e592779c511a9b56d/app/globals.css>).
+
 ## Next.js SaaS Starter (Vercel): landing kèm terminal động và trang giá Stripe (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang chủ SaaS dev-tool: hero hai cột kèm khung terminal, ba cột tính năng, CTA và trang giá hai gói.
@@ -136,6 +144,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Không chép logo Next.js/Vercel hay chữ demo. License MIT (Copyright 2025 Vercel). Chữ trên trang là demo; màu cam và bố cục khá mặc định. Chỉ đọc mã, chưa dựng.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `app/(dashboard)/page.tsx`, `app/(dashboard)/terminal.tsx`, `app/(dashboard)/pricing/page.tsx`, `app/(dashboard)/layout.tsx`, `app/globals.css`.
+
+Nguồn ghim: [app/(dashboard)/page.tsx](<https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/app/(dashboard)/page.tsx>), [app/(dashboard)/terminal.tsx](<https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/app/(dashboard)/terminal.tsx>), [app/(dashboard)/pricing/page.tsx](<https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/app/(dashboard)/pricing/page.tsx>), [app/globals.css](<https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/app/globals.css>).
 
 ## shadcn-landing-page (leoMirandaa) - landing SaaS một trang (8/10)
 
@@ -164,6 +174,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/App.tsx`, `src/components/Pricing.tsx`, `src/components/Hero.tsx`, `src/components/Navbar.tsx`, `tailwind.config.js`, `src/index.css`, `index.html`, `LICENSE`.
 
+Nguồn ghim: [src/App.tsx](<https://github.com/leoMirandaa/shadcn-landing-page/blob/ae3716dbce5c8a26815222bb743994b5717938f1/src/App.tsx>), [src/components/Pricing.tsx](<https://github.com/leoMirandaa/shadcn-landing-page/blob/ae3716dbce5c8a26815222bb743994b5717938f1/src/components/Pricing.tsx>), [tailwind.config.js](<https://github.com/leoMirandaa/shadcn-landing-page/blob/ae3716dbce5c8a26815222bb743994b5717938f1/tailwind.config.js>).
+
 ## next-saas-starter (Blazity) - landing SaaS nhiều trang với styled-components (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang SaaS nhiều trang (home, pricing, features, blog, contact) với theme sáng/tối bằng biến RGB và responsive bằng helper media()
@@ -190,6 +202,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Không sao chép các SVG minh hoạ lớn (HeroIllustation.tsx, NotFoundIllustration.tsx), logo, font Poppins theo điều khoản riêng, văn bản Lorem ipsum. MIT (Copyright 2021 Blazity) yêu cầu giữ thông báo bản quyền. styled-components và Pages Router là cách cũ; chưa kiểm khả năng chạy với Next/React phiên bản hiện tại và chưa kiểm a11y chi tiết.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `components/GlobalStyles.tsx`, `components/Button.tsx`, `components/PricingCard.tsx`, `views/HomePage/Hero.tsx`, `views/PricingPage/PricingTablesSection.tsx`, `pages/index.tsx`, `utils/media.ts`, `LICENSE`.
+
+Nguồn ghim: [components/GlobalStyles.tsx](<https://github.com/Blazity/next-saas-starter/blob/502d8f519dc1f55486cfe942026cd06d4ae2ad3e/components/GlobalStyles.tsx>), [components/PricingCard.tsx](<https://github.com/Blazity/next-saas-starter/blob/502d8f519dc1f55486cfe942026cd06d4ae2ad3e/components/PricingCard.tsx>), [views/HomePage/Hero.tsx](<https://github.com/Blazity/next-saas-starter/blob/502d8f519dc1f55486cfe942026cd06d4ae2ad3e/views/HomePage/Hero.tsx>).
 
 ## startup-nextjs (NextJSTemplates) - template startup/SaaS Next.js App Router, Tailwind v4 (8/10)
 
@@ -218,6 +232,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/styles/index.css`, `src/app/page.tsx`, `src/app/layout.tsx`, `src/components/Pricing/PricingBox.tsx`, `src/components/Features/featuresData.tsx`, `src/components/Common/SectionTitle.tsx`, `LICENSE`.
 
+Nguồn ghim: [src/styles/index.css](<https://github.com/NextJSTemplates/startup-nextjs/blob/857b08bd0b281f4fe40e29c1fc6cb4687e391235/src/styles/index.css>), [src/app/page.tsx](<https://github.com/NextJSTemplates/startup-nextjs/blob/857b08bd0b281f4fe40e29c1fc6cb4687e391235/src/app/page.tsx>), [src/components/Common/SectionTitle.tsx](<https://github.com/NextJSTemplates/startup-nextjs/blob/857b08bd0b281f4fe40e29c1fc6cb4687e391235/src/components/Common/SectionTitle.tsx>).
+
 ## ScrewFast - template Astro + Tailwind v4 (landing, blog, sản phẩm, docs, đa ngôn ngữ) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn website giới thiệu sản phẩm/dịch vụ dạng nhiều trang trên Astro: bộ section tách theo nhóm, nội dung ở content collection và bảng copy i18n en/fr, SEO đầy đủ
@@ -245,6 +261,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AI_GUIDE.md`, `src/content.config.ts`, `src/components/Meta.astro`, `src/utils/metadata.ts`, `src/middleware.ts`, `src/assets/styles/global.css`, `src/data_files/pricing.json`, `astro.config.mjs`, `LICENSE`.
 
+Nguồn ghim: [AI\_GUIDE.md](<https://github.com/mearashadowfax/ScrewFast/blob/66e199055d03043a1757184ccff6872698a385d0/AI_GUIDE.md>), [src/content.config.ts](<https://github.com/mearashadowfax/ScrewFast/blob/66e199055d03043a1757184ccff6872698a385d0/src/content.config.ts>), [src/components/Meta.astro](<https://github.com/mearashadowfax/ScrewFast/blob/66e199055d03043a1757184ccff6872698a385d0/src/components/Meta.astro>), [src/assets/styles/global.css](<https://github.com/mearashadowfax/ScrewFast/blob/66e199055d03043a1757184ccff6872698a385d0/src/assets/styles/global.css>).
+
 ## Play Tailwind (TailGrids) - landing SaaS một trang có tối/sáng (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang landing SaaS/startup nhiều trang tĩnh (hero nền màu chủ đạo, tính năng, giá, đánh giá, đội ngũ, liên hệ) bằng HTML + Tailwind 4 với token trong khối @theme
@@ -270,6 +288,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Không sao chép logo, ảnh, SVG minh họa, văn bản mẫu (Lorem ipsum) hay tên thương hiệu TailGrids/Play. MIT (Copyright 2023 TailGrids) yêu cầu giữ thông báo bản quyền khi dùng lại mã. Mã chèn thư viện cũ (wow.min.js, swiper) và logo đổi bằng JS cứng đường dẫn; trang chưa kiểm a11y (nhiều ảnh alt='logo').
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/input.css`, `index.html`, `assets/js/main.js`, `LICENSE`.
+
+Nguồn ghim: [src/input.css](<https://github.com/TailGrids/play-tailwind/blob/05f872b026622e026c75f656d7fa537494e6f379/src/input.css>), [index.html](<https://github.com/TailGrids/play-tailwind/blob/05f872b026622e026c75f656d7fa537494e6f379/index.html>), [assets/js/main.js](<https://github.com/TailGrids/play-tailwind/blob/05f872b026622e026c75f656d7fa537494e6f379/assets/js/main.js>).
 
 ## Dashwind (daisyUI admin) - drawer trái/phải, modal và thông báo qua slice (8/10)
 
@@ -297,6 +317,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/containers/Layout.js`, `src/containers/PageContent.js`, `src/routes/sidebar.js`, `src/features/common/modalSlice.js`, `src/utils/globalConstantUtil.js`, `src/features/dashboard/components/DashboardStats.js`, `tailwind.config.js`, `LICENSE.md`.
 
+Nguồn ghim: [src/containers/Layout.js](<https://github.com/robbins23/daisyui-admin-dashboard-template/blob/0d119454b92b3a5210970b2c0b7d3d8e22e3e71a/src/containers/Layout.js>), [src/features/common/modalSlice.js](<https://github.com/robbins23/daisyui-admin-dashboard-template/blob/0d119454b92b3a5210970b2c0b7d3d8e22e3e71a/src/features/common/modalSlice.js>), [src/utils/globalConstantUtil.js](<https://github.com/robbins23/daisyui-admin-dashboard-template/blob/0d119454b92b3a5210970b2c0b7d3d8e22e3e71a/src/utils/globalConstantUtil.js>), [tailwind.config.js](<https://github.com/robbins23/daisyui-admin-dashboard-template/blob/0d119454b92b3a5210970b2c0b7d3d8e22e3e71a/tailwind.config.js>).
+
 ## SaaSy Dark (awesome-landing-pages) - landing tối, hiện dần bằng GSAP (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang landing SaaS nền đen một trang HTML/Tailwind tiền tố tw-, hero có ảnh dashboard, băng logo khách hàng cuộn, hiệu ứng reveal bằng GSAP ScrollTrigger
@@ -322,6 +344,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Không sao chép logo hãng (google, microsoft, adobe, airbnb, stripe, reddit trong assets), ảnh dashboard, chữ mẫu Lorem ipsum. MIT (Copyright 2024 Paul); mỗi template có thể kèm license riêng (pixaai có license.txt) nên kiểm trước khi lấy template khác. Hero cố định 80px leading trên tiêu đề viết hoa dễ tràn; không có prefers-reduced-motion.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/saas/SaaSyDark/index.html`, `src/saas/SaaSyDark/css/index.css`, `src/saas/SaaSyDark/index.js`, `src/saas/SaaSyDark/tailwind.config.js`, `license.txt`.
+
+Nguồn ghim: [src/saas/SaaSyDark/index.html](<https://github.com/PaulleDemon/awesome-landing-pages/blob/6b3b758aa6038333f8673640902d3d8387653be1/src/saas/SaaSyDark/index.html>), [src/saas/SaaSyDark/index.js](<https://github.com/PaulleDemon/awesome-landing-pages/blob/6b3b758aa6038333f8673640902d3d8387653be1/src/saas/SaaSyDark/index.js>), [src/saas/SaaSyDark/css/index.css](<https://github.com/PaulleDemon/awesome-landing-pages/blob/6b3b758aa6038333f8673640902d3d8387653be1/src/saas/SaaSyDark/css/index.css>), [src/saas/SaaSyDark/tailwind.config.js](<https://github.com/PaulleDemon/awesome-landing-pages/blob/6b3b758aa6038333f8673640902d3d8387653be1/src/saas/SaaSyDark/tailwind.config.js>).
 
 ## Launch UI - bộ section landing React + shadcn/ui (8/10)
 
@@ -349,6 +373,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/page.tsx`, `app/globals.css`, `components/sections/hero/default.tsx`, `components/sections/pricing/default.tsx`, `components/ui/section.tsx`, `config/site.ts`, `LICENSE.md`.
 
+Nguồn ghim: [app/page.tsx](<https://github.com/launch-ui/launch-ui/blob/9387bec9436335ef9a109a2efe7fbe7631976158/app/page.tsx>), [app/globals.css](<https://github.com/launch-ui/launch-ui/blob/9387bec9436335ef9a109a2efe7fbe7631976158/app/globals.css>), [components/sections/hero/default.tsx](<https://github.com/launch-ui/launch-ui/blob/9387bec9436335ef9a109a2efe7fbe7631976158/components/sections/hero/default.tsx>), [components/sections/pricing/default.tsx](<https://github.com/launch-ui/launch-ui/blob/9387bec9436335ef9a109a2efe7fbe7631976158/components/sections/pricing/default.tsx>).
+
 ## Flowbite Astro Admin Dashboard - khung quản trị sidebar/stacked + CRUD (8/10)
 
 **Là khuôn chuẩn cho:** khuôn khung trang quản trị (thanh trên + sidebar 64 hoặc bố cục stacked), bảng CRUD, trang đăng nhập/lỗi/giá, dùng lại cho mọi ngành cần backoffice
@@ -374,6 +400,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Không sao chép logo/ảnh/avatar/nội dung chữ của Flowbite hay tài sản từ flowbite-admin-dashboard.vercel.app (REMOTE\_ASSETS\_BASE\_URL). MIT (Copyright 2023 Bergside Inc.). File module rất dài (DashBoard.astro 3424 dòng, SVG nhúng thẳng) khó bảo trì; dữ liệu dùng faker ngẫu nhiên khi RANDOMIZE; chưa kiểm responsive thật.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/LayoutSidebar.astro`, `src/app/LayoutCommon.astro`, `src/app/SideBar.astro`, `src/app/constants.ts`, `src/pages/crud/users.astro`, `src/pages/api/[...entity].ts`, `src/services/users.ts`, `src/types/entities.ts`, `tailwind.config.cjs`, `LICENSE`.
+
+Nguồn ghim: [src/app/LayoutSidebar.astro](<https://github.com/themesberg/flowbite-astro-admin-dashboard/blob/478b5ae818b31af10f01fd08a6a49624235d6933/src/app/LayoutSidebar.astro>), [src/app/LayoutCommon.astro](<https://github.com/themesberg/flowbite-astro-admin-dashboard/blob/478b5ae818b31af10f01fd08a6a49624235d6933/src/app/LayoutCommon.astro>), [src/pages/api/%5B...entity%5D.ts](<https://github.com/themesberg/flowbite-astro-admin-dashboard/blob/478b5ae818b31af10f01fd08a6a49624235d6933/src/pages/api/%5B...entity%5D.ts>), [src/types/entities.ts](<https://github.com/themesberg/flowbite-astro-admin-dashboard/blob/478b5ae818b31af10f01fd08a6a49624235d6933/src/types/entities.ts>).
 
 ## Shadboard - dashboard Next.js có i18n/RTL, đổi chủ đề và bố cục lúc chạy (8/10)
 
@@ -401,6 +429,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `full-kit/src/configs/i18n.ts`, `full-kit/src/configs/themes.ts`, `full-kit/src/app/themes.css`, `full-kit/src/contexts/settings-context.tsx`, `full-kit/src/data/navigations.ts`, `full-kit/src/app/[lang]/layout.tsx`, `LICENSE`.
 
+Nguồn ghim: [full-kit/src/configs/i18n.ts](<https://github.com/Qualiora/shadboard/blob/d56d92e391c7e955ac371c7e0db4941be02a354f/full-kit/src/configs/i18n.ts>), [full-kit/src/configs/themes.ts](<https://github.com/Qualiora/shadboard/blob/d56d92e391c7e955ac371c7e0db4941be02a354f/full-kit/src/configs/themes.ts>), [full-kit/src/contexts/settings-context.tsx](<https://github.com/Qualiora/shadboard/blob/d56d92e391c7e955ac371c7e0db4941be02a354f/full-kit/src/contexts/settings-context.tsx>), [full-kit/src/data/navigations.ts](<https://github.com/Qualiora/shadboard/blob/d56d92e391c7e955ac371c7e0db4941be02a354f/full-kit/src/data/navigations.ts>).
+
 ## Astro Landing Page (mhyfritz) - landing dùng token chủ đề CSS variable (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang landing một trang bằng Astro + Tailwind với đổi sáng/tối qua data-theme, nội dung showcase là collection JSON có kiểm schema
@@ -427,6 +457,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/pages/index.astro`, `src/styles/theme.css`, `tailwind.config.cjs`, `src/content/config.ts`, `src/components/header.astro`, `src/components/features.astro`, `src/components/showcase.astro`, `src/content/showcase/corset.json`, `LICENSE`.
 
+Nguồn ghim: [src/pages/index.astro](<https://github.com/mhyfritz/astro-landing-page/blob/987617a50863d31bb865ee531391a191d74a878a/src/pages/index.astro>), [src/styles/theme.css](<https://github.com/mhyfritz/astro-landing-page/blob/987617a50863d31bb865ee531391a191d74a878a/src/styles/theme.css>), [tailwind.config.cjs](<https://github.com/mhyfritz/astro-landing-page/blob/987617a50863d31bb865ee531391a191d74a878a/tailwind.config.cjs>), [src/content/config.ts](<https://github.com/mhyfritz/astro-landing-page/blob/987617a50863d31bb865ee531391a191d74a878a/src/content/config.ts>).
+
 ## React Landing Page Template 2021 - nội dung trong config JSON (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang landing SaaS Next.js mà toàn bộ chữ/liên kết nằm ở một file config JSON, các section hiện dần khi cuộn tới
@@ -451,6 +483,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Không sao chép ảnh, logo, chữ mặc định trong index.json. MIT (Copyright 2020 Remi W.). Tailwind cấu hình kiểu cũ (mode: 'jit', purge) và darkMode: false: không có chế độ tối; dùng framer-motion không kiểm prefers-reduced-motion.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/pages/index.tsx`, `src/config/index.json`, `src/components/LazyShow.tsx`, `src/components/MainHero.tsx`, `src/components/Features.tsx`, `src/components/Pricing.tsx`, `tailwind.config.js`, `LICENSE`.
+
+Nguồn ghim: [src/config/index.json](<https://github.com/issaafalkattan/react-landing-page-template-2021/blob/6f2ca553d524d26682125c21bcbf12a8009c0441/src/config/index.json>), [src/pages/index.tsx](<https://github.com/issaafalkattan/react-landing-page-template-2021/blob/6f2ca553d524d26682125c21bcbf12a8009c0441/src/pages/index.tsx>), [src/components/LazyShow.tsx](<https://github.com/issaafalkattan/react-landing-page-template-2021/blob/6f2ca553d524d26682125c21bcbf12a8009c0441/src/components/LazyShow.tsx>), [tailwind.config.js](<https://github.com/issaafalkattan/react-landing-page-template-2021/blob/6f2ca553d524d26682125c21bcbf12a8009c0441/tailwind.config.js>).
 
 ## Play Bootstrap (UIdeck) - landing SCSS tách file theo section (8/10)
 
@@ -477,6 +511,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `assets/scss/ud-styles.scss`, `assets/scss/_variables.scss`, `assets/scss/_pricing.scss`, `assets/scss/_header.scss`, `assets/scss/_mixin.scss`, `index.html`, `LICENCE`.
 
+Nguồn ghim: [assets/scss/ud-styles.scss](<https://github.com/uideck/play-bootstrap/blob/96e57206252039b92ea5bfe84c71fbfd0c29a19c/assets/scss/ud-styles.scss>), [assets/scss/\_variables.scss](<https://github.com/uideck/play-bootstrap/blob/96e57206252039b92ea5bfe84c71fbfd0c29a19c/assets/scss/_variables.scss>), [assets/scss/\_pricing.scss](<https://github.com/uideck/play-bootstrap/blob/96e57206252039b92ea5bfe84c71fbfd0c29a19c/assets/scss/_pricing.scss>), [index.html](<https://github.com/uideck/play-bootstrap/blob/96e57206252039b92ea5bfe84c71fbfd0c29a19c/index.html>).
+
 ## Play Next.js - dữ liệu giá có kiểu nối Stripe Checkout (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang giá SaaS Next.js: dữ liệu gói kiểu hóa (đơn vị cent) -> thẻ giá -> POST tạo phiên thanh toán, cùng khuôn dữ liệu menu/section
@@ -501,6 +537,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Cùng thiết kế với play-tailwind (bản port): không sao chép ảnh, logo, chữ Play/NextJSTemplates. MIT (Copyright 2023 Next.js Templates). priceId trong pricingData.ts là ID Stripe mẫu, phải thay bằng của bạn; PricingBox cố định chữ 'Per Month' dù gói có thể là mua một lần; chưa kiểm route /api/payment.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/types/price.ts`, `src/stripe/pricingData.ts`, `src/components/Pricing/index.tsx`, `src/components/Pricing/PricingBox.tsx`, `src/components/Header/menuData.tsx`, `src/styles/index.css`, `LICENSE`.
+
+Nguồn ghim: [src/types/price.ts](<https://github.com/NextJSTemplates/play-nextjs/blob/f0a5c55ef1d6198c41ac6354595adadc4c41b924/src/types/price.ts>), [src/stripe/pricingData.ts](<https://github.com/NextJSTemplates/play-nextjs/blob/f0a5c55ef1d6198c41ac6354595adadc4c41b924/src/stripe/pricingData.ts>), [src/components/Pricing/PricingBox.tsx](<https://github.com/NextJSTemplates/play-nextjs/blob/f0a5c55ef1d6198c41ac6354595adadc4c41b924/src/components/Pricing/PricingBox.tsx>), [src/styles/index.css](<https://github.com/NextJSTemplates/play-nextjs/blob/f0a5c55ef1d6198c41ac6354595adadc4c41b924/src/styles/index.css>).
 
 ## Admin One React Tailwind (JustBoil) - hệ màu theo khóa và hai kiểu aside (8/10)
 
@@ -528,6 +566,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/_lib/colors.ts`, `css/main.css`, `css/styles/_white.css`, `app/dashboard/layout.tsx`, `app/dashboard/_lib/menuAside.ts`, `app/_components/CardBox/Widget.tsx`, `app/_stores/darkModeSlice.ts`, `LICENSE`.
 
+Nguồn ghim: [app/\_lib/colors.ts](<https://github.com/justboil/admin-one-react-tailwind/blob/251841fff0a36e4ac1eb96836adcd2858a66c3ac/app/_lib/colors.ts>), [css/main.css](<https://github.com/justboil/admin-one-react-tailwind/blob/251841fff0a36e4ac1eb96836adcd2858a66c3ac/css/main.css>), [css/styles/\_white.css](<https://github.com/justboil/admin-one-react-tailwind/blob/251841fff0a36e4ac1eb96836adcd2858a66c3ac/css/styles/_white.css>), [app/dashboard/layout.tsx](<https://github.com/justboil/admin-one-react-tailwind/blob/251841fff0a36e4ac1eb96836adcd2858a66c3ac/app/dashboard/layout.tsx>).
+
 ## ShrimpReel - site SaaS tạo video AI: skin CSS variable, nội dung tách ngôn ngữ, banner đồng ý (8/10)
 
 **Là khuôn chuẩn cho:** khuôn site SaaS có trả tiền theo credit: giao diện theo skin biến CSS, chữ tách chunk theo ngôn ngữ, bảng giá gói + gói lẻ, banner đồng ý theo vùng
@@ -554,6 +594,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/styles.css`, `src/lib/i18n.ts`, `src/components/Pricing.tsx`, `src/components/ConsentBanner.tsx`, `src/components/Faq.tsx`, `README.md`, `LICENSE`.
 
+Nguồn ghim: [src/styles.css](<https://github.com/qianshuixia/shrimpreel/blob/6283f71d236b4a04426ad1ec282f1f4cbf11513a/src/styles.css>), [src/lib/i18n.ts](<https://github.com/qianshuixia/shrimpreel/blob/6283f71d236b4a04426ad1ec282f1f4cbf11513a/src/lib/i18n.ts>), [src/components/Pricing.tsx](<https://github.com/qianshuixia/shrimpreel/blob/6283f71d236b4a04426ad1ec282f1f4cbf11513a/src/components/Pricing.tsx>), [src/components/ConsentBanner.tsx](<https://github.com/qianshuixia/shrimpreel/blob/6283f71d236b4a04426ad1ec282f1f4cbf11513a/src/components/ConsentBanner.tsx>).
+
 ## CMSaasStarter (SvelteKit + DaisyUI: bảng giá và blog nhẹ) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang SaaS nhẹ bằng SvelteKit: navbar daisyUI, bảng giá điều khiển bằng dữ liệu, blog danh sách khai báo trong một file.
@@ -579,6 +621,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Không chép logo, tên và nội dung demo. License MIT. Giao diện khá đơn giản; chưa đọc trang landing +page.svelte và phần account kỹ; ID giá Stripe trong repo là dữ liệu demo, không dùng.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app.css`, `src/routes/(marketing)/pricing/pricing_plans.ts`, `src/routes/(marketing)/pricing/pricing_module.svelte`, `src/routes/(marketing)/+layout.svelte`, `src/routes/(marketing)/blog/posts.ts`, `src/config.ts`.
+
+Nguồn ghim: [src/app.css](<https://github.com/scosman/CMSaasStarter/blob/2e61406c0764585031b40e657ebebf50187c8429/src/app.css>), [src/routes/(marketing)/pricing/pricing\_plans.ts](<https://github.com/scosman/CMSaasStarter/blob/2e61406c0764585031b40e657ebebf50187c8429/src/routes/(marketing)/pricing/pricing_plans.ts>), [src/routes/(marketing)/pricing/pricing\_module.svelte](<https://github.com/scosman/CMSaasStarter/blob/2e61406c0764585031b40e657ebebf50187c8429/src/routes/(marketing)/pricing/pricing_module.svelte>), [src/routes/(marketing)/+layout.svelte](<https://github.com/scosman/CMSaasStarter/blob/2e61406c0764585031b40e657ebebf50187c8429/src/routes/(marketing)/+layout.svelte>).
 
 ## Makerkit Lite (marketing + khung app đổi sidebar/header theo cấu hình) (7/10)
 
@@ -607,6 +651,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `apps/web/app/(marketing)/page.tsx`, `apps/web/app/home/layout.tsx`, `apps/web/config/navigation.config.tsx`, `apps/web/styles/theme.css`, `LICENSE`.
 
+Nguồn ghim: [apps/web/app/(marketing)/page.tsx](<https://github.com/makerkit/nextjs-saas-starter-kit-lite/blob/9ff430df9c58516add0136bd01ed800ce551675e/apps/web/app/(marketing)/page.tsx>), [apps/web/app/home/layout.tsx](<https://github.com/makerkit/nextjs-saas-starter-kit-lite/blob/9ff430df9c58516add0136bd01ed800ce551675e/apps/web/app/home/layout.tsx>), [apps/web/config/navigation.config.tsx](<https://github.com/makerkit/nextjs-saas-starter-kit-lite/blob/9ff430df9c58516add0136bd01ed800ce551675e/apps/web/config/navigation.config.tsx>), [apps/web/styles/theme.css](<https://github.com/makerkit/nextjs-saas-starter-kit-lite/blob/9ff430df9c58516add0136bd01ed800ce551675e/apps/web/styles/theme.css>).
+
 ## TailNext (Next.js 14+ Tailwind 4 trang SaaS dạng widget) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang SaaS marketing nhiều trang (home, pricing, about, faqs, contact, blog) dựng từ các widget nhận props và tệp dữ liệu nội dung tách riêng
@@ -633,6 +679,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Không sao chép ảnh, logo, văn bản và nội dung mẫu trong src/shared/data. License MIT (LICENSE.md, tác giả Arthelokyo): giữ thông báo bản quyền nếu chép mã. Chưa kiểm hiệu năng, a11y thực tế của từng widget.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/page.tsx`, `src/components/common/WidgetWrapper.tsx`, `src/components/widgets/Pricing.tsx`, `src/assets/styles/base.css`, `LICENSE.md`.
+
+Nguồn ghim: [app/page.tsx](<https://github.com/arthelokyo/tailnext/blob/bad459314c915bc1424045523a23360eee2aed6e/app/page.tsx>), [src/components/common/WidgetWrapper.tsx](<https://github.com/arthelokyo/tailnext/blob/bad459314c915bc1424045523a23360eee2aed6e/src/components/common/WidgetWrapper.tsx>), [src/components/widgets/Pricing.tsx](<https://github.com/arthelokyo/tailnext/blob/bad459314c915bc1424045523a23360eee2aed6e/src/components/widgets/Pricing.tsx>), [src/assets/styles/base.css](<https://github.com/arthelokyo/tailnext/blob/bad459314c915bc1424045523a23360eee2aed6e/src/assets/styles/base.css>).
 
 ## Tailcast (Astro + Tailwind 4 landing SaaS nền tối) (7/10)
 
@@ -661,6 +709,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/styles/Theme.css`, `src/pages/index.astro`, `src/components/Pricing.astro`, `src/layouts/Layout.astro`, `src/components/BentoFeatures.astro`, `license`.
 
+Nguồn ghim: [src/styles/Theme.css](<https://github.com/matt765/Tailcast/blob/85843e5feaa46bdee05e180cf0c76f12408d7557/src/styles/Theme.css>), [src/pages/index.astro](<https://github.com/matt765/Tailcast/blob/85843e5feaa46bdee05e180cf0c76f12408d7557/src/pages/index.astro>), [src/components/Pricing.astro](<https://github.com/matt765/Tailcast/blob/85843e5feaa46bdee05e180cf0c76f12408d7557/src/components/Pricing.astro>), [src/layouts/Layout.astro](<https://github.com/matt765/Tailcast/blob/85843e5feaa46bdee05e180cf0c76f12408d7557/src/layouts/Layout.astro>), [src/components/BentoFeatures.astro](<https://github.com/matt765/Tailcast/blob/85843e5feaa46bdee05e180cf0c76f12408d7557/src/components/BentoFeatures.astro>).
+
 ## ConvertFast UI (khối landing shadcn theo segment) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn thư viện khối landing SaaS (hero, logo cloud, feature, bento, pricing, faq, stats, newsletter, footer) dựng trên shadcn/ui, có hai phong cách đổi qua tham số
@@ -687,6 +737,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Không sao chép ảnh app screenshot, gradient SVG, tên và văn bản ConvertFast trong hero/pricing. License MIT (LICENSE, tác giả Hao Chen). Chưa kiểm a11y của từng segment và các khối trong thư mục editorial.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/segments/src/App.tsx`, `packages/segments/src/segments/pricing.tsx`, `packages/segments/src/segments/hero-section.tsx`, `packages/segments/src/index.css`, `packages/segments/tailwind.config.js`, `LICENSE`.
+
+Nguồn ghim: [packages/segments/src/App.tsx](<https://github.com/ObservedObserver/convertfast-ui/blob/9faf87f150ab26e8d323631a6886030513a922a4/packages/segments/src/App.tsx>), [packages/segments/src/segments/pricing.tsx](<https://github.com/ObservedObserver/convertfast-ui/blob/9faf87f150ab26e8d323631a6886030513a922a4/packages/segments/src/segments/pricing.tsx>), [packages/segments/src/segments/hero-section.tsx](<https://github.com/ObservedObserver/convertfast-ui/blob/9faf87f150ab26e8d323631a6886030513a922a4/packages/segments/src/segments/hero-section.tsx>), [packages/segments/src/index.css](<https://github.com/ObservedObserver/convertfast-ui/blob/9faf87f150ab26e8d323631a6886030513a922a4/packages/segments/src/index.css>).
 
 ## Paddle Next.js starter (checkout và dashboard tài khoản) (7/10)
 
@@ -715,6 +767,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/components/checkout/price-section.tsx`, `src/components/checkout/checkout-contents.tsx`, `src/app/checkout/[priceId]/page.tsx`, `src/components/dashboard/layout/dashboard-layout.tsx`, `src/components/dashboard/landing/dashboard-landing-page.tsx`, `src/components/dashboard/landing/components/dashboard-usage-card-group.tsx`, `LICENSE`.
 
+Nguồn ghim: [src/components/checkout/price-section.tsx](<https://github.com/PaddleHQ/paddle-nextjs-starter-kit/blob/da90482f8416f0e54a24991200e168496fce94b7/src/components/checkout/price-section.tsx>), [src/app/checkout/%5BpriceId%5D/page.tsx](<https://github.com/PaddleHQ/paddle-nextjs-starter-kit/blob/da90482f8416f0e54a24991200e168496fce94b7/src/app/checkout/%5BpriceId%5D/page.tsx>), [src/components/dashboard/layout/dashboard-layout.tsx](<https://github.com/PaddleHQ/paddle-nextjs-starter-kit/blob/da90482f8416f0e54a24991200e168496fce94b7/src/components/dashboard/layout/dashboard-layout.tsx>), [src/components/dashboard/landing/dashboard-landing-page.tsx](<https://github.com/PaddleHQ/paddle-nextjs-starter-kit/blob/da90482f8416f0e54a24991200e168496fce94b7/src/components/dashboard/landing/dashboard-landing-page.tsx>).
+
 ## Paddle Next.js starter (landing + bảng giá theo vùng) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang SaaS gồm hero, bảng giá ba bậc có công tắc tháng/năm và giá theo quốc gia, nền gradient
@@ -741,6 +795,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Không sao chép logo, icon bậc giá, tên AeroEdit hay các priceId/khóa mẫu. License Apache-2.0 (LICENSE): giữ thông báo và NOTICE nếu có khi chép. Chưa kiểm luồng webhook, chỉ đọc phần giao diện.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/constants/pricing-tier.ts`, `src/constants/billing-frequency.ts`, `src/components/home/pricing/pricing.tsx`, `src/components/home/pricing/price-cards.tsx`, `src/components/home/pricing/price-amount.tsx`, `src/components/home/home-page.tsx`, `LICENSE`.
+
+Nguồn ghim: [src/constants/pricing-tier.ts](<https://github.com/PaddleHQ/paddle-nextjs-starter-kit/blob/da90482f8416f0e54a24991200e168496fce94b7/src/constants/pricing-tier.ts>), [src/components/home/pricing/price-cards.tsx](<https://github.com/PaddleHQ/paddle-nextjs-starter-kit/blob/da90482f8416f0e54a24991200e168496fce94b7/src/components/home/pricing/price-cards.tsx>), [src/components/home/pricing/price-amount.tsx](<https://github.com/PaddleHQ/paddle-nextjs-starter-kit/blob/da90482f8416f0e54a24991200e168496fce94b7/src/components/home/pricing/price-amount.tsx>), [src/components/home/home-page.tsx](<https://github.com/PaddleHQ/paddle-nextjs-starter-kit/blob/da90482f8416f0e54a24991200e168496fce94b7/src/components/home/home-page.tsx>).
 
 ## TailAdmin Vue (khung dashboard Vue 3 + Tailwind 4) (7/10)
 
@@ -769,6 +825,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/assets/main.css`, `src/components/layout/app-layout/sidebar/AppSidebar.vue`, `src/components/layout/app-layout/sidebar/data.ts`, `src/composables/useTheme.ts`, `src/components/main/dashboard/ecommerce/metrics/MetricCard.vue`, `LICENSE`.
 
+Nguồn ghim: [src/assets/main.css](<https://github.com/TailAdmin/vue-tailwind-admin-dashboard/blob/a129ef53946f24eb69cd19bd1819bac869cc27de/src/assets/main.css>), [src/components/layout/app-layout/sidebar/AppSidebar.vue](<https://github.com/TailAdmin/vue-tailwind-admin-dashboard/blob/a129ef53946f24eb69cd19bd1819bac869cc27de/src/components/layout/app-layout/sidebar/AppSidebar.vue>), [src/components/layout/app-layout/sidebar/data.ts](<https://github.com/TailAdmin/vue-tailwind-admin-dashboard/blob/a129ef53946f24eb69cd19bd1819bac869cc27de/src/components/layout/app-layout/sidebar/data.ts>), [src/composables/useTheme.ts](<https://github.com/TailAdmin/vue-tailwind-admin-dashboard/blob/a129ef53946f24eb69cd19bd1819bac869cc27de/src/composables/useTheme.ts>), [src/components/main/dashboard/ecommerce/metrics/MetricCard.vue](<https://github.com/TailAdmin/vue-tailwind-admin-dashboard/blob/a129ef53946f24eb69cd19bd1819bac869cc27de/src/components/main/dashboard/ecommerce/metrics/MetricCard.vue>).
+
 ## Electrik (Laravel Blade/Livewire: giao diện thuê bao đa team, thương hiệu theo team) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn giao diện SaaS Laravel gồm khung app có sidebar hai tầng, trang giá, billing và đổi màu thương hiệu theo từng team
@@ -795,6 +853,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Không sao chép tên, logo (brand-mark), văn bản Electrik; các thành phần x-slate::\* là gói UI khác cần xem license riêng. License MIT (LICENSE, Neeraj Kumar). Chưa kiểm hiệu năng Livewire hay a11y chi tiết.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `resources/views/components/brand-styles.blade.php`, `resources/views/components/layouts/app.blade.php`, `resources/views/components/page-header.blade.php`, `resources/views/livewire/pricing.blade.php`, `LICENSE`.
+
+Nguồn ghim: [resources/views/components/brand-styles.blade.php](<https://github.com/electrikhq/electrik/blob/3ab0220fbea4130b6839871790f776c3cf6dcefb/resources/views/components/brand-styles.blade.php>), [resources/views/components/layouts/app.blade.php](<https://github.com/electrikhq/electrik/blob/3ab0220fbea4130b6839871790f776c3cf6dcefb/resources/views/components/layouts/app.blade.php>), [resources/views/components/page-header.blade.php](<https://github.com/electrikhq/electrik/blob/3ab0220fbea4130b6839871790f776c3cf6dcefb/resources/views/components/page-header.blade.php>), [resources/views/livewire/pricing.blade.php](<https://github.com/electrikhq/electrik/blob/3ab0220fbea4130b6839871790f776c3cf6dcefb/resources/views/livewire/pricing.blade.php>).
 
 ## Next.js Landing Page Starter (landing một trang tối giản) (6/10)
 
@@ -823,6 +883,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `src/templates/Base.tsx`, `src/layout/Section.tsx`, `src/feature/VerticalFeatureRow.tsx`, `src/button/Button.tsx`, `src/layout/Meta.tsx`, `src/hero/HeroOneButton.tsx`, `src/cta/CTABanner.tsx`, `tailwind.config.js`, `src/utils/AppConfig.ts`.
 
+Nguồn ghim: [src/templates/Base.tsx](<https://github.com/ixartz/Next-JS-Landing-Page-Starter-Template/blob/cd6694e6c69efad1128c1ed732188389182789df/src/templates/Base.tsx>), [src/layout/Section.tsx](<https://github.com/ixartz/Next-JS-Landing-Page-Starter-Template/blob/cd6694e6c69efad1128c1ed732188389182789df/src/layout/Section.tsx>), [src/feature/VerticalFeatureRow.tsx](<https://github.com/ixartz/Next-JS-Landing-Page-Starter-Template/blob/cd6694e6c69efad1128c1ed732188389182789df/src/feature/VerticalFeatureRow.tsx>), [tailwind.config.js](<https://github.com/ixartz/Next-JS-Landing-Page-Starter-Template/blob/cd6694e6c69efad1128c1ed732188389182789df/tailwind.config.js>).
+
 ## Landwind - landing Tailwind + Flowbite sạch, một file (6/10)
 
 **Là khuôn chuẩn cho:** khuôn trang landing SaaS một file HTML với header cố định, các section xen kẽ nền sáng/xám, FAQ accordion, bảng giá và footer nhiều cột
@@ -848,6 +910,8 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 1/3 · chất lượng 2/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `index.html`, `tailwind.config.js`, `LICENSE`.
 
+Nguồn ghim: [index.html](<https://github.com/themesberg/landwind/blob/f8be851cc8b4b44ff9d842ca8f5149d7911af88c/index.html>), [tailwind.config.js](<https://github.com/themesberg/landwind/blob/f8be851cc8b4b44ff9d842ca8f5149d7911af88c/tailwind.config.js>).
+
 ## shadcn-vue Landing Page - landing Vue 14 section, dữ liệu gói kiểu hóa (6/10)
 
 **Là khuôn chuẩn cho:** khuôn trang landing SaaS Vue 3 + shadcn-vue + Tailwind: App.vue ghép 14 section, nhiều bộ màu theo CSS variable, đổi sáng/tối bằng VueUse
@@ -872,3 +936,5 @@ Hồ sơ đầy đủ trong kho: [open-saas](../13-dev-stack-devops/README.md#ch
 **Tránh/giới hạn:** Chữ Lorem ipsum, tên 'Shadcn/Vue', ảnh/logo nhà tài trợ, ảnh đội ngũ không được sao chép. MIT (Copyright 2024 Leopoldo Miranda). Bản port của một mẫu React cùng tác giả đã có trong kho; đây chỉ hữu ích cho Vue. Còn lỗi chính tả ('unlimitted', 'starterd') trong chữ mẫu; chưa kiểm a11y từng section.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `src/App.vue`, `src/components/Pricing.vue`, `src/components/Hero.vue`, `src/components/ToggleTheme.vue`, `src/assets/index.css`, `LICENSE`.
+
+Nguồn ghim: [src/App.vue](<https://github.com/leoMirandaa/shadcn-vue-landing-page/blob/8578cba17b754f28316a78a289c2a5df6373335d/src/App.vue>), [src/components/Pricing.vue](<https://github.com/leoMirandaa/shadcn-vue-landing-page/blob/8578cba17b754f28316a78a289c2a5df6373335d/src/components/Pricing.vue>), [src/components/ToggleTheme.vue](<https://github.com/leoMirandaa/shadcn-vue-landing-page/blob/8578cba17b754f28316a78a289c2a5df6373335d/src/components/ToggleTheme.vue>), [src/assets/index.css](<https://github.com/leoMirandaa/shadcn-vue-landing-page/blob/8578cba17b754f28316a78a289c2a5df6373335d/src/assets/index.css>).

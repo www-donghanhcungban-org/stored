@@ -15,8 +15,9 @@ def cell(text):
     return str(text).replace('\\', '\\\\').replace('*', '\\*').replace('|', '\\|').replace('\n', ' ').strip()
 
 
-def summary(notes, limit=170):
-    s = re.split(r'(?<=[.;])\s', notes.strip(), maxsplit=1)[0]
+def summary(p, limit=170):
+    """Trường `summary` viết tay; không có thì lấy câu đầu của ghi chú (ghi chú là nhật ký, câu đầu có thể không mô tả)."""
+    s = (p.get('summary') or '').strip() or re.split(r'(?<=[.;])\s', (p.get('notes') or '').strip(), maxsplit=1)[0]
     return s if len(s) <= limit else s[:limit - 1].rstrip() + '…'
 
 
@@ -33,7 +34,7 @@ def row(p, depth):
     level = LEVEL_VI.get(p.get('verification_level') or 'unassessed', '')
     date = p.get('last_verified_at', '')
     repo = f"`{p['repo']}`" if p.get('repo') else ''
-    return f"| {link(p, depth)} | {repo} | {cell(p.get('license') or '—')} | {stars(p)} | {level} {date}".rstrip() + f" | {p['section']} | {cell(summary(p['notes']))} |"
+    return f"| {link(p, depth)} | {repo} | {cell(p.get('license') or '—')} | {stars(p)} | {level} {date}".rstrip() + f" | {p['section']} | {cell(summary(p))} |"
 
 
 TABLE = '| Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |\n|---|---|---|---|---|---|---|\n'

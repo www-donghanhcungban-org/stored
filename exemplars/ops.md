@@ -32,6 +32,8 @@ Hồ sơ đầy đủ trong kho: [gitignore](../13-dev-stack-devops/README.md#ch
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `CONTRIBUTING.md`, `.github/workflows/gitignore-formatting.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `Python.gitignore`, `Global/Agents.gitignore`, `Global/macOS.gitignore`, `Terraform.gitignore`.
 
+Nguồn ghim: [CONTRIBUTING.md](<https://github.com/github/gitignore/blob/2dd7806f98e9d52e8568c52afe126c0721f38dcf/CONTRIBUTING.md>), [.github/workflows/gitignore-formatting.yml](<https://github.com/github/gitignore/blob/2dd7806f98e9d52e8568c52afe126c0721f38dcf/.github/workflows/gitignore-formatting.yml>), [.github/PULL\_REQUEST\_TEMPLATE.md](<https://github.com/github/gitignore/blob/2dd7806f98e9d52e8568c52afe126c0721f38dcf/.github/PULL_REQUEST_TEMPLATE.md>), [Python.gitignore](<https://github.com/github/gitignore/blob/2dd7806f98e9d52e8568c52afe126c0721f38dcf/Python.gitignore>), [Global/Agents.gitignore](<https://github.com/github/gitignore/blob/2dd7806f98e9d52e8568c52afe126c0721f38dcf/Global/Agents.gitignore>), [Global/macOS.gitignore](<https://github.com/github/gitignore/blob/2dd7806f98e9d52e8568c52afe126c0721f38dcf/Global/macOS.gitignore>), [Terraform.gitignore](<https://github.com/github/gitignore/blob/2dd7806f98e9d52e8568c52afe126c0721f38dcf/Terraform.gitignore>).
+
 ## Awesome Compose: khuôn mẫu ứng dụng nhiều dịch vụ bằng Compose (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn cho một sample Compose: thư mục tự chứa có compose.yaml, README mô tả cấu trúc và cách chạy, kèm bí mật qua file và healthcheck.
@@ -58,6 +60,8 @@ Hồ sơ đầy đủ trong kho: [docker-awesome-compose](../08-awesome-lists-le
 **Tránh/giới hạn:** Không nhất quán: chỉ 8 trong 39 file compose có healthcheck; nginx-flask-mongo dùng image: mongo không ghim tag và không có secret; nhiều mẫu dùng tag trôi (postgres:alpine). Là mẫu dev, không phải cấu hình production. Ảnh/biểu tượng (awesome-compose.jpg, \*.svg) không sao chép dù CC0 không bắt buộc ghi nguồn, nhãn hiệu Docker vẫn áp dụng.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `CONTRIBUTING.md`, `nginx-golang-postgres/compose.yaml`, `nginx-flask-mongo/compose.yaml`, `nginx-flask-mongo/README.md`.
+
+Nguồn ghim: [LICENSE](<https://github.com/docker/awesome-compose/blob/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/LICENSE>), [CONTRIBUTING.md](<https://github.com/docker/awesome-compose/blob/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/CONTRIBUTING.md>), [nginx-golang-postgres/compose.yaml](<https://github.com/docker/awesome-compose/blob/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/nginx-golang-postgres/compose.yaml>), [nginx-flask-mongo/compose.yaml](<https://github.com/docker/awesome-compose/blob/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/nginx-flask-mongo/compose.yaml>), [nginx-flask-mongo/README.md](<https://github.com/docker/awesome-compose/blob/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/nginx-flask-mongo/README.md>).
 
 ## microservices-demo: Kustomize base + components và manifest cứng hóa (10/10)
 
@@ -88,6 +92,8 @@ Hồ sơ đầy đủ trong kho: [googlecloudplatform-microservices-demo](../29-
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `kustomize/kustomization.yaml`, `kustomize/components/network-policies/kustomization.yaml`, `kustomize/components/network-policies/network-policy-deny-all.yaml`, `kustomize/components/memorystore/kustomization.yaml`, `kustomize/components/container-images-tag/kustomization.yaml`, `kustomize/tests/README.md`, `.github/workflows/kustomize-build-ci.yaml`, `kubernetes-manifests/cartservice.yaml`.
 
+Nguồn ghim: [kustomize/kustomization.yaml](<https://github.com/GoogleCloudPlatform/microservices-demo/blob/10186d6661521cf38c5e542a7868623d4f4c4c29/kustomize/kustomization.yaml>), [kustomize/components/network-policies/kustomization.yaml](<https://github.com/GoogleCloudPlatform/microservices-demo/blob/10186d6661521cf38c5e542a7868623d4f4c4c29/kustomize/components/network-policies/kustomization.yaml>), [kustomize/components/network-policies/network-policy-deny-all.yaml](<https://github.com/GoogleCloudPlatform/microservices-demo/blob/10186d6661521cf38c5e542a7868623d4f4c4c29/kustomize/components/network-policies/network-policy-deny-all.yaml>), [kustomize/components/memorystore/kustomization.yaml](<https://github.com/GoogleCloudPlatform/microservices-demo/blob/10186d6661521cf38c5e542a7868623d4f4c4c29/kustomize/components/memorystore/kustomization.yaml>), [kustomize/components/container-images-tag/kustomization.yaml](<https://github.com/GoogleCloudPlatform/microservices-demo/blob/10186d6661521cf38c5e542a7868623d4f4c4c29/kustomize/components/container-images-tag/kustomization.yaml>), [kustomize/tests/README.md](<https://github.com/GoogleCloudPlatform/microservices-demo/blob/10186d6661521cf38c5e542a7868623d4f4c4c29/kustomize/tests/README.md>), [.github/workflows/kustomize-build-ci.yaml](<https://github.com/GoogleCloudPlatform/microservices-demo/blob/10186d6661521cf38c5e542a7868623d4f4c4c29/.github/workflows/kustomize-build-ci.yaml>), [kubernetes-manifests/cartservice.yaml](<https://github.com/GoogleCloudPlatform/microservices-demo/blob/10186d6661521cf38c5e542a7868623d4f4c4c29/kubernetes-manifests/cartservice.yaml>).
+
 ## actions/checkout: CI chống lệch dist và kiểm e2e bằng script verify (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn CI cho một GitHub Action viết bằng TypeScript: bắt bản build lệch mã nguồn, sinh tài liệu từ action.yml, kiểm e2e bằng chính action trên ba hệ điều hành.
@@ -115,6 +121,8 @@ Hồ sơ đầy đủ trong kho: [googlecloudplatform-microservices-demo](../29-
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/workflows/check-dist.yml`, `.github/workflows/test.yml`, `__test__/verify-no-unstaged-changes.sh`, `__test__/verify-basic.sh`, `src/misc/generate-docs.ts`, `.github/dependabot.yml`, `src/unsafe-pr-checkout-helper.ts`.
 
+Nguồn ghim: [.github/workflows/check-dist.yml](<https://github.com/actions/checkout/blob/f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a/.github/workflows/check-dist.yml>), [.github/workflows/test.yml](<https://github.com/actions/checkout/blob/f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a/.github/workflows/test.yml>), [\_\_test\_\_/verify-no-unstaged-changes.sh](<https://github.com/actions/checkout/blob/f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a/__test__/verify-no-unstaged-changes.sh>), [\_\_test\_\_/verify-basic.sh](<https://github.com/actions/checkout/blob/f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a/__test__/verify-basic.sh>), [src/misc/generate-docs.ts](<https://github.com/actions/checkout/blob/f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a/src/misc/generate-docs.ts>), [.github/dependabot.yml](<https://github.com/actions/checkout/blob/f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a/.github/dependabot.yml>), [src/unsafe-pr-checkout-helper.ts](<https://github.com/actions/checkout/blob/f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a/src/unsafe-pr-checkout-helper.ts>).
+
 ## cert-manager: Makefile module dùng chung, verify/generate và Renovate cho biến (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn dùng Makefile như giao diện chuẩn của dự án lớn: module chung ghim hash bằng klone, nhóm target verify/generate, Renovate cập nhật biến phiên bản trong .mk.
@@ -140,6 +148,8 @@ Hồ sơ đầy đủ trong kho: [googlecloudplatform-microservices-demo](../29-
 **Tránh/giới hạn:** Phụ thuộc kho makefile-modules riêng của cert-manager và hệ công cụ bin\_dir tự lập; đây là hạ tầng nặng, không nên sao chép cho dự án nhỏ. Chưa chạy `make`. Logo và nhãn hiệu cert-manager không được sao chép.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `klone.yaml`, `Makefile`, `make/ci.mk`, `make/02_mod.mk`, `make/base_images.mk`, `.github/renovate.json5`, `hack/verify-errexit.sh`.
+
+Nguồn ghim: [klone.yaml](<https://github.com/cert-manager/cert-manager/blob/7b2607114d947aee4a26d96e726a6728401522bc/klone.yaml>), [Makefile](<https://github.com/cert-manager/cert-manager/blob/7b2607114d947aee4a26d96e726a6728401522bc/Makefile>), [make/ci.mk](<https://github.com/cert-manager/cert-manager/blob/7b2607114d947aee4a26d96e726a6728401522bc/make/ci.mk>), [make/02\_mod.mk](<https://github.com/cert-manager/cert-manager/blob/7b2607114d947aee4a26d96e726a6728401522bc/make/02_mod.mk>), [make/base\_images.mk](<https://github.com/cert-manager/cert-manager/blob/7b2607114d947aee4a26d96e726a6728401522bc/make/base_images.mk>), [.github/renovate.json5](<https://github.com/cert-manager/cert-manager/blob/7b2607114d947aee4a26d96e726a6728401522bc/.github/renovate.json5>), [hack/verify-errexit.sh](<https://github.com/cert-manager/cert-manager/blob/7b2607114d947aee4a26d96e726a6728401522bc/hack/verify-errexit.sh>).
 
 ## Changesets: tệp thay đổi theo PR và workflow phát hành bảo mật (9/10)
 
@@ -169,11 +179,13 @@ Hồ sơ đầy đủ trong kho: [changesets](../32-platform-delivery-engineerin
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `docs/guide/writing-changesets.md`, `docs/guide/technical-decisions.md`, `docs/guide/_snippets/automating-trusted-publishing.yaml`, `.github/workflows/publish.yml`, `.changeset/config.json`, `.changeset/dotdot-package-paths.md`, `.github/workflows/actions.lock`.
 
+Nguồn ghim: [LICENSE](<https://github.com/changesets/changesets/blob/1cba7cacb18f766654a8e1a77b6f31f35763c95b/LICENSE>), [docs/guide/writing-changesets.md](<https://github.com/changesets/changesets/blob/1cba7cacb18f766654a8e1a77b6f31f35763c95b/docs/guide/writing-changesets.md>), [docs/guide/technical-decisions.md](<https://github.com/changesets/changesets/blob/1cba7cacb18f766654a8e1a77b6f31f35763c95b/docs/guide/technical-decisions.md>), [docs/guide/\_snippets/automating-trusted-publishing.yaml](<https://github.com/changesets/changesets/blob/1cba7cacb18f766654a8e1a77b6f31f35763c95b/docs/guide/_snippets/automating-trusted-publishing.yaml>), [.github/workflows/publish.yml](<https://github.com/changesets/changesets/blob/1cba7cacb18f766654a8e1a77b6f31f35763c95b/.github/workflows/publish.yml>), [.changeset/config.json](<https://github.com/changesets/changesets/blob/1cba7cacb18f766654a8e1a77b6f31f35763c95b/.changeset/config.json>), [.changeset/dotdot-package-paths.md](<https://github.com/changesets/changesets/blob/1cba7cacb18f766654a8e1a77b6f31f35763c95b/.changeset/dotdot-package-paths.md>), [.github/workflows/actions.lock](<https://github.com/changesets/changesets/blob/1cba7cacb18f766654a8e1a77b6f31f35763c95b/.github/workflows/actions.lock>).
+
 ## GitHub starter-workflows: mẫu workflow CI kèm siêu dữ liệu và validator (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn cho một thư viện workflow GitHub Actions theo ngôn ngữ: mỗi mẫu là một cặp file YAML và JSON mô tả, có validator chạy trong CI.
 
-[liên kết](https://github.com/actions/starter-workflows/tree/main/ci) · `actions/starter-workflows` · license: MIT (LICENSE đọc trực tiếp: 'MIT License' Copyright 2020 GitHub, câu cuối loại trừ nhãn hiệu; API ghi NOASSERTION) · ★ 12.368 (2026-12-18) · đọc mã tại `e3c451d6`
+[liên kết](https://github.com/actions/starter-workflows/tree/e3c451d60f119b71caebf13c98ac45da6e15b4b7/ci) · `actions/starter-workflows` · license: MIT (LICENSE đọc trực tiếp: 'MIT License' Copyright 2020 GitHub, câu cuối loại trừ nhãn hiệu; API ghi NOASSERTION) · ★ 12.368 (2026-12-18) · đọc mã tại `e3c451d6`
 
 **Vì sao hay:**
 
@@ -194,6 +206,8 @@ Hồ sơ đầy đủ trong kho: [changesets](../32-platform-delivery-engineerin
 **Tránh/giới hạn:** Mức ghim không đồng nhất: ci/node.js.yml dùng thẻ @v4, chỉ docker-publish.yml ghim SHA; ma trận Node 18.x đã cũ so với ngày hôm nay, phải cập nhật phiên bản trước khi dùng. LICENSE là MIT kèm câu loại trừ quyền dùng tên, logo, nhãn hiệu của contributors; icons/ là tài nguyên thương hiệu, không sao chép. Chưa chạy validator.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE`, `ci/node.js.yml`, `ci/properties/node.js.properties.json`, `ci/docker-publish.yml`, `script/validate-data/index.ts`, `.github/workflows/validate-data.yaml`.
+
+Nguồn ghim: [LICENSE](<https://github.com/actions/starter-workflows/blob/e3c451d60f119b71caebf13c98ac45da6e15b4b7/LICENSE>), [ci/node.js.yml](<https://github.com/actions/starter-workflows/blob/e3c451d60f119b71caebf13c98ac45da6e15b4b7/ci/node.js.yml>), [ci/properties/node.js.properties.json](<https://github.com/actions/starter-workflows/blob/e3c451d60f119b71caebf13c98ac45da6e15b4b7/ci/properties/node.js.properties.json>), [ci/docker-publish.yml](<https://github.com/actions/starter-workflows/blob/e3c451d60f119b71caebf13c98ac45da6e15b4b7/ci/docker-publish.yml>), [script/validate-data/index.ts](<https://github.com/actions/starter-workflows/blob/e3c451d60f119b71caebf13c98ac45da6e15b4b7/script/validate-data/index.ts>), [.github/workflows/validate-data.yaml](<https://github.com/actions/starter-workflows/blob/e3c451d60f119b71caebf13c98ac45da6e15b4b7/.github/workflows/validate-data.yaml>).
 
 ## fluxcd/flux2: workflow phát hành có SLSA, cosign và quyền theo job (9/10)
 
@@ -221,11 +235,13 @@ Hồ sơ đầy đủ trong kho: [changesets](../32-platform-delivery-engineerin
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/workflows/release.yaml`, `.github/workflows/conformance.yaml`, `.github/workflows/scan.yaml`, `.github/dependabot.yml`.
 
+Nguồn ghim: [.github/workflows/release.yaml](<https://github.com/fluxcd/flux2/blob/6aedc27d4ce7a3966234b8b9be194245ce41103f/.github/workflows/release.yaml>), [.github/workflows/conformance.yaml](<https://github.com/fluxcd/flux2/blob/6aedc27d4ce7a3966234b8b9be194245ce41103f/.github/workflows/conformance.yaml>), [.github/workflows/scan.yaml](<https://github.com/fluxcd/flux2/blob/6aedc27d4ce7a3966234b8b9be194245ce41103f/.github/workflows/scan.yaml>), [.github/dependabot.yml](<https://github.com/fluxcd/flux2/blob/6aedc27d4ce7a3966234b8b9be194245ce41103f/.github/dependabot.yml>).
+
 ## release-please: cấu hình manifest cho phát hành bằng Release PR (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn để tự động hóa phát hành từ Conventional Commits bằng hai file cấu hình trong repo (config và manifest), kể cả monorepo.
 
-[liên kết](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md) · `googleapis/release-please` · license: Apache-2.0 (LICENSE đọc trực tiếp) · ★ 7.896 (2026-12-18) · đọc mã tại `5a80913c`
+[liên kết](https://github.com/googleapis/release-please/blob/5a80913c74c1eba59edc23631dbd0b77fec09f46/docs/manifest-releaser.md) · `googleapis/release-please` · license: Apache-2.0 (LICENSE đọc trực tiếp) · ★ 7.896 (2026-12-18) · đọc mã tại `5a80913c`
 
 Hồ sơ đầy đủ trong kho: [release-please](../13-dev-stack-devops/README.md#ch-release-please).
 
@@ -248,6 +264,8 @@ Hồ sơ đầy đủ trong kho: [release-please](../13-dev-stack-devops/README.
 **Tránh/giới hạn:** Chỉ đọc cấu hình, tài liệu và một strategy, chưa chạy bot. Cần commit theo Conventional Commits mới sinh đúng phiên bản. Số phiên bản trong .release-please-manifest.json thay đổi từng lần phát hành, không sao chép.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `docs/manifest-releaser.md`, `docs/customizing.md`, `schemas/config.json`, `release-please-config.json`, `src/strategies/simple.ts`.
+
+Nguồn ghim: [LICENSE](<https://github.com/googleapis/release-please/blob/5a80913c74c1eba59edc23631dbd0b77fec09f46/LICENSE>), [docs/manifest-releaser.md](<https://github.com/googleapis/release-please/blob/5a80913c74c1eba59edc23631dbd0b77fec09f46/docs/manifest-releaser.md>), [docs/customizing.md](<https://github.com/googleapis/release-please/blob/5a80913c74c1eba59edc23631dbd0b77fec09f46/docs/customizing.md>), [schemas/config.json](<https://github.com/googleapis/release-please/blob/5a80913c74c1eba59edc23631dbd0b77fec09f46/schemas/config.json>), [release-please-config.json](<https://github.com/googleapis/release-please/blob/5a80913c74c1eba59edc23631dbd0b77fec09f46/release-please-config.json>), [src/strategies/simple.ts](<https://github.com/googleapis/release-please/blob/5a80913c74c1eba59edc23631dbd0b77fec09f46/src/strategies/simple.ts>).
 
 ## pre-commit-hooks: kho hook mẫu kèm test và tự dùng chính nó (9/10)
 
@@ -275,11 +293,13 @@ Hồ sơ đầy đủ trong kho: [release-please](../13-dev-stack-devops/README.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `.pre-commit-hooks.yaml`, `.pre-commit-config.yaml`, `tox.ini`, `tests/readme_test.py`, `tests/check_json_test.py`, `.github/workflows/main.yml`.
 
+Nguồn ghim: [LICENSE](<https://github.com/pre-commit/pre-commit-hooks/blob/cc3b3aa750dede728c7b218135ccb7d4fe36a59f/LICENSE>), [.pre-commit-hooks.yaml](<https://github.com/pre-commit/pre-commit-hooks/blob/cc3b3aa750dede728c7b218135ccb7d4fe36a59f/.pre-commit-hooks.yaml>), [.pre-commit-config.yaml](<https://github.com/pre-commit/pre-commit-hooks/blob/cc3b3aa750dede728c7b218135ccb7d4fe36a59f/.pre-commit-config.yaml>), [tox.ini](<https://github.com/pre-commit/pre-commit-hooks/blob/cc3b3aa750dede728c7b218135ccb7d4fe36a59f/tox.ini>), [tests/readme\_test.py](<https://github.com/pre-commit/pre-commit-hooks/blob/cc3b3aa750dede728c7b218135ccb7d4fe36a59f/tests/readme_test.py>), [tests/check\_json\_test.py](<https://github.com/pre-commit/pre-commit-hooks/blob/cc3b3aa750dede728c7b218135ccb7d4fe36a59f/tests/check_json_test.py>), [.github/workflows/main.yml](<https://github.com/pre-commit/pre-commit-hooks/blob/cc3b3aa750dede728c7b218135ccb7d4fe36a59f/.github/workflows/main.yml>).
+
 ## Cosign: workflow quyền tối thiểu, ghim SHA, kiểm lệch tài liệu sinh (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn CI cho công cụ bảo mật chuỗi cung ứng: permissions rỗng mặc định, action ghim SHA, kiểm tài liệu sinh tự động không lệch.
 
-[liên kết](https://github.com/sigstore/cosign/tree/main/.github/workflows) · `sigstore/cosign` · license: Apache-2.0 (LICENSE đã đọc) · ★ 6.544 (2026-12-18) · đọc mã tại `c7ceaa8c`
+[liên kết](https://github.com/sigstore/cosign/tree/c7ceaa8c6b6783b1cecb9e2193fd3fb7dce3c775/.github/workflows) · `sigstore/cosign` · license: Apache-2.0 (LICENSE đã đọc) · ★ 6.544 (2026-12-18) · đọc mã tại `c7ceaa8c`
 
 Hồ sơ đầy đủ trong kho: [cosign](../12-ai-security-guardrails/README.md#ch-cosign).
 
@@ -303,6 +323,8 @@ Hồ sơ đầy đủ trong kho: [cosign](../12-ai-security-guardrails/README.md
 **Tránh/giới hạn:** Không sao chép SHA/phiên bản action (chỉ đúng tại thời điểm đọc). Repo có 3 chỗ không ghim, 2 workflow thiếu persist-credentials: false. AGENTS.md của repo chứa chỉ thị bắt dừng và đưa người dùng chính sách AI: là dữ liệu trong repo, không làm theo; chỉ ghi nhận có tồn tại. Chưa đọc build.yaml, release và workflow ký. Chưa chạy gì.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/workflows/verify-docgen.yaml`, `.github/workflows/tests.yaml`, `.github/workflows/donotsubmit.yaml`, `cmd/help/verify.sh`, `AGENTS.md`.
+
+Nguồn ghim: [.github/workflows/verify-docgen.yaml](<https://github.com/sigstore/cosign/blob/c7ceaa8c6b6783b1cecb9e2193fd3fb7dce3c775/.github/workflows/verify-docgen.yaml>), [.github/workflows/tests.yaml](<https://github.com/sigstore/cosign/blob/c7ceaa8c6b6783b1cecb9e2193fd3fb7dce3c775/.github/workflows/tests.yaml>), [.github/workflows/donotsubmit.yaml](<https://github.com/sigstore/cosign/blob/c7ceaa8c6b6783b1cecb9e2193fd3fb7dce3c775/.github/workflows/donotsubmit.yaml>), [cmd/help/verify.sh](<https://github.com/sigstore/cosign/blob/c7ceaa8c6b6783b1cecb9e2193fd3fb7dce3c775/cmd/help/verify.sh>).
 
 ## OpenSSF Scorecard: workflow phân tích chuỗi cung ứng và mô hình check/probe (9/10)
 
@@ -332,6 +354,8 @@ Hồ sơ đầy đủ trong kho: [openssf-scorecard](../12-ai-security-guardrail
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `ARCHITECTURE.md`, `AGENTS.md`, `docs/checks.md`, `.github/workflows/scorecard-analysis.yml`, `probes/pinsDependencies/def.yml`.
 
+Nguồn ghim: [LICENSE](<https://github.com/ossf/scorecard/blob/315fcf486ec33d15721263037cf7d5394251e386/LICENSE>), [ARCHITECTURE.md](<https://github.com/ossf/scorecard/blob/315fcf486ec33d15721263037cf7d5394251e386/ARCHITECTURE.md>), [AGENTS.md](<https://github.com/ossf/scorecard/blob/315fcf486ec33d15721263037cf7d5394251e386/AGENTS.md>), [docs/checks.md](<https://github.com/ossf/scorecard/blob/315fcf486ec33d15721263037cf7d5394251e386/docs/checks.md>), [.github/workflows/scorecard-analysis.yml](<https://github.com/ossf/scorecard/blob/315fcf486ec33d15721263037cf7d5394251e386/.github/workflows/scorecard-analysis.yml>), [probes/pinsDependencies/def.yml](<https://github.com/ossf/scorecard/blob/315fcf486ec33d15721263037cf7d5394251e386/probes/pinsDependencies/def.yml>).
+
 ## docker/build-push-action: ghim action theo SHA, zizmor, Renovate có tuổi bản phát hành (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn bảo mật chuỗi cung ứng cho workflow GitHub Actions: ghim mọi action theo SHA kèm chú thích semver, quét workflow bằng zizmor, cập nhật bằng Renovate có độ trễ an toàn.
@@ -358,6 +382,8 @@ Hồ sơ đầy đủ trong kho: [openssf-scorecard](../12-ai-security-guardrail
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/workflows/zizmor.yml`, `.github/zizmor.yml`, `.github/renovate.json5`, `.github/workflows/ci.yml`, `.github/workflows/validate.yml`.
 
+Nguồn ghim: [.github/workflows/zizmor.yml](<https://github.com/docker/build-push-action/blob/37a9a50a6e0ab3f85e96699f7746522ae80dce0c/.github/workflows/zizmor.yml>), [.github/zizmor.yml](<https://github.com/docker/build-push-action/blob/37a9a50a6e0ab3f85e96699f7746522ae80dce0c/.github/zizmor.yml>), [.github/renovate.json5](<https://github.com/docker/build-push-action/blob/37a9a50a6e0ab3f85e96699f7746522ae80dce0c/.github/renovate.json5>), [.github/workflows/ci.yml](<https://github.com/docker/build-push-action/blob/37a9a50a6e0ab3f85e96699f7746522ae80dce0c/.github/workflows/ci.yml>), [.github/workflows/validate.yml](<https://github.com/docker/build-push-action/blob/37a9a50a6e0ab3f85e96699f7746522ae80dce0c/.github/workflows/validate.yml>).
+
 ## terraform-aws-vpc: cấu trúc module Terraform cộng đồng (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn cho một module Terraform tái dùng: tách file chuẩn, nhiều thư mục examples, wrapper for\_each, kiểm bằng pre-commit và phát hành tự động.
@@ -383,6 +409,8 @@ Hồ sơ đầy đủ trong kho: [openssf-scorecard](../12-ai-security-guardrail
 **Tránh/giới hạn:** Biến putin\_khuylo (default true) trong variables.tf gắn vào create\_vpc: đặt false thì module không tạo VPC; đây là thông điệp chính trị của tác giả, không nên sao chép vào module của bạn. Ràng buộc provider >= 6.28 và region theo từng resource chỉ hợp với AWS provider 6.x. Terraform CLI chạy module có license riêng của HashiCorp (chưa kiểm trong clone). Chưa chạy terraform validate.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `versions.tf`, `variables.tf`, `main.tf`, `wrappers/main.tf`, `examples/simple/main.tf`, `.pre-commit-config.yaml`, `.releaserc.json`, `.github/workflows/pr-title.yml`.
+
+Nguồn ghim: [LICENSE](<https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/de96717ffa9ef9315ea14687055c0d53f85db5c6/LICENSE>), [versions.tf](<https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/de96717ffa9ef9315ea14687055c0d53f85db5c6/versions.tf>), [variables.tf](<https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/de96717ffa9ef9315ea14687055c0d53f85db5c6/variables.tf>), [main.tf](<https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/de96717ffa9ef9315ea14687055c0d53f85db5c6/main.tf>), [wrappers/main.tf](<https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/de96717ffa9ef9315ea14687055c0d53f85db5c6/wrappers/main.tf>), [examples/simple/main.tf](<https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/de96717ffa9ef9315ea14687055c0d53f85db5c6/examples/simple/main.tf>), [.pre-commit-config.yaml](<https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/de96717ffa9ef9315ea14687055c0d53f85db5c6/.pre-commit-config.yaml>), [.releaserc.json](<https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/de96717ffa9ef9315ea14687055c0d53f85db5c6/.releaserc.json>), [.github/workflows/pr-title.yml](<https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/de96717ffa9ef9315ea14687055c0d53f85db5c6/.github/workflows/pr-title.yml>).
 
 ## GoReleaser: cấu hình phát hành đa nền tảng có ký và xác minh (8/10)
 
@@ -412,6 +440,8 @@ Hồ sơ đầy đủ trong kho: [goreleaser](../13-dev-stack-devops/README.md#g
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE.md`, `EULA.md`, `.goreleaser.yaml`, `.github/workflows/release.yml`, `AGENTS.md`, `THREAT_MODEL.md`.
 
+Nguồn ghim: [LICENSE.md](<https://github.com/goreleaser/goreleaser/blob/7e81ddfe739f170a5a3d2c31ebd2ecf56e72aaf6/LICENSE.md>), [EULA.md](<https://github.com/goreleaser/goreleaser/blob/7e81ddfe739f170a5a3d2c31ebd2ecf56e72aaf6/EULA.md>), [.goreleaser.yaml](<https://github.com/goreleaser/goreleaser/blob/7e81ddfe739f170a5a3d2c31ebd2ecf56e72aaf6/.goreleaser.yaml>), [.github/workflows/release.yml](<https://github.com/goreleaser/goreleaser/blob/7e81ddfe739f170a5a3d2c31ebd2ecf56e72aaf6/.github/workflows/release.yml>), [AGENTS.md](<https://github.com/goreleaser/goreleaser/blob/7e81ddfe739f170a5a3d2c31ebd2ecf56e72aaf6/AGENTS.md>), [THREAT\_MODEL.md](<https://github.com/goreleaser/goreleaser/blob/7e81ddfe739f170a5a3d2c31ebd2ecf56e72aaf6/THREAT_MODEL.md>).
+
 ## geerlingguy/ansible-role-docker: role Ansible kiểm thử Molecule đa distro (8/10)
 
 **Là khuôn chuẩn cho:** Khuôn role Ansible dùng lại được: biến theo họ hệ điều hành, kiểm bằng Molecule trên ma trận distro trong CI, lint tách job riêng, chạy lịch hằng tuần.
@@ -437,3 +467,5 @@ Hồ sơ đầy đủ trong kho: [goreleaser](../13-dev-stack-devops/README.md#g
 **Tránh/giới hạn:** Cần Docker privileged và cgroup host nên không chạy được trên runner thiếu đặc quyền; `.ansible-lint` bỏ qua vài luật (yaml, risky-shell-pipe, role-name) nên không coi đó là chuẩn lint nghiêm. Action đang dùng tag (checkout@v4) chưa ghim SHA. Chưa chạy thử.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `molecule/default/molecule.yml`, `molecule/default/verify.yml`, `molecule/default/converge.yml`, `.github/workflows/ci.yml`, `tasks/main.yml`, `defaults/main.yml`, `.ansible-lint`.
+
+Nguồn ghim: [molecule/default/molecule.yml](<https://github.com/geerlingguy/ansible-role-docker/blob/5daab495728fb2b6fa35613039bd26b4034cf414/molecule/default/molecule.yml>), [molecule/default/verify.yml](<https://github.com/geerlingguy/ansible-role-docker/blob/5daab495728fb2b6fa35613039bd26b4034cf414/molecule/default/verify.yml>), [molecule/default/converge.yml](<https://github.com/geerlingguy/ansible-role-docker/blob/5daab495728fb2b6fa35613039bd26b4034cf414/molecule/default/converge.yml>), [.github/workflows/ci.yml](<https://github.com/geerlingguy/ansible-role-docker/blob/5daab495728fb2b6fa35613039bd26b4034cf414/.github/workflows/ci.yml>), [tasks/main.yml](<https://github.com/geerlingguy/ansible-role-docker/blob/5daab495728fb2b6fa35613039bd26b4034cf414/tasks/main.yml>), [defaults/main.yml](<https://github.com/geerlingguy/ansible-role-docker/blob/5daab495728fb2b6fa35613039bd26b4034cf414/defaults/main.yml>), [.ansible-lint](<https://github.com/geerlingguy/ansible-role-docker/blob/5daab495728fb2b6fa35613039bd26b4034cf414/.ansible-lint>).

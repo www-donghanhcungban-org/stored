@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `src/components/button/index.md`, `src/components/button/default/index.njk`, `src/components/button/changelog.yml`, `src/stylesheets/components/_back-to-top.scss`, `__tests__/accessibility-audit.test.js`.
 
+Nguồn ghim: [README.md](<https://github.com/alphagov/govuk-design-system/blob/9fb22bb3fcad80ddd2f66b0554f633a5c1a91531/README.md>), [src/components/button/index.md](<https://github.com/alphagov/govuk-design-system/blob/9fb22bb3fcad80ddd2f66b0554f633a5c1a91531/src/components/button/index.md>), [src/components/button/default/index.njk](<https://github.com/alphagov/govuk-design-system/blob/9fb22bb3fcad80ddd2f66b0554f633a5c1a91531/src/components/button/default/index.njk>), [src/stylesheets/components/\_back-to-top.scss](<https://github.com/alphagov/govuk-design-system/blob/9fb22bb3fcad80ddd2f66b0554f633a5c1a91531/src/stylesheets/components/_back-to-top.scss>), [\_\_tests\_\_/accessibility-audit.test.js](<https://github.com/alphagov/govuk-design-system/blob/9fb22bb3fcad80ddd2f66b0554f633a5c1a91531/__tests__/accessibility-audit.test.js>).
+
 ## NHS digital service manual: website hướng dẫn xây dịch vụ số cho y tế công (7/10)
 
 **Là khuôn chuẩn cho:** khuôn site hướng dẫn thiết kế và nội dung cho dịch vụ công: trang theo chủ đề (trợ năng, nội dung, thiết kế), banner beta, bảng liên hệ, tìm kiếm có autocomplete
@@ -55,3 +57,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Theo LICENSE MIT được dùng lại mã; không sao chép logo NHS, thương hiệu NHS England, nội dung hướng dẫn (bản quyền Crown) và đừng làm trang giống NHS thật gây nhầm lẫn. Dựa vào gói nhsuk-frontend vendor hoá nên cần cài đúng phiên bản.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `app/stylesheets/app/_homepage.scss`, `app/stylesheets/app/_contact-panel.scss`, `app/stylesheets/app/_beta-banner.scss`.
+
+Nguồn ghim: [README.md](<https://github.com/nhsuk/nhsuk-service-manual/blob/7af567d3a3533af285dce082a4ae38b1e6783eb4/README.md>), [app/stylesheets/app/\_homepage.scss](<https://github.com/nhsuk/nhsuk-service-manual/blob/7af567d3a3533af285dce082a4ae38b1e6783eb4/app/stylesheets/app/_homepage.scss>), [app/stylesheets/app/\_contact-panel.scss](<https://github.com/nhsuk/nhsuk-service-manual/blob/7af567d3a3533af285dce082a4ae38b1e6783eb4/app/stylesheets/app/_contact-panel.scss>), [app/stylesheets/app/\_beta-banner.scss](<https://github.com/nhsuk/nhsuk-service-manual/blob/7af567d3a3533af285dce082a4ae38b1e6783eb4/app/stylesheets/app/_beta-banner.scss>).

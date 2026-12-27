@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
 from .core import load
@@ -170,10 +171,14 @@ def main(argv=None) -> int:
         else:
             cs = lib.categories(a.group)
             out = cs if a.json else "\n".join(f"{n:>4}  {c}" for c, n in cs.items())
-    except KeyError as e:
+    except (KeyError, ValueError) as e:
         print(f"lỗi: {e.args[0]}", file=sys.stderr)
         return 2
-    print(json.dumps(out, ensure_ascii=False, indent=2) if a.json else out)
+    try:
+        print(json.dumps(out, ensure_ascii=False, indent=2) if a.json else out)
+        sys.stdout.flush()
+    except BrokenPipeError:  # nối vào `head`: bên nhận đóng trước là bình thường
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
     return 0
 
 

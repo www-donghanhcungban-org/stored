@@ -2,14 +2,13 @@
 
 Kiểm 2026-12-23 qua GitHub search API, mức `metadata` (chưa đọc mã). ⚠ = tạo trong năm 2026 và đã trên 10.000★, cần kiểm sao trước khi tin.
 
-## workflow-automation (20/20)
+## workflow-automation (19/20)
 
 | Repo | ★ | License | Mô tả của repo |
 |---|---:|---|---|
 | [cadence-workflow/cadence](https://github.com/cadence-workflow/cadence) | 9,606 | Apache-2.0 | Cadence is a distributed, scalable, durable, and highly available orchestration engine to execute asynchronous long-running business logic in a scalable and res |
 | [automatisch/automatisch](https://github.com/automatisch/automatisch) | 14,053 | NOASSERTION | The open source Zapier alternative. Build workflow automation without spending time and money. |
 | [superplanehq/superplane](https://github.com/superplanehq/superplane) | 10,622 | NOASSERTION | Open source workflow engine for building your software factory. |
-| [dagucloud/dagu](https://github.com/dagucloud/dagu) | 4,904 | GPL-3.0 | Self-hostable workflow orchestrator for teams whose main work isn't orchestration. Declarative YAML over your scripts, SSH commands, containers, etc; keep workf |
 | [Netflix/maestro](https://github.com/Netflix/maestro) | 3,869 | Apache-2.0 | Maestro: Netflix’s Workflow Orchestrator |
 | [nextflow-io/nextflow](https://github.com/nextflow-io/nextflow) | 3,556 | Apache-2.0 | A workflow language for data-driven computational pipelines |
 | [argoproj/argo-events](https://github.com/argoproj/argo-events) | 2,725 | Apache-2.0 | Event-driven Automation Framework for Kubernetes |

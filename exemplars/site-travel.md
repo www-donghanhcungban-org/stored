@@ -29,6 +29,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `app/page.tsx`, `hooks/useLoadMore.ts`, `app/listings/[listingId]/loading.tsx`, `tailwind.config.ts`.
 
+Nguồn ghim: [app/page.tsx](<https://github.com/sudeepmahato16/airbnb-clone/blob/fe8a793e7f7e296e8f52a050b1536fb756323f5d/app/page.tsx>), [hooks/useLoadMore.ts](<https://github.com/sudeepmahato16/airbnb-clone/blob/fe8a793e7f7e296e8f52a050b1536fb756323f5d/hooks/useLoadMore.ts>), [app/listings/\\[listingId\\]/loading.tsx](<https://github.com/sudeepmahato16/airbnb-clone/blob/fe8a793e7f7e296e8f52a050b1536fb756323f5d/app/listings/[listingId]/loading.tsx>), [tailwind.config.ts](<https://github.com/sudeepmahato16/airbnb-clone/blob/fe8a793e7f7e296e8f52a050b1536fb756323f5d/tailwind.config.ts>).
+
 ## Golobe: web du lịch Next.js đặt vé và khách sạn với parallel routes cho bộ lọc và kết quả (7/10)
 
 **Là khuôn chuẩn cho:** ứng dụng đặt chuyến bay và lưu trú: trang chủ hero + form tìm nhanh, trang tìm kiếm tách bộ lọc/kết quả, chi tiết, đặt chỗ, thanh toán, vé/hóa đơn
@@ -55,6 +57,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `tailwind.config.js`, `app/page.js`, `app/(pages)/hotels/search/[hotelSearchParams]/layout.js`, `app/(pages)/hotels/search/[hotelSearchParams]/@hotelResult/loading.js`.
 
+Nguồn ghim: [README.md](<https://github.com/mojahidhasan/fullstack-nextjs-golobe-travel-agency/blob/560c93c525dc049247a0fe50fdbd058d9b8a61bb/README.md>), [tailwind.config.js](<https://github.com/mojahidhasan/fullstack-nextjs-golobe-travel-agency/blob/560c93c525dc049247a0fe50fdbd058d9b8a61bb/tailwind.config.js>), [app/page.js](<https://github.com/mojahidhasan/fullstack-nextjs-golobe-travel-agency/blob/560c93c525dc049247a0fe50fdbd058d9b8a61bb/app/page.js>), [app/(pages)/hotels/search/\\[hotelSearchParams\\]/layout.js](<https://github.com/mojahidhasan/fullstack-nextjs-golobe-travel-agency/blob/560c93c525dc049247a0fe50fdbd058d9b8a61bb/app/(pages)/hotels/search/[hotelSearchParams]/layout.js>), [app/(pages)/hotels/search/\\[hotelSearchParams\\]/@hotelResult/loading.js](<https://github.com/mojahidhasan/fullstack-nextjs-golobe-travel-agency/blob/560c93c525dc049247a0fe50fdbd058d9b8a61bb/app/(pages)/hotels/search/[hotelSearchParams]/@hotelResult/loading.js>).
+
 ## Stay Booker Pro: web đặt khách sạn React + Tailwind với skeleton và kiểm thử Cypress (6/10)
 
 **Là khuôn chuẩn cho:** frontend đặt khách sạn: trang chủ hero + địa điểm phổ biến, danh sách có bộ lọc dọc, chi tiết khách sạn kèm đánh giá, thanh toán, hồ sơ người dùng
@@ -80,6 +84,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `src/components/hotel-view-card/HotelViewCard.jsx`, `src/index.scss`.
 
+Nguồn ghim: [README.md](<https://github.com/lakshman-chaudhary/stay-booker-hotel-booking-react-frontend/blob/a6c0f97b2dbd46a1ef1ef9100b4347203227e851/README.md>), [src/components/hotel-view-card/HotelViewCard.jsx](<https://github.com/lakshman-chaudhary/stay-booker-hotel-booking-react-frontend/blob/a6c0f97b2dbd46a1ef1ef9100b4347203227e851/src/components/hotel-view-card/HotelViewCard.jsx>), [src/index.scss](<https://github.com/lakshman-chaudhary/stay-booker-hotel-booking-react-frontend/blob/a6c0f97b2dbd46a1ef1ef9100b4347203227e851/src/index.scss>).
+
 ## Tourly: landing công ty du lịch tĩnh với form tìm tour, thẻ điểm đến và gói tour (5/10)
 
 **Là khuôn chuẩn cho:** landing đại lý du lịch một trang: hero, thanh tìm tour (điểm đến, số người, ngày đến/đi), điểm đến nổi bật, gói tour, thư viện ảnh, CTA liên hệ
@@ -104,3 +110,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên chỉ tham khảo bố cục, không sao chép mã, nội dung hay ảnh. Form chỉ là HTML (action rỗng), chưa có xác thực hay gửi dữ liệu; đường dẫn ảnh gắn cứng; chưa có trạng thái lỗi hay đa ngôn ngữ.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `index.html`, `style-guide.md`, `assets/css/style.css`, `assets/js/script.js`.
+
+Nguồn ghim: [index.html](<https://github.com/codewithsadee/tourly/blob/8b86a3737ef1a6bade31c395695721363a03c99b/index.html>), [style-guide.md](<https://github.com/codewithsadee/tourly/blob/8b86a3737ef1a6bade31c395695721363a03c99b/style-guide.md>), [assets/css/style.css](<https://github.com/codewithsadee/tourly/blob/8b86a3737ef1a6bade31c395695721363a03c99b/assets/css/style.css>), [assets/js/script.js](<https://github.com/codewithsadee/tourly/blob/8b86a3737ef1a6bade31c395695721363a03c99b/assets/js/script.js>).

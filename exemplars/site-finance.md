@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `src/layouts/Layout.astro`, `src/storyblok/StatsSection.astro`, `src/components/ReportCard.astro`, `src/middleware.js`.
 
+Nguồn ghim: [README.md](<https://github.com/bejamas/astro-storyblok-finance-starter/blob/c99b08596586ecdb7dc01f6ce6597d49ed2fe3e7/README.md>), [src/layouts/Layout.astro](<https://github.com/bejamas/astro-storyblok-finance-starter/blob/c99b08596586ecdb7dc01f6ce6597d49ed2fe3e7/src/layouts/Layout.astro>), [src/storyblok/StatsSection.astro](<https://github.com/bejamas/astro-storyblok-finance-starter/blob/c99b08596586ecdb7dc01f6ce6597d49ed2fe3e7/src/storyblok/StatsSection.astro>), [src/components/ReportCard.astro](<https://github.com/bejamas/astro-storyblok-finance-starter/blob/c99b08596586ecdb7dc01f6ce6597d49ed2fe3e7/src/components/ReportCard.astro>), [src/middleware.js](<https://github.com/bejamas/astro-storyblok-finance-starter/blob/c99b08596586ecdb7dc01f6ce6597d49ed2fe3e7/src/middleware.js>).
+
 ## HooBank: landing page ngân hàng/thanh toán tối màu với Next.js, Tailwind v4 và GSAP (5/10)
 
 **Là khuôn chuẩn cho:** khuôn landing fintech: hero lớn với gradient chữ, thanh số liệu, khối lợi ích, thẻ thanh toán, đánh giá, logo đối tác, CTA và footer
@@ -55,3 +57,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức, không sao chép mã, nội dung hay asset. README có badge MIT nhưng repo không có file LICENSE. Ảnh, logo đối tác (airbnb, binance, coinbase, dropbox trong constants) và thương hiệu HooBank là của tác giả hoặc bên thứ ba; nội dung mẫu không có công bố pháp lý, phí, lãi suất của ngành tài chính.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `app/page.tsx`, `app/components/Hero.tsx`, `app/styles/globals.css`, `app/hooks/useReveal.ts`, `app/constants/index.ts`.
+
+Nguồn ghim: [README.md](<https://github.com/omunite215/Project_Hoobank/blob/842079ff9c0c13fc28973f3073602df421e2ca23/README.md>), [app/page.tsx](<https://github.com/omunite215/Project_Hoobank/blob/842079ff9c0c13fc28973f3073602df421e2ca23/app/page.tsx>), [app/components/Hero.tsx](<https://github.com/omunite215/Project_Hoobank/blob/842079ff9c0c13fc28973f3073602df421e2ca23/app/components/Hero.tsx>), [app/styles/globals.css](<https://github.com/omunite215/Project_Hoobank/blob/842079ff9c0c13fc28973f3073602df421e2ca23/app/styles/globals.css>), [app/hooks/useReveal.ts](<https://github.com/omunite215/Project_Hoobank/blob/842079ff9c0c13fc28973f3073602df421e2ca23/app/hooks/useReveal.ts>), [app/constants/index.ts](<https://github.com/omunite215/Project_Hoobank/blob/842079ff9c0c13fc28973f3073602df421e2ca23/app/constants/index.ts>).

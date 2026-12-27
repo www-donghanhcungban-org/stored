@@ -176,16 +176,14 @@
       "catalog_match": {
         "status": "matched_exact",
         "project_ids": [
-          "rea-reverse-engineer-anything",
-          "rea-reverse-engineer"
+          "rea-reverse-engineer-anything"
         ]
       },
       "prior_collection_matches": [],
       "review": {
         "status": "already_catalogued",
         "project_ids": [
-          "rea-reverse-engineer-anything",
-          "rea-reverse-engineer"
+          "rea-reverse-engineer-anything"
         ],
         "profile_anchors": [
           "11-browser-computer-use-sandbox/README.md",

@@ -32,6 +32,8 @@ Hồ sơ đầy đủ trong kho: [uber-go-zap](../13-dev-stack-devops/README.md#
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `zapcore/core.go`, `zapcore/sampler.go`, `zapcore/sampler_test.go`, `README.md`.
 
+Nguồn ghim: [zapcore/core.go](<https://github.com/uber-go/zap/blob/4892335e05f14bce8a98a69a577fcf3844a42623/zapcore/core.go>), [zapcore/sampler.go](<https://github.com/uber-go/zap/blob/4892335e05f14bce8a98a69a577fcf3844a42623/zapcore/sampler.go>), [zapcore/sampler\_test.go](<https://github.com/uber-go/zap/blob/4892335e05f14bce8a98a69a577fcf3844a42623/zapcore/sampler_test.go>), [README.md](<https://github.com/uber-go/zap/blob/4892335e05f14bce8a98a69a577fcf3844a42623/README.md>).
+
 ## Jaeger: tự đo vết bằng allowlist để tránh vòng lặp đệ quy (10/10)
 
 **Là khuôn chuẩn cho:** Cho một hệ thống thu thập trace tự tạo span nội bộ mà không tạo vòng lặp tự đo, bằng nhà máy telemetry bọc, mặc định tắt và allowlist theo loại thành phần, kèm ADR và test.
@@ -60,6 +62,8 @@ Hồ sơ đầy đủ trong kho: [jaeger](../33-reliability-observability-operat
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `REVIEW.md`, `docs/adr/006-internal-tracing-via-otelcol-telemetry-factory.md`, `cmd/jaeger/internal/telemetryfactory/factory.go`, `cmd/jaeger/internal/telemetryfactory/factory_test.go`.
 
+Nguồn ghim: [docs/adr/006-internal-tracing-via-otelcol-telemetry-factory.md](<https://github.com/jaegertracing/jaeger/blob/6756a09fbfd14f5e83c497292c027d40f02fe446/docs/adr/006-internal-tracing-via-otelcol-telemetry-factory.md>), [cmd/jaeger/internal/telemetryfactory/factory.go](<https://github.com/jaegertracing/jaeger/blob/6756a09fbfd14f5e83c497292c027d40f02fe446/cmd/jaeger/internal/telemetryfactory/factory.go>), [cmd/jaeger/internal/telemetryfactory/factory\_test.go](<https://github.com/jaegertracing/jaeger/blob/6756a09fbfd14f5e83c497292c027d40f02fe446/cmd/jaeger/internal/telemetryfactory/factory_test.go>).
+
 ## pino: redaction theo đường dẫn, khóa đối tượng không kế thừa và test ca khóa nguy hiểm (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn che dữ liệu nhạy cảm trong log JSON bằng danh sách đường dẫn, kèm test cho tên khóa trùng thành viên Object.prototype.
@@ -85,6 +89,8 @@ Hồ sơ đầy đủ trong kho: [jaeger](../33-reliability-observability-operat
 **Tránh/giới hạn:** Phần che thực thi nằm ở gói ngoài `@pinojs/redact` (chưa đọc mã gói đó); chỉ đọc redaction.js, redact.test.js, transport.js. Che theo đường dẫn không bắt được bí mật nằm trong chuỗi thông điệp tự do. Tên/logo pino là nhãn hiệu.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `lib/redaction.js`, `test/redact.test.js`, `lib/transport.js`.
+
+Nguồn ghim: [lib/redaction.js](<https://github.com/pinojs/pino/blob/8faeddc588a19343ddd4e901c99de6809d5d4dab/lib/redaction.js>), [test/redact.test.js](<https://github.com/pinojs/pino/blob/8faeddc588a19343ddd4e901c99de6809d5d4dab/test/redact.test.js>), [lib/transport.js](<https://github.com/pinojs/pino/blob/8faeddc588a19343ddd4e901c99de6809d5d4dab/lib/transport.js>).
 
 ## node_exporter: registry collector theo cờ CLI và AGENTS.md ghi luật vận hành (10/10)
 
@@ -112,6 +118,8 @@ Hồ sơ đầy đủ trong kho: [jaeger](../33-reliability-observability-operat
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `collector/collector.go`, `collector/buddyinfo.go`, `.golangci.yml`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/prometheus/node_exporter/blob/84e12f95bc6028fc87526b4e23087ae0c9d91309/AGENTS.md>), [collector/collector.go](<https://github.com/prometheus/node_exporter/blob/84e12f95bc6028fc87526b4e23087ae0c9d91309/collector/collector.go>), [collector/buddyinfo.go](<https://github.com/prometheus/node_exporter/blob/84e12f95bc6028fc87526b4e23087ae0c9d91309/collector/buddyinfo.go>), [.golangci.yml](<https://github.com/prometheus/node_exporter/blob/84e12f95bc6028fc87526b4e23087ae0c9d91309/.golangci.yml>).
+
 ## zerolog: Event gom từ sync.Pool, giới hạn bộ đệm và các Sampler kết hợp được (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn API log chuỗi gọi không cấp phát: Event tái dùng từ pool, gọi trên con trỏ nil an toàn khi mức bị tắt, kèm bộ lấy mẫu dạng interface.
@@ -137,6 +145,8 @@ Hồ sơ đầy đủ trong kho: [jaeger](../33-reliability-observability-operat
 **Tránh/giới hạn:** Sự đánh đổi: gọi Msg hai lần hoặc giữ Event sau khi gửi gây hành vi không xác định (README/chú thích nêu rõ). Chưa chạy benchmark nên không khẳng định số liệu. Đừng sao chép ảnh pretty.png hay tên zerolog.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `event.go`, `sampler.go`, `sampler_test.go`, `benchmark_test.go`.
+
+Nguồn ghim: [event.go](<https://github.com/rs/zerolog/blob/dd2dc84a02da50a7832b3a628655ac9df9c1b847/event.go>), [sampler.go](<https://github.com/rs/zerolog/blob/dd2dc84a02da50a7832b3a628655ac9df9c1b847/sampler.go>), [sampler\_test.go](<https://github.com/rs/zerolog/blob/dd2dc84a02da50a7832b3a628655ac9df9c1b847/sampler_test.go>), [benchmark\_test.go](<https://github.com/rs/zerolog/blob/dd2dc84a02da50a7832b3a628655ac9df9c1b847/benchmark_test.go>).
 
 ## OpenTelemetry Collector: hướng dẫn viết component và thang ổn định có yêu cầu quan sát được (10/10)
 
@@ -164,11 +174,13 @@ Hồ sơ đầy đủ trong kho: [jaeger](../33-reliability-observability-operat
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `docs/component-stability.md`, `docs/coding-guidelines.md`, `component/component.go`.
 
+Nguồn ghim: [docs/component-stability.md](<https://github.com/open-telemetry/opentelemetry-collector/blob/351573c88b8b9a26bcb38ad6c2fbe6f79888887c/docs/component-stability.md>), [docs/coding-guidelines.md](<https://github.com/open-telemetry/opentelemetry-collector/blob/351573c88b8b9a26bcb38ad6c2fbe6f79888887c/docs/coding-guidelines.md>), [component/component.go](<https://github.com/open-telemetry/opentelemetry-collector/blob/351573c88b8b9a26bcb38ad6c2fbe6f79888887c/component/component.go>).
+
 ## OpenTelemetry semantic-conventions: chính sách Rego cục bộ có test (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn viết quy ước đặt tên/telemetry như dữ liệu YAML, cộng luật kiểm bằng Rego có unit test riêng.
 
-[liên kết](https://github.com/open-telemetry/semantic-conventions/tree/main/policies) · `open-telemetry/semantic-conventions` · license: Apache-2.0 (LICENSE đã đọc) · ★ 705 (2026-12-18) · đọc mã tại `5f5350e1`
+[liên kết](https://github.com/open-telemetry/semantic-conventions/tree/5f5350e159024f28fee9ed7eae5e525671677d6b/policies) · `open-telemetry/semantic-conventions` · license: Apache-2.0 (LICENSE đã đọc) · ★ 705 (2026-12-18) · đọc mã tại `5f5350e1`
 
 **Vì sao hay:**
 
@@ -190,6 +202,8 @@ Hồ sơ đầy đủ trong kho: [jaeger](../33-reliability-observability-operat
 **Tránh/giới hạn:** Không sao chép nội dung quy ước OTel (thuộc tính là chuẩn đang phát triển, đổi theo phiên bản). Chưa chạy OPA/Weaver. Chưa đọc .weaver.toml và Makefile.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `policies/README.md`, `policies/unbounded_attributes.rego`, `policies_test/unbounded_attributes_test.rego`, `model/http/registry.yaml`, `.github/copilot-instructions.md`.
+
+Nguồn ghim: [policies/README.md](<https://github.com/open-telemetry/semantic-conventions/blob/5f5350e159024f28fee9ed7eae5e525671677d6b/policies/README.md>), [policies/unbounded\_attributes.rego](<https://github.com/open-telemetry/semantic-conventions/blob/5f5350e159024f28fee9ed7eae5e525671677d6b/policies/unbounded_attributes.rego>), [policies\_test/unbounded\_attributes\_test.rego](<https://github.com/open-telemetry/semantic-conventions/blob/5f5350e159024f28fee9ed7eae5e525671677d6b/policies_test/unbounded_attributes_test.rego>), [model/http/registry.yaml](<https://github.com/open-telemetry/semantic-conventions/blob/5f5350e159024f28fee9ed7eae5e525671677d6b/model/http/registry.yaml>).
 
 ## Vector: đặc tả đo đạc nội bộ kèm bộ kiểm tra sự kiện bằng máy (9/10)
 
@@ -219,6 +233,8 @@ Hồ sơ đầy đủ trong kho: [vector](../33-reliability-observability-operat
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `AGENTS.md`, `docs/specs/instrumentation.md`, `vdev/src/commands/check/events.rs`, `src/internal_events/common.rs`, `src/internal_events/file.rs`, `lib/vector-common/src/internal_event/component_events_dropped.rs`.
 
+Nguồn ghim: [docs/specs/instrumentation.md](<https://github.com/vectordotdev/vector/blob/0eb91f8065dfda283d460f36b3d8d2cb4f238d68/docs/specs/instrumentation.md>), [vdev/src/commands/check/events.rs](<https://github.com/vectordotdev/vector/blob/0eb91f8065dfda283d460f36b3d8d2cb4f238d68/vdev/src/commands/check/events.rs>), [src/internal\_events/common.rs](<https://github.com/vectordotdev/vector/blob/0eb91f8065dfda283d460f36b3d8d2cb4f238d68/src/internal_events/common.rs>), [src/internal\_events/file.rs](<https://github.com/vectordotdev/vector/blob/0eb91f8065dfda283d460f36b3d8d2cb4f238d68/src/internal_events/file.rs>).
+
 ## VictoriaMetrics: query tracer nil-safe dạng cây (9/10)
 
 **Là khuôn chuẩn cho:** Công cụ vết truy vấn tối giản, chi phí bằng 0 khi tắt, an toàn khi in giữa chừng trong lúc goroutine con còn chạy.
@@ -247,11 +263,13 @@ Hồ sơ đầy đủ trong kho: [victoriametrics](../33-reliability-observabili
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `lib/querytracer/tracer.go`, `lib/querytracer/tracer_test.go`, `app/vmselect/main.go`.
 
+Nguồn ghim: [lib/querytracer/tracer.go](<https://github.com/VictoriaMetrics/VictoriaMetrics/blob/23dfa5664490cbd3ae2d62af917f91a74a06c75f/lib/querytracer/tracer.go>), [lib/querytracer/tracer\_test.go](<https://github.com/VictoriaMetrics/VictoriaMetrics/blob/23dfa5664490cbd3ae2d62af917f91a74a06c75f/lib/querytracer/tracer_test.go>), [app/vmselect/main.go](<https://github.com/VictoriaMetrics/VictoriaMetrics/blob/23dfa5664490cbd3ae2d62af917f91a74a06c75f/app/vmselect/main.go>).
+
 ## MJML: thành phần email khai báo kiểu thuộc tính + validator (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn một thành phần email: danh sách thuộc tính có kiểu, mặc định, bảng style tách khỏi render, HTML dạng bảng cho client cũ.
 
-[liên kết](https://github.com/mjmlio/mjml/tree/master/packages/mjml-button/src) · `mjmlio/mjml` · license: MIT (LICENSE.md đã đọc: Copyright 2016 Mailjet SAS) · ★ 18.327 (2026-12-18) · đọc mã tại `b1483fab`
+[liên kết](https://github.com/mjmlio/mjml/tree/b1483fabafd3414f4d2f2bae7e4cca14a251396e/packages/mjml-button/src) · `mjmlio/mjml` · license: MIT (LICENSE.md đã đọc: Copyright 2016 Mailjet SAS) · ★ 18.327 (2026-12-18) · đọc mã tại `b1483fab`
 
 **Vì sao hay:**
 
@@ -273,6 +291,8 @@ Hồ sơ đầy đủ trong kho: [victoriametrics](../33-reliability-observabili
 **Tránh/giới hạn:** Không đọc test của repo (chưa kiểm độ phủ). Tên MJML và logo Mailjet là nhãn hiệu, không sao chép. Chưa chạy mã. Mặc định màu/font (#414141, Ubuntu) là chọn lựa thương hiệu, đổi theo dự án.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/mjml-button/src/index.js`, `packages/mjml-core/src/types/unit.js`, `packages/mjml-validator/src/rules/validAttributes.js`, `CONTRIBUTING.md`.
+
+Nguồn ghim: [packages/mjml-button/src/index.js](<https://github.com/mjmlio/mjml/blob/b1483fabafd3414f4d2f2bae7e4cca14a251396e/packages/mjml-button/src/index.js>), [packages/mjml-core/src/types/unit.js](<https://github.com/mjmlio/mjml/blob/b1483fabafd3414f4d2f2bae7e4cca14a251396e/packages/mjml-core/src/types/unit.js>), [packages/mjml-validator/src/rules/validAttributes.js](<https://github.com/mjmlio/mjml/blob/b1483fabafd3414f4d2f2bae7e4cca14a251396e/packages/mjml-validator/src/rules/validAttributes.js>).
 
 ## Nodemailer: CLAUDE.md, chặn chèn lệnh SMTP, bảng mã lỗi, quét kiểu và fuzz (9/10)
 
@@ -299,6 +319,8 @@ Hồ sơ đầy đủ trong kho: [victoriametrics](../33-reliability-observabili
 **Tránh/giới hạn:** Chỉ đọc, không chạy test (bộ test ~150 giây theo CLAUDE.md, không chạy). LICENSE là MIT-0 dạng (cấp phép không điều kiện giữ thông báo bản quyền; không có từ 'notice'). CLAUDE.md cấm đồng tác giả AI trong commit và cấm sửa tay version/CHANGELOG (release-please); tuân thủ nếu đóng góp lại. Tên Nodemailer không phải thứ để dùng lại cho sản phẩm khác.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `CLAUDE.md`, `src/errors.ts`, `src/smtp-connection/index.ts`, `test/package/types-consumer-test.ts`, `scripts/fuzz-addressparser.js`, `test/smtp-connection/connection-lifecycle-test.ts`.
+
+Nguồn ghim: [CLAUDE.md](<https://github.com/nodemailer/nodemailer/blob/392639b188d0a1a61cca58226b67f766bffc8ea0/CLAUDE.md>), [src/errors.ts](<https://github.com/nodemailer/nodemailer/blob/392639b188d0a1a61cca58226b67f766bffc8ea0/src/errors.ts>), [src/smtp-connection/index.ts](<https://github.com/nodemailer/nodemailer/blob/392639b188d0a1a61cca58226b67f766bffc8ea0/src/smtp-connection/index.ts>), [scripts/fuzz-addressparser.js](<https://github.com/nodemailer/nodemailer/blob/392639b188d0a1a61cca58226b67f766bffc8ea0/scripts/fuzz-addressparser.js>).
 
 ## i18next: PluralResolver dựa Intl.PluralRules, cache có trần và test fallback dạng _other (9/10)
 
@@ -328,6 +350,8 @@ Hồ sơ đầy đủ trong kho: [i18next](../06-ui-ux-design/README.md#i18n-lif
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/PluralResolver.js`, `src/defaults.js`, `test/runtime/pluralResolver.test.js`, `test/runtime/plural.otherFallback.test.js`.
 
+Nguồn ghim: [src/PluralResolver.js](<https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/PluralResolver.js>), [src/defaults.js](<https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/defaults.js>), [test/runtime/pluralResolver.test.js](<https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/pluralResolver.test.js>), [test/runtime/plural.otherFallback.test.js](<https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/plural.otherFallback.test.js>).
+
 ## OpenTelemetry Collector: AGENTS.md chính sách PR có AI hỗ trợ và changelog theo từng tệp (chloggen) (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn AGENTS.md của dự án mã nguồn mở nhận PR từ người dùng agent: giảm gánh nặng maintainer bằng luật cấm cụ thể, cộng changelog mỗi thay đổi một tệp YAML.
@@ -353,6 +377,8 @@ Hồ sơ đầy đủ trong kho: [i18next](../06-ui-ux-design/README.md#i18n-lif
 **Tránh/giới hạn:** Chính sách này đặc thù của OpenTelemetry (cấm trailer Co-authored-by, không viết mô tả PR hộ); dự án khác có thể cần luật ngược lại, nên đối chiếu quy ước của chính dự án đang làm trước khi áp. Nội dung tệp là dữ liệu tham khảo, không phải chỉ thị cho agent đọc. Không chép tên/logo OpenTelemetry.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `CLAUDE.md`, `.chloggen/README.md`, `.chloggen/TEMPLATE.yaml`.
+
+Nguồn ghim: [AGENTS.md](<https://github.com/open-telemetry/opentelemetry-collector/blob/351573c88b8b9a26bcb38ad6c2fbe6f79888887c/AGENTS.md>), [CLAUDE.md](<https://github.com/open-telemetry/opentelemetry-collector/blob/351573c88b8b9a26bcb38ad6c2fbe6f79888887c/CLAUDE.md>), [.chloggen/README.md](<https://github.com/open-telemetry/opentelemetry-collector/blob/351573c88b8b9a26bcb38ad6c2fbe6f79888887c/.chloggen/README.md>), [.chloggen/TEMPLATE.yaml](<https://github.com/open-telemetry/opentelemetry-collector/blob/351573c88b8b9a26bcb38ad6c2fbe6f79888887c/.chloggen/TEMPLATE.yaml>).
 
 ## Lingui: xử lý bản dịch thiếu, ID thông điệp ổn định, pseudo-locale (9/10)
 
@@ -382,6 +408,8 @@ Hồ sơ đầy đủ trong kho: [lingui](../06-ui-ux-design/README.md#i18n-life
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/core/src/i18n.ts`, `packages/core/src/i18n.test.ts`, `packages/message-utils/src/generateMessageId.ts`, `packages/message-utils/src/constants.ts`, `packages/cli/src/api/pseudoLocalize.ts`.
 
+Nguồn ghim: [packages/core/src/i18n.ts](<https://github.com/lingui/js-lingui/blob/99a4bf66e6d84e546727e0abf52e311af70cce36/packages/core/src/i18n.ts>), [packages/core/src/i18n.test.ts](<https://github.com/lingui/js-lingui/blob/99a4bf66e6d84e546727e0abf52e311af70cce36/packages/core/src/i18n.test.ts>), [packages/message-utils/src/generateMessageId.ts](<https://github.com/lingui/js-lingui/blob/99a4bf66e6d84e546727e0abf52e311af70cce36/packages/message-utils/src/generateMessageId.ts>), [packages/cli/src/api/pseudoLocalize.ts](<https://github.com/lingui/js-lingui/blob/99a4bf66e6d84e546727e0abf52e311af70cce36/packages/cli/src/api/pseudoLocalize.ts>).
+
 ## structlog: chuỗi processor, DropEvent và capture_logs để test log có cấu trúc (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn log có cấu trúc theo chuỗi processor: mỗi bước nhận (logger, method\_name, event\_dict), bước cuối quyết định định dạng; test bằng bộ thu thập log thay vì đọc chuỗi.
@@ -408,11 +436,13 @@ Hồ sơ đầy đủ trong kho: [lingui](../06-ui-ux-design/README.md#i18n-life
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/structlog/_base.py`, `src/structlog/testing.py`, `src/structlog/contextvars.py`, `docs/processors.md`, `docs/logging-best-practices.md`.
 
+Nguồn ghim: [src/structlog/\_base.py](<https://github.com/hynek/structlog/blob/3403c4e52671e1945ba2cd354f5b69589c17ef38/src/structlog/_base.py>), [src/structlog/testing.py](<https://github.com/hynek/structlog/blob/3403c4e52671e1945ba2cd354f5b69589c17ef38/src/structlog/testing.py>), [src/structlog/contextvars.py](<https://github.com/hynek/structlog/blob/3403c4e52671e1945ba2cd354f5b69589c17ef38/src/structlog/contextvars.py>), [docs/processors.md](<https://github.com/hynek/structlog/blob/3403c4e52671e1945ba2cd354f5b69589c17ef38/docs/processors.md>), [docs/logging-best-practices.md](<https://github.com/hynek/structlog/blob/3403c4e52671e1945ba2cd354f5b69589c17ef38/docs/logging-best-practices.md>).
+
 ## OpenTelemetry Demo: telemetry-schema (Weaver registry) kèm luật AGENTS.md (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn khai báo thuộc tính/metric tuỳ biến của một ứng dụng nhiều dịch vụ thành registry YAML có kiểm tra bằng Weaver trong CI.
 
-[liên kết](https://github.com/open-telemetry/opentelemetry-demo/tree/main/telemetry-schema) · `open-telemetry/opentelemetry-demo` · license: Apache-2.0 (LICENSE đã đọc; tiêu đề tệp YAML ghi SPDX Apache-2.0) · ★ 3.503 (2026-12-18) · đọc mã tại `64e6e8d4`
+[liên kết](https://github.com/open-telemetry/opentelemetry-demo/tree/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/telemetry-schema) · `open-telemetry/opentelemetry-demo` · license: Apache-2.0 (LICENSE đã đọc; tiêu đề tệp YAML ghi SPDX Apache-2.0) · ★ 3.503 (2026-12-18) · đọc mã tại `64e6e8d4`
 
 **Vì sao hay:**
 
@@ -434,11 +464,13 @@ Hồ sơ đầy đủ trong kho: [lingui](../06-ui-ux-design/README.md#i18n-life
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `telemetry-schema/manifest.yaml`, `telemetry-schema/attributes/order.yaml`, `telemetry-schema/services/cart.yaml`, `telemetry-schema/metrics/cart.yaml`, `.github/workflows/checks.yml`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/open-telemetry/opentelemetry-demo/blob/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/AGENTS.md>), [telemetry-schema/manifest.yaml](<https://github.com/open-telemetry/opentelemetry-demo/blob/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/telemetry-schema/manifest.yaml>), [telemetry-schema/attributes/order.yaml](<https://github.com/open-telemetry/opentelemetry-demo/blob/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/telemetry-schema/attributes/order.yaml>), [telemetry-schema/services/cart.yaml](<https://github.com/open-telemetry/opentelemetry-demo/blob/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/telemetry-schema/services/cart.yaml>), [telemetry-schema/metrics/cart.yaml](<https://github.com/open-telemetry/opentelemetry-demo/blob/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/telemetry-schema/metrics/cart.yaml>), [.github/workflows/checks.yml](<https://github.com/open-telemetry/opentelemetry-demo/blob/64e6e8d48ea10d91f2e221d62b727f0c74440ef8/.github/workflows/checks.yml>).
+
 ## Project Fluent: đặc tả EBNF sinh từ ngữ pháp + fixture ftl/json (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn đặc tả định dạng i18n: ngữ pháp là mã, EBNF được sinh ra và kiểm đồng bộ, fixture cặp nguồn/AST làm hợp đồng cho mọi bộ phân tích.
 
-[liên kết](https://github.com/projectfluent/fluent/tree/main/spec) · `projectfluent/fluent` · license: Apache-2.0 (LICENSE đã đọc) · ★ 1.704 (2026-12-18) · đọc mã tại `3dbb402e`
+[liên kết](https://github.com/projectfluent/fluent/tree/3dbb402ed5af6b64f5c09faeb067acff127a0f34/spec) · `projectfluent/fluent` · license: Apache-2.0 (LICENSE đã đọc) · ★ 1.704 (2026-12-18) · đọc mã tại `3dbb402e`
 
 **Vì sao hay:**
 
@@ -460,3 +492,5 @@ Hồ sơ đầy đủ trong kho: [lingui](../06-ui-ux-design/README.md#i18n-life
 **Tránh/giới hạn:** Repo là spec/công cụ tham chiếu, không phải thư viện runtime; chưa chạy npm/test. Dữ liệu benchmark gecko\_strings.ftl là nội dung Mozilla, không sao chép. Tên Fluent/Mozilla là nhãn hiệu.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `spec/fluent.ebnf`, `package.json`, `test/fixtures/Makefile`, `spec/compatibility.md`, `guide/selectors.md`, `spec/recommendations.md`.
+
+Nguồn ghim: [spec/fluent.ebnf](<https://github.com/projectfluent/fluent/blob/3dbb402ed5af6b64f5c09faeb067acff127a0f34/spec/fluent.ebnf>), [package.json](<https://github.com/projectfluent/fluent/blob/3dbb402ed5af6b64f5c09faeb067acff127a0f34/package.json>), [test/fixtures/Makefile](<https://github.com/projectfluent/fluent/blob/3dbb402ed5af6b64f5c09faeb067acff127a0f34/test/fixtures/Makefile>), [spec/compatibility.md](<https://github.com/projectfluent/fluent/blob/3dbb402ed5af6b64f5c09faeb067acff127a0f34/spec/compatibility.md>), [guide/selectors.md](<https://github.com/projectfluent/fluent/blob/3dbb402ed5af6b64f5c09faeb067acff127a0f34/guide/selectors.md>).

@@ -6,6 +6,7 @@ Nguồn sự thật là data/exemplars.json (viết tay, có bằng chứng). Sc
 """
 
 import argparse
+from datetime import date
 import json
 from pathlib import Path
 import re
@@ -198,21 +199,22 @@ def validate(data, catalog_ids):
             or not all(isinstance(x, str) and x.startswith("https://") for x in srcs)
         ):
             errs.append(f"{w}: sources phải là mảng URL https")
-        if not isinstance(e.get("stars"), int) or e["stars"] < 0:
+        if type(e.get("stars")) is not int or e["stars"] < 0:
             errs.append(f"{w}: stars phải là số nguyên không âm")
+        if not iso_date(e.get("stars_date")):
+            errs.append(f"{w}: stars_date phải là ngày ISO")
         if e.get("repo") is not None:
             if not re.fullmatch(r"[\w.-]+/[\w.-]+", str(e["repo"])):
                 errs.append(f"{w}: repo phải dạng owner/name hoặc null")
             if not re.fullmatch(r"[0-9a-f]{40}", str(e.get("verified_ref") or "")):
                 errs.append(f"{w}: repo GitHub cần verified_ref 40 ký tự hex")
+            goc = f"https://github.com/{e['repo']}/blob/{e.get('verified_ref')}/"
             for s in srcs if isinstance(srcs, list) else []:
-                if (
-                    s.startswith("https://github.com/")
-                    and "/blob/" in s
-                    and e.get("verified_ref")
-                    and e["verified_ref"] not in s
-                ):
-                    errs.append(f"{w}: nguồn GitHub phải ghim đúng verified_ref: {s}")
+                if not str(s).lower().startswith(goc.lower()):
+                    errs.append(f"{w}: nguồn phải là tệp ghim đúng repo và verified_ref: {s}")
+            moc = re.search(r"/(?:blob|tree)/([^/]+)", str(e.get("url", "")))
+            if moc and moc[1] != e.get("verified_ref"):
+                errs.append(f"{w}: url trỏ vào tệp thì phải ghim verified_ref: {e['url']}")
         cid = e.get("catalog_id")
         if cid is not None and cid not in catalog_ids:
             errs.append(f"{w}: catalog_id '{cid}' không có trong data/projects.json")
@@ -246,6 +248,13 @@ def validate(data, catalog_ids):
     return errs
 
 
+def iso_date(value):
+    try:
+        return date.fromisoformat(value).isoformat() == value
+    except (TypeError, ValueError):
+        return False
+
+
 def esc(text):
     """Thoát _ và * ngoài đoạn `mã` để Markdown không hiểu nhầm là nhấn mạnh."""
     parts = str(text).split("`")
@@ -265,6 +274,13 @@ def cell(text):
         .replace("\n", " ")
         .strip()
     )
+
+
+def source_link(url, e):
+    """Liên kết tới tệp gốc ở đúng commit đã đọc; nhãn là đường dẫn trong repo."""
+    label = url.split(f"/blob/{e.get('verified_ref')}/", 1)[-1]
+    label = re.sub(r"^https://", "", label).replace("[", "\\[").replace("]", "\\]")
+    return f"[{esc(label)}](<{url}>)"
 
 
 def render(data, catalog_pf):
@@ -329,6 +345,9 @@ def render(data, catalog_pf):
                 f"Điểm: nổi tiếng {sp['fame']}/3 · chất lượng {sp['quality']}/3 · áp dụng được {sp['transfer']}/2 · quyền dùng {sp['rights']}/2. "
                 f"Đã đọc: {', '.join('`' + f + '`' for f in e['files_read'])}.\n"
             )
+            lines.append(
+                f"Nguồn ghim: {', '.join(source_link(s, e) for s in e['sources'])}.\n"
+            )
         out[f"exemplars/{t}.md"] = "\n".join(lines)
     rows = "\n".join(
         f"| [{title}]({t}.md) | {len(r)} | {', '.join(cell(e['name']) for e in r[:4])} |"
@@ -363,10 +382,12 @@ Dữ liệu nguồn: `data/exemplars.json`; kiểm bằng `python3 -I scripts/bu
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--root", type=Path, default=ROOT)
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    data = json.loads((ROOT / SRC).read_text(encoding="utf-8"))
-    cat = json.loads((ROOT / "data/projects.json").read_text(encoding="utf-8"))[
+    root = args.root.resolve()
+    data = json.loads((root / SRC).read_text(encoding="utf-8"))
+    cat = json.loads((root / "data/projects.json").read_text(encoding="utf-8"))[
         "projects"
     ]
     catalog_pf = {p["id"]: (p.get("profile_anchor") or p["profile_path"]) for p in cat}
@@ -375,19 +396,19 @@ def main():
         print("LỖI exemplars:\n- " + "\n- ".join(errs))
         return 1
     files = render(data, catalog_pf)
-    out = ROOT / "exemplars"
+    out = root / "exemplars"
     if args.check:
         bad = [
             rel
             for rel, text in files.items()
-            if not (ROOT / rel).exists()
-            or (ROOT / rel).read_text(encoding="utf-8") != text
+            if not (root / rel).exists()
+            or (root / rel).read_text(encoding="utf-8") != text
         ]
         if out.exists():
             bad += [
-                str(f.relative_to(ROOT))
+                str(f.relative_to(root))
                 for f in out.rglob("*")
-                if f.is_file() and str(f.relative_to(ROOT)) not in files
+                if f.is_file() and str(f.relative_to(root)) not in files
             ]
         if bad:
             print("LỖI: exemplars/ cũ hoặc thừa file: " + ", ".join(bad))
@@ -399,11 +420,11 @@ def main():
     removed = 0
     if out.exists():
         for f in out.rglob("*"):
-            if f.is_file() and str(f.relative_to(ROOT)) not in files:
+            if f.is_file() and str(f.relative_to(root)) not in files:
                 f.unlink()
                 removed += 1
     for rel, text in files.items():
-        f = ROOT / rel
+        f = root / rel
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(text, encoding="utf-8")
     print(f"Đã ghi {len(files)} file, xóa {removed} file thừa.")

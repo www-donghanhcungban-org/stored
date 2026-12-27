@@ -8,7 +8,7 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 **Là khuôn chuẩn cho:** khuôn trang cửa hàng thể thao ngoài trời kết xuất phía máy chủ: header + hero theo trang, danh mục có lọc/sắp xếp/phân trang, trạng thái rỗng và skeleton
 
-[liên kết](https://github.com/dotnet/eShop/tree/main/src/WebApp) · `dotnet/eShop` · license: MIT (LICENSE, .NET Foundation and Contributors) · ★ 11.078 (2026-12-18) · đọc mã tại `f75cb1d7`
+[liên kết](https://github.com/dotnet/eShop/tree/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp) · `dotnet/eShop` · license: MIT (LICENSE, .NET Foundation and Contributors) · ★ 11.078 (2026-12-18) · đọc mã tại `f75cb1d7`
 
 **Vì sao hay:**
 
@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo AdventureWorks, font Plus Jakarta Sans đóng gói sẵn hay văn bản thương hiệu. License MIT (.NET Foundation and Contributors): giữ thông báo bản quyền. Mã gắn với Blazor và microservice phía sau; chatbot và phần backend không thuộc phạm vi học ở đây. Chưa chạy.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/WebApp/wwwroot/css/app.css`, `src/WebApp/Components/Pages/Catalog/Catalog.razor`, `src/WebApp/Components/Pages/Catalog/Catalog.razor.css`, `src/WebApp/Components/Layout/HeaderBar.razor`, `src/WebApp/wwwroot/js/card-tilt.js`, `src/WebApp/Components/Pages/Item/ItemPage.razor`.
+
+Nguồn ghim: [src/WebApp/wwwroot/css/app.css](<https://github.com/dotnet/eShop/blob/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp/wwwroot/css/app.css>), [src/WebApp/Components/Pages/Catalog/Catalog.razor](<https://github.com/dotnet/eShop/blob/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp/Components/Pages/Catalog/Catalog.razor>), [src/WebApp/Components/Pages/Catalog/Catalog.razor.css](<https://github.com/dotnet/eShop/blob/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp/Components/Pages/Catalog/Catalog.razor.css>), [src/WebApp/Components/Layout/HeaderBar.razor](<https://github.com/dotnet/eShop/blob/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp/Components/Layout/HeaderBar.razor>), [src/WebApp/wwwroot/js/card-tilt.js](<https://github.com/dotnet/eShop/blob/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp/wwwroot/js/card-tilt.js>), [src/WebApp/Components/Pages/Item/ItemPage.razor](<https://github.com/dotnet/eShop/blob/f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd/src/WebApp/Components/Pages/Item/ItemPage.razor>).
 
 ## Bagisto Next.js Commerce (storefront headless) (9/10)
 
@@ -58,6 +60,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/globals.css`, `src/app/layout.tsx`, `src/app/(public)/page.tsx`, `src/components/home/RenderThemeCustomization.tsx`, `src/components/catalog/product/ProductCard.tsx`, `src/components/checkout/stepper/index.tsx`.
 
+Nguồn ghim: [src/app/globals.css](<https://github.com/bagisto/nextjs-commerce/blob/6cd5acdf7ae15a160f7b32bdb12e1d9044cf160c/src/app/globals.css>), [src/app/layout.tsx](<https://github.com/bagisto/nextjs-commerce/blob/6cd5acdf7ae15a160f7b32bdb12e1d9044cf160c/src/app/layout.tsx>), [src/app/(public)/page.tsx](<https://github.com/bagisto/nextjs-commerce/blob/6cd5acdf7ae15a160f7b32bdb12e1d9044cf160c/src/app/(public)/page.tsx>), [src/components/home/RenderThemeCustomization.tsx](<https://github.com/bagisto/nextjs-commerce/blob/6cd5acdf7ae15a160f7b32bdb12e1d9044cf160c/src/components/home/RenderThemeCustomization.tsx>), [src/components/catalog/product/ProductCard.tsx](<https://github.com/bagisto/nextjs-commerce/blob/6cd5acdf7ae15a160f7b32bdb12e1d9044cf160c/src/components/catalog/product/ProductCard.tsx>), [src/components/checkout/stepper/index.tsx](<https://github.com/bagisto/nextjs-commerce/blob/6cd5acdf7ae15a160f7b32bdb12e1d9044cf160c/src/components/checkout/stepper/index.tsx>).
+
 ## MERN Ecommerce: bộ SCSS cửa hàng theo từng khối (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang cửa hàng online nhiều khối (lưới sản phẩm, giỏ hàng trượt, wishlist, thanh toán) với SCSS tách một file mỗi khối giao diện
@@ -84,6 +88,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh banner (client/public/images), logo, nội dung mẫu, font Poppins theo license riêng của nó. LICENSE là MIT (Copyright 2019 Mohamed Samara), giữ thông báo bản quyền nếu chép mã. Các thẻ img trong Homepage và nhiều chỗ thiếu thuộc tính alt, đừng bắt chước điểm này. Dùng class component cũ của React và Bootstrap 4 qua reactstrap; chưa kiểm hiển thị thực tế.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `client/app/styles/core/_variables.scss`, `client/app/styles/core/core.scss`, `client/app/styles/core/_product.scss`, `client/app/styles/core/_cart.scss`, `client/app/styles/core/_mixins.scss`, `client/app/containers/Homepage/index.js`, `client/app/containers/Navigation/index.js`.
+
+Nguồn ghim: [client/app/styles/core/\_variables.scss](<https://github.com/mohamedsamara/mern-ecommerce/blob/7f73dfbd68a27b6945fe7fbf654067004816d09e/client/app/styles/core/_variables.scss>), [client/app/styles/core/core.scss](<https://github.com/mohamedsamara/mern-ecommerce/blob/7f73dfbd68a27b6945fe7fbf654067004816d09e/client/app/styles/core/core.scss>), [client/app/styles/core/\_product.scss](<https://github.com/mohamedsamara/mern-ecommerce/blob/7f73dfbd68a27b6945fe7fbf654067004816d09e/client/app/styles/core/_product.scss>), [client/app/styles/core/\_cart.scss](<https://github.com/mohamedsamara/mern-ecommerce/blob/7f73dfbd68a27b6945fe7fbf654067004816d09e/client/app/styles/core/_cart.scss>), [client/app/containers/Homepage/index.js](<https://github.com/mohamedsamara/mern-ecommerce/blob/7f73dfbd68a27b6945fe7fbf654067004816d09e/client/app/containers/Homepage/index.js>).
 
 ## Svelte Commerce: storefront theo theme và hợp đồng UX (8/10)
 
@@ -112,11 +118,13 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app.css`, `UX_SYSTEM.md`, `tailwind.config.ts`, `src/lib/theme/sections/index.ts`, `src/lib/theme/default/DefaultProductCard.svelte`, `src/lib/theme/default/homepage-content.ts`, `src/lib/theme/homepages.ts`, `src/routes/(www)/+page.svelte`.
 
+Nguồn ghim: [src/app.css](<https://github.com/itswadesh/svelte-commerce/blob/b7cce7ab7cb1537839745a9290ecd55b9767f7ca/src/app.css>), [UX\_SYSTEM.md](<https://github.com/itswadesh/svelte-commerce/blob/b7cce7ab7cb1537839745a9290ecd55b9767f7ca/UX_SYSTEM.md>), [src/lib/theme/sections/index.ts](<https://github.com/itswadesh/svelte-commerce/blob/b7cce7ab7cb1537839745a9290ecd55b9767f7ca/src/lib/theme/sections/index.ts>), [src/lib/theme/default/DefaultProductCard.svelte](<https://github.com/itswadesh/svelte-commerce/blob/b7cce7ab7cb1537839745a9290ecd55b9767f7ca/src/lib/theme/default/DefaultProductCard.svelte>), [tailwind.config.ts](<https://github.com/itswadesh/svelte-commerce/blob/b7cce7ab7cb1537839745a9290ecd55b9767f7ca/tailwind.config.ts>).
+
 ## Relivator: trang chủ cửa hàng Next.js với Tailwind v4 và oklch (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang chủ và trang chi tiết sản phẩm cửa hàng Next.js App Router: hero, lưới danh mục, sản phẩm nổi bật, khối thân thiện a11y
 
-[liên kết](https://github.com/reliverse/relivator/blob/cec98a9cab382d28dfe5b4ed0de444f33c455cb5/src/app/page.tsx) · `reliverse/relivator` · license: MIT (Copyright 2025 Nazar Kornienko, Reliverse) · ★ 1.564 (2026-12-18) · đọc mã tại `a1871b00`
+[liên kết](https://github.com/reliverse/relivator/blob/a1871b006ab09df647b99fc71d3c080acd797e24/src/app/page.tsx) · `reliverse/relivator` · license: MIT (Copyright 2025 Nazar Kornienko, Reliverse) · ★ 1.564 (2026-12-18) · đọc mã tại `a1871b00`
 
 **Vì sao hay:**
 
@@ -138,6 +146,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, nội dung và nhãn hiệu (banner Ukraine, tên thiết bị, 'Relivator'/'Reliverse'). Trang dựa nhiều vào dữ liệu mẫu cứng trong mã; một số khối là sample. LICENSE MIT (Nazar Kornienko, Reliverse), giữ thông báo bản quyền. Chưa chạy thử, chưa đo hiệu năng.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/page.tsx`, `src/css/globals.css`, `src/ui/components/header/header.tsx`, `src/app/products/[id]/page.tsx`, `src/app/layout.tsx`.
+
+Nguồn ghim: [src/app/page.tsx](<https://github.com/reliverse/relivator/blob/a1871b006ab09df647b99fc71d3c080acd797e24/src/app/page.tsx>), [src/css/globals.css](<https://github.com/reliverse/relivator/blob/a1871b006ab09df647b99fc71d3c080acd797e24/src/css/globals.css>), [src/ui/components/header/header.tsx](<https://github.com/reliverse/relivator/blob/a1871b006ab09df647b99fc71d3c080acd797e24/src/ui/components/header/header.tsx>), [src/app/products/\\[id\\]/page.tsx](<https://github.com/reliverse/relivator/blob/a1871b006ab09df647b99fc71d3c080acd797e24/src/app/products/[id]/page.tsx>).
 
 ## GoCart - cửa hàng đa nhà bán (Next.js + Tailwind) (8/10)
 
@@ -167,6 +177,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/(public)/page.jsx`, `components/Hero.jsx`, `components/CategoriesMarquee.jsx`, `components/ProductCard.jsx`, `components/OurSpec.jsx`, `components/LatestProducts.jsx`, `components/Navbar.jsx`, `app/globals.css`, `LICENSE.md`.
 
+Nguồn ghim: [app/(public)/page.jsx](<https://github.com/GreatStackDev/gocart/blob/8366667a730c700a63b020f3e8c493cac449bbe1/app/(public)/page.jsx>), [components/Hero.jsx](<https://github.com/GreatStackDev/gocart/blob/8366667a730c700a63b020f3e8c493cac449bbe1/components/Hero.jsx>), [components/CategoriesMarquee.jsx](<https://github.com/GreatStackDev/gocart/blob/8366667a730c700a63b020f3e8c493cac449bbe1/components/CategoriesMarquee.jsx>), [components/ProductCard.jsx](<https://github.com/GreatStackDev/gocart/blob/8366667a730c700a63b020f3e8c493cac449bbe1/components/ProductCard.jsx>), [components/OurSpec.jsx](<https://github.com/GreatStackDev/gocart/blob/8366667a730c700a63b020f3e8c493cac449bbe1/components/OurSpec.jsx>).
+
 ## Astro Storefront - cửa hàng Astro với ngăn kéo giỏ Solid (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang cửa hàng tĩnh-nhanh bằng Astro: trang chủ băng sản phẩm, thẻ sản phẩm truy cập tốt, ngăn kéo giỏ hàng là đảo tương tác duy nhất
@@ -193,6 +205,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép logo Astro (AstroLogo.astro), ảnh sản phẩm và tên thương hiệu Astro Shop. Dữ liệu đến từ 'storefront:client' của dự án gốc (Astro DB/API riêng), không có sẵn khi dùng lại. LICENSE MIT (Fred K. Schott). Chưa kiểm luồng thanh toán Stripe.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/pages/index.astro`, `src/features/product/ProductCard.astro`, `src/components/layout/SiteHeader.astro`, `src/components/layout/SEO.astro`, `tailwind.config.ts`, `src/features/cart/CartDrawer.tsx`, `src/components/ui/Card.tsx`, `LICENSE`.
+
+Nguồn ghim: [src/pages/index.astro](<https://github.com/withastro/storefront/blob/ae5d3c383ef79c0e134b88a3d928746a29889045/src/pages/index.astro>), [src/features/product/ProductCard.astro](<https://github.com/withastro/storefront/blob/ae5d3c383ef79c0e134b88a3d928746a29889045/src/features/product/ProductCard.astro>), [src/components/layout/SiteHeader.astro](<https://github.com/withastro/storefront/blob/ae5d3c383ef79c0e134b88a3d928746a29889045/src/components/layout/SiteHeader.astro>), [src/components/layout/SEO.astro](<https://github.com/withastro/storefront/blob/ae5d3c383ef79c0e134b88a3d928746a29889045/src/components/layout/SEO.astro>), [tailwind.config.ts](<https://github.com/withastro/storefront/blob/ae5d3c383ef79c0e134b88a3d928746a29889045/tailwind.config.ts>), [src/features/cart/CartDrawer.tsx](<https://github.com/withastro/storefront/blob/ae5d3c383ef79c0e134b88a3d928746a29889045/src/features/cart/CartDrawer.tsx>).
 
 ## Enterprise Commerce - storefront Next.js + Shopify + Algolia (8/10)
 
@@ -221,6 +235,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `starters/shopify-algolia/app/(browse)/home/[bucket]/page.tsx`, `starters/shopify-algolia/app/(browse)/home/_components/hero-section.tsx`, `starters/shopify-algolia/components/filters/facets-content.tsx`, `starters/shopify-algolia/components/product-card.tsx`, `starters/shopify-algolia/app/globals.css`, `starters/shopify-algolia/tailwind.config.ts`, `LICENSE`.
 
+Nguồn ghim: [starters/shopify-algolia/app/(browse)/home/\\[bucket\\]/page.tsx](<https://github.com/Blazity/enterprise-commerce/blob/fda12d6858764d28fd9618b3ec71659d03da3427/starters/shopify-algolia/app/(browse)/home/[bucket]/page.tsx>), [starters/shopify-algolia/app/(browse)/home/\_components/hero-section.tsx](<https://github.com/Blazity/enterprise-commerce/blob/fda12d6858764d28fd9618b3ec71659d03da3427/starters/shopify-algolia/app/(browse)/home/_components/hero-section.tsx>), [starters/shopify-algolia/components/filters/facets-content.tsx](<https://github.com/Blazity/enterprise-commerce/blob/fda12d6858764d28fd9618b3ec71659d03da3427/starters/shopify-algolia/components/filters/facets-content.tsx>), [starters/shopify-algolia/components/product-card.tsx](<https://github.com/Blazity/enterprise-commerce/blob/fda12d6858764d28fd9618b3ec71659d03da3427/starters/shopify-algolia/components/product-card.tsx>), [starters/shopify-algolia/tailwind.config.ts](<https://github.com/Blazity/enterprise-commerce/blob/fda12d6858764d28fd9618b3ec71659d03da3427/starters/shopify-algolia/tailwind.config.ts>).
+
 ## Astro Shopify - theme tối giản Astro + Svelte + Tailwind (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang chi tiết sản phẩm cửa hàng Shopify headless: lưới 12 cột 7/5, thư viện ảnh, mục thu gọn Shipping/Care, thanh thông báo trên cùng, ngăn kéo giỏ
@@ -247,6 +263,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép logo, ảnh, nội dung chữ giả (lorem ipsum trong accordions). Dữ liệu gọi Shopify Storefront API qua utils/shopify nên không dùng được nếu nền tảng khác. Thẻ <html lang="en"> và mô tả mặc định cố định trong BaseLayout; chưa có Open Graph. LICENSE MIT (Thomas Cristina de Carvalho).
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/pages/products/[...handle].astro`, `src/layouts/BaseLayout.astro`, `src/components/ProductCard.astro`, `src/components/ProductAccordions.astro`, `src/styles/global.css`, `LICENSE`.
+
+Nguồn ghim: [src/pages/products/\\[...handle\\].astro](<https://github.com/thomasKn/astro-shopify/blob/cf8abda8643682289b9cfd8bf06d11c3cbfc3d54/src/pages/products/[...handle].astro>), [src/layouts/BaseLayout.astro](<https://github.com/thomasKn/astro-shopify/blob/cf8abda8643682289b9cfd8bf06d11c3cbfc3d54/src/layouts/BaseLayout.astro>), [src/components/ProductCard.astro](<https://github.com/thomasKn/astro-shopify/blob/cf8abda8643682289b9cfd8bf06d11c3cbfc3d54/src/components/ProductCard.astro>), [src/components/ProductAccordions.astro](<https://github.com/thomasKn/astro-shopify/blob/cf8abda8643682289b9cfd8bf06d11c3cbfc3d54/src/components/ProductAccordions.astro>), [src/styles/global.css](<https://github.com/thomasKn/astro-shopify/blob/cf8abda8643682289b9cfd8bf06d11c3cbfc3d54/src/styles/global.css>).
 
 ## Creative Tim Astro Ecommerce - bộ khối giao diện cửa hàng (8/10)
 
@@ -275,6 +293,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/components/products/cardProduct.tsx`, `src/components/products/categoryFilters.tsx`, `src/components/checkout/checkoutMultiStep.tsx`, `src/pages/index.astro`, `src/layouts/Layout.astro`, `assets/scss/astro-ecommerce/_variables.scss`, `public/data.json`, `LICENSE.MD`.
 
+Nguồn ghim: [src/components/products/cardProduct.tsx](<https://github.com/creativetimofficial/astro-ecommerce/blob/42cfca7c13ba5328d82ae35e27d6f5362ed43e5f/src/components/products/cardProduct.tsx>), [src/components/products/categoryFilters.tsx](<https://github.com/creativetimofficial/astro-ecommerce/blob/42cfca7c13ba5328d82ae35e27d6f5362ed43e5f/src/components/products/categoryFilters.tsx>), [src/components/checkout/checkoutMultiStep.tsx](<https://github.com/creativetimofficial/astro-ecommerce/blob/42cfca7c13ba5328d82ae35e27d6f5362ed43e5f/src/components/checkout/checkoutMultiStep.tsx>), [src/pages/index.astro](<https://github.com/creativetimofficial/astro-ecommerce/blob/42cfca7c13ba5328d82ae35e27d6f5362ed43e5f/src/pages/index.astro>), [assets/scss/astro-ecommerce/\_variables.scss](<https://github.com/creativetimofficial/astro-ecommerce/blob/42cfca7c13ba5328d82ae35e27d6f5362ed43e5f/assets/scss/astro-ecommerce/_variables.scss>).
+
 ## c-shopping (cửa hàng Next.js kiểu marketplace) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang chủ cửa hàng tổng hợp: slider, danh mục, banner xen kẽ, dải cam kết dịch vụ, bộ lọc dạng modal trên di động
@@ -302,11 +322,13 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `app/(main)/(client-layout)/page.js`, `tailwind.config.js`, `styles/abstracts/base.css`, `styles/abstracts/components.css`, `components/Services.jsx`, `components/product/ProductCard.jsx`, `components/sliders/DiscountSlider.jsx`, `components/filter/Filter.jsx`.
 
+Nguồn ghim: [app/(main)/(client-layout)/page.js](<https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/app/(main)/(client-layout)/page.js>), [tailwind.config.js](<https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/tailwind.config.js>), [styles/abstracts/base.css](<https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/styles/abstracts/base.css>), [styles/abstracts/components.css](<https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/styles/abstracts/components.css>), [components/Services.jsx](<https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/components/Services.jsx>), [components/product/ProductCard.jsx](<https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/components/product/ProductCard.jsx>), [components/sliders/DiscountSlider.jsx](<https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/components/sliders/DiscountSlider.jsx>), [components/filter/Filter.jsx](<https://github.com/huanghanzhilian/c-shopping/blob/e649ac49b82b9f1b46e17129d465d1390b3d7554/components/filter/Filter.jsx>).
+
 ## Ecommerce CodeIgniter Bootstrap: cửa hàng PHP nhiều template (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang cửa hàng PHP truyền thống nhiều template thay được, trang chủ có carousel, lọc danh mục/thương hiệu, lưới sản phẩm và phân trang
 
-[liên kết](https://github.com/kirilkirkov/Ecommerce-CodeIgniter-Bootstrap/tree/a15c61f7c150f70805514667e2d293d1beaabb7b/application/views/templates/clothesshop) · `kirilkirkov/Ecommerce-CodeIgniter-Bootstrap` · license: MIT (Copyright 2017 Kiril Kirkov) · ★ 1.439 (2026-12-18) · đọc mã tại `ab4665a2`
+[liên kết](https://github.com/kirilkirkov/Ecommerce-CodeIgniter-Bootstrap/tree/ab4665a254206b2d625999786822be54da888e04/application/views/templates/clothesshop) · `kirilkirkov/Ecommerce-CodeIgniter-Bootstrap` · license: MIT (Copyright 2017 Kiril Kirkov) · ★ 1.439 (2026-12-18) · đọc mã tại `ab4665a2`
 
 **Vì sao hay:**
 
@@ -328,6 +350,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Giao diện Bootstrap 3 và jQuery khá cũ, màu hard-code trong CSS, không có token; không bắt chước phần liên kết giới thiệu ẩn của tác giả trong header (id kk-refer-gh). Không sao chép ảnh, logo, chuỗi ngôn ngữ, nội dung mẫu. Không phải toàn bộ template được đọc (chỉ clothesshop). LICENSE MIT (Kiril Kirkov); chưa chạy thử.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `application/views/templates/clothesshop/home.php`, `application/views/templates/clothesshop/_parts/header.php`, `application/views/templates/clothesshop/assets/css/custom.css`, `application/config/constants.php`.
+
+Nguồn ghim: [application/views/templates/clothesshop/home.php](<https://github.com/kirilkirkov/Ecommerce-CodeIgniter-Bootstrap/blob/ab4665a254206b2d625999786822be54da888e04/application/views/templates/clothesshop/home.php>), [application/views/templates/clothesshop/\_parts/header.php](<https://github.com/kirilkirkov/Ecommerce-CodeIgniter-Bootstrap/blob/ab4665a254206b2d625999786822be54da888e04/application/views/templates/clothesshop/_parts/header.php>), [application/views/templates/clothesshop/assets/css/custom.css](<https://github.com/kirilkirkov/Ecommerce-CodeIgniter-Bootstrap/blob/ab4665a254206b2d625999786822be54da888e04/application/views/templates/clothesshop/assets/css/custom.css>).
 
 ## WooNuxt - gian hàng Nuxt trên WooCommerce (7/10)
 
@@ -356,6 +380,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `woonuxt_base/app/assets/css/main.css`, `woonuxt_base/app/pages/index.vue`, `woonuxt_base/app/components/productElements/ProductCard.vue`, `woonuxt_base/app/components/filtering/Filters.vue`, `woonuxt_base/app/components/filtering/PriceFilter.vue`, `LICENSE`.
 
+Nguồn ghim: [woonuxt\_base/app/assets/css/main.css](<https://github.com/scottyzen/woonuxt/blob/ddfa987222ab8ceb5284e594a22df3430cebd0ad/woonuxt_base/app/assets/css/main.css>), [woonuxt\_base/app/pages/index.vue](<https://github.com/scottyzen/woonuxt/blob/ddfa987222ab8ceb5284e594a22df3430cebd0ad/woonuxt_base/app/pages/index.vue>), [woonuxt\_base/app/components/productElements/ProductCard.vue](<https://github.com/scottyzen/woonuxt/blob/ddfa987222ab8ceb5284e594a22df3430cebd0ad/woonuxt_base/app/components/productElements/ProductCard.vue>), [woonuxt\_base/app/components/filtering/Filters.vue](<https://github.com/scottyzen/woonuxt/blob/ddfa987222ab8ceb5284e594a22df3430cebd0ad/woonuxt_base/app/components/filtering/Filters.vue>), [woonuxt\_base/app/components/filtering/PriceFilter.vue](<https://github.com/scottyzen/woonuxt/blob/ddfa987222ab8ceb5284e594a22df3430cebd0ad/woonuxt_base/app/components/filtering/PriceFilter.vue>).
+
 ## UIkit Ecommerce Template - cửa hàng điện tử bằng Pug + UIkit (7/10)
 
 **Là khuôn chuẩn cho:** khuôn bộ trang cửa hàng điện tử nhiều trang tĩnh: trang chủ slideshow + lưới danh mục, danh mục có menu dính, thẻ sản phẩm, so sánh, yêu thích, thanh toán
@@ -382,6 +408,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Công nghệ Pug + Less + gulp (2018) cũ; UIkit là khung riêng cần dùng đúng giấy phép của nó. Không sao chép ảnh, tên hãng và dữ liệu sản phẩm trong \_data.pug. Phần lớn input checkout chưa có thuộc tính autocomplete hay aria. LICENSE MIT (Roman Chekurov).
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `src/templates/mixins/_product.pug`, `src/templates/pages/index.pug`, `src/templates/pages/catalog.pug`, `src/templates/pages/checkout.pug`, `src/styles/style.less`, `src/templates/partials/_head.pug`, `LICENSE`.
+
+Nguồn ghim: [src/templates/mixins/\_product.pug](<https://github.com/chekromul/uikit-ecommerce-template/blob/ad48c946bdd35adce924d4556c4ecf132626df3a/src/templates/mixins/_product.pug>), [src/templates/pages/index.pug](<https://github.com/chekromul/uikit-ecommerce-template/blob/ad48c946bdd35adce924d4556c4ecf132626df3a/src/templates/pages/index.pug>), [src/templates/pages/catalog.pug](<https://github.com/chekromul/uikit-ecommerce-template/blob/ad48c946bdd35adce924d4556c4ecf132626df3a/src/templates/pages/catalog.pug>), [src/templates/pages/checkout.pug](<https://github.com/chekromul/uikit-ecommerce-template/blob/ad48c946bdd35adce924d4556c4ecf132626df3a/src/templates/pages/checkout.pug>), [src/styles/style.less](<https://github.com/chekromul/uikit-ecommerce-template/blob/ad48c946bdd35adce924d4556c4ecf132626df3a/src/styles/style.less>).
 
 ## Electronics Shop - cửa hàng đồ điện tử Next.js + DaisyUI (7/10)
 
@@ -410,6 +438,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `app/page.tsx`, `components/Hero.tsx`, `components/Filters.tsx`, `components/ProductItem.tsx`, `components/Incentives.tsx`, `tailwind.config.ts`, `LICENSE`.
 
+Nguồn ghim: [app/page.tsx](<https://github.com/Kuzma02/Electronics-eCommerce-Shop-With-Admin-Dashboard-NextJS-NodeJS/blob/bcdd8709e45dd4fae9ae5a558eff945b138a08fe/app/page.tsx>), [components/Hero.tsx](<https://github.com/Kuzma02/Electronics-eCommerce-Shop-With-Admin-Dashboard-NextJS-NodeJS/blob/bcdd8709e45dd4fae9ae5a558eff945b138a08fe/components/Hero.tsx>), [components/Filters.tsx](<https://github.com/Kuzma02/Electronics-eCommerce-Shop-With-Admin-Dashboard-NextJS-NodeJS/blob/bcdd8709e45dd4fae9ae5a558eff945b138a08fe/components/Filters.tsx>), [components/ProductItem.tsx](<https://github.com/Kuzma02/Electronics-eCommerce-Shop-With-Admin-Dashboard-NextJS-NodeJS/blob/bcdd8709e45dd4fae9ae5a558eff945b138a08fe/components/ProductItem.tsx>), [components/Incentives.tsx](<https://github.com/Kuzma02/Electronics-eCommerce-Shop-With-Admin-Dashboard-NextJS-NodeJS/blob/bcdd8709e45dd4fae9ae5a558eff945b138a08fe/components/Incentives.tsx>).
+
 ## Next.js WooCommerce - cửa hàng chăn gối tông ấm, đường dẫn tiếng Na Uy (7/10)
 
 **Là khuôn chuẩn cho:** khuôn cửa hàng nhỏ tông đất ấm trên WooCommerce: hero ảnh phủ mờ, thẻ sản phẩm 3:4, bộ lọc size/màu/giá, token màu có kiểm tương phản, đường dẫn bản địa hóa
@@ -436,6 +466,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** LICENSE là AGPL-3.0 (copyleft mạnh, áp cả khi chạy dịch vụ mạng): chỉ học khuôn, không chép mã vào dự án đóng nguồn. Không sao chép ảnh hero, tên cửa hàng và chữ Na Uy. Phụ thuộc WooCommerce GraphQL/Apollo; chưa kiểm luồng thanh toán.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `tailwind.config.ts`, `src/components/Index/Hero.component.tsx`, `src/components/Product/ProductCard.component.tsx`, `src/components/Product/ProductFilters.component.tsx`, `src/app/page.tsx`, `LICENSE`.
+
+Nguồn ghim: [tailwind.config.ts](<https://github.com/w3bdesign/nextjs-woocommerce/blob/2f637dae2c742ca4b5045a63676b02b6007cfd84/tailwind.config.ts>), [src/components/Index/Hero.component.tsx](<https://github.com/w3bdesign/nextjs-woocommerce/blob/2f637dae2c742ca4b5045a63676b02b6007cfd84/src/components/Index/Hero.component.tsx>), [src/components/Product/ProductCard.component.tsx](<https://github.com/w3bdesign/nextjs-woocommerce/blob/2f637dae2c742ca4b5045a63676b02b6007cfd84/src/components/Product/ProductCard.component.tsx>), [src/components/Product/ProductFilters.component.tsx](<https://github.com/w3bdesign/nextjs-woocommerce/blob/2f637dae2c742ca4b5045a63676b02b6007cfd84/src/components/Product/ProductFilters.component.tsx>), [src/app/page.tsx](<https://github.com/w3bdesign/nextjs-woocommerce/blob/2f637dae2c742ca4b5045a63676b02b6007cfd84/src/app/page.tsx>).
 
 ## Weaverse Pilot - theme Shopify Hydrogen có hệ section tùy biến (7/10)
 
@@ -464,6 +496,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/styles/theme.css`, `app/styles/app.css`, `app/sections/featured-products/index.tsx`, `app/components/product-card/index.tsx`, `app/sections/hero-video/index.tsx`, `LICENSE.md`.
 
+Nguồn ghim: [app/styles/theme.css](<https://github.com/Weaverse/pilot/blob/779269b272a881460269e13fcfa87ee86fb098b3/app/styles/theme.css>), [app/styles/app.css](<https://github.com/Weaverse/pilot/blob/779269b272a881460269e13fcfa87ee86fb098b3/app/styles/app.css>), [app/sections/featured-products/index.tsx](<https://github.com/Weaverse/pilot/blob/779269b272a881460269e13fcfa87ee86fb098b3/app/sections/featured-products/index.tsx>), [app/components/product-card/index.tsx](<https://github.com/Weaverse/pilot/blob/779269b272a881460269e13fcfa87ee86fb098b3/app/components/product-card/index.tsx>), [app/sections/hero-video/index.tsx](<https://github.com/Weaverse/pilot/blob/779269b272a881460269e13fcfa87ee86fb098b3/app/sections/hero-video/index.tsx>).
+
 ## Shopco - cửa hàng thời trang Next.js dựng từ Figma (6/10)
 
 **Là khuôn chuẩn cho:** khuôn trang chủ cửa hàng thời trang: hero, dải thương hiệu, hàng mới/bán chạy, khối 'duyệt theo phong cách', đánh giá khách, trang sản phẩm có chọn màu/size và tab
@@ -490,3 +524,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** README nói rõ giao diện chuyển từ file Figma cộng đồng của tác giả khác (Hamza Naeem) và repo kèm font Satoshi, IntegralCF: không sao chép font, ảnh, thiết kế, tên thương hiệu 'Shopco'. Hiệu ứng chỉ dùng framer-motion không có tùy chọn giảm chuyển động. Mã MIT (Copyright 2020 Mohammad Oftadeh) nhưng quyền với thiết kế Figma gốc chưa kiểm, nên rights chỉ 1. Chưa kiểm trang giỏ và logic Redux.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `src/app/page.tsx`, `src/components/common/ProductCard.tsx`, `tailwind.config.ts`, `src/components/homepage/DressStyle/index.tsx`, `src/components/layout/Navbar/TopNavbar/index.tsx`, `README.md`, `LICENSE`.
+
+Nguồn ghim: [src/app/page.tsx](<https://github.com/mohammadoftadeh/next-ecommerce-shopco/blob/f360acb62dbccdeb421d0c261652deedc74829fd/src/app/page.tsx>), [src/components/common/ProductCard.tsx](<https://github.com/mohammadoftadeh/next-ecommerce-shopco/blob/f360acb62dbccdeb421d0c261652deedc74829fd/src/components/common/ProductCard.tsx>), [tailwind.config.ts](<https://github.com/mohammadoftadeh/next-ecommerce-shopco/blob/f360acb62dbccdeb421d0c261652deedc74829fd/tailwind.config.ts>), [src/components/homepage/DressStyle/index.tsx](<https://github.com/mohammadoftadeh/next-ecommerce-shopco/blob/f360acb62dbccdeb421d0c261652deedc74829fd/src/components/homepage/DressStyle/index.tsx>), [README.md](<https://github.com/mohammadoftadeh/next-ecommerce-shopco/blob/f360acb62dbccdeb421d0c261652deedc74829fd/README.md>).

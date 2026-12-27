@@ -31,6 +31,8 @@ Mẫu hướng dẫn thiết kế API, đặc tả và bộ kiểm lint để ag
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/server/src/unstable-core-do-not-import/rpc/codes.ts`, `packages/server/src/unstable-core-do-not-import/http/getHTTPStatusCode.ts`, `packages/server/src/unstable-core-do-not-import/rpc/envelopes.ts`, `AGENTS.md`, `LICENSE`.
 
+Nguồn ghim: [packages/server/src/unstable-core-do-not-import/rpc/codes.ts](<https://github.com/trpc/trpc/blob/933338b6684c2ac1de55672384d5d0d507ee5089/packages/server/src/unstable-core-do-not-import/rpc/codes.ts>), [packages/server/src/unstable-core-do-not-import/http/getHTTPStatusCode.ts](<https://github.com/trpc/trpc/blob/933338b6684c2ac1de55672384d5d0d507ee5089/packages/server/src/unstable-core-do-not-import/http/getHTTPStatusCode.ts>), [packages/server/src/unstable-core-do-not-import/rpc/envelopes.ts](<https://github.com/trpc/trpc/blob/933338b6684c2ac1de55672384d5d0d507ee5089/packages/server/src/unstable-core-do-not-import/rpc/envelopes.ts>), [AGENTS.md](<https://github.com/trpc/trpc/blob/933338b6684c2ac1de55672384d5d0d507ee5089/AGENTS.md>), [LICENSE](<https://github.com/trpc/trpc/blob/933338b6684c2ac1de55672384d5d0d507ee5089/LICENSE>).
+
 ## OpenAPI Specification: cấu trúc đặc tả theo Object và style guide cho văn bản chuẩn (10/10)
 
 **Là khuôn chuẩn cho:** Cách viết đặc tả API: mỗi Object một mục, bảng Fixed Fields, quy tắc văn phong kiểm bằng markdownlint.
@@ -56,6 +58,8 @@ Mẫu hướng dẫn thiết kế API, đặc tả và bộ kiểm lint để ag
 **Tránh/giới hạn:** Style-guide nói dùng <span id>, trong khi 3.2.0.md vẫn dùng <a name=...>: spec chưa tuân hết guide của chính nó. Chưa chạy yarn test/validate-markdown (phụ thuộc oai/build-infra tải lúc chạy, chưa xem giấy phép tầng đó). Không sao chép logo OpenAPI.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `style-guide.md`, `versions/3.2.0.md`, `spec.markdownlint.yaml`, `package.json`, `AI.md`, `LICENSE`.
+
+Nguồn ghim: [style-guide.md](<https://github.com/OAI/OpenAPI-Specification/blob/4f86429f134f7e48b6351563549b4502fc69de52/style-guide.md>), [versions/3.2.0.md](<https://github.com/OAI/OpenAPI-Specification/blob/4f86429f134f7e48b6351563549b4502fc69de52/versions/3.2.0.md>), [spec.markdownlint.yaml](<https://github.com/OAI/OpenAPI-Specification/blob/4f86429f134f7e48b6351563549b4502fc69de52/spec.markdownlint.yaml>), [AI.md](<https://github.com/OAI/OpenAPI-Specification/blob/4f86429f134f7e48b6351563549b4502fc69de52/AI.md>).
 
 ## Microsoft/Azure REST API Guidelines: quy tắc có neo, nhãn DO/SHOULD/MAY và quy trình ngoại lệ (9/10)
 
@@ -85,6 +89,8 @@ Hồ sơ đầy đủ trong kho: [microsoft-api-guidelines](../29-software-archi
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `azure/Guidelines.md`, `azure/VersioningGuidelines.md`, `Guidelines.md`, `README.md`, `license.txt`.
 
+Nguồn ghim: [azure/Guidelines.md](<https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/azure/Guidelines.md>), [azure/VersioningGuidelines.md](<https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/azure/VersioningGuidelines.md>), [Guidelines.md](<https://github.com/microsoft/api-guidelines/blob/1c58ca7f1eb51768cb4e21facd6ce0154ee4db64/Guidelines.md>).
+
 ## GraphQL spec: STYLE_GUIDE và quy trình RFC theo giai đoạn (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn viết và vận hành một đặc tả API: văn phong quy phạm, định dạng thuật toán, kiểm tự động, RFC có giai đoạn.
@@ -110,6 +116,8 @@ Hồ sơ đầy đủ trong kho: [microsoft-api-guidelines](../29-software-archi
 **Tránh/giới hạn:** License là OWFa-1.0 kèm tuyên bố bản quyền và miễn trừ; dùng ý tưởng quy trình, không sao chép văn bản đặc tả dài. Chưa chạy các script kiểm. Tên GraphQL là nhãn hiệu của bên khác.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `STYLE_GUIDE.md`, `CONTRIBUTING.md`, `package.json`, `LICENSE.md`, `spec/Section 7 -- Response.md`.
+
+Nguồn ghim: [STYLE\_GUIDE.md](<https://github.com/graphql/graphql-spec/blob/bfcc722b32f4a03fc1f418b23df4408cee97922f/STYLE_GUIDE.md>), [CONTRIBUTING.md](<https://github.com/graphql/graphql-spec/blob/bfcc722b32f4a03fc1f418b23df4408cee97922f/CONTRIBUTING.md>), [package.json](<https://github.com/graphql/graphql-spec/blob/bfcc722b32f4a03fc1f418b23df4408cee97922f/package.json>), [LICENSE.md](<https://github.com/graphql/graphql-spec/blob/bfcc722b32f4a03fc1f418b23df4408cee97922f/LICENSE.md>), [spec/Section 7 -- Response.md](<https://github.com/graphql/graphql-spec/blob/bfcc722b32f4a03fc1f418b23df4408cee97922f/spec/Section 7 -- Response.md>).
 
 ## buf: kiểm thay đổi phá vỡ bằng cặp thư mục previous/current (9/10)
 
@@ -137,6 +145,8 @@ Hồ sơ đầy đủ trong kho: [microsoft-api-guidelines](../29-software-archi
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `buf.yaml`, `private/bufpkg/bufcheck/breaking_test.go`, `private/bufpkg/bufcheck/category.go`, `private/bufpkg/bufcheck/testdata/breaking/current/breaking_enum_no_delete/buf.yaml`.
 
+Nguồn ghim: [buf.yaml](<https://github.com/bufbuild/buf/blob/410367b927b47f2ee1204b4118ba3a9db26708ed/buf.yaml>), [private/bufpkg/bufcheck/breaking\_test.go](<https://github.com/bufbuild/buf/blob/410367b927b47f2ee1204b4118ba3a9db26708ed/private/bufpkg/bufcheck/breaking_test.go>), [private/bufpkg/bufcheck/category.go](<https://github.com/bufbuild/buf/blob/410367b927b47f2ee1204b4118ba3a9db26708ed/private/bufpkg/bufcheck/category.go>), [private/bufpkg/bufcheck/testdata/breaking/current/breaking\_enum\_no\_delete/buf.yaml](<https://github.com/bufbuild/buf/blob/410367b927b47f2ee1204b4118ba3a9db26708ed/private/bufpkg/bufcheck/testdata/breaking/current/breaking_enum_no_delete/buf.yaml>).
+
 ## JSON:API 1.1: đặc tả kèm danh sách phát biểu quy phạm (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn đặc tả API có cấu trúc: mỗi MUST/SHOULD là một mục tra cứu được, gắn với mục của đặc tả.
@@ -163,6 +173,8 @@ Hồ sơ đầy đủ trong kho: [microsoft-api-guidelines](../29-software-archi
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `_format/1.1/normative-statements.json`, `_format/1.1/index.md`, `_schemas/1.0/schema.json`, `CONTRIBUTING.md`, `LICENSE`.
 
+Nguồn ghim: [\_format/1.1/normative-statements.json](<https://github.com/json-api/json-api/blob/bde79ceb9e27cce77a5b2b3716b851f623bb7b62/_format/1.1/normative-statements.json>), [\_format/1.1/index.md](<https://github.com/json-api/json-api/blob/bde79ceb9e27cce77a5b2b3716b851f623bb7b62/_format/1.1/index.md>), [\_schemas/1.0/schema.json](<https://github.com/json-api/json-api/blob/bde79ceb9e27cce77a5b2b3716b851f623bb7b62/_schemas/1.0/schema.json>), [CONTRIBUTING.md](<https://github.com/json-api/json-api/blob/bde79ceb9e27cce77a5b2b3716b851f623bb7b62/CONTRIBUTING.md>), [LICENSE](<https://github.com/json-api/json-api/blob/bde79ceb9e27cce77a5b2b3716b851f623bb7b62/LICENSE>).
+
 ## TypeSpec http-specs: kịch bản API viết bằng TypeSpec kèm mock (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn bộ kịch bản hợp đồng HTTP: mỗi hành vi một @scenario có mô tả dự kiến request/response và một mock tương ứng.
@@ -188,6 +200,8 @@ Hồ sơ đầy đủ trong kho: [microsoft-api-guidelines](../29-software-archi
 **Tránh/giới hạn:** Phụ thuộc hệ spector và các gói TypeSpec; không dùng riêng lẻ. Chỉ đọc một thư mục kịch bản; chưa kiểm các thư mục khác hay chạy lệnh validate. Tên TypeSpec và Microsoft là nhãn hiệu.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/http-specs/README.md`, `packages/http-specs/specs/payload/pageable/main.tsp`, `packages/http-specs/specs/payload/pageable/mockapi.ts`, `LICENSE`.
+
+Nguồn ghim: [packages/http-specs/README.md](<https://github.com/microsoft/typespec/blob/0c32d530fe090044ad1361ab6bc032e042c2b27a/packages/http-specs/README.md>), [packages/http-specs/specs/payload/pageable/main.tsp](<https://github.com/microsoft/typespec/blob/0c32d530fe090044ad1361ab6bc032e042c2b27a/packages/http-specs/specs/payload/pageable/main.tsp>), [packages/http-specs/specs/payload/pageable/mockapi.ts](<https://github.com/microsoft/typespec/blob/0c32d530fe090044ad1361ab6bc032e042c2b27a/packages/http-specs/specs/payload/pageable/mockapi.ts>), [LICENSE](<https://github.com/microsoft/typespec/blob/0c32d530fe090044ad1361ab6bc032e042c2b27a/LICENSE>).
 
 ## AsyncAPI spec: đặc tả sự kiện, ví dụ được CI kiểm và quy trình phát hành theo lịch (9/10)
 
@@ -217,6 +231,8 @@ Hồ sơ đầy đủ trong kho: [asyncapi-spec](../29-software-architecture-api
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/workflows/validate-examples.yml`, `.github/workflows/validate-embedded-examples.yml`, `RELEASE_PROCESS.md`, `spec/asyncapi.md`, `examples/streetlights-kafka-asyncapi.yml`, `NOTICE`.
 
+Nguồn ghim: [.github/workflows/validate-examples.yml](<https://github.com/asyncapi/spec/blob/f98baaf014502fbcb73e75a28800f01d145c5758/.github/workflows/validate-examples.yml>), [.github/workflows/validate-embedded-examples.yml](<https://github.com/asyncapi/spec/blob/f98baaf014502fbcb73e75a28800f01d145c5758/.github/workflows/validate-embedded-examples.yml>), [RELEASE\_PROCESS.md](<https://github.com/asyncapi/spec/blob/f98baaf014502fbcb73e75a28800f01d145c5758/RELEASE_PROCESS.md>), [examples/streetlights-kafka-asyncapi.yml](<https://github.com/asyncapi/spec/blob/f98baaf014502fbcb73e75a28800f01d145c5758/examples/streetlights-kafka-asyncapi.yml>).
+
 ## Spectral: bộ luật OAS dạng rule + function + test từng luật (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn bộ luật lint cho OpenAPI: khai báo luật bằng JSONPath, hàm kiểm tách riêng, mỗi luật một file test.
@@ -245,6 +261,8 @@ Hồ sơ đầy đủ trong kho: [spectral](../29-software-architecture-api-cont
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/rulesets/src/oas/index.ts`, `packages/rulesets/src/oas/functions/oasOpIdUnique.ts`, `packages/rulesets/src/oas/__tests__/info-contact.test.ts`, `docs/guides/4a-rules.md`.
 
+Nguồn ghim: [packages/rulesets/src/oas/index.ts](<https://github.com/stoplightio/spectral/blob/4a86665bbe6d7d94feed06812de9c88565364368/packages/rulesets/src/oas/index.ts>), [packages/rulesets/src/oas/functions/oasOpIdUnique.ts](<https://github.com/stoplightio/spectral/blob/4a86665bbe6d7d94feed06812de9c88565364368/packages/rulesets/src/oas/functions/oasOpIdUnique.ts>), [packages/rulesets/src/oas/\_\_tests\_\_/info-contact.test.ts](<https://github.com/stoplightio/spectral/blob/4a86665bbe6d7d94feed06812de9c88565364368/packages/rulesets/src/oas/__tests__/info-contact.test.ts>), [docs/guides/4a-rules.md](<https://github.com/stoplightio/spectral/blob/4a86665bbe6d7d94feed06812de9c88565364368/docs/guides/4a-rules.md>).
+
 ## Zalando RESTful API Guidelines: quy tắc đánh số, mức MUST/SHOULD/MAY (8/10)
 
 **Là khuôn chuẩn cho:** Bộ hướng dẫn thiết kế REST API mà mỗi quy tắc có ID ổn định, mức bắt buộc ngay trong tiêu đề và sinh được JSON cho linter.
@@ -271,6 +289,8 @@ Hồ sơ đầy đủ trong kho: [spectral](../29-software-architecture-api-cont
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `chapters/urls.adoc`, `chapters/compatibility.adoc`, `chapters/pagination.adoc`, `chapters/http-status-codes-and-errors.adoc`, `scripts/generate-rules-json.sh`, `.github/skills/api-review/SKILL.md`, `LICENSE`.
 
+Nguồn ghim: [chapters/urls.adoc](<https://github.com/zalando/restful-api-guidelines/blob/53e2970008ca2a59321daa507030774cbcf37662/chapters/urls.adoc>), [chapters/compatibility.adoc](<https://github.com/zalando/restful-api-guidelines/blob/53e2970008ca2a59321daa507030774cbcf37662/chapters/compatibility.adoc>), [scripts/generate-rules-json.sh](<https://github.com/zalando/restful-api-guidelines/blob/53e2970008ca2a59321daa507030774cbcf37662/scripts/generate-rules-json.sh>), [.github/skills/api-review/SKILL.md](<https://github.com/zalando/restful-api-guidelines/blob/53e2970008ca2a59321daa507030774cbcf37662/.github/skills/api-review/SKILL.md>).
+
 ## Google AIP-158: quy tắc phân trang cho API (8/10)
 
 **Là khuôn chuẩn cho:** Khuôn viết một quy tắc thiết kế API: trạng thái, lời khuyên có từ khóa chuẩn, ví dụ proto, ca biên của page\_size và token.
@@ -296,6 +316,8 @@ Hồ sơ đầy đủ trong kho: [spectral](../29-software-architecture-api-cont
 **Tránh/giới hạn:** Văn bản theo CC-BY 4.0 (mã mẫu Apache-2.0): dùng ý tưởng và cấu trúc, nếu trích dài phải ghi nguồn. Nhiều quy tắc gắn với protobuf/gRPC và dịch vụ của Google; không áp nguyên cho REST thuần. Chưa kiểm bộ công cụ dựng trang.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `aip/general/0158.md`, `aip/general/0180.md`, `aip/general/0193.md`, `LICENSE.md`.
+
+Nguồn ghim: [aip/general/0158.md](<https://github.com/aip-dev/google.aip.dev/blob/b78e92a9bfdaa03013e32325ba84068ebc570cd8/aip/general/0158.md>), [aip/general/0180.md](<https://github.com/aip-dev/google.aip.dev/blob/b78e92a9bfdaa03013e32325ba84068ebc570cd8/aip/general/0180.md>), [aip/general/0193.md](<https://github.com/aip-dev/google.aip.dev/blob/b78e92a9bfdaa03013e32325ba84068ebc570cd8/aip/general/0193.md>), [LICENSE.md](<https://github.com/aip-dev/google.aip.dev/blob/b78e92a9bfdaa03013e32325ba84068ebc570cd8/LICENSE.md>).
 
 ## Redocly CLI: luật lint OpenAPI dạng visitor và luật cấu hình bằng assertion (8/10)
 
@@ -325,6 +347,8 @@ Hồ sơ đầy đủ trong kho: [redocly-cli](../29-software-architecture-api-c
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/core/src/rules/common/operation-2xx-response.ts`, `packages/core/src/rules/common/assertions/asserts.ts`, `docs/@v2/rules/oas/operation-2xx-response.md`, `docs/@v2/rules/configurable-rules.md`, `LICENSE.md`.
 
+Nguồn ghim: [packages/core/src/rules/common/operation-2xx-response.ts](<https://github.com/Redocly/redocly-cli/blob/a749edc6b59c62362785a74ca43812524d4bbe36/packages/core/src/rules/common/operation-2xx-response.ts>), [packages/core/src/rules/common/assertions/asserts.ts](<https://github.com/Redocly/redocly-cli/blob/a749edc6b59c62362785a74ca43812524d4bbe36/packages/core/src/rules/common/assertions/asserts.ts>), [docs/@v2/rules/oas/operation-2xx-response.md](<https://github.com/Redocly/redocly-cli/blob/a749edc6b59c62362785a74ca43812524d4bbe36/docs/@v2/rules/oas/operation-2xx-response.md>), [docs/@v2/rules/configurable-rules.md](<https://github.com/Redocly/redocly-cli/blob/a749edc6b59c62362785a74ca43812524d4bbe36/docs/@v2/rules/configurable-rules.md>), [LICENSE.md](<https://github.com/Redocly/redocly-cli/blob/a749edc6b59c62362785a74ca43812524d4bbe36/LICENSE.md>).
+
 ## googleapis/api-linter: mỗi quy tắc lint gồm mã, test bảng và trang tài liệu (8/10)
 
 **Là khuôn chuẩn cho:** Khuôn biến guideline API (AIP) thành linter: một file mã, một file test, một trang doc cho mỗi quy tắc.
@@ -350,6 +374,8 @@ Hồ sơ đầy đủ trong kho: [redocly-cli](../29-software-architecture-api-c
 **Tránh/giới hạn:** Linter chỉ dành cho protobuf/AIP, không áp thẳng cho OpenAPI; stars chỉ 781. Chưa chạy go test. Không sao chép nhãn hiệu Google. Chỉ đọc một gói quy tắc (aip0131).
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `docs/contributing.md`, `rules/aip0131/http_method.go`, `rules/aip0131/aip0131.go`, `rules/aip0131/http_method_test.go`, `docs/rules/0131/http-method.md`, `docs/configuration.md`, `LICENSE`.
+
+Nguồn ghim: [docs/contributing.md](<https://github.com/googleapis/api-linter/blob/e535593df72c6cc1335b10fcd0d8270868ddc2e3/docs/contributing.md>), [rules/aip0131/http\_method.go](<https://github.com/googleapis/api-linter/blob/e535593df72c6cc1335b10fcd0d8270868ddc2e3/rules/aip0131/http_method.go>), [rules/aip0131/http\_method\_test.go](<https://github.com/googleapis/api-linter/blob/e535593df72c6cc1335b10fcd0d8270868ddc2e3/rules/aip0131/http_method_test.go>), [docs/rules/0131/http-method.md](<https://github.com/googleapis/api-linter/blob/e535593df72c6cc1335b10fcd0d8270868ddc2e3/docs/rules/0131/http-method.md>).
 
 ## Arazzo: đặc tả workflow gọi nhiều API kèm ví dụ và kiểm độ phủ schema (8/10)
 
@@ -379,6 +405,8 @@ Hồ sơ đầy đủ trong kho: [arazzo-specification](../05-low-code-llm-platf
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `examples/1.0.0/LoginAndRetrievePets.arazzo.yaml`, `versions/1.0.1.md`, `scripts/schema-test-coverage.mjs`, `package.json`, `LICENSE`.
 
+Nguồn ghim: [examples/1.0.0/LoginAndRetrievePets.arazzo.yaml](<https://github.com/OAI/Arazzo-Specification/blob/8913ee884fbdd965082f71ead39ffb624c00f4a0/examples/1.0.0/LoginAndRetrievePets.arazzo.yaml>), [versions/1.0.1.md](<https://github.com/OAI/Arazzo-Specification/blob/8913ee884fbdd965082f71ead39ffb624c00f4a0/versions/1.0.1.md>), [scripts/schema-test-coverage.mjs](<https://github.com/OAI/Arazzo-Specification/blob/8913ee884fbdd965082f71ead39ffb624c00f4a0/scripts/schema-test-coverage.mjs>), [package.json](<https://github.com/OAI/Arazzo-Specification/blob/8913ee884fbdd965082f71ead39ffb624c00f4a0/package.json>), [LICENSE](<https://github.com/OAI/Arazzo-Specification/blob/8913ee884fbdd965082f71ead39ffb624c00f4a0/LICENSE>).
+
 ## Google AIP-180: tương thích ngược theo từng loại thay đổi (7/10)
 
 **Là khuôn chuẩn cho:** Khuôn liệt kê thay đổi nào phá vỡ client (thêm, xóa, đổi tên, đổi kiểu, đổi ngữ nghĩa) kèm lý do cho từng loại.
@@ -404,6 +432,8 @@ Hồ sơ đầy đủ trong kho: [arazzo-specification](../05-low-code-llm-platf
 **Tránh/giới hạn:** Phần cụ thể về proto, oneof, include C++ chỉ đúng với protobuf. Giấy phép CC-BY 4.0: ghi nguồn khi trích. Đây là chỉ dẫn, không phải bộ kiểm tự động.
 
 Điểm: nổi tiếng 2/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `aip/general/0180.md`, `aip/general/0158.md`, `LICENSE.md`.
+
+Nguồn ghim: [aip/general/0180.md](<https://github.com/aip-dev/google.aip.dev/blob/b78e92a9bfdaa03013e32325ba84068ebc570cd8/aip/general/0180.md>), [aip/general/0158.md](<https://github.com/aip-dev/google.aip.dev/blob/b78e92a9bfdaa03013e32325ba84068ebc570cd8/aip/general/0158.md>), [LICENSE.md](<https://github.com/aip-dev/google.aip.dev/blob/b78e92a9bfdaa03013e32325ba84068ebc570cd8/LICENSE.md>).
 
 ## adidas: hướng dẫn REST đi kèm bộ luật Spectral cưỡng chế (7/10)
 
@@ -431,6 +461,8 @@ Hồ sơ đầy đủ trong kho: [arazzo-specification](../05-low-code-llm-platf
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `adidas-spectral.yaml`, `ruleset.md`, `rest-api-guidelines/evolution/versioning.md`, `LICENSE`.
 
+Nguồn ghim: [adidas-spectral.yaml](<https://github.com/adidas/api-guidelines/blob/222b294d13872d55befbf61b3ee60998fcb9e57b/adidas-spectral.yaml>), [ruleset.md](<https://github.com/adidas/api-guidelines/blob/222b294d13872d55befbf61b3ee60998fcb9e57b/ruleset.md>), [rest-api-guidelines/evolution/versioning.md](<https://github.com/adidas/api-guidelines/blob/222b294d13872d55befbf61b3ee60998fcb9e57b/rest-api-guidelines/evolution/versioning.md>), [LICENSE](<https://github.com/adidas/api-guidelines/blob/222b294d13872d55befbf61b3ee60998fcb9e57b/LICENSE>).
+
 ## Swagger Petstore: định nghĩa OpenAPI 3.0 mẫu theo kiểu design-first (7/10)
 
 **Là khuôn chuẩn cho:** Khuôn một file OpenAPI nhỏ nhưng đủ phần: info, tags, operationId, tham số, nhiều media type, phản hồi, bảo mật.
@@ -456,3 +488,5 @@ Hồ sơ đầy đủ trong kho: [arazzo-specification](../05-low-code-llm-platf
 **Tránh/giới hạn:** Là mẫu minh họa, không phải mẫu thiết kế REST tốt nhất: lỗi default chỉ có mô tả chữ, không có schema lỗi; vài tên đường dẫn kiểu RPC (/pet/findByStatus); oauth2 implicit đã lỗi thời. Dùng khi biết rõ giới hạn.
 
 Điểm: nổi tiếng 2/3 · chất lượng 2/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `src/main/resources/openapi.yaml`, `LICENSE`.
+
+Nguồn ghim: [src/main/resources/openapi.yaml](<https://github.com/swagger-api/swagger-petstore/blob/5cb909fc7780bc708151bce0014939acba8b212a/src/main/resources/openapi.yaml>), [LICENSE](<https://github.com/swagger-api/swagger-petstore/blob/5cb909fc7780bc708151bce0014939acba8b212a/LICENSE>).

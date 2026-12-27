@@ -1,6 +1,6 @@
 # Nguồn mới theo hạng mục (discovery)
 
-3.338 repo chưa có hồ sơ trong kho, chia theo 173 mục lá, tối đa 20 mỗi mục. Kiểm ngày 2026-12-23. Đủ 20 nguồn: 162 mục; thiếu: 11 mục.
+3.335 repo chưa có hồ sơ trong kho, chia theo 173 mục lá, tối đa 20 mỗi mục. Kiểm ngày 2026-12-23. Đủ 20 nguồn: 159 mục; thiếu: 14 mục.
 
 ## Tiêu chí và giới hạn
 
@@ -35,7 +35,7 @@
 | [codebase-knowledge](codebase-knowledge.md) | 1 | 20 |
 | [spec-driven](spec-driven.md) | 1 | 20 |
 | [code-review](code-review.md) | 1 | 20 |
-| [workflow-automation](workflow-automation.md) | 1 | 20 |
+| [workflow-automation](workflow-automation.md) | 1 | 19 |
 | [durable-execution](durable-execution.md) | 1 | 20 |
 | [low-code](low-code.md) | 1 | 20 |
 | [scheduling](scheduling.md) | 1 | 20 |
@@ -50,7 +50,7 @@
 | [vector-db](vector-db.md) | 1 | 20 |
 | [model-training](model-training.md) | 1 | 20 |
 | [data-curation](data-curation.md) | 1 | 20 |
-| [data](data.md) | 11 | 220 |
+| [data](data.md) | 11 | 219 |
 | [document-intelligence](document-intelligence.md) | 1 | 20 |
 | [computer-vision](computer-vision.md) | 1 | 20 |
 | [image-gen](image-gen.md) | 1 | 20 |
@@ -75,7 +75,7 @@
 | [product-analytics](product-analytics.md) | 1 | 20 |
 | [product-research](product-research.md) | 1 | 20 |
 | [learning](learning.md) | 10 | 194 |
-| [awesome-list](awesome-list.md) | 9 | 180 |
+| [awesome-list](awesome-list.md) | 9 | 179 |
 | [docs](docs.md) | 9 | 180 |
 | [vietnam](vietnam.md) | 1 | 20 |
 | [cad-bim](cad-bim.md) | 1 | 20 |

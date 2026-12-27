@@ -8,7 +8,7 @@
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
-| [Kubernetes](../../13-dev-stack-devops/README.md#ch-kubernetes) | `kubernetes/kubernetes` | Apache-2.0 | 127.833 | đọc tài liệu 2026-11-23 | 13 | . |
+| [Kubernetes](../../13-dev-stack-devops/README.md#ch-kubernetes) | `kubernetes/kubernetes` | Apache-2.0 | 127.833 | đọc tài liệu 2026-11-23 | 13 | Hệ thống điều phối container, tự động triển khai, co giãn và quản lý ứng dụng đóng gói trên cụm máy. |
 | [moby](../../32-platform-delivery-engineering/README.md#chuyen-moby) | `moby/moby` | Apache License 2.0 | 72.483 | đọc tài liệu 2026-11-18 | 32 | Dự án mã nguồn mở do Docker tạo, cung cấp bộ thành phần để lắp ráp hệ thống container; |
 | [dive](../../32-platform-delivery-engineering/README.md#anhkysuai-wagoodman-dive) | `wagoodman/dive` | MIT | 54.835 | đọc tài liệu 2026-11-23 | 32 | Xem layer Docker/OCI image và tìm dung lượng bị lãng phí. |
 | [Docker Compose](../../32-platform-delivery-engineering/README.md#anhkysuai-docker-compose) | `docker/compose` | Apache-2.0 | 39.452 | đọc tài liệu 2026-11-23 | 32 | CLI định nghĩa và chạy ứng dụng nhiều container bằng Compose file. |
@@ -24,14 +24,14 @@
 | [Distroless](../../32-platform-delivery-engineering/README.md#anhkysuai-googlecontainertools-distroless) | `GoogleContainerTools/distroless` | Apache-2.0 cho repo; package trong image theo giấy phép tương ứng | 23.379 | đọc tài liệu 2026-11-23 | 32 | Bộ image runtime container chỉ giữ ứng dụng và dependency cần thiết. |
 | [containerd](../../32-platform-delivery-engineering/README.md#anhkysuai-containerd-containerd) | `containerd/containerd` | Apache-2.0 | 21.658 | đọc tài liệu 2026-11-23 | 32 | Runtime daemon quản lý image và vòng đời container trên Linux/Windows. |
 | [kubectx và kubens](../../32-platform-delivery-engineering/README.md#anhkysuai-ahmetb-kubectx) | `ahmetb/kubectx` | Apache-2.0 | 20.219 | đọc tài liệu 2026-11-23 | 32 | CLI chuyển context/namespace Kubernetes nhanh, có tích hợp tìm kiếm tương tác. |
-| [kubesphere](../../32-platform-delivery-engineering/README.md#chuyen-kubesphere) | `kubesphere/kubesphere` | Apache License 2.0 kèm điều kiện bổ sung | 17.108 | đọc tài liệu 2026-11-18 | 32 | Nền tảng container đa thuê bao dùng Kubernetes làm nhân, quản lý ứng dụng cloud-native đa cụm, datacenter và biên qua giao diện web, có kiến trúc mở rộng bằng plugin. |
+| [kubesphere](../../32-platform-delivery-engineering/README.md#chuyen-kubesphere) | `kubesphere/kubesphere` | Apache-2.0 kèm điều kiện bổ sung (từ bản 4.x): cung cấp thương mại cho bên thứ ba, làm SaaS hoặc gỡ, sửa logo và tên phải có giấy phép | 17.108 | đọc tài liệu 2026-11-18 | 32 | Nền tảng container đa thuê bao dùng Kubernetes làm nhân, quản lý ứng dụng cloud-native đa cụm, datacenter và biên qua giao diện web, có kiến trúc mở rộng bằng plugin. |
 
 ## IaC & quản lý cấu hình (`iac-config`, 5)
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
-| [ansible](../../32-platform-delivery-engineering/README.md#chuyen-ansible) | `ansible/ansible` | GNU General Public License v3.0 | 72.052 | đọc tài liệu 2026-11-18 | 32 | Hệ thống tự động hoá hạ tầng IT (ansible-core): quản lý cấu hình, triển khai ứng dụng, cấp phát cloud, thực thi tác vụ ad-hoc và tự động hoá mạng. |
-| [Terraform](../../13-dev-stack-devops/README.md#ch-terraform) | `hashicorp/terraform` | BSL-1.1 (Business Source License 1.1, licensor IBM) | 50.607 | đọc tài liệu 2026-11-23 | 13 | . |
+| [ansible](../../32-platform-delivery-engineering/README.md#chuyen-ansible) | `ansible/ansible` | GPL-3.0-or-later (theo README); một số phần theo Apache, BSD, MIT, PSF trong thư mục licenses/ | 72.052 | đọc tài liệu 2026-11-18 | 32 | Hệ thống tự động hoá hạ tầng IT (ansible-core): quản lý cấu hình, triển khai ứng dụng, cấp phát cloud, thực thi tác vụ ad-hoc và tự động hoá mạng. |
+| [Terraform](../../13-dev-stack-devops/README.md#ch-terraform) | `hashicorp/terraform` | BSL-1.1 (Business Source License 1.1, licensor IBM) | 50.607 | đọc tài liệu 2026-11-23 | 13 | Công cụ của HashiCorp khai báo hạ tầng bằng mã, xem trước kế hoạch thay đổi rồi áp dụng lên nhiều nhà cung cấp. |
 | [nacos](../../34-backend-data-identity-integration/README.md#chuyen-nacos) | `alibaba/nacos` | Apache License 2.0 | 33.605 | đọc tài liệu 2026-11-18 | 34 | Nền tảng khám phá dịch vụ, quản lý cấu hình động và quản lý dịch vụ cho ứng dụng cloud-native và microservice. |
 | [OpenTofu](../../32-platform-delivery-engineering/README.md#factory-opentofu-2026-11-04) | `opentofu/opentofu` | MPL-2.0 | 31.346 | đọc mã 2026-11-04 | 13 | Fork Terraform Đọc sâu 4/11/2026: plan detailed-exitcode 0=no diff/1=error/2=changes; |
 | [Pulumi](../../32-platform-delivery-engineering/README.md#anhkysuai-pulumi-pulumi) | `pulumi/pulumi` | Apache-2.0 | 26.059 | đọc tài liệu 2026-11-23 | 32 | Infrastructure as Code dùng ngôn ngữ lập trình thông thường và Automation API. |
@@ -40,14 +40,14 @@
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
-| [act](../../13-dev-stack-devops/README.md#ch-act) | `nektos/act` | MIT | 73.006 | đọc tài liệu 2026-11-23 | 13 | Chạy GitHub Actions cục bộ; |
+| [act](../../13-dev-stack-devops/README.md#ch-act) | `nektos/act` | MIT | 73.006 | đọc tài liệu 2026-11-23 | 13 | Công cụ dòng lệnh chạy workflow GitHub Actions ngay trên máy bằng Docker để thử trước khi đẩy mã. |
 | [Harness Open Source](../../32-platform-delivery-engineering/README.md#anhkysuai-harness-harness) | `harness/harness` | Apache-2.0 | 39.162 | đọc tài liệu 2026-11-23 | 32 | Nền tảng tự host code, pipeline DevOps, Gitspaces và artifact registry. |
 | [Jenkins](../../32-platform-delivery-engineering/README.md#anhkysuai-jenkinsci-jenkins) | `jenkinsci/jenkins` | MIT | 26.864 | đọc tài liệu 2026-11-23 | 32 | Máy chủ tự động hóa build, kiểm thử và triển khai với hệ plugin. |
 | [Argo CD](../../32-platform-delivery-engineering/README.md#factory-argocd-2026-11-04) | `argoproj/argo-cd` | Apache-2.0 | 24.924 | đọc mã 2026-11-04 | 13 | CNCF graduated Đọc sâu 4/11/2026: Server.Rollback từ chối khi automated sync bật; |
 | [semantic-release](../../32-platform-delivery-engineering/README.md#anhkysuai-semantic-release-semantic-release) | `semantic-release/semantic-release` | MIT | 24.244 | đọc tài liệu 2026-11-23 | 32 | Tự động chọn version, tạo release notes và publish package theo commit. |
-| [Dagger](../../13-dev-stack-devops/README.md#ch-dagger) | `dagger/dagger` | Apache-2.0 | 16.845 | đọc tài liệu 2026-11-23 | 13 | . |
-| [GoReleaser](../../13-dev-stack-devops/README.md#goreleaser) | `goreleaser/goreleaser` | MIT | 16.222 | đọc mã 2026-11-02 | 13 | Release pipeline đa nền tảng; |
-| [Changesets](../../32-platform-delivery-engineering/README.md#n2-changesets) | `changesets/changesets` | MIT | 12.641 | đọc mã 2026-11-23 | 32 | Công cụ khai báo thay đổi theo từng PR (file changeset nêu gói nào, bump major/minor/patch, mô tả) rồi gộp thành kế hoạch phát hành, bump phiên bản và sinh CHANGELOG, tậ… |
+| [Dagger](../../13-dev-stack-devops/README.md#ch-dagger) | `dagger/dagger` | Apache-2.0 | 16.845 | đọc tài liệu 2026-11-23 | 13 | Nền tảng viết quy trình build, test và phát hành bằng mã qua SDK nhiều ngôn ngữ, chạy trên máy giống như trong CI. |
+| [GoReleaser](../../13-dev-stack-devops/README.md#goreleaser) | `goreleaser/goreleaser` | MIT | 16.222 | đọc mã 2026-11-02 | 13 | Công cụ tự động build, đóng gói, ký và phát hành phần mềm cho nhiều nền tảng, khởi đầu từ các dự án Go. |
+| [Changesets](../../32-platform-delivery-engineering/README.md#n2-changesets) | `changesets/changesets` | MIT | 12.641 | đọc mã 2026-11-24 | 32 | Công cụ khai báo thay đổi theo từng PR (file changeset nêu gói nào, bump major/minor/patch, mô tả) rồi gộp thành kế hoạch phát hành, bump phiên bản và sinh CHANGELOG, tậ… |
 
 ## PaaS tự host & bảng điều khiển server (`paas-self-hosting`, 7)
 
@@ -59,7 +59,7 @@
 | [1Panel](../../36-self-hosting-homelab/README.md#chuyen-1panel) | `1Panel-dev/1Panel` | GNU GPL v3 | 37.699 | đọc tài liệu 2026-11-18 | 36 | Bảng điều khiển quản trị máy chủ Linux qua web kèm nền tảng quản lý AI: giám sát, tệp, cơ sở dữ liệu, container, website, sao lưu. |
 | [Dokku](../../36-self-hosting-homelab/README.md#anhkysuai-dokku-dokku) | `dokku/dokku` | MIT | 32.284 | đọc tài liệu 2026-11-23 | 36 | PaaS dùng Docker để quản lý vòng đời ứng dụng trên máy chủ tự quản. |
 | [Dockge](../../36-self-hosting-homelab/README.md#anhkysuai-louislam-dockge) | `louislam/dockge` | MIT | 25.043 | đọc tài liệu 2026-11-23 | 36 | Giao diện quản lý các stack compose.yaml và nhiều Docker host. |
-| [sealos](../../32-platform-delivery-engineering/README.md#chuyen-sealos) | `labring/sealos` | Sealos Sustainable Use License 1.0 | 18.437 | đọc tài liệu 2026-11-18 | 32 | Hệ điều hành cloud xây trên Kubernetes, gom cloud IDE (DevBox), cơ sở dữ liệu quản lý, object storage và app store để phát triển, triển khai và vận hành ứng dụng. |
+| [sealos](../../32-platform-delivery-engineering/README.md#chuyen-sealos) | `labring/sealos` | Sealos Sustainable Use License 1.0: chỉ dùng nội bộ hoặc cá nhân phi thương mại; cấm cung cấp dịch vụ cloud cho bên thứ ba; chỉ phân phối miễn phí | 18.437 | đọc tài liệu 2026-11-18 | 32 | Hệ điều hành cloud xây trên Kubernetes, gom cloud IDE (DevBox), cơ sở dữ liệu quản lý, object storage và app store để phát triển, triển khai và vận hành ứng dụng. |
 
 ## Mạng, proxy, DNS & chứng chỉ (`networking-proxy`, 8)
 
@@ -72,7 +72,7 @@
 | [AdGuard Home](../../36-self-hosting-homelab/README.md#anhkysuai-adguardteam-adguardhome) | `AdguardTeam/AdGuardHome` | GPL-3.0 | 39.537 | đọc tài liệu 2026-11-23 | 36 | Máy chủ DNS tự host chặn tên miền quảng cáo và theo dõi trên mạng. |
 | [Istio](../../32-platform-delivery-engineering/README.md#anhkysuai-istio-istio) | `istio/istio` | Apache-2.0 | 38.637 | đọc tài liệu 2026-11-23 | 32 | Service mesh bổ sung điều khiển lưu lượng, xác thực giữa dịch vụ và quan sát. |
 | [Certbot](../../32-platform-delivery-engineering/README.md#anhkysuai-certbot-certbot) | `certbot/certbot` | Apache-2.0; mã nginxparser theo MIT | 33.392 | đọc tài liệu 2026-11-23 | 32 | Client ACME của EFF để lấy, gia hạn và tùy chọn cài chứng chỉ HTTPS. |
-| [cilium](../../32-platform-delivery-engineering/README.md#chuyen-cilium) | `cilium/cilium` | Apache License 2.0 cho thành phần user space | 26.065 | đọc tài liệu 2026-11-18 | 32 | Giải pháp mạng, quan sát và bảo mật cho Kubernetes dựa trên eBPF: CNI, cân bằng tải, chính sách mạng L3-L7, service mesh. |
+| [cilium](../../32-platform-delivery-engineering/README.md#chuyen-cilium) | `cilium/cilium` | Apache-2.0 cho thành phần user space; mã eBPF trong bpf/ theo GPL-2.0 và BSD-2-Clause | 26.065 | đọc tài liệu 2026-11-18 | 32 | Giải pháp mạng, quan sát và bảo mật cho Kubernetes dựa trên eBPF: CNI, cân bằng tải, chính sách mạng L3-L7, service mesh. |
 
 ## Sao lưu, chi phí & vận hành hạ tầng (`backup-cost-ops`, 7)
 
@@ -82,9 +82,9 @@
 | [PM2](../../32-platform-delivery-engineering/README.md#anhkysuai-unitech-pm2) | `Unitech/pm2` | AGPL-3.0 | 43.352 | đọc tài liệu 2026-11-23 | 32 | Trình quản lý tiến trình cho Node.js/Bun và chương trình chạy lâu dài. |
 | [restic](../../09-engineering-checklists/README.md#operations-recovery-cost-evidence) | `restic/restic` | BSD-2-Clause | 38.188 | đọc mã 2026-11-02 | 09 | Backup snapshot mã hóa/dedupe đa backend; |
 | [Arthas](../../33-reliability-observability-operations/README.md#anhkysuai-alibaba-arthas) | `alibaba/arthas` | Apache-2.0 | 37.659 | đọc tài liệu 2026-11-23 | 33 | Công cụ chẩn đoán Java đang chạy để tìm vấn đề mà không cần sửa mã ứng dụng. |
-| [Infracost](../../33-reliability-observability-operations/README.md#n2-infracost) | `infracost/infracost` | Apache-2.0 | 12.658 | đọc mã 2026-11-23 | 33 | Ước tính chi phí đám mây cho Terraform/CloudFormation trước khi triển khai và đăng diff chi phí lên PR. |
+| [Infracost](../../33-reliability-observability-operations/README.md#n2-infracost) | `infracost/infracost` | Apache-2.0 | 12.658 | đọc mã 2026-11-24 | 33 | Ước tính chi phí đám mây cho Terraform/CloudFormation trước khi triển khai và đăng diff chi phí lên PR. |
 | [Velero](../../09-engineering-checklists/README.md#operations-recovery-cost-evidence) | `velero-io/velero` | Apache-2.0 | 10.418 | đọc mã 2026-11-02 | 09 | Canonical mới từ vmware-tanzu/velero; |
-| [OpenCost](../../09-engineering-checklists/README.md#operations-recovery-cost-evidence) | `opencost/opencost` | Apache-2.0 | 6.868 | đọc mã 2026-11-02 | 09 | Spec+implementation cost K8s; |
+| [OpenCost](../../09-engineering-checklists/README.md#operations-recovery-cost-evidence) | `opencost/opencost` | Apache-2.0 | 6.868 | đọc mã 2026-11-02 | 09 | Công cụ đo và phân bổ chi phí Kubernetes theo namespace, workload, tài nguyên CPU, GPU, RAM, xuất số qua API và Prometheus. |
 
 ## Terminal, shell & công cụ dòng lệnh (`terminal-cli`, 43)
 
@@ -138,9 +138,9 @@
 
 | Dự án | Repo | License | ★ | Bằng chứng | Mục | Tóm tắt |
 |---|---|---|---|---|---|---|
-| [vscode](../../13-dev-stack-devops/README.md#chuyen-vscode) | `microsoft/vscode` | MIT | 194.646 | đọc tài liệu 2026-11-18 | 13 | Kho mã nguồn mở "Code - OSS" nơi Microsoft phát triển trình soạn thảo Visual Studio Code cùng cộng đồng. |
-| [neovim](../../13-dev-stack-devops/README.md#chuyen-neovim) | `neovim/neovim` | Apache-2.0 | 104.507 | đọc tài liệu 2026-11-18 | 13 | Neovim là bản tái cấu trúc mạnh của Vim, hướng tới dễ bảo trì, mở rộng và hỗ trợ giao diện nâng cao. |
-| [zed](../../13-dev-stack-devops/README.md#chuyen-zed) | `zed-industries/zed` | Chủ yếu GPL-3.0-or-later | 97.601 | đọc tài liệu 2026-11-18 | 13 | Zed là trình soạn thảo mã hiệu năng cao, hỗ trợ cộng tác nhiều người, từ nhóm tác giả Atom và Tree-sitter. |
+| [vscode](../../13-dev-stack-devops/README.md#chuyen-vscode) | `microsoft/vscode` | MIT (Code - OSS); bản phân phối Visual Studio Code theo giấy phép sản phẩm Microsoft riêng | 194.646 | đọc tài liệu 2026-11-18 | 13 | Kho mã nguồn mở "Code - OSS" nơi Microsoft phát triển trình soạn thảo Visual Studio Code cùng cộng đồng. |
+| [neovim](../../13-dev-stack-devops/README.md#chuyen-neovim) | `neovim/neovim` | Apache-2.0, trừ các phần đóng góp theo giấy phép Vim | 104.507 | đọc tài liệu 2026-11-18 | 13 | Neovim là bản tái cấu trúc mạnh của Vim, hướng tới dễ bảo trì, mở rộng và hỗ trợ giao diện nâng cao. |
+| [zed](../../13-dev-stack-devops/README.md#chuyen-zed) | `zed-industries/zed` | GPL-3.0-or-later cho phần lớn; một số thành phần theo Apache-2.0 nơi có đánh dấu | 97.601 | đọc tài liệu 2026-11-18 | 13 | Zed là trình soạn thảo mã hiệu năng cao, hỗ trợ cộng tác nhiều người, từ nhóm tác giả Atom và Tree-sitter. |
 | [FiraCode](../../13-dev-stack-devops/README.md#chuyen-firacode) | `tonsky/FiraCode` | SIL Open Font License 1.1 | 82.258 | đọc tài liệu 2026-11-18 | 13 | Fira Code là phông chữ đơn cách miễn phí có ligature cho các tổ hợp ký tự lập trình phổ biến. |
 | [code-server](../../13-dev-stack-devops/README.md#chuyen-code-server) | `coder/code-server` | MIT | 80.139 | đọc tài liệu 2026-11-18 | 13 | code-server chạy VS Code trên bất kỳ máy nào và truy cập qua trình duyệt. |
 | [Helix](../../13-dev-stack-devops/README.md#anhkysuai-helix-editor-helix) | `helix-editor/helix` | MPL-2.0 | 47.417 | đọc tài liệu 2026-11-23 | 13 | Editor terminal dạng modal với mô hình lựa chọn văn bản và nhiều selection. |
@@ -164,11 +164,11 @@
 | [Homebrew](../../13-dev-stack-devops/README.md#anhkysuai-homebrew-brew) | `Homebrew/brew` | BSD-2-Clause cho code; tài liệu theo CC BY | 50.635 | đọc tài liệu 2026-11-23 | 13 | Trình quản lý gói và môi trường công cụ, có formula, cask và bundle. |
 | [pyenv](../../13-dev-stack-devops/README.md#anhkysuai-pyenv-pyenv) | `pyenv/pyenv` | MIT | 45.199 | đọc tài liệu 2026-11-23 | 13 | Chuyển phiên bản Python theo người dùng, thư mục dự án hoặc biến môi trường. |
 | [V](../../37-programming-languages-runtimes/README.md#anhkysuai-vlang-v) | `vlang/v` | MIT | 38.310 | đọc tài liệu 2026-11-23 | 37 | Ngôn ngữ và compiler hướng cú pháp gọn, backend C/JavaScript. |
-| [mise](../../13-dev-stack-devops/README.md#factory-2026-11-04-mise) | `jdx/mise` | MIT | 37.394 | đọc mã 2026-11-04 | 13 | Khóa toolchain và task/env; |
+| [mise](../../13-dev-stack-devops/README.md#factory-2026-11-04-mise) | `jdx/mise` | MIT | 37.394 | đọc mã 2026-11-04 | 13 | Công cụ dòng lệnh quản lý phiên bản công cụ lập trình, biến môi trường và tác vụ của từng dự án. |
 | [pnpm](../../13-dev-stack-devops/README.md#anhkysuai-pnpm-pnpm) | `pnpm/pnpm` | MIT; pnpr/ là PolyForm Shield 1.0.0 source-available | 37.360 | đọc tài liệu 2026-11-23 | 13 | Quản lý package JavaScript với content-addressable store và workspace. |
 | [Poetry](../../13-dev-stack-devops/README.md#anhkysuai-python-poetry-poetry) | `python-poetry/poetry` | MIT | 34.375 | đọc tài liệu 2026-11-23 | 13 | Quản lý dependency và đóng gói dự án Python dựa trên pyproject.toml. |
 | [Carbon Language](../../37-programming-languages-runtimes/README.md#anhkysuai-carbon-language-carbon-lang) | `carbon-language/carbon-lang` | Apache-2.0 WITH LLVM-exception | 34.007 | đọc tài liệu 2026-11-23 | 37 | Nghiên cứu ngôn ngữ kế nhiệm C++ với hướng tương tác hai chiều. |
-| [Composer](../../13-dev-stack-devops/README.md#anhkysuai-composer-composer) | `composer/composer` | MIT | 29.602 | đọc tài liệu 2026-11-23 | 13 | Quản lý dependency dự án PHP. |
+| [Composer](../../13-dev-stack-devops/README.md#anhkysuai-composer-composer) | `composer/composer` | MIT | 29.602 | đọc tài liệu 2026-11-23 | 13 | Trình quản lý thư viện phụ thuộc cho dự án PHP, khai báo gói cần dùng và khóa phiên bản đã cài. |
 | [Nx](../../13-dev-stack-devops/README.md#anhkysuai-nrwl-nx) | `nrwl/nx` | MIT cho mã repo; dịch vụ CI/cloud theo điều khoản riêng | 29.535 | đọc tài liệu 2026-11-23 | 13 | Điều phối monorepo với cache và chạy tác vụ bị ảnh hưởng. |
 | [Emscripten](../../13-dev-stack-devops/README.md#anhkysuai-emscripten-core-emscripten) | `emscripten-core/emscripten` | MIT OR NCSA; LLVM/Binaryen và thư viện kèm có license riêng | 27.845 | đọc tài liệu 2026-11-23 | 13 | Biên dịch C/C++ sang WebAssembly và JavaScript glue. |
 | [fnm](../../13-dev-stack-devops/README.md#anhkysuai-schniz-fnm) | `Schniz/fnm` | GPL-3.0 | 27.700 | đọc tài liệu 2026-11-23 | 13 | Quản lý phiên bản Node.js đa nền tảng bằng binary Rust. |
@@ -182,7 +182,7 @@
 | [Air](../../13-dev-stack-devops/README.md#anhkysuai-air-verse-air) | `air-verse/air` | GPL-3.0 | 24.212 | đọc tài liệu 2026-11-23 | 13 | Theo dõi file rồi build/restart ứng dụng Go khi phát triển. |
 | [desktop](../../13-dev-stack-devops/README.md#anhkysuai-2026-11-23-desktop-desktop) | `desktop/desktop` | MIT | 22.282 | đọc tài liệu 2026-11-23 | 13 | Mã nguồn GitHub Desktop, ứng dụng Electron/TypeScript cho thao tác Git bằng giao diện. |
 | [GitButler](../../13-dev-stack-devops/README.md#anhkysuai-gitbutlerapp-gitbutler) | `gitbutlerapp/gitbutler` | FSL-1.1-MIT; MIT có hiệu lực sau hai năm cho từng phiên bản | 22.145 | đọc tài liệu 2026-11-23 | 13 | Ứng dụng và CLI quản lý Git với stacked branch, parallel branch, chỉnh commit và khả năng hoàn tác. |
-| [Nix](../../13-dev-stack-devops/README.md#nix) | `NixOS/nix` | LGPL-2.1 | 18.237 | đọc mã 2026-11-02 | 13 | Package/build manager Unix; |
+| [Nix](../../13-dev-stack-devops/README.md#nix) | `NixOS/nix` | LGPL-2.1 | 18.237 | đọc mã 2026-11-02 | 13 | Trình quản lý gói và hệ thống build cho Unix, ghim đầu vào và cô lập môi trường để build dễ tái lập. |
 | [devenv](../../13-dev-stack-devops/README.md#devenv) | `cachix/devenv` | Apache-2.0 | 7.910 | đọc mã 2026-11-02 | 13 | Môi trường dev khai báo trên Nix với lock/packages/services/tests; |
 | [Development Container Specification](../../32-platform-delivery-engineering/README.md#factory-devcontainers-2026-11-04) | `devcontainers/spec` | CC-BY-4.0 (spec); MIT (code) | 5.889 | đọc tài liệu 2026-11-04 | 32 | Đặc tả môi trường dev/CI: initializeCommand chạy host; |
 
@@ -197,14 +197,14 @@
 | [UniGetUI](../../35-desktop-productivity-apps/README.md#anhkysuai-devolutions-unigetui) | `Devolutions/UniGetUI` | MIT; package được cài có license riêng | 27.981 | đọc tài liệu 2026-11-23 | 35 | GUI tập trung cho nhiều package manager, ưu tiên Windows và có bản đa nền. |
 | [WinGet](../../13-dev-stack-devops/README.md#anhkysuai-microsoft-winget-cli) | `microsoft/winget-cli` | MIT cho client; package theo điều khoản riêng | 26.774 | đọc tài liệu 2026-11-23 | 13 | Client Windows Package Manager cài và quản lý phần mềm. |
 | [Fastfetch](../../13-dev-stack-devops/README.md#anhkysuai-fastfetch-cli-fastfetch) | `fastfetch-cli/fastfetch` | MIT | 25.726 | đọc tài liệu 2026-11-23 | 13 | Thu thập và trình bày thông tin hệ thống trong terminal. |
-| [nextai-translator](../../35-desktop-productivity-apps/README.md#chuyen-nextai-translator) | `nextai-translator/nextai-translator` | AGPL-3.0 | 25.142 | đọc tài liệu 2026-11-18 | 35 | Ứng dụng dịch, trau chuốt và tóm tắt văn bản bằng LLM, có tiện ích trình duyệt (Chrome, Firefox) và app desktop Windows/macOS/Linux; |
+| [nextai-translator](../../35-desktop-productivity-apps/README.md#chuyen-nextai-translator) | `nextai-translator/nextai-translator` | AGPL-3.0 (file LICENSE); badge README lại ghi MIT | 25.142 | đọc tài liệu 2026-11-18 | 35 | Ứng dụng dịch, trau chuốt và tóm tắt văn bản bằng LLM, có tiện ích trình duyệt (Chrome, Firefox) và app desktop Windows/macOS/Linux; |
 | [Tasmota](../../36-self-hosting-homelab/README.md#anhkysuai-2026-11-23-arendst-tasmota) | `arendst/Tasmota` | GPL-3.0 | 25.112 | đọc tài liệu 2026-11-23 | 36 | Firmware thay thế cho thiết bị ESP8266/ESP32, điều khiển cục bộ qua MQTT, HTTP và các giao thức thiết bị. |
 | [uutils coreutils](../../13-dev-stack-devops/README.md#anhkysuai-uutils-coreutils) | `uutils/coreutils` | MIT | 24.547 | đọc tài liệu 2026-11-23 | 13 | Triển khai lại bộ GNU coreutils bằng Rust cho nhiều nền tảng. |
 | [AeroSpace](../../35-desktop-productivity-apps/README.md#anhkysuai-nikitabobko-aerospace) | `nikitabobko/AeroSpace` | MIT | 24.204 | đọc tài liệu 2026-11-23 | 35 | Trình quản lý cửa sổ dạng tiling kiểu i3 cho macOS. |
 | [WinBoat](../../35-desktop-productivity-apps/README.md#anhkysuai-winboat-org-winboat) | `winboat-org/winboat` | MIT cho ứng dụng; Windows và phần mềm khách có giấy phép riêng | 23.631 | đọc tài liệu 2026-11-23 | 35 | Ứng dụng Electron giúp chạy cửa sổ phần mềm Windows trong desktop Linux. |
 | [voyager](../../35-desktop-productivity-apps/README.md#chuyen-voyager) | `voyager-crew/voyager` | GPL-3.0 | 21.071 | đọc tài liệu 2026-11-18 | 35 | Tiện ích trình duyệt bổ sung thư mục, dòng thời gian, xuất hội thoại và chép công thức cho Gemini, AI Studio, ChatGPT, Claude, DeepSeek và Kimi; |
 | [Applite](../../35-desktop-productivity-apps/README.md#ch-applite) | `milanvarady/Applite` | MIT | 7.210 | đọc tài liệu 2026-11-23 | 35 | GUI Homebrew cho cask/app trên macOS; |
-| [Cork](../../35-desktop-productivity-apps/README.md#ch-cork) | `buresdv/Cork` | Provisional custom license (dựa trên Commons Clause, source- | 4.744 | đọc tài liệu 2026-11-23 | 35 | GUI Homebrew; |
+| [Cork](../../35-desktop-productivity-apps/README.md#ch-cork) | `buresdv/Cork` | Giấy phép tạm tùy biến (dựa trên Commons Clause, không OSI): cấm bán lại, biên dịch ngoài mục đích cá nhân, dựng sản phẩm cạnh tranh | 4.744 | đọc tài liệu 2026-11-23 | 35 | Ứng dụng macOS có giao diện đồ họa để cài, cập nhật và quản lý gói Homebrew; mã xem được nhưng không phải mã nguồn mở. |
 | [BrewUI](../../35-desktop-productivity-apps/README.md#ch-brewui) | `Homebrew/BrewUI` | AGPL-3.0 | 3.016 | đọc tài liệu 2026-11-23 | 35 | GUI chính thức của Homebrew (SwiftUI, macOS 26+), cask homebrew-app, ra cùng Homebrew 7.0.0; |
 | [CleanMyLinux](../../35-desktop-productivity-apps/README.md#ch-cleanmylinux) | `Better-Linux/CleanMyLinux` | MIT | 9 | đọc tài liệu 2026-11-23 | 35 | App dọn dẹp Linux desktop (Tauri v2+Rust+React19), gỡ app + cập nhật đa package manager, có ml/ phân loại app. |
 
@@ -220,7 +220,7 @@
 | [open-seo](../../36-self-hosting-homelab/README.md#chuyen-open-seo) | `every-app/open-seo` | MIT | 31.398 | đọc tài liệu 2026-11-18 | 36 | Công cụ SEO mã nguồn mở thay thế Semrush/Ahrefs (nghiên cứu từ khoá, theo dõi thứ hạng, backlink, audit site) kèm MCP server và skill cho AI agent. |
 | [Proxmox VE Helper Scripts](../../36-self-hosting-homelab/README.md#anhkysuai-community-scripts-proxmoxve) | `community-scripts/ProxmoxVE` | MIT | 30.425 | đọc tài liệu 2026-11-23 | 36 | Bộ script cộng đồng cài ứng dụng vào container hoặc VM trên Proxmox VE. |
 | [dashy](../../36-self-hosting-homelab/README.md#chuyen-dashy) | `lissy93/dashy` | MIT | 27.287 | đọc tài liệu 2026-11-18 | 36 | Trang chủ/dashboard tự host cho homelab, tập hợp liên kết ứng dụng kèm widget và giám sát trạng thái. |
-| [seafile](../../36-self-hosting-homelab/README.md#chuyen-seafile) | `haiwen/seafile` | GPL v2 kèm ngoại lệ cho phép liên kết với OpenSSL | 15.563 | đọc tài liệu 2026-11-18 | 36 | Repo daemon client đồng bộ của Seafile, hệ thống lưu trữ đám mây mã nguồn mở có mã hoá thư viện và cộng tác nhóm. |
+| [seafile](../../36-self-hosting-homelab/README.md#chuyen-seafile) | `haiwen/seafile` | GPL-2.0 kèm ngoại lệ liên kết OpenSSL; server core AGPL-3.0, Seahub và client iOS Apache-2.0, client Android GPL-3.0 | 15.563 | đọc tài liệu 2026-11-18 | 36 | Repo daemon client đồng bộ của Seafile, hệ thống lưu trữ đám mây mã nguồn mở có mã hoá thư viện và cộng tác nhóm. |
 
 ## Bảo mật CI & chuỗi cung ứng (`supply-chain-ci-security`, 6)
 
@@ -228,7 +228,7 @@
 |---|---|---|---|---|---|---|
 | [Harden-Runner](../../13-dev-stack-devops/README.md#ch-harden-runner) | `step-security/harden-runner` | Apache-2.0 | 1.326 | đọc tài liệu 2026-11-23 | 13 | Giám sát egress/file/process runner GitHub Actions, egress-policy block; |
 | [gh-actions-lock](../../31-software-supply-chain-security/README.md#nt-gh-actions-lock) | `github/gh-actions-lock` | MIT | 452 | đọc mã 2026-11-23 | 31 | Công cụ chính chủ GitHub tạo và kiểm lockfile cho Actions, với kiểm tổ tiên commit chống giả mạo. |
-| [Secure-Repo (StepSecurity)](../../31-software-supply-chain-security/README.md#n2-step-security-secure-repo) | `step-security/secure-repo` | AGPL-3.0 | 338 | đọc mã 2026-11-23 | 31 | Dịch vụ tự sửa workflow GitHub Actions: tính quyền GITHUB_TOKEN tối thiểu từ kho tri thức theo action, ghim SHA và digest, thêm Harden-Runner, Dependabot, CodeQL. |
-| [cicd-sensor](../../31-software-supply-chain-security/README.md#n2-cicd-sensor) | `cicd-sensor/cicd-sensor` | Apache-2.0 | 284 | đọc mã 2026-11-23 | 31 | Cảm biến eBPF chạy như bước đầu của job CI, luật YAML/CEL theo tổ tiên tiến trình và tương quan, log về Manager tự host. |
-| [zanadir](../../31-software-supply-chain-security/README.md#n2-zanadir) | `MustacheCase/zanadir` | MIT | 205 | đọc mã 2026-11-23 | 31 | Công cụ Go đọc pipeline và chấm mỗi nhóm kiểm soát bảo mật là enforcing, partial, advisory hay unknown, tính cả trigger và yêu cầu branch protection. |
-| [Shai-Hulud 2.0 Detector](../../31-software-supply-chain-security/README.md#n2-shai-hulud-2-detector) | `alokemajumder/Shai-Hulud-2.0-Detector` | MIT | 153 | đọc mã 2026-11-23 | 31 | Action Node.js quét gói npm trong danh sách thỏa hiệp của hai đợt Shai-Hulud, script vòng đời đáng ngờ và workflow độc, phân mức critical/high theo ngữ cảnh. |
+| [Secure-Repo (StepSecurity)](../../31-software-supply-chain-security/README.md#n2-step-security-secure-repo) | `step-security/secure-repo` | AGPL-3.0 | 338 | đọc mã 2026-11-24 | 31 | Dịch vụ tự sửa workflow GitHub Actions: tính quyền GITHUB_TOKEN tối thiểu từ kho tri thức theo action, ghim SHA và digest, thêm Harden-Runner, Dependabot, CodeQL. |
+| [cicd-sensor](../../31-software-supply-chain-security/README.md#n2-cicd-sensor) | `cicd-sensor/cicd-sensor` | Apache-2.0 | 284 | đọc mã 2026-11-24 | 31 | Cảm biến eBPF chạy như bước đầu của job CI, luật YAML/CEL theo tổ tiên tiến trình và tương quan, log về Manager tự host. |
+| [zanadir](../../31-software-supply-chain-security/README.md#n2-zanadir) | `MustacheCase/zanadir` | MIT | 205 | đọc mã 2026-11-24 | 31 | Công cụ Go đọc pipeline và chấm mỗi nhóm kiểm soát bảo mật là enforcing, partial, advisory hay unknown, tính cả trigger và yêu cầu branch protection. |
+| [Shai-Hulud 2.0 Detector](../../31-software-supply-chain-security/README.md#n2-shai-hulud-2-detector) | `alokemajumder/Shai-Hulud-2.0-Detector` | MIT | 153 | đọc mã 2026-11-24 | 31 | Action Node.js quét gói npm trong danh sách thỏa hiệp của hai đợt Shai-Hulud, script vòng đời đáng ngờ và workflow độc, phân mức critical/high theo ngữ cảnh. |

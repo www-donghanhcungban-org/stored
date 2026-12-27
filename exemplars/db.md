@@ -32,6 +32,8 @@ Hồ sơ đầy đủ trong kho: [typeorm-typeorm](../34-backend-data-identity-i
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/typeorm/test/utils/test-utils.ts`, `packages/typeorm/test/functional/database-schema/column-collation/mssql/column-collation-mssql.test.ts`, `packages/typeorm/test/functional/migrations/generate-command/command.test.ts`.
 
+Nguồn ghim: [packages/typeorm/test/utils/test-utils.ts](<https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/test/utils/test-utils.ts>), [packages/typeorm/test/functional/database-schema/column-collation/mssql/column-collation-mssql.test.ts](<https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/test/functional/database-schema/column-collation/mssql/column-collation-mssql.test.ts>), [packages/typeorm/test/functional/migrations/generate-command/command.test.ts](<https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/test/functional/migrations/generate-command/command.test.ts>).
+
 ## TypeORM: MigrationExecutor với ba chế độ giao dịch all/each/none và cờ ghi đè từng migration (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn để quyết định phạm vi giao dịch của migration: toàn lượt, từng cái hoặc không, và xử lý xung đột khi một migration tự ghi đè.
@@ -61,6 +63,8 @@ Hồ sơ đầy đủ trong kho: [typeorm-typeorm](../34-backend-data-identity-i
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/typeorm/src/migration/MigrationExecutor.ts`, `packages/typeorm/src/error/ForbiddenTransactionModeOverrideError.ts`, `packages/typeorm/test/functional/migrations/generate-command/command.test.ts`.
 
+Nguồn ghim: [packages/typeorm/src/migration/MigrationExecutor.ts](<https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/migration/MigrationExecutor.ts>), [packages/typeorm/src/error/ForbiddenTransactionModeOverrideError.ts](<https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/error/ForbiddenTransactionModeOverrideError.ts>), [packages/typeorm/test/functional/migrations/generate-command/command.test.ts](<https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/test/functional/migrations/generate-command/command.test.ts>).
+
 ## Drizzle ORM: schema-as-code và suy luận kiểu từ builder (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn khai báo bảng bằng TypeScript sao cho kiểu select/insert tự suy ra từ chuỗi builder, không cần sinh mã.
@@ -86,6 +90,8 @@ Hồ sơ đầy đủ trong kho: [typeorm-typeorm](../34-backend-data-identity-i
 **Tránh/giới hạn:** Kiểu điều kiện lồng sâu làm lỗi biên dịch khó đọc và chậm trình biên dịch; chưa đọc phần sinh migration (drizzle-kit) nên không đánh giá được. Không sao chép tên thương hiệu Drizzle.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `drizzle-orm/src/column-builder.ts`, `drizzle-orm/src/table.ts`, `drizzle-orm/src/pg-core/columns/text.ts`, `drizzle-orm/src/pg-core/table.ts`.
+
+Nguồn ghim: [drizzle-orm/src/column-builder.ts](<https://github.com/drizzle-team/drizzle-orm/blob/3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d/drizzle-orm/src/column-builder.ts>), [drizzle-orm/src/table.ts](<https://github.com/drizzle-team/drizzle-orm/blob/3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d/drizzle-orm/src/table.ts>), [drizzle-orm/src/pg-core/columns/text.ts](<https://github.com/drizzle-team/drizzle-orm/blob/3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d/drizzle-orm/src/pg-core/columns/text.ts>), [drizzle-orm/src/pg-core/table.ts](<https://github.com/drizzle-team/drizzle-orm/blob/3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d/drizzle-orm/src/pg-core/table.ts>).
 
 ## Sequelize: bảng năng lực dialect (DialectSupports) kế thừa và mở rộng theo từng CSDL (10/10)
 
@@ -114,6 +120,8 @@ Hồ sơ đầy đủ trong kho: [sequelize-sequelize](../34-backend-data-identi
 **Tránh/giới hạn:** Bản đồ rất lớn và có thể khó bảo trì; số 69 là số tệp khớp `supports.` do tôi đếm bằng grep. Chưa đọc cách dùng trong query-generator và chưa chạy test.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/core/src/abstract-dialect/dialect.ts`, `packages/postgres/src/dialect.ts`, `dev/postgres/oldest/docker-compose.yml`, `CONTRIBUTING.md`.
+
+Nguồn ghim: [packages/core/src/abstract-dialect/dialect.ts](<https://github.com/sequelize/sequelize/blob/6f4cca6a74639b5d057f3823359489b52902191e/packages/core/src/abstract-dialect/dialect.ts>), [packages/postgres/src/dialect.ts](<https://github.com/sequelize/sequelize/blob/6f4cca6a74639b5d057f3823359489b52902191e/packages/postgres/src/dialect.ts>), [dev/postgres/oldest/docker-compose.yml](<https://github.com/sequelize/sequelize/blob/6f4cca6a74639b5d057f3823359489b52902191e/dev/postgres/oldest/docker-compose.yml>), [CONTRIBUTING.md](<https://github.com/sequelize/sequelize/blob/6f4cca6a74639b5d057f3823359489b52902191e/CONTRIBUTING.md>).
 
 ## Knex: bảng khoá migration, kiểm danh sách và giao dịch theo từng migration (10/10)
 
@@ -144,6 +152,8 @@ Hồ sơ đầy đủ trong kho: [knex-knex](../34-backend-data-identity-integra
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `lib/migrations/migrate/Migrator.js`, `lib/migrations/migrate/table-creator.js`, `lib/migrations/migrate/stub/ts.stub`.
 
+Nguồn ghim: [lib/migrations/migrate/Migrator.js](<https://github.com/knex/knex/blob/e25d54bcb707714a17f5a5744eba5c4246bb4d1d/lib/migrations/migrate/Migrator.js>), [lib/migrations/migrate/table-creator.js](<https://github.com/knex/knex/blob/e25d54bcb707714a17f5a5744eba5c4246bb4d1d/lib/migrations/migrate/table-creator.js>), [lib/migrations/migrate/stub/ts.stub](<https://github.com/knex/knex/blob/e25d54bcb707714a17f5a5744eba5c4246bb4d1d/lib/migrations/migrate/stub/ts.stub>).
+
 ## Knex: ma trận CI nhiều CSDL x nhiều phiên bản Node với một biến DB (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn để chạy cùng một bộ test tích hợp trên chín driver CSDL: biến môi trường DB chọn dialect, docker compose dựng dịch vụ, cấu hình test tập trung ở một knexfile.
@@ -172,6 +182,8 @@ Hồ sơ đầy đủ trong kho: [knex-knex](../34-backend-data-identity-integra
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/workflows/integration-tests.yml`, `test/knexfile.js`, `package.json`.
 
+Nguồn ghim: [.github/workflows/integration-tests.yml](<https://github.com/knex/knex/blob/e25d54bcb707714a17f5a5744eba5c4246bb4d1d/.github/workflows/integration-tests.yml>), [test/knexfile.js](<https://github.com/knex/knex/blob/e25d54bcb707714a17f5a5744eba5c4246bb4d1d/test/knexfile.js>), [package.json](<https://github.com/knex/knex/blob/e25d54bcb707714a17f5a5744eba5c4246bb4d1d/package.json>).
+
 ## golang-migrate: giao ước Driver + bộ test dùng chung (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn định nghĩa interface driver CSDL kèm một bộ test chung mà mọi driver phải qua, và quy ước tên file migration up/down.
@@ -197,6 +209,8 @@ Hồ sơ đầy đủ trong kho: [knex-knex](../34-backend-data-identity-integra
 **Tránh/giới hạn:** Chỉ đọc code, chưa chạy test. Giao ước hợp CSDL quan hệ; CSDL không có transaction DDL cần cân nhắc thêm. README còn nhắc các driver là cộng đồng, chất lượng không đều. Không đọc license tầng dưới của từng driver bên thứ ba.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `MIGRATIONS.md`, `database/driver.go`, `database/testing/testing.go`.
+
+Nguồn ghim: [database/driver.go](<https://github.com/golang-migrate/migrate/blob/a746b101346e08a053e579a1a9259b79ecd8a9fd/database/driver.go>), [database/testing/testing.go](<https://github.com/golang-migrate/migrate/blob/a746b101346e08a053e579a1a9259b79ecd8a9fd/database/testing/testing.go>), [MIGRATIONS.md](<https://github.com/golang-migrate/migrate/blob/a746b101346e08a053e579a1a9259b79ecd8a9fd/MIGRATIONS.md>), [LICENSE](<https://github.com/golang-migrate/migrate/blob/a746b101346e08a053e579a1a9259b79ecd8a9fd/LICENSE>).
 
 ## sqlc: test golden-file theo thư mục testdata (9/10)
 
@@ -226,6 +240,8 @@ Hồ sơ đầy đủ trong kho: [sqlc](../34-backend-data-identity-integration/
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `internal/endtoend/endtoend_test.go`, `internal/endtoend/testdata/insert_select/postgresql/pgx/v5/query.sql`, `internal/endtoend/testdata/insert_select/postgresql/pgx/v5/sqlc.json`, `internal/endtoend/testdata/insert_select/postgresql/pgx/v5/go/query.sql.go`.
 
+Nguồn ghim: [internal/endtoend/endtoend\_test.go](<https://github.com/sqlc-dev/sqlc/blob/2f3020603c46f727de05b307e148e4b2e40e7d1a/internal/endtoend/endtoend_test.go>), [internal/endtoend/testdata/insert\_select/postgresql/pgx/v5/query.sql](<https://github.com/sqlc-dev/sqlc/blob/2f3020603c46f727de05b307e148e4b2e40e7d1a/internal/endtoend/testdata/insert_select/postgresql/pgx/v5/query.sql>), [internal/endtoend/testdata/insert\_select/postgresql/pgx/v5/sqlc.json](<https://github.com/sqlc-dev/sqlc/blob/2f3020603c46f727de05b307e148e4b2e40e7d1a/internal/endtoend/testdata/insert_select/postgresql/pgx/v5/sqlc.json>), [internal/endtoend/testdata/insert\_select/postgresql/pgx/v5/go/query.sql.go](<https://github.com/sqlc-dev/sqlc/blob/2f3020603c46f727de05b307e148e4b2e40e7d1a/internal/endtoend/testdata/insert_select/postgresql/pgx/v5/go/query.sql.go>).
+
 ## Kysely: test kiểu (tsd, vitest) và ma trận phiên bản TypeScript cho trình dựng truy vấn (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn để chứng minh API truy vấn an toàn kiểu: test tập trung vào kiểu suy ra, chạy trên nhiều phiên bản TypeScript trong CI.
@@ -251,6 +267,8 @@ Hồ sơ đầy đủ trong kho: [sqlc](../34-backend-data-identity-integration/
 **Tránh/giới hạn:** Tsd chỉ hợp TypeScript tới bản được ghi trong matrix; repo chuyển dần sang vitest typing. Chưa chạy tsd. Số 903 là số dòng khớp expectType/expectError do tôi đếm bằng grep, không phải số ca độc lập.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `test/typings/shared.d.ts`, `test/typings/test-d/delete-query-builder.test-d.ts`, `.github/workflows/test.yml`, `package.json`.
+
+Nguồn ghim: [test/typings/shared.d.ts](<https://github.com/kysely-org/kysely/blob/a4f4075ec9929010e1a705dd8e142a5ce931c1d9/test/typings/shared.d.ts>), [test/typings/test-d/delete-query-builder.test-d.ts](<https://github.com/kysely-org/kysely/blob/a4f4075ec9929010e1a705dd8e142a5ce931c1d9/test/typings/test-d/delete-query-builder.test-d.ts>), [.github/workflows/test.yml](<https://github.com/kysely-org/kysely/blob/a4f4075ec9929010e1a705dd8e142a5ce931c1d9/.github/workflows/test.yml>), [package.json](<https://github.com/kysely-org/kysely/blob/a4f4075ec9929010e1a705dd8e142a5ce931c1d9/package.json>).
 
 ## Atlas: bộ phân tích lint migration (analyzer + diagnostic có mã) (9/10)
 
@@ -280,6 +298,8 @@ Hồ sơ đầy đủ trong kho: [ariga-atlas](../34-backend-data-identity-integ
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `sql/sqlcheck/sqlcheck.go`, `sql/sqlcheck/destructive/destructive.go`, `internal/integration/testdata/sqlite/cli-migrate-lint-destructive.txtar`.
 
+Nguồn ghim: [sql/sqlcheck/sqlcheck.go](<https://github.com/ariga/atlas/blob/151ad51ab77c0d56eb81666f25a871218325e596/sql/sqlcheck/sqlcheck.go>), [sql/sqlcheck/destructive/destructive.go](<https://github.com/ariga/atlas/blob/151ad51ab77c0d56eb81666f25a871218325e596/sql/sqlcheck/destructive/destructive.go>), [internal/integration/testdata/sqlite/cli-migrate-lint-destructive.txtar](<https://github.com/ariga/atlas/blob/151ad51ab77c0d56eb81666f25a871218325e596/internal/integration/testdata/sqlite/cli-migrate-lint-destructive.txtar>).
+
 ## dbmate: khoá migration bằng advisory lock gắn một kết nối duy nhất (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn để nhiều tiến trình triển khai chạy migration cùng lúc mà không giẫm nhau: khoá cấp phiên trên đúng một kết nối, mất kết nối thì lỗi chứ không chạy tiếp không có khoá.
@@ -307,6 +327,8 @@ Hồ sơ đầy đủ trong kho: [ariga-atlas](../34-backend-data-identity-integ
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `pkg/driver/postgres/postgres.go`, `pkg/dbmate/driver.go`, `pkg/dbmate/db.go`, `pkg/driver/postgres/postgres_test.go`, `pkg/dbmate/db_test.go`.
 
+Nguồn ghim: [pkg/driver/postgres/postgres.go](<https://github.com/amacneil/dbmate/blob/10b8a439e87b3e05d32d388a223817b28c90d3f5/pkg/driver/postgres/postgres.go>), [pkg/dbmate/driver.go](<https://github.com/amacneil/dbmate/blob/10b8a439e87b3e05d32d388a223817b28c90d3f5/pkg/dbmate/driver.go>), [pkg/dbmate/db.go](<https://github.com/amacneil/dbmate/blob/10b8a439e87b3e05d32d388a223817b28c90d3f5/pkg/dbmate/db.go>), [pkg/driver/postgres/postgres\_test.go](<https://github.com/amacneil/dbmate/blob/10b8a439e87b3e05d32d388a223817b28c90d3f5/pkg/driver/postgres/postgres_test.go>), [pkg/dbmate/db\_test.go](<https://github.com/amacneil/dbmate/blob/10b8a439e87b3e05d32d388a223817b28c90d3f5/pkg/dbmate/db_test.go>).
+
 ## dbmate: tệp migration SQL một khối up/down và bộ phân tích có lỗi định danh (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn cho định dạng migration thuần SQL: một tệp chứa cả chiều lên và chiều xuống, tuỳ chọn từng khối đặt ngay trên dòng chỉ thị, bộ phân tích từ chối tệp sai bằng lỗi có tên.
@@ -332,6 +354,8 @@ Hồ sơ đầy đủ trong kho: [ariga-atlas](../34-backend-data-identity-integ
 **Tránh/giới hạn:** Chỉ tham khảo thiết kế, tự viết lại mã Go. Chưa đọc thứ tự áp dụng theo tên tệp ở FindMigrations đến nơi đến chốn; không chạy test của repo vì cần nhiều loại CSDL.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `pkg/dbmate/migration.go`, `pkg/dbmate/migration_test.go`, `pkg/dbmate/db.go`, `README.md`.
+
+Nguồn ghim: [pkg/dbmate/migration.go](<https://github.com/amacneil/dbmate/blob/10b8a439e87b3e05d32d388a223817b28c90d3f5/pkg/dbmate/migration.go>), [pkg/dbmate/migration\_test.go](<https://github.com/amacneil/dbmate/blob/10b8a439e87b3e05d32d388a223817b28c90d3f5/pkg/dbmate/migration_test.go>), [pkg/dbmate/db.go](<https://github.com/amacneil/dbmate/blob/10b8a439e87b3e05d32d388a223817b28c90d3f5/pkg/dbmate/db.go>), [README.md](<https://github.com/amacneil/dbmate/blob/10b8a439e87b3e05d32d388a223817b28c90d3f5/README.md>).
 
 ## pgroll: vòng đời migration expand/contract (9/10)
 
@@ -360,6 +384,8 @@ Hồ sơ đầy đủ trong kho: [ariga-atlas](../34-backend-data-identity-integ
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `docs/concepts.md`, `pkg/migrations/migrations.go`, `examples/18_change_column_type.yaml`.
 
+Nguồn ghim: [pkg/migrations/migrations.go](<https://github.com/xataio/pgroll/blob/448b29ba2215da4619d2eb8ee543957c6acfa95a/pkg/migrations/migrations.go>), [docs/concepts.md](<https://github.com/xataio/pgroll/blob/448b29ba2215da4619d2eb8ee543957c6acfa95a/docs/concepts.md>), [examples/18\_change\_column\_type.yaml](<https://github.com/xataio/pgroll/blob/448b29ba2215da4619d2eb8ee543957c6acfa95a/examples/18_change_column_type.yaml>), [LICENSE](<https://github.com/xataio/pgroll/blob/448b29ba2215da4619d2eb8ee543957c6acfa95a/LICENSE>).
+
 ## Alembic: autogenerate theo bộ so sánh cắm được và Rewriter (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn để sinh migration tự động từ diff giữa mô hình và CSDL: mỗi loại so sánh là một plugin đăng ký có ưu tiên, kết quả là cây thao tác có thể viết lại trước khi in ra mã.
@@ -387,6 +413,8 @@ Hồ sơ đầy đủ trong kho: [ariga-atlas](../34-backend-data-identity-integ
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `alembic/autogenerate/compare/__init__.py`, `alembic/autogenerate/compare/types.py`, `alembic/autogenerate/api.py`, `alembic/autogenerate/rewriter.py`, `alembic/testing/suite/_autogen_fixtures.py`.
 
+Nguồn ghim: [alembic/autogenerate/compare/\_\_init\_\_.py](<https://github.com/sqlalchemy/alembic/blob/a117ad8df66aa28458185caeb37f762dd7f66a35/alembic/autogenerate/compare/__init__.py>), [alembic/autogenerate/compare/types.py](<https://github.com/sqlalchemy/alembic/blob/a117ad8df66aa28458185caeb37f762dd7f66a35/alembic/autogenerate/compare/types.py>), [alembic/autogenerate/api.py](<https://github.com/sqlalchemy/alembic/blob/a117ad8df66aa28458185caeb37f762dd7f66a35/alembic/autogenerate/api.py>), [alembic/autogenerate/rewriter.py](<https://github.com/sqlalchemy/alembic/blob/a117ad8df66aa28458185caeb37f762dd7f66a35/alembic/autogenerate/rewriter.py>), [alembic/testing/suite/\_autogen\_fixtures.py](<https://github.com/sqlalchemy/alembic/blob/a117ad8df66aa28458185caeb37f762dd7f66a35/alembic/testing/suite/_autogen_fixtures.py>).
+
 ## Alembic: batch_alter_table kiểu tạo lại bảng (move and copy) cho SQLite (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn để thay đổi cấu trúc bảng ở CSDL không có ALTER đầy đủ (SQLite): phản chiếu bảng, dựng bảng tạm, chép dữ liệu, xoá bảng cũ, đổi tên, dựng lại chỉ mục.
@@ -413,6 +441,8 @@ Hồ sơ đầy đủ trong kho: [ariga-atlas](../34-backend-data-identity-integ
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `alembic/operations/batch.py`, `alembic/ddl/sqlite.py`, `tests/test_batch.py`.
 
+Nguồn ghim: [alembic/operations/batch.py](<https://github.com/sqlalchemy/alembic/blob/a117ad8df66aa28458185caeb37f762dd7f66a35/alembic/operations/batch.py>), [alembic/ddl/sqlite.py](<https://github.com/sqlalchemy/alembic/blob/a117ad8df66aa28458185caeb37f762dd7f66a35/alembic/ddl/sqlite.py>), [tests/test\_batch.py](<https://github.com/sqlalchemy/alembic/blob/a117ad8df66aa28458185caeb37f762dd7f66a35/tests/test_batch.py>).
+
 ## Kysely: Migrator khoá qua adapter dialect và các chốt kiểm thứ tự migration (8/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn để trình chạy migration tách khoá và hỗ trợ DDL giao dịch ra adapter dialect, và từ chối trạng thái sổ không nhất quán.
@@ -438,3 +468,5 @@ Hồ sơ đầy đủ trong kho: [ariga-atlas](../34-backend-data-identity-integ
 **Tránh/giới hạn:** Khoá Postgres trong adapter không có thời hạn do người gọi truyền, một giờ cố định. Chưa đọc adapter MySQL/MSSQL; chưa chạy test. File AGENTS.md của repo là hướng dẫn riêng cho đóng góp, không phải phần học ở mẫu này.
 
 Điểm: nổi tiếng 2/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/migration/migrator.ts`, `src/dialect/postgres/postgres-adapter.ts`.
+
+Nguồn ghim: [src/migration/migrator.ts](<https://github.com/kysely-org/kysely/blob/a4f4075ec9929010e1a705dd8e142a5ce931c1d9/src/migration/migrator.ts>), [src/dialect/postgres/postgres-adapter.ts](<https://github.com/kysely-org/kysely/blob/a4f4075ec9929010e1a705dd8e142a5ce931c1d9/src/dialect/postgres/postgres-adapter.ts>).

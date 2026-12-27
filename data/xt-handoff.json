@@ -4586,7 +4586,7 @@
       ],
       "lesson": "License ở gốc repo không phản ánh hết điều kiện sử dụng. Quan sát đọc mã: Carbon giữ packages/ee theo giấy phép thương mại; Archestra có hàng trăm file backend mang header Enterprise; OpenMES có AGPL kèm AFL ở modules và giấy phép thương mại song song. Cần đọc license theo thư mục.",
       "xt_ids": [
-        "XT-H-010"
+        "CMP-LIC-004"
       ],
       "column": "missing",
       "existing_coverage": "XT-H-010 (license từng skill) đã có; chưa có kiểm license theo thư mục cho repo open-core; đã đối chiếu lại ở commit 4282d65 của X-Templates.",
@@ -4595,7 +4595,10 @@
       },
       "xt_evidence": [],
       "note": "Đã đưa vào X-Templates ở https://github.com/www-donghanhcungban-org/X-Templates/pull/761 (squash 764566d, 23/11/2026) dưới dạng ví dụ và vế kiểm thêm vào ID hiện có, không cấp ID mới. Đối chiếu ID ở commit 4282d65 (đã đọc). Ví dụ là quan sát đọc mã, chưa chạy.",
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "related_handoffs": [
+        "XT-H-010"
+      ]
     },
     {
       "id": "XT-H-162",

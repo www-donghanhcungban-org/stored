@@ -32,6 +32,8 @@ Hồ sơ đầy đủ trong kho: [fzf](../13-dev-stack-devops/README.md#chuyen-f
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `test/lib/common.rb`, `test/test_core.rb`, `.github/workflows/linux.yml`, `Makefile`.
 
+Nguồn ghim: [test/lib/common.rb](<https://github.com/junegunn/fzf/blob/5d312265f353812de3ae41fb04477c11cca380ca/test/lib/common.rb>), [test/test\_core.rb](<https://github.com/junegunn/fzf/blob/5d312265f353812de3ae41fb04477c11cca380ca/test/test_core.rb>), [.github/workflows/linux.yml](<https://github.com/junegunn/fzf/blob/5d312265f353812de3ae41fb04477c11cca380ca/.github/workflows/linux.yml>), [Makefile](<https://github.com/junegunn/fzf/blob/5d312265f353812de3ae41fb04477c11cca380ca/Makefile>).
+
 ## bat: kho hồi quy tô màu 162 ngôn ngữ (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn chống hồi quy cho đầu ra CLI phức tạp: một tệp nguồn mỗi ngôn ngữ, bản đã tô màu được commit, so sánh bằng script.
@@ -59,6 +61,8 @@ Hồ sơ đầy đủ trong kho: [sharkdp-bat](../13-dev-stack-devops/README.md#
 **Tránh/giới hạn:** Bản chuẩn chứa mã nguồn mẫu nhiều ngôn ngữ và dữ liệu cú pháp riêng; không sao chép kho nguồn mẫu hay tệp syntax. Chưa chạy script.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `tests/syntax-tests/regression_test.sh`, `tests/syntax-tests/create_highlighted_versions.py`, `tests/syntax-tests/update.sh`, `tests/syntax-tests/compare_highlighted_versions.py`.
+
+Nguồn ghim: [tests/syntax-tests/regression\_test.sh](<https://github.com/sharkdp/bat/blob/1d9aea070de8633084778705826ad2b7ec0632af/tests/syntax-tests/regression_test.sh>), [tests/syntax-tests/create\_highlighted\_versions.py](<https://github.com/sharkdp/bat/blob/1d9aea070de8633084778705826ad2b7ec0632af/tests/syntax-tests/create_highlighted_versions.py>), [tests/syntax-tests/update.sh](<https://github.com/sharkdp/bat/blob/1d9aea070de8633084778705826ad2b7ec0632af/tests/syntax-tests/update.sh>), [tests/syntax-tests/compare\_highlighted\_versions.py](<https://github.com/sharkdp/bat/blob/1d9aea070de8633084778705826ad2b7ec0632af/tests/syntax-tests/compare_highlighted_versions.py>).
 
 ## bat: snapshot test cho mọi tổ hợp --style (10/10)
 
@@ -88,6 +92,8 @@ Hồ sơ đầy đủ trong kho: [sharkdp-bat](../13-dev-stack-devops/README.md#
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `tests/snapshot_tests.rs`, `tests/tester/mod.rs`, `tests/system_wide_config.rs`, `tests/integration_tests.rs`.
 
+Nguồn ghim: [tests/snapshot\_tests.rs](<https://github.com/sharkdp/bat/blob/1d9aea070de8633084778705826ad2b7ec0632af/tests/snapshot_tests.rs>), [tests/tester/mod.rs](<https://github.com/sharkdp/bat/blob/1d9aea070de8633084778705826ad2b7ec0632af/tests/tester/mod.rs>), [tests/system\_wide\_config.rs](<https://github.com/sharkdp/bat/blob/1d9aea070de8633084778705826ad2b7ec0632af/tests/system_wide_config.rs>), [tests/integration\_tests.rs](<https://github.com/sharkdp/bat/blob/1d9aea070de8633084778705826ad2b7ec0632af/tests/integration_tests.rs>).
+
 ## fd: mã thoát, NO_COLOR/TTY và bộ test tích hợp trên thư mục tạm (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn CLI Rust nhỏ gọn đúng tập quán Unix: enum mã thoát, tự tắt màu khi không phải terminal, test tích hợp chạy nhị phân thật trên cây thư mục tạm.
@@ -114,6 +120,8 @@ Hồ sơ đầy đủ trong kho: [sharkdp-fd](../13-dev-stack-devops/README.md#a
 **Tránh/giới hạn:** Cargo.toml ghi MIT OR Apache-2.0 (probe: Apache-2.0). Không sao chép logo/screencast/tên fd trong doc/. Không chạy cargo test. Chưa đọc src/walk.rs và logic song song. Các test phụ thuộc hệ điều hành (symlink, owner) dùng cfg riêng.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/exit_codes.rs`, `tests/testenv/mod.rs`, `tests/tests.rs`, `src/main.rs`.
+
+Nguồn ghim: [src/exit\_codes.rs](<https://github.com/sharkdp/fd/blob/d5e53849ce96ee1dd8a9a8daa50942bc820d7811/src/exit_codes.rs>), [tests/testenv/mod.rs](<https://github.com/sharkdp/fd/blob/d5e53849ce96ee1dd8a9a8daa50942bc820d7811/tests/testenv/mod.rs>), [tests/tests.rs](<https://github.com/sharkdp/fd/blob/d5e53849ce96ee1dd8a9a8daa50942bc820d7811/tests/tests.rs>), [src/main.rs](<https://github.com/sharkdp/fd/blob/d5e53849ce96ee1dd8a9a8daa50942bc820d7811/src/main.rs>).
 
 ## Ink: bộ test giả stdout/stdin và pty cho React TUI (10/10)
 
@@ -143,6 +151,8 @@ Hồ sơ đầy đủ trong kho: [vadimdemedes-ink](../06-ui-ux-design/README.md
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `test/helpers/create-stdout.ts`, `test/helpers/create-stdin.ts`, `test/helpers/render-to-string.ts`, `test/helpers/run.ts`, `test/helpers/term.ts`.
 
+Nguồn ghim: [test/helpers/create-stdout.ts](<https://github.com/vadimdemedes/ink/blob/011b1d1eea07ef16cfd0c2c8e1e8ef45ef03f098/test/helpers/create-stdout.ts>), [test/helpers/create-stdin.ts](<https://github.com/vadimdemedes/ink/blob/011b1d1eea07ef16cfd0c2c8e1e8ef45ef03f098/test/helpers/create-stdin.ts>), [test/helpers/render-to-string.ts](<https://github.com/vadimdemedes/ink/blob/011b1d1eea07ef16cfd0c2c8e1e8ef45ef03f098/test/helpers/render-to-string.ts>), [test/helpers/run.ts](<https://github.com/vadimdemedes/ink/blob/011b1d1eea07ef16cfd0c2c8e1e8ef45ef03f098/test/helpers/run.ts>), [test/helpers/term.ts](<https://github.com/vadimdemedes/ink/blob/011b1d1eea07ef16cfd0c2c8e1e8ef45ef03f098/test/helpers/term.ts>).
+
 ## Textual: kiểm thử TUI bằng Pilot và snapshot (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn kiểm thử ứng dụng giao diện terminal: mô phỏng phím qua Pilot và so khớp ảnh chụp màn hình (snapshot) cho từng ví dụ.
@@ -171,6 +181,8 @@ Hồ sơ đầy đủ trong kho: [textualize-textual](../06-ui-ux-design/README.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `tests/test_pilot.py`, `tests/snapshot_tests/test_snapshots.py`, `pyproject.toml`, `src/textual/widgets/_button.py`, `AI_POLICY.md`.
 
+Nguồn ghim: [tests/test\_pilot.py](<https://github.com/Textualize/textual/blob/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18/tests/test_pilot.py>), [tests/snapshot\_tests/test\_snapshots.py](<https://github.com/Textualize/textual/blob/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18/tests/snapshot_tests/test_snapshots.py>), [pyproject.toml](<https://github.com/Textualize/textual/blob/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18/pyproject.toml>), [src/textual/widgets/\_button.py](<https://github.com/Textualize/textual/blob/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18/src/textual/widgets/_button.py>).
+
 ## commander.js: lỗi CLI có mã ổn định và exitOverride để kiểm thử (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn làm CLI Node test được: mọi lỗi/thoát đi qua một lớp lỗi có exitCode và code ổn định, có thể chặn process.exit.
@@ -195,6 +207,8 @@ Hồ sơ đầy đủ trong kho: [textualize-textual](../06-ui-ux-design/README.
 **Tránh/giới hạn:** MIT, dùng thoải mái. AI\_POLICY.md có luật riêng cho đóng góp có AI. lib/command.js dài 2803 dòng, chỉ đọc các đoạn liên quan (exitOverride, \_exit, outputError). Chưa chạy test node:test. Chưa đọc typings/ và docs/.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `lib/error.js`, `tests/command.exitOverride.test.js`, `lib/command.js`.
+
+Nguồn ghim: [lib/error.js](<https://github.com/tj/commander.js/blob/6d7d1143f1a681dae2116f216cf255212a6208f8/lib/error.js>), [tests/command.exitOverride.test.js](<https://github.com/tj/commander.js/blob/6d7d1143f1a681dae2116f216cf255212a6208f8/tests/command.exitOverride.test.js>), [lib/command.js](<https://github.com/tj/commander.js/blob/6d7d1143f1a681dae2116f216cf255212a6208f8/lib/command.js>).
 
 ## gum: TUI ghép với shell qua stdin/stdout, mã thoát và biến môi trường (10/10)
 
@@ -223,6 +237,8 @@ Hồ sơ đầy đủ trong kho: [charmbracelet-gum](../06-ui-ux-design/README.m
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `internal/exit/exit.go`, `choose/options.go`, `choose/command.go`, `main.go`.
 
+Nguồn ghim: [internal/exit/exit.go](<https://github.com/charmbracelet/gum/blob/b4a8eceee6552a61d683934ff736b998e3d4c80b/internal/exit/exit.go>), [choose/options.go](<https://github.com/charmbracelet/gum/blob/b4a8eceee6552a61d683934ff736b998e3d4c80b/choose/options.go>), [choose/command.go](<https://github.com/charmbracelet/gum/blob/b4a8eceee6552a61d683934ff736b998e3d4c80b/choose/command.go>), [main.go](<https://github.com/charmbracelet/gum/blob/b4a8eceee6552a61d683934ff736b998e3d4c80b/main.go>).
+
 ## urfave/cli: nguồn giá trị cờ và nhóm cờ loại trừ (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn khai báo cờ CLI nhận giá trị từ chuỗi nguồn (env, tệp), có validator, và nhóm cờ loại trừ nhau.
@@ -249,6 +265,8 @@ Hồ sơ đầy đủ trong kho: [charmbracelet-gum](../06-ui-ux-design/README.m
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `value_source.go`, `flag_impl.go`, `flag_mutex.go`, `suggestions.go`, `errors.go`.
 
+Nguồn ghim: [value\_source.go](<https://github.com/urfave/cli/blob/4c1724660be5c7dc4bd65e3cc1a686172d2da758/value_source.go>), [flag\_impl.go](<https://github.com/urfave/cli/blob/4c1724660be5c7dc4bd65e3cc1a686172d2da758/flag_impl.go>), [flag\_mutex.go](<https://github.com/urfave/cli/blob/4c1724660be5c7dc4bd65e3cc1a686172d2da758/flag_mutex.go>), [suggestions.go](<https://github.com/urfave/cli/blob/4c1724660be5c7dc4bd65e3cc1a686172d2da758/suggestions.go>), [errors.go](<https://github.com/urfave/cli/blob/4c1724660be5c7dc4bd65e3cc1a686172d2da758/errors.go>).
+
 ## Ratatui: TestBackend và Buffer::with_lines để kiểm widget (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn kiểm thử TUI không cần terminal thật: backend trong bộ nhớ và assert trên lưới ký tự.
@@ -274,6 +292,8 @@ Hồ sơ đầy đủ trong kho: [charmbracelet-gum](../06-ui-ux-design/README.m
 **Tránh/giới hạn:** Rust; có tài nguyên assets (logo, mascot) không sao chép. Chưa chạy test.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `ratatui-core/src/backend/test.rs`, `ratatui-widgets/src/paragraph.rs`, `ratatui-core/src/terminal/buffers.rs`, `ARCHITECTURE.md`, `.github/workflows/ci.yml`.
+
+Nguồn ghim: [ratatui-core/src/backend/test.rs](<https://github.com/ratatui/ratatui/blob/87dd4e3b853bd2edc622112243c00deae1f47590/ratatui-core/src/backend/test.rs>), [ratatui-widgets/src/paragraph.rs](<https://github.com/ratatui/ratatui/blob/87dd4e3b853bd2edc622112243c00deae1f47590/ratatui-widgets/src/paragraph.rs>), [ratatui-core/src/terminal/buffers.rs](<https://github.com/ratatui/ratatui/blob/87dd4e3b853bd2edc622112243c00deae1f47590/ratatui-core/src/terminal/buffers.rs>), [ARCHITECTURE.md](<https://github.com/ratatui/ratatui/blob/87dd4e3b853bd2edc622112243c00deae1f47590/ARCHITECTURE.md>), [.github/workflows/ci.yml](<https://github.com/ratatui/ratatui/blob/87dd4e3b853bd2edc622112243c00deae1f47590/.github/workflows/ci.yml>).
 
 ## Typer: ví dụ tài liệu là mã chạy được và được test (10/10)
 
@@ -303,6 +323,8 @@ Hồ sơ đầy đủ trong kho: [fastapi-typer](../13-dev-stack-devops/README.m
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `docs/tutorial/first-steps.md`, `docs_src/first_steps/tutorial001.py`, `tests/test_tutorial/test_first_steps/test_tutorial001.py`, `scripts/test.sh`.
 
+Nguồn ghim: [docs/tutorial/first-steps.md](<https://github.com/fastapi/typer/blob/0d02a7dd8781bdb5f8354291e0e92f53b582869d/docs/tutorial/first-steps.md>), [docs\_src/first\_steps/tutorial001.py](<https://github.com/fastapi/typer/blob/0d02a7dd8781bdb5f8354291e0e92f53b582869d/docs_src/first_steps/tutorial001.py>), [tests/test\_tutorial/test\_first\_steps/test\_tutorial001.py](<https://github.com/fastapi/typer/blob/0d02a7dd8781bdb5f8354291e0e92f53b582869d/tests/test_tutorial/test_first_steps/test_tutorial001.py>), [scripts/test.sh](<https://github.com/fastapi/typer/blob/0d02a7dd8781bdb5f8354291e0e92f53b582869d/scripts/test.sh>).
+
 ## Click: CliRunner gọi lệnh trong môi trường cô lập (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn bộ chạy thử CLI in-process: bắt stdin/stdout/env, trả Result có exit\_code, và warning thành lỗi.
@@ -329,6 +351,8 @@ Hồ sơ đầy đủ trong kho: [fastapi-typer](../13-dev-stack-devops/README.m
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/click/testing.py`, `tests/conftest.py`, `tests/test_testing.py`, `tests/test_basic.py`, `pyproject.toml`.
 
+Nguồn ghim: [src/click/testing.py](<https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/src/click/testing.py>), [tests/conftest.py](<https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/tests/conftest.py>), [tests/test\_testing.py](<https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/tests/test_testing.py>), [tests/test\_basic.py](<https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/tests/test_basic.py>), [pyproject.toml](<https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/pyproject.toml>).
+
 ## clap: ví dụ CLI là tài liệu chạy được (derive + trycmd) (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn khai báo CLI nhiều lệnh con bằng derive và giữ trợ giúp/đầu ra luôn đúng nhờ ví dụ Markdown được test tự động.
@@ -353,6 +377,8 @@ Hồ sơ đầy đủ trong kho: [fastapi-typer](../13-dev-stack-devops/README.m
 **Tránh/giới hạn:** Dual license MIT OR Apache-2.0 (Cargo.toml; hai file LICENSE-MIT và LICENSE-APACHE). AI\_POLICY.md: PR có AI cần xin phép trên issue trước, bình luận không được do AI viết. Ví dụ dùng tính năng cargo (derive) phải bật feature. Chưa chạy trycmd; chưa đọc crate clap\_complete/clap\_mangen.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `examples/git-derive.rs`, `examples/git-derive.md`, `tests/examples.rs`, `AI_POLICY.md`.
+
+Nguồn ghim: [examples/git-derive.rs](<https://github.com/clap-rs/clap/blob/275db34ea9ac56b0f07bba784ab77a535bb492cc/examples/git-derive.rs>), [examples/git-derive.md](<https://github.com/clap-rs/clap/blob/275db34ea9ac56b0f07bba784ab77a535bb492cc/examples/git-derive.md>), [tests/examples.rs](<https://github.com/clap-rs/clap/blob/275db34ea9ac56b0f07bba784ab77a535bb492cc/tests/examples.rs>).
 
 ## oclif: ma trận CI kiểm CLI được sinh ra (9/10)
 
@@ -380,6 +406,8 @@ Hồ sơ đầy đủ trong kho: [fastapi-typer](../13-dev-stack-devops/README.m
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/workflows/test.yml`, `test/integration/cli.test.ts`, `templates/test/command.test.ts.ejs`, `test/integration/util.ts`.
 
+Nguồn ghim: [.github/workflows/test.yml](<https://github.com/oclif/oclif/blob/1393d337e95954d8be29b136a4772944890ab89e/.github/workflows/test.yml>), [test/integration/cli.test.ts](<https://github.com/oclif/oclif/blob/1393d337e95954d8be29b136a4772944890ab89e/test/integration/cli.test.ts>), [templates/test/command.test.ts.ejs](<https://github.com/oclif/oclif/blob/1393d337e95954d8be29b136a4772944890ab89e/templates/test/command.test.ts.ejs>), [test/integration/util.ts](<https://github.com/oclif/oclif/blob/1393d337e95954d8be29b136a4772944890ab89e/test/integration/util.ts>).
+
 ## bubbles: key.Binding, KeyMap và golden test cho TUI (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn thành phần TUI Bubble Tea: phím là dữ liệu (Binding kèm help), KeyMap thay được, và kiểm bằng golden.
@@ -406,6 +434,8 @@ Hồ sơ đầy đủ trong kho: [fastapi-typer](../13-dev-stack-devops/README.m
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `key/key.go`, `viewport/keymap.go`, `help/help.go`, `viewport/viewport_test.go`, `spinner/spinner.go`.
 
+Nguồn ghim: [key/key.go](<https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/key/key.go>), [viewport/keymap.go](<https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/viewport/keymap.go>), [help/help.go](<https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/help/help.go>), [viewport/viewport\_test.go](<https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/viewport/viewport_test.go>), [spinner/spinner.go](<https://github.com/charmbracelet/bubbles/blob/e209d47ae15d0c36428dbcff20cd39c95d018267/spinner/spinner.go>).
+
 ## Command Line Interface Guidelines (clig.dev): luật thiết kế CLI hiện đại (8/10)
 
 **Là khuôn chuẩn cho:** Bộ luật thiết kế chương trình dòng lệnh: stdout/stderr, mã thoát, cờ, trợ giúp, tương tác, cấu hình, khả năng tương thích.
@@ -431,3 +461,5 @@ Hồ sơ đầy đủ trong kho: [fastapi-typer](../13-dev-stack-devops/README.m
 **Tránh/giới hạn:** CC-BY-SA-4.0 (ShareAlike): không chép đoạn văn; trích ngắn phải ghi nguồn. Không sao chép asset (CLIG-social-card.jpg, favicon), logo hay font trong assets/. Trong repo, layouts/index.llmstxt.txt chỉ 17 byte, không đọc được gì đáng kể. Chưa kiểm phần Authors/Foreword. Sẵn có vài chỗ 'TK' (TODO) trong nội dung.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `content/_index.md`, `hugo.toml`, `README.md`, `LICENSE`.
+
+Nguồn ghim: [content/\_index.md](<https://github.com/cli-guidelines/cli-guidelines/blob/697d6a29fc8c93d3981a755c0c7683507ad39c3e/content/_index.md>), [hugo.toml](<https://github.com/cli-guidelines/cli-guidelines/blob/697d6a29fc8c93d3981a755c0c7683507ad39c3e/hugo.toml>), [README.md](<https://github.com/cli-guidelines/cli-guidelines/blob/697d6a29fc8c93d3981a755c0c7683507ad39c3e/README.md>).

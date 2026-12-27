@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENCE`, `README.md`, `src/App.jsx`, `src/context/ThemeContext.jsx`, `src/i18n.js`, `tailwind.config.js`, `src/pages/Home.jsx`, `src/components/sections/Programs.jsx`, `src/components/sections/Booking.jsx`, `src/locales/ar.json`.
 
+Nguồn ghim: [src/i18n.js](<https://github.com/Jones-6199/Fitnesszone/blob/d678bddddc61d4d558a334f55e8c4c5ab2ab59b4/src/i18n.js>), [src/pages/Home.jsx](<https://github.com/Jones-6199/Fitnesszone/blob/d678bddddc61d4d558a334f55e8c4c5ab2ab59b4/src/pages/Home.jsx>), [src/context/ThemeContext.jsx](<https://github.com/Jones-6199/Fitnesszone/blob/d678bddddc61d4d558a334f55e8c4c5ab2ab59b4/src/context/ThemeContext.jsx>), [tailwind.config.js](<https://github.com/Jones-6199/Fitnesszone/blob/d678bddddc61d4d558a334f55e8c4c5ab2ab59b4/tailwind.config.js>).
+
 ## Fitlife: landing phòng tập HTML/CSS/JS thuần với palette cam trên nền tối (5/10)
 
 **Là khuôn chuẩn cho:** khuôn landing phòng gym/lớp tập: hero, giới thiệu, video, danh mục lớp học, blog, chân trang
@@ -54,3 +56,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức, không sao chép mã, nội dung hay asset. Ảnh lớp học, HLV và bài blog là nội dung mẫu của tác giả. Trang tĩnh, không có biểu mẫu đăng ký lớp hay lịch học thật.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `style-guide.md`, `index.html`, `assets/css/style.css`, `assets/js/script.js`.
+
+Nguồn ghim: [index.html](<https://github.com/codewithsadee/fitlife/blob/227353d45ab04e4f7c90fb4a505121b56a8a475f/index.html>), [assets/css/style.css](<https://github.com/codewithsadee/fitlife/blob/227353d45ab04e4f7c90fb4a505121b56a8a475f/assets/css/style.css>), [assets/js/script.js](<https://github.com/codewithsadee/fitlife/blob/227353d45ab04e4f7c90fb4a505121b56a8a475f/assets/js/script.js>), [style-guide.md](<https://github.com/codewithsadee/fitlife/blob/227353d45ab04e4f7c90fb4a505121b56a8a475f/style-guide.md>).

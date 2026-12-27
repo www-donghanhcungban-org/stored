@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `style-guide.md`, `assets/css/style.css`, `assets/js/script.js`, `index.html`.
 
+Nguồn ghim: [style-guide.md](<https://github.com/codewithsadee/woodex/blob/5e03c9c76d6669d24a3600b2767ebe67739ee77c/style-guide.md>), [assets/css/style.css](<https://github.com/codewithsadee/woodex/blob/5e03c9c76d6669d24a3600b2767ebe67739ee77c/assets/css/style.css>), [assets/js/script.js](<https://github.com/codewithsadee/woodex/blob/5e03c9c76d6669d24a3600b2767ebe67739ee77c/assets/js/script.js>), [index.html](<https://github.com/codewithsadee/woodex/blob/5e03c9c76d6669d24a3600b2767ebe67739ee77c/index.html>).
+
 ## interior-design-website: landing studio nội thất Next.js + Chakra UI, lưới dự án so le (6/10)
 
 **Là khuôn chuẩn cho:** khuôn landing một trang cho studio thiết kế nội thất: thứ tự section rõ (nav, header, dream home, about, service, giám đốc sáng tạo, dự án, footer) và lưới ảnh dự án đổi cột theo breakpoint
@@ -55,6 +57,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 2/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `styles/theme.ts`, `components/our-projects.tsx`, `pages/index.tsx`.
 
+Nguồn ghim: [styles/theme.ts](<https://github.com/RafaelGoulartB/interior-design-website/blob/e7383dbe2f3f169968c1e4e727443b55756f0e92/styles/theme.ts>), [components/our-projects.tsx](<https://github.com/RafaelGoulartB/interior-design-website/blob/e7383dbe2f3f169968c1e4e727443b55756f0e92/components/our-projects.tsx>), [pages/index.tsx](<https://github.com/RafaelGoulartB/interior-design-website/blob/e7383dbe2f3f169968c1e4e727443b55756f0e92/pages/index.tsx>), [LICENSE](<https://github.com/RafaelGoulartB/interior-design-website/blob/e7383dbe2f3f169968c1e4e727443b55756f0e92/LICENSE>).
+
 ## interior-design (ionandrei44): landing cây trang trí nội thất React + Tailwind + Framer Motion (5/10)
 
 **Là khuôn chuẩn cho:** khuôn landing sản phẩm trang trí nhà (cây nội thất): nội dung tách ra data.js, một component FadeIn dùng chung cho mọi hiệu ứng xuất hiện khi cuộn
@@ -79,3 +83,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách làm, không sao chép mã, nội dung hay asset. Tên thương hiệu, văn bản và các icon SVG trong src/assets là của tác giả. Repo là demo nhỏ: không có giỏ hàng, không có SEO/metadata đáng kể.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 0/2. Đã đọc: `src/data.js`, `src/components/FadeIn.jsx`, `src/views/Products.jsx`, `tailwind.config.js`.
+
+Nguồn ghim: [src/data.js](<https://github.com/ionandrei44/interior-design/blob/bddba8a39571fcb69acaaa32f7266255a9a224b4/src/data.js>), [src/components/FadeIn.jsx](<https://github.com/ionandrei44/interior-design/blob/bddba8a39571fcb69acaaa32f7266255a9a224b4/src/components/FadeIn.jsx>), [src/views/Products.jsx](<https://github.com/ionandrei44/interior-design/blob/bddba8a39571fcb69acaaa32f7266255a9a224b4/src/views/Products.jsx>), [tailwind.config.js](<https://github.com/ionandrei44/interior-design/blob/bddba8a39571fcb69acaaa32f7266255a9a224b4/tailwind.config.js>).

@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `src/common/theme.ts`, `src/components/client/campaigns/CampaignCard/CampaignCard.tsx`, `src/components/client/campaigns/CampaignProgress.tsx`.
 
+Nguồn ghim: [src/common/theme.ts](<https://github.com/podkrepi-bg/frontend/blob/4d8bcfc19edb12da7c49a5dff229ff35f25fcd38/src/common/theme.ts>), [src/components/client/campaigns/CampaignCard/CampaignCard.tsx](<https://github.com/podkrepi-bg/frontend/blob/4d8bcfc19edb12da7c49a5dff229ff35f25fcd38/src/components/client/campaigns/CampaignCard/CampaignCard.tsx>), [src/components/client/campaigns/CampaignProgress.tsx](<https://github.com/podkrepi-bg/frontend/blob/4d8bcfc19edb12da7c49a5dff229ff35f25fcd38/src/components/client/campaigns/CampaignProgress.tsx>).
+
 ## Hack for LA: website tổ chức tình nguyện công nghệ vì cộng đồng, dựng bằng Jekyll (7/10)
 
 **Là khuôn chuẩn cho:** khuôn website tổ chức phi lợi nhuận: hero kêu gọi, trang dự án, quyên góp, nhà tài trợ, đối tác, số liệu tác động, hướng dẫn, design system công khai
@@ -56,6 +58,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE.txt`, `_config.yml`, `_layouts/default.html`, `_includes/hero.html`, `_includes/about-page/about-card-donations.html`, `_sass/variables/_colors.scss`, `_design-system/components/page-card.md`.
 
+Nguồn ghim: [\_config.yml](<https://github.com/hackforla/website/blob/bf9088bbeebc495989109e0bb1f15975bc80f45d/_config.yml>), [\_layouts/default.html](<https://github.com/hackforla/website/blob/bf9088bbeebc495989109e0bb1f15975bc80f45d/_layouts/default.html>), [\_includes/hero.html](<https://github.com/hackforla/website/blob/bf9088bbeebc495989109e0bb1f15975bc80f45d/_includes/hero.html>), [\_includes/about-page/about-card-donations.html](<https://github.com/hackforla/website/blob/bf9088bbeebc495989109e0bb1f15975bc80f45d/_includes/about-page/about-card-donations.html>), [\_sass/variables/\_colors.scss](<https://github.com/hackforla/website/blob/bf9088bbeebc495989109e0bb1f15975bc80f45d/_sass/variables/_colors.scss>), [\_design-system/components/page-card.md](<https://github.com/hackforla/website/blob/bf9088bbeebc495989109e0bb1f15975bc80f45d/_design-system/components/page-card.md>).
+
 ## Help a Family (Margarita Humanitarian Foundation): trang kêu gọi giúp gia đình khó khăn bằng Next.js (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang tổ chức nhân đạo: hero kêu gọi, hàng thẻ hoạt động cuộn ngang (bữa ăn, bộ vệ sinh, phòng khám), form quyên góp Stripe, sáng/tối
@@ -81,3 +85,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** AGPL-3.0 là copyleft mạnh (kể cả khi chạy làm dịch vụ mạng): không sao chép logo Margarita Humanitarian Foundation, ảnh gia đình và văn bản gây quỹ; mã dùng lại phải mở nguồn theo AGPL. Luồng quyên góp dựa trên Stripe (pages/api/create-stripe-session.js).
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE`, `README.md`, `components/HeroSection.js`, `components/Card/index.js`, `components/CardsLayout.js`, `components/ThemeContext.js`.
+
+Nguồn ghim: [README.md](<https://github.com/margaritahumanitarian/helpafamily/blob/6c4ef75c8bc66795fb73f0b441a6d3c915f3f403/README.md>), [components/HeroSection.js](<https://github.com/margaritahumanitarian/helpafamily/blob/6c4ef75c8bc66795fb73f0b441a6d3c915f3f403/components/HeroSection.js>), [components/Card/index.js](<https://github.com/margaritahumanitarian/helpafamily/blob/6c4ef75c8bc66795fb73f0b441a6d3c915f3f403/components/Card/index.js>), [components/CardsLayout.js](<https://github.com/margaritahumanitarian/helpafamily/blob/6c4ef75c8bc66795fb73f0b441a6d3c915f3f403/components/CardsLayout.js>), [components/ThemeContext.js](<https://github.com/margaritahumanitarian/helpafamily/blob/6c4ef75c8bc66795fb73f0b441a6d3c915f3f403/components/ThemeContext.js>).

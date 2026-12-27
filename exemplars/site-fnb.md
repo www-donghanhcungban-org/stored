@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `style-guide.md`, `index.html`, `assets/css/style.css`, `assets/js/script.js`.
 
+Nguồn ghim: [index.html](<https://github.com/codewithsadee/grilli/blob/87881dc560cf50c908471b90db95adffe1c0a866/index.html>), [assets/css/style.css](<https://github.com/codewithsadee/grilli/blob/87881dc560cf50c908471b90db95adffe1c0a866/assets/css/style.css>), [style-guide.md](<https://github.com/codewithsadee/grilli/blob/87881dc560cf50c908471b90db95adffe1c0a866/style-guide.md>), [assets/js/script.js](<https://github.com/codewithsadee/grilli/blob/87881dc560cf50c908471b90db95adffe1c0a866/assets/js/script.js>).
+
 ## restaurant-hugo (Gethugothemes): theme Hugo cho nhà hàng, mỗi section bật tắt bằng dữ liệu YAML (7/10)
 
 **Là khuôn chuẩn cho:** khuôn site nhà hàng tĩnh bằng Hugo: trang chủ ghép từ các partial hero, gallery, về chúng tôi, blog, thực đơn, đăng ký nhận tin, liên hệ
@@ -54,6 +56,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Giao diện dùng Bootstrap 3/4, jQuery, wow.js và slick cũ; nội dung mẫu là lorem ipsum. Thương hiệu Gethugothemes trong theme.toml và ảnh mẫu không phải của bạn, không sao chép.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `theme.toml`, `layouts/index.html`, `layouts/partials/food-menu.html`, `layouts/partials/hero-area.html`, `exampleSite/data/homepage.yml`.
+
+Nguồn ghim: [layouts/index.html](<https://github.com/themefisher/restaurant-hugo/blob/14c7742ab5607804481f090905c9ddffd3977d74/layouts/index.html>), [layouts/partials/food-menu.html](<https://github.com/themefisher/restaurant-hugo/blob/14c7742ab5607804481f090905c9ddffd3977d74/layouts/partials/food-menu.html>), [layouts/partials/hero-area.html](<https://github.com/themefisher/restaurant-hugo/blob/14c7742ab5607804481f090905c9ddffd3977d74/layouts/partials/hero-area.html>), [exampleSite/data/homepage.yml](<https://github.com/themefisher/restaurant-hugo/blob/14c7742ab5607804481f090905c9ddffd3977d74/exampleSite/data/homepage.yml>), [theme.toml](<https://github.com/themefisher/restaurant-hugo/blob/14c7742ab5607804481f090905c9ddffd3977d74/theme.toml>).
 
 ## Grecko: mẫu nhà hàng Bootstrap nhiều trang, lazyload ảnh, service worker và quy trình build tối ưu (7/10)
 
@@ -81,6 +85,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `script.sh`, `src/index.html`, `src/css/main.css`, `src/js/site.js`, `src/js/homepage-animations.js`, `src/service-worker.js`, `src/pages/reservations.html`.
 
+Nguồn ghim: [README.md](<https://github.com/PictureElement/grecko/blob/10aa07687ea501644e24ceab6d6b6ef501611886/README.md>), [script.sh](<https://github.com/PictureElement/grecko/blob/10aa07687ea501644e24ceab6d6b6ef501611886/script.sh>), [src/service-worker.js](<https://github.com/PictureElement/grecko/blob/10aa07687ea501644e24ceab6d6b6ef501611886/src/service-worker.js>), [src/pages/reservations.html](<https://github.com/PictureElement/grecko/blob/10aa07687ea501644e24ceab6d6b6ef501611886/src/pages/reservations.html>), [src/js/homepage-animations.js](<https://github.com/PictureElement/grecko/blob/10aa07687ea501644e24ceab6d6b6ef501611886/src/js/homepage-animations.js>), [src/index.html](<https://github.com/PictureElement/grecko/blob/10aa07687ea501644e24ceab6d6b6ef501611886/src/index.html>).
+
 ## nextorders/food: website đặt món giao hàng Nuxt, giao diện tách khỏi backend qua food-schema (7/10)
 
 **Là khuôn chuẩn cho:** khuôn website tự bán đồ ăn cho nhà hàng nhỏ và chuỗi: danh mục, thẻ món, giỏ hàng cố định, giao hoặc tự đến lấy, đa ngôn ngữ, đa thành phố
@@ -107,6 +113,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `apps/web-app/app/app.config.ts`, `apps/web-app/app/layouts/default.vue`, `apps/web-app/app/pages/index.vue`, `apps/web-app/app/components/product/Card.vue`, `apps/web-app/app/components/CategoryBlock.vue`, `apps/web-app/app/components/Cart/DeliveryMethodSwitch.vue`, `apps/web-app/app/components/modal/DeliverySchedule.vue`.
 
+Nguồn ghim: [README.md](<https://github.com/nextorders/food/blob/ea6da5b17a07e5a43e1fd22972a37ab2fc3c016e/README.md>), [apps/web-app/app/layouts/default.vue](<https://github.com/nextorders/food/blob/ea6da5b17a07e5a43e1fd22972a37ab2fc3c016e/apps/web-app/app/layouts/default.vue>), [apps/web-app/app/components/product/Card.vue](<https://github.com/nextorders/food/blob/ea6da5b17a07e5a43e1fd22972a37ab2fc3c016e/apps/web-app/app/components/product/Card.vue>), [apps/web-app/app/components/CategoryBlock.vue](<https://github.com/nextorders/food/blob/ea6da5b17a07e5a43e1fd22972a37ab2fc3c016e/apps/web-app/app/components/CategoryBlock.vue>), [apps/web-app/app/components/Cart/DeliveryMethodSwitch.vue](<https://github.com/nextorders/food/blob/ea6da5b17a07e5a43e1fd22972a37ab2fc3c016e/apps/web-app/app/components/Cart/DeliveryMethodSwitch.vue>), [apps/web-app/app/components/modal/DeliverySchedule.vue](<https://github.com/nextorders/food/blob/ea6da5b17a07e5a43e1fd22972a37ab2fc3c016e/apps/web-app/app/components/modal/DeliverySchedule.vue>).
+
 ## Zinger: website nhà hàng Next.js kèm đặt món, thanh toán Stripe và trang quản trị (7/10)
 
 **Là khuôn chuẩn cho:** khuôn website nhà hàng có đặt món trực tuyến: banner, giới thiệu, thư viện món, cách hoạt động, thực đơn lọc theo danh mục, đánh giá, giỏ hàng, đơn hàng, admin
@@ -131,6 +139,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** create-checkout-session.js nhận giá (item.price) từ client rồi đưa thẳng vào Stripe: phải tra giá phía máy chủ theo id món trước khi dùng. Tiền tệ cố định INR, mã shipping\_rates và quốc gia giao hàng viết cứng. Pages Router, Tailwind 2 (purge/jit) và next-auth cũ cần nâng cấp. Logo và tên Zinger là của tác giả, không sao chép.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `src/pages/index.js`, `src/components/Menu/Menu.js`, `src/slices/cartSlice.js`, `src/pages/api/create-checkout-session.js`, `tailwind.config.js`.
+
+Nguồn ghim: [src/pages/index.js](<https://github.com/Pinqua/Zinger/blob/5593b46371c5e41565a7351886cb0e280b891669/src/pages/index.js>), [src/components/Menu/Menu.js](<https://github.com/Pinqua/Zinger/blob/5593b46371c5e41565a7351886cb0e280b891669/src/components/Menu/Menu.js>), [src/slices/cartSlice.js](<https://github.com/Pinqua/Zinger/blob/5593b46371c5e41565a7351886cb0e280b891669/src/slices/cartSlice.js>), [src/pages/api/create-checkout-session.js](<https://github.com/Pinqua/Zinger/blob/5593b46371c5e41565a7351886cb0e280b891669/src/pages/api/create-checkout-session.js>), [tailwind.config.js](<https://github.com/Pinqua/Zinger/blob/5593b46371c5e41565a7351886cb0e280b891669/tailwind.config.js>).
 
 ## Gericht: landing nhà hàng React, ghép section từ thư mục container và dữ liệu menu tách riêng (6/10)
 
@@ -157,6 +167,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `src/App.js`, `src/index.css`, `src/constants/data.js`, `src/container/Menu/SpecialMenu.jsx`, `src/container/Gallery/Gallery.jsx`.
 
+Nguồn ghim: [src/App.js](<https://github.com/adrianhajdin/project_modern_ui_ux_restaurant/blob/0110dcad34908d2139d1ab8f0a15573f1f3317ed/src/App.js>), [src/index.css](<https://github.com/adrianhajdin/project_modern_ui_ux_restaurant/blob/0110dcad34908d2139d1ab8f0a15573f1f3317ed/src/index.css>), [src/constants/data.js](<https://github.com/adrianhajdin/project_modern_ui_ux_restaurant/blob/0110dcad34908d2139d1ab8f0a15573f1f3317ed/src/constants/data.js>), [src/container/Menu/SpecialMenu.jsx](<https://github.com/adrianhajdin/project_modern_ui_ux_restaurant/blob/0110dcad34908d2139d1ab8f0a15573f1f3317ed/src/container/Menu/SpecialMenu.jsx>), [src/container/Gallery/Gallery.jsx](<https://github.com/adrianhajdin/project_modern_ui_ux_restaurant/blob/0110dcad34908d2139d1ab8f0a15573f1f3317ed/src/container/Gallery/Gallery.jsx>).
+
 ## Pizza Man: website đặt pizza React gồm menu, giỏ, thanh toán, đơn hàng, FAQ và trang pháp lý (6/10)
 
 **Là khuôn chuẩn cho:** bộ trang đầy đủ của một tiệm đặt món trực tuyến: trang chủ, menu theo danh mục, giỏ, checkout, đơn, đăng nhập, FAQ, điều khoản, chính sách riêng tư
@@ -181,6 +193,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Mã cũ: React Router v5 (Switch), Redux connect, CRA, Bootstrap; đường dẫn thư mục Item.js/ đặt tên gây nhầm. Giá hiển thị đồng rupee cứng; luồng thanh toán và Firebase cần xem lại bảo mật trước khi dùng thật. Logo Pizza Man của tác giả, không sao chép.
 
 Điểm: nổi tiếng 0/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `src/App.js`, `src/components/Pages/Menu/Category/Item.js/Item.js`, `src/components/Pages/Menu/Category/Item.js/item.module.css`, `src/components/Pages/FAQ/FAQ.js`, `src/components/Pages/Home/Home.js`.
+
+Nguồn ghim: [src/App.js](<https://github.com/ruppysuppy/Pizza-Man/blob/fbba955958c5c3eaa144fee50266b3a8c0e0f913/src/App.js>), [src/components/Pages/Menu/Category/Item.js/Item.js](<https://github.com/ruppysuppy/Pizza-Man/blob/fbba955958c5c3eaa144fee50266b3a8c0e0f913/src/components/Pages/Menu/Category/Item.js/Item.js>), [src/components/Pages/Menu/Category/Item.js/item.module.css](<https://github.com/ruppysuppy/Pizza-Man/blob/fbba955958c5c3eaa144fee50266b3a8c0e0f913/src/components/Pages/Menu/Category/Item.js/item.module.css>), [src/components/Pages/FAQ/FAQ.js](<https://github.com/ruppysuppy/Pizza-Man/blob/fbba955958c5c3eaa144fee50266b3a8c0e0f913/src/components/Pages/FAQ/FAQ.js>), [src/components/Pages/Home/Home.js](<https://github.com/ruppysuppy/Pizza-Man/blob/fbba955958c5c3eaa144fee50266b3a8c0e0f913/src/components/Pages/Home/Home.js>).
 
 ## Astrorante: theme Astro cho nhà hàng, thực đơn có mục lục dính, giờ mở cửa và đa ngôn ngữ từ Storyblok (5/10)
 
@@ -208,6 +222,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `LICENSE.md`, `README.md`, `src/components/bloks/Menu.astro`, `src/components/helpers/OpeningHours.astro`, `src/layouts/Layout.astro`, `src/styles/globals.css`.
 
+Nguồn ghim: [src/components/bloks/Menu.astro](<https://github.com/unfolding-io/Astrorante/blob/ea73e3552f1893d0c96c056b4a5e3986ae645d83/src/components/bloks/Menu.astro>), [src/layouts/Layout.astro](<https://github.com/unfolding-io/Astrorante/blob/ea73e3552f1893d0c96c056b4a5e3986ae645d83/src/layouts/Layout.astro>), [src/components/helpers/OpeningHours.astro](<https://github.com/unfolding-io/Astrorante/blob/ea73e3552f1893d0c96c056b4a5e3986ae645d83/src/components/helpers/OpeningHours.astro>), [src/styles/globals.css](<https://github.com/unfolding-io/Astrorante/blob/ea73e3552f1893d0c96c056b4a5e3986ae645d83/src/styles/globals.css>).
+
 ## nextjs-restaurant-website-cms: landing nhà hàng Next.js lấy nội dung từ headless CMS (5/10)
 
 **Là khuôn chuẩn cho:** khuôn landing nhà hàng sang trọng (nền đen, vàng) có nội dung điều khiển bằng CMS: header, về chúng tôi, thực đơn đồ ăn và đồ uống, lịch sử, thư viện, video, liên hệ
@@ -232,3 +248,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: không sao chép mã, nội dung hay ảnh, chỉ học bố cục và cách tổ chức. Next.js phiên bản cũ (pages/\_middleware.js, layout='fill'), phụ thuộc dịch vụ Cosmic.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `src/pages/index.js`, `src/lib/api.js`, `src/components/Menu/index.jsx`, `src/styles/_variables.scss`.
+
+Nguồn ghim: [src/pages/index.js](<https://github.com/cosmicjs/nextjs-restaurant-website-cms/blob/84d4e0d197a48ee650cc03c5a3baea8360ed8e0b/src/pages/index.js>), [src/lib/api.js](<https://github.com/cosmicjs/nextjs-restaurant-website-cms/blob/84d4e0d197a48ee650cc03c5a3baea8360ed8e0b/src/lib/api.js>), [src/components/Menu/index.jsx](<https://github.com/cosmicjs/nextjs-restaurant-website-cms/blob/84d4e0d197a48ee650cc03c5a3baea8360ed8e0b/src/components/Menu/index.jsx>), [src/styles/\_variables.scss](<https://github.com/cosmicjs/nextjs-restaurant-website-cms/blob/84d4e0d197a48ee650cc03c5a3baea8360ed8e0b/src/styles/_variables.scss>).

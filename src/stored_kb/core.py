@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import unicodedata
 from dataclasses import dataclass
 from importlib import resources
@@ -30,13 +31,57 @@ def _as_set(value: STR_OR_LIST) -> Optional[set]:
     return {value} if isinstance(value, str) else set(value)
 
 
+def _known(label: str, value: STR_OR_LIST, allowed: Iterable[str]) -> Optional[set]:
+    """Như `_as_set`, nhưng báo lỗi khi có tên lạ: gõ sai không được trả kết quả rỗng như thể kho không có gì."""
+    chosen = _as_set(value)
+    allowed = set(allowed)
+    unknown = sorted((chosen or set()) - allowed)
+    if unknown:
+        raise ValueError(f"{label} không có: {', '.join(unknown)}; dùng một trong {', '.join(sorted(allowed))}")
+    return chosen
+
+
+def _check_limit(limit: Optional[int]) -> None:
+    if limit is not None and limit < 0:
+        raise ValueError("limit phải từ 0 trở lên, hoặc None để lấy hết")
+
+
+def _weigh(tokens: Sequence[str], fields: Sequence[tuple]) -> int:
+    """Tổng độ khớp, 0 khi thiếu một từ khóa bất kỳ.
+
+    Khớp từ đầu từ được đủ trọng số của trường. Ở tên và id, khớp cuối từ (`pdf` trong `ocrmypdf`) cũng
+    được đủ trọng số cho từ khóa từ 3 chữ cái; khớp giữa từ chỉ được 1 điểm và cần từ 4 chữ cái, để `rag`
+    không kéo theo `fragma`.
+    """
+    total = 0
+    for t in tokens:
+        start = re.compile(rf"(?<![a-z0-9]){re.escape(t)}")
+        end = re.compile(rf"{re.escape(t)}(?![a-z0-9])") if len(t) >= 3 else start
+        w = sum(
+            weight
+            for text, weight, inner in fields
+            if start.search(text) or (inner and end.search(text))
+        )
+        if not w and len(t) >= 4:
+            w = int(any(inner and t in text for text, _, inner in fields))
+        if not w:
+            return 0
+        total += w
+    return total
+
+
 @dataclass(frozen=True)
 class Item:
     """Một hồ sơ đã chấm điểm. `raw` giữ nguyên dict từ adoption.json."""
 
     raw: dict
 
+    def __hash__(self) -> int:
+        return hash(self.raw["id"])
+
     def __getattr__(self, name):
+        if name == "raw" or name.startswith("__"):  # copy/pickle hỏi trước khi có raw
+            raise AttributeError(name)
         try:
             return self.raw[name]
         except KeyError:
@@ -69,6 +114,10 @@ class Library:
         ex = exemplars or {"meta": {}, "items": []}
         self.exemplar_meta: dict = ex["meta"]
         self._exemplars: list[dict] = ex["items"]
+        # Tên hợp lệ lấy từ phân loại của kho: danh mục chưa có hồ sơ nào đủ điểm vẫn là tên đúng.
+        self._tax: dict = {g: set(c) for g, c in self.meta.get("taxonomy", {}).items()}
+        for i in self.items:
+            self._tax.setdefault(i.raw["group"], set()).add(i.raw["category"])
 
     def exemplars(
         self,
@@ -87,8 +136,9 @@ class Library:
         """
         if reuse not in REUSE_MIN:
             raise ValueError(f"reuse phải là một trong {sorted(REUSE_MIN)}")
-        types = _as_set(type)
-        industries = _as_set(industry)
+        _check_limit(limit)
+        types = _known("type", type, {e["type"] for e in self._exemplars})
+        industries = _known("industry", industry, {e["industry"] for e in self._exemplars if e.get("industry")})
         tokens = fold(query).split()
         scored = []
         meta = self.exemplar_meta
@@ -103,9 +153,9 @@ class Library:
                 floor = meta["threshold"]
             if e["score"] < floor or e["score_parts"]["rights"] < REUSE_MIN[reuse]:
                 continue
-            if types and e["type"] not in types:
+            if types is not None and e["type"] not in types:
                 continue
-            if industries and e.get("industry") not in industries:
+            if industries is not None and e.get("industry") not in industries:
                 continue
             rel = 0
             if tokens:
@@ -115,12 +165,8 @@ class Library:
                         [e["exemplar_of"], e["apply"], *e["why_good"], *e["learn"]]
                     )
                 )
-                hits = 0
-                for t in tokens:
-                    w = 5 * (t in name) + (t in body)
-                    hits += bool(w)
-                    rel += w
-                if hits < len(tokens):
+                rel = _weigh(tokens, [(name, 5, True), (body, 1, False)])
+                if not rel:
                     continue
             scored.append((rel, e["score"], e["stars"], e))
         scored.sort(key=lambda x: (-x[0], -x[1], -x[2], x[3]["name"].lower()))
@@ -142,6 +188,7 @@ class Library:
         return dict(sorted(out.items(), key=lambda x: -x[1]))
 
     def categories(self, group: Optional[str] = None) -> dict:
+        _known("group", group, self._tax)
         out: dict = {}
         for i in self.items:
             if group is None or i.group == group:
@@ -167,7 +214,9 @@ class Library:
         """
         if reuse not in REUSE_MIN:
             raise ValueError(f"reuse phải là một trong {sorted(REUSE_MIN)}")
-        groups, cats = _as_set(group), _as_set(category)
+        _check_limit(limit)
+        groups = _known("group", group, self._tax)
+        cats = _known("category", category, set().union(*self._tax.values()))
         tokens = fold(query).split()
         scored = []
         for it in self.items:
@@ -178,29 +227,20 @@ class Library:
                 or it.evidence < min_evidence
             ):
                 continue
-            if (
-                groups
-                and r["group"] not in groups
-                or cats
-                and r["category"] not in cats
-            ):
+            if groups is not None and r["group"] not in groups:
+                continue
+            if cats is not None and r["category"] not in cats:
                 continue
             if exclude_flagged and r["flags"]:
                 continue
             rel = 0
             if tokens:
                 h = self._hay[r["id"]]
-                hits = 0
-                for t in tokens:
-                    w = (
-                        5 * (t in h["name"])
-                        + 4 * (t in h["id"])
-                        + 3 * (t in h["tags"])
-                        + (t in h["summary"])
-                    )
-                    hits += bool(w)
-                    rel += w
-                if hits < len(tokens):  # mọi từ khóa phải xuất hiện đâu đó
+                rel = _weigh(
+                    tokens,
+                    [(h["name"], 5, True), (h["id"], 4, True), (h["tags"], 3, False), (h["summary"], 1, False)],
+                )
+                if not rel:  # mọi từ khóa phải xuất hiện đâu đó
                     continue
             scored.append((rel, r["score"], it))
         scored.sort(key=lambda x: (-x[0], -x[1], x[2].raw["name"].lower()))

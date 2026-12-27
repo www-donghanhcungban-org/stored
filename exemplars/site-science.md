@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 2/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `_config.yml`, `_layouts/default.html`, `_pages/about.md`, `_data/navigation.yml`, `_includes/fetch_google_scholar_stats.html`, `.github/workflows/google_scholar_crawler.yaml`, `google_scholar_crawler/main.py`.
 
+Nguồn ghim: [\_pages/about.md](<https://github.com/RayeRen/acad-homepage.github.io/blob/2cc1577eeaf2f74dede6d016a70722dbd409ea2f/_pages/about.md>), [\_data/navigation.yml](<https://github.com/RayeRen/acad-homepage.github.io/blob/2cc1577eeaf2f74dede6d016a70722dbd409ea2f/_data/navigation.yml>), [\_includes/fetch\_google\_scholar\_stats.html](<https://github.com/RayeRen/acad-homepage.github.io/blob/2cc1577eeaf2f74dede6d016a70722dbd409ea2f/_includes/fetch_google_scholar_stats.html>), [.github/workflows/google\_scholar\_crawler.yaml](<https://github.com/RayeRen/acad-homepage.github.io/blob/2cc1577eeaf2f74dede6d016a70722dbd409ea2f/.github/workflows/google_scholar_crawler.yaml>), [google\_scholar\_crawler/main.py](<https://github.com/RayeRen/acad-homepage.github.io/blob/2cc1577eeaf2f74dede6d016a70722dbd409ea2f/google_scholar_crawler/main.py>), [\_config.yml](<https://github.com/RayeRen/acad-homepage.github.io/blob/2cc1577eeaf2f74dede6d016a70722dbd409ea2f/_config.yml>).
+
 ## PRISM: trang học thuật Next.js, nội dung TOML/BibTeX, song ngữ, sáng/tối (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang cá nhân nhà nghiên cứu dạng ứng dụng Next.js: toàn bộ nội dung ở thư mục content/\*.toml và publications.bib, giao diện không chứa chữ cứng
@@ -55,6 +57,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Tên, ảnh và số liệu ví dụ trong content/ là của tác giả mẫu; không sao chép nội dung này. globals.css tải phông Georgia từ máy chủ ngoài của tác giả: thay bằng phông tự host hoặc phông hệ thống. Có nút 'like' ghi localStorage riêng của tác giả, nên gỡ nếu không cần. Chưa đọc các thành phần About/News/Navigation.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `content/config.toml`, `content/publications.toml`, `src/lib/content.ts`, `src/lib/bibtexParser.ts`, `src/components/publications/PublicationsList.tsx`, `src/app/globals.css`, `src/lib/stores/themeStore.ts`, `src/components/home/Profile.tsx`.
+
+Nguồn ghim: [content/config.toml](<https://github.com/xyjoey/PRISM/blob/f2748db9821e98ed487eee5104ce4cc282aa8c1e/content/config.toml>), [content/publications.toml](<https://github.com/xyjoey/PRISM/blob/f2748db9821e98ed487eee5104ce4cc282aa8c1e/content/publications.toml>), [src/lib/content.ts](<https://github.com/xyjoey/PRISM/blob/f2748db9821e98ed487eee5104ce4cc282aa8c1e/src/lib/content.ts>), [src/lib/bibtexParser.ts](<https://github.com/xyjoey/PRISM/blob/f2748db9821e98ed487eee5104ce4cc282aa8c1e/src/lib/bibtexParser.ts>), [src/components/publications/PublicationsList.tsx](<https://github.com/xyjoey/PRISM/blob/f2748db9821e98ed487eee5104ce4cc282aa8c1e/src/components/publications/PublicationsList.tsx>), [src/app/globals.css](<https://github.com/xyjoey/PRISM/blob/f2748db9821e98ed487eee5104ce4cc282aa8c1e/src/app/globals.css>), [src/lib/stores/themeStore.ts](<https://github.com/xyjoey/PRISM/blob/f2748db9821e98ed487eee5104ce4cc282aa8c1e/src/lib/stores/themeStore.ts>).
 
 ## academic-homepage: trang học thuật Jekyll + Bootstrap 4 với thẻ công bố, tin tức, trưng bày (8/10)
 
@@ -82,6 +86,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `_data/display.yml`, `_layouts/default.html`, `_includes/widgets/publication_item.html`, `assets/css/global.css`, `assets/js/semantic_scholar_citation_count.js`, `_publications/2023/2023-pub-example-1.md`.
 
+Nguồn ghim: [\_data/display.yml](<https://github.com/luost26/academic-homepage/blob/69f658932b7c912305a861b88a0cadcfac46e071/_data/display.yml>), [\_layouts/default.html](<https://github.com/luost26/academic-homepage/blob/69f658932b7c912305a861b88a0cadcfac46e071/_layouts/default.html>), [\_includes/widgets/publication\_item.html](<https://github.com/luost26/academic-homepage/blob/69f658932b7c912305a861b88a0cadcfac46e071/_includes/widgets/publication_item.html>), [assets/css/global.css](<https://github.com/luost26/academic-homepage/blob/69f658932b7c912305a861b88a0cadcfac46e071/assets/css/global.css>), [assets/js/semantic\_scholar\_citation\_count.js](<https://github.com/luost26/academic-homepage/blob/69f658932b7c912305a861b88a0cadcfac46e071/assets/js/semantic_scholar_citation_count.js>), [\_publications/2023/2023-pub-example-1.md](<https://github.com/luost26/academic-homepage/blob/69f658932b7c912305a861b88a0cadcfac46e071/_publications/2023/2023-pub-example-1.md>).
+
 ## theme-research-group: khuôn Hugo cho nhóm nghiên cứu (landing theo khối, người, công bố, sự kiện) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn website nhóm nghiên cứu/tổ chức bằng Hugo: trang chủ ghép từ các khối cấu hình (hero, collection tin tức, markdown nền toàn màn, bài preprint kiểu trích dẫn, CTA)
@@ -107,6 +113,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE.md`, `content/_index.md`, `config/_default/params.yaml`, `config/_default/module.yaml`.
 
+Nguồn ghim: [LICENSE.md](<https://github.com/HugoBlox/theme-research-group/blob/b59e85b21b306dab4cbbe3183535b5043afbbb9b/LICENSE.md>), [content/\_index.md](<https://github.com/HugoBlox/theme-research-group/blob/b59e85b21b306dab4cbbe3183535b5043afbbb9b/content/_index.md>), [config/\_default/params.yaml](<https://github.com/HugoBlox/theme-research-group/blob/b59e85b21b306dab4cbbe3183535b5043afbbb9b/config/_default/params.yaml>), [config/\_default/module.yaml](<https://github.com/HugoBlox/theme-research-group/blob/b59e85b21b306dab4cbbe3183535b5043afbbb9b/config/_default/module.yaml>).
+
 ## Academic-project-page-template: trang dự án cho bài báo khoa học (Bulma, video, carousel, BibTeX) (6/10)
 
 **Là khuôn chuẩn cho:** khuôn trang giới thiệu một bài báo/dự án nghiên cứu: hero đầu trang, video teaser, tóm tắt, carousel kết quả, hộp BibTeX có nút sao chép
@@ -131,3 +139,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có tệp LICENSE; README ghi trang theo CC BY-SA 4.0 và nói một phần lấy từ trang Nerfies: chỉ dùng làm tham khảo bố cục, không sao chép mã, nội dung hay asset. Ảnh/video/pdf mẫu là của tác giả. Chưa đọc kỹ phần carousel ngoài mã trong index.html.
 
 Điểm: nổi tiếng 2/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `index.html`, `static/css/index.css`, `static/js/index.js`.
+
+Nguồn ghim: [README.md](<https://github.com/eliahuhorwitz/Academic-project-page-template/blob/d38af1ccae1ce82c3404d2820c4c646afd409f81/README.md>), [index.html](<https://github.com/eliahuhorwitz/Academic-project-page-template/blob/d38af1ccae1ce82c3404d2820c4c646afd409f81/index.html>), [static/css/index.css](<https://github.com/eliahuhorwitz/Academic-project-page-template/blob/d38af1ccae1ce82c3404d2820c4c646afd409f81/static/css/index.css>), [static/js/index.js](<https://github.com/eliahuhorwitz/Academic-project-page-template/blob/d38af1ccae1ce82c3404d2820c4c646afd409f81/static/js/index.js>).

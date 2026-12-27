@@ -8,7 +8,7 @@ Mẫu khung test, bộ test và hướng dẫn kiểm thử để agent viết t
 
 **Là khuôn chuẩn cho:** Khuôn chỉ dẫn agent chọn thư mục test theo fixture cần dùng và viết test hồi quy không có setup thủ công.
 
-[liên kết](https://github.com/microsoft/playwright/blob/main/AGENTS.md) · `microsoft/playwright` · license: Apache-2.0 · ★ 102.824 (2026-12-18) · đọc mã tại `41a99d72`
+[liên kết](https://github.com/microsoft/playwright/blob/41a99d723a042d28b14f413bf5c13fea2d487f71/AGENTS.md) · `microsoft/playwright` · license: Apache-2.0 · ★ 102.824 (2026-12-18) · đọc mã tại `41a99d72`
 
 Hồ sơ đầy đủ trong kho: [playwright](../11-browser-computer-use-sandbox/README.md#playwright).
 
@@ -33,11 +33,13 @@ Hồ sơ đầy đủ trong kho: [playwright](../11-browser-computer-use-sandbox
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `tests/page/pageTest.ts`, `packages/playwright-core/src/client/DEPS.list`.
 
+Nguồn ghim: [AGENTS.md](<https://github.com/microsoft/playwright/blob/41a99d723a042d28b14f413bf5c13fea2d487f71/AGENTS.md>), [tests/page/pageTest.ts](<https://github.com/microsoft/playwright/blob/41a99d723a042d28b14f413bf5c13fea2d487f71/tests/page/pageTest.ts>), [packages/playwright-core/src/client/DEPS.list](<https://github.com/microsoft/playwright/blob/41a99d723a042d28b14f413bf5c13fea2d487f71/packages/playwright-core/src/client/DEPS.list>).
+
 ## Jest: chỉ dẫn agent tách test đơn vị và e2e, cạm bẫy snapshot/Windows (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn chỉ dẫn ghi những cạm bẫy test có thật (snapshot ANSI, đường dẫn Windows, flake) và quy tắc riêng cho e2e.
 
-[liên kết](https://github.com/jestjs/jest/blob/main/.github/copilot-instructions.md) · `jestjs/jest` · license: MIT · ★ 45.462 (2026-12-18) · đọc mã tại `a47fa649`
+[liên kết](https://github.com/jestjs/jest/blob/a47fa649a8f20e79f7740d59941e2388cfe89a51/.github/copilot-instructions.md) · `jestjs/jest` · license: MIT · ★ 45.462 (2026-12-18) · đọc mã tại `a47fa649`
 
 Hồ sơ đầy đủ trong kho: [jestjs-jest](../30-software-testing-quality/README.md#anhkysuai-jestjs-jest).
 
@@ -62,11 +64,13 @@ Hồ sơ đầy đủ trong kho: [jestjs-jest](../30-software-testing-quality/RE
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `.github/copilot-instructions.md`, `CLAUDE.md`, `jest.config.mjs`, `e2e/__tests__/autoRestoreMocks.test.ts`, `e2e/Utils.ts`.
 
+Nguồn ghim: [.github/copilot-instructions.md](<https://github.com/jestjs/jest/blob/a47fa649a8f20e79f7740d59941e2388cfe89a51/.github/copilot-instructions.md>), [CLAUDE.md](<https://github.com/jestjs/jest/blob/a47fa649a8f20e79f7740d59941e2388cfe89a51/CLAUDE.md>), [jest.config.mjs](<https://github.com/jestjs/jest/blob/a47fa649a8f20e79f7740d59941e2388cfe89a51/jest.config.mjs>), [e2e/\_\_tests\_\_/autoRestoreMocks.test.ts](<https://github.com/jestjs/jest/blob/a47fa649a8f20e79f7740d59941e2388cfe89a51/e2e/__tests__/autoRestoreMocks.test.ts>), [e2e/Utils.ts](<https://github.com/jestjs/jest/blob/a47fa649a8f20e79f7740d59941e2388cfe89a51/e2e/Utils.ts>).
+
 ## GoogleTest: primer assertion fatal/nonfatal và mô hình kỳ vọng của gMock (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn tài liệu và mẫu test C++: ASSERT dừng, EXPECT tiếp tục, kỳ vọng mock dính (sticky) và quy ước ca biên.
 
-[liên kết](https://github.com/google/googletest/blob/main/docs/primer.md) · `google/googletest` · license: BSD-3-Clause · ★ 39.895 (2026-12-18) · đọc mã tại `784e0bed`
+[liên kết](https://github.com/google/googletest/blob/784e0bed096412f1ce2e623283478ad0019411a8/docs/primer.md) · `google/googletest` · license: BSD-3-Clause · ★ 39.895 (2026-12-18) · đọc mã tại `784e0bed`
 
 **Vì sao hay:**
 
@@ -89,11 +93,13 @@ Hồ sơ đầy đủ trong kho: [jestjs-jest](../30-software-testing-quality/RE
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `docs/primer.md`, `docs/gmock_for_dummies.md`, `googletest/samples/sample1_unittest.cc`, `docs/gmock_cook_book.md`.
 
+Nguồn ghim: [docs/primer.md](<https://github.com/google/googletest/blob/784e0bed096412f1ce2e623283478ad0019411a8/docs/primer.md>), [docs/gmock\_for\_dummies.md](<https://github.com/google/googletest/blob/784e0bed096412f1ce2e623283478ad0019411a8/docs/gmock_for_dummies.md>), [googletest/samples/sample1\_unittest.cc](<https://github.com/google/googletest/blob/784e0bed096412f1ce2e623283478ad0019411a8/googletest/samples/sample1_unittest.cc>), [docs/gmock\_cook\_book.md](<https://github.com/google/googletest/blob/784e0bed096412f1ce2e623283478ad0019411a8/docs/gmock_cook_book.md>).
+
 ## Locust: ví dụ locustfile (kiểm phản hồi, hình dạng tải, dừng theo ngưỡng) (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn viết kịch bản kiểm tải: xác nhận phản hồi có lý do, hình dạng tải theo giai đoạn và dừng khi vượt ngưỡng lỗi.
 
-[liên kết](https://github.com/locustio/locust/blob/master/examples/response_validations.py) · `locustio/locust` · license: MIT · ★ 28.364 (2026-12-18) · đọc mã tại `95cad0ba`
+[liên kết](https://github.com/locustio/locust/blob/95cad0ba06979bcaacdcfd595d3bcc7c0567b601/examples/response_validations.py) · `locustio/locust` · license: MIT · ★ 28.364 (2026-12-18) · đọc mã tại `95cad0ba`
 
 Hồ sơ đầy đủ trong kho: [locustio-locust](../30-software-testing-quality/README.md#anhkysuai-locustio-locust).
 
@@ -117,11 +123,15 @@ Hồ sơ đầy đủ trong kho: [locustio-locust](../30-software-testing-qualit
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `examples/response_validations.py`, `examples/custom_shape/stages.py`, `examples/stop_on_threshold.py`, `AGENTS.md`.
 
+Nguồn ghim: [examples/response\_validations.py](<https://github.com/locustio/locust/blob/95cad0ba06979bcaacdcfd595d3bcc7c0567b601/examples/response_validations.py>), [examples/custom\_shape/stages.py](<https://github.com/locustio/locust/blob/95cad0ba06979bcaacdcfd595d3bcc7c0567b601/examples/custom_shape/stages.py>), [examples/stop\_on\_threshold.py](<https://github.com/locustio/locust/blob/95cad0ba06979bcaacdcfd595d3bcc7c0567b601/examples/stop_on_threshold.py>), [AGENTS.md](<https://github.com/locustio/locust/blob/95cad0ba06979bcaacdcfd595d3bcc7c0567b601/AGENTS.md>).
+
 ## testify: một bộ assertion sinh ra nhiều biến thể bằng codegen, cùng suite và mock (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn thư viện assertion Go: giao diện TestingT tối thiểu, bản require sinh từ bản assert, và suite/mock có hook tùy chọn.
 
-[liên kết](https://github.com/stretchr/testify/blob/master/assert/assertions.go) · `stretchr/testify` · license: MIT · ★ 26.258 (2026-12-18) · đọc mã tại `87a7b9d5`
+[liên kết](https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/assert/assertions.go) · `stretchr/testify` · license: MIT · ★ 26.258 (2026-12-18) · đọc mã tại `87a7b9d5`
+
+Hồ sơ đầy đủ trong kho: [stretchr-testify](../30-software-testing-quality/README.md#anhkysuai-stretchr-testify).
 
 **Vì sao hay:**
 
@@ -144,11 +154,15 @@ Hồ sơ đầy đủ trong kho: [locustio-locust](../30-software-testing-qualit
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `assert/assertions.go`, `require/require.go.tmpl`, `_codegen/main.go`, `suite/interfaces.go`, `mock/mock.go`, `assert/assertion_format.go.tmpl`.
 
+Nguồn ghim: [assert/assertions.go](<https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/assert/assertions.go>), [require/require.go.tmpl](<https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/require/require.go.tmpl>), [\_codegen/main.go](<https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/_codegen/main.go>), [suite/interfaces.go](<https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/suite/interfaces.go>), [mock/mock.go](<https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/mock/mock.go>), [assert/assertion\_format.go.tmpl](<https://github.com/stretchr/testify/blob/87a7b9d57689f6579db2da795ab8deeab29cb724/assert/assertion_format.go.tmpl>).
+
 ## Catch2: baseline approval có chuẩn hóa và test script cho hành vi runner (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn kiểm thử đầu ra reporter bằng file approved.txt, chuẩn hóa phần dao động, cộng test script cho thứ tự ngẫu nhiên.
 
-[liên kết](https://github.com/catchorg/Catch2/blob/devel/tools/scripts/approvalTests.py) · `catchorg/Catch2` · license: BSL-1.0 (Boost Software License 1.0) · ★ 21.653 (2026-12-18) · đọc mã tại `d516f211`
+[liên kết](https://github.com/catchorg/Catch2/blob/d516f21139b479f28b4feb20829e8bb77c602bda/tools/scripts/approvalTests.py) · `catchorg/Catch2` · license: BSL-1.0 (Boost Software License 1.0) · ★ 21.653 (2026-12-18) · đọc mã tại `d516f211`
+
+Hồ sơ đầy đủ trong kho: [catchorg-catch2](../30-software-testing-quality/README.md#anhkysuai-catchorg-catch2).
 
 **Vì sao hay:**
 
@@ -169,6 +183,8 @@ Hồ sơ đầy đủ trong kho: [locustio-locust](../30-software-testing-qualit
 **Tránh/giới hạn:** Chưa chạy bộ test (cần build C++). Boost Software License 1.0 dễ dãi nhưng yêu cầu giữ thông báo khi phát hành mã nguồn; không sao chép tên/logo Catch2.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `tools/scripts/approvalTests.py`, `tests/CMakeLists.txt`, `tests/TestScripts/testRandomOrder.py`, `docs/test-cases-and-sections.md`.
+
+Nguồn ghim: [tools/scripts/approvalTests.py](<https://github.com/catchorg/Catch2/blob/d516f21139b479f28b4feb20829e8bb77c602bda/tools/scripts/approvalTests.py>), [tests/CMakeLists.txt](<https://github.com/catchorg/Catch2/blob/d516f21139b479f28b4feb20829e8bb77c602bda/tests/CMakeLists.txt>), [tests/TestScripts/testRandomOrder.py](<https://github.com/catchorg/Catch2/blob/d516f21139b479f28b4feb20829e8bb77c602bda/tests/TestScripts/testRandomOrder.py>), [docs/test-cases-and-sections.md](<https://github.com/catchorg/Catch2/blob/d516f21139b479f28b4feb20829e8bb77c602bda/docs/test-cases-and-sections.md>).
 
 ## React Testing Library: cô lập test, tự cleanup và chặn console bất ngờ (9/10)
 
@@ -196,11 +212,13 @@ Hồ sơ đầy đủ trong kho: [locustio-locust](../30-software-testing-qualit
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `src/index.js`, `tests/failOnUnexpectedConsoleCalls.js`, `tests/setup-env.js`, `jest.config.js`, `src/__tests__/auto-cleanup.js`, `src/__tests__/render.js`.
 
+Nguồn ghim: [LICENSE](<https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/LICENSE>), [src/index.js](<https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/index.js>), [tests/failOnUnexpectedConsoleCalls.js](<https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/tests/failOnUnexpectedConsoleCalls.js>), [tests/setup-env.js](<https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/tests/setup-env.js>), [jest.config.js](<https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/jest.config.js>), [src/\_\_tests\_\_/auto-cleanup.js](<https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/auto-cleanup.js>), [src/\_\_tests\_\_/render.js](<https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/render.js>).
+
 ## MSW: ma trận test theo môi trường và nhật ký quyết định (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn cho bộ test của thư viện chạy nhiều môi trường (Node, trình duyệt, Playwright, bộ nhớ, kiểu), với quy ước đặt tên file quyết định nơi test chạy.
 
-[liên kết](https://github.com/mswjs/msw/tree/main/test) · `mswjs/msw` · license: MIT (LICENSE.md đọc trực tiếp, Copyright 2018-present Artem Zakharchenko) · ★ 18.392 (2026-12-18) · đọc mã tại `abc8e470`
+[liên kết](https://github.com/mswjs/msw/tree/abc8e47049c033ce4db6f178bbb74a306c50ed05/test) · `mswjs/msw` · license: MIT (LICENSE.md đọc trực tiếp, Copyright 2018-present Artem Zakharchenko) · ★ 18.392 (2026-12-18) · đọc mã tại `abc8e470`
 
 Hồ sơ đầy đủ trong kho: [msw](../30-software-testing-quality/README.md#n2-msw).
 
@@ -224,11 +242,13 @@ Hồ sơ đầy đủ trong kho: [msw](../30-software-testing-quality/README.md#
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE.md`, `test/README.md`, `vitest.config.ts`, `test/memory/2735-memory-leak.memory.test.ts`, `decisions/jest-support.md`, `decisions/typescript-versioning.md`.
 
+Nguồn ghim: [LICENSE.md](<https://github.com/mswjs/msw/blob/abc8e47049c033ce4db6f178bbb74a306c50ed05/LICENSE.md>), [test/README.md](<https://github.com/mswjs/msw/blob/abc8e47049c033ce4db6f178bbb74a306c50ed05/test/README.md>), [vitest.config.ts](<https://github.com/mswjs/msw/blob/abc8e47049c033ce4db6f178bbb74a306c50ed05/vitest.config.ts>), [test/memory/2735-memory-leak.memory.test.ts](<https://github.com/mswjs/msw/blob/abc8e47049c033ce4db6f178bbb74a306c50ed05/test/memory/2735-memory-leak.memory.test.ts>), [decisions/jest-support.md](<https://github.com/mswjs/msw/blob/abc8e47049c033ce4db6f178bbb74a306c50ed05/decisions/jest-support.md>), [decisions/typescript-versioning.md](<https://github.com/mswjs/msw/blob/abc8e47049c033ce4db6f178bbb74a306c50ed05/decisions/typescript-versioning.md>).
+
 ## Vitest: luật viết test cho agent (AGENTS.md + test-utils) (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chỉ dẫn agent viết test e2e ổn định: dựng fixture bằng hàm tiện ích, không mock, snapshot thay cho toContain.
 
-[liên kết](https://github.com/vitest-dev/vitest/blob/main/AGENTS.md) · `vitest-dev/vitest` · license: MIT · ★ 17.630 (2026-12-18) · đọc mã tại `eb03e649`
+[liên kết](https://github.com/vitest-dev/vitest/blob/eb03e649296d7eb08716bb824542d7056e13d74d/AGENTS.md) · `vitest-dev/vitest` · license: MIT · ★ 17.630 (2026-12-18) · đọc mã tại `eb03e649`
 
 Hồ sơ đầy đủ trong kho: [vitest](../30-software-testing-quality/README.md#vitest-factory).
 
@@ -252,6 +272,8 @@ Hồ sơ đầy đủ trong kho: [vitest](../30-software-testing-quality/README.
 **Tránh/giới hạn:** Đoạn đầu AGENTS.md là chính sách riêng về PR do AI (cần người duyệt) của dự án; đó là luật dự án, không sao chép. Không sao chép tên thương hiệu. Chưa chạy test nào.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `test/test-utils/index.ts`, `test/e2e/vitest.config.ts`, `.github/workflows/ci.yml`.
+
+Nguồn ghim: [AGENTS.md](<https://github.com/vitest-dev/vitest/blob/eb03e649296d7eb08716bb824542d7056e13d74d/AGENTS.md>), [test/test-utils/index.ts](<https://github.com/vitest-dev/vitest/blob/eb03e649296d7eb08716bb824542d7056e13d74d/test/test-utils/index.ts>), [test/e2e/vitest.config.ts](<https://github.com/vitest-dev/vitest/blob/eb03e649296d7eb08716bb824542d7056e13d74d/test/e2e/vitest.config.ts>), [.github/workflows/ci.yml](<https://github.com/vitest-dev/vitest/blob/eb03e649296d7eb08716bb824542d7056e13d74d/.github/workflows/ci.yml>).
 
 ## pytest: cấu hình strict cho chính nó và hướng dẫn bố cục test (9/10)
 
@@ -281,11 +303,13 @@ Hồ sơ đầy đủ trong kho: [pytest](../30-software-testing-quality/README.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `pyproject.toml`, `tox.ini`, `.github/workflows/test.yml`, `doc/en/explanation/goodpractices.rst`, `testing/test_skipping.py`.
 
+Nguồn ghim: [LICENSE](<https://github.com/pytest-dev/pytest/blob/8b0f186316f578f82ccc844a5202e94817b1a5ae/LICENSE>), [pyproject.toml](<https://github.com/pytest-dev/pytest/blob/8b0f186316f578f82ccc844a5202e94817b1a5ae/pyproject.toml>), [tox.ini](<https://github.com/pytest-dev/pytest/blob/8b0f186316f578f82ccc844a5202e94817b1a5ae/tox.ini>), [.github/workflows/test.yml](<https://github.com/pytest-dev/pytest/blob/8b0f186316f578f82ccc844a5202e94817b1a5ae/.github/workflows/test.yml>), [doc/en/explanation/goodpractices.rst](<https://github.com/pytest-dev/pytest/blob/8b0f186316f578f82ccc844a5202e94817b1a5ae/doc/en/explanation/goodpractices.rst>), [testing/test\_skipping.py](<https://github.com/pytest-dev/pytest/blob/8b0f186316f578f82ccc844a5202e94817b1a5ae/testing/test_skipping.py>).
+
 ## nock: cô lập test HTTP bằng reset toàn cục sau mỗi test (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn test HTTP chạy offline: reset trạng thái mock sau mỗi test, kiểm rò bộ nhớ, dùng tên miền dành riêng cho test.
 
-[liên kết](https://github.com/nock/nock/blob/main/tests/setup.js) · `nock/nock` · license: MIT · ★ 13.140 (2026-12-18) · đọc mã tại `6a4ef342`
+[liên kết](https://github.com/nock/nock/blob/6a4ef3428b461fb0722fe7a359a9909bc39678c5/tests/setup.js) · `nock/nock` · license: MIT · ★ 13.140 (2026-12-18) · đọc mã tại `6a4ef342`
 
 **Vì sao hay:**
 
@@ -308,11 +332,13 @@ Hồ sơ đầy đủ trong kho: [pytest](../30-software-testing-quality/README.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `tests/setup.js`, `.mocharc.json`, `scripts/test-leak.js`, `tests/test_abort.js`, `CONTRIBUTING.md`.
 
+Nguồn ghim: [tests/setup.js](<https://github.com/nock/nock/blob/6a4ef3428b461fb0722fe7a359a9909bc39678c5/tests/setup.js>), [.mocharc.json](<https://github.com/nock/nock/blob/6a4ef3428b461fb0722fe7a359a9909bc39678c5/.mocharc.json>), [scripts/test-leak.js](<https://github.com/nock/nock/blob/6a4ef3428b461fb0722fe7a359a9909bc39678c5/scripts/test-leak.js>), [tests/test\_abort.js](<https://github.com/nock/nock/blob/6a4ef3428b461fb0722fe7a359a9909bc39678c5/tests/test_abort.js>), [CONTRIBUTING.md](<https://github.com/nock/nock/blob/6a4ef3428b461fb0722fe7a359a9909bc39678c5/CONTRIBUTING.md>).
+
 ## cucumber-js: kiểm thử chấp nhận bằng feature tự mô tả và bộ CCK (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn acceptance test cho CLI: tạo file trong thư mục tạm, chạy công cụ thật, kiểm trạng thái; cộng bộ tương thích dùng chung.
 
-[liên kết](https://github.com/cucumber/cucumber-js/blob/main/features/fail_fast.feature) · `cucumber/cucumber-js` · license: MIT · ★ 5.419 (2026-12-18) · đọc mã tại `0369d752`
+[liên kết](https://github.com/cucumber/cucumber-js/blob/0369d75277c58194a269cc632ce7c87478e354ac/features/fail_fast.feature) · `cucumber/cucumber-js` · license: MIT · ★ 5.419 (2026-12-18) · đọc mã tại `0369d752`
 
 **Vì sao hay:**
 
@@ -334,11 +360,15 @@ Hồ sơ đầy đủ trong kho: [pytest](../30-software-testing-quality/README.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `features/fail_fast.feature`, `features/step_definitions/cli_steps.ts`, `features/step_definitions/file_steps.ts`, `features/support/hooks.ts`, `cucumber.json`, `compatibility/cck_spec.ts`.
 
+Nguồn ghim: [features/fail\_fast.feature](<https://github.com/cucumber/cucumber-js/blob/0369d75277c58194a269cc632ce7c87478e354ac/features/fail_fast.feature>), [features/step\_definitions/cli\_steps.ts](<https://github.com/cucumber/cucumber-js/blob/0369d75277c58194a269cc632ce7c87478e354ac/features/step_definitions/cli_steps.ts>), [features/step\_definitions/file\_steps.ts](<https://github.com/cucumber/cucumber-js/blob/0369d75277c58194a269cc632ce7c87478e354ac/features/step_definitions/file_steps.ts>), [features/support/hooks.ts](<https://github.com/cucumber/cucumber-js/blob/0369d75277c58194a269cc632ce7c87478e354ac/features/support/hooks.ts>), [cucumber.json](<https://github.com/cucumber/cucumber-js/blob/0369d75277c58194a269cc632ce7c87478e354ac/cucumber.json>), [compatibility/cck\_spec.ts](<https://github.com/cucumber/cucumber-js/blob/0369d75277c58194a269cc632ce7c87478e354ac/compatibility/cck_spec.ts>).
+
 ## StrykerJS: tự chạy mutation testing, cấu hình chung và e2e có snapshot điểm (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn cấu hình mutation testing dùng chung cho monorepo, chạy tăng dần trong CI và kiểm e2e bằng snapshot số liệu.
 
-[liên kết](https://github.com/stryker-mutator/stryker-js/blob/master/stryker.parent.conf.json) · `stryker-mutator/stryker-js` · license: Apache-2.0 · ★ 3.523 (2026-12-18) · đọc mã tại `e2c69b13`
+[liên kết](https://github.com/stryker-mutator/stryker-js/blob/e2c69b1387be02ca72bfa5516c055bb6c07c659e/stryker.parent.conf.json) · `stryker-mutator/stryker-js` · license: Apache-2.0 · ★ 3.523 (2026-12-18) · đọc mã tại `e2c69b13`
+
+Hồ sơ đầy đủ trong kho: [strykerjs](../13-dev-stack-devops/README.md#ch-strykerjs).
 
 **Vì sao hay:**
 
@@ -361,11 +391,13 @@ Hồ sơ đầy đủ trong kho: [pytest](../30-software-testing-quality/README.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `stryker.parent.conf.json`, `packages/core/stryker.conf.js`, `.github/workflows/ci.yml`, `.github/workflows/mutation-testing.yml`, `e2e/test/command/verify/verify.js`, `CONTRIBUTING.md`.
 
+Nguồn ghim: [stryker.parent.conf.json](<https://github.com/stryker-mutator/stryker-js/blob/e2c69b1387be02ca72bfa5516c055bb6c07c659e/stryker.parent.conf.json>), [packages/core/stryker.conf.js](<https://github.com/stryker-mutator/stryker-js/blob/e2c69b1387be02ca72bfa5516c055bb6c07c659e/packages/core/stryker.conf.js>), [.github/workflows/ci.yml](<https://github.com/stryker-mutator/stryker-js/blob/e2c69b1387be02ca72bfa5516c055bb6c07c659e/.github/workflows/ci.yml>), [.github/workflows/mutation-testing.yml](<https://github.com/stryker-mutator/stryker-js/blob/e2c69b1387be02ca72bfa5516c055bb6c07c659e/.github/workflows/mutation-testing.yml>), [e2e/test/command/verify/verify.js](<https://github.com/stryker-mutator/stryker-js/blob/e2c69b1387be02ca72bfa5516c055bb6c07c659e/e2e/test/command/verify/verify.js>), [CONTRIBUTING.md](<https://github.com/stryker-mutator/stryker-js/blob/e2c69b1387be02ca72bfa5516c055bb6c07c659e/CONTRIBUTING.md>).
+
 ## DOM Testing Library: thứ tự ưu tiên query được mã hóa thành gợi ý (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn biến nguyên tắc 'truy vấn như người dùng' thành mã: query theo role trước, test id sau cùng, và gợi ý khi viết sai.
 
-[liên kết](https://github.com/testing-library/dom-testing-library/blob/main/src/suggestions.js) · `testing-library/dom-testing-library` · license: MIT · ★ 3.350 (2026-12-18) · đọc mã tại `6049cc0b`
+[liên kết](https://github.com/testing-library/dom-testing-library/blob/6049cc0bc7cf2201625c476c95fa6299d0e2fa8b/src/suggestions.js) · `testing-library/dom-testing-library` · license: MIT · ★ 3.350 (2026-12-18) · đọc mã tại `6049cc0b`
 
 **Vì sao hay:**
 
@@ -387,6 +419,8 @@ Hồ sơ đầy đủ trong kho: [pytest](../30-software-testing-quality/README.
 **Tránh/giới hạn:** Chỉ đọc mã nguồn; tài liệu người dùng của dự án nằm ngoài repo này nên chưa kiểm. Không sao chép logo Testing Library hay hình con bạch tuộc.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/suggestions.js`, `src/config.ts`, `src/__tests__/suggestions.js`, `jest.config.js`.
+
+Nguồn ghim: [src/suggestions.js](<https://github.com/testing-library/dom-testing-library/blob/6049cc0bc7cf2201625c476c95fa6299d0e2fa8b/src/suggestions.js>), [src/config.ts](<https://github.com/testing-library/dom-testing-library/blob/6049cc0bc7cf2201625c476c95fa6299d0e2fa8b/src/config.ts>), [src/\_\_tests\_\_/suggestions.js](<https://github.com/testing-library/dom-testing-library/blob/6049cc0bc7cf2201625c476c95fa6299d0e2fa8b/src/__tests__/suggestions.js>), [jest.config.js](<https://github.com/testing-library/dom-testing-library/blob/6049cc0bc7cf2201625c476c95fa6299d0e2fa8b/jest.config.js>).
 
 ## JavaScript Testing Best Practices: bộ 50 thực hành kiểm thử (8/10)
 
@@ -414,11 +448,13 @@ Hồ sơ đầy đủ trong kho: [pytest](../30-software-testing-quality/README.
 
 Điểm: nổi tiếng 3/3 · chất lượng 1/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `readme.md`, `package.json`, `index.js`.
 
+Nguồn ghim: [LICENSE](<https://github.com/goldbergyoni/javascript-testing-best-practices/blob/63a2bb07bb718d0a34a9c1249ef0df9b1266dad8/LICENSE>), [readme.md](<https://github.com/goldbergyoni/javascript-testing-best-practices/blob/63a2bb07bb718d0a34a9c1249ef0df9b1266dad8/readme.md>), [package.json](<https://github.com/goldbergyoni/javascript-testing-best-practices/blob/63a2bb07bb718d0a34a9c1249ef0df9b1266dad8/package.json>), [index.js](<https://github.com/goldbergyoni/javascript-testing-best-practices/blob/63a2bb07bb718d0a34a9c1249ef0df9b1266dad8/index.js>).
+
 ## Hypothesis: triết lý test coverage 100% và bố cục thư mục test (8/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn cho cách một thư viện property-based tự kiểm thử: coi mọi bug là bug của bộ test, ép 100% branch coverage làm điểm xuất phát, và có sổ tay chỉ chỗ đặt test.
 
-[liên kết](https://github.com/HypothesisWorks/hypothesis/blob/master/guides/testing-hypothesis.rst) · `HypothesisWorks/hypothesis` · license: MPL-2.0 (LICENSE.txt và hypothesis/LICENSE.txt đọc trực tiếp; copyleft cấp file, không phải OSI-permissive); file vendor/pretty.py riêng BSD; API ghi NOASSERTION · ★ 9.423 (2026-12-18) · đọc mã tại `446ed4f0`
+[liên kết](https://github.com/HypothesisWorks/hypothesis/blob/446ed4f00e18c003aeb0883e8d507e3bf7bfaedc/guides/testing-hypothesis.rst) · `HypothesisWorks/hypothesis` · license: MPL-2.0 (LICENSE.txt và hypothesis/LICENSE.txt đọc trực tiếp; copyleft cấp file, không phải OSI-permissive); file vendor/pretty.py riêng BSD; API ghi NOASSERTION · ★ 9.423 (2026-12-18) · đọc mã tại `446ed4f0`
 
 Hồ sơ đầy đủ trong kho: [hypothesis](../30-software-testing-quality/README.md#hypothesis-factory).
 
@@ -441,3 +477,5 @@ Hồ sơ đầy đủ trong kho: [hypothesis](../30-software-testing-quality/REA
 **Tránh/giới hạn:** License tầng dưới: phần lớn là MPL-2.0 (copyleft theo từng file, sửa file MPL phải công bố file đó); hypothesis/src/hypothesis/vendor/pretty.py ghi riêng ':license: BSD License' (Armin Ronacher); LICENSE.txt còn nói mã mượn từ dự án khác giữ license gốc. brand/ (logo chuồn chuồn) là nhãn hiệu, không sao chép. Probe/API ghi NOASSERTION. Chưa chạy bộ test; 100% là cấu hình đọc được, chưa tự đo.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE.txt`, `hypothesis/LICENSE.txt`, `guides/testing-hypothesis.rst`, `guides/strategies-that-shrink.rst`, `hypothesis/tests/README.md`, `hypothesis/pyproject.toml`, `hypothesis/src/hypothesis/vendor/pretty.py`.
+
+Nguồn ghim: [LICENSE.txt](<https://github.com/HypothesisWorks/hypothesis/blob/446ed4f00e18c003aeb0883e8d507e3bf7bfaedc/LICENSE.txt>), [hypothesis/LICENSE.txt](<https://github.com/HypothesisWorks/hypothesis/blob/446ed4f00e18c003aeb0883e8d507e3bf7bfaedc/hypothesis/LICENSE.txt>), [guides/testing-hypothesis.rst](<https://github.com/HypothesisWorks/hypothesis/blob/446ed4f00e18c003aeb0883e8d507e3bf7bfaedc/guides/testing-hypothesis.rst>), [guides/strategies-that-shrink.rst](<https://github.com/HypothesisWorks/hypothesis/blob/446ed4f00e18c003aeb0883e8d507e3bf7bfaedc/guides/strategies-that-shrink.rst>), [hypothesis/tests/README.md](<https://github.com/HypothesisWorks/hypothesis/blob/446ed4f00e18c003aeb0883e8d507e3bf7bfaedc/hypothesis/tests/README.md>), [hypothesis/pyproject.toml](<https://github.com/HypothesisWorks/hypothesis/blob/446ed4f00e18c003aeb0883e8d507e3bf7bfaedc/hypothesis/pyproject.toml>), [hypothesis/src/hypothesis/vendor/pretty.py](<https://github.com/HypothesisWorks/hypothesis/blob/446ed4f00e18c003aeb0883e8d507e3bf7bfaedc/hypothesis/src/hypothesis/vendor/pretty.py>).

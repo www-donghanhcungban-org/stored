@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `_sass/minimal-mistakes/_variables.scss`, `_layouts/splash.html`, `_includes/seo.html`, `_includes/skip-links.html`, `_includes/archive-single.html`, `docs/_pages/splash-page.md`.
 
+Nguồn ghim: [\_sass/minimal-mistakes/\_variables.scss](<https://github.com/mmistakes/minimal-mistakes/blob/fc49a0a119f2d447665f4f2f5a6c3d0ca8e13b14/_sass/minimal-mistakes/_variables.scss>), [\_layouts/splash.html](<https://github.com/mmistakes/minimal-mistakes/blob/fc49a0a119f2d447665f4f2f5a6c3d0ca8e13b14/_layouts/splash.html>), [\_includes/seo.html](<https://github.com/mmistakes/minimal-mistakes/blob/fc49a0a119f2d447665f4f2f5a6c3d0ca8e13b14/_includes/seo.html>), [\_includes/skip-links.html](<https://github.com/mmistakes/minimal-mistakes/blob/fc49a0a119f2d447665f4f2f5a6c3d0ca8e13b14/_includes/skip-links.html>).
+
 ## Tailwind Next.js Starter Blog (10/10)
 
 **Là khuôn chuẩn cho:** khuôn trang blog Next.js App Router: danh sách bài chia lưới ngày + nội dung, tag, dự án, dữ liệu cấu hình trong data/
@@ -55,6 +57,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không chép logo, ảnh, bài mẫu trong data/blog. Thư viện pliny và contentlayer là phụ thuộc phải tự đánh giá. MIT. Chưa chạy build.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/Main.tsx`, `components/SectionContainer.tsx`, `css/tailwind.css`, `contentlayer.config.ts`, `data/headerNavLinks.ts`, `layouts/PostLayout.tsx`.
+
+Nguồn ghim: [app/Main.tsx](<https://github.com/timlrx/tailwind-nextjs-starter-blog/blob/b45bef66b40c63b6f57c15ee8cd090682238df4c/app/Main.tsx>), [components/SectionContainer.tsx](<https://github.com/timlrx/tailwind-nextjs-starter-blog/blob/b45bef66b40c63b6f57c15ee8cd090682238df4c/components/SectionContainer.tsx>), [css/tailwind.css](<https://github.com/timlrx/tailwind-nextjs-starter-blog/blob/b45bef66b40c63b6f57c15ee8cd090682238df4c/css/tailwind.css>), [contentlayer.config.ts](<https://github.com/timlrx/tailwind-nextjs-starter-blog/blob/b45bef66b40c63b6f57c15ee8cd090682238df4c/contentlayer.config.ts>).
 
 ## Hugo PaperMod (blog tối giản, nhanh) (9/10)
 
@@ -82,6 +86,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `assets/css/core/theme-vars.css`, `assets/css/core/zmedia.css`, `layouts/_partials/header.html`, `layouts/_partials/head.html`, `layouts/_partials/templates/schema_json.html`, `layouts/list.html`.
 
+Nguồn ghim: [assets/css/core/theme-vars.css](<https://github.com/adityatelange/hugo-PaperMod/blob/e7295f36c2a2746245332ee57c06ff99afb64e98/assets/css/core/theme-vars.css>), [assets/css/core/zmedia.css](<https://github.com/adityatelange/hugo-PaperMod/blob/e7295f36c2a2746245332ee57c06ff99afb64e98/assets/css/core/zmedia.css>), [layouts/\_partials/header.html](<https://github.com/adityatelange/hugo-PaperMod/blob/e7295f36c2a2746245332ee57c06ff99afb64e98/layouts/_partials/header.html>), [layouts/\_partials/head.html](<https://github.com/adityatelange/hugo-PaperMod/blob/e7295f36c2a2746245332ee57c06ff99afb64e98/layouts/_partials/head.html>).
+
 ## AstroPaper (blog Astro truy cập được, SEO) (9/10)
 
 **Là khuôn chuẩn cho:** khuôn trang blog kỹ thuật Astro + Tailwind v4: content collection có schema, token màu sáng/tối, skip link, OG động
@@ -107,6 +113,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không chép logo, ảnh, văn bản demo; phông Google Sans Code phải tự kiểm license. MIT (giữ ghi bản quyền). Chưa chạy build để xem hiển thị.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/styles/theme.css`, `src/styles/global.css`, `src/content.config.ts`, `src/layouts/Layout.astro`, `src/components/Card.astro`, `src/components/Header.astro`.
+
+Nguồn ghim: [src/styles/theme.css](<https://github.com/satnaing/astro-paper/blob/217c4e3362aa481951a6e1cc8ebde4a468f1074c/src/styles/theme.css>), [src/styles/global.css](<https://github.com/satnaing/astro-paper/blob/217c4e3362aa481951a6e1cc8ebde4a468f1074c/src/styles/global.css>), [src/content.config.ts](<https://github.com/satnaing/astro-paper/blob/217c4e3362aa481951a6e1cc8ebde4a468f1074c/src/content.config.ts>), [src/layouts/Layout.astro](<https://github.com/satnaing/astro-paper/blob/217c4e3362aa481951a6e1cc8ebde4a468f1074c/src/layouts/Layout.astro>), [src/components/Header.astro](<https://github.com/satnaing/astro-paper/blob/217c4e3362aa481951a6e1cc8ebde4a468f1074c/src/components/Header.astro>).
 
 ## Fuwari (blog Astro lưới sidebar, màu theo hue) (9/10)
 
@@ -134,6 +142,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/styles/variables.styl`, `src/config.ts`, `src/layouts/MainGridLayout.astro`, `src/components/PostCard.astro`, `src/components/widget/SideBar.astro`.
 
+Nguồn ghim: [src/styles/variables.styl](<https://github.com/saicaca/fuwari/blob/6d39b0dec41282e7852e23e032998a5789abee28/src/styles/variables.styl>), [src/config.ts](<https://github.com/saicaca/fuwari/blob/6d39b0dec41282e7852e23e032998a5789abee28/src/config.ts>), [src/layouts/MainGridLayout.astro](<https://github.com/saicaca/fuwari/blob/6d39b0dec41282e7852e23e032998a5789abee28/src/layouts/MainGridLayout.astro>), [src/components/widget/SideBar.astro](<https://github.com/saicaca/fuwari/blob/6d39b0dec41282e7852e23e032998a5789abee28/src/components/widget/SideBar.astro>).
+
 ## Hugo Terminal (blog phong cách dòng lệnh) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang blog/portfolio kỹ thuật phong cách terminal: một họ chữ monospace, bảng màu 3 biến, bố cục cột đơn
@@ -160,6 +170,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `assets/css/main.css`, `assets/css/menu.css`, `layouts/_default/baseof.html`, `layouts/_default/index.html`, `layouts/partials/menu.html`.
 
+Nguồn ghim: [assets/css/main.css](<https://github.com/panr/hugo-theme-terminal/blob/8ef994c0e0303861b1204d1248541af06c9bfea6/assets/css/main.css>), [assets/css/menu.css](<https://github.com/panr/hugo-theme-terminal/blob/8ef994c0e0303861b1204d1248541af06c9bfea6/assets/css/menu.css>), [layouts/\_default/baseof.html](<https://github.com/panr/hugo-theme-terminal/blob/8ef994c0e0303861b1204d1248541af06c9bfea6/layouts/_default/baseof.html>), [layouts/\_default/index.html](<https://github.com/panr/hugo-theme-terminal/blob/8ef994c0e0303861b1204d1248541af06c9bfea6/layouts/_default/index.html>).
+
 ## Casper (theme Ghost cho tờ báo/newsletter) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang tạp chí/newsletter: thẻ bài có ảnh responsive, ba kiểu feed, tùy chọn bố cục ngay trong theme
@@ -185,6 +197,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Gắn với nền tảng Ghost (cú pháp Handlebars và helper như {{img\_url}}). Không chép ảnh/ logo/ biểu tượng Ghost; MIT (giữ ghi bản quyền Ghost Foundation). Chưa chạy trong Ghost thật.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `partials/post-card.hbs`, `package.json`, `assets/css/screen.css`, `default.hbs`, `index.hbs`.
+
+Nguồn ghim: [partials/post-card.hbs](<https://github.com/TryGhost/Casper/blob/45e8582db1e1e2ccf918de7418d38ba7871e99ba/partials/post-card.hbs>), [package.json](<https://github.com/TryGhost/Casper/blob/45e8582db1e1e2ccf918de7418d38ba7871e99ba/package.json>), [assets/css/screen.css](<https://github.com/TryGhost/Casper/blob/45e8582db1e1e2ccf918de7418d38ba7871e99ba/assets/css/screen.css>), [default.hbs](<https://github.com/TryGhost/Casper/blob/45e8582db1e1e2ccf918de7418d38ba7871e99ba/default.hbs>).
 
 ## Eleventy Base Blog (blog tối giản, CSS nội tuyến) (8/10)
 
@@ -213,6 +227,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `_includes/layouts/base.njk`, `_includes/postslist.njk`, `css/index.css`, `_data/metadata.js`, `content/blog/blog.11tydata.js`.
 
+Nguồn ghim: [\_includes/layouts/base.njk](<https://github.com/11ty/eleventy-base-blog/blob/8c6a4447437df8690ba194341a4d8ce056b8656e/_includes/layouts/base.njk>), [\_includes/postslist.njk](<https://github.com/11ty/eleventy-base-blog/blob/8c6a4447437df8690ba194341a4d8ce056b8656e/_includes/postslist.njk>), [css/index.css](<https://github.com/11ty/eleventy-base-blog/blob/8c6a4447437df8690ba194341a4d8ce056b8656e/css/index.css>), [\_data/metadata.js](<https://github.com/11ty/eleventy-base-blog/blob/8c6a4447437df8690ba194341a4d8ce056b8656e/_data/metadata.js>), [content/blog/blog.11tydata.js](<https://github.com/11ty/eleventy-base-blog/blob/8c6a4447437df8690ba194341a4d8ce056b8656e/content/blog/blog.11tydata.js>).
+
 ## Liebling (theme Ghost: tạp chí/newsletter) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang tạp chí/newsletter: hero + slider bài nổi bật + lưới thẻ bài viết, dark mode, đăng ký email
@@ -239,6 +255,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu. License MIT (Eduardo Gómez, 2018-2019). Phụ thuộc cú pháp Handlebars/Ghost nên chỉ chuyển ý tưởng sang framework khác; slider dùng thư viện Swiper bên ngoài. Chưa chạy trên Ghost.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `index.hbs`, `partials/loop.hbs`, `src/sass/components/articles/_article-card.scss`, `src/sass/common/_themes.scss`, `src/sass/common/_mixins.scss`, `package.json`.
+
+Nguồn ghim: [index.hbs](<https://github.com/eddiesigner/liebling/blob/5aaee33103878bd8480b658f26eee9a6ef950315/index.hbs>), [partials/loop.hbs](<https://github.com/eddiesigner/liebling/blob/5aaee33103878bd8480b658f26eee9a6ef950315/partials/loop.hbs>), [src/sass/components/articles/\_article-card.scss](<https://github.com/eddiesigner/liebling/blob/5aaee33103878bd8480b658f26eee9a6ef950315/src/sass/components/articles/_article-card.scss>), [src/sass/common/\_themes.scss](<https://github.com/eddiesigner/liebling/blob/5aaee33103878bd8480b658f26eee9a6ef950315/src/sass/common/_themes.scss>), [src/sass/common/\_mixins.scss](<https://github.com/eddiesigner/liebling/blob/5aaee33103878bd8480b658f26eee9a6ef950315/src/sass/common/_mixins.scss>), [package.json](<https://github.com/eddiesigner/liebling/blob/5aaee33103878bd8480b658f26eee9a6ef950315/package.json>).
 
 ## Accessible Astro Starter (khuôn site WCAG) (8/10)
 
@@ -267,6 +285,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/assets/scss/base/_root.scss`, `src/assets/scss/base/_breakpoint.scss`, `src/layouts/DefaultLayout.astro`, `src/components/Header.astro`, `src/components/Navigation.astro`, `src/content.config.ts`.
 
+Nguồn ghim: [src/assets/scss/base/\_root.scss](<https://github.com/incluud/accessible-astro-starter/blob/3d841cce6f725cb6367258cb1953b765f0e5050a/src/assets/scss/base/_root.scss>), [src/assets/scss/base/\_breakpoint.scss](<https://github.com/incluud/accessible-astro-starter/blob/3d841cce6f725cb6367258cb1953b765f0e5050a/src/assets/scss/base/_breakpoint.scss>), [src/layouts/DefaultLayout.astro](<https://github.com/incluud/accessible-astro-starter/blob/3d841cce6f725cb6367258cb1953b765f0e5050a/src/layouts/DefaultLayout.astro>), [src/components/Header.astro](<https://github.com/incluud/accessible-astro-starter/blob/3d841cce6f725cb6367258cb1953b765f0e5050a/src/components/Header.astro>), [src/components/Navigation.astro](<https://github.com/incluud/accessible-astro-starter/blob/3d841cce6f725cb6367258cb1953b765f0e5050a/src/components/Navigation.astro>), [src/content.config.ts](<https://github.com/incluud/accessible-astro-starter/blob/3d841cce6f725cb6367258cb1953b765f0e5050a/src/content.config.ts>).
+
 ## Hugo Universal Theme (trang chủ đa mục đích điều khiển bằng dữ liệu YAML) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang chủ công ty/toà soạn nhiều section (carousel, tính năng, đánh giá, bài mới, khách hàng) mà nội dung nằm ở thư mục data, không ở HTML
@@ -292,6 +312,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Bootstrap 3 và Font Awesome cũ: không nên lấy nguyên khung. Không sao chép ảnh carousel, logo, nội dung Lorem. License MIT (giữ thông báo bản quyền).
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `layouts/index.html`, `layouts/partials/features.html`, `layouts/partials/nav.html`, `exampleSite/data/features/seo.yaml`, `exampleSite/data/carousel/design.yaml`, `exampleSite/hugo.toml`.
+
+Nguồn ghim: [layouts/index.html](<https://github.com/devcows/hugo-universal-theme/blob/d3000904ec2dfe7cae2a2d09320444cfccd3f5fc/layouts/index.html>), [layouts/partials/features.html](<https://github.com/devcows/hugo-universal-theme/blob/d3000904ec2dfe7cae2a2d09320444cfccd3f5fc/layouts/partials/features.html>), [layouts/partials/nav.html](<https://github.com/devcows/hugo-universal-theme/blob/d3000904ec2dfe7cae2a2d09320444cfccd3f5fc/layouts/partials/nav.html>), [exampleSite/data/features/seo.yaml](<https://github.com/devcows/hugo-universal-theme/blob/d3000904ec2dfe7cae2a2d09320444cfccd3f5fc/exampleSite/data/features/seo.yaml>).
 
 ## Reverie (Jekyll: pull quote, thanh tiến độ, tìm kiếm client-side) (8/10)
 
@@ -319,6 +341,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `_includes/pullquote.html`, `_layouts/default.html`, `_sass/_variables.scss`, `_config.yml`, `assets/style.scss`.
 
+Nguồn ghim: [\_includes/pullquote.html](<https://github.com/amitmerchant1990/reverie/blob/418c330cfad5495a4208007c27f22f3be1ac9f82/_includes/pullquote.html>), [\_layouts/default.html](<https://github.com/amitmerchant1990/reverie/blob/418c330cfad5495a4208007c27f22f3be1ac9f82/_layouts/default.html>), [\_sass/\_variables.scss](<https://github.com/amitmerchant1990/reverie/blob/418c330cfad5495a4208007c27f22f3be1ac9f82/_sass/_variables.scss>), [\_config.yml](<https://github.com/amitmerchant1990/reverie/blob/418c330cfad5495a4208007c27f22f3be1ac9f82/_config.yml>).
+
 ## Hugo Theme CleanWhite (blog có ảnh bìa, thư viện ảnh, tìm kiếm) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang blog kỹ thuật có ảnh bìa đầu trang, danh sách bài có phụ đề, thư viện ảnh và tìm kiếm Pagefind/Algolia, dùng biến CSS cho chế độ sáng/tối
@@ -344,6 +368,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Bố cục dựa Bootstrap 3, jQuery và nhiều CSS dựng sẵn (bootstrap.css, font-awesome); không sao chép ảnh, nội dung bài tiếng Trung, mã hiệu ứng thưởng 'zanshang'. License Apache-2.0: giữ thông báo và NOTICE nếu có.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `static/css/theme-variables.css`, `layouts/baseof.html`, `layouts/home.html`, `layouts/_partials/header.html`, `layouts/_partials/post_list.html`.
+
+Nguồn ghim: [static/css/theme-variables.css](<https://github.com/zhaohuabing/hugo-theme-cleanwhite/blob/f1266b575eb8627c4dc310a672a06387484c1d2e/static/css/theme-variables.css>), [layouts/baseof.html](<https://github.com/zhaohuabing/hugo-theme-cleanwhite/blob/f1266b575eb8627c4dc310a672a06387484c1d2e/layouts/baseof.html>), [layouts/\_partials/post\_list.html](<https://github.com/zhaohuabing/hugo-theme-cleanwhite/blob/f1266b575eb8627c4dc310a672a06387484c1d2e/layouts/_partials/post_list.html>).
 
 ## Hugo Blog Awesome (blog tối giản, chế độ tối) (8/10)
 
@@ -371,6 +397,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `assets/sass/main.scss`, `assets/sass/_base.scss`, `assets/js/theme.js`, `layouts/baseof.html`, `layouts/home.html`, `layouts/_partials/postCard.html`.
 
+Nguồn ghim: [assets/sass/main.scss](<https://github.com/hugo-sid/hugo-blog-awesome/blob/099f089b681c0a23d7ebdc9308154e1e674ff090/assets/sass/main.scss>), [assets/js/theme.js](<https://github.com/hugo-sid/hugo-blog-awesome/blob/099f089b681c0a23d7ebdc9308154e1e674ff090/assets/js/theme.js>), [layouts/home.html](<https://github.com/hugo-sid/hugo-blog-awesome/blob/099f089b681c0a23d7ebdc9308154e1e674ff090/layouts/home.html>), [layouts/baseof.html](<https://github.com/hugo-sid/hugo-blog-awesome/blob/099f089b681c0a23d7ebdc9308154e1e674ff090/layouts/baseof.html>).
+
 ## Next.js + Tailwind Blog Template (trang chủ tạp chí: bìa, nổi bật, mới nhất) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang chủ tạp chí/blog Next.js App Router: ba section (bìa, bài nổi bật dạng lưới, bài mới), ba biến thể thẻ bài, nội dung MDX có schema
@@ -396,6 +424,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, nội dung mẫu, thông tin liên hệ và tên tác giả trong siteMetaData. License MIT. Mã dùng .js (không TypeScript); chưa chạy build để kiểm.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/app/globals.css`, `src/app/page.js`, `src/components/Home/FeaturedPosts.js`, `src/components/Blog/BlogLayoutOne.js`, `velite.config.js`, `src/utils/siteMetaData.js`, `src/app/blogs/[slug]/page.js`.
+
+Nguồn ghim: [src/app/globals.css](<https://github.com/codebucks27/Nextjs-tailwindcss-blog-template/blob/064fe3e87b836f1da5024bfacc854a3efbc4c33b/src/app/globals.css>), [src/components/Home/FeaturedPosts.js](<https://github.com/codebucks27/Nextjs-tailwindcss-blog-template/blob/064fe3e87b836f1da5024bfacc854a3efbc4c33b/src/components/Home/FeaturedPosts.js>), [src/components/Blog/BlogLayoutOne.js](<https://github.com/codebucks27/Nextjs-tailwindcss-blog-template/blob/064fe3e87b836f1da5024bfacc854a3efbc4c33b/src/components/Blog/BlogLayoutOne.js>), [velite.config.js](<https://github.com/codebucks27/Nextjs-tailwindcss-blog-template/blob/064fe3e87b836f1da5024bfacc854a3efbc4c33b/velite.config.js>).
 
 ## Devlopr Jekyll (hero + blog + gallery + shop trên một theme Jekyll) (8/10)
 
@@ -423,6 +453,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `_includes/hero.html`, `_layouts/default.html`, `_layouts/product.html`, `_config.yml`, `_data/galleries/overview.yml`, `_sass/_devlopr.scss`.
 
+Nguồn ghim: [\_includes/hero.html](<https://github.com/sujaykundu777/devlopr-jekyll/blob/8eb8cb7eb758f6515782631b5c2956cc0ad463a8/_includes/hero.html>), [\_config.yml](<https://github.com/sujaykundu777/devlopr-jekyll/blob/8eb8cb7eb758f6515782631b5c2956cc0ad463a8/_config.yml>), [\_data/galleries/overview.yml](<https://github.com/sujaykundu777/devlopr-jekyll/blob/8eb8cb7eb758f6515782631b5c2956cc0ad463a8/_data/galleries/overview.yml>), [\_layouts/product.html](<https://github.com/sujaykundu777/devlopr-jekyll/blob/8eb8cb7eb758f6515782631b5c2956cc0ad463a8/_layouts/product.html>).
+
 ## Retypeset (blog Astro đa ngôn ngữ, chữ làm trung tâm) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang blog/tạp chí chữ nghĩa: cấu hình giao diện một file, màu OKLCH sáng/tối, nhiều ngôn ngữ, ảnh OG sinh theo bài, chuyển trang có hiệu ứng
@@ -448,6 +480,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép nội dung bài (văn học Trung Quốc có bản quyền riêng), font, logo. License MIT. Nhiều plugin rehype/remark tùy biến: chưa đọc từng plugin.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/config.ts`, `src/content.config.ts`, `src/layouts/Head.astro`, `src/styles/transition.css`.
+
+Nguồn ghim: [src/config.ts](<https://github.com/radishzzz/astro-theme-retypeset/blob/7dfbcc8adb17994ac7aa6b0a757311ddb82bf33f/src/config.ts>), [src/content.config.ts](<https://github.com/radishzzz/astro-theme-retypeset/blob/7dfbcc8adb17994ac7aa6b0a757311ddb82bf33f/src/content.config.ts>), [src/layouts/Head.astro](<https://github.com/radishzzz/astro-theme-retypeset/blob/7dfbcc8adb17994ac7aa6b0a757311ddb82bf33f/src/layouts/Head.astro>), [src/styles/transition.css](<https://github.com/radishzzz/astro-theme-retypeset/blob/7dfbcc8adb17994ac7aa6b0a757311ddb82bf33f/src/styles/transition.css>).
 
 ## Hugo Theme Console (blog kiểu terminal có mục ảnh) (8/10)
 
@@ -475,6 +509,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `layouts/index.html`, `layouts/gallery/list.html`, `layouts/_default/baseof.html`, `layouts/partials/opengraph.html`, `static/hugo-theme-console/css/console.css`.
 
+Nguồn ghim: [layouts/index.html](<https://github.com/mrmierzejewski/hugo-theme-console/blob/0418631e543a135bcb11a2203e67e8147bbc601e/layouts/index.html>), [layouts/gallery/list.html](<https://github.com/mrmierzejewski/hugo-theme-console/blob/0418631e543a135bcb11a2203e67e8147bbc601e/layouts/gallery/list.html>), [layouts/partials/opengraph.html](<https://github.com/mrmierzejewski/hugo-theme-console/blob/0418631e543a135bcb11a2203e67e8147bbc601e/layouts/partials/opengraph.html>), [static/hugo-theme-console/css/console.css](<https://github.com/mrmierzejewski/hugo-theme-console/blob/0418631e543a135bcb11a2203e67e8147bbc601e/static/hugo-theme-console/css/console.css>).
+
 ## Hashnode Starter Kit (blog Next.js lấy nội dung qua GraphQL) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn blog headless: Next.js Pages Router + Tailwind, dữ liệu qua truy vấn GraphQL, ISR, ba theme (enterprise, hashnode, personal)
@@ -500,6 +536,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Bị gắn với dịch vụ Hashnode (host, API riêng). Không sao chép logo/biểu tượng Hashnode (nhãn hiệu), ảnh mặc định. License MIT ghi ở license.md.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/blog-starter-kit/themes/enterprise/lib/api/queries/PostsByPublication.graphql`, `packages/blog-starter-kit/themes/enterprise/pages/index.tsx`, `packages/blog-starter-kit/themes/enterprise/tailwind.config.js`, `packages/blog-starter-kit/themes/enterprise/components/hero-post.tsx`, `packages/blog-starter-kit/themes/enterprise/components/meta.tsx`.
+
+Nguồn ghim: [packages/blog-starter-kit/themes/enterprise/lib/api/queries/PostsByPublication.graphql](<https://github.com/Hashnode/starter-kit/blob/b90275211c2cf594391b14e17771abb4837c5e84/packages/blog-starter-kit/themes/enterprise/lib/api/queries/PostsByPublication.graphql>), [packages/blog-starter-kit/themes/enterprise/pages/index.tsx](<https://github.com/Hashnode/starter-kit/blob/b90275211c2cf594391b14e17771abb4837c5e84/packages/blog-starter-kit/themes/enterprise/pages/index.tsx>), [packages/blog-starter-kit/themes/enterprise/tailwind.config.js](<https://github.com/Hashnode/starter-kit/blob/b90275211c2cf594391b14e17771abb4837c5e84/packages/blog-starter-kit/themes/enterprise/tailwind.config.js>), [packages/blog-starter-kit/themes/enterprise/components/hero-post.tsx](<https://github.com/Hashnode/starter-kit/blob/b90275211c2cf594391b14e17771abb4837c5e84/packages/blog-starter-kit/themes/enterprise/components/hero-post.tsx>).
 
 ## Typo (Hugo: đổi bảng màu bằng một tham số, nối CSS có fingerprint) (8/10)
 
@@ -527,6 +565,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `assets/css/vars.css`, `layouts/partials/head/css.html`, `assets/css/colors/catpuccin.css`, `layouts/_default/home.html`, `layouts/partials/post-entry.html`.
 
+Nguồn ghim: [assets/css/vars.css](<https://github.com/tomfran/typo/blob/1b3db752a3989a9f43a2da52db4f183110d30295/assets/css/vars.css>), [layouts/partials/head/css.html](<https://github.com/tomfran/typo/blob/1b3db752a3989a9f43a2da52db4f183110d30295/layouts/partials/head/css.html>), [assets/css/colors/catpuccin.css](<https://github.com/tomfran/typo/blob/1b3db752a3989a9f43a2da52db4f183110d30295/assets/css/colors/catpuccin.css>), [layouts/partials/post-entry.html](<https://github.com/tomfran/typo/blob/1b3db752a3989a9f43a2da52db4f183110d30295/layouts/partials/post-entry.html>).
+
 ## Astro Ink (blog cá nhân, nhiều bảng màu) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang blog cá nhân một cột: hero tác giả, ba bài gần nhất, thẻ bài kiểu ngày lớn, đổi bảng màu bằng một khóa cấu hình
@@ -552,6 +592,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Dự án Tailwind v3 và Astro đời cũ (getEntryBySlug, ViewTransitions): kiểm tương thích trước khi nâng. Ảnh avatar trong hero là URL ngoài, không dùng.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `tailwind.theme.config.cjs`, `src/components/PostPreview.astro`, `src/components/BaseHead.astro`, `src/pages/index.astro`, `src/content/config.ts`.
+
+Nguồn ghim: [tailwind.theme.config.cjs](<https://github.com/one-aalam/astro-ink/blob/5457fb871cdc01ff262b7e8b7af0d426b1afcec2/tailwind.theme.config.cjs>), [src/components/PostPreview.astro](<https://github.com/one-aalam/astro-ink/blob/5457fb871cdc01ff262b7e8b7af0d426b1afcec2/src/components/PostPreview.astro>), [src/components/BaseHead.astro](<https://github.com/one-aalam/astro-ink/blob/5457fb871cdc01ff262b7e8b7af0d426b1afcec2/src/components/BaseHead.astro>), [src/pages/index.astro](<https://github.com/one-aalam/astro-ink/blob/5457fb871cdc01ff262b7e8b7af0d426b1afcec2/src/pages/index.astro>), [src/content/config.ts](<https://github.com/one-aalam/astro-ink/blob/5457fb871cdc01ff262b7e8b7af0d426b1afcec2/src/content/config.ts>).
 
 ## Hugo Dream (lưới thẻ daisyUI, mặt sau lật) (8/10)
 
@@ -579,6 +621,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `layouts/index.html`, `layouts/_default/baseof.html`, `layouts/_default/summary.html`, `i18n/en.toml`, `LICENSE`.
 
+Nguồn ghim: [layouts/index.html](<https://github.com/g1eny0ung/hugo-theme-dream/blob/6f63d7314ff66a69180a4c2187a86758cae55b8c/layouts/index.html>), [layouts/\_default/baseof.html](<https://github.com/g1eny0ung/hugo-theme-dream/blob/6f63d7314ff66a69180a4c2187a86758cae55b8c/layouts/_default/baseof.html>), [layouts/\_default/summary.html](<https://github.com/g1eny0ung/hugo-theme-dream/blob/6f63d7314ff66a69180a4c2187a86758cae55b8c/layouts/_default/summary.html>), [i18n/en.toml](<https://github.com/g1eny0ung/hugo-theme-dream/blob/6f63d7314ff66a69180a4c2187a86758cae55b8c/i18n/en.toml>), [LICENSE](<https://github.com/g1eny0ung/hugo-theme-dream/blob/6f63d7314ff66a69180a4c2187a86758cae55b8c/LICENSE>).
+
 ## Astro Micro (blog + dự án, Tailwind 4, không framework) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang blog/portfolio một cột hẹp: giới thiệu, bài mới, dự án gần đây, liên hệ; header kính mờ cố định, animate khi cuộn
@@ -604,6 +648,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Thư mục public/pagefind là chỉ mục sinh sẵn, không học. Bài giới thiệu trên trang chủ là nội dung riêng của tác giả.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/styles/global.css`, `src/pages/index.astro`, `src/content.config.ts`.
+
+Nguồn ghim: [src/styles/global.css](<https://github.com/trevortylerlee/astro-micro/blob/af69926c87341719846fe0e7a415483deb4e05ee/src/styles/global.css>), [src/pages/index.astro](<https://github.com/trevortylerlee/astro-micro/blob/af69926c87341719846fe0e7a415483deb4e05ee/src/pages/index.astro>), [src/content.config.ts](<https://github.com/trevortylerlee/astro-micro/blob/af69926c87341719846fe0e7a415483deb4e05ee/src/content.config.ts>).
 
 ## Hugo m10c (cột bên cố định, SCSS) (8/10)
 
@@ -631,6 +677,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `assets/css/main.scss`, `assets/css/components/_app.scss`, `assets/css/components/_posts_list.scss`, `layouts/_default/baseof.html`.
 
+Nguồn ghim: [assets/css/main.scss](<https://github.com/vaga/hugo-theme-m10c/blob/862c6e941be9bc46ce8adc6a2fa9e984ba647d6f/assets/css/main.scss>), [assets/css/components/\_app.scss](<https://github.com/vaga/hugo-theme-m10c/blob/862c6e941be9bc46ce8adc6a2fa9e984ba647d6f/assets/css/components/_app.scss>), [assets/css/components/\_posts\_list.scss](<https://github.com/vaga/hugo-theme-m10c/blob/862c6e941be9bc46ce8adc6a2fa9e984ba647d6f/assets/css/components/_posts_list.scss>), [layouts/\_default/baseof.html](<https://github.com/vaga/hugo-theme-m10c/blob/862c6e941be9bc46ce8adc6a2fa9e984ba647d6f/layouts/_default/baseof.html>).
+
 ## Shirone (blog Material 3 Expressive, DESIGN.md) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn blog theo hệ token Material 3: DESIGN.md máy đọc được, atoms/molecules/organisms, quy tắc cho agent
@@ -657,6 +705,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `DESIGN.md`, `AGENTS.md`, `src/components/atoms/blog/PostCard.astro`, `src/components/AGENTS.md`, `LICENSE`.
 
+Nguồn ghim: [DESIGN.md](<https://github.com/LyraVoid/Shirone/blob/fd376dc634e273bdd52f5953f62a77c0cd1aa967/DESIGN.md>), [AGENTS.md](<https://github.com/LyraVoid/Shirone/blob/fd376dc634e273bdd52f5953f62a77c0cd1aa967/AGENTS.md>), [src/components/atoms/blog/PostCard.astro](<https://github.com/LyraVoid/Shirone/blob/fd376dc634e273bdd52f5953f62a77c0cd1aa967/src/components/atoms/blog/PostCard.astro>), [src/components/AGENTS.md](<https://github.com/LyraVoid/Shirone/blob/fd376dc634e273bdd52f5953f62a77c0cd1aa967/src/components/AGENTS.md>), [LICENSE](<https://github.com/LyraVoid/Shirone/blob/fd376dc634e273bdd52f5953f62a77c0cd1aa967/LICENSE>).
+
 ## Hugo Bear Blog (blog siêu nhẹ, SEO đầy đủ) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang blog văn bản thuần siêu nhẹ: baseof 1 trang CSS nội tuyến, partial SEO/OG/schema, dark mode theo hệ điều hành
@@ -681,6 +731,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu. License MIT (Jan Raasch, 2020). Thiết kế cố ý không có ảnh bìa, lưới thẻ hay sidebar nên không hợp trang tin nhiều khối. Chưa chạy hugo build.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `layouts/_default/baseof.html`, `layouts/partials/seo_tags.html`, `layouts/partials/style.html`.
+
+Nguồn ghim: [layouts/\_default/baseof.html](<https://github.com/janraasch/hugo-bearblog/blob/9538d3418914b2a834e0a93c588a26590d6b9ffa/layouts/_default/baseof.html>), [layouts/partials/seo\_tags.html](<https://github.com/janraasch/hugo-bearblog/blob/9538d3418914b2a834e0a93c588a26590d6b9ffa/layouts/partials/seo_tags.html>), [layouts/partials/style.html](<https://github.com/janraasch/hugo-bearblog/blob/9538d3418914b2a834e0a93c588a26590d6b9ffa/layouts/partials/style.html>).
 
 ## Chalk (Jekyll blog theme: danh sách bài + scroll-appear) (7/10)
 
@@ -709,6 +761,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `index.html`, `_includes/head.html`, `_assets/stylesheets/_variables.scss`, `_assets/stylesheets/light.scss`, `_assets/stylesheets/modules/_scrollappear.scss`, `_assets/javascripts/themetoggle.js`, `_config.yml`.
 
+Nguồn ghim: [index.html](<https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/index.html>), [\_includes/head.html](<https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/_includes/head.html>), [\_assets/stylesheets/\_variables.scss](<https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/_assets/stylesheets/_variables.scss>), [\_assets/stylesheets/light.scss](<https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/_assets/stylesheets/light.scss>), [\_assets/stylesheets/modules/\_scrollappear.scss](<https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/_assets/stylesheets/modules/_scrollappear.scss>), [\_assets/javascripts/themetoggle.js](<https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/_assets/javascripts/themetoggle.js>), [\_config.yml](<https://github.com/nielsenramon/chalk/blob/960d99faa3e9ce5bee7854623807408b04e6da79/_config.yml>).
+
 ## Klisé (Jekyll tối giản, dark mode, JSON-LD) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang blog cá nhân/biên tập tối giản: đổi theme không nháy, nav CSS-only, JSON-LD BlogPosting, lightbox ảnh
@@ -735,6 +789,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font có bản quyền, văn bản thương hiệu hay nội dung mẫu. License MIT (Mahendrata Harpi, 2019). File \_fonts.scss nhúng dữ liệu font lớn (khoảng 22 KB): không sao chép font. Chưa chạy Jekyll.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `_layouts/default.html`, `assets/js/main.js`, `_includes/schema.html`, `_sass/klise/_dark.scss`, `_sass/klise/_base.scss`.
+
+Nguồn ghim: [\_layouts/default.html](<https://github.com/piharpi/jekyll-klise/blob/35f18a3bdf1250273968c617cb01dae2ba3cff8c/_layouts/default.html>), [assets/js/main.js](<https://github.com/piharpi/jekyll-klise/blob/35f18a3bdf1250273968c617cb01dae2ba3cff8c/assets/js/main.js>), [\_includes/schema.html](<https://github.com/piharpi/jekyll-klise/blob/35f18a3bdf1250273968c617cb01dae2ba3cff8c/_includes/schema.html>), [\_sass/klise/\_dark.scss](<https://github.com/piharpi/jekyll-klise/blob/35f18a3bdf1250273968c617cb01dae2ba3cff8c/_sass/klise/_dark.scss>), [\_sass/klise/\_base.scss](<https://github.com/piharpi/jekyll-klise/blob/35f18a3bdf1250273968c617cb01dae2ba3cff8c/_sass/klise/_base.scss>).
 
 ## Mainroad (Hugo: tạp chí có sidebar widget) (7/10)
 
@@ -763,6 +819,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `layouts/_default/baseof.html`, `layouts/partials/sidebar.html`, `layouts/_default/summary.html`, `layouts/partials/post_thumbnail.html`, `layouts/partials/widgets/recent.html`, `assets/css/style.css`.
 
+Nguồn ghim: [layouts/\_default/baseof.html](<https://github.com/Vimux/Mainroad/blob/13e04b3694ea2d20a68cfbfaea42a8c565079809/layouts/_default/baseof.html>), [layouts/partials/sidebar.html](<https://github.com/Vimux/Mainroad/blob/13e04b3694ea2d20a68cfbfaea42a8c565079809/layouts/partials/sidebar.html>), [layouts/\_default/summary.html](<https://github.com/Vimux/Mainroad/blob/13e04b3694ea2d20a68cfbfaea42a8c565079809/layouts/_default/summary.html>), [layouts/partials/post\_thumbnail.html](<https://github.com/Vimux/Mainroad/blob/13e04b3694ea2d20a68cfbfaea42a8c565079809/layouts/partials/post_thumbnail.html>), [layouts/partials/widgets/recent.html](<https://github.com/Vimux/Mainroad/blob/13e04b3694ea2d20a68cfbfaea42a8c565079809/layouts/partials/widgets/recent.html>), [assets/css/style.css](<https://github.com/Vimux/Mainroad/blob/13e04b3694ea2d20a68cfbfaea42a8c565079809/assets/css/style.css>).
+
 ## Simply (theme Ghost nhiều mẫu: lưới ảnh, podcast, portfolio) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn theme xuất bản Ghost/Handlebars có nhiều mẫu trang chủ (slider, lưới, nhiếp ảnh, podcast, portfolio) chọn theo cấu hình
@@ -788,6 +846,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** License GPL-3.0-or-later (copyleft): chỉ học khuôn, không chép mã vào dự án đóng. main.css đã build/minify nên không đọc để học. Không sao chép ảnh, logo, nội dung demo.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `godo-template-photographer.hbs`, `package.json`, `locales/es.json`, `custom-post-sidebar.hbs`, `assets/styles/main.css`.
+
+Nguồn ghim: [godo-template-photographer.hbs](<https://github.com/godofredoninja/simply/blob/fc63940518333d073d8fe700f065ee24c0662d6a/godo-template-photographer.hbs>), [package.json](<https://github.com/godofredoninja/simply/blob/fc63940518333d073d8fe700f065ee24c0662d6a/package.json>), [locales/es.json](<https://github.com/godofredoninja/simply/blob/fc63940518333d073d8fe700f065ee24c0662d6a/locales/es.json>).
 
 ## Long Haul (Jekyll tập trung chữ: thang chữ và breakpoint tách tệp) (7/10)
 
@@ -815,6 +875,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `_sass/_config.scss`, `_sass/partials/_typography.scss`, `_sass/breakpoints/_800up.scss`, `_layouts/default.html`.
 
+Nguồn ghim: [\_sass/\_config.scss](<https://github.com/brianmaierjr/long-haul/blob/0ac58f67d5942965bc2b27ee6d05ece9df2ce202/_sass/_config.scss>), [\_sass/partials/\_typography.scss](<https://github.com/brianmaierjr/long-haul/blob/0ac58f67d5942965bc2b27ee6d05ece9df2ce202/_sass/partials/_typography.scss>), [\_sass/breakpoints/\_800up.scss](<https://github.com/brianmaierjr/long-haul/blob/0ac58f67d5942965bc2b27ee6d05ece9df2ce202/_sass/breakpoints/_800up.scss>), [\_layouts/default.html](<https://github.com/brianmaierjr/long-haul/blob/0ac58f67d5942965bc2b27ee6d05ece9df2ce202/_layouts/default.html>).
+
 ## Astro Theme Typography (blog hai cột: nội dung cuộn, cột tiêu đề cố định) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang blog chữ hai cột trên desktop (3fr nội dung + 1fr tiêu đề/menu/chân trang) với cấu hình mặc định có thể ghi đè
@@ -840,6 +902,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Dùng UnoCSS thuộc tính (attributify) nên cú pháp class khác Tailwind thường. Không sao chép bài mẫu, favicon, tên 'Typography'. License MIT.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `src/layouts/LayoutDefault.astro`, `src/.config/default.ts`, `src/components/SiteSeo.astro`.
+
+Nguồn ghim: [src/layouts/LayoutDefault.astro](<https://github.com/moeyua/astro-theme-typography/blob/162ca9cee59f84cfba2a140c84f53364d14a1686/src/layouts/LayoutDefault.astro>), [src/.config/default.ts](<https://github.com/moeyua/astro-theme-typography/blob/162ca9cee59f84cfba2a140c84f53364d14a1686/src/.config/default.ts>), [src/components/SiteSeo.astro](<https://github.com/moeyua/astro-theme-typography/blob/162ca9cee59f84cfba2a140c84f53364d14a1686/src/components/SiteSeo.astro>).
 
 ## Gokarna (Hugo tối giản, CSS biến) (7/10)
 
@@ -867,6 +931,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `assets/css/main.css`, `assets/css/dark.css`, `layouts/index.html`, `layouts/_default/baseof.html`, `i18n/en.toml`.
 
+Nguồn ghim: [assets/css/main.css](<https://github.com/gokarna-theme/gokarna-hugo/blob/582aa9873ecccf21648d8eec87e14bed000589ac/assets/css/main.css>), [assets/css/dark.css](<https://github.com/gokarna-theme/gokarna-hugo/blob/582aa9873ecccf21648d8eec87e14bed000589ac/assets/css/dark.css>), [layouts/index.html](<https://github.com/gokarna-theme/gokarna-hugo/blob/582aa9873ecccf21648d8eec87e14bed000589ac/layouts/index.html>), [layouts/\_default/baseof.html](<https://github.com/gokarna-theme/gokarna-hugo/blob/582aa9873ecccf21648d8eec87e14bed000589ac/layouts/_default/baseof.html>), [i18n/en.toml](<https://github.com/gokarna-theme/gokarna-hugo/blob/582aa9873ecccf21648d8eec87e14bed000589ac/i18n/en.toml>).
+
 ## Dante (blog + portfolio, serif và viền đứt) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang tác giả đơn: hero, dự án nổi bật, bài nổi bật, cặp chữ Newsreader + Inter, palette 4 token đổi được
@@ -892,6 +958,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. GPL-3.0 (copyleft). Font @fontsource là bản của bên thứ ba, đọc license riêng. Ảnh hero/post-\*.jpg là nội dung mẫu.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `src/styles/global.css`, `src/pages/index.astro`, `src/components/PostPreview.astro`, `src/content.config.ts`.
+
+Nguồn ghim: [src/styles/global.css](<https://github.com/JustGoodUI/dante-astro-theme/blob/bb2e72b9a256fc10b004ffb7b0bcd39be016ca95/src/styles/global.css>), [src/pages/index.astro](<https://github.com/JustGoodUI/dante-astro-theme/blob/bb2e72b9a256fc10b004ffb7b0bcd39be016ca95/src/pages/index.astro>), [src/components/PostPreview.astro](<https://github.com/JustGoodUI/dante-astro-theme/blob/bb2e72b9a256fc10b004ffb7b0bcd39be016ca95/src/components/PostPreview.astro>), [src/content.config.ts](<https://github.com/JustGoodUI/dante-astro-theme/blob/bb2e72b9a256fc10b004ffb7b0bcd39be016ca95/src/content.config.ts>).
 
 ## Frosti (blog Astro + daisyUI, cấu hình YAML) (7/10)
 
@@ -919,6 +987,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `frosti.config.yaml`, `src/components/PostCard.astro`, `src/layouts/BaseLayout.astro`, `src/pages/index.astro`, `src/styles/tailwind.css`.
 
+Nguồn ghim: [frosti.config.yaml](<https://github.com/EveSunMaple/Frosti/blob/e8ebaa9a1a04784686ca403e882a95e04f9b8bf6/frosti.config.yaml>), [src/components/PostCard.astro](<https://github.com/EveSunMaple/Frosti/blob/e8ebaa9a1a04784686ca403e882a95e04f9b8bf6/src/components/PostCard.astro>), [src/layouts/BaseLayout.astro](<https://github.com/EveSunMaple/Frosti/blob/e8ebaa9a1a04784686ca403e882a95e04f9b8bf6/src/layouts/BaseLayout.astro>), [src/pages/index.astro](<https://github.com/EveSunMaple/Frosti/blob/e8ebaa9a1a04784686ca403e882a95e04f9b8bf6/src/pages/index.astro>), [src/styles/tailwind.css](<https://github.com/EveSunMaple/Frosti/blob/e8ebaa9a1a04784686ca403e882a95e04f9b8bf6/src/styles/tailwind.css>).
+
 ## Bookworm Light (tạp chí Astro, theme.json) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn tạp chí/blog nhiều tác giả: ảnh lớn bài đầu + lưới 2 cột, tác giả, danh mục, thẻ, bài liên quan, tìm kiếm
@@ -944,6 +1014,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Dùng cột kiểu Bootstrap (tw-bs-grid). Theme của Themefisher có điều khoản riêng trên trang bán, chỉ dựa vào LICENSE MIT trong repo. Chưa chạy được build.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/config/theme.json`, `src/tailwind-plugin/tw-theme.mjs`, `src/layouts/components/Posts.astro`, `src/layouts/Base.astro`, `src/content.config.ts`.
+
+Nguồn ghim: [src/config/theme.json](<https://github.com/themefisher/bookworm-light-astro/blob/b94f01efcf2296568902975118305cd0da9cd80e/src/config/theme.json>), [src/tailwind-plugin/tw-theme.mjs](<https://github.com/themefisher/bookworm-light-astro/blob/b94f01efcf2296568902975118305cd0da9cd80e/src/tailwind-plugin/tw-theme.mjs>), [src/layouts/components/Posts.astro](<https://github.com/themefisher/bookworm-light-astro/blob/b94f01efcf2296568902975118305cd0da9cd80e/src/layouts/components/Posts.astro>), [src/layouts/Base.astro](<https://github.com/themefisher/bookworm-light-astro/blob/b94f01efcf2296568902975118305cd0da9cd80e/src/layouts/Base.astro>), [src/content.config.ts](<https://github.com/themefisher/bookworm-light-astro/blob/b94f01efcf2296568902975118305cd0da9cd80e/src/content.config.ts>).
 
 ## Ghost Dawn (chủ đề tạp chí Ghost, sáng/tối) (7/10)
 
@@ -971,6 +1043,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `partials/featured-posts.hbs`, `assets/css/general/basics.css`, `assets/css/misc/dark.css`, `AGENTS.md`, `assets/css/site/cover.css`.
 
+Nguồn ghim: [partials/featured-posts.hbs](<https://github.com/TryGhost/Dawn/blob/d5510dcb44ee6cf83dd9b27af731c20063592eb8/partials/featured-posts.hbs>), [assets/css/general/basics.css](<https://github.com/TryGhost/Dawn/blob/d5510dcb44ee6cf83dd9b27af731c20063592eb8/assets/css/general/basics.css>), [assets/css/misc/dark.css](<https://github.com/TryGhost/Dawn/blob/d5510dcb44ee6cf83dd9b27af731c20063592eb8/assets/css/misc/dark.css>), [AGENTS.md](<https://github.com/TryGhost/Dawn/blob/d5510dcb44ee6cf83dd9b27af731c20063592eb8/AGENTS.md>), [assets/css/site/cover.css](<https://github.com/TryGhost/Dawn/blob/d5510dcb44ee6cf83dd9b27af731c20063592eb8/assets/css/site/cover.css>).
+
 ## Ghost Starter (CSS biến + thẻ bài srcset) (6/10)
 
 **Là khuôn chuẩn cho:** khuôn chủ đề Ghost tối thiểu để dựng blog: biến CSS, thẻ bài dùng lại, ảnh avif/webp, infinite scroll
@@ -996,6 +1070,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Chỉ là khung tối giản, không có bố cục độc đáo (xem Casper trong catalog cho bản đầy đủ). Chạy được cần Ghost, chưa kiểm.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `assets/css/vars.css`, `partials/card.hbs`, `AGENTS.md`, `assets/css/ghost/members.css`.
+
+Nguồn ghim: [assets/css/vars.css](<https://github.com/TryGhost/Starter/blob/ed850c6910d4cfa59ce3d53b96a3cb885eab0769/assets/css/vars.css>), [partials/card.hbs](<https://github.com/TryGhost/Starter/blob/ed850c6910d4cfa59ce3d53b96a3cb885eab0769/partials/card.hbs>), [AGENTS.md](<https://github.com/TryGhost/Starter/blob/ed850c6910d4cfa59ce3d53b96a3cb885eab0769/AGENTS.md>), [assets/css/ghost/members.css](<https://github.com/TryGhost/Starter/blob/ed850c6910d4cfa59ce3d53b96a3cb885eab0769/assets/css/ghost/members.css>).
 
 ## Millennial (Jekyll, ô bài phủ ảnh 400px) (6/10)
 
@@ -1023,6 +1099,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `_layouts/home.html`, `_includes/featured-post.html`, `_sass/_home.scss`, `_data/settings.yml`, `_sass/_default.scss`.
 
+Nguồn ghim: [\_layouts/home.html](<https://github.com/LeNPaul/Millennial/blob/38541ba61fedaf07ef1e43d08f7ac6b893077017/_layouts/home.html>), [\_includes/featured-post.html](<https://github.com/LeNPaul/Millennial/blob/38541ba61fedaf07ef1e43d08f7ac6b893077017/_includes/featured-post.html>), [\_sass/\_home.scss](<https://github.com/LeNPaul/Millennial/blob/38541ba61fedaf07ef1e43d08f7ac6b893077017/_sass/_home.scss>), [\_data/settings.yml](<https://github.com/LeNPaul/Millennial/blob/38541ba61fedaf07ef1e43d08f7ac6b893077017/_data/settings.yml>), [\_sass/\_default.scss](<https://github.com/LeNPaul/Millennial/blob/38541ba61fedaf07ef1e43d08f7ac6b893077017/_sass/_default.scss>).
+
 ## Hugo Ezhil (blog chữ, danh sách bài một dòng) (6/10)
 
 **Là khuôn chuẩn cho:** khuôn blog chữ tối giản: giới thiệu, 'Recent posts' mỗi bài một dòng (ngày, tiêu đề, mô tả), phân trang
@@ -1048,3 +1126,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh, logo, font, văn bản thương hiệu hay nội dung bài mẫu; chỉ học khuôn bố cục/cấu trúc. Giao diện rất mỏng: không có ảnh bìa, không thẻ bài; không dùng cho trang tin có hình. Feather icon là file riêng (feather.min.js).
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `layouts/home.html`, `layouts/_partials/post-list.html`, `static/css/main.css`, `exampleSite/config.toml`.
+
+Nguồn ghim: [layouts/home.html](<https://github.com/vividvilla/ezhil/blob/13e8e0d3cffc8e12482c56db25b91e82e4925027/layouts/home.html>), [layouts/\_partials/post-list.html](<https://github.com/vividvilla/ezhil/blob/13e8e0d3cffc8e12482c56db25b91e82e4925027/layouts/_partials/post-list.html>), [static/css/main.css](<https://github.com/vividvilla/ezhil/blob/13e8e0d3cffc8e12482c56db25b91e82e4925027/static/css/main.css>), [exampleSite/config.toml](<https://github.com/vividvilla/ezhil/blob/13e8e0d3cffc8e12482c56db25b91e82e4925027/exampleSite/config.toml>).

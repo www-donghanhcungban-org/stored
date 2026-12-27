@@ -30,6 +30,8 @@ Hồ sơ đầy đủ trong kho: [manimgl](../22-motion-design-animation/README.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `manimlib/utils/rate_functions.py`, `manimlib/animation/animation.py`, `example_scenes.py`, `LICENSE.md`.
 
+Nguồn ghim: [manimlib/utils/rate\_functions.py](<https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/utils/rate_functions.py>), [manimlib/animation/animation.py](<https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/animation/animation.py>), [example\_scenes.py](<https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/example_scenes.py>).
+
 ## anime.js: hợp đồng hành vi, test xác định và benchmark (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn kiểm thử engine hoạt ảnh: hợp đồng hành vi có cờ todo, đồng hồ giả để xác định, benchmark so sánh hai phiên bản.
@@ -58,6 +60,8 @@ Hồ sơ đầy đủ trong kho: [anime-js](../22-motion-design-animation/README
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE.md`, `tests/README.md`, `package.json`, `tests/node/contracts.test.mjs`, `src/engine/engine.js`.
 
+Nguồn ghim: [tests/README.md](<https://github.com/juliangarnier/anime/blob/271ec6787976305647d63cb4d406a8b3ca4fe447/tests/README.md>), [package.json](<https://github.com/juliangarnier/anime/blob/271ec6787976305647d63cb4d406a8b3ca4fe447/package.json>), [tests/node/contracts.test.mjs](<https://github.com/juliangarnier/anime/blob/271ec6787976305647d63cb4d406a8b3ca4fe447/tests/node/contracts.test.mjs>), [src/engine/engine.js](<https://github.com/juliangarnier/anime/blob/271ec6787976305647d63cb4d406a8b3ca4fe447/src/engine/engine.js>).
+
 ## Manim Community: Animation API có tài liệu đầy đủ, rate function có kiểu và decorator (10/10)
 
 **Là khuôn chuẩn cho:** Thư viện hoạt ảnh toán học có lớp Animation, nhóm hoạt ảnh và hàm tốc độ được gõ kiểu, tài liệu hoá bằng ví dụ chạy được.
@@ -84,6 +88,8 @@ Hồ sơ đầy đủ trong kho: [manim-community](../22-motion-design-animation
 **Tránh/giới hạn:** Repo lớn (mobject, renderer OpenGL); chỉ đọc 3 file. Có ghi chú TODO ParamSpec; lớp nhiều mức kế thừa. Không sao chép logo/ảnh. LICENSE gốc ghi Copyright 3Blue1Brown LLC 2018 và LICENSE.community ghi Manim Community Developers 2024, đều MIT. Chưa chạy test (tests/ có opengl, module...).
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `manim/utils/rate_functions.py`, `manim/animation/composition.py`, `manim/animation/animation.py`, `LICENSE`, `LICENSE.community`.
+
+Nguồn ghim: [manim/utils/rate\_functions.py](<https://github.com/ManimCommunity/manim/blob/637c86fd63af247eee6adde55fb9280a8e2ac422/manim/utils/rate_functions.py>), [manim/animation/composition.py](<https://github.com/ManimCommunity/manim/blob/637c86fd63af247eee6adde55fb9280a8e2ac422/manim/animation/composition.py>), [manim/animation/animation.py](<https://github.com/ManimCommunity/manim/blob/637c86fd63af247eee6adde55fb9280a8e2ac422/manim/animation/animation.py>).
 
 ## Motion (ex Framer Motion): cơ chế animation (spring/tween mặc định, frameloop, reduced motion) (10/10)
 
@@ -115,6 +121,8 @@ Hồ sơ đầy đủ trong kho: [motion-ex-framer-motion](../22-motion-design-a
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/motion-dom/src/animation/utils/default-transitions.ts`, `packages/motion-dom/src/animation/generators/spring.ts`, `packages/motion-dom/src/animation/waapi/utils/accelerated-values.ts`, `packages/motion-dom/src/frameloop/batcher.ts`, `packages/motion-dom/src/frameloop/order.ts`, `packages/motion-dom/src/render/VisualElement.ts`, `packages/motion-dom/src/render/utils/reduced-motion/index.ts`, `packages/motion-dom/src/animation/interfaces/visual-element-target.ts`.
 
+Nguồn ghim: [packages/motion-dom/src/animation/utils/default-transitions.ts](<https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/animation/utils/default-transitions.ts>), [packages/motion-dom/src/animation/generators/spring.ts](<https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/animation/generators/spring.ts>), [packages/motion-dom/src/animation/waapi/utils/accelerated-values.ts](<https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/animation/waapi/utils/accelerated-values.ts>), [packages/motion-dom/src/frameloop/batcher.ts](<https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/frameloop/batcher.ts>), [packages/motion-dom/src/render/VisualElement.ts](<https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/render/VisualElement.ts>), [packages/motion-dom/src/animation/interfaces/visual-element-target.ts](<https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/motion-dom/src/animation/interfaces/visual-element-target.ts>).
+
 ## lottie-web: vòng lặp rAF dùng chung, pool đối tượng và đăng ký renderer theo mô-đun (10/10)
 
 **Là khuôn chuẩn cho:** Bộ phát hoạt ảnh vector đa renderer với một vòng rAF chung, pool tái sử dụng và build nhẹ theo renderer.
@@ -142,6 +150,8 @@ Hồ sơ đầy đủ trong kho: [lottie-web](../22-motion-design-animation/READ
 **Tránh/giới hạn:** Mã kiểu ES5 cũ (var, IIFE) và nhiều file kế thừa theo nguyên mẫu; chỉ đọc 3 file chính, chưa đọc renderer/expressions/DataManager. Không sao chép file hoạt ảnh Lottie mẫu hay tên thương hiệu Airbnb. LICENSE ghi 'Copyright (c) 2015 Bodymovin'. Chưa chạy test hoạt ảnh (testAnimations.yml).
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `player/js/animation/AnimationManager.js`, `player/js/utils/pooling/pool_factory.js`, `player/js/modules/svg_light.js`, `LICENSE.md`.
+
+Nguồn ghim: [player/js/animation/AnimationManager.js](<https://github.com/airbnb/lottie-web/blob/bede03d25d232826e0c9dca1733d542d8a7754fb/player/js/animation/AnimationManager.js>), [player/js/utils/pooling/pool\_factory.js](<https://github.com/airbnb/lottie-web/blob/bede03d25d232826e0c9dca1733d542d8a7754fb/player/js/utils/pooling/pool_factory.js>), [player/js/modules/svg\_light.js](<https://github.com/airbnb/lottie-web/blob/bede03d25d232826e0c9dca1733d542d8a7754fb/player/js/modules/svg_light.js>).
 
 ## react-spring: vật lý spring, preset cấu hình, rafz (10/10)
 
@@ -172,6 +182,8 @@ Hồ sơ đầy đủ trong kho: [pmndrs-react-spring](../06-ui-ux-design/README
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `packages/core/src/constants.ts`, `packages/core/src/SpringValue.ts`, `packages/core/src/AnimationConfig.ts`, `packages/rafz/src/index.ts`, `packages/shared/src/hooks/useReducedMotion.ts`, `packages/shared/src/globals.ts`.
 
+Nguồn ghim: [LICENSE](<https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/LICENSE>), [packages/core/src/constants.ts](<https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/core/src/constants.ts>), [packages/core/src/SpringValue.ts](<https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/core/src/SpringValue.ts>), [packages/core/src/AnimationConfig.ts](<https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/core/src/AnimationConfig.ts>), [packages/rafz/src/index.ts](<https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/rafz/src/index.ts>), [packages/shared/src/hooks/useReducedMotion.ts](<https://github.com/pmndrs/react-spring/blob/40c3ce882117b05f8f597e00026ba385d218bc04/packages/shared/src/hooks/useReducedMotion.ts>).
+
 ## Motion Canvas: luồng generator và all/join (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn mô hình hoạt ảnh theo mã bằng generator: đồng thời, chờ, và tiến thời gian theo khung hình.
@@ -200,6 +212,8 @@ Hồ sơ đầy đủ trong kho: [motion-canvas](../22-motion-design-animation/R
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `packages/core/src/threading/threads.ts`, `packages/core/src/threading/join.ts`, `packages/core/src/flow/all.ts`, `packages/core/src/threading/threads.test.ts`.
 
+Nguồn ghim: [packages/core/src/threading/threads.ts](<https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/core/src/threading/threads.ts>), [packages/core/src/threading/join.ts](<https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/core/src/threading/join.ts>), [packages/core/src/flow/all.ts](<https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/core/src/flow/all.ts>).
+
 ## Animate.css: thư viện keyframe CSS thuần và biến thời lượng (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn cho bộ animation CSS thuần: biến tuỳ biến thời lượng/độ trễ/lặp, keyframe dựa trên transform/opacity, tắt chuyển động khi reduced motion.
@@ -225,6 +239,8 @@ Hồ sơ đầy đủ trong kho: [motion-canvas](../22-motion-design-animation/R
 **Tránh/giới hạn:** License là Hippocratic License 2.1 (SPDX Hippocratic-2.1, không phải OSI, có điều kiện nhân quyền): chỉ rút ra quy tắc và viết lại bằng lời/mã riêng, không chép nguyên file keyframe vào sản phẩm khi chưa rà điều kiện. Commit cuối 2024-07-29 (lâu, không bị archive). Thời lượng 1s mặc định khá dài cho UI hiện đại. Chưa kiểm build/CI.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE`, `package.json`, `source/_vars.css`, `source/_base.css`, `source/attention_seekers/bounce.css`, `source/fading_entrances/fadeInUp.css`.
+
+Nguồn ghim: [LICENSE](<https://github.com/animate-css/animate.css/blob/3f8ab233dbbd9d2fe577528d2296382954be3d1a/LICENSE>), [source/\_vars.css](<https://github.com/animate-css/animate.css/blob/3f8ab233dbbd9d2fe577528d2296382954be3d1a/source/_vars.css>), [source/\_base.css](<https://github.com/animate-css/animate.css/blob/3f8ab233dbbd9d2fe577528d2296382954be3d1a/source/_base.css>), [source/attention\_seekers/bounce.css](<https://github.com/animate-css/animate.css/blob/3f8ab233dbbd9d2fe577528d2296382954be3d1a/source/attention_seekers/bounce.css>), [source/fading\_entrances/fadeInUp.css](<https://github.com/animate-css/animate.css/blob/3f8ab233dbbd9d2fe577528d2296382954be3d1a/source/fading_entrances/fadeInUp.css>).
 
 ## Remotion: video lập trình bằng React (composition theo khung hình) (9/10)
 
@@ -254,6 +270,8 @@ Hồ sơ đầy đủ trong kho: [remotion](../19-agentic-video-media/README.md#
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE.md`, `packages/core/src/spring/index.ts`, `packages/core/src/spring/spring-utils.ts`, `packages/core/src/Composition.tsx`, `packages/core/src/Sequence.tsx`, `packages/core/src/delay-render.ts`, `packages/core/src/interpolate.ts`.
 
+Nguồn ghim: [LICENSE.md](<https://github.com/remotion-dev/remotion/blob/cfb9e0643223e9bdd38e45196824fa9d744f92ac/LICENSE.md>), [packages/core/src/spring/index.ts](<https://github.com/remotion-dev/remotion/blob/cfb9e0643223e9bdd38e45196824fa9d744f92ac/packages/core/src/spring/index.ts>), [packages/core/src/spring/spring-utils.ts](<https://github.com/remotion-dev/remotion/blob/cfb9e0643223e9bdd38e45196824fa9d744f92ac/packages/core/src/spring/spring-utils.ts>), [packages/core/src/Composition.tsx](<https://github.com/remotion-dev/remotion/blob/cfb9e0643223e9bdd38e45196824fa9d744f92ac/packages/core/src/Composition.tsx>), [packages/core/src/Sequence.tsx](<https://github.com/remotion-dev/remotion/blob/cfb9e0643223e9bdd38e45196824fa9d744f92ac/packages/core/src/Sequence.tsx>), [packages/core/src/delay-render.ts](<https://github.com/remotion-dev/remotion/blob/cfb9e0643223e9bdd38e45196824fa9d744f92ac/packages/core/src/delay-render.ts>).
+
 ## PixiJS Ticker: ưu tiên cập nhật, danh sách liên kết và giới hạn delta khung hình (9/10)
 
 **Là khuôn chuẩn cho:** Vòng lặp khung hình có ưu tiên callback, tách thời gian thô và thời gian đã chuẩn hoá.
@@ -279,6 +297,8 @@ Hồ sơ đầy đủ trong kho: [pixijs-pixijs](../22-motion-design-animation/R
 **Tránh/giới hạn:** Ticker.ts dài 915 dòng nhưng chỉ đọc có chọn lọc (grep và một đoạn); chưa đọc kỹ phần `_tick` và `add`. Chưa chạy test. Chú ý repo dùng `public enum` (không phải kiểu Biome 'don't use enums' như ở nơi khác).
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/ticker/const.ts`, `src/ticker/TickerListener.ts`, `src/ticker/Ticker.ts`, `LICENSE`.
+
+Nguồn ghim: [src/ticker/const.ts](<https://github.com/pixijs/pixijs/blob/e2e81e34a2fc15c4dadc2c35261132a38ec8940d/src/ticker/const.ts>), [src/ticker/TickerListener.ts](<https://github.com/pixijs/pixijs/blob/e2e81e34a2fc15c4dadc2c35261132a38ec8940d/src/ticker/TickerListener.ts>), [src/ticker/Ticker.ts](<https://github.com/pixijs/pixijs/blob/e2e81e34a2fc15c4dadc2c35261132a38ec8940d/src/ticker/Ticker.ts>).
 
 ## Magic UI: thành phần chuyển động đăng ký qua registry (marquee CSS, border-beam dùng motion) (9/10)
 
@@ -307,11 +327,15 @@ Hồ sơ đầy đủ trong kho: [magic-ui](../22-motion-design-animation/README
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `apps/www/registry/magicui/marquee.tsx`, `apps/www/registry/magicui/border-beam.tsx`, `registry.json`, `AGENTS.md`, `LICENSE.md`.
 
+Nguồn ghim: [apps/www/registry/magicui/marquee.tsx](<https://github.com/magicuidesign/magicui/blob/6874efdc42dec5d5d52005743abc69bf0e8c9fe7/apps/www/registry/magicui/marquee.tsx>), [apps/www/registry/magicui/border-beam.tsx](<https://github.com/magicuidesign/magicui/blob/6874efdc42dec5d5d52005743abc69bf0e8c9fe7/apps/www/registry/magicui/border-beam.tsx>), [registry.json](<https://github.com/magicuidesign/magicui/blob/6874efdc42dec5d5d52005743abc69bf0e8c9fe7/registry.json>).
+
 ## Lenis: cuộn mượt (lerp/easing, reduced motion, dọn dẹp) (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn chuẩn cho animation giá trị số dựa trên lerp độc lập tốc độ khung hình, có chế độ dự phòng cho reduced motion và huỷ sạch.
 
 [liên kết](https://github.com/darkroomengineering/lenis) · `darkroomengineering/lenis` · license: MIT (LICENSE; API: MIT) · ★ 17.885 (2026-12-18) · đọc mã tại `8ad191a7`
+
+Hồ sơ đầy đủ trong kho: [darkroomengineering-lenis](../22-motion-design-animation/README.md#ch-lenis).
 
 **Vì sao hay:**
 
@@ -333,6 +357,8 @@ Hồ sơ đầy đủ trong kho: [magic-ui](../22-motion-design-animation/README
 **Tránh/giới hạn:** Lenis đổi vị trí cuộn thật (scrollTop), không phải transform/opacity, nên quy tắc 'chỉ animate compositor' không áp dụng; cuộn tuỳ biến vẫn có rủi ro hỗ trợ tiếp cận và cuộn lồng nhau. Chưa chạy test hay playground. Chưa đọc các gói react/vue/snap.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `packages/core/src/animate.ts`, `packages/core/src/lenis.ts`, `packages/core/src/maths.ts`.
+
+Nguồn ghim: [LICENSE](<https://github.com/darkroomengineering/lenis/blob/8ad191a7ac511db8a93efc1864d03fcd88daafe3/LICENSE>), [packages/core/src/animate.ts](<https://github.com/darkroomengineering/lenis/blob/8ad191a7ac511db8a93efc1864d03fcd88daafe3/packages/core/src/animate.ts>), [packages/core/src/lenis.ts](<https://github.com/darkroomengineering/lenis/blob/8ad191a7ac511db8a93efc1864d03fcd88daafe3/packages/core/src/lenis.ts>), [packages/core/src/maths.ts](<https://github.com/darkroomengineering/lenis/blob/8ad191a7ac511db8a93efc1864d03fcd88daafe3/packages/core/src/maths.ts>).
 
 ## AutoAnimate (FormKit): chuyển động tự động theo kiểu FLIP bằng WAAPI (9/10)
 
@@ -360,11 +386,15 @@ Hồ sơ đầy đủ trong kho: [magic-ui](../22-motion-design-animation/README
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `src/index.ts`, `tests/e2e/disable.spec.ts`, `tests/e2e/memory.spec.ts`, `.github/workflows/main.yml`.
 
+Nguồn ghim: [LICENSE](<https://github.com/formkit/auto-animate/blob/cdaef5660220f562770f84fec6733a13b97438e8/LICENSE>), [src/index.ts](<https://github.com/formkit/auto-animate/blob/cdaef5660220f562770f84fec6733a13b97438e8/src/index.ts>), [tests/e2e/disable.spec.ts](<https://github.com/formkit/auto-animate/blob/cdaef5660220f562770f84fec6733a13b97438e8/tests/e2e/disable.spec.ts>), [tests/e2e/memory.spec.ts](<https://github.com/formkit/auto-animate/blob/cdaef5660220f562770f84fec6733a13b97438e8/tests/e2e/memory.spec.ts>), [.github/workflows/main.yml](<https://github.com/formkit/auto-animate/blob/cdaef5660220f562770f84fec6733a13b97438e8/.github/workflows/main.yml>).
+
 ## tween.js: AGENTS.md + NOTES.md + dev-docs đánh số (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn ghi nhớ quyết định/lỗi cho thư viện tween: AGENTS.md trỏ NOTES.md, mỗi bài điều tra là một dev-doc đánh số có trạng thái; kèm khuôn Group cập nhật theo lô.
 
 [liên kết](https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/AGENTS.md) · `tweenjs/tween.js` · license: MIT (LICENSE thật: MIT, bản quyền Tween.js authors; easing equations Copyright 2001 Robert Penner; probe ghi NOASSERTION) · ★ 10.183 (2026-12-18) · đọc mã tại `09f2a635`
+
+Hồ sơ đầy đủ trong kho: [tweenjs-tween-js](../22-motion-design-animation/README.md#ch-tween).
 
 **Vì sao hay:**
 
@@ -384,6 +414,8 @@ Hồ sơ đầy đủ trong kho: [magic-ui](../22-motion-design-animation/README
 **Tránh/giới hạn:** Không sao chép tên dự án hay ảnh trong assets/. Chưa chạy test (4112 dòng src/tests.ts, e2e Playwright) nên không xác nhận độ xanh. LICENSE đọc được là MIT kèm ghi chú bản quyền công thức easing của Robert Penner.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `NOTES.md`, `LICENSE`, `src/Group.ts`, `dev-docs/01-timeline-update-scrub-detection.md`, `dev-docs/08-timescaler.md`, `.github/workflows/tests.yml`.
+
+Nguồn ghim: [AGENTS.md](<https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/AGENTS.md>), [NOTES.md](<https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/NOTES.md>), [src/Group.ts](<https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/src/Group.ts>), [dev-docs/01-timeline-update-scrub-detection.md](<https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/dev-docs/01-timeline-update-scrub-detection.md>), [LICENSE](<https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/LICENSE>).
 
 ## swup: vòng đời hook + chờ animation CSS (9/10)
 
@@ -410,11 +442,15 @@ Hồ sơ đầy đủ trong kho: [magic-ui](../22-motion-design-animation/README
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `LICENSE`, `src/modules/Hooks.ts`, `src/modules/awaitAnimations.ts`, `src/modules/Cache.ts`, `src/Swup.ts`.
 
+Nguồn ghim: [src/modules/Hooks.ts](<https://github.com/swup/swup/blob/7b1d4c597b41c5944d341b60b472fcea5c1de643/src/modules/Hooks.ts>), [src/modules/awaitAnimations.ts](<https://github.com/swup/swup/blob/7b1d4c597b41c5944d341b60b472fcea5c1de643/src/modules/awaitAnimations.ts>), [src/Swup.ts](<https://github.com/swup/swup/blob/7b1d4c597b41c5944d341b60b472fcea5c1de643/src/Swup.ts>), [AGENTS.md](<https://github.com/swup/swup/blob/7b1d4c597b41c5944d341b60b472fcea5c1de643/AGENTS.md>).
+
 ## Theatre.js core: nội suy keyframe bezier/hold và điều khiển phát theo range/direction (8/10)
 
 **Là khuôn chuẩn cho:** Cách mô hình hoá timeline/keyframe thành giá trị phản ứng (prism) và điều khiển phát tách riêng.
 
 [liên kết](https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/interpolationTripleAtPosition.ts) · `theatre-js/theatre` · license: Apache-2.0 cho packages/core và dataverse; AGPL-3.0-only cho packages/studio (LICENSE gốc Apache-2.0, đọc thật từng LICENSE/package.json) · ★ 13.336 (2026-12-18) · đọc mã tại `6ea82b93`
+
+Hồ sơ đầy đủ trong kho: [theatre-js-theatre](../22-motion-design-animation/README.md#ch-theatre).
 
 **Vì sao hay:**
 
@@ -433,6 +469,8 @@ Hồ sơ đầy đủ trong kho: [magic-ui](../22-motion-design-animation/README
 **Tránh/giới hạn:** Repo có license khác nhau theo gói: core và dataverse là Apache-2.0, nhưng packages/studio là AGPL-3.0-only (đã đọc package.json/LICENSE từng gói); nếu học/đưa phần studio vào dự án sẽ bị copyleft, nên rights = 1. Mã dùng thư viện reactive `@theatre/dataverse` (prism) có độ cong học cao; trong code có comment 'Bug here' và `while (true)` cần cẩn thận khi bắt chước. Chưa chạy test/benchmark.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `packages/core/src/sequences/interpolationTripleAtPosition.ts`, `packages/core/src/sequences/playbackControllers/DefaultPlaybackController.ts`, `packages/core/src/sequences/TheatreSequence.ts`, `packages/core/package.json`, `packages/studio/package.json`, `LICENSE`.
+
+Nguồn ghim: [packages/core/src/sequences/interpolationTripleAtPosition.ts](<https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/interpolationTripleAtPosition.ts>), [packages/core/src/sequences/playbackControllers/DefaultPlaybackController.ts](<https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/playbackControllers/DefaultPlaybackController.ts>), [packages/core/src/sequences/TheatreSequence.ts](<https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/TheatreSequence.ts>).
 
 ## Motion-Primitives: bộ thành phần chuyển động dựng trên Motion (8/10)
 
@@ -461,6 +499,8 @@ Hồ sơ đầy đủ trong kho: [motion-primitives](../22-motion-design-animati
 
 Điểm: nổi tiếng 2/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENCE.md`, `components/core/magnetic.tsx`, `components/core/dock.tsx`, `components/core/animated-group.tsx`, `components/core/text-effect.tsx`, `components/core/in-view.tsx`.
 
+Nguồn ghim: [LICENCE.md](<https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/LICENCE.md>), [components/core/magnetic.tsx](<https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/magnetic.tsx>), [components/core/dock.tsx](<https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/dock.tsx>), [components/core/animated-group.tsx](<https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/animated-group.tsx>), [components/core/text-effect.tsx](<https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/text-effect.tsx>), [components/core/in-view.tsx](<https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/in-view.tsx>).
+
 ## rive-react: gộp bind trong cùng một tick và quản lý vòng đời canvas (8/10)
 
 **Là khuôn chuẩn cho:** Bọc runtime hoạt ảnh bằng hook React: gộp lệnh bind, giải phóng canvas, cảnh báo cấu hình xung đột.
@@ -487,3 +527,5 @@ Hồ sơ đầy đủ trong kho: [motion-primitives](../22-motion-design-animati
 **Tránh/giới hạn:** Hoạt ảnh Rive (.riv), logo, nhãn hiệu không sao chép; phụ thuộc runtime `@rive-app/canvas`. Chỉ đọc 373 dòng useRive.tsx đầu 200 dòng. Chưa chạy test/CI. Workflow dùng actions/checkout@v2 (cũ).
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/bindScheduler.ts`, `test/bindScheduler.test.tsx`, `src/hooks/useRive.tsx`, `src/hooks/useIntersectionObserver.ts`, `.github/workflows/tests.yml`, `LICENSE`.
+
+Nguồn ghim: [src/bindScheduler.ts](<https://github.com/rive-app/rive-react/blob/fafafb7f192bd0fc2a7ff9a5fda452b41fad652b/src/bindScheduler.ts>), [test/bindScheduler.test.tsx](<https://github.com/rive-app/rive-react/blob/fafafb7f192bd0fc2a7ff9a5fda452b41fad652b/test/bindScheduler.test.tsx>), [src/hooks/useRive.tsx](<https://github.com/rive-app/rive-react/blob/fafafb7f192bd0fc2a7ff9a5fda452b41fad652b/src/hooks/useRive.tsx>).

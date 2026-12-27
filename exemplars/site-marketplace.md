@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `ui/src/index.scss`, `ui/src/common/_variable.scss`, `ui/src/common/color.scss`, `ui/src/components/QuestionList/index.tsx`, `ui/src/components/PageTags/index.tsx`.
 
+Nguồn ghim: [ui/src/index.scss](<https://github.com/apache/answer/blob/dc6589fbe1517b69c7624faa92dfa13555aaee41/ui/src/index.scss>), [ui/src/common/\_variable.scss](<https://github.com/apache/answer/blob/dc6589fbe1517b69c7624faa92dfa13555aaee41/ui/src/common/_variable.scss>), [ui/src/common/color.scss](<https://github.com/apache/answer/blob/dc6589fbe1517b69c7624faa92dfa13555aaee41/ui/src/common/color.scss>), [ui/src/components/QuestionList/index.tsx](<https://github.com/apache/answer/blob/dc6589fbe1517b69c7624faa92dfa13555aaee41/ui/src/components/QuestionList/index.tsx>), [ui/src/components/PageTags/index.tsx](<https://github.com/apache/answer/blob/dc6589fbe1517b69c7624faa92dfa13555aaee41/ui/src/components/PageTags/index.tsx>).
+
 ## PaoPao-CE: giao diện cộng đồng Vue 3 + Naive UI (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang dòng bài viết cộng đồng nhỏ: thanh bên, dòng bài cuộn vô hạn, khung xương khi tải, chế độ tối và chế độ di động.
@@ -55,6 +57,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Phần lớn chữ giao diện là tiếng Trung và bị mã hoá cứng trong component (ví dụ chữ ghim, riêng tư), không có i18n: đừng bắt chước điểm này. Không sao chép logo.png, tên PaoPao hay ảnh. MIT: giữ thông báo bản quyền nếu chép mã. Chưa đọc router, store và luồng đăng nhập; chưa chạy site.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `web/src/App.vue`, `web/src/components/post-item.vue`, `web/src/components/post-skeleton.vue`, `web/src/components/infinite-load-more.vue`, `web/src/components/sidebar.vue`.
+
+Nguồn ghim: [web/src/App.vue](<https://github.com/rocboss/paopao-ce/blob/0b35d12b74c0379e4a1e6a769bd085342c5712b7/web/src/App.vue>), [web/src/components/post-item.vue](<https://github.com/rocboss/paopao-ce/blob/0b35d12b74c0379e4a1e6a769bd085342c5712b7/web/src/components/post-item.vue>), [web/src/components/post-skeleton.vue](<https://github.com/rocboss/paopao-ce/blob/0b35d12b74c0379e4a1e6a769bd085342c5712b7/web/src/components/post-skeleton.vue>), [web/src/components/infinite-load-more.vue](<https://github.com/rocboss/paopao-ce/blob/0b35d12b74c0379e4a1e6a769bd085342c5712b7/web/src/components/infinite-load-more.vue>).
 
 ## Internship Engine - bảng việc làm một file tĩnh (8/10)
 
@@ -84,6 +88,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `docs/index.html`, `src/intern_engine/dashboard.py`, `tests/test_dashboard.py`, `docs/confirm.html`.
 
+Nguồn ghim: [docs/index.html](<https://github.com/zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships/blob/bbd3fe15f755e1dafaf717cfbfb853456fbcdcc0/docs/index.html>), [src/intern\_engine/dashboard.py](<https://github.com/zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships/blob/bbd3fe15f755e1dafaf717cfbfb853456fbcdcc0/src/intern_engine/dashboard.py>), [tests/test\_dashboard.py](<https://github.com/zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships/blob/bbd3fe15f755e1dafaf717cfbfb853456fbcdcc0/tests/test_dashboard.py>).
+
 ## Awesome Frappe - danh bạ thẻ có tìm kiếm (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang danh bạ/thư mục tài nguyên một trang (Jekyll): hero có số đếm và ô tìm kiếm, mục lục nhóm, lưới thẻ có 'xem thêm', dữ liệu sinh từ README.
@@ -110,6 +116,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép video hero, logo, og-image, văn bản thương hiệu Frappe hay nội dung danh sách. License CC0-1.0 (LICENSE) nên mã dùng tự do. Thẻ có onclick/JS phụ thuộc main.js (437 dòng) chưa đọc hết; không kiểm hiệu năng với dữ liệu lớn.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `_includes/card.html`, `assets/css/style.scss`, `index.html`, `_includes/structured_data.html`, `_layouts/default.html`, `assets/js/main.js`.
+
+Nguồn ghim: [\_includes/card.html](<https://github.com/gavindsouza/awesome-frappe/blob/34fa091084c440da963bec3523d0414d36f6dcaa/_includes/card.html>), [assets/css/style.scss](<https://github.com/gavindsouza/awesome-frappe/blob/34fa091084c440da963bec3523d0414d36f6dcaa/assets/css/style.scss>), [index.html](<https://github.com/gavindsouza/awesome-frappe/blob/34fa091084c440da963bec3523d0414d36f6dcaa/index.html>), [\_includes/structured\_data.html](<https://github.com/gavindsouza/awesome-frappe/blob/34fa091084c440da963bec3523d0414d36f6dcaa/_includes/structured_data.html>).
 
 ## Spanish Top Tech Companies - landing việc làm song ngữ (8/10)
 
@@ -138,6 +146,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `web/landing.css`, `scripts/landing.py`, `scripts/site.py`.
 
+Nguồn ghim: [web/landing.css](<https://github.com/pugarte7/spanish-top-tech-companies/blob/b840157b4d2d2817f348e649e3e58560c8589fff/web/landing.css>), [scripts/landing.py](<https://github.com/pugarte7/spanish-top-tech-companies/blob/b840157b4d2d2817f348e649e3e58560c8589fff/scripts/landing.py>), [scripts/site.py](<https://github.com/pugarte7/spanish-top-tech-companies/blob/b840157b4d2d2817f348e649e3e58560c8589fff/scripts/site.py>).
+
 ## Kun Galgame Forum: diễn đàn Nuxt 4 với token bo góc và sidebar theo con trỏ (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang cộng đồng/danh mục nội dung bằng Nuxt 4 + Tailwind 4: layout một cột có thanh rail trái chỉ cho thiết bị chuột, lưới thẻ skeleton, núm điều chỉnh bo góc toàn cục.
@@ -164,6 +174,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `apps/web/app/styles/tailwindcss.css`, `apps/web/app/layouts/default.vue`, `apps/web/app/components/galgame/EntityGridSkeleton.vue`.
 
+Nguồn ghim: [apps/web/app/styles/tailwindcss.css](<https://github.com/KunMoe/kun-galgame-forum/blob/5ce3d0e748bf1ae44a69eb16d51b960b0e7e5572/apps/web/app/styles/tailwindcss.css>), [apps/web/app/layouts/default.vue](<https://github.com/KunMoe/kun-galgame-forum/blob/5ce3d0e748bf1ae44a69eb16d51b960b0e7e5572/apps/web/app/layouts/default.vue>), [apps/web/app/components/galgame/EntityGridSkeleton.vue](<https://github.com/KunMoe/kun-galgame-forum/blob/5ce3d0e748bf1ae44a69eb16d51b960b0e7e5572/apps/web/app/components/galgame/EntityGridSkeleton.vue>).
+
 ## alf.io: trang bán vé sự kiện (Angular + Bootstrap 5) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang bán vé/đặt chỗ sự kiện: danh sách sự kiện, trang chi tiết với chọn loại vé, thẻ vé có giá và bộ chọn số lượng, danh sách chờ khi hết vé.
@@ -189,6 +201,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** GPL-3.0: không đưa mã vào sản phẩm đóng; chỉ học khuôn. Không sao chép logo, ảnh, văn bản i18n của alf.io. Mã gắn với Angular cũ (ngIf/ngFor) và Bootstrap, cần chuyển nếu dùng stack khác. Chưa kiểm hiển thị thực, chưa đọc luồng thanh toán.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `frontend/public/src/app/home/home.component.html`, `frontend/public/src/app/item-card/item-card.html`, `frontend/public/src/app/item-card/item-card.scss`, `frontend/public/src/app/event-display/event-display.component.html`, `frontend/public/src/styles.scss`.
+
+Nguồn ghim: [frontend/public/src/app/home/home.component.html](<https://github.com/alfio-event/alf.io/blob/5d3e02f175979a3b5d6523a05c2202a69dafd186/frontend/public/src/app/home/home.component.html>), [frontend/public/src/app/item-card/item-card.html](<https://github.com/alfio-event/alf.io/blob/5d3e02f175979a3b5d6523a05c2202a69dafd186/frontend/public/src/app/item-card/item-card.html>), [frontend/public/src/app/item-card/item-card.scss](<https://github.com/alfio-event/alf.io/blob/5d3e02f175979a3b5d6523a05c2202a69dafd186/frontend/public/src/app/item-card/item-card.scss>), [frontend/public/src/app/event-display/event-display.component.html](<https://github.com/alfio-event/alf.io/blob/5d3e02f175979a3b5d6523a05c2202a69dafd186/frontend/public/src/app/event-display/event-display.component.html>), [frontend/public/src/styles.scss](<https://github.com/alfio-event/alf.io/blob/5d3e02f175979a3b5d6523a05c2202a69dafd186/frontend/public/src/styles.scss>).
 
 ## Pinkary: mạng xã hội liên kết, layout ba cột Tailwind 4 + Blade (7/10)
 
@@ -218,6 +232,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `resources/css/app.css`, `resources/views/layouts/app.blade.php`, `resources/views/components/badge.blade.php`, `resources/views/layouts/components/head.blade.php`, `resources/views/layouts/navigation.blade.php`.
 
+Nguồn ghim: [resources/css/app.css](<https://github.com/pinkary-project/pinkary.com/blob/af6bbd8447479e8562f2e2156641cf9d71c3e5b9/resources/css/app.css>), [resources/views/layouts/app.blade.php](<https://github.com/pinkary-project/pinkary.com/blob/af6bbd8447479e8562f2e2156641cf9d71c3e5b9/resources/views/layouts/app.blade.php>), [resources/views/components/badge.blade.php](<https://github.com/pinkary-project/pinkary.com/blob/af6bbd8447479e8562f2e2156641cf9d71c3e5b9/resources/views/components/badge.blade.php>), [resources/views/layouts/components/head.blade.php](<https://github.com/pinkary-project/pinkary.com/blob/af6bbd8447479e8562f2e2156641cf9d71c3e5b9/resources/views/layouts/components/head.blade.php>).
+
 ## Thunderbird Appointment - luồng đặt lịch của khách (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang đặt lịch hẹn công khai (chọn khung giờ theo tuần, nhập tên/email, xác nhận) dựng bằng Vue 3 với token và media tùy biến.
@@ -245,6 +261,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép logo, tên và nhận diện Thunderbird/Mozilla, và không dùng gói @thunderbirdops/services-ui nếu không đọc điều khoản riêng; MPL-2.0 là copyleft theo từng file: file sửa từ mã này phải giữ MPL và công bố mã nguồn của file đó. Chỉ đọc mã, chưa chạy; phần backend Python không thuộc phạm vi mẫu.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `frontend/src/assets/styles/variables.css`, `frontend/src/assets/styles/custom-media.pcss`, `frontend/src/views/BookerView/components/BookingViewSlotSelection.vue`, `frontend/src/views/BookerView/components/SlotSelectionAside.vue`, `frontend/src/elements/SlidingPanel.vue`, `frontend/src/components/NavBar.vue`.
+
+Nguồn ghim: [frontend/src/assets/styles/variables.css](<https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/frontend/src/assets/styles/variables.css>), [frontend/src/assets/styles/custom-media.pcss](<https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/frontend/src/assets/styles/custom-media.pcss>), [frontend/src/views/BookerView/components/BookingViewSlotSelection.vue](<https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/frontend/src/views/BookerView/components/BookingViewSlotSelection.vue>), [frontend/src/views/BookerView/components/SlotSelectionAside.vue](<https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/frontend/src/views/BookerView/components/SlotSelectionAside.vue>), [frontend/src/elements/SlidingPanel.vue](<https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/frontend/src/elements/SlidingPanel.vue>).
 
 ## Discuit - bố cục ba cột, thẻ bài và chủ đề sáng/tối (7/10)
 
@@ -274,6 +292,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `ui/src/scss/_base.scss`, `ui/src/scss/_mixins.scss`, `ui/src/components/PostCard/PostCard.tsx`, `ui/index.html`.
 
+Nguồn ghim: [ui/src/scss/\_base.scss](<https://github.com/discuitnet/discuit/blob/a7c11e73e0798cf11c7eb0ad8fe846d9d27a3840/ui/src/scss/_base.scss>), [ui/src/scss/\_mixins.scss](<https://github.com/discuitnet/discuit/blob/a7c11e73e0798cf11c7eb0ad8fe846d9d27a3840/ui/src/scss/_mixins.scss>), [ui/src/components/PostCard/PostCard.tsx](<https://github.com/discuitnet/discuit/blob/a7c11e73e0798cf11c7eb0ad8fe846d9d27a3840/ui/src/components/PostCard/PostCard.tsx>).
+
 ## OpenClassify - trang chủ và thẻ tin rao (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang chủ sàn rao vặt/marketplace: hero có ô tìm kiếm, lưới danh mục, lưới thẻ tin rao có nút yêu thích, dựng bằng token CSS thuần.
@@ -302,6 +322,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `resources/css/base/tokens.css`, `resources/css/base/responsive.css`, `resources/views/components/ui/listing-card.blade.php`, `Modules/Site/resources/views/home.blade.php`.
 
+Nguồn ghim: [resources/css/base/tokens.css](<https://github.com/openclassify/openclassify/blob/5aa966254a6360171428d2d48bcf877c0e3dbaa0/resources/css/base/tokens.css>), [resources/views/components/ui/listing-card.blade.php](<https://github.com/openclassify/openclassify/blob/5aa966254a6360171428d2d48bcf877c0e3dbaa0/resources/views/components/ui/listing-card.blade.php>), [Modules/Site/resources/views/home.blade.php](<https://github.com/openclassify/openclassify/blob/5aa966254a6360171428d2d48bcf877c0e3dbaa0/Modules/Site/resources/views/home.blade.php>).
+
 ## OpenClassify - trang duyệt có bộ lọc và chi tiết tin (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang danh sách marketplace có bộ lọc dạng ngăn kéo trên di động và cột sticky trên desktop, cùng trang chi tiết tin có gallery và cột liên hệ dính.
@@ -328,6 +350,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `Modules/Listing/resources/views/themes/default/index.blade.php`, `Modules/Listing/resources/views/themes/default/show.blade.php`, `resources/css/components/listing.css`.
 
+Nguồn ghim: [Modules/Listing/resources/views/themes/default/index.blade.php](<https://github.com/openclassify/openclassify/blob/5aa966254a6360171428d2d48bcf877c0e3dbaa0/Modules/Listing/resources/views/themes/default/index.blade.php>), [Modules/Listing/resources/views/themes/default/show.blade.php](<https://github.com/openclassify/openclassify/blob/5aa966254a6360171428d2d48bcf877c0e3dbaa0/Modules/Listing/resources/views/themes/default/show.blade.php>), [resources/css/components/listing.css](<https://github.com/openclassify/openclassify/blob/5aa966254a6360171428d2d48bcf877c0e3dbaa0/resources/css/components/listing.css>).
+
 ## Full Calendar (shadcn) - lịch nhiều chế độ xem (6/10)
 
 **Là khuôn chuẩn cho:** khuôn trang lịch đặt/quản lý lịch hẹn nhiều chế độ (agenda, ngày, tuần, tháng, năm) bằng Next.js, Tailwind 4 và shadcn/ui.
@@ -353,3 +377,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép ảnh src/assets/hero.png hay dữ liệu mock (mocks.ts). License MIT (LICENSE, Copyright 2025 Jeraidi Yassir) cần giữ thông báo bản quyền; nhiều chuỗi class dài lặp lại, không phải hệ token riêng; chỉ đọc mã, chưa kiểm khả năng truy cập bàn phím của kéo thả. Là app minh họa lịch, không có luồng thanh toán/đặt chỗ.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `src/app/globals.css`, `src/features/calendar/views/month-view/day-cell.tsx`, `src/features/calendar/views/week-and-day-view/event-block.tsx`, `src/features/calendar/header/view-tabs.tsx`, `src/features/calendar/constants.ts`.
+
+Nguồn ghim: [src/app/globals.css](<https://github.com/yassir-jeraidi/full-calendar/blob/bd8eba932e4ec359353ec1f0cd9ec8daa9de16b1/src/app/globals.css>), [src/features/calendar/views/month-view/day-cell.tsx](<https://github.com/yassir-jeraidi/full-calendar/blob/bd8eba932e4ec359353ec1f0cd9ec8daa9de16b1/src/features/calendar/views/month-view/day-cell.tsx>), [src/features/calendar/views/week-and-day-view/event-block.tsx](<https://github.com/yassir-jeraidi/full-calendar/blob/bd8eba932e4ec359353ec1f0cd9ec8daa9de16b1/src/features/calendar/views/week-and-day-view/event-block.tsx>), [src/features/calendar/header/view-tabs.tsx](<https://github.com/yassir-jeraidi/full-calendar/blob/bd8eba932e4ec359353ec1f0cd9ec8daa9de16b1/src/features/calendar/header/view-tabs.tsx>).

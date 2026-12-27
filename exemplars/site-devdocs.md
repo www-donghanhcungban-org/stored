@@ -10,6 +10,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 [liên kết](https://github.com/docsifyjs/docsify/tree/c424cd544220fe0764e4be8016a011a19a1bef0c/src/themes) · `docsifyjs/docsify` · license: MIT (LICENSE: Docsify Contributors) · ★ 31.628 (2026-12-18) · đọc mã tại `c424cd54`
 
+Hồ sơ đầy đủ trong kho: [docsify](../16-docs-tools/README.md#ch-docsify).
+
 **Vì sao hay:**
 
 - src/themes/shared/\_vars.css sinh thang màu từ hai đầu vào: --theme-color (#0b85d7) và --color-text; --color-mono-1…9 và --theme-color-1…8 đều là color-mix(in srgb, …) với tỉ lệ 5/10/20/32/50%, nên đổi một biến là cả bảng màu đổi.
@@ -31,11 +33,15 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `src/themes/shared/_vars.css`, `src/themes/shared/_mq.css`, `src/themes/shared/_app.css`, `docs/index.html`, `LICENSE`.
 
+Nguồn ghim: [src/themes/shared/\_vars.css](<https://github.com/docsifyjs/docsify/blob/c424cd544220fe0764e4be8016a011a19a1bef0c/src/themes/shared/_vars.css>), [src/themes/shared/\_mq.css](<https://github.com/docsifyjs/docsify/blob/c424cd544220fe0764e4be8016a011a19a1bef0c/src/themes/shared/_mq.css>), [src/themes/shared/\_app.css](<https://github.com/docsifyjs/docsify/blob/c424cd544220fe0764e4be8016a011a19a1bef0c/src/themes/shared/_app.css>), [docs/index.html](<https://github.com/docsifyjs/docsify/blob/c424cd544220fe0764e4be8016a011a19a1bef0c/docs/index.html>).
+
 ## DevDocs (trình duyệt tài liệu API) (9/10)
 
 **Là khuôn chuẩn cho:** khuôn trang tài liệu lập trình kiểu ứng dụng một trang: header cố định có ô tìm kiếm, sidebar cây tài liệu, vùng nội dung, chủ đề sáng/tối bằng biến CSS
 
 [liên kết](https://github.com/freeCodeCamp/devdocs) · `freeCodeCamp/devdocs` · license: MPL-2.0 (LICENSE ở gốc kho; kèm file COPYRIGHT) · ★ 39.732 (2026-12-18) · đọc mã tại `55e9fce9`
+
+Hồ sơ đầy đủ trong kho: [freecodecamp-devdocs](../16-docs-tools/README.md#anhkysuai-freecodecamp-devdocs).
 
 **Vì sao hay:**
 
@@ -56,6 +62,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Giấy phép MPL-2.0 (copyleft theo từng file): không chép file nguyên văn vào dự án đóng mà không đọc điều kiện; có thêm file COPYRIGHT. Không sao chép logo, tên DevDocs, icon bộ tài liệu của bên thứ ba trong pages/ và public/. Chỉ đọc cấu trúc SCSS/ERB, chưa chạy ứng dụng nên chưa kiểm hiệu năng tìm kiếm.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `assets/stylesheets/global/_variables.scss`, `assets/stylesheets/global/_variables-light.scss`, `assets/stylesheets/global/_variables-dark.scss`, `assets/stylesheets/global/_mixins.scss`, `assets/stylesheets/components/_app.scss`, `assets/stylesheets/components/_sidebar.scss`, `views/app.erb`.
+
+Nguồn ghim: [assets/stylesheets/global/\_variables.scss](<https://github.com/freeCodeCamp/devdocs/blob/55e9fce9002af50793b0134545e21e28c93c1c64/assets/stylesheets/global/_variables.scss>), [assets/stylesheets/global/\_variables-light.scss](<https://github.com/freeCodeCamp/devdocs/blob/55e9fce9002af50793b0134545e21e28c93c1c64/assets/stylesheets/global/_variables-light.scss>), [assets/stylesheets/global/\_variables-dark.scss](<https://github.com/freeCodeCamp/devdocs/blob/55e9fce9002af50793b0134545e21e28c93c1c64/assets/stylesheets/global/_variables-dark.scss>), [assets/stylesheets/global/\_mixins.scss](<https://github.com/freeCodeCamp/devdocs/blob/55e9fce9002af50793b0134545e21e28c93c1c64/assets/stylesheets/global/_mixins.scss>).
 
 ## MkDocs theme mặc định (template Jinja + Bootstrap) (9/10)
 
@@ -84,6 +92,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `mkdocs/themes/mkdocs/base.html`, `mkdocs/themes/mkdocs/mkdocs_theme.yml`, `mkdocs/themes/mkdocs/js/darkmode.js`, `mkdocs/themes/mkdocs/css/base.css`, `LICENSE`.
 
+Nguồn ghim: [mkdocs/themes/mkdocs/base.html](<https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/mkdocs/themes/mkdocs/base.html>), [mkdocs/themes/mkdocs/mkdocs\_theme.yml](<https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/mkdocs/themes/mkdocs/mkdocs_theme.yml>), [mkdocs/themes/mkdocs/js/darkmode.js](<https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/mkdocs/themes/mkdocs/js/darkmode.js>), [mkdocs/themes/mkdocs/css/base.css](<https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/mkdocs/themes/mkdocs/css/base.css>).
+
 ## Nextra docs theme (Next.js + Tailwind) (9/10)
 
 **Là khuôn chuẩn cho:** khuôn trang tài liệu Next.js với sidebar thu gọn, mục lục dính, skip-nav, Tailwind có tiền tố
@@ -110,11 +120,15 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/nextra-theme-docs/src/style.css`, `packages/nextra-theme-docs/src/layout.tsx`, `packages/nextra-theme-docs/src/components/sidebar.tsx`, `packages/nextra-theme-docs/src/components/toc.tsx`.
 
+Nguồn ghim: [packages/nextra-theme-docs/src/style.css](<https://github.com/shuding/nextra/blob/d6e80e1dd627b781429a6ee989b15ebba688c8ea/packages/nextra-theme-docs/src/style.css>), [packages/nextra-theme-docs/src/layout.tsx](<https://github.com/shuding/nextra/blob/d6e80e1dd627b781429a6ee989b15ebba688c8ea/packages/nextra-theme-docs/src/layout.tsx>), [packages/nextra-theme-docs/src/components/sidebar.tsx](<https://github.com/shuding/nextra/blob/d6e80e1dd627b781429a6ee989b15ebba688c8ea/packages/nextra-theme-docs/src/components/sidebar.tsx>), [packages/nextra-theme-docs/src/components/toc.tsx](<https://github.com/shuding/nextra/blob/d6e80e1dd627b781429a6ee989b15ebba688c8ea/packages/nextra-theme-docs/src/components/toc.tsx>).
+
 ## Starlight (bố cục và token trang tài liệu Astro) (9/10)
 
 **Là khuôn chuẩn cho:** khuôn trang tài liệu hai cột sidebar + mục lục, bộ token --sl-\* có sáng/tối, skip link, ghi đè từng thành phần
 
 [liên kết](https://github.com/withastro/starlight/tree/38ba094af1d8ce0568a3c4ebe75d30bb953e251b/packages/starlight) · `withastro/starlight` · license: MIT (LICENSE: Astro contributors) · ★ 9.757 (2026-12-18) · đọc mã tại `38ba094a`
+
+Hồ sơ đầy đủ trong kho: [starlight](../16-docs-tools/README.md#ch-starlight).
 
 **Vì sao hay:**
 
@@ -136,6 +150,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không sao chép logo/biểu tượng Astro, bản dịch trong translations/ hoặc nội dung docs; chỉ đọc mã, chưa chạy dựng site. Starlight là framework nên đừng chép trọn kiến trúc plugin cho site nhỏ.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/starlight/src/style/props.css`, `packages/starlight/src/components/Page.astro`, `packages/starlight/src/components/SkipLink.astro`, `packages/starlight/src/style/layers.css`.
+
+Nguồn ghim: [packages/starlight/src/style/props.css](<https://github.com/withastro/starlight/blob/38ba094af1d8ce0568a3c4ebe75d30bb953e251b/packages/starlight/src/style/props.css>), [packages/starlight/src/components/Page.astro](<https://github.com/withastro/starlight/blob/38ba094af1d8ce0568a3c4ebe75d30bb953e251b/packages/starlight/src/components/Page.astro>), [packages/starlight/src/components/SkipLink.astro](<https://github.com/withastro/starlight/blob/38ba094af1d8ce0568a3c4ebe75d30bb953e251b/packages/starlight/src/components/SkipLink.astro>), [packages/starlight/src/style/layers.css](<https://github.com/withastro/starlight/blob/38ba094af1d8ce0568a3c4ebe75d30bb953e251b/packages/starlight/src/style/layers.css>).
 
 ## Hugo Book (theme docs 3 cột, CSS thuần) (9/10)
 
@@ -164,6 +180,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `layouts/baseof.html`, `assets/styles/variables.css`, `assets/styles/themes.css`, `assets/styles/book.css`, `layouts/_partials/docs/menu.html`.
 
+Nguồn ghim: [layouts/baseof.html](<https://github.com/alex-shpak/hugo-book/blob/fb4c9f48c5a3b37005b9cca573347ff8dcef95de/layouts/baseof.html>), [assets/styles/variables.css](<https://github.com/alex-shpak/hugo-book/blob/fb4c9f48c5a3b37005b9cca573347ff8dcef95de/assets/styles/variables.css>), [assets/styles/themes.css](<https://github.com/alex-shpak/hugo-book/blob/fb4c9f48c5a3b37005b9cca573347ff8dcef95de/assets/styles/themes.css>), [assets/styles/book.css](<https://github.com/alex-shpak/hugo-book/blob/fb4c9f48c5a3b37005b9cca573347ff8dcef95de/assets/styles/book.css>), [layouts/\_partials/docs/menu.html](<https://github.com/alex-shpak/hugo-book/blob/fb4c9f48c5a3b37005b9cca573347ff8dcef95de/layouts/_partials/docs/menu.html>).
+
 ## Docsy (theme tài liệu mã nguồn mở của Google) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang devdocs đầy đủ: navbar, sidebar cây, mục lục scrollspy, blog, cộng đồng, chế độ sáng tối, xuất llms.txt
@@ -191,6 +209,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `theme/layouts/baseof.html`, `theme/layouts/docs/baseof.html`, `theme/assets/scss/td/_variables.scss`, `theme/layouts/_partials/dark-mode-config.html`, `theme/assets/scss/td/_sidebar-tree.scss`.
 
+Nguồn ghim: [theme/layouts/baseof.html](<https://github.com/docsy/docsy/blob/78088fb56c7198eb13a24bc525025c9ff1b6e4be/theme/layouts/baseof.html>), [theme/layouts/docs/baseof.html](<https://github.com/docsy/docsy/blob/78088fb56c7198eb13a24bc525025c9ff1b6e4be/theme/layouts/docs/baseof.html>), [theme/assets/scss/td/\_variables.scss](<https://github.com/docsy/docsy/blob/78088fb56c7198eb13a24bc525025c9ff1b6e4be/theme/assets/scss/td/_variables.scss>), [theme/layouts/\_partials/dark-mode-config.html](<https://github.com/docsy/docsy/blob/78088fb56c7198eb13a24bc525025c9ff1b6e4be/theme/layouts/_partials/dark-mode-config.html>), [theme/assets/scss/td/\_sidebar-tree.scss](<https://github.com/docsy/docsy/blob/78088fb56c7198eb13a24bc525025c9ff1b6e4be/theme/assets/scss/td/_sidebar-tree.scss>).
+
 ## docmd (bộ giao diện docs EJS với palette đổi được) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang devdocs tĩnh sinh từ Markdown với token màu phẳng, sáu palette nhấn và tải CSS theo nhu cầu
@@ -215,6 +235,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Tệp CSS chính 7518 dòng, đừng chép nguyên; header yêu cầu giữ dòng [docmd-source]. Font IBM Plex tải từ Google Fonts, kiểm điều kiện riêng. Chưa chạy trình dựng nên chưa thấy hình thực.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/ui/assets/css/docmd-main.css`, `packages/ui/assets/css/docmd-palettes.css`, `packages/ui/templates/layout.ejs`, `packages/ui/templates/navigation.ejs`.
+
+Nguồn ghim: [packages/ui/assets/css/docmd-main.css](<https://github.com/docmd-io/docmd/blob/1173d104b1bdc8cee43c4f905b868208dd9edd95/packages/ui/assets/css/docmd-main.css>), [packages/ui/assets/css/docmd-palettes.css](<https://github.com/docmd-io/docmd/blob/1173d104b1bdc8cee43c4f905b868208dd9edd95/packages/ui/assets/css/docmd-palettes.css>), [packages/ui/templates/layout.ejs](<https://github.com/docmd-io/docmd/blob/1173d104b1bdc8cee43c4f905b868208dd9edd95/packages/ui/templates/layout.ejs>), [packages/ui/templates/navigation.ejs](<https://github.com/docmd-io/docmd/blob/1173d104b1bdc8cee43c4f905b868208dd9edd95/packages/ui/templates/navigation.ejs>).
 
 ## RapiDoc Portal (cổng tài liệu API trên Astro Starlight) (8/10)
 
@@ -242,6 +264,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/rapidoc-portal/src/components/PortalLayout.astro`, `packages/rapidoc-portal/src/components/theme-script.js`, `packages/rapidoc-portal/src/components/PortalHero.astro`, `packages/rapidoc-portal/src/styles/portal-theme.css`.
 
+Nguồn ghim: [packages/rapidoc-portal/src/components/PortalLayout.astro](<https://github.com/rapi-doc/RapiDoc/blob/7c4fedf627626fad6bf825f96b6d03918c6fade1/packages/rapidoc-portal/src/components/PortalLayout.astro>), [packages/rapidoc-portal/src/components/theme-script.js](<https://github.com/rapi-doc/RapiDoc/blob/7c4fedf627626fad6bf825f96b6d03918c6fade1/packages/rapidoc-portal/src/components/theme-script.js>), [packages/rapidoc-portal/src/components/PortalHero.astro](<https://github.com/rapi-doc/RapiDoc/blob/7c4fedf627626fad6bf825f96b6d03918c6fade1/packages/rapidoc-portal/src/components/PortalHero.astro>), [packages/rapidoc-portal/src/styles/portal-theme.css](<https://github.com/rapi-doc/RapiDoc/blob/7c4fedf627626fad6bf825f96b6d03918c6fade1/packages/rapidoc-portal/src/styles/portal-theme.css>).
+
 ## Lotus Docs (docs Hugo kèm trang chủ điều khiển bằng dữ liệu) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang chủ và tài liệu cho sản phẩm dev: các khối landing bật tắt bằng data/landing.yaml, sidebar và mục lục cuộn, bảng màu HSL
@@ -267,6 +291,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Không chép ảnh trong assets/images (logo, screenshot, gradient) hay chữ nội dung. Breakpoint theo Bootstrap 5; có nhiều lồng div sâu trong baseof. Chưa chạy site.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `data/landing.yaml`, `layouts/partials/landing/hero.html`, `assets/docs/scss/_variables.scss`, `layouts/docs/baseof.html`, `assets/docs/scss/custom/structure/_sidebar.scss`.
+
+Nguồn ghim: [data/landing.yaml](<https://github.com/colinwilson/lotusdocs/blob/3d1639d13e4a4dd26e1311e9de90ad541b1048a4/data/landing.yaml>), [layouts/partials/landing/hero.html](<https://github.com/colinwilson/lotusdocs/blob/3d1639d13e4a4dd26e1311e9de90ad541b1048a4/layouts/partials/landing/hero.html>), [assets/docs/scss/\_variables.scss](<https://github.com/colinwilson/lotusdocs/blob/3d1639d13e4a4dd26e1311e9de90ad541b1048a4/assets/docs/scss/_variables.scss>), [layouts/docs/baseof.html](<https://github.com/colinwilson/lotusdocs/blob/3d1639d13e4a4dd26e1311e9de90ad541b1048a4/layouts/docs/baseof.html>), [assets/docs/scss/custom/structure/\_sidebar.scss](<https://github.com/colinwilson/lotusdocs/blob/3d1639d13e4a4dd26e1311e9de90ad541b1048a4/assets/docs/scss/custom/structure/_sidebar.scss>).
 
 ## styled-components website (Next.js, token oklch, không nháy theme) (8/10)
 
@@ -295,6 +321,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `app/layout.tsx`, `app/theme-base.css`, `utils/theme.ts`, `components/GlobalStyles.tsx`, `components/DocsLayout.tsx`.
 
+Nguồn ghim: [app/layout.tsx](<https://github.com/styled-components/styled-components-website/blob/d388f14aaf73389b1bb7fed0cdc671ad6bce1c76/app/layout.tsx>), [app/theme-base.css](<https://github.com/styled-components/styled-components-website/blob/d388f14aaf73389b1bb7fed0cdc671ad6bce1c76/app/theme-base.css>), [utils/theme.ts](<https://github.com/styled-components/styled-components-website/blob/d388f14aaf73389b1bb7fed0cdc671ad6bce1c76/utils/theme.ts>), [components/GlobalStyles.tsx](<https://github.com/styled-components/styled-components-website/blob/d388f14aaf73389b1bb7fed0cdc671ad6bce1c76/components/GlobalStyles.tsx>), [components/DocsLayout.tsx](<https://github.com/styled-components/styled-components-website/blob/d388f14aaf73389b1bb7fed0cdc671ad6bce1c76/components/DocsLayout.tsx>).
+
 ## Hugo Geekdoc (theme docs chú trọng truy cập, SCSS biến !default) (8/10)
 
 **Là khuôn chuẩn cho:** khuôn trang devdocs có skip-link, menu mobile bằng checkbox kèm inert/aria, và thang khoảng cách/chữ đặt tên theo px
@@ -321,6 +349,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `layouts/_default/baseof.html`, `src/js/accessibility.js`, `src/sass/_defaults.scss`, `src/sass/_mobile.scss`.
 
+Nguồn ghim: [layouts/\_default/baseof.html](<https://github.com/thegeeklab/hugo-geekdoc/blob/f3b3d2cfcb08d555e8210d15973d9c408717f4c5/layouts/_default/baseof.html>), [src/js/accessibility.js](<https://github.com/thegeeklab/hugo-geekdoc/blob/f3b3d2cfcb08d555e8210d15973d9c408717f4c5/src/js/accessibility.js>), [src/sass/\_defaults.scss](<https://github.com/thegeeklab/hugo-geekdoc/blob/f3b3d2cfcb08d555e8210d15973d9c408717f4c5/src/sass/_defaults.scss>), [src/sass/\_mobile.scss](<https://github.com/thegeeklab/hugo-geekdoc/blob/f3b3d2cfcb08d555e8210d15973d9c408717f4c5/src/sass/_mobile.scss>).
+
 ## Azure API Management developer portal (danh mục API, console thử gọi) (7/10)
 
 **Là khuôn chuẩn cho:** khuôn trang cổng dev cho API: danh sách API dạng thẻ có tìm kiếm và nhóm theo tag, chi tiết thao tác, console thử gọi
@@ -345,6 +375,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Mã dùng Knockout và công cụ Paperbits, khó dùng lại nguyên khối; chỉ học bố cục và trạng thái. Không dùng tên/nhãn hiệu Microsoft hay Azure, font OpenSans và ảnh trong themes/designer. Phần React trong operation-console chưa đọc.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `src/components/apis/list-of-apis/ko/runtime/api-list-tiles.html`, `src/components/operations/operation-details/ko/runtime/operation-console.html`, `src/themes/website/styles/styles.scss`, `src/themes/website/styles/variables.scss`, `src/themes/website/styles/layouts.scss`.
+
+Nguồn ghim: [src/components/apis/list-of-apis/ko/runtime/api-list-tiles.html](<https://github.com/Azure/api-management-developer-portal/blob/c2ef2bdf1c3a9c4a70735e82802e2b256f68fa6a/src/components/apis/list-of-apis/ko/runtime/api-list-tiles.html>), [src/components/operations/operation-details/ko/runtime/operation-console.html](<https://github.com/Azure/api-management-developer-portal/blob/c2ef2bdf1c3a9c4a70735e82802e2b256f68fa6a/src/components/operations/operation-details/ko/runtime/operation-console.html>), [src/themes/website/styles/styles.scss](<https://github.com/Azure/api-management-developer-portal/blob/c2ef2bdf1c3a9c4a70735e82802e2b256f68fa6a/src/themes/website/styles/styles.scss>), [src/themes/website/styles/variables.scss](<https://github.com/Azure/api-management-developer-portal/blob/c2ef2bdf1c3a9c4a70735e82802e2b256f68fa6a/src/themes/website/styles/variables.scss>), [src/themes/website/styles/layouts.scss](<https://github.com/Azure/api-management-developer-portal/blob/c2ef2bdf1c3a9c4a70735e82802e2b256f68fa6a/src/themes/website/styles/layouts.scss>).
 
 ## Aria Docs (site docs Next.js + MDX + OpenAPI, token zinc) (7/10)
 
@@ -372,6 +404,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `apps/web/app/site.css`, `apps/web/app/(docs)/layout.tsx`, `apps/web/components/docs-sidebar.tsx`, `apps/web/contents/docs/_meta.json`, `apps/web/app/llms.txt/route.ts`, `apps/web/app/layout.tsx`.
 
+Nguồn ghim: [apps/web/app/site.css](<https://github.com/nisabmohd/aria-docs/blob/1c42316346faf412329ddc3139e174ab4d543b61/apps/web/app/site.css>), [apps/web/app/(docs)/layout.tsx](<https://github.com/nisabmohd/aria-docs/blob/1c42316346faf412329ddc3139e174ab4d543b61/apps/web/app/(docs)/layout.tsx>), [apps/web/components/docs-sidebar.tsx](<https://github.com/nisabmohd/aria-docs/blob/1c42316346faf412329ddc3139e174ab4d543b61/apps/web/components/docs-sidebar.tsx>), [apps/web/contents/docs/\_meta.json](<https://github.com/nisabmohd/aria-docs/blob/1c42316346faf412329ddc3139e174ab4d543b61/apps/web/contents/docs/_meta.json>), [apps/web/app/llms.txt/route.ts](<https://github.com/nisabmohd/aria-docs/blob/1c42316346faf412329ddc3139e174ab4d543b61/apps/web/app/llms.txt/route.ts>).
+
 ## Doks (khung site docs Hugo mỏng, cấu hình bằng cờ) (6/10)
 
 **Là khuôn chuẩn cho:** khuôn starter devdocs: theme chính ở gói npm, dự án chỉ giữ trang chủ, cấu hình cờ và điểm ghi đè
@@ -396,6 +430,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Phần layout/SCSS thật nằm ở @thulite/doks-core, không có trong repo này nên chưa đọc được; chỉ học cấu trúc cấu hình và trang chủ. Không chép ảnh trong images/ hay nội dung content/.
 
 Điểm: nổi tiếng 1/3 · chất lượng 2/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `layouts/home.html`, `config/_default/params.toml`, `config/_default/module.toml`, `config/_default/hugo.toml`.
+
+Nguồn ghim: [layouts/home.html](<https://github.com/thuliteio/doks/blob/262fbe7006114a78dfc3750d9d7ba7cfbb6c3ee4/layouts/home.html>), [config/\_default/params.toml](<https://github.com/thuliteio/doks/blob/262fbe7006114a78dfc3750d9d7ba7cfbb6c3ee4/config/_default/params.toml>), [config/\_default/module.toml](<https://github.com/thuliteio/doks/blob/262fbe7006114a78dfc3750d9d7ba7cfbb6c3ee4/config/_default/module.toml>), [config/\_default/hugo.toml](<https://github.com/thuliteio/doks/blob/262fbe7006114a78dfc3750d9d7ba7cfbb6c3ee4/config/_default/hugo.toml>).
 
 ## Compose (theme docs Hugo, chế độ sáng/tối/auto bằng biến) (6/10)
 
@@ -423,6 +459,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `assets/sass/_variables.sass`, `layouts/baseof.html`, `layouts/_partials/sidebar.html`, `layouts/_shortcodes/grid.html`, `assets/js/mode.js`.
 
+Nguồn ghim: [assets/sass/\_variables.sass](<https://github.com/onweru/compose/blob/0425a8b9c807a01dac7e4fe9b8475a55ecdbe8d5/assets/sass/_variables.sass>), [layouts/baseof.html](<https://github.com/onweru/compose/blob/0425a8b9c807a01dac7e4fe9b8475a55ecdbe8d5/layouts/baseof.html>), [layouts/\_partials/sidebar.html](<https://github.com/onweru/compose/blob/0425a8b9c807a01dac7e4fe9b8475a55ecdbe8d5/layouts/_partials/sidebar.html>), [layouts/\_shortcodes/grid.html](<https://github.com/onweru/compose/blob/0425a8b9c807a01dac7e4fe9b8475a55ecdbe8d5/layouts/_shortcodes/grid.html>), [assets/js/mode.js](<https://github.com/onweru/compose/blob/0425a8b9c807a01dac7e4fe9b8475a55ecdbe8d5/assets/js/mode.js>).
+
 ## Nextjs Nextra Starter (docs song ngữ Nextra 4, Tailwind 4) (6/10)
 
 **Là khuôn chuẩn cho:** khuôn starter docs/landing trên Nextra: route [lang], từ điển i18n có kiểu, banner, navbar, footer, theme class
@@ -448,3 +486,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Layout có canonical trỏ cứng về URL repo, có hàm BaiduTrack rỗng và ThirdPartyScripts: sửa trước khi dùng. Các thành phần Aceternity (flip-words, card-hover-effect, link-preview) có điều kiện riêng của nguồn gốc, kiểm trước. Không chép nội dung zh/en.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 1/2 · quyền dùng 2/2. Đã đọc: `src/app/[lang]/layout.tsx`, `src/app/_dictionaries/get-dictionary.ts`, `src/components/MotionWrapper/FadeIn.tsx`, `src/app/[lang]/styles/index.css`.
+
+Nguồn ghim: [src/app/\\[lang\\]/layout.tsx](<https://github.com/pdsuwwz/nextjs-nextra-starter/blob/05b8bd442637ef59c888aa0283283af27d8b3b90/src/app/[lang]/layout.tsx>), [src/app/\_dictionaries/get-dictionary.ts](<https://github.com/pdsuwwz/nextjs-nextra-starter/blob/05b8bd442637ef59c888aa0283283af27d8b3b90/src/app/_dictionaries/get-dictionary.ts>), [src/components/MotionWrapper/FadeIn.tsx](<https://github.com/pdsuwwz/nextjs-nextra-starter/blob/05b8bd442637ef59c888aa0283283af27d8b3b90/src/components/MotionWrapper/FadeIn.tsx>), [src/app/\\[lang\\]/styles/index.css](<https://github.com/pdsuwwz/nextjs-nextra-starter/blob/05b8bd442637ef59c888aa0283283af27d8b3b90/src/app/[lang]/styles/index.css>).

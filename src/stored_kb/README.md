@@ -24,13 +24,14 @@ for it in lib.search("memory", group="ai-agents", min_score=8, reuse="permissive
 print(lib.compare(["langgraph", "pydanticai"]))
 print(lib.checklist("langgraph"))
 
-# mẫu để bắt chước: type = ui | prompt | code | motion
+# mẫu để bắt chước; type: ui, prompt, code, motion, docs, api, ops, test, data, security, a11y, cli, db, mobile, game, obs, edu, site
 for e in lib.exemplars("spring", type="motion", reuse="permissive"):
     print(e["score"], e["name"], e["learn"][0])
 ```
 
-- `search(query, group=, category=, min_score=6, reuse="any"|"open"|"permissive", min_evidence=0|3|4, exclude_flagged=False, limit=20)`: mọi từ khóa phải khớp; không phân biệt dấu tiếng Việt.
-- `exemplars(query="", type=None, min_score=6, reuse="any", limit=20)`: mẫu tham khảo (dict có `why_good`, `learn`, `apply`, `avoid`, `license`, `verified_ref`, `sources`, `score`); `reuse="permissive"` loại mẫu có license riêng hoặc có điều kiện.
+- `search(query, group=, category=, min_score=6, reuse="any"|"open"|"permissive", min_evidence=0|3|4, exclude_flagged=False, limit=20)`: mọi từ khóa phải khớp từ đầu từ; ở tên và id thì khớp cuối từ cũng được (từ 3 chữ cái), giữa từ cũng được nhưng xếp sau (từ 4 chữ cái); không phân biệt dấu tiếng Việt.
+- `exemplars(query="", type=None, industry=None, min_score=None, reuse="any", limit=20)`: mẫu tham khảo; `min_score=None` là ngưỡng của kho (6, riêng website chỉ tham khảo bố cục là 5) (dict có `why_good`, `learn`, `apply`, `avoid`, `license`, `verified_ref`, `sources`, `score`); `reuse="permissive"` loại mẫu có license riêng hoặc có điều kiện.
+- Tên nhóm, danh mục, loại, ngành gõ sai thì báo `ValueError` (CLI thoát mã 2) kèm danh sách tên đúng, không trả danh sách rỗng. Danh mục đúng tên mà chưa có hồ sơ từ 6 điểm thì trả danh sách rỗng.
 - `get(id)`, `groups()`, `categories(group=None)`, `compare(ids)`, `checklist(id)`.
 - Mỗi mục có `score`, `breakdown` (applicability, evidence, rights, risk), `flags`, `license`, `verified_ref`, `profile_url`.
 

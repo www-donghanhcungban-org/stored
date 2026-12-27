@@ -32,6 +32,8 @@ Hồ sơ đầy đủ trong kho: [shadcn-ui](../06-ui-ux-design/README.md#ch-sha
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `apps/v4/app/globals.css`, `apps/v4/registry/new-york-v4/ui/button.tsx`, `LICENSE.md`.
 
+Nguồn ghim: [apps/v4/app/globals.css](<https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/apps/v4/app/globals.css>), [apps/v4/registry/new-york-v4/ui/button.tsx](<https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/apps/v4/registry/new-york-v4/ui/button.tsx>), [LICENSE.md](<https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/LICENSE.md>).
+
 ## Ant Design: seed token, thuật toán dẫn xuất (default/dark/compact) và token theo thành phần (10/10)
 
 **Là khuôn chuẩn cho:** Khuôn theme 3 tầng: seed token -> map token do hàm thuật toán sinh ra -> token riêng từng thành phần; đổi dark/compact bằng cách thay thuật toán, không sửa thành phần.
@@ -60,6 +62,8 @@ Hồ sơ đầy đủ trong kho: [ant-design](../06-ui-ux-design/README.md#ch-an
 **Tránh/giới hạn:** Không sao chép bảng màu preset hay tên thương hiệu Ant. Hệ thống cssinjs (@ant-design/cssinjs) là gói ngoài chưa đọc. Không có chạy thử; chỉ đọc mã. Cấu trúc gắn chặt với CSS-in-JS nên áp sang CSS thuần/Tailwind cần chuyển đổi.
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `components/theme/themes/seed.ts`, `components/theme/themes/default/theme.ts`, `components/theme/themes/dark/index.ts`, `components/theme/themes/compact/index.ts`, `components/theme/themes/shared/genFontSizes.ts`, `components/theme/themes/shared/genSizeMapToken.ts`, `components/theme/interface/components.ts`, `components/theme/index.tsx`, `LICENSE`.
+
+Nguồn ghim: [components/theme/themes/seed.ts](<https://github.com/ant-design/ant-design/blob/91577df9e828e076122cba89bccd28ee2dda8635/components/theme/themes/seed.ts>), [components/theme/themes/dark/index.ts](<https://github.com/ant-design/ant-design/blob/91577df9e828e076122cba89bccd28ee2dda8635/components/theme/themes/dark/index.ts>), [components/theme/themes/compact/index.ts](<https://github.com/ant-design/ant-design/blob/91577df9e828e076122cba89bccd28ee2dda8635/components/theme/themes/compact/index.ts>), [components/theme/themes/shared/genSizeMapToken.ts](<https://github.com/ant-design/ant-design/blob/91577df9e828e076122cba89bccd28ee2dda8635/components/theme/themes/shared/genSizeMapToken.ts>), [components/theme/themes/shared/genFontSizes.ts](<https://github.com/ant-design/ant-design/blob/91577df9e828e076122cba89bccd28ee2dda8635/components/theme/themes/shared/genFontSizes.ts>), [components/theme/interface/components.ts](<https://github.com/ant-design/ant-design/blob/91577df9e828e076122cba89bccd28ee2dda8635/components/theme/interface/components.ts>).
 
 ## Vuetify: theme composable, defaults theo cây thành phần và biến Sass !default của VBtn (10/10)
 
@@ -90,6 +94,8 @@ Hồ sơ đầy đủ trong kho: [vuetify](../06-ui-ux-design/README.md#ch-vueti
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/vuetify/src/composables/theme.ts`, `packages/vuetify/src/composables/defaults.ts`, `packages/vuetify/src/components/VBtn/_variables.scss`, `packages/vuetify/LICENSE.md`.
 
+Nguồn ghim: [packages/vuetify/src/composables/theme.ts](<https://github.com/vuetifyjs/vuetify/blob/c61165868763ea356bd8d300163ae8854142ca7e/packages/vuetify/src/composables/theme.ts>), [packages/vuetify/src/composables/defaults.ts](<https://github.com/vuetifyjs/vuetify/blob/c61165868763ea356bd8d300163ae8854142ca7e/packages/vuetify/src/composables/defaults.ts>), [packages/vuetify/src/components/VBtn/\_variables.scss](<https://github.com/vuetifyjs/vuetify/blob/c61165868763ea356bd8d300163ae8854142ca7e/packages/vuetify/src/components/VBtn/_variables.scss>), [packages/vuetify/LICENSE.md](<https://github.com/vuetifyjs/vuetify/blob/c61165868763ea356bd8d300163ae8854142ca7e/packages/vuetify/LICENSE.md>).
+
 ## Mantine: biến CSS sinh tự động, Button module CSS, focus và giảm chuyển động (10/10)
 
 **Là khuôn chuẩn cho:** Thư viện React có theme object sinh ra biến CSS, component dùng CSS Modules với biến cục bộ theo cỡ, và tiện ích focus/giảm chuyển động dùng chung.
@@ -117,6 +123,8 @@ Hồ sơ đầy đủ trong kho: [mantine](../06-ui-ux-design/README.md#ch-manti
 **Tránh/giới hạn:** MIT (Copyright Vitaly Rtishchev). Chưa đọc được CONTEXT.md (file thiếu nội dung trong clone). Nhiều màu và biến thể trong file sinh; không chép hàng loạt. Cần postcss-preset-mantine để dùng mixin (@mixin light/dark, rem()).
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `packages/@mantine/core/src/components/Button/Button.module.css`, `packages/@mantine/core/src/core/MantineProvider/default-css-variables.css`, `packages/@mantine/core/src/core/MantineProvider/global.css`, `packages/@mantine/core/src/core/MantineProvider/color-functions/get-auto-contrast-value/get-auto-contrast-value.ts`, `LICENSE`.
+
+Nguồn ghim: [packages/@mantine/core/src/components/Button/Button.module.css](<https://github.com/mantinedev/mantine/blob/37ed02841d90d949e612dabf3413c03c16dd1223/packages/@mantine/core/src/components/Button/Button.module.css>), [packages/@mantine/core/src/core/MantineProvider/default-css-variables.css](<https://github.com/mantinedev/mantine/blob/37ed02841d90d949e612dabf3413c03c16dd1223/packages/@mantine/core/src/core/MantineProvider/default-css-variables.css>), [packages/@mantine/core/src/core/MantineProvider/global.css](<https://github.com/mantinedev/mantine/blob/37ed02841d90d949e612dabf3413c03c16dd1223/packages/@mantine/core/src/core/MantineProvider/global.css>), [AGENTS.md](<https://github.com/mantinedev/mantine/blob/37ed02841d90d949e612dabf3413c03c16dd1223/AGENTS.md>).
 
 ## Fluent UI v9 react-button: tách hook state, slot, style hook Griffel dùng token (10/10)
 
@@ -147,6 +155,8 @@ Hồ sơ đầy đủ trong kho: [fluent-ui](../06-ui-ux-design/README.md#ch-flu
 
 Điểm: nổi tiếng 3/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/react-components/react-button/library/src/components/Button/Button.tsx`, `packages/react-components/react-button/library/src/components/Button/useButton.ts`, `packages/react-components/react-button/library/src/components/Button/useButtonStyles.styles.ts`, `LICENSE`.
 
+Nguồn ghim: [packages/react-components/react-button/library/src/components/Button/Button.tsx](<https://github.com/microsoft/fluentui/blob/ec1e636931db09cf6e2138af77e8f6835ce9bc2e/packages/react-components/react-button/library/src/components/Button/Button.tsx>), [packages/react-components/react-button/library/src/components/Button/useButton.ts](<https://github.com/microsoft/fluentui/blob/ec1e636931db09cf6e2138af77e8f6835ce9bc2e/packages/react-components/react-button/library/src/components/Button/useButton.ts>), [packages/react-components/react-button/library/src/components/Button/useButtonStyles.styles.ts](<https://github.com/microsoft/fluentui/blob/ec1e636931db09cf6e2138af77e8f6835ce9bc2e/packages/react-components/react-button/library/src/components/Button/useButtonStyles.styles.ts>), [LICENSE](<https://github.com/microsoft/fluentui/blob/ec1e636931db09cf6e2138af77e8f6835ce9bc2e/LICENSE>).
+
 ## shadcn/ui: skill luật UI cho agent (Incorrect/Correct) (9/10)
 
 **Là khuôn chuẩn cho:** Cách viết luật dựng UI cho AI agent: nguyên tắc ngắn, luật cứng có cặp ví dụ sai/đúng, tách theo chủ đề.
@@ -174,6 +184,8 @@ Hồ sơ đầy đủ trong kho: [shadcn-ui](../06-ui-ux-design/README.md#ch-sha
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `skills/shadcn/SKILL.md`, `skills/shadcn/rules/styling.md`, `skills/shadcn/design-system.md`.
 
+Nguồn ghim: [skills/shadcn/SKILL.md](<https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/skills/shadcn/SKILL.md>), [skills/shadcn/rules/styling.md](<https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/skills/shadcn/rules/styling.md>), [skills/shadcn/design-system.md](<https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/skills/shadcn/design-system.md>).
+
 ## daisyUI 5: theme bằng biến màu ngữ nghĩa OKLCH + skill cho agent (9/10)
 
 **Là khuôn chuẩn cho:** Thư viện class-name trên Tailwind: một theme là một khối biến CSS, nhiều theme đổi được bằng thuộc tính, kèm skill hướng dẫn agent dùng class.
@@ -200,6 +212,8 @@ Hồ sơ đầy đủ trong kho: [daisyui](../06-ui-ux-design/README.md#ch-daisy
 **Tránh/giới hạn:** MIT (Copyright Pouya Saadeghi). Class-name kiểu 'btn-primary' dựa vào Tailwind 4; không phù hợp stack không có Tailwind. Chưa đo tương phản của từng theme (có 30+ theme, một số màu nhạt khả nghi); chưa đọc phần focus của nút đến hết. Skill tự ghi 'phải dùng mọi lúc' là tuyên bố của tác giả.
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/daisyui/src/themes/light.css`, `packages/daisyui/src/themes/dark.css`, `packages/daisyui/src/components/button.css`, `skills/daisyui/SKILL.md`, `LICENSE`.
+
+Nguồn ghim: [packages/daisyui/src/themes/light.css](<https://github.com/saadeghi/daisyui/blob/6b542047b900ec4c5a864c8397afc7486883b8be/packages/daisyui/src/themes/light.css>), [packages/daisyui/src/themes/dark.css](<https://github.com/saadeghi/daisyui/blob/6b542047b900ec4c5a864c8397afc7486883b8be/packages/daisyui/src/themes/dark.css>), [packages/daisyui/src/components/button.css](<https://github.com/saadeghi/daisyui/blob/6b542047b900ec4c5a864c8397afc7486883b8be/packages/daisyui/src/components/button.css>), [skills/daisyui/SKILL.md](<https://github.com/saadeghi/daisyui/blob/6b542047b900ec4c5a864c8397afc7486883b8be/skills/daisyui/SKILL.md>).
 
 ## Chakra UI v3: recipe component và semantic token sáng/tối (9/10)
 
@@ -229,6 +243,8 @@ Hồ sơ đầy đủ trong kho: [chakra-ui](../06-ui-ux-design/README.md#ch-cha
 
 Điểm: nổi tiếng 3/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/react/src/theme/recipes/button.ts`, `packages/react/src/theme/semantic-tokens/colors.ts`, `LICENSE`.
 
+Nguồn ghim: [packages/react/src/theme/recipes/button.ts](<https://github.com/chakra-ui/chakra-ui/blob/11e18676a3588c8292f0b59c8048c01ef0867102/packages/react/src/theme/recipes/button.ts>), [packages/react/src/theme/semantic-tokens/colors.ts](<https://github.com/chakra-ui/chakra-ui/blob/11e18676a3588c8292f0b59c8048c01ef0867102/packages/react/src/theme/semantic-tokens/colors.ts>).
+
 ## Radix Primitives: state controlled/uncontrolled và context có phạm vi (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn viết primitive headless: hook useControllableState, createContextScope và ghép nhiều primitive nhỏ thành Dialog.
@@ -256,6 +272,8 @@ Hồ sơ đầy đủ trong kho: [radix-ui](../06-ui-ux-design/README.md#ch-radi
 **Tránh/giới hạn:** Primitive không có style; phải tự thêm. Gắn chặt với React và vài gói bên thứ ba (react-remove-scroll). Chưa chạy test. Không sao chép logo/thương hiệu Radix/WorkOS.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/react/use-controllable-state/src/use-controllable-state.tsx`, `packages/react/dialog/src/dialog.tsx`, `packages/react/context/src/create-context.tsx`, `LICENSE`.
+
+Nguồn ghim: [packages/react/use-controllable-state/src/use-controllable-state.tsx](<https://github.com/radix-ui/primitives/blob/72b4895e768dd6d54ba7e737413b0e48baad43a3/packages/react/use-controllable-state/src/use-controllable-state.tsx>), [packages/react/dialog/src/dialog.tsx](<https://github.com/radix-ui/primitives/blob/72b4895e768dd6d54ba7e737413b0e48baad43a3/packages/react/dialog/src/dialog.tsx>), [packages/react/context/src/create-context.tsx](<https://github.com/radix-ui/primitives/blob/72b4895e768dd6d54ba7e737413b0e48baad43a3/packages/react/context/src/create-context.tsx>).
 
 ## React Aria: hook hành vi và a11y (useButton, useDialog) cùng lớp i18n/locale (9/10)
 
@@ -287,6 +305,8 @@ Hồ sơ đầy đủ trong kho: [react-spectrum-react-aria](../06-ui-ux-design/
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/react-aria/src/button/useButton.ts`, `packages/react-aria/src/dialog/useDialog.ts`, `packages/react-aria/src/i18n/I18nProvider.tsx`, `packages/@react-aria/button/src/index.ts`, `packages/@react-aria/i18n/src/index.ts`, `LICENSE`.
 
+Nguồn ghim: [packages/react-aria/src/button/useButton.ts](<https://github.com/adobe/react-spectrum/blob/70a6e8fd83da6b29c052e84f14d8a1e55eca0b71/packages/react-aria/src/button/useButton.ts>), [packages/react-aria/src/dialog/useDialog.ts](<https://github.com/adobe/react-spectrum/blob/70a6e8fd83da6b29c052e84f14d8a1e55eca0b71/packages/react-aria/src/dialog/useDialog.ts>), [packages/react-aria/src/i18n/I18nProvider.tsx](<https://github.com/adobe/react-spectrum/blob/70a6e8fd83da6b29c052e84f14d8a1e55eca0b71/packages/react-aria/src/i18n/I18nProvider.tsx>), [packages/@react-aria/i18n/src/index.ts](<https://github.com/adobe/react-spectrum/blob/70a6e8fd83da6b29c052e84f14d8a1e55eca0b71/packages/@react-aria/i18n/src/index.ts>), [packages/@react-aria/button/src/index.ts](<https://github.com/adobe/react-spectrum/blob/70a6e8fd83da6b29c052e84f14d8a1e55eca0b71/packages/@react-aria/button/src/index.ts>).
+
 ## Material Web: thành phần Lit với token component có danh sách cho phép (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn web component dùng token theo từng component, mixin theme kiểm token hợp lệ và biến CSS riêng tư ở :host.
@@ -314,6 +334,8 @@ Hồ sơ đầy đủ trong kho: [material-web](../06-ui-ux-design/README.md#ch-
 **Tránh/giới hạn:** README ghi dự án ở chế độ bảo trì chờ người nhận (maintenance mode), nên cần cân nhắc độ cập nhật. Không sao chép biểu tượng, nhãn hiệu Material/Google hay icon font. Chưa chạy build/test.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `README.md`, `tokens/_md-comp-filled-button.scss`, `button/internal/_filled-button.scss`, `button/internal/button.ts`, `button/filled-button.ts`, `LICENSE`.
+
+Nguồn ghim: [tokens/\_md-comp-filled-button.scss](<https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/tokens/_md-comp-filled-button.scss>), [button/internal/\_filled-button.scss](<https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/button/internal/_filled-button.scss>), [button/internal/button.ts](<https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/button/internal/button.ts>), [README.md](<https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/README.md>).
 
 ## Carbon: token theme chuẩn DTCG, resolver và kiểm tương phản (9/10)
 
@@ -343,6 +365,8 @@ Hồ sơ đầy đủ trong kho: [carbon](../06-ui-ux-design/README.md#ch-carbon
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/themes/tokens/README.md`, `packages/themes/tokens/themes.resolver.json`, `packages/themes/tokens/themes/white/theme.tokens.json`, `packages/themes/style-dictionary/sd.config.js`, `packages/themes/src/theme-generator/validate-theme.ts`, `packages/styles/AGENTS.md`, `LICENSE`.
 
+Nguồn ghim: [packages/themes/tokens/README.md](<https://github.com/carbon-design-system/carbon/blob/23c90a80e56f998024917035c56843825e703f37/packages/themes/tokens/README.md>), [packages/themes/tokens/themes.resolver.json](<https://github.com/carbon-design-system/carbon/blob/23c90a80e56f998024917035c56843825e703f37/packages/themes/tokens/themes.resolver.json>), [packages/themes/tokens/themes/white/theme.tokens.json](<https://github.com/carbon-design-system/carbon/blob/23c90a80e56f998024917035c56843825e703f37/packages/themes/tokens/themes/white/theme.tokens.json>), [packages/themes/style-dictionary/sd.config.js](<https://github.com/carbon-design-system/carbon/blob/23c90a80e56f998024917035c56843825e703f37/packages/themes/style-dictionary/sd.config.js>), [packages/themes/src/theme-generator/validate-theme.ts](<https://github.com/carbon-design-system/carbon/blob/23c90a80e56f998024917035c56843825e703f37/packages/themes/src/theme-generator/validate-theme.ts>).
+
 ## Radix Themes: token CSS có thang tỉ lệ, bóng 6 bậc, trạng thái nút (9/10)
 
 **Là khuôn chuẩn cho:** Khuôn thư viện CSS thuần: token khoảng cách/bóng/màu tách file, component dùng :where để hạ độ ưu tiên, trạng thái nút đầy đủ.
@@ -368,6 +392,8 @@ Hồ sơ đầy đủ trong kho: [carbon](../06-ui-ux-design/README.md#ch-carbon
 **Tránh/giới hạn:** MIT (Copyright WorkOS). Màu lấy từ gói @radix-ui/colors (import ngoài, chưa đọc license gói đó). Repo đẩy lần cuối 2026-04-11, ít cập nhật hơn nhóm khác. Không chép thương hiệu Radix/WorkOS.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `packages/radix-ui-themes/src/styles/tokens/space.css`, `packages/radix-ui-themes/src/styles/tokens/scaling.css`, `packages/radix-ui-themes/src/styles/tokens/shadow.css`, `packages/radix-ui-themes/src/styles/tokens/color.css`, `packages/radix-ui-themes/src/components/button.css`, `packages/radix-ui-themes/src/components/_internal/base-button.css`, `packages/radix-ui-themes/src/components/tooltip.css`, `AGENTS.md`, `LICENSE`.
+
+Nguồn ghim: [packages/radix-ui-themes/src/styles/tokens/space.css](<https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/styles/tokens/space.css>), [packages/radix-ui-themes/src/styles/tokens/shadow.css](<https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/styles/tokens/shadow.css>), [packages/radix-ui-themes/src/components/\_internal/base-button.css](<https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/components/_internal/base-button.css>), [packages/radix-ui-themes/src/components/tooltip.css](<https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/components/tooltip.css>).
 
 ## Style Dictionary: đường ống token đa nền tảng (9/10)
 
@@ -396,6 +422,8 @@ Hồ sơ đầy đủ trong kho: [style-dictionary](../06-ui-ux-design/README.md
 **Tránh/giới hạn:** Cấu hình mặc định thiên về cấu trúc CTI nên dễ lệch khi dùng DTCG; chưa kiểm khả năng tương thích DTCG ở bản này. Chưa chạy build hay test.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `lib/enums/transformTypes.js`, `lib/common/transformGroups.js`, `lib/common/transforms.js`, `examples/advanced/multi-brand-multi-platform/build.js`, `.github/workflows/verify.yml`, `LICENSE`.
+
+Nguồn ghim: [lib/common/transformGroups.js](<https://github.com/style-dictionary/style-dictionary/blob/539ed7f8f28d01fede11122966646a3d6011f1fe/lib/common/transformGroups.js>), [lib/common/transforms.js](<https://github.com/style-dictionary/style-dictionary/blob/539ed7f8f28d01fede11122966646a3d6011f1fe/lib/common/transforms.js>), [examples/advanced/multi-brand-multi-platform/build.js](<https://github.com/style-dictionary/style-dictionary/blob/539ed7f8f28d01fede11122966646a3d6011f1fe/examples/advanced/multi-brand-multi-platform/build.js>), [.github/workflows/verify.yml](<https://github.com/style-dictionary/style-dictionary/blob/539ed7f8f28d01fede11122966646a3d6011f1fe/.github/workflows/verify.yml>).
 
 ## Primer React: quy ước CSS Modules, data-attribute biến thể và API nội dung thành phần (9/10)
 
@@ -426,6 +454,8 @@ Hồ sơ đầy đủ trong kho: [primer-react](../06-ui-ux-design/README.md#ch-
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `contributor-docs/authoring-css.md`, `contributor-docs/principles.md`, `contributor-docs/component-contents-api-patterns.md`, `packages/react/src/Button/ButtonBase.module.css`, `LICENSE`.
 
+Nguồn ghim: [contributor-docs/authoring-css.md](<https://github.com/primer/react/blob/812664d2de7be7423523f15c5a1cfa4e13ee56a7/contributor-docs/authoring-css.md>), [contributor-docs/principles.md](<https://github.com/primer/react/blob/812664d2de7be7423523f15c5a1cfa4e13ee56a7/contributor-docs/principles.md>), [contributor-docs/component-contents-api-patterns.md](<https://github.com/primer/react/blob/812664d2de7be7423523f15c5a1cfa4e13ee56a7/contributor-docs/component-contents-api-patterns.md>), [packages/react/src/Button/ButtonBase.module.css](<https://github.com/primer/react/blob/812664d2de7be7423523f15c5a1cfa4e13ee56a7/packages/react/src/Button/ButtonBase.module.css>).
+
 ## Ariakit: Button/Disclosure bằng hook + store tách lõi và lớp React (8/10)
 
 **Là khuôn chuẩn cho:** Khuôn thành phần truy cập được: hook trả props, thành phần chỉ render, trạng thái nằm trong store tách khỏi framework (lõi dùng chung cho React và Solid).
@@ -451,6 +481,8 @@ Hồ sơ đầy đủ trong kho: [primer-react](../06-ui-ux-design/README.md#ch-
 **Tránh/giới hạn:** RIGHTS: repo không có LICENSE ở gốc (API ghi null); đã đọc license ở cấp gói: packages/ariakit-store/license là MIT, Copyright (c) 2025-present Ariakit FZ-LLC, và package.json các gói ariakit-components, ariakit-react-components, ariakit-react, ariakit-store... ghi "license": "MIT"; nhưng packages/ariakit-ui và ariakit-scripts không có trường license/tệp license, và thư mục website/app/templates chưa kiểm - nên chỉ học khuôn từ các gói MIT và rights=1. Không sao chép nội dung website hay thành phần ngoài các gói MIT. Chưa đọc lõi @ariakit/components. Chưa chạy test.
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `packages/ariakit-react-components/src/button/button.tsx`, `packages/ariakit-react-components/src/button/utils.ts`, `packages/ariakit-react-components/src/disclosure/disclosure-store.ts`, `packages/ariakit-store/license`, `packages/ariakit-react-components/package.json`.
+
+Nguồn ghim: [packages/ariakit-react-components/src/button/button.tsx](<https://github.com/ariakit/ariakit/blob/aa06b6704d4524d5fdc8e5dd6e5fda07cd4ce6cc/packages/ariakit-react-components/src/button/button.tsx>), [packages/ariakit-react-components/src/button/utils.ts](<https://github.com/ariakit/ariakit/blob/aa06b6704d4524d5fdc8e5dd6e5fda07cd4ce6cc/packages/ariakit-react-components/src/button/utils.ts>), [packages/ariakit-react-components/src/disclosure/disclosure-store.ts](<https://github.com/ariakit/ariakit/blob/aa06b6704d4524d5fdc8e5dd6e5fda07cd4ce6cc/packages/ariakit-react-components/src/disclosure/disclosure-store.ts>), [packages/ariakit-store/license](<https://github.com/ariakit/ariakit/blob/aa06b6704d4524d5fdc8e5dd6e5fda07cd4ce6cc/packages/ariakit-store/license>).
 
 ## USWDS: token màu/đơn vị theo thang số + skill truy cập cho agent (8/10)
 
@@ -480,6 +512,8 @@ Hồ sơ đầy đủ trong kho: [uswds](../06-ui-ux-design/README.md#ch-uswds).
 
 Điểm: nổi tiếng 2/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `AGENTS.md`, `packages/usa-button/src/styles/_usa-button.scss`, `packages/uswds-core/src/styles/tokens/color/_blue.scss`, `packages/uswds-core/src/styles/settings/_settings-general.scss`, `.agents/skills/uswds-accessibility/SKILL.md`, `LICENSE.md`.
 
+Nguồn ghim: [packages/usa-button/src/styles/\_usa-button.scss](<https://github.com/uswds/uswds/blob/5775d507a62a81bfa28015746bcdce17bd083f8a/packages/usa-button/src/styles/_usa-button.scss>), [packages/uswds-core/src/styles/tokens/color/\_blue.scss](<https://github.com/uswds/uswds/blob/5775d507a62a81bfa28015746bcdce17bd083f8a/packages/uswds-core/src/styles/tokens/color/_blue.scss>), [.agents/skills/uswds-accessibility/SKILL.md](<https://github.com/uswds/uswds/blob/5775d507a62a81bfa28015746bcdce17bd083f8a/.agents/skills/uswds-accessibility/SKILL.md>), [LICENSE.md](<https://github.com/uswds/uswds/blob/5775d507a62a81bfa28015746bcdce17bd083f8a/LICENSE.md>).
+
 ## Primer Primitives: token JSON5 có metadata cho LLM và cổng tương phản (8/10)
 
 **Là khuôn chuẩn cho:** Cách quản trị token thiết kế: định dạng W3C, tầng base/functional, ghi đè theo chủ đề, kèm luật cho LLM và kiểm tương phản bằng cấu hình.
@@ -506,6 +540,8 @@ Hồ sơ đầy đủ trong kho: [uswds](../06-ui-ux-design/README.md#ch-uswds).
 **Tránh/giới hạn:** MIT (Copyright GitHub Inc.) cho mã/token; tên GitHub/Primer, logo và hình readme-\*.png là nhãn hiệu/asset, không dùng lại. Bộ build là Style Dictionary, chưa chạy (chỉ đọc). Sao thấp (429) nhưng là nguồn token của GitHub.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `AGENTS.md`, `DESIGN_TOKENS_GUIDE.md`, `src/tokens/functional/color/fgColor.json5`, `src/tokens/functional/motion/motion.json5`, `scripts/colorContrast.config.ts`, `contributor-docs/agents/token-authoring.md`, `LICENSE`.
+
+Nguồn ghim: [DESIGN\_TOKENS\_GUIDE.md](<https://github.com/primer/primitives/blob/98abf5c5801d7bc3c4f0b5fd8479dfc91eaa350f/DESIGN_TOKENS_GUIDE.md>), [src/tokens/functional/color/fgColor.json5](<https://github.com/primer/primitives/blob/98abf5c5801d7bc3c4f0b5fd8479dfc91eaa350f/src/tokens/functional/color/fgColor.json5>), [scripts/colorContrast.config.ts](<https://github.com/primer/primitives/blob/98abf5c5801d7bc3c4f0b5fd8479dfc91eaa350f/scripts/colorContrast.config.ts>), [src/tokens/functional/motion/motion.json5](<https://github.com/primer/primitives/blob/98abf5c5801d7bc3c4f0b5fd8479dfc91eaa350f/src/tokens/functional/motion/motion.json5>).
 
 ## GOV.UK Frontend: khuôn một component (nút) (7/10)
 
@@ -534,3 +570,5 @@ Hồ sơ đầy đủ trong kho: [gov-uk-frontend](../06-ui-ux-design/README.md#
 **Tránh/giới hạn:** Không sao chép nhận diện GOV.UK (logo Crown, huy hiệu, phông Transport, màu thương hiệu): thương hiệu và Crown Copyright có điều kiện riêng. Template phụ thuộc Nunjucks. Chưa chạy test.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `packages/govuk-frontend/src/govuk/components/button/button.yaml`, `packages/govuk-frontend/src/govuk/components/button/template.njk`, `packages/govuk-frontend/src/govuk/components/button/button.mjs`, `packages/govuk-frontend/src/govuk/components/button/_settings.scss`, `packages/govuk-frontend/src/govuk/components/button/_mixin.scss`, `packages/govuk-frontend/src/govuk/components/button/template.jsdom.test.js`, `LICENSE.txt`.
+
+Nguồn ghim: [packages/govuk-frontend/src/govuk/components/button/button.yaml](<https://github.com/alphagov/govuk-frontend/blob/61255fb8246e039e51d571f3997f785a09c96710/packages/govuk-frontend/src/govuk/components/button/button.yaml>), [packages/govuk-frontend/src/govuk/components/button/template.njk](<https://github.com/alphagov/govuk-frontend/blob/61255fb8246e039e51d571f3997f785a09c96710/packages/govuk-frontend/src/govuk/components/button/template.njk>), [packages/govuk-frontend/src/govuk/components/button/button.mjs](<https://github.com/alphagov/govuk-frontend/blob/61255fb8246e039e51d571f3997f785a09c96710/packages/govuk-frontend/src/govuk/components/button/button.mjs>), [packages/govuk-frontend/src/govuk/components/button/\_settings.scss](<https://github.com/alphagov/govuk-frontend/blob/61255fb8246e039e51d571f3997f785a09c96710/packages/govuk-frontend/src/govuk/components/button/_settings.scss>).

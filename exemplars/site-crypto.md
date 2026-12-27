@@ -31,6 +31,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE.md`, `tailwind.config.js`, `styles/global.scss`, `pages/index.tsx`, `components/Card.tsx`, `components/Head.tsx`, `hooks/useWalletContext.tsx`, `hooks/useSyntheticLoot.tsx`, `utils/newLists.ts`.
 
+Nguồn ghim: [LICENSE.md](<https://github.com/lootproject/website/blob/4333f1e8faba69ec728e77af6a7f3358de4d7d70/LICENSE.md>), [tailwind.config.js](<https://github.com/lootproject/website/blob/4333f1e8faba69ec728e77af6a7f3358de4d7d70/tailwind.config.js>), [styles/global.scss](<https://github.com/lootproject/website/blob/4333f1e8faba69ec728e77af6a7f3358de4d7d70/styles/global.scss>), [pages/index.tsx](<https://github.com/lootproject/website/blob/4333f1e8faba69ec728e77af6a7f3358de4d7d70/pages/index.tsx>), [components/Card.tsx](<https://github.com/lootproject/website/blob/4333f1e8faba69ec728e77af6a7f3358de4d7d70/components/Card.tsx>), [components/Head.tsx](<https://github.com/lootproject/website/blob/4333f1e8faba69ec728e77af6a7f3358de4d7d70/components/Head.tsx>), [hooks/useWalletContext.tsx](<https://github.com/lootproject/website/blob/4333f1e8faba69ec728e77af6a7f3358de4d7d70/hooks/useWalletContext.tsx>), [hooks/useSyntheticLoot.tsx](<https://github.com/lootproject/website/blob/4333f1e8faba69ec728e77af6a7f3358de4d7d70/hooks/useSyntheticLoot.tsx>), [utils/newLists.ts](<https://github.com/lootproject/website/blob/4333f1e8faba69ec728e77af6a7f3358de4d7d70/utils/newLists.ts>).
+
 ## thirdweb marketplace-v3: dApp sàn NFT Next.js App Router, nền gradient và nút kết nối ví (7/10)
 
 **Là khuôn chuẩn cho:** khuôn dApp sàn NFT đầu cuối: Navbar kính mờ có ConnectButton, trang mua/bán, lưới listing và đấu giá đọc từ hợp đồng, skeleton khi tải
@@ -57,6 +59,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE.md`, `README.md`, `app/layout.tsx`, `components/Navbar/index.tsx`, `components/NFT/NFTGrid.tsx`, `components/ListingGrid/ListingGrid.tsx`, `const/contracts.ts`, `lib/client.ts`.
 
+Nguồn ghim: [app/layout.tsx](<https://github.com/thirdweb-example/marketplace-v3/blob/6e8656bbe795e5799907c580ee70352830419fa1/app/layout.tsx>), [components/Navbar/index.tsx](<https://github.com/thirdweb-example/marketplace-v3/blob/6e8656bbe795e5799907c580ee70352830419fa1/components/Navbar/index.tsx>), [components/NFT/NFTGrid.tsx](<https://github.com/thirdweb-example/marketplace-v3/blob/6e8656bbe795e5799907c580ee70352830419fa1/components/NFT/NFTGrid.tsx>), [components/ListingGrid/ListingGrid.tsx](<https://github.com/thirdweb-example/marketplace-v3/blob/6e8656bbe795e5799907c580ee70352830419fa1/components/ListingGrid/ListingGrid.tsx>), [const/contracts.ts](<https://github.com/thirdweb-example/marketplace-v3/blob/6e8656bbe795e5799907c580ee70352830419fa1/const/contracts.ts>), [lib/client.ts](<https://github.com/thirdweb-example/marketplace-v3/blob/6e8656bbe795e5799907c580ee70352830419fa1/lib/client.ts>).
+
 ## NAFT: landing sàn NFT HTML/CSS/JS thuần, nền tối điểm vàng, thẻ sản phẩm có tim yêu thích (6/10)
 
 **Là khuôn chuẩn cho:** khuôn landing page sàn giao dịch NFT một trang: hero, sản phẩm mới, giới thiệu, khám phá, người bán hàng đầu, footer
@@ -81,3 +85,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có tệp LICENSE (README ghi 'free to use' nhưng không phải giấy phép): chỉ dùng làm tham khảo bố cục, không sao chép mã, hình, văn bản hay asset; ảnh NFT trong repo của tác giả. Chưa kiểm tra trợ năng (icon dùng ion-icon). Đây là mẫu tĩnh, không có kết nối ví.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `index.html`, `assets/css/style.css`, `assets/js/script.js`.
+
+Nguồn ghim: [README.md](<https://github.com/codewithsadee/naft-nft_marketplace/blob/39895294d1ce6c88cd3ff988f3e17718593297aa/README.md>), [index.html](<https://github.com/codewithsadee/naft-nft_marketplace/blob/39895294d1ce6c88cd3ff988f3e17718593297aa/index.html>), [assets/css/style.css](<https://github.com/codewithsadee/naft-nft_marketplace/blob/39895294d1ce6c88cd3ff988f3e17718593297aa/assets/css/style.css>), [assets/js/script.js](<https://github.com/codewithsadee/naft-nft_marketplace/blob/39895294d1ce6c88cd3ff988f3e17718593297aa/assets/js/script.js>).

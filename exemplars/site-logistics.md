@@ -29,6 +29,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `README.md`, `LICENSE.md`, `app/(app)/(home)/page.tsx`, `app/(app)/(home)/components/hero.tsx`, `app/(app)/(home)/components/logo-slider.tsx`, `app/(app)/cars/page.tsx`, `app/(app)/cars/components/car-card.tsx`, `app/(app)/cars/components/filters/lib/filters.ts`.
 
+Nguồn ghim: [README.md](<https://github.com/eduamdev/carhive/blob/3864e53ef1ab9068fd0230e54ccedccbeff1a6e4/README.md>), [app/(app)/(home)/page.tsx](<https://github.com/eduamdev/carhive/blob/3864e53ef1ab9068fd0230e54ccedccbeff1a6e4/app/(app)/(home)/page.tsx>), [app/(app)/(home)/components/hero.tsx](<https://github.com/eduamdev/carhive/blob/3864e53ef1ab9068fd0230e54ccedccbeff1a6e4/app/(app)/(home)/components/hero.tsx>), [app/(app)/(home)/components/logo-slider.tsx](<https://github.com/eduamdev/carhive/blob/3864e53ef1ab9068fd0230e54ccedccbeff1a6e4/app/(app)/(home)/components/logo-slider.tsx>), [app/(app)/cars/page.tsx](<https://github.com/eduamdev/carhive/blob/3864e53ef1ab9068fd0230e54ccedccbeff1a6e4/app/(app)/cars/page.tsx>), [app/(app)/cars/components/car-card.tsx](<https://github.com/eduamdev/carhive/blob/3864e53ef1ab9068fd0230e54ccedccbeff1a6e4/app/(app)/cars/components/car-card.tsx>), [app/(app)/cars/components/filters/lib/filters.ts](<https://github.com/eduamdev/carhive/blob/3864e53ef1ab9068fd0230e54ccedccbeff1a6e4/app/(app)/cars/components/filters/lib/filters.ts>).
+
 ## ridex: landing thuê/nhượng hợp đồng xe thuần HTML/CSS với token màu HSL, form tìm xe ở hero và thẻ xe nổi bật (6/10)
 
 **Là khuôn chuẩn cho:** khuôn landing xe hơi: header dính đổi nền khi cuộn, hero có form tìm xe ba trường, danh sách xe nổi bật dạng thẻ, khối ba bước, blog; có style-guide ghi token
@@ -53,3 +55,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức token, không sao chép mã, nội dung hay asset. Ảnh xe/logo/hình trong assets và readme-images thuộc tác giả; mẫu là bản dựng theo thiết kế sẵn, form chưa gắn xử lý.
 
 Điểm: nổi tiếng 1/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `style-guide.md`, `index.html`, `assets/css/style.css`, `assets/js/script.js`.
+
+Nguồn ghim: [README.md](<https://github.com/codewithsadee/ridex/blob/473d9444c36dd45066d737a2eb14252713f6a38b/README.md>), [style-guide.md](<https://github.com/codewithsadee/ridex/blob/473d9444c36dd45066d737a2eb14252713f6a38b/style-guide.md>), [index.html](<https://github.com/codewithsadee/ridex/blob/473d9444c36dd45066d737a2eb14252713f6a38b/index.html>), [assets/css/style.css](<https://github.com/codewithsadee/ridex/blob/473d9444c36dd45066d737a2eb14252713f6a38b/assets/css/style.css>), [assets/js/script.js](<https://github.com/codewithsadee/ridex/blob/473d9444c36dd45066d737a2eb14252713f6a38b/assets/js/script.js>).

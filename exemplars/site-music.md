@@ -29,6 +29,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `README.md`, `LICENSE.md`, `_config.yml`, `_data/band.yml`, `_data/venues.yml`, `_data/soundcloud.yaml`, `_data/merchandise.yml`, `_includes/gig.html`, `_includes/json-ld.html`, `_includes/next-gig-flash.html`, `_layouts/default.html`.
 
+Nguồn ghim: [\_config.yml](<https://github.com/rawfunkmaharishi/rawfunkmaharishi.github.io/blob/2e7af914b51c551f23deb151869376b3e95305b1/_config.yml>), [\_includes/json-ld.html](<https://github.com/rawfunkmaharishi/rawfunkmaharishi.github.io/blob/2e7af914b51c551f23deb151869376b3e95305b1/_includes/json-ld.html>), [\_includes/next-gig-flash.html](<https://github.com/rawfunkmaharishi/rawfunkmaharishi.github.io/blob/2e7af914b51c551f23deb151869376b3e95305b1/_includes/next-gig-flash.html>), [\_data/band.yml](<https://github.com/rawfunkmaharishi/rawfunkmaharishi.github.io/blob/2e7af914b51c551f23deb151869376b3e95305b1/_data/band.yml>), [LICENSE.md](<https://github.com/rawfunkmaharishi/rawfunkmaharishi.github.io/blob/2e7af914b51c551f23deb151869376b3e95305b1/LICENSE.md>).
+
 ## Oroko Radio: website đài phát thanh độc lập Next.js + Payload CMS với player trực tiếp (5/10)
 
 **Là khuôn chuẩn cho:** khuôn website đài radio/nhạc: lịch show, hồ sơ nghệ sĩ, thể loại, tin, trình phát trực tiếp và nghe lại
@@ -53,3 +55,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức, không sao chép mã, nội dung hay asset. Khóa API RadioCult đặt ở biến NEXT\_PUBLIC\_ nên lộ ra phía trình duyệt, tự dùng khóa riêng/proxy phía server; README sơ sài, lẫn mã Contentful lẫn Payload. Logo Oroko, nghệ sĩ và bản thu thuộc đài.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `collections/Shows.ts`, `collections/Artists.ts`, `components/LivePlayer.tsx`, `components/Slider.tsx`, `hooks/useRadioCult.ts`, `hooks/usePlayerState.ts`, `app/(web)/radio/page.tsx`.
+
+Nguồn ghim: [collections/Shows.ts](<https://github.com/Oroko-Radio/orokodotlive/blob/3077d1593d3e39052e559c79010e37bde760044b/collections/Shows.ts>), [app/(web)/radio/page.tsx](<https://github.com/Oroko-Radio/orokodotlive/blob/3077d1593d3e39052e559c79010e37bde760044b/app/(web)/radio/page.tsx>), [components/LivePlayer.tsx](<https://github.com/Oroko-Radio/orokodotlive/blob/3077d1593d3e39052e559c79010e37bde760044b/components/LivePlayer.tsx>), [hooks/useRadioCult.ts](<https://github.com/Oroko-Radio/orokodotlive/blob/3077d1593d3e39052e559c79010e37bde760044b/hooks/useRadioCult.ts>).

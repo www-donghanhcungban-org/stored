@@ -30,6 +30,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE`, `README.md`, `style-guide.md`, `index.html`, `assets/css/style.css`, `assets/js/script.js`.
 
+Nguồn ghim: [index.html](<https://github.com/codingstella/Gaming-website/blob/01b0aaba18053708f53ae9826c769e1ea6610dec/index.html>), [assets/css/style.css](<https://github.com/codingstella/Gaming-website/blob/01b0aaba18053708f53ae9826c769e1ea6610dec/assets/css/style.css>), [assets/js/script.js](<https://github.com/codingstella/Gaming-website/blob/01b0aaba18053708f53ae9826c769e1ea6610dec/assets/js/script.js>), [LICENSE](<https://github.com/codingstella/Gaming-website/blob/01b0aaba18053708f53ae9826c769e1ea6610dec/LICENSE>).
+
 ## Game website: landing game phong cách điện ảnh Vite + React + GSAP ScrollTrigger (6/10)
 
 **Là khuôn chuẩn cho:** khuôn landing giới thiệu game/nền tảng game kiểu trang thương hiệu: hero chuyển video, tiêu đề chữ từng từ hiện 3D, cuộn kể chuyện
@@ -56,6 +58,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 1/2. Đã đọc: `LICENSE`, `src/app.tsx`, `src/components/hero.tsx`, `src/components/animated-title.tsx`, `src/constants/index.ts`, `src/index.css`.
 
+Nguồn ghim: [src/app.tsx](<https://github.com/sanidhyy/game-website/blob/37e0588af6132c5f213411ecad455ccec750dbe8/src/app.tsx>), [src/components/hero.tsx](<https://github.com/sanidhyy/game-website/blob/37e0588af6132c5f213411ecad455ccec750dbe8/src/components/hero.tsx>), [src/components/animated-title.tsx](<https://github.com/sanidhyy/game-website/blob/37e0588af6132c5f213411ecad455ccec750dbe8/src/components/animated-title.tsx>), [src/index.css](<https://github.com/sanidhyy/game-website/blob/37e0588af6132c5f213411ecad455ccec750dbe8/src/index.css>).
+
 ## Moonrise: landing máy chủ Minecraft trên Jekyll, cấu hình bằng một file YAML (6/10)
 
 **Là khuôn chuẩn cho:** khuôn trang giới thiệu máy chủ game cộng đồng: IP bấm để chép, trạng thái online, nhúng Discord, tự đổi màu khi máy chủ offline
@@ -80,6 +84,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Phụ thuộc dịch vụ ngoài (mcsrvstat.us, widgetbot) có thể đổi hoặc ngừng; README ghi PWA "coming soon" nên chưa có. Mẫu thiết kế đơn giản, tự thêm kiểm tra tương phản và nhãn truy cập. Logo và ảnh trong docs/media thuộc tác giả nên không sao chép.
 
 Điểm: nổi tiếng 0/3 · chất lượng 2/3 · áp dụng được 2/2 · quyền dùng 2/2. Đã đọc: `LICENSE.md`, `README.md`, `docs/_config.yml`, `docs/_layouts/home.html`, `docs/_includes/serverstatus.js`, `docs/assets/styles.css`.
+
+Nguồn ghim: [docs/\_config.yml](<https://github.com/coffeebank/moonrise/blob/b002d22d59f2f4c1b75642f1b00d931f6025228d/docs/_config.yml>), [docs/\_layouts/home.html](<https://github.com/coffeebank/moonrise/blob/b002d22d59f2f4c1b75642f1b00d931f6025228d/docs/_layouts/home.html>), [docs/\_includes/serverstatus.js](<https://github.com/coffeebank/moonrise/blob/b002d22d59f2f4c1b75642f1b00d931f6025228d/docs/_includes/serverstatus.js>), [docs/assets/styles.css](<https://github.com/coffeebank/moonrise/blob/b002d22d59f2f4c1b75642f1b00d931f6025228d/docs/assets/styles.css>), [LICENSE.md](<https://github.com/coffeebank/moonrise/blob/b002d22d59f2f4c1b75642f1b00d931f6025228d/LICENSE.md>).
 
 ## Legends landing page: trang game React + Swiper cuộn dọc kiểu fullpage có chi tiết nhân vật (5/10)
 
@@ -106,6 +112,8 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `src/pages/Home.jsx`, `src/components/home-section/HomeSection.jsx`, `src/components/home-section/champion/Champion.jsx`, `src/components/home-section/welcome/welcome.scss`, `src/assets/dummy.js`, `src/scss/_variables.scss`.
 
+Nguồn ghim: [src/pages/Home.jsx](<https://github.com/trananhtuat/legends-landing-page/blob/1ef9b9f3d2431144bc07ae65da2c8abdda77605d/src/pages/Home.jsx>), [src/components/home-section/HomeSection.jsx](<https://github.com/trananhtuat/legends-landing-page/blob/1ef9b9f3d2431144bc07ae65da2c8abdda77605d/src/components/home-section/HomeSection.jsx>), [src/components/home-section/champion/Champion.jsx](<https://github.com/trananhtuat/legends-landing-page/blob/1ef9b9f3d2431144bc07ae65da2c8abdda77605d/src/components/home-section/champion/Champion.jsx>), [src/assets/dummy.js](<https://github.com/trananhtuat/legends-landing-page/blob/1ef9b9f3d2431144bc07ae65da2c8abdda77605d/src/assets/dummy.js>).
+
 ## GameX: landing esports HTML/CSS có giải đấu, đội, thiết bị và bản tin (5/10)
 
 **Là khuôn chuẩn cho:** khuôn landing esports đủ bộ mục: giới thiệu, giải đấu (giải thưởng, người thắng gần nhất), thư viện ảnh, đội, thiết bị, đăng ký nhận tin
@@ -130,3 +138,5 @@ Mẫu website hoàn chỉnh đẹp theo từng ngành nghề, có mã nguồn m�
 **Tránh/giới hạn:** Repo không có LICENSE nên mặc định mọi quyền được giữ: chỉ tham khảo bố cục và cách tổ chức, không sao chép mã, nội dung hay asset. Font Refault, ảnh và tên đội thuộc tác giả. Trang tĩnh, chưa có dữ liệu động hoặc xử lý biểu mẫu newsletter thật.
 
 Điểm: nổi tiếng 0/3 · chất lượng 3/3 · áp dụng được 2/2 · quyền dùng 0/2. Đã đọc: `README.md`, `index.html`, `assets/css/style.css`, `assets/js/script.js`.
+
+Nguồn ghim: [index.html](<https://github.com/codewithsadee/gamex/blob/244de1829b8ad4249fcf160fc8cdaa4cc25db7ba/index.html>), [assets/css/style.css](<https://github.com/codewithsadee/gamex/blob/244de1829b8ad4249fcf160fc8cdaa4cc25db7ba/assets/css/style.css>), [assets/js/script.js](<https://github.com/codewithsadee/gamex/blob/244de1829b8ad4249fcf160fc8cdaa4cc25db7ba/assets/js/script.js>), [README.md](<https://github.com/codewithsadee/gamex/blob/244de1829b8ad4249fcf160fc8cdaa4cc25db7ba/README.md>).
