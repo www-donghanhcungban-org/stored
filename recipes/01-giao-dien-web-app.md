@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `design-skill`, `design-tool`, `ui-library`, `layout-template`, `ai-ui-generator`, `agentic-ui`, `frontend`, `mobile`, `localization`.
 
+> Làm một việc cụ thể (form, bảng lớn, tốc độ, đa ngôn ngữ…): xem [frontend theo 18 loại việc](01-frontend-chi-tiet.md).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |
