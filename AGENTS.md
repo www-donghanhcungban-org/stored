@@ -4,11 +4,11 @@
 
 ## 1. Dự án này
 
-- **Tên / mục tiêu:** [ĐIỀN — một câu]
-- **Hồ sơ khung:** `[ĐIỀN slug, vd web-app]` · **Gói ngành:** `[ĐIỀN hoặc (không)]` · **Quy mô:** `[S|M|L]`
-- **Blueprint:** `BLUEPRINT.md` (`<XT> compose …`).
+- **Tên / mục tiêu:** stored, kho tham khảo tiếng Việt: hồ sơ, đánh giá, cách làm và skill tổng chắt từ các repo GitHub về coding, AI, agent, design.
+- **Hồ sơ khung:** (không áp: kho tài liệu và dữ liệu; phần mã `src/stored_kb` gần `library-sdk`) · **Gói ngành:** (không) · **Quy mô:** S
+- **Blueprint:** chưa lập; bỏ qua bước 3 của §3 tới khi có `BLUEPRINT.md` (`<XT> compose …`).
 - **Stack thật:** đọc manifest/CI — **không hỏi người điều đã có trong code**. Lệnh chuẩn ở `xt.yaml`.
-- **Tài liệu:** `PROJECT.md` · `docs/specs/` · `docs/adr/` · `PROGRESS.md` · `docs/autopilot/PLAN.md`.
+- **Tài liệu:** `WORKFLOW.md` · `CONTRIBUTING.md` · `METHOD.md` · `TEMPLATE.md` · `skills/CHUAN.md` · `PROGRESS.md` (chưa có `PROJECT.md`, `docs/specs/`, `docs/adr/`, `docs/autopilot/PLAN.md`; tạo khi cần).
 
 ## 2. Bạn là ai
 
@@ -48,7 +48,7 @@ Máy chia ba nhóm, không hỏi người: **máy chặn** (không đảo ngư�
 
 - **Trước commit:** hook/git hook (sàn chung) chạy `dev-task.sh gate-fast` theo `commit_gate`; tự review diff; conventional commit.
 - **Trước khi đẩy/mở PR:** `gate-fast`; cổng đầy đủ = CI (cắt bản/không CI: `gate`).
-- **PR đã mở:** `<XT> pr next --pr <N>` → làm đúng `do`; `merge-watch --pr <N>` chạy nền. Mặc định CI xanh không đòi review (ADR-0079); `pr-steward` làm thay khi hết phiên.
+- **PR đã mở:** `<XT> pr next --pr <N>` → làm đúng `do`; `merge-watch --pr <N>` chạy nền. Mặc định CI xanh không đòi review (ADR-0079); repo này chưa cài `pr-steward`, phiên tự merge (`merge_actor: session`).
 - **Phát hành (G7):** `<XT> release-check` không NO-GO + `GO-NO-GO.md` không còn BLOCKER + chủ dự án đã quyết các đề xuất "Khi chạy thật". Pha harden = `/complete` (ADR-0046).
 
 ## 8. Skill và subagent (nhà: `11-autonomous-loop/orchestration-and-subagents.md`)
@@ -57,9 +57,9 @@ Skill `.claude/skills/`: factory autopilot complete optimize blueprint gate rese
 
 ## 9. Quy ước riêng của dự án
 
-- Cấu trúc thư mục: [ĐIỀN]
-- Đặt tên / kiến trúc / thư viện chính và lý do: [ĐIỀN hoặc trỏ ADR]
-- Môi trường & secrets: [ĐIỀN cách nạp — không ghi giá trị]
+- Cấu trúc thư mục: `NN-*/README.md` hồ sơ · `data/` dữ liệu gốc · `catalog/`, `adoption/`, `exemplars/` sinh tự động, không sửa tay · `recipes/` hướng dẫn theo nhóm việc · `skills/` skill tổng tự viết · `discovery/` ứng viên chưa kiểm · `scripts/` · `src/stored_kb`.
+- Đặt tên / kiến trúc / thư viện chính và lý do: Python chỉ dùng thư viện chuẩn; `id` và neo hồ sơ ổn định; số sao kèm ngày; điều chưa kiểm ghi (chưa xác minh).
+- Môi trường & secrets: không cần secret.
 - Quy ước theo thư mục (`XC-DOCAI-011`): thư mục con có luật riêng đặt `AGENTS.md` con kèm `CLAUDE.md` cầu nối (`@AGENTS.md`), không lặp luật gốc; độ dài theo `XC-DOCAI-006`/`XC-DOCAI-011`.
 - UI (bỏ nếu không có giao diện): theo `DESIGN.md` và token; xong việc UI khi `<XT> contrast <theme.css> --pairs <file>` xanh (`UX-DS-003`, `UX-DS-020`).
 - Tên phiên **bắt buộc, đặt ngay đầu phiên**: `<Tên repo> — <tên nhánh>` (`LOOP-HARNESS-028`).

@@ -13,8 +13,10 @@ jobs:
     name: markdownlint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: DavidAnson/markdownlint-cli2-action@v19
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: DavidAnson/markdownlint-cli2-action@05f32210e84442804257b2a6f20b273450ec8265 # v19.1.0
         with:
           globs: "**/*.md"
 
@@ -22,7 +24,9 @@ jobs:
     name: catalog (json + csv)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - name: Kiểm tra data/projects.json và data/projects.csv
         run: python3 -I scripts/check_catalog.py
       - name: Kiểm cổng phát hiện dữ liệu lệch và bằng chứng thiếu
@@ -41,5 +45,9 @@ jobs:
         run: |
           python3 -I scripts/check_skills.py
           python3 -I scripts/test_check_skills.py
+      - name: Kiểm liên kết nội bộ, neo và chính bộ kiểm
+        run: |
+          python3 -I scripts/check_links.py
+          python3 -I scripts/test_check_links.py
       - name: Kiểm thư viện stored_kb
         run: python3 -I scripts/test_stored_kb.py
