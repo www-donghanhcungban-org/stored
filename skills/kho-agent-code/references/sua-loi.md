@@ -14,7 +14,7 @@ Sau đó thu nhỏ: bỏ từng thứ một, giữ khi vẫn đỏ. Dừng khi b
 
 Hệ nhiều chặng (màn hình → API → hàng đợi → DB): ghi vào và ra ở **mọi ranh giới một lần**, chạy một lượt, tìm chặng đầu tiên có đầu vào đúng mà đầu ra sai. Đừng đoán chặng rồi thêm log ở đó.
 
-- Vừa hỏng gần đây: `git bisect run <lệnh đỏ>`.
+- Vừa hỏng gần đây: `git bisect start <commit hỏng> <commit tốt>` rồi `git bisect run ./do.sh`, trong đó `do.sh` thoát **125** khi commit không build hay cài được (`make || exit 125`) để bỏ qua. Thiếu nó, commit hỏng vì lý do khác bị tính là thủ phạm. Để `do.sh` ngoài git, vì bisect đổi cây làm việc.
 - Log tạm gắn thẻ riêng, ví dụ `[DBG-7f3]`, để cuối cùng `rg "DBG-7f3"` và xóa sạch.
 - Log không in bí mật, token, dữ liệu khách.
 

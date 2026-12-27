@@ -6,9 +6,9 @@
 
 | Lớp | Dùng để | Làm gì |
 |---|---|---|
-| Lưu | Giữ đúng điều người dùng nhập | NFC, gộp khoảng trắng; chứng từ thì giữ thêm bản gốc |
+| Lưu | Giữ đúng điều người dùng nhập | NFC, gộp khoảng trắng (ô nhiều dòng thì giữ xuống dòng: `nhieu_dong=True`); chứng từ thì giữ thêm bản gốc |
 | Khóa so khớp | Lọc trùng, tìm chính xác | Hoa thường như nhau, dấu thanh dời về cuối tiếng: "hoà" = "hòa" ≠ "hoá" |
-| Khóa không dấu | Tìm khi gõ không dấu | Tách NFD, xóa dấu, đổi riêng đ → d |
+| Khóa không dấu | Tìm khi gõ không dấu | Tách NFD, xóa dấu, đổi riêng đ → d và chữ nhìn giống đ (Ð U+00D0, Ɖ U+0189) |
 
 Không dùng NFKC cho dữ liệu lưu: nó đổi cả ký hiệu ("½", "①", chữ toàn khổ) chứ không chỉ dấu.
 
@@ -25,7 +25,7 @@ Gõ "dang" ra cả "Đặng" và "Đằng"; gõ "Đặng" thì "Đặng" đứng
 ## PostgreSQL
 
 - Hai cột phụ sinh từ một hàm: `ten_khoa` và `ten_khong_dau`; chỉ mục ba-gram (`pg_trgm`) trên cột không dấu.
-- `unaccent` xử lý được đ hay không tùy tệp luật đang cài. Chạy `SELECT unaccent('Đặng đứng')` trên **chính máy chủ đó** trước khi tin.
+- `unaccent` xử lý được đ hay không tùy tệp luật đang cài. Chạy `SELECT unaccent('Đặng đứng')` trên **chính máy chủ đó** trước khi tin. Khóa tính ở ứng dụng phải ra đúng như vậy cho cả "Ð" (U+00D0).
 - `unaccent()` không được khai là `IMMUTABLE`, nên không dùng thẳng trong chỉ mục hay cột sinh. Tính khóa ở ứng dụng thì dễ kiểm và giống nhau ở mọi nơi.
 - Sắp xếp: dùng collation ICU `vi-x-icu`, không dùng `C`. Kiểm bằng a, ă, â, b, d, đ, e, ê. Đổi collation thì phải dựng lại chỉ mục.
 

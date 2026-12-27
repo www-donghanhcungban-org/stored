@@ -25,7 +25,7 @@ Sản phẩm của việc này là **lời hứa**: ngày xong, ai làm gì, khi
    Xong khi: tổng khớp với số trên công cụ, không bị cắt trang.
 3. **Lập bảng dữ kiện.** Mỗi ngày, tên người, con số, trạng thái một dòng kèm nguồn. Tách ba loại: đã xác nhận, suy ra, chưa biết.
    Xong khi: không câu nào trong bản nháp thiếu dòng tương ứng.
-4. **Tính bằng script, không nhẩm.** Ngày xong: `scripts/du_bao.py`. Hạn SLA qua nghỉ trưa, cuối tuần, lễ: `scripts/han_sla.py`.
+4. **Tính bằng script, không nhẩm.** Ngày xong: `scripts/du_bao.py` (chỉ có số xong theo tuần thì dùng `--tuan`, không tự dựng CSV). Hạn SLA qua nghỉ trưa, cuối tuần, lễ: `scripts/han_sla.py`.
    Xong khi: có đầu ra lệnh, và lịch nghỉ đã hỏi hoặc ghi là chưa khai.
 5. **Viết bản nháp.** Kết quả hoặc điều cần quyết ở dòng đầu. Tên người do họ nhận, không do mình gán.
    Xong khi: người đọc biết phải làm gì mà chưa mở phần chi tiết.

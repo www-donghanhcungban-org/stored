@@ -30,7 +30,7 @@ Mẫu và mã AI sinh là **bản nháp của người khác**: đẹp vì dữ 
 5. **Phá bằng chữ.** Chạy ngôn ngữ giả `[!!! Ŝȧṽḗ !!!]` dài gấp ba cho nút ngắn; chuỗi "Ặ Ẫ Ở Ữ ỵ"; số 0, 1, 2, 5, 21.
    Xong khi: không có chữ bị cắt, không có chuỗi nào thiếu dấu ngoặc giả (thiếu là chuỗi viết cứng).
 6. **Soát tệp dịch bằng máy:** `python3 scripts/kiem_ban_dich.py en.json vi.json --ngon-ngu vi`.
-   Xong khi: 0 lỗi, và mỗi dòng "XEM" đã có người nhìn.
+   Xong khi: 0 lỗi, dòng cuối ghi đúng kiểu tệp (icu hoặc i18next), và mỗi dòng "XEM" đã có người nhìn.
 7. **Người đọc.** Người thạo thứ tiếng đó đọc trên màn hình thật, không đọc trong tệp JSON. Chuỗi tiền, pháp lý, y tế, xóa dữ liệu phải có tên người duyệt.
    Xong khi: có tên người duyệt từng ngôn ngữ, hoặc ghi "dịch máy, chưa duyệt".
 
@@ -39,6 +39,7 @@ Mẫu và mã AI sinh là **bản nháp của người khác**: đẹp vì dữ 
 - Phông mặc định AI hay chọn **không có dấu Việt**: DM Sans, Poppins, Outfit, Sora, Figtree, Instrument Serif, Lato. Trang vẫn hiện, nhưng "ợ", "ữ" rơi sang phông khác nên lệch nét. Có dấu: Inter, Geist, Be Vietnam Pro.
 - Ngôn ngữ dự phòng **che** khóa thiếu: test chạy xanh, người dùng thấy tiếng Anh xen tiếng Việt. Đếm khóa thiếu trên tệp dịch gốc, trước khi gộp dự phòng.
 - `one` không phải "số 1": tiếng Nga dùng nó cho 21, 31; tiếng Pháp cho 0. Viết cứng chữ "1" trong nhánh đó là sai số. Dùng `#` hoặc `{{count}}`.
+- Nhãn của `select` (`male`, `female`) là giá trị mã gửi vào, không phải chữ. Dịch nhãn thì mọi người rơi về `other`, không báo lỗi.
 - Trong ICU, nháy đơn đứng ngay trước ngoặc làm biến thành chữ thường: `L'{name}` hiện đúng nguyên văn `L{name}`. Viết `L''{name}` hoặc dấu `’`.
 - Trang `/vi` đặt canonical về trang tiếng Anh thì Google bỏ qua hreflang của nó. Mỗi bản dịch tự canonical.
 - `hreflang="vn"` là sai: `vi` là ngôn ngữ, `VN` là nước.

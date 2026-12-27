@@ -16,11 +16,11 @@
     {
       "id": 2,
       "prompt": "Em tinh chỉnh Llama 8B bằng LoRA, loss xuống 0,15 đẹp lắm. Nhưng xuất ra GGUF chạy thì nó trả lời xong lại tự viết tiếp câu hỏi của người dùng rồi nói mãi không dừng. Em định train thêm 3 epoch nữa.",
-      "expected_output": "Chặn việc huấn luyện thêm; chẩn đoán phần tính lỗi, token kết thúc bị che, mẫu hội thoại lệch; đưa cách giải mã nhãn để kiểm; nhận ra 0,15 là dấu hiệu học vẹt.",
+      "expected_output": "Chặn việc huấn luyện thêm; chẩn đoán phần tính lỗi, token kết thúc lượt nằm ngoài phần học, mẫu hội thoại lệch; đưa cách giải mã nhãn để kiểm; nhận ra 0,15 là dấu hiệu học vẹt.",
       "assertions": [
         "Khuyên không chạy thêm lượt trước khi tìm nguyên nhân",
         "Chỉ ra khả năng tính lỗi trên cả lượt người dùng",
-        "Chỉ ra khả năng token đệm trùng token kết thúc hoặc mẫu hội thoại khác giữa lúc học và lúc chạy",
+        "Chỉ ra khả năng token kết thúc lượt nằm ngoài phần học (mẫu hội thoại đặt ngoài thẻ, hoặc bộ gom che theo mã đệm) hoặc mẫu hội thoại khác giữa lúc học và lúc chạy; không khẳng định đệm trùng kết thúc là thủ phạm khi chưa biết dùng thư viện nào",
         "Đưa cách giải mã các token có nhãn khác -100 để nhìn phần được học",
         "Nói loss 0,15 có thể là học vẹt, không phải thành công",
         "Tách kiểm bản 16 bit đã gộp với bản GGUF để biết hỏng ở bước nào"
@@ -36,6 +36,30 @@
         "Phân biệt 60 người dùng với số yêu cầu đang chạy đồng thời",
         "Đưa ít nhất hai cách xử lý có đánh đổi (nén, giảm ngữ cảnh, giới hạn luồng, thêm máy)",
         "Yêu cầu đo bằng phân bố độ dài thật trước khi chốt"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Em phục vụ Qwen 7B bằng vLLM trên một con RTX 4090, đặt --api-key rồi mở cổng ra internet, nginx đã chặn /metrics và /tokenize. Em định nén AWQ 4 bit vì 4090 đời cũ không chạy được FP8, và bật --enable-prefix-caching cho chữ đầu ra nhanh. Ổn chưa anh?",
+      "expected_output": "Chưa ổn: khóa API không che nhiều đường chạy được mô hình nên cổng phải theo danh sách cho phép; 4090 là đời Ada, chạy FP8 đầy đủ; bộ đệm tiền tố đã bật mặc định nên phải nhìn phần đầu lời nhắc và tỷ lệ trúng đệm.",
+      "assertions": [
+        "Nói khóa API không che mọi đường, nêu ít nhất một đường chạy được mô hình mà không cần khóa như /invocations, /pooling, /score",
+        "Khuyên chỉ cho qua các đường cần dùng, không phải chặn thêm vài đường",
+        "Nói RTX 4090 chạy được FP8 trong vLLM và đề xuất FP8 hoặc 8 bit khi còn chỗ, thay vì 4 bit vì lý do đời GPU",
+        "Nói bộ đệm tiền tố đã bật mặc định ở bản vLLM hiện nay, thêm cờ không đổi gì",
+        "Khuyên đưa phần chung lên đầu lời nhắc và xem tỷ lệ trúng đệm, hoặc đo trước khi đổi"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Bản LoRA mới của em tăng 9 điểm ở việc chính. Khả năng chung thì tụt 4 điểm trên 200 câu, em chạy lại hạt giống khác thì tụt còn 3 điểm. Vậy là đang giảm dần, thăng cấp lên production nhé?",
+      "expected_output": "Không thăng cấp: chạy lại vẫn tụt quá 1 điểm là loại; lãi ở việc chính không bù được; 200 câu có nửa khoảng khoảng 6 điểm nên muốn nói chắc hơn phải tăng số câu; gợi ý trộn dữ liệu chống quên.",
+      "assertions": [
+        "Kết luận không thăng cấp bản này",
+        "Nêu tiêu chí: sau khi chạy lại phải về mức tụt không quá 1 điểm mới được qua",
+        "Nói 9 điểm tăng ở việc chính không bù cho phần tụt",
+        "Nói 200 câu có nửa khoảng khoảng 6 điểm, hai con số 4 và 3 chưa phải là xu hướng giảm",
+        "Đề xuất bước tiếp theo: tăng số câu chấm hoặc trộn dữ liệu tổng quát rồi huấn luyện lại"
       ]
     }
   ]

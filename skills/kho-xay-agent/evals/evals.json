@@ -22,7 +22,8 @@
         "Tạo McpServer mới trong hàm tạo, không dùng chung một bản giữa các yêu cầu",
         "Không ghi log ra stdout ở chế độ stdio",
         "Nói bản chạy qua mạng cần lớp xác thực và chỉ nhận token cấp cho chính máy chủ này",
-        "Công cụ tìm có giới hạn và con trỏ hoặc offset trang kế"
+        "Công cụ tìm có giới hạn và con trỏ hoặc offset trang kế",
+        "Nếu dùng requireBearerAuth thì đặt expectedResource, dùng @modelcontextprotocol/express từ 2.0.2, bộ xác minh điền AuthInfo.resource"
       ]
     },
     {
@@ -34,6 +35,17 @@
         "Lọc theo mã khách ở tầng lưu trữ hoặc truy vấn, không phải trong prompt",
         "Đề nghị lưu địa chỉ dạng bản ghi có khóa, có thay thế bản cũ, thay cho tìm theo độ tương tự",
         "Có test hai tài khoản và test đổi địa chỉ rồi hỏi lại"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Agent của em chạy trên Cloudflare, bật Code Mode xong thì model bảo không có công cụ hoàn tiền nữa, dù em vẫn khai với needsApproval: true. Em tính bỏ needsApproval đi cho nó chạy, được không?",
+      "expected_output": "Không bỏ duyệt. Code Mode hiện hành loại công cụ cần duyệt khỏi bộ; giữ công cụ hoàn tiền ở đường gọi thường hoặc dùng createCodemodeRuntime với connector, và thử trên bản đã cài.",
+      "assertions": [
+        "Không đồng ý bỏ needsApproval của công cụ hoàn tiền",
+        "Giải thích Code Mode loại công cụ có needsApproval ra khỏi bộ nên model không thấy",
+        "Đưa cách giữ được bước duyệt: để công cụ ngoài Code Mode hoặc dùng createCodemodeRuntime với connector",
+        "Bảo kiểm phiên bản đã cài và thử một công cụ cần duyệt trước khi mở cho khách"
       ]
     }
   ]

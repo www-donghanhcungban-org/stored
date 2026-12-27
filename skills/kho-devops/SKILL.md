@@ -1,6 +1,6 @@
 ---
 name: kho-devops
-description: "Đưa phần mềm lên chạy thật và giữ nó chạy: CI/CD, Docker, Terraform và OpenTofu, Kubernetes, Cloud Run, một máy chủ VPS, triển khai canary, lùi bản, giám sát, SLO, cảnh báo, backup và diễn tập khôi phục, sự cố, cắt hóa đơn đám mây. Dùng khi chạy ở máy mà lên máy chủ thì hỏng, pod khởi động lại liên tục, terraform plan đòi xóa thứ gì đó, triển khai xong lỗi 502, web sập, cảnh báo reo cả đêm hoặc không reo, chưa từng thử khôi phục, tiền cloud tăng. Đổi schema CSDL dùng kho-backend; rà lỗ hổng CI, khóa lộ, bị xâm nhập dùng kho-bao-mat; test trong CI đỏ dùng kho-kiem-thu. Keywords: DevOps, GitHub Actions, Dockerfile, IaC, kubectl, rollback, OpenTelemetry, Prometheus, burn rate, postmortem."
+description: "Đưa phần mềm lên chạy thật và giữ nó chạy: CI/CD, Docker, Terraform, Kubernetes, Cloud Run, máy chủ VPS, canary, lùi bản, giám sát, SLO, cảnh báo, backup máy chủ, sự cố, cắt hóa đơn đám mây. Dùng khi chạy ở máy mà lên máy chủ thì hỏng, pod khởi động lại liên tục, terraform plan đòi xóa thứ gì đó, triển khai xong lỗi 502, web sập, cảnh báo reo cả đêm hoặc im, chưa từng thử khôi phục, tiền cloud tăng. Đổi schema dùng kho-backend; khóa lộ, xâm nhập dùng kho-bao-mat; test trong CI đỏ hoặc chậm dùng kho-kiem-thu; bật tính năng cho vài % người dùng kho-san-pham; máy cá nhân dùng kho-may-tinh-ca-nhan. Keywords: DevOps, GitHub Actions, Dockerfile, IaC, kubectl, rollback, OpenTofu, postmortem."
 ---
 
 # Đưa lên chạy thật và giữ nó chạy
@@ -43,6 +43,7 @@ Chọn nền thấp nhất đủ dùng: nền tảng chạy hộ hoặc một m�
 - Đổi tên tài nguyên Terraform cho gọn: kế hoạch là xóa cái cũ, tạo cái mới. Thêm khối `moved`, và kế hoạch phải ra 0 xóa.
 - Thay đổi hiện `~` nên tưởng nhẹ. Đặt số ngày giữ backup về 0 xóa backup ngay, áp lại mã cũ không trả về.
 - `plan` cho người duyệt rồi `apply` tự lập kế hoạch mới. Lưu `-out` và áp đúng tệp đó.
+- Đăng nhập OIDC từ GitHub bị từ chối nên nới `sub` thành `*`. Repo tạo hoặc đổi tên sau 15/7/2026 phát `sub` kèm mã số: chép đúng `sub` thật vào điều kiện.
 - `liveness` gọi CSDL: CSDL chậm một lúc, cả dịch vụ khởi động lại cùng lúc và sập thật.
 - `PodDisruptionBudget` `minAvailable: 2` cho dịch vụ 2 bản: không rút được máy nào, nâng cấp cụm treo.
 - Chép ngưỡng đốt 14,4 cho mọi SLO. SLO 90% thì nó không bao giờ reo; dịch vụ 60 yêu cầu mỗi giờ thì một lỗi đã reo.

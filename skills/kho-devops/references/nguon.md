@@ -28,6 +28,19 @@
 | Gộp lô ở Collector | Nhiều mẫu cũ: bộ xử lý `batch`; Dash0: `sending_queue` | `sending_queue` có lưu đĩa |
 | Lấy mẫu vết | Phổ biến: tỷ lệ ở SDK; Dash0: ở Collector | Collector; hệ thống nhỏ giữ hết |
 
+## Đính chính so với nguồn
+
+Tra lại ở tài liệu chính thức ngày 27/12/2026:
+
+| Nguồn nói, hoặc hay hiểu sai | Thực tế | Căn cứ |
+|---|---|---|
+| wshobson: đặt `inconclusiveLimit` để rollout hỏng nhanh thay vì treo | Chưa kết luận thì rollout tạm dừng chờ người; số này mặc định 0 và chỉ cho đo lại thêm. Kết quả rỗng thường là Error, đi theo `consecutiveErrorLimit`, không phải chưa kết luận | [Argo Rollouts, Analysis](https://argo-rollouts.readthedocs.io/en/stable/features/analysis/), mã `utils/evaluate/evaluate.go` |
+| Mẫu `sub` của OIDC chỉ có dạng `repo:chủ/repo:…` | Từ 15/7/2026 có dạng kèm mã số | [GitHub, OIDC](https://docs.github.com/en/actions/reference/security/oidc) |
+| Phần điều khiển của Kubernetes không lùi được | EKS lùi được một bản nhỏ trong 7 ngày; GKE lùi được ở bước đầu của kiểu nâng hai bước | [EKS, rollback](https://docs.aws.amazon.com/eks/latest/userguide/rollback-cluster.html); google/skills `gke-upgrades` |
+| Số phiên bản của Terraform dùng chung cho OpenTofu | `ephemeral`, `*_wo` từ OpenTofu 1.11; `removed` có `lifecycle` từ 1.10 | [OpenTofu, write-only](https://opentofu.org/docs/language/ephemerality/write-only-attributes/), nhật ký thay đổi 1.10 |
+| IP tĩnh trả lại là mất | Elastic IP có thể xin lại nếu chưa cấp cho người khác | [EC2, release](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-instance-addressing-eips-releasing.html) |
+| Bản chính là số trước dấu chấm đầu | Đúng với PostgreSQL từ 10; MySQL 8.0 → 8.4 cũng là nâng bản chính | [RDS for MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.MySQL.Major.html) |
+
 Không có trong các skill trên, thêm từ hiểu biết chung nên cần kiểm lại: ống lệnh che mã thoát, giới hạn thùng của histogram, thời hạn giữ kết nối so với bộ cân bằng tải, `pg_dumpall` cho vai trò, `replicas` đánh nhau với HPA, thứ tự `SIGTERM` và gỡ khỏi tải.
 
 Hạn chứng chỉ Let's Encrypt và cổng Docker vượt tường lửa lấy từ trang [vận hành theo 17 loại việc](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/11-devops-chi-tiet.md) của kho.

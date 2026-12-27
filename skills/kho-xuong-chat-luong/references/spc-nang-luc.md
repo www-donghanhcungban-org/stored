@@ -43,7 +43,8 @@ Lấy số quá dày (mỗi giây từ cảm biến) thì số sau phụ thuộc
 
 - Mặc định: luật 1 và 4 (đề xuất). Thêm 2 và 3 khi giá của việc bỏ sót cao và có người xử lý.
 - Phần mềm khác nhau ở chuỗi một phía: 7, 8 hoặc 9 điểm; có nơi điểm đúng đường tâm không cắt chuỗi. Ghi số đang dùng.
-- `scripts/spc.py` chỉ báo khi điểm hiện tại tự nằm ngoài vùng, và điểm đúng tâm cắt chuỗi.
+- `scripts/spc.py` bật sẵn luật 1 và 4; đủ bốn luật thì truyền `--luat 1,2,3,4`. Script chỉ báo khi điểm hiện tại tự nằm ngoài vùng, và điểm đúng tâm cắt chuỗi.
+- Mã thoát 2 tính cả biểu đồ khoảng di động. Biểu đồ này lệch hẳn khỏi phân bố chuẩn nên riêng nó báo nhầm khoảng 1% số điểm: dãy 100 điểm hoàn toàn ổn định vẫn hay có một, hai điểm báo. Tìm nguyên nhân; không thấy thì ghi "chưa rõ" rồi đi tiếp, đừng xóa điểm. Báo năng lực thì ghi kèm số điểm "chưa rõ". Số đó nhiều hơn hẳn mức báo nhầm, hoặc có điểm vượt rất xa 3 sigma, thì coi là chưa ổn định và chưa kết luận Cpk.
 
 Ca thử cho mọi công cụ, tính theo số sigma cách tâm:
 

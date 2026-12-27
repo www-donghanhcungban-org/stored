@@ -1,6 +1,6 @@
 ---
 name: kho-frontend
-description: "Viết và sửa mã web phía trình duyệt: form, ô OTP, hộp thoại, bảng và danh sách lớn, tốc độ trang (LCP, INP, CLS), dùng được bằng bàn phím và trình đọc màn hình, SEO kỹ thuật, React và Next.js. Dùng khi form gửi hai lần, báo lỗi khó chịu, gõ tiếng Việt bị gửi sớm, bảng nghìn dòng giật, trang tải chậm, điểm Lighthouse thấp, bấm nút bị đơ, layout nhảy, Google không lập chỉ mục, hydration lệch, sửa lỗi accessibility. Chọn màu, bố cục, phong cách thì dùng kho-thiet-ke-ui; app iOS, Android dùng kho-mobile; dịch và i18n dùng kho-mau-ngon-ngu. Keywords: frontend, form validation, data table, Core Web Vitals, accessibility, technical SEO, React, Next.js."
+description: "Viết và sửa mã web phía trình duyệt: form, ô OTP, hộp thoại, bảng và danh sách lớn, tốc độ trang (LCP, INP, CLS), sửa cho dùng được bằng bàn phím và trình đọc màn hình, SEO kỹ thuật, React và Next.js. Dùng khi form gửi hai lần, báo lỗi khó chịu, gõ tiếng Việt bị gửi sớm, bảng nghìn dòng giật, trang tải chậm, điểm Lighthouse thấp, bấm nút bị đơ, layout nhảy, hydration lệch, sửa canonical, noindex. Kiểm và chấm WCAG dùng kho-kiem-thu; chưa rõ vì sao không lên Google dùng kho-marketing-seo; màu, bố cục dùng kho-thiet-ke-ui; app dùng kho-mobile; i18n dùng kho-mau-ngon-ngu. Keywords: frontend, form validation, data table, Core Web Vitals, accessibility, technical SEO, React, Next.js."
 ---
 
 # Frontend web

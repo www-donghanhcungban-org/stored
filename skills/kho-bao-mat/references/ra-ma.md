@@ -50,7 +50,7 @@ Gặp ở xem trước liên kết, webhook, nhập ảnh, tạo PDF, công cụ
 5. Tiến trình gọi ra nằm ở mạng không với tới nội bộ. AWS: bắt buộc IMDSv2.
 6. Chuyển sang máy chủ khác thì bỏ `Authorization` và cookie.
 
-Ca phải bị chặn: `127.0.0.1`, `[::1]`, `169.254.169.254`, `[::ffff:169.254.169.254]`, `100.64.0.1`, `http://2852039166/`, tên miền trỏ về nội bộ, chuyển hướng về nội bộ.
+Ca phải bị chặn: `127.0.0.1`, `[::1]`, `169.254.169.254`, `[::ffff:169.254.169.254]`, `[::ffff:0:a9fe:a9fe]`, `[fec0::1]`, `100.64.0.1`, `http://2852039166/`, tên miền trỏ về nội bộ, chuyển hướng về nội bộ.
 
 ## Nghiệp vụ và đồng thời
 
@@ -71,7 +71,7 @@ Kiểm theo phiên bản trong tệp khóa. Những điểm dưới đây chỉ 
 | Express | Không có chống CSRF sẵn; `trust proxy: true` nhận IP từ header khách gửi; `cors({origin: true, credentials: true})` cho mọi trang đọc câu trả lời; `NODE_ENV` không đặt thì trả stack trace |
 | Django | `ALLOWED_HOSTS=['*']` làm liên kết đặt lại mật khẩu theo `Host` của kẻ gây hại; `SESSION_COOKIE_SECURE` mặc định tắt |
 | Flask | Không có CSRF sẵn; phiên là cookie đọc được, chỉ ký; mẫu không mang đuôi `.html`, `.xml` không tự mã hóa |
-| Spring Boot | `management.endpoints.web.exposure.include=*` lộ `env`, `heapdump` |
+| Spring Boot | `management.endpoints.web.exposure.include=*` phơi mọi điểm quản trị. Bản mới che giá trị của `env`, và từ 3.5 khóa `heapdump`; chỉ báo lộ khóa khi thấy `management.endpoint.env.show-values` là `always` (`when-authorized` thì xem ai được coi là có quyền), `management.endpoint.heapdump.access` được mở, hoặc bản trước 3.5 phơi `heapdump` |
 | nginx | `add_header` trong `location` xóa **mọi** `add_header` của `server`; `alias` thiếu `/` cuối ở `location` cho đi lên thư mục cha |
 | Vite | Biến `VITE_*` là công khai |
 | Nền tảng tĩnh | Tên miền xem trước và tên miền mặc định chạy cùng mã nhưng thường nằm ngoài lớp bảo vệ |

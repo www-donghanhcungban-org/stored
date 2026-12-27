@@ -1,6 +1,6 @@
 ---
 name: kho-am-thanh-hinh-anh
-description: "Chép lời từ ghi âm, tách người nói, làm biên bản họp, đọc văn bản thành tiếng Việt, nhân bản giọng có phép, trợ lý thoại; tạo ảnh, sửa ảnh, tách nền, phóng to; phát hiện, đếm vật và kiểm lỗi bằng camera. Dùng khi chép ra câu không ai nói, sai số tiền hoặc tên riêng, giọng đọc sai số và viết tắt, bot nói chồng lời khách, ảnh AI hỏng tay hoặc chữ, ComfyUI báo lỗi, viền tóc bẩn, model đếm sai hoặc báo nhầm ngoài hiện trường. Cắt dựng, phụ đề, trộn tiếng thì dùng kho-motion-video; đọc chữ từ tài liệu quét dùng kho-rag. Keywords: speech to text, Whisper, diarization, TTS, voice cloning, voice agent, image generation, ComfyUI, SAM, object detection."
+description: "Chép lời từ ghi âm, tách người nói, làm biên bản từ bản ghi, đọc văn bản thành tiếng Việt, nhân bản giọng có phép, trợ lý thoại; tạo ảnh, sửa ảnh, tách nền, phóng to; phát hiện, đếm vật và kiểm lỗi bằng camera. Dùng khi chép ra câu không ai nói, sai số tiền hoặc tên riêng, giọng đọc sai số và viết tắt, bot nói chồng lời khách, ảnh AI hỏng tay hoặc chữ, ComfyUI báo lỗi, viền tóc bẩn, model đếm sai hoặc báo nhầm ngoài hiện trường. Đã có ghi chú họp, cần chia việc dùng kho-du-an-ho-tro; phụ đề, video dùng kho-motion-video; tài liệu quét dùng kho-rag. Keywords: speech to text, Whisper, diarization, TTS, voice cloning, voice agent, image generation, ComfyUI, SAM, object detection."
 ---
 
 # Âm thanh và hình ảnh
@@ -38,7 +38,8 @@ Một ảnh, một đoạn ghi âm ngắn thì làm thẳng, chỉ giữ bước
 - Đưa tiếng Việt vào model chỉ nghe tiếng Anh (`.en`, mặc định của nhiều công cụ) vẫn ra câu tiếng Anh hoàn chỉnh. Luôn ghi rõ model và `language="vi"`.
 - Đoạn im lặng và nhạc chờ thành câu bịa kiểu "Cảm ơn các bạn đã theo dõi". Lọc bằng VAD, và có mẫu trống trong bộ chấm.
 - Tỷ lệ lỗi từ thấp che việc sai số tiền. So không chuẩn hóa thì "1.500.000đ" và "một triệu năm trăm nghìn đồng" bị tính là sai.
-- Kokoro và nhiều model đọc không có tiếng Việt nhưng không từ chối.
+- Kokoro, Qwen3-TTS, F5-TTS bản gốc không có tiếng Việt nhưng không từ chối.
+- Công cụ tự tải thêm model phụ với giấy phép khác: WhisperX căn từ tiếng Việt bằng model cấm thương mại.
 - Chen ngang mà chỉ dừng ở máy chủ: khách vẫn nghe hết phần tiếng đã xếp hàng ở điện thoại.
 - Yêu cầu tạo ảnh hết giờ chờ là **chưa biết**, không phải hỏng. Gửi lại ngay là trả tiền hai lần.
 - Ảnh điện thoại mở bằng thư viện ra nằm ngang rồi lưu mất thẻ hướng; hộp gắn nhãn cũng lệch theo.
@@ -53,7 +54,7 @@ Một ảnh, một đoạn ghi âm ngắn thì làm thẳng, chỉ giữ bước
 - [ ] Đã mở kết quả thật: ảnh xem ở 200%, hộp vẽ lên ảnh; tiếng thì ghi rõ **đã có người nghe hay chưa**.
 - [ ] Bản gốc còn nguyên; tổng số tệp khớp.
 - [ ] Không có khóa API trong mã chạy ở trình duyệt hoặc app.
-- [ ] Giấy phép trọng số ghi kèm, và đúng với mục đích dùng.
+- [ ] Giấy phép trọng số ghi kèm, gồm cả model phụ do công cụ tự tải, và đúng với mục đích dùng.
 
 ## Cần người quyết
 

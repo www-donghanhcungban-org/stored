@@ -53,26 +53,27 @@ Tìm theo thứ tự: `runBlocking`; `SharedPreferences.commit()`; đọc cơ s�
 
 ## Trang nhớ 16 KB
 
-App nhắm Android 15 trở lên phải chạy được trên máy 64-bit dùng trang 16 KB. Chỉ thư viện `.so` cho `arm64-v8a` và `x86_64` bị ảnh hưởng, kể cả thư viện **của bên thứ ba** trong app React Native mới.
+App nhắm Android 15 trở lên phải chạy được trên máy 64-bit dùng trang 16 KB. **Từ 1/2/2027 Play không cho phát hành bản cập nhật chưa đạt** ([trang chính thức](https://developer.android.com/guide/practices/page-sizes)). Từ AGP 8.5.1 và NDK r28 trở lên thì mã tự dựng đã căn sẵn; còn lại là thư viện dựng sẵn. Chỉ thư viện `.so` cho `arm64-v8a` và `x86_64` bị ảnh hưởng, kể cả thư viện **của bên thứ ba** trong app React Native mới.
 
-Hai lỗi khác nhau, cách chữa khác nhau:
+Ba lỗi khác nhau, cách chữa khác nhau:
 
 | Lỗi | Chữa |
 |---|---|
 | Đoạn LOAD của tệp ELF căn 4096 | Nâng gói, hoặc nhà cung cấp dựng lại. Đóng gói lại **không** đủ |
-| `.so` không nén nằm lệch trong APK | Nâng AGP hoặc căn lại gói |
+| Cuối GNU_RELRO lệch 16 KB, sau nó còn dữ liệu ghi được; app sập SIGSEGV lúc chạy dù LOAD đã căn 16384 | Dựng lại bằng NDK r28 trở lên; NDK cũ hơn thì thêm cờ `-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384` |
+| `.so` không nén nằm lệch trong APK | Nâng AGP lên 8.5.1 trở lên. Chưa nâng được thì nén `.so`: `packagingOptions { jniLibs { useLegacyPackaging = true } }`, đổi lại app chiếm nhiều chỗ hơn khi cài. Tự chạy `zipalign` chỉ cứu APK phát thẳng; nộp AAB thì Play tự sinh APK nên việc đó không có tác dụng |
 
 ```bash
 python3 scripts/can_16kb.py app-release.apk
 zipalign -c -P 16 -v 4 app-release.apk
 ```
 
-Script đọc cả hai điều kiện, không cần Android SDK; `zipalign` là phép kiểm chính thức cho điều kiện thứ hai. AAB thì script chỉ kiểm được ELF; tạo APK bằng `bundletool` rồi kiểm tiếp. Đạt cả hai vẫn phải mở app trên máy ảo 16 KB, vì mã có thể viết cứng số 4096.
+Script đọc cả ba điều kiện, không cần Android SDK; `zipalign` là phép kiểm chính thức cho điều kiện thứ ba. AAB thì script chỉ kiểm được ELF: tạo gói bằng `bundletool build-apks --bundle=app.aab --output=app.apks` rồi chạy script trên `app.apks`, nó mở từng APK bên trong. `zipalign` không đọc được tệp `.apks`: giải nén rồi chạy trên từng APK trong `splits/` có mã native. Đạt cả ba vẫn phải mở app trên máy ảo 16 KB, vì mã có thể viết cứng số 4096.
 
 ## Quyền
 
 - Không lưu "đã được cấp" vào bộ nhớ: người dùng thu hồi bất cứ lúc nào. Hỏi hệ thống mỗi lần dùng.
-- Chọn ảnh: Photo Picker, không xin quyền đọc ảnh. Chọn người: `ACTION_PICK_CONTACTS`.
+- Chọn ảnh: Photo Picker, không xin quyền đọc ảnh. Chọn người: máy từ API 37 dùng `ContactsPickerSessionContract.ACTION_PICK_CONTACTS`; máy thấp hơn **không có** màn này, dùng `Intent.ACTION_PICK` (app nhắm API 37 thì hệ thống tự nâng `ACTION_PICK` lên màn chọn mới). Hai đường trả kết quả khác nhau, phải có nhánh cho máy cũ ([Contact Picker](https://developer.android.com/about/versions/17/features/contact-picker)).
 - Vị trí nền xin **riêng và sau** khi đã có vị trí lúc dùng app; xin gộp trên Android 11 trở lên bị bỏ qua.
 - Dịch vụ chạy nền trước khai đúng `android:foregroundServiceType` cho từng dịch vụ.
 - Thành phần có `intent-filter` phải khai `android:exported`; đã mở ra ngoài thì coi mọi dữ liệu trong intent là không tin được.

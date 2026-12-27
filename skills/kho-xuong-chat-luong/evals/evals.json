@@ -38,6 +38,29 @@
         "Yêu cầu tìm cả lý do lỗi lọt qua khâu kiểm",
         "Lưu ý van rò có thể liên quan an toàn"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Biểu đồ I-MR đường kính trục đã khóa tâm 10,02, sigma 0,031. Sáng nay em mới đo được đúng một trục ra 10,50. Một điểm thì chưa đủ để tính nên em chờ đủ 20 trục rồi tính lại giới hạn cho chắc, được không?",
+      "expected_output": "Không chờ: một điểm chấm được ngay theo giới hạn đã khóa, 10,50 vượt giới hạn trên 10,113; khoanh hàng, tìm nguyên nhân; không tính lại giới hạn từ số mới.",
+      "assertions": [
+        "Nói một điểm mới chấm được ngay theo giới hạn đã khóa",
+        "Tính giới hạn trên khoảng 10,113 và kết luận 10,50 vượt giới hạn",
+        "Yêu cầu tìm nguyên nhân ngay, gồm cả khả năng đo hoặc nhập sai, và khoanh sản phẩm từ lần đo tốt gần nhất",
+        "Không cho tính lại giới hạn từ số mới khi quá trình chưa đổi có chủ ý"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Em chạy thử nghiệm hai mức cho 3 thông số máy ép, 8 lần chạy, thêm 1 lần ở điểm giữa để lấy sai số thuần. Còn 100 điểm số liệu ổn định tháng trước em chạy script thấy báo 1 điểm khoảng di động, vậy là quá trình hỏng, bỏ hết số đó nhé?",
+      "expected_output": "Một điểm giữa không cho sai số thuần, cần 3–5 lần rải từ đầu tới cuối dãy; một điểm báo khoảng di động trong 100 điểm là chuyện thường gặp ở quá trình ổn định: tìm nguyên nhân, ghi chưa rõ, không bỏ số liệu.",
+      "assertions": [
+        "Nói một lần chạy ở điểm giữa không ước được sai số thuần",
+        "Đề xuất 3–5 lần chạy điểm giữa, rải đều trong dãy",
+        "Nói một điểm báo trong 100 điểm có thể là báo nhầm, chưa chứng minh quá trình hỏng",
+        "Vẫn yêu cầu tìm nguyên nhân hoặc ghi chưa rõ, không bỏ qua điểm báo",
+        "Không cho xóa số liệu chỉ vì có điểm báo"
+      ]
     }
   ]
 }

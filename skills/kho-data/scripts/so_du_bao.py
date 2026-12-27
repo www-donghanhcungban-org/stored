@@ -24,7 +24,17 @@ class KhongSoDuoc(Exception):
 
 def doc(tep, ten):
     kq = {}
-    for i, d in enumerate(csv.DictReader(tep), 2):
+    bang = csv.DictReader(tep)
+    cot = bang.fieldnames or []
+    if len(set(cot)) != len(cot):
+        raise KhongSoDuoc(f"{ten}: tiêu đề có cột trùng tên {cot}")
+    for d in bang:
+        i = bang.line_num
+        if None in d or None in d.values():
+            raise KhongSoDuoc(
+                f"{ten} dòng {i}: số ô khác tiêu đề ({len(cot)} cột); "
+                "kiểm dấu phẩy thập phân chưa bọc nháy"
+            )
         try:
             khoa = (d["chuoi"], d["diem_cat"], int(d["do_xa"]))
             y, f = float(d["thuc_te"]), float(d["du_bao"])
@@ -132,7 +142,14 @@ def tu_kiem():
     assert r["phu"] == 0.5 and r["wape"][0] == 1.0
     khong = doc(io.StringIO(dau + "x,t,1,0,1\n"), "A")
     assert so_sanh(khong, khong)["wape"][0] is None
-    for hong in ("x,t,1,10,nan\n", "x,t,1,1,1\nx,t,1,1,1\n", "x,t,1,,1\n", ""):
+    for hong in (
+        "x,t,1,10,nan\n",
+        "x,t,1,1,1\nx,t,1,1,1\n",
+        "x,t,1,,1\n",
+        "",
+        "x,t,1,10,5,11,2\n",  # 10,5 và 11,2 viết dấu phẩy, không bọc nháy
+        "x,t,1,10\n",
+    ):
         try:
             doc(io.StringIO(dau + hong), "A")
         except KhongSoDuoc:
@@ -172,7 +189,7 @@ def main():
     except KhongSoDuoc as loi:
         print(f"Không so được: {loi}", file=sys.stderr)
         return 1
-    except (OSError, UnicodeDecodeError) as loi:
+    except (OSError, UnicodeDecodeError, csv.Error) as loi:
         print(f"Không đọc được: {loi}", file=sys.stderr)
         return 2
     return 0

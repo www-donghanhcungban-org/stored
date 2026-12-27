@@ -4,8 +4,9 @@
     python3 ngan_sach_loi.py --slo 99.9 --ngay 30 --yeu-cau-gio 500
     python3 ngan_sach_loi.py --tu-kiem
 
-Báo hai chỗ hay sai khi chép ngưỡng mẫu: SLO thấp khiến cảnh báo không bao giờ
-reo, và lưu lượng ít khiến một lỗi đơn lẻ cũng gọi người dậy.
+Báo ba chỗ hay sai khi chép ngưỡng mẫu: SLO thấp khiến cảnh báo không bao giờ
+reo, lưu lượng ít khiến một lỗi đơn lẻ cũng gọi người dậy, và chu kỳ ngắn khiến
+ngưỡng tụt dưới 1 nên reo cả khi đang tiêu trong mức cho phép.
 """
 
 import argparse
@@ -22,7 +23,10 @@ MUC = [
 def tinh(slo, ngay, yeu_cau_gio=None):
     if not 0 < slo < 100:
         raise ValueError("SLO phải nằm giữa 0 và 100; 100% không có ngân sách lỗi")
-    if ngay <= 0 or (yeu_cau_gio is not None and yeu_cau_gio <= 0):
+    if slo < 1:
+        raise ValueError(f"SLO là phần trăm: gõ {slo * 100:g}, không phải {slo:g}")
+    # viết xuôi để NaN và vô cực cũng bị chặn
+    if not all(0 < x < 1e12 for x in (ngay, 1 if yeu_cau_gio is None else yeu_cau_gio)):
         raise ValueError("số ngày và số yêu cầu phải dương")
     cho_phep = round(1 - slo / 100, 12)
     hang = []
@@ -38,6 +42,8 @@ def tinh(slo, ngay, yeu_cau_gio=None):
                 "nguong": nguong,
                 "ty_le_loi": ty_le,
                 "khong_bao_gio_reo": ty_le >= 1,
+                "reo_oan": nguong < 1 - 1e-9,
+                "gio_toi_da": phan * ngay * 24,
                 "loi_de_reo": None
                 if yeu_cau_gio is None
                 else int(ty_le * yeu_cau_gio * gio) + 1,
@@ -70,6 +76,11 @@ def in_ra(kq):
             dong += f"; reo khi có {m['loi_de_reo']} lỗi"
             if m["loi_de_reo"] < 10:
                 dong += "  <- QUÁ NHẠY: đặt sàn số lỗi, gộp dịch vụ hoặc thêm phép thử giả lập"
+        if m["reo_oan"]:
+            dong += (
+                "  <- NGƯỠNG DƯỚI 1: reo cả khi tiêu dưới mức cho phép; đặt ngưỡng 1,"
+                f" hoặc rút cửa sổ dài còn tối đa {m['gio_toi_da']:.4g} giờ"
+            )
         print(dong)
 
 
@@ -82,7 +93,18 @@ def tu_kiem():
     assert abs(tinh(99.9, 28)["muc"][0]["nguong"] - 13.44) < 1e-9
     assert tinh(90, 30)["muc"][0]["khong_bao_gio_reo"], "SLO 90%: đốt tối đa 10 lần"
     assert not tinh(95, 30)["muc"][0]["khong_bao_gio_reo"]
-    for hong in ((100, 30, None), (0, 30, None), (99, 0, None), (99, 30, 0)):
+    assert not any(m["reo_oan"] for m in k["muc"]), "30 ngày: ngưỡng đúng bằng 1"
+    ngan = tinh(99, 7)["muc"][2]
+    assert ngan["reo_oan"] and abs(ngan["gio_toi_da"] - 16.8) < 1e-9
+    assert tinh(99.9, 28)["muc"][2]["reo_oan"], "28 ngày: 0,933"
+    for hong in (
+        (0.999, 30, None),
+        (100, 30, None),
+        (0, 30, None),
+        (99, 0, None),
+        (99, float("nan"), None),
+        (99, 30, 0),
+    ):
         try:
             tinh(*hong)
         except ValueError:

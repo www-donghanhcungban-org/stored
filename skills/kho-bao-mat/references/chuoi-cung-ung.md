@@ -39,14 +39,20 @@ Kẻ gây hại ở đây là người **không** có quyền ghi: mở PR từ 
 
 | Dấu hiệu | Vì sao hở | Sửa |
 |---|---|---|
-| `pull_request_target` và checkout mã của PR | Mã lạ chạy với bí mật của repo gốc. `npm install`, `make`, action cục bộ `./.github/actions/*` đều là chạy mã lạ | Dựng ở `pull_request` không bí mật; việc cần quyền làm ở workflow khác, chỉ dùng mã nhánh chính |
+| `pull_request_target`, `workflow_run` và lấy mã của PR | Mã lạ chạy với bí mật của repo gốc. `npm install`, `make`, action cục bộ `./.github/actions/*` đều là chạy mã lạ | Dựng ở `pull_request` không bí mật; việc cần quyền làm ở workflow khác, chỉ dùng mã nhánh chính |
 | `${{ github.event.*.title/body }}`, `github.head_ref` trong `run:` | Thay chuỗi trước khi shell đọc | Đưa qua `env:`, trong shell dùng `"$TEN"` |
-| `issue_comment` chạy lệnh theo chữ trong bình luận | Ai cũng bình luận được | Kiểm `author_association` là OWNER, MEMBER, COLLABORATOR; so tham số với danh sách |
+| `issue_comment` chạy lệnh theo chữ trong bình luận | Ai cũng bình luận được | Hỏi quyền thật (lệnh dưới bảng), phải là `admin` hoặc `write`; so tham số với danh sách |
 | Artifact hoặc cache từ job PR, job có quyền lấy ra **chạy** | Tách hai workflow mà vẫn thực thi đồ của PR thì chưa tách gì | Coi artifact là dữ liệu; job phát hành tự dựng lại, không dùng chung cache |
 | Runner tự quản nhận PR từ fork | Máy còn lại sau job, job sau thừa hưởng | Runner dùng một lần, hoặc không nhận fork |
-| OIDC đám mây với `repo:to-chuc/repo:*` | Mọi nhánh, mọi PR lấy được vai trò | So bằng nhau với `repo:…:environment:production` |
+| OIDC đám mây với `repo:to-chuc/repo:*` | Mọi nhánh, mọi PR lấy được vai trò | So bằng nhau với đúng `sub` của repo kèm `environment:production` (hai dạng, xem dưới bảng) |
 | Thiếu `permissions:` | Theo mặc định của repo, có thể là ghi | `permissions: contents: read` ở đầu tệp, nới từng job |
 | Ghi giá trị ngoài vào `$GITHUB_ENV`, `$GITHUB_OUTPUT` | Xuống dòng là đặt thêm được biến khác | Kiểm một dòng, hoặc dùng dấu phân cách ngẫu nhiên |
+
+**Quyền của người bình luận:** `gh api "repos/$REPO/collaborators/$NGUOI/permission" --jq .permission`. `author_association` chỉ lọc được người ngoài: MEMBER là thành viên tổ chức, COLLABORATOR là người được mời, cả hai có thể chỉ có quyền đọc.
+
+**`sub` của OIDC có hai dạng.** Repo tạo trước 15/07/2026: `repo:TO-CHUC/REPO:environment:production`. Repo tạo, đổi tên hoặc chuyển chủ sau ngày đó, hay tự bật: `repo:TO-CHUC@ID/REPO@ID:environment:production`. Lấy hai mã số bằng `gh api repos/TO-CHUC/REPO --jq '.owner.id, .id'`. Vẫn bị từ chối thì xem `sub` thật trong token: chỉ in riêng trường đó, vì cả token in ra log là dùng được ngay. Sửa cho khớp, đừng nới thành `*`. GitHub Enterprise Server chỉ có dạng đầu.
+
+**GitHub đã đổi mặc định trong năm 2026.** Từ 20/07, `actions/checkout` (v7 và các nhãn chính được vá, trừ v1) từ chối mã PR từ fork trong `pull_request_target` và `workflow_run`. Từ 02/12, repo công khai chặn luôn `pull_request_target` nếu không có chính sách sự kiện cho phép. Workflow bỗng hỏng vì hai việc này thì tách như dòng đầu bảng, **không** thêm `allow-unsafe-pr-checkout: true` hay mở chính sách cho xong. Riêng workflow không lấy mã PR (như chỉ gắn nhãn) thì mở chính sách cho **đúng tệp đó**, có người giữ repo duyệt. Khi rà vẫn phải tìm bốn chỗ `actions/checkout` không chặn: chính cờ đó, `git fetch` hoặc `gh pr checkout` trong `run:`, `issue_comment` kéo mã PR, và checkout ghim SHA hay bản lẻ cũ (kiểu `@v4.2.2`, chỉ nhãn chính `@v4` tự nhận bản vá).
 
 **Đừng báo là lỗi:** số PR, `github.repository`, biểu thức trong `if:` hay `with:` của action thường, `workflow_dispatch` (cần quyền ghi mới gọi được), `pull_request_target` chỉ gắn nhãn không checkout. Báo nhầm nhiều thì người ta tắt luôn việc rà.
 

@@ -58,7 +58,7 @@ Câu trả lời đo riêng: mỗi ý có được đoạn chống đỡ không 
 python3 scripts/do_tim_kiem.py ket-qua.jsonl --k 5
 ```
 
-Nó in recall@k và MRR của A, B, cùng khoảng tin cậy 95% của mức chênh (lấy mẫu lại theo câu). **Khoảng chứa 0 thì chưa kết luận được**: thêm câu, đừng thêm độ phức tạp. Số câu cần có phụ thuộc mức tăng muốn thấy, không phụ thuộc kho lớn hay nhỏ.
+Nó in recall@k và MRR của A, B, khoảng tin cậy 95% của mức chênh (lấy mẫu lại theo câu) và số câu hơn, kém. **Khoảng chứa 0, hoặc quá ít câu đổi kết quả (dưới 6 câu hơn khi không có câu kém), thì chưa kết luận được**: thêm câu, đừng thêm độ phức tạp. Số câu cần có phụ thuộc mức tăng muốn thấy, không phụ thuộc kho lớn hay nhỏ.
 
 Câu không có đáp án để `"dung": []`; công cụ bỏ chúng khỏi recall và đếm riêng. Chấm chúng ở bước trả lời.
 

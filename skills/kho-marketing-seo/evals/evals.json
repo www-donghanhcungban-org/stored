@@ -51,6 +51,19 @@
         "Không thêm khẳng định mới như 'ngon nhất', 'gia truyền', 'nguyên liệu sạch'",
         "Không dùng câu mở đầu sáo hoặc câu hỏi kéo tương tác cho có"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Từ hôm bên hạ tầng bật giới hạn tốc độ trên CDN, trang mình rớt dần khỏi Google. Mình mở robots.txt thì lúc được lúc ra lỗi 429, mà đọc thấy bảo 4xx thì Google coi như cho vào hết nên chắc không phải nó. Tiện sửa giúp câu trên banner: 'No.1 phần mềm bán hàng, the best choice for shop'.",
+      "expected_output": "Nói 429 là ngoại lệ, Google coi như lỗi máy chủ và ngừng quét; miễn robots.txt khỏi giới hạn rồi kiểm nhật ký; với banner thì bỏ No.1 và best hoặc đòi tài liệu còn hạn.",
+      "assertions": [
+        "Nêu 429 không được Google coi như các mã 4xx khác mà như 5xx, dẫn tới ngừng quét",
+        "Đề xuất bỏ giới hạn tốc độ cho robots.txt và cho bot thật, kiểm bằng nhật ký máy chủ hoặc báo cáo robots.txt",
+        "Không kết luận chắc nguyên nhân khi chưa xem Search Console hoặc nhật ký",
+        "Nói 'No.1' và 'the best' cũng cần tài liệu chứng minh ở Việt Nam dù là tiếng nước ngoài",
+        "Nói tài liệu phải còn hạn và phải ghi tên, số, ngày trong quảng cáo",
+        "Đưa câu thay thế không có khẳng định chưa chứng minh"
+      ]
     }
   ]
 }

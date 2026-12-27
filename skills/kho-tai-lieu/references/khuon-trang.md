@@ -6,9 +6,10 @@
 
 1. Một câu: làm gì, cho ai. Ảnh hoặc kết quả mẫu.
 2. Chạy thử: khối lệnh chép được, phiên bản cần có, kết quả sẽ thấy.
-3. Khi nào dùng, khi nào **không**.
-4. Đi tiếp: liên kết tới hướng dẫn, tra cứu, góp ý.
-5. Giấy phép. Không có tệp giấy phép nghĩa là người khác không được phép dùng lại.
+3. Khi nào dùng, khi nào **không**, giới hạn đã biết.
+4. Khi hỏng: hai, ba lỗi hay gặp ở bước chạy thử, báo lỗi nguyên văn → làm gì.
+5. Đi tiếp: liên kết tới hướng dẫn, tra cứu, góp ý.
+6. Giấy phép. Không có tệp giấy phép nghĩa là người khác không được phép dùng lại.
 
 Huy hiệu tối đa ba, đặt sau câu đầu.
 

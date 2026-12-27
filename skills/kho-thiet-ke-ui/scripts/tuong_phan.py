@@ -10,13 +10,15 @@ Dùng:
 Hậu tố: `:thuong` (mặc định, ngưỡng 4,5), `:lon` (3), `:vien` (viền, biểu tượng, focus: 3).
 Chữ có alpha được trộn lên nền trước khi tính. Nền có alpha thì phải nêu lớp dưới:
   "#fff on rgb(0 0 0 / 50%) on #F59E0B".
-Thoát mã 1 khi có cặp không đạt, 2 khi không đọc được màu.
+Chữ của điều khiển đang tắt được WCAG miễn: đo riêng, đừng gộp vào lượt cần đạt.
+Thoát mã 1 khi có cặp không đạt, 2 khi không đọc được màu hoặc tệp.
 """
 
 import argparse
 import math
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 NGUONG = {"thuong": 4.5, "lon": 3.0, "vien": 3.0}
@@ -64,12 +66,20 @@ def doc_mau(chu):
     if len(phan) not in (3, 4):
         raise ValueError(f"cần 3 kênh và tùy chọn alpha: {chu!r}")
     alpha = _so(phan[3]) if len(phan) == 4 else 1.0
+    if not 0 <= alpha <= 1:
+        raise ValueError(f"alpha phải trong 0..1 hoặc 0%..100%: {chu!r}")
     if khop[1] == "oklch":
-        rgb, ngoai = _oklch(
-            _so(phan[0]), _so(phan[1], 0.4), float(phan[2].removesuffix("deg"))
-        )
+        sang, chroma = _so(phan[0]), _so(phan[1], 0.4)
+        goc = float(phan[2].removesuffix("deg"))
+        if not (0 <= sang <= 1 and 0 <= chroma <= 1 and math.isfinite(goc)):
+            raise ValueError(f"oklch cần độ sáng 0..1 (hoặc %), độ màu 0..1: {chu!r}")
+        rgb, ngoai = _oklch(sang, chroma, goc)
         return (*rgb, alpha), ngoai
-    return (*(_so(p, 255) / 255 for p in phan[:3]), alpha), False
+    # CSS kẹp giá trị ngoài khoảng; ở đây báo lỗi vì gần như luôn là gõ nhầm.
+    kenh = [_so(p, 255) / 255 for p in phan[:3]]
+    if not all(0 <= k <= 1 for k in kenh):
+        raise ValueError(f"kênh màu phải trong 0..255: {chu!r}")
+    return (*kenh, alpha), False
 
 
 def tron(tren, duoi):
@@ -107,6 +117,12 @@ def xet(cap):
     return tuong_phan(tron(mau[0][0], nen), nen), NGUONG[loai], any(n for _, n in mau)
 
 
+def doc_tep(tep):
+    """Mỗi dòng một cặp; bỏ dòng trống, dòng chú thích và dấu BOM đầu tệp."""
+    dong = [d.strip() for d in Path(tep).read_text(encoding="utf-8-sig").splitlines()]
+    return [d for d in dong if d and d != "#" and not d.startswith("# ")]
+
+
 def tu_kiem():
     assert abs(xet("#000 on #fff")[0] - 21) < 1e-9
     assert abs(xet("#fff on #ffffff")[0] - 1) < 1e-9
@@ -124,12 +140,28 @@ def tu_kiem():
     do = doc_mau("oklch(0.62796 0.25768 29.234)")[0]
     assert all(abs(a - b) < 0.01 for a, b in zip(do, (1, 0, 0, 1), strict=True))
     assert xet("oklch(0.7 0.4 150) on #fff")[2] is True
-    for hong in ("#12 on #fff", "#fff", "#fff on #0008", "#000 on #fff:to"):
+    for hong in (
+        "#12 on #fff",
+        "#fff",
+        "#fff on #0008",
+        "#000 on #fff:to",
+        # Quên dấu %, kênh ngoài khoảng, nan, oklch viết độ sáng thiếu %.
+        "rgb(255 255 255 / 60) on #2563EB",
+        "rgb(300 0 0) on #fff",
+        "rgb(nan 0 0) on #fff",
+        "rgb(0 0 0 / nan) on #fff",
+        "oklch(55 0.1 200) on #fff",
+        "oklch(0.5 0.1 nan) on #fff",
+    ):
         try:
             xet(hong)
         except ValueError:
             continue
         raise AssertionError(f"phải báo lỗi: {hong}")
+    with tempfile.TemporaryDirectory() as thu:
+        tep = Path(thu, "cap.txt")
+        tep.write_bytes("\ufeff#000 on #fff\n# ghi chú\n#\n\n".encode())
+        assert doc_tep(tep) == ["#000 on #fff"], "tệp có BOM và chú thích"
     print("tự kiểm: đạt")
 
 
@@ -146,9 +178,11 @@ def main():
         return 0
     cap = list(ts.cap)
     if ts.tep:
-        for dong in Path(ts.tep).read_text(encoding="utf-8").splitlines():
-            if dong.strip() and not dong.lstrip().startswith("# "):
-                cap.append(dong.strip())
+        try:
+            cap += doc_tep(ts.tep)
+        except (OSError, ValueError) as loi:
+            print(f"lỗi: {loi}", file=sys.stderr)
+            return 2
     if not cap:
         doi.error("chưa có cặp màu nào")
     truot = 0

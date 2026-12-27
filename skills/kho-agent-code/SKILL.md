@@ -1,6 +1,6 @@
 ---
 name: kho-agent-code
-description: "Dùng AI viết phần mềm trong repo thật mà không vỡ: tệp luật AGENTS.md, CLAUDE.md, chẻ việc, viết spec và kế hoạch, sửa lỗi tận gốc, review, mở PR nhỏ, viết skill mới. Dùng khi AI sửa chỗ này hỏng chỗ kia, sửa mãi không hết lỗi, báo xong mà chưa chạy, tắt test cho CI xanh, diff quá to không review nổi, AI không theo quy ước repo, cần tách tính năng lớn, cần trả lời góp ý review, hoặc viết SKILL.md. Keywords: coding agent, AGENTS.md, spec, implementation plan, debugging, regression test, code review, pull request, skill authoring."
+description: "Dùng AI viết phần mềm trong repo thật mà không vỡ: viết AGENTS.md, CLAUDE.md, SKILL.md, chẻ việc, viết spec và kế hoạch, sửa lỗi tận gốc, review, mở PR nhỏ. Dùng khi AI viết mã sửa chỗ này hỏng chỗ kia, sửa mãi không hết lỗi, báo xong mà chưa chạy, tắt test cho CI xanh, diff quá to không review nổi, AI không theo quy ước repo, cần tách tính năng lớn, trả lời góp ý review. Chạy qua đêm hoặc nhiều agent dùng kho-vong-lap-agent; prompt của tính năng AI dùng kho-prompt-danh-gia. Keywords: coding agent, AGENTS.md, spec, implementation plan, debugging, regression test, code review, pull request, skill authoring."
 ---
 
 # Viết phần mềm cùng AI trong repo thật
@@ -31,7 +31,7 @@ Cho agent chạy nhiều giờ không người trông hoặc nhiều agent song 
    Xong khi: nêu được một sự thật khiến thay đổi này an toàn, và đã kiểm nó bằng lệnh.
 5. **Đỏ rồi xanh.** Viết một phép kiểm, thấy nó đỏ **vì đúng lý do**, viết mã ít nhất cho xanh, sang hành vi kế. Không có chỗ đặt test tử tế thì dùng script kiểm, đừng dựng test giả.
    Xong khi: gỡ bản sửa ra thì đỏ lại, gắn vào thì xanh, cùng một lệnh.
-6. **Soi diff của mình.** `python3 scripts/soi_diff.py --goc origin/main` tìm chỗ tắt test, nới ngưỡng, bịt cảnh báo, nuốt lỗi. Rồi đọc hết diff.
+6. **Soi diff của mình.** Đứng trong repo cần soi, chạy `python3 <thư mục skill>/scripts/soi_diff.py --goc origin/main` tìm chỗ tắt test, nới hoặc xóa ngưỡng, xóa cổng, bịt cảnh báo, nuốt lỗi. Rồi đọc hết diff.
    Xong khi: mỗi chỗ script nêu đã được trả lại như cũ hoặc có lý do trong mô tả PR.
 7. **Review bằng phiên mới.** Đưa diff, spec, khoảng commit; không đưa lý lẽ của mình. Theo [review và PR](references/review-va-pr.md).
    Xong khi: mỗi phát hiện đã sửa hoặc bị bác bằng bằng chứng.

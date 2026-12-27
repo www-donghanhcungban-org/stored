@@ -7,7 +7,8 @@
 - Quyền lấy từ **hệ thống gốc**, đồng bộ sang nhãn trên đoạn. Lấy người dùng từ phiên đăng nhập ở máy chủ, không nhận từ nội dung chat hay tham số của model.
 - Lọc trước khi tìm. Lọc sau khi model đã đọc là đã lộ.
 - Mọi đường đọc đều phải lọc: tìm, lấy theo mã, gợi ý, bộ nhớ đệm, bản xem trước, nhật ký, câu trả lời lưu sẵn. Khóa của bộ nhớ đệm phải có người dùng hoặc nhóm quyền.
-- Qdrant từ 1.21 có `require_tenant_filter` để từ chối truy vấn quên lọc, nhưng nó không bao lấy theo mã, cập nhật và `prefetch`: vẫn phải lọc ở ứng dụng. PostgreSQL: bật bảo mật theo dòng làm lớp thứ hai.
+- Qdrant từ 1.21 có `require_tenant_filter` để từ chối truy vấn quên lọc, nhưng nó không bao lấy theo mã, cập nhật và `prefetch`: vẫn phải lọc ở ứng dụng. PostgreSQL: bật bảo mật theo dòng (RLS) làm lớp thứ hai.
+- RLS bật rồi vẫn có thể không chạy: chủ bảng, superuser và vai trò có `BYPASSRLS` bỏ qua luật mà không báo gì. Cho ứng dụng nối bằng vai trò **không** thuộc ba loại đó (tài khoản chạy migration thường là chủ bảng). Buộc dùng chủ bảng thì thêm `ALTER TABLE … FORCE ROW LEVEL SECURITY`. Thử bằng đúng tài khoản của ứng dụng.
 
 ## Nhiều khách hàng
 
@@ -17,7 +18,7 @@
 | Vài khách rất lớn, nhiều khách nhỏ | Khách lớn tách mảnh riêng, khách nhỏ chung mảnh dự phòng. Quyết ngay lúc tạo, đổi sau phải chuyển dữ liệu |
 | Ít khách, khác model hoặc khác lược đồ, buộc tách hẳn | Mỗi khách một bộ sưu tập |
 
-Điểm BM25 tính trên thống kê toàn kho nên khách này làm lệch điểm khách kia. Dữ liệu lệch nhiều thì tính theo từng khách.
+Điểm BM25 tính trên thống kê của cả mảnh dữ liệu nên khách này làm lệch điểm khách kia. Dữ liệu lệch nhiều thì tính theo từng khách: Qdrant từ 1.19 truyền tham số tìm `idf` kèm bộ lọc khách (BM25 trên chỉ mục văn bản cần 1.20) và lập chỉ mục cho trường khách; không phải tách bộ sưu tập.
 
 ## Lệnh giấu trong tài liệu
 

@@ -27,7 +27,7 @@ Dùng làm mặc định khi dự án chưa có luật. Dự án đã có `DESIG
 4. Màu tường minh cho từng lớp thay vì chồng alpha. Alpha làm tương phản đổi theo thứ nằm dưới, không kiểm trước được.
 5. Dựng thang trong OKLCH: giảm chroma khi gần trắng hoặc gần đen, không giữ một chroma cho cả thang.
 
-Ngưỡng tương phản: chữ thường 4,5; chữ lớn (≥ 24 px, hoặc ≥ 18,66 px đậm) 3; viền ô nhập, biểu tượng có nghĩa, vòng focus 3. Kiểm **cả** trạng thái di chuột, đang nhấn, đã chọn: đạt ở trạng thái thường mà trượt khi di chuột là lỗi hay gặp nhất.
+Ngưỡng tương phản: chữ thường 4,5; chữ lớn (≥ 24 px, hoặc ≥ 18,66 px đậm) 3; viền ô nhập, biểu tượng có nghĩa, vòng focus 3. Kiểm **cả** trạng thái di chuột, đang nhấn, đã chọn: đạt ở trạng thái thường mà trượt khi di chuột là lỗi hay gặp nhất. Điều khiển **đang tắt** được miễn ([WCAG 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)): giữ nó nhạt hơn nút bật, đừng tô đậm cho đủ 4,5.
 
 Chữ trên ảnh hoặc gradient: đo ở điểm xấu nhất, không đo trung bình. Không đạt thì đặt lớp nền đặc sau chữ, đừng thêm bóng chữ.
 

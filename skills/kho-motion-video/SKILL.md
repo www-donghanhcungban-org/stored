@@ -1,6 +1,6 @@
 ---
 name: kho-motion-video
-description: "Làm và sửa chuyển động giao diện, trang cuộn kể chuyện, motion graphics, video dựng bằng mã (HTML, React, Manim), cắt dựng cảnh quay, gắn phụ đề, trộn tiếng và xuất bản đăng. Dùng khi animation giật, nhảy hoặc kẹt lúc bấm nhanh, ScrollTrigger lệch chỗ, cần clip giới thiệu sản phẩm, video dọc Reels/TikTok/Shorts, cắt câu nói vấp, phụ đề lệch tiếng hoặc bị nút che, tiếng nổ lụp bụp ở chỗ cắt, màu bạc sau khi đăng. Chỉ chép lời, đọc giọng hoặc tạo ảnh thì dùng kho-am-thanh-hinh-anh. Keywords: animation, GSAP, ScrollTrigger, Remotion, HyperFrames, Manim, ffmpeg, captions, SRT, reels, video editing."
+description: "Làm và sửa chuyển động giao diện, trang cuộn kể chuyện, motion graphics, video dựng bằng mã (HTML, React, Manim), cắt dựng cảnh quay hoặc cảnh AI làm từ ảnh tĩnh, gắn phụ đề, trộn tiếng và xuất bản đăng. Dùng khi animation giật, nhảy hoặc kẹt lúc bấm nhanh, ScrollTrigger lệch chỗ, cần clip giới thiệu sản phẩm, video dọc Reels/TikTok/Shorts, cắt câu nói vấp, phụ đề lệch tiếng hoặc bị nút che, tiếng nổ lụp bụp ở chỗ cắt, màu bạc sau khi đăng. Chỉ chép lời, đọc giọng hoặc tạo ảnh thì dùng kho-am-thanh-hinh-anh. Keywords: animation, GSAP, ScrollTrigger, Remotion, HyperFrames, Manim, ffmpeg, captions, SRT, reels, video editing."
 ---
 
 # Chuyển động và video
@@ -15,6 +15,7 @@ Chuyển động phải **nói điều gì đó**; không nói được thì b�
 | Trang cuộn, ghim, thị sai | [giao diện](references/giao-dien.md), phần ScrollTrigger |
 | Video từ mã: ra mắt, giải thích, số liệu, chữ động | Quy trình dưới, cùng [video bằng mã](references/video-bang-ma.md) |
 | Có cảnh quay, cần cắt, ghép, chỉnh màu, tiếng | Quy trình dưới, cùng [cắt dựng](references/cat-dung.md) |
+| Ảnh tĩnh thành cảnh vài giây bằng model AI | [cắt dựng](references/cat-dung.md), phần cảnh AI |
 | Chỉ gắn phụ đề, đổi khung dọc, xuất, sửa màu, độ to | [phụ đề và xuất](references/phu-de-va-xuat.md) |
 
 ## Quy trình
@@ -40,10 +41,10 @@ Cho một video. Dừng để người duyệt ở bước 2: sửa trên khung 
 
 - Phủ lớp hình sau khi đã ghi phụ đề thì hình che mất chữ, không có cảnh báo.
 - Ghép nối nhiều đoạn AAC bằng `-c copy`: mỗi mối nối thừa khoảng 20 ms. Thử 40 đoạn, tiếng giải mã dài hơn hình 1,3 giây. Cắt đúng bội số của khung và giữ PCM tới bước cuối thì lệch bằng 0.
-- `loudnorm` trả tiếng về 192 kHz. Thêm `aresample=48000` ngay sau nó.
+- `loudnorm` trả tiếng về 192 kHz. Thêm `aresample=48000` ngay sau nó. Lượt hai có `linear=true` vẫn âm thầm về chế độ động khi đỉnh hoặc LRA vượt mức: đọc `Normalization Type`.
 - Quay bằng iPhone thường là HDR. Chỉ đổi sang 8 bit mà không ánh xạ sắc độ thì lên mạng màu bệt hoặc cháy, dù mở trên máy vẫn đẹp.
 - CSS `transition`, `animation`, `setTimeout`, `Math.random()` chạy theo đồng hồ thật nên vỡ khi máy dựng nhảy khung. Mọi thứ tính từ số khung; ngẫu nhiên phải có hạt giống.
-- Phông web chưa tải xong thì khung đầu vẽ bằng phông thay thế, không báo lỗi. Tải rồi kiểm `document.fonts.check(...)` trước khung 0, thử bằng chữ có dấu "ưỡ ệ Đ".
+- Phông web chưa tải xong thì khung đầu vẽ bằng phông thay thế, không báo lỗi. Trước khung 0, gọi `await document.fonts.load('700 48px "Be Vietnam Pro"', chu)` hai lần, `chu` là `'Aa'` rồi `'ỡệ'`, và đòi mảng trả về **không rỗng** cả hai lần. Đừng để dấu cách trong chuỗi thử: bộ chỉ có chữ Latin khớp dấu cách nên vẫn qua. `document.fonts.check()` trả `true` cả khi tên phông không tồn tại. Rồi mở một khung, nhìn "ưỡ ệ Đ".
 - `@keyframes` luôn chạy lại từ đầu. Thứ có thể bị đổi ý giữa chừng (menu, ngăn kéo, thông báo) phải dùng `transition` hoặc lò xo.
 - Lấp chỗ trống bằng vòng lặp phập phồng, trôi, sáng nhấp nháy là dấu hiệu video làm máy móc. Thừa giây thì cắt cảnh hoặc thêm thông tin.
 - AI không nghe được. Chỉ báo số đo (LUFS, đỉnh, mốc tiếng) và nói rõ là chưa ai nghe.
@@ -59,7 +60,7 @@ Cho một video. Dừng để người duyệt ở bước 2: sửa trên khung 
 
 ## Cần người quyết
 
-Duyệt khung tĩnh và danh sách cắt; dùng mặt hoặc giọng người thật; cắt câu có thể làm đổi ý người nói; nhạc và giấy phép nhạc; giấy phép Remotion khi công ty trên 3 người hoặc dựng tự động; đăng công khai.
+Duyệt khung tĩnh và danh sách cắt; dùng mặt hoặc giọng người thật; cắt câu có thể làm đổi ý người nói; nhạc và giấy phép nhạc; giấy phép Remotion khi công ty trên 3 người; đăng công khai.
 
 ## Giao lại
 

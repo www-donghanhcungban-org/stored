@@ -20,9 +20,10 @@ Tốc độ đốt = tỷ lệ lỗi ÷ (1 − SLO). Cảnh báo khi **cả hai*
 | 6 giờ và 30 phút | 6 | gọi ngay |
 | 3 ngày và 6 giờ | 1 | tạo việc trong giờ làm |
 
-Ba chỗ hay chép sai:
+Bốn chỗ hay chép sai:
 
 - Ngưỡng phụ thuộc chu kỳ. Chu kỳ 28 ngày thì 14,4 thành 13,44.
+- Chu kỳ ngắn: 7 ngày thì ngưỡng của cửa sổ 3 ngày còn 0,23, tức reo cả khi đang tiêu trong mức cho phép. Đặt ngưỡng 1, hoặc rút cửa sổ dài (script in số giờ tối đa).
 - SLO thấp: tốc độ đốt tối đa là 1 ÷ (1 − SLO). SLO 90% tối đa 10 lần, nên ngưỡng 14,4 **không bao giờ reo** kể cả khi sập hẳn.
 - Ít lưu lượng: 60 yêu cầu mỗi giờ với SLO 99,9% thì một lỗi đã gọi người dậy. Thêm điều kiện số lỗi tối thiểu, gộp dịch vụ, hoặc dùng phép thử giả lập đều đặn.
 

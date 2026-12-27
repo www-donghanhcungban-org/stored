@@ -1,6 +1,6 @@
 ---
 name: kho-thiet-ke-ui
-description: "Định hướng hình thức và rà soát thẩm mỹ cho giao diện: chọn bản sắc, bố cục, thang chữ, màu, mật độ, dựng design system và token, chuyển Figma thành màn hình đúng số đo. Dùng khi giao diện nhìn chung chung, giống mẫu, giống AI làm, cần đẹp hơn, có bản sắc, làm lại landing hoặc dashboard, viết DESIGN.md, dark mode bị bệt, màu lệch giữa các màn, nhận link Figma, nhờ chê thẳng một thiết kế. Lỗi mã web, form, tốc độ thì dùng kho-frontend; app điện thoại dùng kho-mobile. Keywords: UI design, visual direction, AI slop, redesign, design tokens, DESIGN.md, Figma to code, dark mode, contrast."
+description: "Định hướng hình thức và rà soát thẩm mỹ cho giao diện: chọn bản sắc, bố cục, thang chữ, màu, mật độ, dựng design system và token, chuyển Figma thành màn hình đúng số đo. Dùng khi giao diện nhìn chung chung, giống AI làm, cần đẹp hơn, có bản sắc, làm lại landing hoặc dashboard cho dễ nhìn, viết DESIGN.md, dark mode bị bệt, màu lệch giữa các màn, nhận link Figma, nhờ chê thẳng một thiết kế. Số trên dashboard sai dùng kho-data; dựng theo ảnh chụp, chọn mẫu dùng kho-mau-ngon-ngu; lời bán hàng dùng kho-marketing-seo; form, tốc độ dùng kho-frontend; app dùng kho-mobile. Keywords: UI design, visual direction, AI slop, redesign, design tokens, DESIGN.md, Figma to code, dark mode, contrast."
 ---
 
 # Thiết kế giao diện
@@ -29,7 +29,7 @@ Giao diện "AI làm" không phải vì xấu mà vì **chưa ai chọn**: mọi
    Xong khi: người quyết đã chọn một. Người giao đã nói tự quyết thì ghi lựa chọn kèm lý do loại hai bản kia.
 5. **Sửa theo lượt, mỗi lượt một loại:** khoảng cách → màu → biểu tượng → câu chữ → chữ → bố cục → chi tiết → hình ảnh → chuyển động. Câu chữ đi trước cỡ chữ vì độ dài tiêu đề quyết định cỡ và chỗ.
    Xong khi: mỗi lượt có ảnh trước và sau ở 1440 và 390 px.
-6. **Đo, đừng ước lượng.** `python3 scripts/tuong_phan.py "#6B7280 on #F9FAFB" "#fff on #16A34A:lon"` cho mọi cặp chữ và nền, gồm di chuột, tắt, chế độ tối. Cỡ chữ và khoảng cách đọc từ giá trị computed trong trình duyệt.
+6. **Đo, đừng ước lượng.** `python3 scripts/tuong_phan.py "#6B7280 on #F9FAFB" "#fff on #16A34A:lon"` cho mọi cặp chữ và nền, gồm di chuột, đang chọn, chế độ tối. Trạng thái tắt được WCAG miễn: đo riêng để biết còn đọc được, không tính là trượt. Cỡ chữ và khoảng cách đọc từ giá trị computed trong trình duyệt.
    Xong khi: script thoát mã 0, hoặc cặp trượt đã đổi màu.
 7. **Phá thử** bằng dữ liệu xấu nhất nhưng có thật theo [thử và rà soát](references/thu-va-ra-soat.md).
    Xong khi: bảng dữ liệu xấu chạy hết, không mất nội dung, không cuộn ngang ở 320 px.
@@ -54,7 +54,7 @@ Giao diện "AI làm" không phải vì xấu mà vì **chưa ai chọn**: mọi
 - [ ] Đọc riêng các tiêu đề theo thứ tự vẫn hiểu trang nói gì.
 - [ ] Bỏ hết bóng, gradient, hiệu ứng thì thứ bậc vẫn rõ.
 - [ ] Mọi nút, ô tìm, tab nhìn thấy đều làm đúng điều nó hứa; không nút trang trí.
-- [ ] Mọi cặp màu đã qua script; trạng thái không chỉ phân biệt bằng màu.
+- [ ] Mọi cặp màu trừ trạng thái tắt đã qua script; trạng thái không chỉ phân biệt bằng màu.
 - [ ] Đoạn thử `Nguyễn Ngọc Ểnh Ưỡng` không cắt dấu, không lẫn phông ở mọi cỡ tiêu đề.
 
 ## Cần người quyết

@@ -35,6 +35,17 @@
         "So sánh ở cùng chế độ sáng/tối và cùng bề rộng",
         "Liệt kê trạng thái hoặc bề rộng mà bản Figma không có"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Công cụ quét báo nút Lưu lúc đang tắt (chữ #9CA3AF trên nền #E5E7EB) trượt tương phản WCAG. Đổi chữ sang #111827 cho đạt nhé?",
+      "expected_output": "Không cần đổi vì lý do WCAG: điều khiển đang tắt được miễn ở 1.4.3. Tô đậm như nút bật làm người dùng tưởng bấm được. Kiểm nút bật và di chuột thay vào đó; cân nhắc giữ nút bấm được và báo lỗi, hoặc nói vì sao nút đang tắt.",
+      "assertions": [
+        "Nói WCAG miễn yêu cầu tương phản cho điều khiển đang tắt",
+        "Không khuyên tô chữ nút tắt đậm như nút đang bật",
+        "Đo hoặc yêu cầu đo trạng thái bật và di chuột của nút",
+        "Nêu cách để người dùng biết vì sao nút chưa bấm được"
+      ]
     }
   ]
 }

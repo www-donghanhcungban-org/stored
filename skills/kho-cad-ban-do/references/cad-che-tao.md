@@ -41,7 +41,7 @@ Mốc cho máy sợi nhựa phổ thông (text-to-cad); máy của bạn khác t
 | Thành mỏng nhất | 0,8 mm (hai đường in của vòi 0,4) |
 | Khe hở lắp sau khi in | khoảng 0,3 mm |
 | Khe hở khớp in liền | khoảng 0,76 mm |
-| Lỗ thoát bột hoặc nhựa ở vật rỗng | từ 3,5 mm |
+| Vật rỗng (không áp cho máy sợi) | máy bột: lỗ thoát từ 3,5 mm mỗi khoang; máy nhựa lỏng: có lỗ thoát, thành từ 2 mm |
 
 - Hướng đặt quyết định độ bền: tách lớp là chỗ yếu. Đặt lực kéo **dọc** lớp.
 - Kiểm lưới: kín, mặt quay đúng chiều, thể tích dương. Kín chưa chắc là khối đúng.
@@ -60,8 +60,8 @@ Mốc của Hubs qua text-to-cad:
 ## Tôn chấn
 
 - Bán kính trong từ bằng bề dày; bán kính ngoài bằng trong cộng bề dày, đồng tâm.
-- Mép chấn dài từ 2 lần bề dày cộng bán kính.
-- Lỗ: đường kính từ bằng bề dày, cách đường chấn từ 2 lần bề dày, cách mép từ 1 lần.
+- Mép chấn: cao từ `2 × bề dày + bán kính trong`, đo từ mặt **ngoài** của góc chấn, tức là còn ít nhất một bề dày đoạn thẳng sau chỗ uốn.
+- Lỗ: đường kính từ bằng bề dày; mép lỗ cách **chỗ bắt đầu bán kính chấn** (đường tiếp tuyến, không phải đường tâm chấn) từ 2 lần bề dày; cách mép phôi từ 1 lần; cách nhau từ 2 lần. Xưởng đo theo mốc khác thì quy đổi trước khi so.
 - Phôi trải: `chiều dài cung = góc (radian) × (bán kính trong + K × bề dày)`. K lấy từ **bảng của xưởng** theo vật liệu và dao; đừng dùng số trên mạng cho hàng thật.
 - Chiếu bóng chi tiết đã chấn xuống mặt phẳng không ra phôi trải.
 

@@ -48,6 +48,7 @@ Chọn nấc **thấp nhất** đủ dùng: tính năng có sẵn → một scri
 - Sửa thứ tự bước trong mã Temporal rồi triển khai: việc đang chờ duyệt từ tuần trước kẹt ở trạng thái đang chạy, không báo thất bại.
 - Đường dẫn "Duyệt" bấm là duyệt ngay: bộ quét thư của công ty mở trước để kiểm mã độc và duyệt hộ. Mở ra trang xác nhận, bấm nút mới tính.
 - Người duyệt thấy bản tóm tắt do AI viết, không thấy đúng số tiền và tài khoản sắp gửi đi.
+- Đọc `108.000` trong XML hóa đơn thẳng ra số: thành 108 đồng, và cả tờ vẫn khớp vì mọi trường cùng sai. Dấu ngăn nghìn thì chặn lại.
 - OCR ảnh hóa đơn trong khi có sẵn tệp XML; để AI cộng tiền; nhập hai lần cùng một hóa đơn vì tên tệp khác nhau.
 
 ## Kiểm trước khi báo xong
@@ -58,7 +59,7 @@ Chọn nấc **thấp nhất** đủ dùng: tính năng có sẵn → một scri
 - [ ] 0 bản ghi được coi là bất thường khi ngày thường có dữ liệu.
 - [ ] Múi giờ ghi rõ; chạy lại ngày hôm qua ra kết quả hôm qua.
 - [ ] Môi trường thử không gửi được cho khách thật: chặn ở danh sách người nhận, không chỉ nhờ cẩn thận.
-- [ ] Khóa nằm trong kho credential, không nằm trong tệp luồng đã xuất.
+- [ ] Khóa nằm trong kho credential, không nằm trong tệp luồng đã xuất, kể cả nút đã tắt và dữ liệu ghim.
 - [ ] Đã làm cho báo động reo thật một lần.
 
 ## Cần người quyết

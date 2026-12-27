@@ -19,7 +19,9 @@ python3 scripts/du_bao.py viec.csv --den-ngay 2026-12-27                       #
 python3 scripts/du_bao.py viec.csv --den-ngay 2026-12-27 --con-lai 30 --phat-sinh 0.2
 ```
 
-CSV có cột `ma,bat_dau,xong`. Script lấy lại ngẫu nhiên các tuần đã qua và trả ngày cho 50%, 85%, 95%.
+CSV có cột `ma,bat_dau,xong`. Script lấy lại ngẫu nhiên các tuần đã qua và trả ngày cho 50%, 85%, 95%. Mẫu tính từ ngày bắt đầu sớm nhất, bỏ tuần đầu và tuần đang dở vì hai tuần này thường thiếu ngày: đọc dòng "Số xong mỗi tuần" để biết mẫu thật sự dùng. Script báo nhiều tuần đầu bằng 0 thì hỏi: đội làm lâu mới xong việc đầu (giữ), hay do một thẻ bỏ quên (đặt `--tu-ngay` và nói rõ đã bỏ gì). Mỗi mã một dòng; mã trùng bị bỏ qua và nêu tên.
+
+Chỉ có số xong theo tuần thì đưa thẳng, đừng tự dựng CSV: `python3 scripts/du_bao.py --tuan 5,0,4,1,6,0,5,3 --con-lai 24 --den-ngay 2026-12-27`.
 
 **Cách đọc và cách nói:**
 

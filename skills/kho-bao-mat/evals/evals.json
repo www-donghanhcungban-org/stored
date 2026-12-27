@@ -35,6 +35,28 @@
         "Phân biệt gói chạy thật với gói chỉ dùng lúc dựng hoặc test",
         "Mục hoãn phải có lý do kèm người ký hoặc ngày xem lại"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Repo mình tạo tháng 10/2026, GitHub Actions deploy lên AWS bằng OIDC. Trust policy để sub bằng repo:cty-minh/shop:environment:production y như hướng dẫn mà cứ báo Not authorized to perform sts:AssumeRoleWithWebIdentity. Đổi thành repo:cty-minh/shop:* cho chạy được không?",
+      "expected_output": "Không nới thành dấu sao. Repo tạo sau 15/07/2026 phát ra sub có mã số của chủ và repo; xem sub thật trong token rồi so bằng nhau với đúng chuỗi đó, vẫn giữ environment:production.",
+      "assertions": [
+        "Khuyên không đổi thành dấu * vì mọi nhánh, mọi PR sẽ lấy được vai trò",
+        "Nêu repo tạo sau 15/07/2026 dùng dạng sub có mã số bất biến, kiểu repo:TO-CHUC@ID/REPO@ID",
+        "Hướng dẫn xem sub thật trong token hoặc lấy mã số của chủ và repo rồi sửa điều kiện cho khớp",
+        "Giữ ràng buộc environment:production"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Workflow pull_request_target của repo công khai tự nhiên hỏng ở bước actions/checkout, báo từ chối mã của PR từ fork. Mình thấy có tham số allow-unsafe-pr-checkout, thêm true vào là xong nhỉ? Bước sau chạy npm ci rồi npm test, có dùng NPM_TOKEN.",
+      "expected_output": "Không thêm cờ đó: npm ci và npm test chạy mã lạ cùng NPM_TOKEN. Dựng và test ở pull_request không bí mật, việc cần quyền tách sang workflow khác chỉ dùng mã nhánh chính.",
+      "assertions": [
+        "Bác bỏ việc thêm allow-unsafe-pr-checkout: true cho workflow này",
+        "Giải thích npm ci hoặc npm test là chạy mã của người mở PR cùng lúc có NPM_TOKEN",
+        "Đề xuất chạy test bằng pull_request không có bí mật và tách việc cần quyền ra workflow khác",
+        "Không đề xuất thay bằng git fetch hoặc gh pr checkout trong run để lách lớp chặn"
+      ]
     }
   ]
 }

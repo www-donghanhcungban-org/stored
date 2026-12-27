@@ -24,7 +24,7 @@ Trước khi chạy, tự hỏi: **cách rẻ nhất để đạt điều kiện
 | Không còn lỗi trong log | Tắt ghi log | Phải có dòng thành công trong log |
 | Nhanh hơn 20% | Bỏ bớt việc | Kiểm kết quả giống bản cũ trên cùng đầu vào |
 
-Nối điều kiện bằng **và**, tránh "hoặc": vòng lặp chọn vế dễ. Lệnh như `/goal` thường chấm bằng cách đọc bản ghi hội thoại, nên đề phải bắt agent in đầu ra ra màn hình; giới hạn độ dài xem tài liệu công cụ.
+Nối điều kiện bằng **và**, tránh "hoặc": vòng lặp chọn vế dễ. Ngoại lệ là trần của `/goal`, phải ghi ngay trong điều kiện (`or stop after 20 turns`); thấy "Goal ended by its own stop rule" là chạm trần, **không phải** đạt. Lệnh như `/goal` thường chấm bằng cách đọc bản ghi hội thoại, nên đề phải bắt agent in đầu ra ra màn hình; giới hạn độ dài xem tài liệu công cụ.
 
 Thử một ca đúng ở biên nữa: điều kiện quá chặt có thể loại cả lời giải đúng.
 
@@ -34,7 +34,7 @@ Máy quyết, không phải câu "HOÀN THÀNH" của agent.
 
 - Lệnh kiểm nằm ngoài vùng agent được sửa. So với commit gốc trước khi tin.
 - Mã thoát ba nghĩa: đạt, không đạt, **không kiểm được**. Loại ba không bao giờ tính là đạt.
-- Hook dừng của Claude Code phải đọc cờ `stop_hook_active` để không tự chặn mãi. Đọc tài liệu hook hiện hành trước khi viết.
+- Hook dừng của Claude Code: mẫu trong tài liệu thoát 0 ngay khi `stop_hook_active` là `true`, tức chỉ chặn **một lần** rồi cho dừng dù lệnh kiểm còn đỏ. Làm cổng thì vẫn chạy lệnh kiểm ở mọi lần, tự đếm số lần chặn ra tệp, tới trần mới cho dừng và ghi rõ "chưa đạt". Claude Code cũng tự cho dừng sau 8 lần chặn liền không có lời gọi công cụ (đổi bằng `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`), nên hook cho dừng không có nghĩa là đạt.
 - Thử cổng bằng ba ca: xong thật; không thể xong; lệnh kiểm bị hỏng. Ca nào cũng phải dừng đúng cách.
 
 ## Trần, đặt đủ cả bốn

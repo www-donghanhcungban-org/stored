@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Soi diff tìm các cách làm cổng xanh mà không sửa mã: tắt test, nới ngưỡng, bịt cảnh báo.
 
-Dùng, từ gốc repo:
+Dùng, đứng ở đâu trong repo cũng được:
   python3 soi_diff.py --goc origin/main     so cây làm việc (kể cả tệp chưa add) với điểm rẽ nhánh
   python3 soi_diff.py --tep thay-doi.diff   đọc một tệp diff có sẵn
   python3 soi_diff.py --tu-kiem
@@ -11,6 +11,7 @@ Chỉ in luật và vị trí, không in nội dung dòng. Không thấy gì kh�
 """
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -23,6 +24,11 @@ LA_CONG = re.compile(
     r"^\.github/workflows/|(^|/)(\.gitlab-ci\.yml|\.pre-commit-config\.yaml|lefthook\.ya?ml"
     r"|\.?eslintrc[^/]*|eslint\.config\.\w+|tsconfig[^/]*\.json|biome\.jsonc?"
     r"|\.(eslint|semgrep|trivy|gitleaks|stylelint)ignore)$|(^|/)\.husky/"
+)
+# nơi hay đặt ngưỡng; mất hẳn một ngưỡng ở đây là đáng đọc, ở mã thường thì không
+LA_CAU_HINH = re.compile(
+    r"config|\.(json|ya?ml|toml|ini|cfg|mk|sh)$|(^|/)\.[^/]*rc(\.\w+)?$|(^|/)(Makefile|justfile)$",
+    re.I,
 )
 DONG_THEM = [
     (
@@ -59,13 +65,17 @@ KHOA_TANG = r"max[_-]?warnings|max[_-]?complexity|budget\w*|retries"
 NGUONG = re.compile(
     rf"\b({KHOA_GIAM}|{KHOA_TANG})\b['\"]?\s*[:= ]\s*(\d+(?:\.\d+)?)", re.I
 )
+# diff.mnemonicPrefix: hai bên khác chữ đầu (c/ w/), còn thư mục thật tên "w" thì hai bên giống nhau
+TIEN_TO_LA = re.compile(r'^diff --git "?([ciow])/(.+?)"? "?(?!\1/)[ciow]/\2"?$', re.M)
 DAU_DOAN = re.compile(r"^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 
 
 def doc_diff(text):
     """Trả danh sách tệp: {ten, xoa_tep, them: [(dòng, chữ)], bot: [chữ]}. Đếm dòng theo đầu đoạn."""
     ds, tep, con_bot, con_them, so = [], None, 0, 0, 0
-    for d in text.splitlines():
+    tien_to = "abciow" if TIEN_TO_LA.search(text) else "ab"
+    # git chỉ xuống dòng ở \n; splitlines() cắt cả ở form feed nên đếm lệch
+    for d in text.removesuffix("\n").split("\n"):
         if con_bot > 0 or con_them > 0:
             if d.startswith("+"):
                 tep["them"].append((so, d[1:]))
@@ -76,13 +86,20 @@ def doc_diff(text):
             elif not d.startswith("\\"):
                 so, con_bot, con_them = so + 1, con_bot - 1, con_them - 1
             continue
+        if d.startswith(("@@@", "diff --cc ", "diff --combined ")):
+            raise ValueError("diff gộp của commit merge, dùng git diff <gốc>...HEAD")
         if d.startswith("diff --git "):
             tep = None
         elif d.startswith("--- "):
-            tep = {"ten": ten_tep(d[4:]), "xoa_tep": False, "them": [], "bot": []}
+            tep = {
+                "ten": ten_tep(d[4:], tien_to),
+                "xoa_tep": False,
+                "them": [],
+                "bot": [],
+            }
             ds.append(tep)
         elif d.startswith("+++ ") and tep is not None:
-            moi = ten_tep(d[4:])
+            moi = ten_tep(d[4:], tien_to)
             tep["xoa_tep"] = moi == "/dev/null"
             tep["ten"] = tep["ten"] if tep["xoa_tep"] else moi
         else:
@@ -93,14 +110,22 @@ def doc_diff(text):
                 con_bot = int(m[1]) if m[1] is not None else 1
                 so = int(m[2])
                 con_them = int(m[3]) if m[3] is not None else 1
+            elif d.startswith("@@"):
+                raise ValueError(f"đầu đoạn không đọc được: {d[:40]}")
     if con_bot > 0 or con_them > 0:
         raise ValueError("diff bị cắt cụt giữa đoạn")
-    return ds
+    # --text in cả tệp nhị phân thật; có byte rỗng thì không phải chữ để soi
+    return [
+        t
+        for t in ds
+        if not any("\0" in d for d in t["bot"])
+        and not any("\0" in d for _, d in t["them"])
+    ]
 
 
-def ten_tep(s):
+def ten_tep(s, tien_to="ab"):
     s = s.split("\t")[0].strip().strip('"')
-    return s[2:] if s[:2] in ("a/", "b/") else s
+    return s[2:] if s[1:2] == "/" and s[0] in tien_to else s
 
 
 def nguong_cua(cac_dong):
@@ -121,6 +146,10 @@ def soi(text):
         if t["xoa_tep"]:
             if la_test:
                 ra.append(("xoa-tep-test", ten, 0))
+            elif LA_CONG.search(ten) or (
+                LA_CAU_HINH.search(ten) and nguong_cua(t["bot"])
+            ):
+                ra.append(("xoa-cong", ten, 0))
             continue
         if LA_CONG.search(ten):
             ra.append(("sua-cong", ten, 0))
@@ -147,39 +176,66 @@ def soi(text):
             )
             if noi:
                 ra.append((f"noi-nguong ({khoa})", ten, 0))
+        if LA_CAU_HINH.search(ten):
+            # bỏ retries là siết lại, không phải nới
+            for khoa in sorted(cu.keys() - moi.keys() - {"retries"}):
+                ra.append((f"xoa-nguong ({khoa})", ten, 0))
     return ra
 
 
 def git(*a):
-    kq = subprocess.run(
-        ["git", "-c", "core.quotepath=off", *a],
-        capture_output=True,
-        text=True,
-        errors="replace",
-    )
+    # đọc byte: chế độ chữ của Python đổi \r lẻ thành xuống dòng, làm lệch số dòng
+    kq = subprocess.run(["git", "-c", "core.quotepath=off", *a], capture_output=True)
     if kq.returncode:
-        raise RuntimeError(kq.stderr.strip() or f"git {a[0]} lỗi")
-    return kq.stdout
+        raise RuntimeError(
+            kq.stderr.decode(errors="replace").strip() or f"git {a[0]} lỗi"
+        )
+    return kq.stdout.decode(errors="replace")
 
 
 def lay_diff(goc):
+    # ls-files chỉ liệt kê thư mục đang đứng, còn git diff thấy cả repo
+    os.chdir(git("rev-parse", "--show-toplevel").removesuffix("\n"))
     re_nhanh = git("merge-base", goc, "HEAD").strip()
-    phan = [git("diff", "--no-ext-diff", "--no-color", "--no-renames", "-U0", re_nhanh)]
+    phan = [
+        git(
+            "diff",
+            "--no-ext-diff",
+            "--no-textconv",
+            "--text",  # .gitattributes ghi "*.yml binary" hoặc "-diff" thì git giấu hết nội dung
+            "--no-color",
+            "--no-renames",
+            "--src-prefix=a/",
+            "--dst-prefix=b/",
+            "-U0",
+            re_nhanh,
+        )
+    ]
     for ten in git("ls-files", "--others", "--exclude-standard", "-z").split("\0"):
-        if not ten:
+        if not ten or os.path.islink(ten) or os.path.isdir(ten):
             continue
-        try:
-            with open(ten, encoding="utf-8") as f:
-                dong = f.read().splitlines()
-        except (UnicodeDecodeError, OSError):
-            continue
-        if dong:
+        with open(ten, "rb") as f:
+            chu = f.read()
+        if chu and b"\0" not in chu:
+            dong = chu.decode(errors="replace").removesuffix("\n").split("\n")
             phan.append(
                 f"--- /dev/null\n+++ b/{ten}\n@@ -0,0 +1,{len(dong)} @@\n"
                 + "\n".join("+" + d for d in dong)
                 + "\n"
             )
     return "".join(phan)
+
+
+def quet(text):
+    """Trả (số tệp đã đọc, các chỗ cần đọc). Không đọc được tệp nào thì báo lỗi, không coi là sạch."""
+    if not text.strip():
+        raise ValueError("diff rỗng, xem lại nhánh gốc")
+    ds = doc_diff(text)
+    if not ds:
+        raise ValueError(
+            "không thấy tệp nào có chữ để soi (không phải diff, hoặc chỉ có tệp nhị phân, đổi quyền)"
+        )
+    return len(ds), soi(text)
 
 
 def tu_kiem():
@@ -228,6 +284,43 @@ def tu_kiem():
         except ValueError:
             continue
         raise AssertionError("diff hỏng mà không báo")
+    # bỏ hẳn ngưỡng cũng là nới; bỏ retries thì không, ở mã thường thì không
+    assert luat(mot("vitest.config.ts", ["lines: 80,"], [])) == ["xoa-nguong"]
+    assert luat(mot("Makefile", ["pytest --cov-fail-under=80"], ["pytest"])) == [
+        "xoa-nguong"
+    ]
+    assert luat(mot("playwright.config.ts", ["retries: 2,"], [])) == []
+    assert luat(mot("src/a.ts", ["lines = 10"], [])) == []
+
+    def xoa_tep(ten, chu):
+        return f"diff --git a/{ten} b/{ten}\n--- a/{ten}\n+++ /dev/null\n@@ -1 +0,0 @@\n-{chu}\n"
+
+    assert luat(xoa_tep(".github/workflows/ci.yml", "on: push")) == ["xoa-cong"]
+    assert luat(xoa_tep("vitest.config.ts", "lines: 80,")) == ["xoa-cong"]
+    assert luat(xoa_tep("src/a.ts", "lines = 10")) == []
+    # ký tự ngắt trang, \r lẻ và U+2028 không phải xuống dòng của git
+    for la in ("\x0c", "s = 'a\rb'", "s = 'a\u2028b'"):
+        assert soi(mot("a.py", [], [la, "x = 1  # noqa"])) == [
+            ("bit-canh-bao", "a.py", 2)
+        ]
+    la = mot(".github/workflows/ci.yml", ["a"], ["b"])
+    la = la.replace(" a/", " c/").replace(" b/", " w/")
+    assert soi(la) == [("sua-cong", ".github/workflows/ci.yml", 0)]
+    assert doc_diff(mot("x", ["a"], ["b"]).replace(" a/", " w/").replace(" b/", " w/"))[
+        0
+    ]["ten"] == ("w/x")
+    for hong in (
+        "fatal: bad revision 'x'\n",
+        "diff --git a/x.png b/x.png\nBinary files a/x.png and b/x.png differ\n",
+        mot("x.png", [], ["PNG\0# noqa"]),
+        "diff --cc a.py\n--- a/a.py\n+++ b/a.py\n@@@ -1,1 -1,1 +1,2 @@@\n  x\n++y  # noqa\n",
+        "",
+    ):
+        try:
+            quet(hong)
+        except ValueError:
+            continue
+        raise AssertionError("không quét được gì mà coi là sạch")
     print("tự kiểm: OK")
 
 
@@ -245,20 +338,17 @@ def main():
         if a.goc:
             text = lay_diff(a.goc)
         elif a.tep == "-":
-            text = sys.stdin.read()
+            text = sys.stdin.buffer.read().decode(errors="replace")
         else:
-            with open(a.tep, encoding="utf-8", errors="replace") as f:
-                text = f.read()
-        if not text.strip():
-            raise ValueError("diff rỗng, xem lại nhánh gốc")
-        ds = doc_diff(text)
-        thay = soi(text)
+            with open(a.tep, "rb") as f:
+                text = f.read().decode(errors="replace")
+        so_tep, thay = quet(text)
     except (ValueError, RuntimeError, OSError) as e:
         print(f"không soi được: {e}", file=sys.stderr)
         return 2
     for luat, ten, so in thay:
         print(f"{luat}\t{ten}{':' + str(so) if so else ''}")
-    print(f"{len(thay)} chỗ cần đọc trong {len(ds)} tệp")
+    print(f"{len(thay)} chỗ cần đọc trong {so_tep} tệp")
     return 1 if thay else 0
 
 

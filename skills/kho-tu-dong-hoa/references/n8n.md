@@ -10,6 +10,8 @@ python3 scripts/soi_n8n.py luong.json
 
 Rồi đọc tay phần script không thấy: dữ liệu có đúng nghĩa không, gửi trùng thì sao, ai xem hàng chờ.
 
+Tệp đưa vào git gồm cả **nút đã tắt** và **dữ liệu ghim** (`pinData`): khóa cũ và thông tin khách hay nằm ở đó. Gỡ dữ liệu ghim trước khi xuất. Script chỉ nhận ra khóa có dạng quen; khóa là chuỗi trơn thì tự tìm ở tiêu đề và tham số.
+
 ## Lỗi
 
 Ba lớp, thiếu lớp nào cũng có thứ lọt:
@@ -18,7 +20,7 @@ Ba lớp, thiếu lớp nào cũng có thứ lọt:
 2. **Nhánh lỗi của nút** cần đủ hai việc: `onError: "continueErrorOutput"` **và** nối đầu ra lỗi. Đầu ra lỗi nằm sau các đầu ra thường: `main[1]` ở nút một đầu ra, `main[2]` ở `IF`.
 3. **Luồng xử lý lỗi chung** bắt đầu bằng `Error Trigger`, phải **gán** trong cài đặt của từng luồng. Dựng xong mà không gán thì vô dụng. Nó báo qua kênh **khác** kênh luồng chính dùng: Slack chết thì cả hai cùng im.
 
-Nhánh lỗi nối vào nút rỗng coi như đã xử lý, nên luồng lỗi chung không chạy. Không làm gì với lỗi thì đừng nối, để nó nổ.
+Nhánh lỗi nối vào nút rỗng coi như đã xử lý, nên luồng lỗi chung không chạy. Không định làm gì với lỗi thì trả `onError` về mặc định `stopWorkflow`, để lần chạy đỏ và luồng lỗi chung chạy. Chỉ gỡ dây mà giữ `continueErrorOutput` là mất mục mà vẫn xanh.
 
 Nhánh lỗi **không** bắt được:
 
@@ -32,7 +34,7 @@ Nên sau bước biến đổi quan trọng, thêm phép kiểm trường có gi
 | Nút | Chuyện xảy ra | Sửa |
 |---|---|---|
 | `Switch` | Mục không khớp luật nào bị bỏ | `options.fallbackOutput: "extra"` và nối tới hàng chờ |
-| `Merge` | Nối 3 nguồn, chỉ nhận 2 | `numberInputs: 3` (sai tên tham số thì bị bỏ qua, không báo) |
+| `Merge` | Nối 3 nguồn, chỉ nhận 2 | `numberInputs: 3` ở kiểu nối tiếp, chọn nhánh, SQL, `combineByPosition` (sai tên tham số thì bị bỏ qua, không báo). `combineByFields` và `combineAll` luôn chỉ nhận 2: nối hai nút Merge liên tiếp |
 | `Merge` chọn nhánh | `useDataOfInput` đếm từ 1, dây nối đếm từ 0 | Nguồn số N nằm ở `main[N-1]` |
 | CSDL trả 0 dòng | Nút sau không chạy, luồng dừng xanh | `alwaysOutputData: true` rồi rẽ nhánh |
 | `Date & Time` | Các trường khác của mục biến mất | `options.includeInputFields: true` |
@@ -50,7 +52,8 @@ Nên sau bước biến đổi quan trọng, thêm phép kiểm trường có gi
 ## Chống trùng và ghi
 
 - Không có giao dịch xuyên nút. Các câu phải cùng thành bại thì đặt trong **một** nút, `options.queryBatching: "transaction"`.
-- Câu SQL dùng `$1` với `options.queryReplacement`. `{{ }}` trong câu được thay thành chữ trước khi tới CSDL, là lỗ tiêm lệnh. Tham số tách bằng dấu phẩy: giá trị chứa dấu phẩy (địa chỉ, `1,5`) dễ lệch vị trí, nên thử đúng ca đó.
+- Câu SQL dùng `$1` với `options.queryReplacement`. `{{ }}` trong câu được thay thành chữ trước khi tới CSDL, là lỗ tiêm lệnh. Truyền tham số bằng **một biểu thức trả về mảng**: `={{ [$json.ma, $json.dia_chi] }}`. Dạng chuỗi `={{ a }},={{ b }}` ở nút Postgres bản 2.5–2.7 bị tách tiếp theo dấu phẩy **trong giá trị** (địa chỉ, `1,5`) nên lệch vị trí. Nâng n8n không tự nâng bản của nút đã có: xem `typeVersion` trong tệp.
+- Nút MySQL từ bản 2.3 đổi tham số toàn chữ số thành số khi chạy câu SQL: `0101234567` ghi vào cột chữ thành `101234567`. Với mã số thuế, số điện thoại thì bọc `LPAD($1, 10, '0')` và đọc lại một dòng để thử.
 - `Remove Duplicates` nhớ qua các lần chạy (bản 2) tiện để lọc nguồn. Nó nhớ **lúc mục đi qua**, nên đặt trước bước dễ hỏng là mất mục khi hỏng. Việc quan trọng thì dùng bảng riêng: mã duy nhất, trạng thái `đang làm / xong / hỏng`, đổi thành `xong` ở cuối.
 - `$getWorkflowStaticData` không phải nơi giữ dữ liệu cần tin: chạy tay không lưu, hai lần chạy ghi đè nhau.
 

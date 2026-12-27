@@ -18,9 +18,10 @@ Hỏi người giao dữ liệu bằng đúng năm câu này. Không hỏi đư�
 | EPSG:3405 | VN-2000, múi 6 độ, trục 105°, hệ số 0,9996 |
 | EPSG:9210 | VN-2000, múi 3 độ, trục 105°45', hệ số 0,9999 |
 
-- Địa chính thường dùng múi 3 độ với kinh tuyến trục **theo tỉnh**. Sau sáp nhập, một tỉnh mới có thể chứa dữ liệu theo nhiều trục cũ: hỏi từng tệp, đừng suy từ tên tỉnh hiện tại.
+- Bản đồ địa chính dùng múi 3 độ, hệ số 0,9999, kinh tuyến trục **theo tỉnh**. Tra Phụ lục số 01 của Thông tư 26/2024/TT-BTNMT, bản đã thay bởi khoản 5 Điều 8 Thông tư 23/2025/TT-BNNMT (hiệu lực 01/07/2025); đừng đọc từ trí nhớ, và hỏi xem đã có văn bản mới hơn chưa.
+- Bản đồ lập **trước** sáp nhập giữ nguyên trục cũ, nên một tỉnh mới có nhiều trục: TP. Hồ Chí Minh có cả 105°45' và 107°45'. Bảng chép lại trên mạng hay rơi mất trục thứ hai. Hỏi từng tệp, đừng suy từ tên tỉnh hiện tại.
 - Nhầm trục 15 phút đẩy vị trí đi khoảng 27 km, dễ thấy. Nhầm hệ số 0,9996 với 0,9999 chỉ lệch vài trăm mét, nhầm gốc cỡ trăm mét: hai lỗi này mắt thường bỏ qua.
-- Hồ sơ đo đạc trong nước hay ghi X là Bắc, Y là Đông, ngược thói quen của phần mềm bản đồ. Đừng đoán theo tên cột: ở Việt Nam số Bắc từ khoảng 0,9 tới 2,6 triệu, số Đông thường dưới 1 triệu.
+- Hồ sơ đo đạc trong nước ghi X là Bắc, Y là Đông (Thông tư 26/2024: tại xích đạo X = 0, trên kinh tuyến trục Y = 500 km), ngược thói quen của phần mềm bản đồ. Đừng đoán theo tên cột: ở Việt Nam số Bắc từ khoảng 0,9 tới 2,6 triệu, số Đông thường dưới 1 triệu.
 - Bộ 7 tham số chuyển sang WGS 84 có hai quy ước dấu góc xoay. Chép đúng số mà sai quy ước vẫn ra kết quả trông hợp lý. Lấy tham số từ văn bản đang hiệu lực, và chỉ tin sau khi khớp điểm mốc.
 
 ## Chuyển hệ cho đúng
@@ -63,7 +64,7 @@ kinh, vi = doi.transform(dong, bac, errcheck=True)
 
 - Từ 5 điểm khống chế, khu lớn 8–10; chồng ảnh 70–80%, nhiều hơn khi có nhà và cây (OpenDroneMap).
 - Giữ lại vài điểm **không đưa vào tính** làm điểm kiểm. Báo sai số riêng cho phương ngang và phương đứng ở các điểm này.
-- Rải điểm ra mép và chỗ cao thấp. Dồn giữa khu thì mép cong lên mà báo cáo vẫn đẹp.
+- Rải điểm gần các góc, giữa khu và chỗ cao thấp, lùi vào trong ranh 10–30 m để mỗi điểm có trong ít nhất 5 ảnh. Đánh dấu mỗi điểm trên từ 3 ảnh; ít hơn thì ODM chỉ cảnh báo rồi chạy tiếp (OpenDroneMap). Dồn giữa khu thì mép cong lên mà báo cáo vẫn đẹp.
 - Mặt nước, kính, cây lay động cho hình rác: khoanh vùng loại ra trước khi tính khối lượng.
 
 ## Lưu và phục vụ
@@ -80,4 +81,4 @@ kinh, vi = doi.transform(dong, bac, errcheck=True)
 python3 -I scripts/doan_he_toa_do.py --cap 1192000 603000 --kinh-do 106.70 --vi-do 10.78
 ```
 
-Nhận hai số đúng thứ tự trong tệp và vị trí gần đúng của hiện trường, trả về các trục và thứ tự cột khớp. Script bỏ qua phép dời gốc, nên kết quả là **câu hỏi để hỏi lại**, không phải kết luận.
+Đổi dấu phẩy thập phân thành dấu chấm trước khi chạy: `1192480,25` viết là `1192480.25`. Nhận hai số đúng thứ tự trong tệp và vị trí gần đúng của hiện trường, trả về các trục và thứ tự cột khớp. Mã thoát 2 là không có ứng viên, 1 là sai đầu vào. Script bỏ qua phép dời gốc và không thử HN-72: số HN-72 chỉ lệch vài trăm mét nên vẫn lọt vào danh sách dưới tên VN-2000. Kết quả là **câu hỏi để hỏi lại**, không phải kết luận.

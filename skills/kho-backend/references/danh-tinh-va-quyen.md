@@ -57,9 +57,10 @@ COMMIT;
 - `nullif(…, '')` cần thiết: sau khi giao dịch kết thúc, tham số trở về chuỗi rỗng chứ không phải `NULL`, và `''::bigint` là lỗi. Thiếu ngữ cảnh thì thấy 0 dòng, đúng ý muốn.
 - Bọc trong `(SELECT …)` để hàm được tính một lần thay vì mỗi dòng một lần.
 - Vai trò `ung_dung` không phải siêu người dùng, không có `BYPASSRLS`, không phải chủ bảng. Test bằng đúng vai trò này; test bằng tài khoản quản trị luôn xanh giả.
+- Với `FORCE` và luật chỉ `TO ung_dung`, chính chủ bảng cũng thấy **0 dòng, sửa 0 dòng mà không báo lỗi** (đã thử trên bản 16); migration thường chạy bằng đúng vai trò này. Chép dữ liệu cũ, đếm dòng sót, `pg_dump` phải chạy bằng vai trò quản trị có `BYPASSRLS`, kèm `SET row_security = off` để PostgreSQL báo lỗi thay vì lọc im lặng (`pg_dump` tự đặt sẵn nên nó báo lỗi).
 - Luật `UPDATE` thiếu `WITH CHECK`: có nguồn nói người dùng sang tên bản ghi được, nhưng thử trên bản 16 thì bị chặn vì PostgreSQL lấy `USING` thay thế. Vẫn viết đủ cả hai để người đọc sau không phải đoán; luật `INSERT` thì bắt buộc có `WITH CHECK`.
 - `UPDATE … WHERE` cần luật cho phép đọc. Thiếu nó thì sửa 0 dòng mà không báo lỗi.
-- View bỏ qua RLS của người gọi, trừ `WITH (security_invoker = true)` từ bản 15. Đã thử: cùng một vai trò, view thường thấy hết, view có tùy chọn này thấy đúng phần được phép.
+- View xét RLS theo **chủ view**, không theo người gọi, trừ `WITH (security_invoker = true)` từ bản 15. Đã thử với cùng người gọi: view của siêu người dùng, hoặc của chủ bảng khi không `FORCE`, cho thấy hết; view của chủ bảng khi có `FORCE` cho 0 dòng; view có tùy chọn này cho đúng phần được phép.
 - Hàm `SECURITY DEFINER` chạy bằng quyền người tạo và mặc định ai cũng gọi được. Để ở schema riêng, đặt `search_path = ''`, kiểm người gọi bên trong, `REVOKE EXECUTE … FROM PUBLIC`.
 - Khóa bộ nhớ đệm và tên tệp tải lên cũng phải mang mã khách. RLS không che được chúng.
 

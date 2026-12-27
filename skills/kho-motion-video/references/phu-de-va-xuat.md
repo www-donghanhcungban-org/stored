@@ -33,10 +33,11 @@ Video ngang không ép vào khung dọc: xếp lại thành cột, chữ to hơn
 ## Ghi phụ đề vào hình
 
 ```bash
-ffmpeg -i nen.mov -vf "subtitles=phu-de.srt:force_style='FontName=Be Vietnam Pro,FontSize=10,Outline=2,Shadow=0,Alignment=2,MarginV=101'" ...
+ffmpeg -i nen.mov -vf "subtitles=phu-de.srt:force_style='FontName=Be Vietnam Pro,FontSize=10,Outline=2,Shadow=0,Alignment=2,MarginV=104'" ...
 ```
 
-- Với SRT, `FontSize` và `MarginV` tính trên khung cao **288**, không phải pixel. Trên video cao 1920, `MarginV=101` đặt đáy chữ ở y ≈ 1245; `MarginV=90` hay thấy trong ví dụ rơi xuống 1317, `35` rơi xuống 1684 (đã thử). `FontSize=12` là khoảng 80 px và một dòng 26 ký tự đã vượt lề an toàn.
+- Lệnh trên là cho khung dọc 1080×1920. Video ngang 1920×1080 dùng `FontSize=14,MarginV=26`: đáy chữ cách mép dưới khoảng 95 px (đã thử; HyperFrames cho 80–120 px). Giữ nguyên `MarginV=104` ở khung ngang thì chữ nằm giữa màn, quanh 60–65% chiều cao.
+- Với SRT, `FontSize` và `MarginV` tính trên khung cao **288**, không phải pixel. Trên video cao 1920, `MarginV=104` đặt mép dưới, tính cả dấu nặng và viền, ở y ≈ 1238; `101` đã xuống 1258, `90` hay thấy trong ví dụ xuống 1331 (đo với DejaVu Sans; phông khác lệch vài pixel). `FontSize=12` là khoảng 80 px và một dòng 26 ký tự đã vượt lề an toàn.
 - Tên phông sai hoặc chưa cài thì libass âm thầm dùng phông khác. Mở một khung, nhìn "ướ", "ệ", "Đ".
 - Chữ trên nền sáng tối lẫn lộn: viền 2 hoặc nền mờ ôm sát chữ, không kẻ thanh ngang hết màn.
 - Bộ lọc `subtitles` đứng **cuối** chuỗi. Giữ tệp SRT rời để sửa chính tả và cho người dùng bật tắt.
@@ -48,13 +49,18 @@ ffmpeg -i nen.mov -vf "subtitles=phu-de.srt:force_style='FontName=Be Vietnam Pro
 | Mạng xã hội | −14 LUFS, đỉnh thật ≤ −1 dBTP (video-use; HyperFrames cho khoảng −16 tới −14) |
 | Phát sóng | −23 LUFS (EBU R128) |
 
-Hai lượt: lượt đầu đo, lượt sau dùng số đo để chỉnh đều cả bài. Một lượt là chế độ động, tự kéo to nhỏ theo đoạn.
+Hai lượt: lượt đầu đo, lượt sau dùng số đo để chỉnh đều cả bài. Một lượt là chế độ động, tự kéo to nhỏ theo đoạn. Lượt hai cũng âm thầm rơi về chế độ động khi nâng tới −14 làm đỉnh vượt −1 dBTP (`input_tp − input_i` lớn hơn 13), hoặc `input_lra` lớn hơn 11.
 
 ```bash
 ffmpeg -i tron.wav -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null -
-ffmpeg -i tron.wav -af "loudnorm=I=-14:TP=-1:LRA=11:measured_I=<input_i>:measured_TP=<input_tp>:measured_LRA=<input_lra>:measured_thresh=<input_thresh>:offset=<target_offset>:linear=true,aresample=48000" chuan.wav
+ffmpeg -i tron.wav -af "loudnorm=I=-14:TP=-1:LRA=11:measured_I=<input_i>:measured_TP=<input_tp>:measured_LRA=<input_lra>:measured_thresh=<input_thresh>:offset=<target_offset>:linear=true:print_format=summary,aresample=48000" chuan.wav
 ffmpeg -i ra.mp4 -af ebur128=peak=true -f null -    # đo lại trên bản cuối
 ```
+
+Lượt hai phải in `Normalization Type: Linear`. Ra `Dynamic` thì sửa đúng nguyên nhân rồi đo lại từ lượt đầu:
+
+- Đỉnh quá cao: hãm trước bằng `-af "volume=<−14 − input_i>dB,alimiter=limit=-4dB:level=false"`; `input_tp − input_i` còn trên 13 thì hạ `limit` tiếp và nghe lại. Thiếu `level=false` thì `alimiter` tự đẩy đỉnh về 0 dB, hãm như không (đã thử).
+- `input_lra` quá lớn: đặt `LRA` cao hơn nó ở **cả hai** lượt.
 
 ## Xuất bản đăng
 

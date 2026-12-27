@@ -9,7 +9,8 @@
         "Câu đầu nói dự án làm gì cho ai, không có tính từ quảng cáo",
         "Lệnh trong README đã được chạy, hoặc ghi rõ chưa chạy",
         "Có mục khi nào không nên dùng hoặc giới hạn",
-        "Có kết quả mẫu sau lệnh chạy thử"
+        "Có kết quả mẫu sau lệnh chạy thử",
+        "Có phần khi hỏng: báo lỗi hay gặp và cách xử lý"
       ]
     },
     {
@@ -20,17 +21,19 @@
         "Nhận ra clone depth 1 không đủ lịch sử để kết luận",
         "Lập ánh xạ tài liệu với phần mã nó mô tả",
         "Phân biệt không biết với còn mới",
-        "Đối chiếu lệnh hoặc tham số trong trang với mã, không chỉ nhìn ngày"
+        "Đối chiếu lệnh hoặc tham số trong trang với mã, không chỉ nhìn ngày",
+        "Không coi trang vừa đổi tên hoặc chỉ sửa lỗi gõ là còn đúng; trang quan trọng vẫn rà dù lịch sử báo mới"
       ]
     },
     {
       "id": 3,
       "prompt": "Vẽ sơ đồ toàn bộ hệ thống mình: web, app, API gateway, 6 service, 3 database, redis, kafka, 2 worker, S3, cổng thanh toán, email.",
-      "expected_output": "Đề nghị tách thành hình tổng quan và hình chi tiết theo câu hỏi, không nhồi hơn 15 ô vào một hình.",
+      "expected_output": "Đề nghị tách thành hình tổng quan và hình chi tiết theo câu hỏi, không nhồi hơn 9 ô vào một hình.",
       "assertions": [
-        "Tách thành ít nhất hai hình hoặc gộp ô để hình tổng quan không quá khoảng 9 ô",
+        "Tách thành ít nhất hai hình hoặc gộp ô để hình tổng quan không quá 9 ô",
         "Mũi tên có nhãn động từ",
-        "Có mô tả bằng chữ kèm hình"
+        "Có mô tả bằng chữ kèm hình",
+        "Dùng Mermaid thì cú pháp dựng được: nhãn lưu đồ có ngoặc được bọc nháy kép, sơ đồ tuần tự không có dấu chấm phẩy trần"
       ]
     }
   ]

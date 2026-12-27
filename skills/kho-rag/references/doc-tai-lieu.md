@@ -10,7 +10,7 @@
 | Ảnh quét, chỉ cần tìm được chữ | `ocrmypdf -l vie+eng --skip-text vao.pdf ra.pdf` | `--force-ocr` biến mọi trang thành ảnh, tránh dùng cho tệp lẫn |
 | Ảnh quét, cần bố cục, bảng | PaddleOCR hoặc Docling | Đọc riêng giấy phép của trọng số |
 | Chữ viết tay tiếng Việt | VietOCR trên từng dòng đã cắt | Phải tự cắt dòng trước |
-| Word, Excel, email | MarkItDown; cần cấu trúc sâu thì Docling | Excel đọc cả giá trị lẫn công thức; email bỏ phần trích thư cũ |
+| Word, Excel, email | MarkItDown; cần cấu trúc sâu thì Docling | MarkItDown chỉ lấy **giá trị đã lưu** của Excel. Cần công thức thì mở bằng `openpyxl`; ô công thức ra rỗng thì tính lại tệp trước. Thư `.eml` đọc bằng module `email` của Python (MarkItDown chỉ có bộ đọc `.msg`); bỏ phần trích thư cũ |
 
 Trước OCR: 300 DPI trở lên, xoay thẳng. Có bản điện tử (Word gốc, hóa đơn XML) thì đọc bản đó, không OCR bản in.
 

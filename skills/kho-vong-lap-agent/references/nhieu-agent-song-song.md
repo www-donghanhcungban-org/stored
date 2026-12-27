@@ -14,7 +14,7 @@ Mỗi agent ghi mã một worktree. Dặn "đừng đụng tệp của nhau" kh�
 
 ```bash
 git rev-parse --path-format=absolute --git-dir --git-common-dir   # khác nhau: đã ở trong worktree, đừng tạo lồng
-git check-ignore -q .worktrees && echo ok     # thư mục chứa phải được bỏ qua
+git check-ignore -q .worktrees/ && echo ok    # giữ dấu / cuối: thư mục chưa có vẫn kiểm đúng
 git worktree add .worktrees/t2 -b viec/t2 <sha đã chốt>
 git -C .worktrees/t2 rev-parse HEAD           # đúng sha đó
 ```

@@ -8,22 +8,28 @@ chữ máy bịa trên đoạn im lặng, các câu tệ nhất.
 
 Trước khi so, hai bên được đưa về cùng một dạng để không đếm khác biệt chính tả là lỗi nghe:
 Unicode NFC, chữ thường, bỏ dấu câu, "hoà" thành "hòa", "1.500.000đ" thành chữ,
-ngàn/nghìn, lẻ/linh, bẩy/bảy.
+"500k" thành "500 nghìn", "1tr5" thành "1 triệu 5", ngàn/nghìn, lẻ/linh, bẩy/bảy.
 Cụm số là: số viết bằng chữ số, hoặc từ hai từ chỉ số đứng liền nhau.
+Cụm số chỉ đúng khi máy không thêm từ chỉ số vào sát hai đầu: 15 nghìn thành 115 nghìn là sai.
+Số điện thoại viết rời được đọc từng số khi bắt đầu bằng 0 và có 10–11 số; 1900 và +84 thì chưa.
+"Một triệu rưỡi" chưa được coi là một với 1.500.000: câu này bị báo sai thì xem lại bằng tay.
 
-Mã thoát: 0 đạt, 1 vượt ngưỡng đặt bằng --nguong hoặc sai số, sai tên khi bật --nghiem, 2 không đọc được.
+Mã thoát: 0 đạt, 1 vượt ngưỡng đặt bằng --nguong hoặc sai số, sai tên khi bật --nghiem,
+2 không đọc được, hoặc đặt --nguong mà cả tệp không có chữ đúng để so.
 Chạy thử: python3 doi_chieu_loi.py --tu-kiem
 """
 
 import argparse
+import contextlib
 import csv
+import io
 import re
 import sys
 import unicodedata
 
 CHU_SO = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"]
 TU_SO = set(CHU_SO) | set(
-    "mười mươi mốt lăm tư trăm nghìn triệu tỷ linh phẩy rưỡi".split()
+    "mười mươi mốt lăm tư chục trăm nghìn vạn triệu tỷ linh phẩy rưỡi".split()
 )
 DONG_NGHIA = {"ngàn": "nghìn", "lẻ": "linh", "bẩy": "bảy", "tỉ": "tỷ", "nhăm": "lăm"}
 DAU_CU = {}
@@ -33,6 +39,9 @@ for goc, bang in (("oa", "òóỏõọ|àáảãạ"), ("oe", "òóỏõọ|èé
         DAU_CU[goc[0] + sau] = truoc + goc[1]
 KIEU_CU = re.compile(r"(?<!q)(" + "|".join(DAU_CU) + r")\b")
 SO = re.compile(r"\d+(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?")
+# "1,500,000" kiểu Anh, và số điện thoại viết rời cùng một dấu ngăn
+SO_KIEU_ANH = re.compile(r"(?<![\d.,])\d{1,3}(?:,\d{3}){2,}(?![\d,])")
+SO_GOI = re.compile(r"(?<![\d.,])0\d{1,3}([ .-])\d{2,4}(?:\1\d{2,4}){1,3}(?![.,]?\d)")
 TOI_DA = 25_000_000
 
 
@@ -80,9 +89,23 @@ def doc_so(chu):
     return ra
 
 
+def gop_so_goi(m):
+    """Gộp các nhóm đầu đủ 10–11 số thành một dãy; không đủ thì để nguyên."""
+    nhom = m.group().split(m[1])
+    for k in range(len(nhom), 2, -1):
+        so = "".join(nhom[:k])
+        if len(so) in (10, 11):
+            return " ".join([so, *nhom[k:]])
+    return m.group()
+
+
 def tach(van_ban):
     """Trả về (danh sách từ đã chuẩn hóa, danh sách khoảng [đầu, cuối) của các cụm số)."""
     van_ban = unicodedata.normalize("NFC", van_ban or "").lower()
+    van_ban = SO_KIEU_ANH.sub(lambda m: m.group().replace(",", "."), van_ban)
+    van_ban = SO_GOI.sub(gop_so_goi, van_ban)
+    van_ban = re.sub(r"(?<=\d)k\b", " nghìn ", van_ban)
+    van_ban = re.sub(r"(?<=\d)tr(?=\d|\b)", " triệu ", van_ban)
     van_ban = re.sub(r"(?<=\d)\s*(?:đ|₫|vnđ|vnd)\b", " đồng ", van_ban)
     van_ban = van_ban.replace("₫", " đồng ").replace("%", " phần trăm ")
     van_ban = KIEU_CU.sub(lambda m: DAU_CU[m.group(1)], van_ban)
@@ -137,14 +160,24 @@ def can_hang(chuan, may):
     return ra[::-1]
 
 
-def cum_dung(thao_tac, dau, cuoi):
-    """Cụm đúng khi mọi từ khớp và không có từ lạ chen vào giữa."""
+def cum_dung(thao_tac, dau, cuoi, may=None):
+    """Cụm đúng khi mọi từ khớp và không có từ lạ chen vào giữa.
+
+    Truyền may cho cụm số: từ chỉ số dính vào sát mép (thêm hay thay) cũng là sai,
+    vì nó đổi giá trị của số.
+    """
     trong = [
         t
         for t, i, _ in thao_tac
         if (t == "I" and dau < i < cuoi) or (t != "I" and dau <= i < cuoi)
     ]
-    return all(t == "=" for t in trong)
+    if not all(t == "=" for t in trong):
+        return False
+    khop = [j for t, i, j in thao_tac if t == "=" and dau <= i < cuoi]
+    if may is None or not khop:
+        return True
+    mep = may[max(khop[0] - 1, 0) : khop[0]] + may[khop[-1] + 1 : khop[-1] + 2]
+    return not TU_SO.intersection(mep)
 
 
 def cham(dong, ten):
@@ -159,9 +192,9 @@ def cham(dong, ten):
             if chuan[i : i + len(tu_ten)] == tu_ten:
                 cum_ten.append((i, i + len(tu_ten)))
     dem = {k: sum(b[0] == k for b in buoc) for k in "SDI"}
-    sai = [
-        " ".join(chuan[a:b]) for a, b in cum_so + cum_ten if not cum_dung(buoc, a, b)
-    ]
+    so_sai = [c for c in cum_so if not cum_dung(buoc, *c, may)]
+    ten_sai = [c for c in cum_ten if not cum_dung(buoc, *c)]
+    sai = [" ".join(chuan[a:b]) for a, b in so_sai + ten_sai]
     return {
         "id": dong.get("id") or "?",
         "nhom": (dong.get("nhom") or "").strip() or "(không chia)",
@@ -169,9 +202,9 @@ def cham(dong, ten):
         "loi": sum(dem.values()),
         **dem,
         "so": len(cum_so),
-        "so_dung": sum(cum_dung(buoc, a, b) for a, b in cum_so),
+        "so_dung": len(cum_so) - len(so_sai),
         "ten": len(cum_ten),
-        "ten_dung": sum(cum_dung(buoc, a, b) for a, b in cum_ten),
+        "ten_dung": len(cum_ten) - len(ten_sai),
         "sai": sai,
         "bia": len(may) if not chuan else 0,
     }
@@ -222,6 +255,8 @@ def bao_cao(kq, nguong, nghiem):
         print(f"  câu {k['id']}: {k['loi']} lỗi trên {k['tu']} từ{them}")
     if not any(k["tu"] for k in kq):
         print("Chú ý: không có câu nào có chữ đúng để so.")
+        if nguong is not None:
+            return 2  # không đo được lỗi từ thì không được coi là đạt ngưỡng
     return 1 if hong else 0
 
 
@@ -267,12 +302,37 @@ def tu_kiem():
     )
     kq = cham({"chuan": "giá 15 nghìn", "may": "giá năm mươi nghìn"}, [])
     assert kq["so"] == 1 and kq["so_dung"] == 0
+    for c, m in (
+        ("giá 15 nghìn", "giá 115 nghìn"),
+        ("giảm 500", "giảm 500 nghìn"),
+        ("giảm 500", "giảm 500k"),
+        ("giảm 500 đồng", "giảm 500 nghìn"),
+        ("trả 200.000đ", "trả 1.200.000đ"),
+    ):
+        assert cham({"chuan": c, "may": m}, [])["so_dung"] == 0, (c, m)
+    for c, m in (
+        ("phòng 5 có 3 người", "phòng năm có ba người"),
+        ("giảm 50% cho 2 khách", "giảm năm mươi phần trăm cho hai khách"),
+        ("giá 500k", "giá năm trăm ngàn"),
+        ("giá 1tr5", "giá một triệu năm"),
+    ):
+        kq = cham({"chuan": c, "may": m}, [])
+        assert kq["loi"] == 0 and kq["so_dung"] == kq["so"] > 0, (c, m)
+    goi = "không chín một hai ba bốn năm sáu bảy tám"
+    for s in ("0912 345 678", "0912.345.678", "0912-34-56-78", "0912345678"):
+        assert doc(s) == goi, s
+    assert doc("0912 345 678 50 cái") == goi + " năm mươi cái"
+    assert doc("05-10-2026 14 giờ").startswith("không năm mười hai nghìn")
+    assert doc("1,500,000 đồng") == doc("1.500.000đ")
     kq = cham({"chuan": "", "may": "cảm ơn các bạn đã theo dõi"}, [])
     assert kq["bia"] == 7 and kq["tu"] == 0
     kq = cham({"chuan": "Trần An Bình", "may": "trần thị an bình"}, ["Trần An Bình"])
     assert kq["ten_dung"] == 0 and kq["loi"] == 1
     assert cham({"chuan": "một hai", "may": ""}, [])["D"] == 2
     assert phan_tram(0, 0) == "-"
+    trong = [cham({"chuan": "", "may": ""}, [])]
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert bao_cao(trong, 5, False) == 2 and bao_cao(trong, None, True) == 0
     print("tự kiểm: đạt")
 
 

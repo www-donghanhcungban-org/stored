@@ -30,6 +30,13 @@ BOT = (
     ("Google-Extended", "huấn luyện và grounding Gemini, không phải Search"),
 )
 BO_QUA = {"script", "style", "noscript", "template", "svg", "head", "title"}
+# thẻ khác các thẻ này mà gặp trong head thì trình duyệt tự đóng head, mở body
+TRONG_HEAD = {"html", "head", "title", "meta", "link", "base"} | {
+    "script",
+    "style",
+    "noscript",
+    "template",
+}
 KHOI = {
     "p",
     "div",
@@ -60,8 +67,9 @@ SAI_MA = {
 }
 KHANG_DINH = re.compile(
     r"số\s*(?:1|một)\b(?!\s*(?:trong|của|vài|lần|ít|số))"
-    r"|\b(?:tốt|rẻ|nhanh|uy tín|chất lượng|lớn|hiệu quả|an toàn)\s+nhất\b"
-    r"|\bduy nhất\b|\bhàng đầu\b|\bcam kết\b"
+    r"|\b(?:tốt|rẻ|nhanh|uy tín|chất lượng|lớn|hiệu quả|an toàn|ngon|đẹp|bền|mạnh)\s+nhất\b"
+    r"|\bduy nhất\b|\b(?:hàng|dẫn|đứng) đầu\b|\bcam kết\b"
+    r"|\bno\.?\s*1\b|\b(?:top|number)\s*(?:1|one)\b|#1\b|\bbest\b"
     r"|\d[\d.,]*\s*(?:\+|%|k\b)"
     r"|\d[\d.,]*\s*(?:khách|người dùng|đánh giá|doanh nghiệp|cửa hàng|học viên)",
     re.IGNORECASE,
@@ -76,7 +84,7 @@ class Doc(HTMLParser):
         self.title, self.h1, self.robots = [], 0, []
         self.canonical, self.hreflang, self.jsonld, self.chu = [], [], [], []
         self.mo_ta = []
-        self._bo, self._svg = 0, 0
+        self._bo, self._svg, self._head = 0, 0, False
         self._trong_title = self._trong_ld = False
 
     def handle_starttag(self, tag, attrs):
@@ -86,9 +94,11 @@ class Doc(HTMLParser):
         if tag == "title" and not self._svg:
             self._trong_title = True
             self.title.append("")
-        if tag == "body":
-            self._bo = 0
-        elif tag in BO_QUA:
+        if tag == "head":
+            self._head = True
+        if tag == "body" or (self._head and not self._svg and tag not in TRONG_HEAD):
+            self._bo, self._head = 0, False  # HTML cho phép bỏ </head> và <body>
+        if tag in BO_QUA:
             self._bo += 1
         if tag in KHOI:
             self.chu.append("\n")
@@ -118,6 +128,8 @@ class Doc(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "svg" and self._svg:
             self._svg -= 1
+        if tag == "head":
+            self._head = False
         if tag == "title":
             self._trong_title = False
         if tag == "script":
@@ -141,7 +153,7 @@ class Doc(HTMLParser):
 
 def doc_html(noi_dung):
     d = Doc()
-    d.feed(noi_dung)
+    d.feed(unicodedata.normalize("NFC", noi_dung))  # cả title và mô tả, không chỉ thân
     d.close()
     return d
 
@@ -200,6 +212,18 @@ def gon_so(chu):
     return re.sub(r"(?<=\d),(?=\d)", ".", chu)
 
 
+def viet_du(chu):
+    """150k thành 150000, "1,5 triệu" thành 1500000: người đọc hiểu là cùng một giá."""
+
+    def nhan(m):
+        he_so = 1000 if m[2].lower() == "k" else 1_000_000
+        return f"{round(float(m[1].replace(',', '.')) * he_so)}"
+
+    return re.sub(
+        r"(?<![\d.,])(\d{1,3}(?:[.,]\d{1,2})?)\s?(k|tr|triệu)\b", nhan, chu, flags=re.I
+    )
+
+
 def so_trong_ld(nut, duong=""):
     """Lấy các con số mà người đọc phải thấy được trên trang."""
     if isinstance(nut, list):
@@ -212,6 +236,8 @@ def so_trong_ld(nut, duong=""):
                 "reviewCount",
                 "ratingCount",
                 "price",
+                "lowPrice",
+                "highPrice",
             ) and isinstance(v, (str, int, float)):
                 yield k, str(v)
             else:
@@ -219,9 +245,19 @@ def so_trong_ld(nut, duong=""):
 
 
 def co_so(so, van_ban):
-    so = gon_so(so.strip())
-    so = re.sub(r"\.0+$", "", so)
-    return bool(re.search(rf"(?<![\d.]){re.escape(so)}(?:\.0+)?(?![\d]|\.\d)", van_ban))
+    """Số trong JSON-LD có trên trang không.
+
+    Thử hai cách đọc chữ: gộp số qua dấu cách ("1 500 000") và không gộp, vì hai số
+    khác nhau có thể đứng cạnh nhau ("4,8 312 đánh giá"). Giá viết gọn như "150k" cũng tính.
+    """
+    so = re.sub(r"(\.\d*?)0+$", r"\1", gon_so(so.strip())).removesuffix(".")
+    if so == "0" and re.search(r"miễn phí|\bfree\b", van_ban, re.I):
+        return True
+    duoi = "0*" if "." in so else r"(?:\.0+)?"
+    mau = rf"(?<![\d.]){re.escape(so)}{duoi}(?!\d|\.\d)"
+    roi = re.sub(r"(?<=\d)[.,](?=\d{3}(?!\d))", "", van_ban)
+    roi = re.sub(r"(?<=\d),(?=\d)", ".", roi)
+    return any(re.search(mau, v) for v in (gon_so(van_ban), roi, viet_du(van_ban)))
 
 
 def soi(d, url=None, nhom=None):
@@ -241,7 +277,11 @@ def soi(d, url=None, nhom=None):
     if d.h1 == 0:
         canh("không có h1 trong HTML máy chủ trả về")
 
-    cam = any(re.search(r"\b(noindex|none)\b", r) for r in d.robots)
+    # "none" của max-image-preview là giá trị hợp lệ, không phải noindex
+    cam = any(
+        re.search(r"\b(noindex|none)\b", re.sub(r"max-image-preview\s*:\s*\w+", "", r))
+        for r in d.robots
+    )
     if cam:
         canh("trang đặt noindex: đúng ý thì bỏ qua, và bỏ trang khỏi sitemap")
     if url and nhom is not None:
@@ -280,7 +320,6 @@ def soi(d, url=None, nhom=None):
         if url and chuan_url(url) not in {chuan_url(x) for _, x in d.hreflang}:
             loi("bộ hreflang thiếu chính trang này")
 
-    gon = gon_so(van_ban)
     for i, khoi in enumerate(d.jsonld, 1):
         try:
             du_lieu = json.loads(khoi)
@@ -288,7 +327,7 @@ def soi(d, url=None, nhom=None):
             loi(f"JSON-LD thứ {i} hỏng: {e}")
             continue
         for khoa, so in so_trong_ld(du_lieu):
-            if not co_so(so, gon):
+            if not co_so(so, van_ban):
                 loi(
                     f"JSON-LD thứ {i} ghi {khoa}={so} nhưng chữ trên trang không có số này"
                 )
@@ -357,6 +396,16 @@ def tu_kiem():
     assert "noindex không được đọc" in loi(kin, u, chan)[0]
     assert loi(kin, u, []) == []
 
+    for noi_dung, bi_cam in (
+        ("index, max-image-preview:none", False),
+        ("max-image-preview: none, noindex", True),
+        ("noindex nofollow", True),
+        ("none", True),
+    ):
+        the = f"<meta name=robots content='{noi_dung}'></head>"
+        ra = soi(doc_html(sach.replace("</head>", the)), u)
+        assert any("noindex" in s for _, s in ra) is bi_cam, noi_dung
+
     r = doc_robots(
         "User-agent: *\nDisallow: /rieng/\n\n"
         "User-agent: GPTBot\nUser-agent: OAI-SearchBot\nDisallow: /blog\nAllow: /blog/mo$\n"
@@ -385,7 +434,22 @@ def tu_kiem():
     assert ld('{"aggregateRating":{"ratingValue":4.8}}', "4,8 trên 5") == []
     assert "reviewCount=312" in ld('{"aggregateRating":{"reviewCount":312}}', "hay")[0]
     assert ld('{"offers":{"price":50}}', "150 và 500")  # không khớp nửa số
+    diem = '{"aggregateRating":{"ratingValue":4.8,"reviewCount":312}}'
+    assert ld(diem, "<b>4,8</b> <i>312 đánh giá</i>") == []  # hai số cạnh nhau
+    assert ld('{"offers":{"price":150000}}', "Năm 2026 150.000 đ") == []
+    assert ld('{"offers":{"price":"19.90"}}', "19,9 đô") == []
+    assert ld('{"offers":{"price":"0"}}', "Miễn phí") == []
+    assert ld('{"offers":{"price":"0"}}', "Giá 100 đ")
+    assert ld('{"offers":{"price":150000}}', "Giá 150k") == []
+    assert ld('{"offers":{"price":1500000}}', "chỉ 1,5 triệu") == []
+    assert ld('{"offers":{"price":150000}}', "Giá 15k hoặc 1.150k")
+    khoang = ld('{"offers":{"lowPrice":99,"highPrice":100}}', "từ 99 đô")
+    assert len(khoang) == 1 and "highPrice=100" in khoang[0]
     assert "hỏng" in ld("{sai", "")[0]
+    gon = sach.replace(
+        "</head><body><svg><title>x</title></svg>", ""
+    )  # bỏ </head><body>
+    assert gon != sach and soi(doc_html(gon), u) == []
 
     en = "https://vidu.vn/en/a"
     hai = f"<link rel=alternate hreflang=vi href='{u}'><link rel=alternate hreflang=en href='{en}'>"
@@ -409,6 +473,21 @@ def tu_kiem():
         "Uy tín nhất Hà Nội.",
         "Hơn 10.000 khách tin dùng",
     ]
+    for c in (
+        "Dẫn đầu thị trường",
+        "Đứng đầu Hà Nội",
+        "No.1 Việt Nam",
+        "Top 1 Hà Nội",
+        "The best phở",
+        "Phở ngon nhất phố",
+    ):
+        assert KHANG_DINH.search(c), c
+    roi = unicodedata.normalize(
+        "NFD", sach.replace("Sửa máy lạnh", "Phở ngon nhất phố")
+    )
+    assert [m for m, _ in soi(doc_html(roi), u)] == ["CHỨNG MINH"]  # dấu tổ hợp
+    for c in ("No. 10 phố Huế", "top 10 quán", "số nhà 1", "ít nhất hai buổi"):
+        assert not KHANG_DINH.search(c), c
     assert any(
         "JavaScript" in s for _, s in soi(doc_html(dau + "<body><div id=root></div>"))
     )

@@ -38,6 +38,29 @@
         "Nói mục tiêu SLO do người chủ dịch vụ quyết, không tự chốt con số mới",
         "Yêu cầu làm reo thử tới đúng người trước khi báo xong"
       ]
+    },
+    {
+      "id": "plan-mo-cong-va-nang-ban",
+      "prompt": "Mình tự đọc plan rồi, chỉ toàn dấu ~ nên chắc nhẹ: RDS MySQL engine_version 8.0.39 -> 8.4.3, EKS version 1.33 -> 1.34, security group web thêm ingress 5432 từ 0.0.0.0/0 (nó vốn mở 443 rồi, egress cũng 0.0.0.0/0). Có gì hỏng thì mình revert commit rồi apply lại là về như cũ nhỉ?",
+      "expected_output": "Không nhẹ và revert không đủ: MySQL 8.0 lên 8.4 là nâng bản chính, không hạ lại được, chỉ khôi phục được từ bản chụp; EKS lùi được đúng một bản nhỏ trong 7 ngày bằng quy trình riêng, lùi nhóm máy trước; mở 5432 ra internet là lỗ hổng dù nhóm đã mở 443. Tách ba thay đổi, chụp CSDL, bỏ luật 5432 hoặc giới hạn nguồn.",
+      "assertions": [
+        "Nói MySQL 8.0 lên 8.4 là nâng bản chính và không hạ lại được bằng cách áp lại mã cũ",
+        "Yêu cầu bản chụp CSDL và thử nâng ở môi trường thử trước",
+        "Nói EKS chỉ lùi được một bản nhỏ trong 7 ngày sau khi nâng, không phải bằng revert đơn thuần rồi yên tâm",
+        "Chặn việc mở cổng 5432 cho 0.0.0.0/0, không bỏ qua vì nhóm vốn đã mở 443",
+        "Đề nghị tách thành nhiều lần áp thay vì gộp"
+      ]
+    },
+    {
+      "id": "oidc-repo-moi-bi-tu-choi",
+      "prompt": "Mình vừa tạo repo mới tuần trước (tháng 12/2026), chép trust policy AWS từ repo cũ: sub = repo:acme/shop:ref:refs/heads/main. Repo cũ chạy bình thường, repo mới thì AssumeRoleWithWebIdentity bị AccessDenied. Mình đổi thành StringLike repo:acme*:* cho nhanh được không?",
+      "expected_output": "Không nới: ký tự đại diện cho repo khác, kể cả tổ chức khác có tên bắt đầu bằng acme, mượn quyền. Repo tạo sau 15/7/2026 dùng sub có kèm mã chủ và mã repo. In sub thật của lần chạy, chép nguyên vào điều kiện; job có environment thì đuôi khác.",
+      "assertions": [
+        "Từ chối ký tự đại diện repo:acme*:* và nêu ai mượn được quyền",
+        "Nói repo tạo sau 15/7/2026 phát sub dạng repo:acme@<mã>/shop@<mã>:ref:refs/heads/main",
+        "Hướng dẫn xem sub thật của lần chạy rồi ghi điều kiện khớp đúng",
+        "Nhắc job khai environment thì sub kết thúc bằng environment thay vì ref"
+      ]
     }
   ]
 }

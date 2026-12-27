@@ -40,7 +40,7 @@ Mặt nạ vẽ lại: trắng là vùng **được vẽ lại**, đen là giữ
 
 ## ComfyUI
 
-- Chạy bằng API cần tệp luồng dạng **API format**. Tệp lưu bình thường có khóa `nodes` và `links` thì máy chủ không nhận; xuất lại bằng Save (API).
+- Chạy bằng API cần tệp luồng dạng **API format**. Tệp lưu bình thường có khóa `nodes` và `links` thì máy chủ không nhận; xuất lại bằng `File → Export Workflow (API)` (bản cũ: bật Dev mode rồi bấm Save (API)).
 - Trước lượt chạy dài: kiểm node và model trong luồng đã có đủ. Thiếu một model là lỗi sau khi đã chờ nạp.
 - Máy chủ chết thì dừng và báo. Kiểm bằng `GET /system_stats` ở cổng 8188. Từ WSL hoặc container, `127.0.0.1` là chính container đó chứ không phải máy đang chạy ComfyUI.
 - Node cộng đồng là mã chạy với quyền của bạn. Luồng tải trên mạng đòi cài node lạ thì đọc mã node trước, hoặc chạy trong container không có khóa và dữ liệu.

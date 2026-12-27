@@ -20,6 +20,10 @@
 | Điểm | Nguồn nói | Chọn |
 |---|---|---|
 | `ADD COLUMN … DEFAULT now()` | pg-aiguide: ghi lại cả bảng | Không ghi lại. Đã thử: tệp dữ liệu của bảng không đổi, còn `clock_timestamp()` thì đổi |
+| `lock_timeout` cho mọi DDL ở bản thật | pg-aiguide | Trừ `CONCURRENTLY`, đặt 0. Đã thử: hết hạn khi chờ giao dịch cũ để lại chỉ mục `indisvalid = f` |
+| Thêm cột `GENERATED … STORED` bằng `ALTER TABLE` | pg-aiguide (`design-postgres-tables`): cho như việc thường | Ghi lại cả bảng. Đã thử, khớp [tài liệu ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html) |
+| Nhận việc `SKIP LOCKED` | Supabase: `WHERE id = (… LIMIT 1 …)`, chỉ một việc | Nhiều việc thì `WITH … AS MATERIALIZED`. Đã thử: đổi `=` thành `IN` làm `LIMIT` mất tác dụng, xem [BUG #15715](https://www.postgresql.org/message-id/17074.1553696061@sss.pgh.pa.us) |
+| View và RLS | Supabase: view bỏ qua RLS | View xét RLS theo chủ view; dưới `FORCE` có thể ra 0 dòng. Đã thử |
 | `SET NOT NULL … NOT VALID` | pg-aiguide: dùng từ bản 18 | Dùng cách `CHECK`, chạy từ 12 trở đi |
 | Dừng chép khi 0 dòng | pg-aiguide, ví dụ có theo dõi tiến độ | Dừng theo `max(id)`. Đã thử: cách kia bỏ sót 100 dòng sau khoảng trống |
 | Đặt mã khách cho RLS | Supabase: `SET` mức phiên; PlanetScale: cấm `SET` qua PgBouncer | `set_config(…, true)` trong giao dịch |

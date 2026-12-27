@@ -27,7 +27,8 @@ python3 scripts/han_sla.py --nhan 2026-12-31T16:30 --gio 4 --nghi 2027-01-01
 python3 scripts/han_sla.py --nhan 2026-12-25T09:00 --gio 8 --dung 2026-12-25T10:00/2026-12-25T14:00
 ```
 
-- Hợp đồng ghi "4 giờ" mà không nói giờ gì: hỏi, và tạm tính theo cách chặt hơn (giờ đồng hồ).
+- Hợp đồng ghi "4 giờ" mà không nói giờ gì: hỏi, và tạm tính theo cách chặt hơn (giờ đồng hồ): khai `--ca 00:00-24:00 --thu 2,3,4,5,6,7,8`.
+- Giờ xuất từ phần mềm hỗ trợ thường là UTC (`Z`): đổi sang giờ địa phương rồi mới đưa vào script, dạng `YYYY-MM-DDTHH:MM`. Ca của hai người chồng nhau thì gộp lại trước.
 - Mức 1 cần luật riêng: có trực ngoài giờ hay không, gọi ai. Không có người trực thì đừng hứa 24/7.
 
 **Đo:** tỷ lệ đúng hạn phải tính cả phiếu **đang mở đã quá hạn**, nếu không thì cứ để phiếu khó mở mãi là số đẹp. Xem kèm phiếu mở lại, phiếu vô chủ quá một ngày, tuổi phiếu già nhất. Dùng phân vị, không dùng trung bình. Không xếp hạng người theo số phiếu.

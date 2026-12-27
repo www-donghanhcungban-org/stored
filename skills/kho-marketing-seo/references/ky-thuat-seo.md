@@ -21,7 +21,7 @@ Lưu HTML **máy chủ trả về** và `robots.txt`, rồi:
 python3 scripts/soi_trang.py vi.html=https://vidu.vn/a en.html=https://vidu.vn/en/a --robots robots.txt
 ```
 
-Script báo: `noindex` bị `robots.txt` che, canonical sai, hreflang sai mã hay không trỏ lại, JSON-LD hỏng hoặc ghi số không có trên trang, title trùng, trang rỗng khi không có JavaScript, và bot nào vào được. Nó **không** thấy header HTTP, CDN chặn, hay JSON-LD do JavaScript chèn.
+Script báo: `noindex` bị `robots.txt` che, canonical sai, hreflang sai mã hay không trỏ lại, JSON-LD hỏng hoặc ghi giá, khoảng giá, số sao, số đánh giá không có trên trang, title trùng, trang rỗng khi không có JavaScript, và bot nào vào được. Nó **không** thấy header HTTP, CDN chặn, hay JSON-LD do JavaScript chèn.
 
 Vì thế:
 
@@ -33,7 +33,7 @@ Vì thế:
 ## robots.txt
 
 - Nhóm nêu tên một bot **thay hẳn** nhóm `*` cho bot đó. Viết riêng nhóm `Googlebot` rồi quên chép lại các dòng cấm chung là mở những chỗ đang cấm.
-- `robots.txt` trả 4xx nghĩa là cho vào hết; trả 5xx nghĩa là cấm hết (RFC 9309). Máy chủ lỗi có thể làm mất cả trang khỏi chỉ mục.
+- `robots.txt` trả 4xx nghĩa là cho vào hết, **trừ 429**: Google coi 429 như 5xx. Trả 5xx nghĩa là cấm hết (RFC 9309); Google dừng quét 12 giờ đầu rồi dùng bản lưu cũ tối đa 30 ngày. Máy chủ lỗi, hay tường lửa giới hạn tốc độ cả tệp này, có thể làm mất cả trang khỏi chỉ mục.
 - Muốn gỡ trang khỏi kết quả: **cho vào** và đặt `noindex`. Cấm trong `robots.txt` thì `noindex` không được đọc.
 - Nó không bảo vệ dữ liệu. Trang riêng cần đăng nhập.
 
@@ -45,6 +45,8 @@ Vì thế:
 - Sửa canonical xong Google có thể cần tới hai tuần mới đổi (theo claude-seo).
 
 ## Nhiều ngôn ngữ
+
+Phần này để tìm vì sao Google hiện sai bản. Dựng đường dẫn, bộ dịch và thẻ cho từng tiếng thì dùng `kho-mau-ngon-ngu`.
 
 - hreflang phải trỏ **hai chiều** và có cả chính trang đó; thiếu chiều về thì bị bỏ qua.
 - Mã sai hay gặp: `vn` (đúng là `vi`), `en-UK` (đúng là `en-GB`), và `vi-VI`, trong đó `VI` là quần đảo Virgin thuộc Mỹ; đúng là `vi-VN`. Chỉ có vùng mà không có ngôn ngữ thì không hợp lệ.

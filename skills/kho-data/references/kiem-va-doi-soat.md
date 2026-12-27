@@ -68,10 +68,16 @@ Ba lớp, mỗi lớp bắt thứ lớp kia bỏ sót (Google):
 3. **Từng dòng theo khóa** trên một phần hoặc tất cả. Thấy lỗi bù trừ, nhưng chỉ trong phần đã so.
 
 ```bash
-python3 scripts/doi_soat.py nguon.csv dich.csv --khoa ma_don --cot tien,thue --lat ngay
+python3 scripts/doi_soat.py nguon.csv dich.csv --khoa ma_don --cot tien,thue --cot-chu dien_thoai,ma_so_thue --lat ngay
 ```
 
 Script báo khóa trùng, khóa thiếu và thừa, dòng lệch, trường hợp **tổng khớp mà dòng lệch**, và ngày nào lệch nhiều nhất. Nó đọc cả tệp vào bộ nhớ; tập lớn thì xuất một khoảng ngày.
+
+- `--cot` so số theo giá trị (10 bằng 10.00). `--cot-chu` so nguyên văn: dùng cho mọi cột mã, kể cả mã phiên bản kiểu `1.10`.
+- Dấu chấm luôn được đọc là dấu thập phân. Bên nguồn viết `1.500` theo kiểu Việt Nam (một nghìn rưỡi) mà đích là `1.5` thì vẫn ra khớp, chỉ kèm dòng `CHÚ Ý`: dừng lại xem định dạng nguồn trước khi tin.
+- Số viết dạng mũ (`1e-05`) không tự quy đổi. Xuất lại dạng thập phân thường.
+- Mã thoát 2 là chưa so được: tệp rỗng, thiếu cột, dòng có số ô khác tiêu đề. Hay gặp nhất là `10,5` không bọc nháy bị cắt làm hai ô; xuất lại với dấu chấm thập phân, đừng xóa dòng.
+- `KHỚP KHÓA` nghĩa là chưa so giá trị cột nào.
 
 ### Đọc dấu vết
 
@@ -81,9 +87,10 @@ Script báo khóa trùng, khóa thiếu và thừa, dòng lệch, trường hợ
 | Lệch rải đều | Lỗi chuyển đổi có hệ thống |
 | Giờ lệch cùng một số, ví dụ 7 giờ | Múi giờ |
 | Số dòng bằng nhau, `count(cot)` khác | Rỗng và chuỗi trống |
+| "khác số 0 đầu" | Một bên đã khai cột mã kiểu số. Nạp lại từ bản thô với kiểu chữ; đừng tự thêm số 0 |
 | Tổng độ dài chữ lệch, số dòng bằng | Bị cắt hoặc thêm dấu cách |
 | Số lệch 0,00000001 | Số thực và số thập phân. Tiền thì đổi kiểu, đừng đặt dung sai |
-| Rất nhiều "thiếu" lẫn "thừa", số dòng bằng | Chọn sai khóa so |
+| Rất nhiều "thiếu" lẫn "thừa", số dòng bằng | Chọn sai khóa so, hoặc khóa đổi dạng khi xuất (`1` thành `1.0`, mất số 0 đầu) |
 | Lệch lớn, không đều | Sai công thức; sửa phép chuyển, không nới dung sai |
 | Nhỏ nhất, lớn nhất khác | Biên ngày hoặc bị cắt |
 

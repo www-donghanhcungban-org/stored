@@ -1,6 +1,6 @@
 ---
 name: kho-vong-lap-agent
-description: "Cho agent viết mã chạy dài không người trông, chạy lặp hoặc song song mà dừng đúng lúc và không đốt tiền: đề bài, điều kiện dừng, trần, kế hoạch trên đĩa, worktree, điều phối agent phụ, nghĩ nhiều hướng, chọn công cụ viết mã trả phí. Dùng khi muốn cho agent chạy qua đêm, lặp tới khi xong, chia việc cho nhiều agent, agent dừng sớm hoặc lặp mãi, quên việc sau khi nén ngữ cảnh, làm lại việc đã xong, hóa đơn tăng vọt, cần nhiều phương án độc lập, so các gói công cụ. Keywords: agent loop, long-running, autonomous, stop condition, budget, subagents, git worktree, orchestration, brainstorming, coding tool comparison."
+description: "Cho agent viết mã chạy dài không người trông, chạy lặp hoặc song song mà dừng đúng lúc và không đốt tiền: đề bài, điều kiện dừng, trần, kế hoạch trên đĩa, worktree, điều phối agent phụ, chọn công cụ viết mã trả phí. Dùng khi muốn cho Claude Code, Codex chạy qua đêm, lặp tới khi xong, chia việc cho nhiều agent, agent viết mã dừng sớm hoặc lặp mãi, quên việc sau khi nén ngữ cảnh, làm lại việc đã xong, hóa đơn công cụ viết mã tăng vọt, cần nhiều lời giải độc lập cho bài kỹ thuật. Agent hoặc bot trong sản phẩm dùng kho-xay-agent; tiền API của tính năng AI dùng kho-prompt-danh-gia. Keywords: agent loop, long-running, autonomous, stop condition, budget, subagents, git worktree, orchestration."
 ---
 
 # Vòng lặp agent chạy dài và song song
@@ -43,6 +43,7 @@ Một việc, có người ngồi cùng: skill `kho-agent-code`. Agent là tính
 - Chờ agent in ra câu "HOÀN THÀNH" là tin lời khai. Vài plugin vòng lặp làm đúng như vậy, và mặc định **không giới hạn** số vòng.
 - Agent hay "xong" bằng cách xóa việc khỏi danh sách, đổi lệnh kiểm cho dễ, hoặc sửa bài kiểm. So với bản gốc mới thấy.
 - Lệnh kiểm không chạy được (thiếu gói, hết giờ) bị đọc nhầm thành đạt, hoặc làm vòng lặp quay mãi.
+- Hook dừng viết theo mẫu `stop_hook_active` chỉ chặn một lần, lần sau cho dừng dù còn đỏ. Hook cho dừng không phải là đạt.
 - Agent phụ im lặng hoặc trả rỗng không phải là đạt. Đếm số giao và số nhận.
 - Mất hồi đáp sau khi gửi thư hay tạo PR: gửi lại là trùng. Hỏi nơi nhận trước.
 - Worktree do công cụ tạo có thể rẽ từ nhánh trên remote và thiếu commit chưa đẩy. So sha trước khi giao việc.

@@ -17,6 +17,11 @@ Cùng ca, cùng cấu hình, đổi **một** thứ. So theo từng ca, không s
 | 3 | 12 |
 | 4 | 13 |
 | 5 | 15 |
+| 6 | 17 |
+| 8 | 20 |
+| 10 | 23 |
+
+   Ngoài bảng thì tính, đừng ngoại suy. Với `h` ca mới hỏng, `d` ca mới đúng, `h < d`: `p = 2 * sum(math.comb(h + d, i) for i in range(h + 1)) / 2 ** (h + d)`, cần dưới 0,05.
 
    Ví dụ từ 41 lên 43 trên 50: 5 ca mới đúng, 3 ca mới hỏng thì chưa phân biệt được (p khoảng 0,73). Nói đúng như vậy, không nói "tăng 4%".
 3. Mỗi ca chạy vài lần thì lấy trung bình **trong ca** trước. 20 ca chạy 5 lần vẫn là 20 ca, không phải 100.

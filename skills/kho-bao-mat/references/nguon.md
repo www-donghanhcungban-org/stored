@@ -21,4 +21,16 @@
 | Hai skill của mukul975 cho hạn vá khác nhau trên cùng một CVE; mẫu mã gán EPSS thiếu bằng 0 | Xếp theo KEV rồi khả năng chạm tới; thiếu EPSS ghi là chưa biết |
 | addyosmani: thu hồi rồi dọn lịch sử; trailofbits: đừng dọn, tạo repo mới | Thu hồi luôn đi trước; repo mới khi chuẩn bị công khai |
 
+## Đính chính so với nguồn
+
+Đối chiếu tài liệu chính thức ngày 27/12/2026.
+
+| Nguồn nói | Đúng là |
+|---|---|
+| mukul975: skill cô lập đám mây chỉ thu hồi phiên ở vai trò, skill khóa lộ chỉ ở user | Cần cả hai: token của `GetSessionToken` mang quyền của user, phiên `AssumeRole` mang quyền của vai trò (AWS IAM User Guide) |
+| mukul975: `trufflehog --only-verified` | Cờ này đã ẩn; dùng `--results`, thêm `--fail-on-scan-errors` (README và `main.go` của trufflehog) |
+| getsentry: mẫu `author_association` là MEMBER, OWNER, COLLABORATOR ghi là an toàn | Chỉ lọc người ngoài; hỏi quyền qua API collaborators (GitHub REST) |
+| cloudflare, getsentry: phơi actuator là lộ `env`, `heapdump` | `env` che giá trị theo mặc định, `heapdump` khóa từ Spring Boot 3.5 (tài liệu actuator) |
+| getsentry: `sub` dạng `repo:org/repo:environment:production`; chưa nói mặc định mới của `actions/checkout`, `pull_request_target` | Thêm dạng có mã số và hai mốc 20/07, 02/12 (tài liệu OIDC, changelog GitHub ngày 18/06 và 02/11/2026) |
+
 Phạm vi nhóm, ứng phó sự cố, công cụ: từ trang [bảo mật theo 17 loại việc](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/09-bao-mat-chi-tiet.md) của kho và nguồn ghi ở đó. Hạn 48 giờ, 7 ngày, 30 ngày là đề xuất.

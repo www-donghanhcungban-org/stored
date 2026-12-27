@@ -1,6 +1,6 @@
 ---
 name: kho-marketing-seo
-description: "Giúp trang được tìm thấy, được AI trích dẫn đúng và thuyết phục được người mua: tìm lý do tụt hạng, đẩy trang sắp lên trang đầu, title, nội dung, trang tạo hàng loạt, SEO địa phương, GEO, trang đích, bài mạng xã hội, câu quảng cáo có bằng chứng. Dùng khi trang không lên Google, mất lượt truy cập, ChatGPT không nhắc hoặc nói sai về mình, hỏi có cần llms.txt, FAQ schema, viết landing, bài bán hàng, bài đăng Facebook, văn đọc như máy viết. Sửa mã và tốc độ web dùng kho-frontend; hình thức trang dùng kho-thiet-ke-ui; phỏng vấn, đo sự kiện, A/B dùng kho-san-pham; video dùng kho-motion-video. Keywords: SEO, GEO, AI Overviews, copywriting, landing page, title tag, schema, hreflang, social media."
+description: "Giúp trang được tìm thấy, được AI trích dẫn đúng và thuyết phục được người mua: tìm lý do tụt hạng, đẩy trang sắp lên trang đầu, title, nội dung, trang tạo hàng loạt, SEO địa phương, GEO, trang đích, bài mạng xã hội, câu quảng cáo có bằng chứng. Dùng khi trang không lên Google, mất lượt truy cập, ChatGPT không nhắc hoặc nói sai về mình, hỏi có cần llms.txt, FAQ schema, viết landing, bài bán hàng, bài đăng Facebook, văn đọc như máy viết. Sửa mã và tốc độ web dùng kho-frontend; hình thức trang dùng kho-thiet-ke-ui; hreflang dùng kho-mau-ngon-ngu; văn đọc như dịch dùng kho-viet-nam. Keywords: SEO, GEO, AI Overviews, copywriting, landing page, title tag, schema, social media."
 ---
 
 # Nội dung tiếp thị, SEO, được AI trích dẫn
@@ -46,7 +46,7 @@ Trang chưa vào được chỉ mục thì mọi nhánh khác vô ích; kiểm n
 - Lấy số của bên bán công cụ ("tăng 40% trích dẫn") làm lời hứa. Phần lớn là tương quan, và hai khảo sát có thể nói ngược nhau.
 - So lượt hiển thị, CTR, vị trí qua ngày 27/04/2026: dữ liệu trước đó sai.
 - "10.000 khách tin dùng", 4,9 sao, logo đối tác để "giữ chỗ" rồi lên bản thật. Bỏ câu đó đi thì "hàng nghìn khách" cũng phải bỏ theo.
-- "Uy tín nhất", "số 1" trong title: ở Việt Nam cần tài liệu chứng minh, ghi ngay trong quảng cáo.
+- "Uy tín nhất", "số 1", "dẫn đầu", và cả "No.1", "best" trong title: ở Việt Nam cần tài liệu chứng minh **còn hạn**, ghi ngay trong quảng cáo.
 - Bài có giọng thật bị viết lại cho mượt, mất từ và lập luận của chủ quán.
 - Đổi ngày cập nhật hay gắn năm mới mà nội dung y nguyên.
 

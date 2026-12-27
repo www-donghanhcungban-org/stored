@@ -18,8 +18,11 @@ Chỗ nguồn nói khác nhau và cách chọn:
 - **Memo trong danh sách React Native:** Vercel khuyên memo và truyền giá trị đơn từ đầu; callstack khuyên đo trước. Theo callstack; phần trạng thái trong ô tái dùng thì áp ngay vì là lỗi sai dữ liệu, không phải chậm.
 - **Lên từng bản SDK hay nhảy:** luật chung là từng bản; riêng SDK 56, expo khuyên bỏ qua. Ghi thành ngoại lệ.
 - **Cách gọi Expo CLI:** repo của Expo yêu cầu agent dùng `npx --yes @expo/agent-cli@latest`, README của chính họ và tài liệu dùng `npx expo`. Trang này dùng `npx expo` cho lệnh hằng ngày vì ai cũng chạy được, và agent CLI cho riêng `status`.
-- **Kiểm 16 KB:** callstack chỉ dùng `zipalign`, kiểm vị trí trong gói. Script của kho đọc thêm đầu ELF vì hai lỗi có cách chữa khác nhau.
+- **Kiểm 16 KB:** callstack chỉ dùng `zipalign`, kiểm vị trí trong gói. Script của kho đọc thêm đầu ELF (LOAD, GNU_RELRO) theo [trang của Android](https://developer.android.com/guide/practices/page-sizes) vì ba lỗi có cách chữa khác nhau.
+- **Ngăn xếp điều hướng:** Vercel khuyên `@react-navigation/native-stack`; expo cấm import thẳng `@react-navigation/*` khi dùng expo-router từ SDK 56. Theo expo cho dự án expo-router, theo Vercel cho dự án khác.
 
-Chưa xác minh: hạn mức TestFlight, bảng chia đợt và danh sách quyền lấy qua repo trên, không mở lại trang của Apple và Google hôm nay. Mức dừng "một nửa ngưỡng Play" là đề xuất. Lệnh lùi OTA không có trong tệp đã đọc.
+Chưa xác minh: hạn mức TestFlight, bảng chia đợt và danh sách quyền lấy qua repo trên, không mở lại trang của Apple và Google hôm nay. Mức dừng "một nửa ngưỡng Play" là đề xuất.
+
+Đã đối chiếu trang chính thức ngày 27/12/2026: hạn 16 KB, ngưỡng Android vitals, Contact Picker, yêu cầu SDK của App Store, và lệnh `update:rollback` theo README của [eas-cli](https://github.com/expo/eas-cli/blob/main/packages/eas-cli/README.md) (repo expo/skills không nhắc lệnh này).
 
 Trang nền: [app di động theo 11 loại việc](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/01-mobile-chi-tiet.md), gồm cả thông báo đẩy, ngoại tuyến và kiểm thử trên máy mà skill này chỉ nhắc ngắn.

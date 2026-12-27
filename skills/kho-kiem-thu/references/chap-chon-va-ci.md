@@ -18,7 +18,10 @@ python3 scripts/chap_chon.py junit ket-qua/lan-*.xml
 python3 scripts/chap_chon.py so-lan --ty-le 0.05
 ```
 
-Lệnh thứ hai trả số lần xanh liên tiếp cần có để tin (95%) rằng tỷ lệ hỏng đã xuống dưới mức nêu ra.
+Lệnh thứ hai trả số lần xanh liên tiếp cần có để tin (95%) rằng tỷ lệ hỏng đã xuống dưới mức nêu ra. Số lần xanh mà lệnh thứ nhất gợi ý tính từ tỷ lệ đo được, sàn 10 lần (đề xuất): đo càng ít lần thì tỷ lệ đó càng lệch, nên coi là mức tối thiểu.
+
+- Playwright **mặc định giấu** lần đỏ đã chạy lại thành xanh khỏi báo cáo JUnit, nên lệnh `junit` sẽ nói "chưa thấy chập chờn". Khi đo thì chạy với `--retries=0`; muốn giữ chạy lại thì bật `['junit', { outputFile: 'kq.xml', includeRetries: true }]` (từ Playwright 1.59, hoặc biến `PLAYWRIGHT_JUNIT_INCLUDE_RETRIES=1`).
+- Chạy nhiều trình duyệt: đỏ ở Firefox mà xanh ở Chromium là lỗi riêng của Firefox, không phải chập chờn. Script tách được khi các project nằm chung một tệp. Mỗi project một tệp thì bật `includeProjectInTestName: true`, hoặc đo riêng từng project.
 
 | Xanh liên tiếp | Tỷ lệ hỏng thật vẫn có thể tới |
 |---|---|

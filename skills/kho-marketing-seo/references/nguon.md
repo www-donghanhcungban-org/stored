@@ -25,10 +25,11 @@ Quy tắc canonical, bot, 28 ngày có đối chứng: từ [mục 39](https://g
 
 ## Đã tự thử và giới hạn
 
-- `soi_trang.py --tu-kiem` đạt: nhóm riêng thay nhóm `*`, luật dài nhất thắng, `*` và `$`, title trong SVG không bị tính, 1.500.000 khớp `1500000`, 50 không khớp 150, hreflang một chiều. Đã chạy trên một trang mẫu tự viết; chưa chạy trên trang thật.
+- `soi_trang.py --tu-kiem` đạt: nhóm riêng thay nhóm `*`, luật dài nhất thắng, `*` và `$`, title trong SVG không bị tính, 1.500.000 khớp `1500000`, 50 không khớp 150, hreflang một chiều, hai số đứng cạnh nhau không bị gộp, `max-image-preview:none` không phải `noindex`, "150k" khớp `150000`, trang bỏ `</head>` và `<body>`. Đã chạy trên một trang mẫu tự viết; chưa chạy trên trang thật.
 - Script không đọc header HTTP, không chạy JavaScript, không biết chữ bị CSS ẩn, và danh sách câu cần chứng minh chỉ dò theo mẫu, có thể sót.
 - Con số của Lily Ray, Peec AI, Princeton, Ahrefs, SE Ranking: lấy qua các repo trên, chưa mở bài gốc.
-- Luật quảng cáo: chưa mở văn bản gốc; vn-law-check tự ghi phần Thông tư 12/2026 mới đối chiếu qua nguồn thứ cấp.
+- Luật quảng cáo: chưa mở văn bản gốc; vn-law-check tự ghi phần Thông tư 12/2026 mới đối chiếu qua nguồn thứ cấp. Ý về chữ nước ngoài, vị thế dẫn đầu và thời hạn tài liệu lấy từ [bài của Tạp chí Luật sư Việt Nam](https://lsvn.vn/quy-dinh-ve-tai-lieu-chung-minh-khi-quang-cao-su-dung-tu-nhat-duy-nhat-tot-nhat-so-mot-a173667.html) về Điều 3.
+- `robots.txt` trả 429: RFC 9309 gộp vào nhóm 4xx, trang [robots.txt của Google](https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt) tách ra và coi như 5xx. Theo Google.
 - Bảng dấu vết máy viết tiếng Việt là đề xuất, chưa thử với người đọc.
 - Giới hạn ký tự mạng xã hội, tên bot, tính năng Search Console đổi nhanh: kiểm lại khi dùng.
 

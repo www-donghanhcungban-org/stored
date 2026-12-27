@@ -23,6 +23,8 @@
 | `depends_on_past` | wshobson: không dùng | Không dùng, trừ bảng lũy kế |
 | Kiểm giả định | Bảng tổng quát của K-Dense: luôn kiểm trước; phần thân: đừng đổi phép thử theo p của chẩn đoán | Chọn phép thử từ đầu, chẩn đoán để biết giới hạn |
 
+Phép trừ ngày theo từng kho đối chiếu ngày 27/12/2026 với tài liệu [macro của dbt](https://docs.getdbt.com/reference/dbt-jinja-functions/cross-database-macros), [mã `dateadd` của dbt-bigquery](https://github.com/dbt-labs/dbt-adapters/blob/main/dbt-bigquery/src/dbt/include/bigquery/macros/utils/dateadd.sql) và [hàm TIMESTAMP của BigQuery](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/timestamp_functions); chưa chạy trên BigQuery.
+
 Không có trong các skill trên, thêm từ hiểu biết chung nên cần kiểm lại: giao dịch dài mang mốc cũ, gộp khung nhìn vật hóa với bảng `ReplacingMergeTree`, tỷ lệ chia nhóm lệch trong A/B, tổng của khoảng dự báo, so theo ngày cách Tết.
 
 Thêm từ trang [dữ liệu theo 18 loại việc](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/08-data-chi-tiet.md) của kho.

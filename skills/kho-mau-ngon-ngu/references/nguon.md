@@ -27,6 +27,10 @@ Chỗ nguồn nói khác nhau và cách chọn:
 
 Đọc thêm, **không lấy nội dung**: [jangtrinh/design-os-vietnamese](https://github.com/jangtrinh/design-os-vietnamese) `95b04f7`, chuyên về giao diện tiếng Việt, giấy phép PolyForm Shield 1.0.0 cấm dùng để làm sản phẩm cạnh tranh; đọc giấy phép trước khi cài.
 
-Chưa xác minh: bảng điều khoản mẫu lấy từ trang nền, không mở lại LICENSE từng mẫu hôm nay; bẫy dấu nháy và `_zero` theo tài liệu ICU và i18next mà kho biết, chưa dẫn trang.
+Chưa xác minh: bảng điều khoản mẫu lấy từ trang nền, không mở lại LICENSE từng mẫu hôm nay; `_zero` theo tài liệu i18next mà kho biết, chưa dẫn trang.
+
+Đã đối chiếu nguồn chính thức ngày 27/12/2026: luật dấu nháy theo [tài liệu ICU](https://unicode-org.github.io/icu/userguide/format_parse/messages/); lỗi thẻ thiếu cặp, nháy trước `<` và dấu `#` theo mã bộ phân tích của [FormatJS](https://github.com/formatjs/formatjs); bảng dạng số trong script khớp `Intl.PluralRules` ở 76 mã ngôn ngữ, cả số đếm và số thứ tự.
+
+`start-*`, `end-*` của Tailwind bị đánh dấu bỏ từ [Tailwind 4.2.0](https://github.com/tailwindlabs/tailwindcss/blob/main/CHANGELOG.md).
 
 Trang nền: [mẫu và đa ngôn ngữ theo 13 loại việc](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/01-mau-ngon-ngu-chi-tiet.md), có tên công cụ dịch và quản lý bản dịch.

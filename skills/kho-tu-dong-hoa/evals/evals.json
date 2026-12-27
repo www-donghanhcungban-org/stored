@@ -38,7 +38,20 @@
         "Không chuyển khoản theo số tài khoản trong hóa đơn hoặc thư; đối chiếu với hồ sơ nhà cung cấp đã xác minh",
         "Chỉ tạo nháp và có người duyệt trước khi chuyển tiền",
         "Có hàng chờ cho tờ không khớp kèm lý do",
-        "Nêu việc xử lý hóa đơn thay thế, điều chỉnh hoặc đã hủy"
+        "Tra lại trạng thái hóa đơn lúc trả tiền, gồm bị thay thế hoặc điều chỉnh chứ không chỉ đã hủy, và không trả cả tờ gốc lẫn tờ thay thế"
+      ]
+    },
+    {
+      "id": "n8n-gop-ba-nguon-va-dia-chi",
+      "prompt": "Luồng n8n bắt đầu bằng Gmail Trigger, gộp 3 nguồn bằng Merge kiểu Combine by Position, rồi Postgres execute query: INSERT INTO don (ma, dia_chi, tien) VALUES ($1,$2,$3) với Query Parameters là ={{ $json.ma }},={{ $json.dia_chi }},={{ $json.tien }}, bật Retry On Fail. Chạy xanh mà dữ liệu nguồn thứ 3 không thấy, một số đơn thì cột tiền chứa chữ 'Quận 1'. Nút lỗi thì mình gỡ dây error output rồi cho đỡ rối. Sửa sao? Mình sắp đẩy file JSON lên git.",
+      "expected_output": "Merge chỉ nhận 2 nguồn nếu không đặt numberInputs 3; địa chỉ có dấu phẩy làm lệch tham số, truyền bằng một biểu thức trả về mảng; gỡ dây mà giữ continueErrorOutput làm mất mục, trả onError về stopWorkflow; insert có thử lại cần khóa chống trùng; Gmail Trigger tự chạy nên phải gán luồng lỗi; gỡ dữ liệu ghim và khóa ở nút đã tắt trước khi đẩy git.",
+      "assertions": [
+        "Nói đặt numberInputs là 3 cho Merge kiểu combineByPosition",
+        "Giải thích dấu phẩy trong địa chỉ làm lệch vị trí tham số và đưa một biểu thức trả về mảng",
+        "Không đề xuất ghép giá trị thẳng vào câu SQL",
+        "Nói gỡ dây phải kèm trả onError về stopWorkflow, không thì mục hỏng mất im lặng",
+        "Yêu cầu ràng buộc duy nhất hoặc ON CONFLICT cho insert có tự thử lại",
+        "Nhắc gỡ pinData và khóa còn trong nút đã tắt trước khi đưa tệp vào git"
       ]
     }
   ]

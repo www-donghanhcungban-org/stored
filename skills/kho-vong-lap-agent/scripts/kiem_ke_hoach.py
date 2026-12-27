@@ -20,16 +20,43 @@ Script chỉ đọc lệnh ở "kiểm:", không chạy.
 """
 
 import argparse
+import posixpath
 import re
 import sys
+import unicodedata
 
 VIEC = re.compile(r"^[-*] \[([ xX])\] ([A-Za-z]+[\w.-]*\d[\w.-]*)[:.]?\s+(.*)$")
-TRUONG = re.compile(r"^\s+(chờ|tệp|kiểm|bằng chứng):\s*(.*)$", re.I)
+# ô đánh dấu mà VIEC không nhận: thụt vào, đánh số, thiếu mã, dấu lạ như [~]. Phải báo, không lờ đi
+O_LA = re.compile(r"^[\s>]*([-*+]|\d+[.)])\s*\[\s*[^\]\s\d]?\s*\](?!\()")
+TRUONG = re.compile(r"^\s+(?:[-*+]\s+)?(chờ|tệp|kiểm|bằng chứng):\s*(.*)$", re.I)
+TRONG = {"", "-", "–", "—", "không", "không có", "chưa", "chưa có"}
+
+
+def tach_tep(gt):
+    """Tách danh sách tệp, nghiêng về khai thừa: có khoảng trắng thì giữ cả cụm lẫn từng phần,
+    để "src/a.ts (mới)" hay "src/a.ts và src/b.ts" vẫn đụng với src/a.ts."""
+    ra = []
+    # dấu phẩy trong src/{a,b}.ts không ngăn hai tệp
+    for x in re.split(r"[,;](?![^{}]*\})", gt):
+        x = x.strip().strip("`")
+        if x.lower() not in TRONG:
+            phan = [p.strip("`") for p in x.split()]
+            ra += [x, *(p for p in phan if p)] if len(phan) > 1 else [x]
+    return ra
 
 
 def doc(text):
-    ds, loi, nay = {}, [], None
-    for i, d in enumerate(text.splitlines(), 1):
+    ds, loi, nay, do_dang = {}, [], None, None
+    for i, d in enumerate(unicodedata.normalize("NFC", text).splitlines(), 1):
+        # danh sách trải nhiều dòng mà lờ đi thì mất một việc phải chờ hoặc một tệp bị đụng
+        if do_dang and d.strip():
+            khoa, het_phay = do_dang
+            tiep = re.match(r"\s+" if het_phay else r"\s+[-*+]\s", d)
+            if tiep and not TRUONG.match(d):
+                loi.append(
+                    f"dòng {i}: danh sách '{khoa}' phải nằm trên một dòng, ngăn bằng dấu phẩy"
+                )
+            do_dang = None
         m = VIEC.match(d)
         if m:
             nay = {
@@ -44,20 +71,29 @@ def doc(text):
                 loi.append(f"dòng {i}: trùng mã {m[2]}")
             ds[m[2]] = nay
             continue
-        if re.match(r"^[-*] \[[ xX]\]", d):
-            loi.append(f"dòng {i}: việc thiếu mã, ví dụ T1")
+        if O_LA.match(d):
+            loi.append(
+                f"dòng {i}: việc không đọc được, viết sát lề dạng '- [ ] T1 tên việc'"
+            )
             nay = None
         m = TRUONG.match(d)
         if m and nay is not None:
             khoa, gt = m[1].lower(), m[2].strip().strip("`")
             if khoa in ("chờ", "tệp"):
-                nay[khoa] = [
-                    x.strip().strip("`")
-                    for x in gt.split(",")
-                    if x.strip() not in ("", "-", "không")
-                ]
+                if not gt or gt.endswith(","):
+                    do_dang = (khoa, bool(gt))
+                # cộng thêm chứ không ghi đè: khai hai dòng "tệp:" thì tính cả hai
+                nay[khoa] += (
+                    tach_tep(gt)
+                    if khoa == "tệp"
+                    else [
+                        x.strip().strip("`")
+                        for x in gt.split(",")
+                        if x.strip().strip("`").lower() not in TRONG
+                    ]
+                )
             else:
-                nay[khoa] = gt
+                nay[khoa] = "" if gt.lower() in TRONG else gt
         elif d.startswith("#"):
             nay = None
     return ds, loi
@@ -65,10 +101,15 @@ def doc(text):
 
 def dau_co_dinh(mau):
     """Phần đường dẫn trước ký tự đại diện đầu tiên, và có ký tự đại diện hay không."""
-    m = re.search(r"[*?\[]", mau)
-    p = mau[: m.start()] if m else mau
-    p = p[2:] if p.startswith("./") else p
-    return p, bool(m) or p.endswith("/")
+    mau = mau.replace("\\", "/")
+    # "/src/a.ts" trong kế hoạch là tính từ gốc repo
+    p = posixpath.normpath(mau.lstrip("/") or ".")
+    if p == ".":
+        return "", True
+    m = re.search(r"[*?\[{]|[@!+]\(", p)
+    if m:
+        return p[: m.start()], True
+    return (p + "/", True) if mau.endswith("/") else (p, False)
 
 
 def giao_nhau(a, b):
@@ -78,7 +119,9 @@ def giao_nhau(a, b):
         return pa == pb or pa.startswith(pb + "/") or pb.startswith(pa + "/")
     if wa and wb:
         return pa.startswith(pb) or pb.startswith(pa)
-    return pb.startswith(pa) if wa else pa.startswith(pb)
+    dau, thuong = (pa, pb) if wa else (pb, pa)
+    # vế sau: "src" trần có thể là cả thư mục, nên đụng với "src/**"
+    return thuong.startswith(dau) or dau.startswith(thuong + "/")
 
 
 def dung_nhau(x, y):
@@ -129,7 +172,11 @@ def kiem(text, goc=None):
             + ", ".join(ket)
         )
     if goc is not None:
-        for k, v in doc(goc)[0].items():
+        viec_goc, loi_goc = doc(goc)
+        loi += [f"bản gốc, {x}" for x in loi_goc]
+        if not viec_goc:
+            loi.append("bản gốc không có việc nào, chưa so được")
+        for k, v in viec_goc.items():
             if k not in ds:
                 loi.append(f"{k}: bị xóa khỏi kế hoạch")
             elif v["kiểm"] and ds[k]["kiểm"] and v["kiểm"] != ds[k]["kiểm"]:
@@ -170,9 +217,56 @@ def tu_kiem():
     assert kiem(viec("T1", tep="a", xong=True, bc="a1b2c3d")) == ([], [])
     assert kiem(viec("T1", tep="a", lenh=""))[0] == ["T1: thiếu lệnh kiểm"]
     assert any("trùng mã" in x for x in kiem(viec("T1", tep="a") * 2)[0])
-    assert any(
-        "thiếu mã" in x for x in kiem(viec("T1", tep="a") + "- [ ] làm gì đó\n")[0]
+    # ô đánh dấu nào cũng phải được nhận hoặc bị báo, không biến mất im lặng
+    xong = viec("T1", tep="a", xong=True, bc="abc")
+    for d in (
+        "- [ ] làm gì đó",
+        "  - [ ] T1.1 việc con",
+        "+ [ ] T2 việc",
+        "1. [ ] T3 việc",
+        "- [~] T4 đang làm",
+        "- [] T5 việc",
+        "- [ x] T6 việc",
+        "- [  ] T7 việc",
+    ):
+        assert any("không đọc được" in x for x in kiem(xong + d + "\n")[0]), d
+    for d in ("- [x](a.md) là liên kết", "- [1] chú thích nguồn"):
+        assert kiem(xong + d + "\n") == ([], []), d
+    # danh sách trải nhiều dòng phải bị báo, kẻo mất phụ thuộc
+    for d in ("chờ:\n    - T2", "tệp: a,\n    b"):
+        assert any(
+            "một dòng" in x for x in kiem(f"- [ ] T1 việc\n  {d}\n  kiểm: t\n")[0]
+        ), d
+    assert kiem("- [ ] T1 việc\n  chờ:\n  tệp: b\n  tệp: a\n  kiểm: t\n") == (
+        [],
+        [["T1"]],
     )
+    hai_dong = "- [ ] T1 việc\n  tệp: b\n  tệp: a\n  kiểm: t\n"
+    assert len(kiem(hai_dong + viec("T2", tep="b"))[1]) == 2
+    # mẫu có thể trùng tệp thì phải ra hai đợt
+    for a, b in (
+        ("src/**", "src"),
+        ("./", "src/a.ts"),
+        (".", "src/a.ts"),
+        ("src/{a,b}.ts", "src/b.ts"),
+        ("src/x/../b.ts", "src/b.ts"),
+        ("src/", "src"),
+        ("/src/a.ts", "src/a.ts"),
+        ("src\\a.ts", "src/a.ts"),
+        ("src/a.ts (mới)", "src/a.ts"),
+        ("src/a.ts; src/b.ts", "src/b.ts"),
+        ("`src/a.ts` và `src/b.ts`", "src/b.ts"),
+    ):
+        for x, y in ((a, b), (b, a)):
+            assert len(kiem(viec("T1", tep=x) + viec("T2", tep=y))[1]) == 2, (x, y)
+    # dấu "-" nghĩa là không có, kể cả ở lệnh kiểm và bằng chứng
+    assert kiem(viec("T1", tep="a", lenh="-", xong=True, bc="-"))[0] == [
+        "T1: thiếu lệnh kiểm",
+        "T1: đánh dấu xong nhưng không có bằng chứng",
+    ]
+    nfd = unicodedata.normalize("NFD", viec("T1", tep="a"))
+    assert kiem(nfd) == ([], [["T1"]])
+    assert any("chưa so được" in x for x in kiem(viec("T1", tep="a"), "# rỗng\n")[0])
     hai = viec("T1", tep="a") + viec("T2", tep="b")
     assert kiem(viec("T1", tep="a", lenh="true"), hai)[0] == [
         "T1: lệnh kiểm đã bị đổi",
@@ -192,11 +286,11 @@ def main():
     if not a.tep:
         ap.error("cần đường dẫn tệp kế hoạch")
     try:
-        with open(a.tep, encoding="utf-8") as f:
+        with open(a.tep, encoding="utf-8-sig") as f:
             text = f.read()
         goc = None
         if a.goc:
-            with open(a.goc, encoding="utf-8") as f:
+            with open(a.goc, encoding="utf-8-sig") as f:
                 goc = f.read()
     except (OSError, UnicodeDecodeError) as e:
         print(f"không đọc được: {e}", file=sys.stderr)

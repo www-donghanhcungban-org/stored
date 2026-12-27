@@ -23,7 +23,7 @@ Giữ hai danh sách riêng, không trộn rồi xếp hạng chung: lỗi nặn
 
 1. Test trước: nó khẳng định điều gì, có đỏ khi mã sai không.
 2. **Dòng bị xóa**: bỏ bước kiểm đầu vào, bỏ kiểm quyền là rủi ro cao. `git log -S'<đoạn bị xóa>'` xem dòng đó từng sửa lỗi gì.
-3. `python3 scripts/soi_diff.py --goc origin/main`: chỗ tắt test, nới ngưỡng, bịt cảnh báo.
+3. `python3 <thư mục skill>/scripts/soi_diff.py --goc origin/main`: chỗ tắt test, nới hoặc xóa ngưỡng, xóa cổng, bịt cảnh báo. Mã thoát 2 là chưa soi được, không phải sạch.
 4. Chỗ `rg` không thấy: tên trường trong JSON, cột DB, cờ tính năng, hàng đợi, bản khách cũ còn đang chạy.
 5. Hỏi: "thay đổi này an toàn nhờ **một** sự thật nào?" rồi đi kiểm chính sự thật đó bằng lệnh.
 

@@ -38,6 +38,17 @@
         "Nói ngày hết hàng không phải nhu cầu bằng 0",
         "Không kết luận bản mới tốt hơn chỉ dựa vào 41 xuống 33"
       ]
+    },
+    {
+      "id": "doi-soat-ma-mat-so-0",
+      "prompt": "Mình chuyển bảng khách từ MySQL sang BigQuery, xuất hai bên ra CSV rồi đọc bằng pandas để so: df1.merge(df2, on='ma_khach'), cột dien_thoai và ma_so_thue trừ nhau ra 0 hết, số dòng sau merge 48.210 bằng bảng đích. Bên nguồn 48.350 dòng. Coi như khớp được chưa?",
+      "expected_output": "Chưa. pandas đọc mã thành số nên mất số 0 đầu ở cả hai bên và che lỗi; merge mặc định là inner nên giấu 140 dòng thiếu. So nguyên văn dạng chữ, so khóa hai chiều, tìm nguyên nhân dòng thiếu.",
+      "assertions": [
+        "Nói điện thoại và mã số thuế phải đọc và so dạng chữ vì đọc thành số làm mất số 0 đầu và che khác biệt",
+        "Chỉ ra nguồn hơn đích 140 dòng và inner merge che mất phần thiếu",
+        "So theo khóa cả hai chiều (thiếu, thừa) và kiểm khóa trùng hoặc rỗng",
+        "Không kết luận đã khớp"
+      ]
     }
   ]
 }

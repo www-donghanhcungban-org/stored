@@ -33,7 +33,9 @@
 - Tiếng Việt chỉ cần `other` cho số đếm, nhưng **số thứ tự có hai dạng** (`one` cho 1): "thứ nhất", "thứ 2".
 - Muốn chữ riêng cho số không: `=0 {Chưa có đơn nào}` trong ICU; `_zero` trong i18next. Hai cách này là số đúng bằng 0, khác dạng `zero` của tiếng Ả Rập.
 - i18next: hậu tố `_one`, `_few`, `_many`, `_other`; biến phải tên `count`. Tệp tiếng Việt chỉ có `_other` là **đúng**, không phải thiếu.
-- Hai số trong một câu ("3 tệp trong 1 thư mục") là hai khối số nhiều lồng nhau, mỗi nhánh viết cả câu.
+- Hai số trong một câu ("3 tệp trong 1 thư mục") là hai khối số nhiều lồng nhau, mỗi nhánh viết cả câu. Vì vậy biến như `{name}` phải có ở **từng** nhánh, kể cả nhánh `few`, `many` mới thêm.
+- Nhánh `one` viết bằng chữ ("một tệp") chỉ được ở tiếng mà `one` đúng là số 1: Anh, Đức, Ba Lan. Tiếng Pháp muốn vậy phải có thêm `=0`.
+- `#` chỉ được thay bằng số khi nằm **ngay trong** nhánh `plural`. Nằm trong `select` lồng bên trong thì hiện đúng dấu `#`; ghi `{count}` hoặc đặt `select` ra ngoài.
 
 ## Độ dài
 
@@ -47,7 +49,7 @@ Nút không đặt chiều rộng cứng; cho xuống dòng hoặc đổi bố c
 python3 scripts/kiem_ban_dich.py locales/en.json locales/vi.json --ngon-ngu vi
 ```
 
-Script nhận JSON phẳng, lồng nhau, hoặc dạng `defaultMessage` của FormatJS; tự đoán ICU hay i18next, ép bằng `--kieu`. Tệp `.po`, `.xcstrings`, `strings.xml` không đọc được: dùng công cụ của thư viện đó.
+Script nhận JSON phẳng, lồng nhau, hoặc dạng `defaultMessage` của FormatJS; tự đoán ICU hay i18next và ghi kiểu đã dùng ở dòng cuối; đoán sai thì ép bằng `--kieu`. Nó soát từng nhánh: biến, số đếm, thẻ đủ cặp, dạng số nhiều và số thứ tự. Ngôn ngữ chưa có trong bảng thì nó in dòng "XEM *", và "0 lỗi" khi đó **không** có nghĩa là đủ dạng: chạy `new Intl.PluralRules("mã").resolvedOptions().pluralCategories` để biết cần gì. Tệp `.po`, `.xcstrings`, `strings.xml` không đọc được: dùng công cụ của thư viện đó.
 
 Đặt vào CI theo hai mức: ngôn ngữ **phải đủ** thì lỗi là đỏ; ngôn ngữ đang làm thì chỉ in báo cáo. Soát tệp **thô**: Lingui và nhiều thư viện áp ngôn ngữ dự phòng trước khi kiểm nên báo đủ khi chưa đủ.
 

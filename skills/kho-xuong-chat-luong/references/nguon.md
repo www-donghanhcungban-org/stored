@@ -12,6 +12,8 @@
 | [huft-jonathan/pyshewhart](https://github.com/huft-jonathan/pyshewhart), hồ sơ trong kho | không mở repo, chỉ đọc hồ sơ mục 38 | MIT theo hồ sơ | Lỗi lệch một ở luật đếm, làm ca thử cho script |
 | [Trang nền](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/14-xuong-chat-luong-chi-tiet.md) và [hồ sơ mục 38](https://github.com/www-donghanhcungban-org/stored/blob/main/38-industrial-quality-manufacturing/README.md) | các phần liên quan | kho này | Số của NIST và oee.com, thứ tự MSA rồi SPC, trạng thái ISO 9001 |
 
+Mở thêm cùng ngày: [NIST/SEMATECH, mục 5.3.3.7](https://www.itl.nist.gov/div898/handbook/pri/section3/pri337.htm) về số lần chạy và cách rải điểm giữa.
+
 ## Mâu thuẫn và cách chọn
 
 | Điểm | Khác nhau | Kho chọn |
@@ -29,3 +31,4 @@
 - Cận dưới của chỉ số năng lực là xấp xỉ, chưa hiệu chỉnh cho sigma từ khoảng di động.
 - Script chưa so với phần mềm thương mại; chỉ có ca tính tay và mô phỏng ngẫu nhiên.
 - Mặc định "luật 1 và 4" là đề xuất, chưa đo ở xưởng.
+- Số báo nhầm có tính biểu đồ khoảng di động (75 và 105 điểm) là mô phỏng của kho: số liệu chuẩn, độc lập, giới hạn biết đúng, 20.000 lượt. Cùng cách chạy cho 370 với riêng luật 1, khớp 371 của NIST.

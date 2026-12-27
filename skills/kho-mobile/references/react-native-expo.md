@@ -25,6 +25,7 @@ Mốc lấy từ expo/skills và callstack (12/2026), kiểm lại ghi chú phá
 - SDK 53 trở lên bật New Architecture mặc định: soát thư viện cũ trước.
 - SDK 54 trở lên: Reanimated cần thêm `react-native-worklets`.
 - SDK 56 tốn bộ nhớ tăng vọt khi dùng worklets hoặc Reanimated với Hermes V1. Nguồn khuyên từ 55 trở xuống **bỏ qua 56**, lên thẳng 57 với `expo@57.0.17` trở lên. Đây là ngoại lệ của luật "từng bản một"; đừng tự đổi phiên bản Hermes để né.
+- SDK 56 trở lên với expo-router: mã app không import thẳng `@react-navigation/*` nữa. Chạy `npx expo-codemod sdk-56-expo-router-react-navigation-replace src` rồi typecheck. Riêng `@react-navigation/native-stack` không có bản thay tương ứng: chuyển sang layout `Stack` của expo-router. Bỏ qua 56 để lên 57 thì bước này vẫn phải làm.
 - `expo-av` đã tách thành `expo-audio` và `expo-video`.
 - Giữ `expo-constants` khi dùng expo-router, dù mã của bạn không gọi tới.
 - React Native 0.79 trở lên đã để bundle Android không nén; đừng thêm `noCompress`. Từ 0.78 trở xuống mới cần.
@@ -42,7 +43,7 @@ Theo thứ tự hay gặp:
 
 Khi mở app, trạng thái đăng nhập đọc từ bộ nhớ máy là bất đồng bộ. Coi "chưa đọc xong" là **trạng thái thứ ba**, giữ màn chào tới khi có kết quả. Coi là "chưa đăng nhập" thì người dùng thấy nháy màn đăng nhập và liên kết sâu bị mất. Lưu đích của liên kết trước khi chuyển sang đăng nhập, xong thì đi tiếp.
 
-Dùng native stack; `@react-navigation/stack` chạy bằng JavaScript chỉ khi cần chuyển cảnh riêng. Token cất ở `expo-secure-store` hoặc kho khóa tương đương, không ở AsyncStorage.
+Dùng native stack: `Stack` của expo-router, hoặc `@react-navigation/native-stack` khi không dùng expo-router. Ngăn xếp chạy bằng JavaScript chỉ khi cần chuyển cảnh riêng: `expo-router/js-stack` với expo-router từ SDK 56, `@react-navigation/stack` ở dự án khác. Token cất ở `expo-secure-store` hoặc kho khóa tương đương, không ở AsyncStorage.
 
 Biến có tiền tố `EXPO_PUBLIC_` nằm nguyên trong app: ai mở gói ra cũng đọc được.
 

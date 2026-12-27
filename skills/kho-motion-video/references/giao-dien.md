@@ -66,7 +66,7 @@ Giảm không phải là tắt hết: bỏ di chuyển, giữ mờ và màu đ�
 - `scrollTrigger` chỉ đặt ở timeline ngoài cùng hoặc tween đứng riêng, không đặt trong tween con.
 - Đừng ghim rồi di chuyển chính phần tử đó; di chuyển phần tử con.
 - Cuộn ngang giả: tween ngang bắt buộc `ease: "none"`; các trigger bên trong khai `containerAnimation` và không dùng được ghim hay `snap`.
-- Tạo trigger theo thứ tự từ trên xuống trang. Tạo lộn xộn (dữ liệu tải sau) thì đặt `refreshPriority`, nếu không khoảng đệm ghim tính sai.
+- Tạo trigger theo thứ tự từ trên xuống trang. Tạo lộn xộn (dữ liệu tải sau) thì đặt `refreshPriority`, nếu không khoảng đệm ghim tính sai. Số **cao hơn** được tính trước (mặc định 0), nên trigger nằm trên trang nhận số lớn hơn. Skill của GSAP ghi ngược; theo trang tài liệu.
 - Nội dung, ảnh, phông tải xong làm trang dài ra: gọi `ScrollTrigger.refresh()`. Đổi cỡ cửa sổ thì nó tự gọi.
 - `scrub` và `toggleActions` cùng lúc: `scrub` thắng. Chọn một.
 - Hai `from()` cùng thuộc tính trên một phần tử: tween sau cần `immediateRender: false`, nếu không nó chạy mà không thấy gì.

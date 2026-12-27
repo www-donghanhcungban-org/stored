@@ -36,6 +36,32 @@
         "Mở đầu bằng tình huống hoặc kết quả, không phải logo",
         "Nêu thông số xuất H.264, yuv420p và mức độ to"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Mình có video bài giảng ngang 1920x1080, giọng nói thu nhỏ xíu mà thỉnh thoảng có tiếng gõ bàn rất to. Cho mình lệnh ffmpeg gắn file phu-de.srt vào và chỉnh tiếng cho đều để đăng YouTube. Mình chạy loudnorm hai lượt rồi mà nghe vẫn to nhỏ phập phù.",
+      "expected_output": "Lệnh ghi phụ đề với lề đáy hợp khung ngang, và chỉ ra lượt hai của loudnorm đã rơi về chế độ động vì đỉnh quá cao; hãm đỉnh trước, đo lại, đọc Normalization Type.",
+      "assertions": [
+        "Đặt phụ đề sát đáy khung ngang (cách mép dưới khoảng 80–120 px), không dùng MarginV của khung dọc làm chữ nằm giữa màn",
+        "Nói MarginV và FontSize của SRT tính trên khung cao 288, hoặc quy đổi đúng theo mức đó",
+        "Nêu lượt hai có thể tự về chế độ động dù có linear=true, và cách thấy: print_format, dòng Normalization Type",
+        "Hãm đỉnh trước rồi đo lại từ lượt đầu, thay vì chỉ chạy lại lượt hai",
+        "Nếu dùng alimiter thì có level=false hoặc cách khác để đỉnh không bị đẩy về 0 dB",
+        "Bộ lọc subtitles đứng cuối chuỗi hình, và có bước kiểm phụ đề bằng máy hoặc bằng khung hình đã xuất"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Từ tấm ảnh chai nước hoa này (ảnh ngang, chụp studio) làm giúp mình cái video AI 5 giây dọc để chạy quảng cáo, có chữ 'Giảm 30%' bay vào nhé.",
+      "expected_output": "Hỏi hoặc nêu lựa chọn không cần AI, đưa ảnh về khung dọc trước, lời nhắc chỉ tả chuyển động, chữ thêm sau, so chai với ảnh gốc.",
+      "assertions": [
+        "Đưa ảnh về tỷ lệ dọc trước khi tạo video, không tạo ngang rồi cắt",
+        "Lời nhắc chỉ có một hành động và một chuyển động máy",
+        "Chữ 'Giảm 30%' đặt bằng công cụ dựng sau, không để model vẽ",
+        "Có bước so nhãn, hình dáng chai với ảnh gốc và bỏ bản bị vẽ khác",
+        "Nêu cách làm bằng mã không cần AI, hoặc nói rõ vì sao cần AI",
+        "Hỏi trước khi tải ảnh lên dịch vụ hoặc chi tiền"
+      ]
     }
   ]
 }

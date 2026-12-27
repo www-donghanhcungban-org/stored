@@ -19,6 +19,6 @@ Chỗ các nguồn trái nhau và cách chọn:
 - Mức cần đạt: evals-skills nhắm 0,9 và tối thiểu 0,8; wshobson 0,85. Script mặc định 0,9 và cho chỉnh, vì mức đúng tùy hậu quả.
 - `llm-evaluation` của wshobson liệt kê BLEU, ROUGE, BERTScore và thang điểm; evals-skills bác cả hai cho nội dung sinh ra. Chọn đạt hay hỏng.
 - SkillOpt nhận bản mới khi điểm cao hơn, dù chỉ một ca. Skill này đòi hơn ngoài mức dao động, vì bộ ca của người dùng thường chỉ vài chục.
-- Khoảng tin cậy: cách bốc lại của evals-skills trộn chung nhãn và coi tỷ lệ máy chấm là chính xác. Script bốc lại riêng từng phía và gồm cả sai số của mẫu chạy thật, nên khoảng rộng hơn.
+- Khoảng tin cậy: cách bốc lại của evals-skills trộn chung nhãn và coi tỷ lệ máy chấm là chính xác. Script rút riêng TPR, TNR và tỷ lệ chạy thật từ phân phối Beta (Jeffreys), nên khoảng rộng hơn và không co lại khi đo được 30/30.
 
 `scripts/do_giam_khao.py` và bảng số ca mới đúng, mới hỏng do kho tự làm. Phần còn lại từ trang [Prompt, đánh giá và theo dõi AI theo từng loại việc](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/06-danh-gia-chi-tiet.md).

@@ -69,7 +69,7 @@ Dùng `<button>` thật trước khi nghĩ tới `role="button"`. Thêm ARIA sai
 
 - Phóng chữ 200%, và bề rộng 320 px: không mất nội dung, không cuộn hai chiều.
 - Tương phản chữ 4,5:1, chữ lớn và viền điều khiển 3:1. Đo cả trạng thái rê chuột, vô hiệu nhìn như bình thường, giao diện tối.
-- Vùng chạm tối thiểu 24 × 24 px.
+- Vùng chạm từ 24 × 24 px CSS (2.5.8). **Không tính trượt** khi: vòng tròn 24 px đặt giữa ô không chạm ô khác hay vòng tròn của ô nhỏ khác; liên kết nằm trong câu; điều khiển mặc định của trình duyệt; cùng trang có nút khác đủ cỡ làm cùng việc; kích thước bắt buộc phải vậy.
 - Không chỉ dùng màu để báo lỗi hay trạng thái.
 - Bật giảm chuyển động: hiệu ứng lớn phải dừng.
 - Trình đọc màn hình: một luồng chính với NVDA hoặc VoiceOver, do người làm. Cây trợ năng do công cụ xuất không thay được bước này; không làm thì ghi "chưa kiểm".

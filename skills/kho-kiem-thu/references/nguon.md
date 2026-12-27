@@ -22,6 +22,9 @@
 | superpowers dọn mã ngay trong vòng đỏ xanh; mattpocock để sang lúc rà | Để riêng: vòng đỏ xanh chỉ làm cho đúng, dọn khi đã xanh, commit riêng |
 | superpowers đòi xóa mã viết trước test; repo cũ không theo được | Mã đã có: phá tạm một dòng để thấy test đỏ rồi trả lại |
 | currents đề xuất lệch ảnh 1% và `retries: 2`, có mẫu `skip` ở CI | Ngưỡng theo số điểm nhỏ; chạy lại một lần để lấy vết; cách ly vẫn chạy, có hạn |
+| Cấu hình mẫu của currents chỉ có `retries`, để test đỏ rồi xanh vẫn cho CI xanh | Thêm `failOnFlakyTests` ở CI |
 | grafana/skills giả trình duyệt thật để qua lớp chặn bot | Xin người vận hành cho phép địa chỉ máy bắn |
 
-Hiểu biết chung, chưa mở lại tài liệu gốc: cách GitHub Actions tính job bị bỏ qua, `pipefail` theo `shell`, mã thoát 5 của pytest, mức 4,5:1, 3:1, 24 px của WCAG 2.2. Bảng số lần chạy là phép tính xác suất, giả định các lần chạy độc lập. Phân tầng và mốc thời gian: từ trang [kiểm thử theo loại việc](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/10-kiem-thu-chi-tiet.md) của kho.
+Đối chiếu nguồn chính thức ngày 27/12/2026: `junit.ts`, khai báo kiểu ở nhãn 1.58 và 1.59, trang `failOnFlakyTests` và mục service worker của Playwright; trang "Dropped iterations" và "Running large tests" của k6 (thay cho câu cũ quy mọi lượt rơi cho máy bắn và mốc CPU 90% không có nguồn); tiêu chí 2.5.8 của WCAG 2.2.
+
+Hiểu biết chung, chưa mở lại tài liệu gốc: cách GitHub Actions tính job bị bỏ qua, `pipefail` theo `shell`, mã thoát 5 của pytest, mức 4,5:1 và 3:1 của WCAG 2.2. Bảng số lần chạy là phép tính xác suất, giả định các lần chạy độc lập. Phân tầng và mốc thời gian: từ trang [kiểm thử theo loại việc](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/10-kiem-thu-chi-tiet.md) của kho.

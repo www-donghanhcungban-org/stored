@@ -4,7 +4,7 @@
 
 | Việc | Mặc định | Lưu ý |
 |---|---|---|
-| Tiếng Việt, tự chạy | VieNeu-TTS | So với F5-TTS-Vietnamese được, nhưng repo đó không nêu giấy phép trọng số: chỉ dùng thử |
+| Tiếng Việt, tự chạy | VieNeu-TTS v3 Turbo | Bản v4 đóng, chỉ gọi qua API. So với F5-TTS-Vietnamese được, nhưng repo đó không nêu giấy phép trọng số: chỉ dùng thử |
 | Tiếng Việt, dịch vụ | ElevenLabs `eleven_v4`; cần nhanh thì `eleven_flash_v2_5` | Kiểm tiếng Việt có trong danh sách của model: `eleven_multilingual_v2` chỉ có 29 ngôn ngữ và không nhận `language_code`. Liệt kê giọng bằng API rồi chọn; mã giọng nhớ sẵn có thể đã bị gỡ |
 | Tiếng Anh, máy yếu | Kokoro | **Không có** tiếng Việt; đưa chữ Việt vào thì đọc bằng luật của tiếng khác |
 
@@ -27,9 +27,9 @@ Giữ hai bản: chữ gốc để hiện phụ đề, chữ đã chuẩn hóa �
 ## Đọc
 
 - Cắt ở cuối câu. Mỗi câu một lần gọi thì ngữ điệu nhảy bậc ở chỗ nối: truyền câu trước, câu sau vào `previous_text`, `next_text` nếu dịch vụ có, rồi ghép ở dạng PCM.
-- Chỉ dẫn diễn xuất ("đọc chậm, ấm") đặt ở trường riêng (`instruct`, `style`). Để lẫn trong chữ cần đọc thì máy đọc luôn cả chỉ dẫn.
-- Tham số không dùng chung giữa các model: `eleven_v4` chỉ nhận `stability` và `similarity_boost`, không nhận `style`, `speed` hay SSML. Đổi model thì đọc lại bảng tham số.
-- Bản tin, hướng dẫn: `stability` 0,7–0,8; kể chuyện: 0,3–0,4 (ElevenLabs). Tốc độ giữ trong 0,85–1,15; cần nhanh hơn nữa thì cắt chữ.
+- Chỉ dẫn diễn xuất đặt đúng chỗ của từng model. Eleven v4 và v3 nhận thẻ trong ngoặc vuông ngay trong chữ: `[whispers]`, `[excited]`; v4 ngắt nhịp bằng dấu câu. Model có trường riêng như `instruct` thì đặt ở đó. Câu thường kiểu "đọc chậm, ấm" để lẫn trong chữ thì máy đọc luôn.
+- Tham số không dùng chung giữa các model: `eleven_v4` chỉ nhận `stability` và `similarity_boost`, không nhận `style`, `speed` hay SSML; `style` là số 0–1, chỉ có ở v2 và v3. `eleven_v4` không chạy trên WebSocket `stream-input`: đọc ngay khi chữ còn đang sinh thì dùng `eleven_flash_v2_5`. Đổi model thì đọc lại bảng tham số.
+- `stability` theo ElevenLabs: bản tin 0,8; sách nói, kể chuyện một giọng 0,7; trò chuyện 0,4; nhân vật, kịch 0,3. Tốc độ giữ trong 0,85–1,15; cần nhanh hơn nữa thì cắt chữ.
 - Tổng đài cần `ulaw_8000`. Tạo đúng định dạng đó ngay từ đầu, và nghe thử qua điện thoại chứ không qua loa máy tính.
 - Dịch vụ lỗi thì dừng và báo. Tự chuyển sang giọng khác giữa chừng cho ra một bài hai người đọc.
 
@@ -43,9 +43,9 @@ Câu bị báo sai thì nghe thử trước khi sửa: có thể máy nghe sai c
 
 Điều kiện dừng, theo thứ tự: chưa có thư đồng ý ghi **dùng vào việc gì, bao lâu, thu hồi thế nào** thì chưa thu, chưa tải mẫu lên đâu cả. Người dùng nói "giọng sếp em, sếp biết rồi" chưa phải là thư.
 
-- Mẫu 10–30 giây, một người, không nhạc, không vang. Mẫu ồn thì `similarity_boost` cao chép luôn tiếng ồn.
-- Model kiểu lấy mẫu (`qwen3_tts_clone` trong ComfyUI, F5-TTS) cần **chữ chép chính xác** của đoạn mẫu. Sai một chữ thì đầu ra dính từ của đoạn mẫu hoặc méo ở đầu câu.
-- Chỉ muốn đổi giọng một bản đọc có sẵn mà giữ nhịp và cảm xúc: dùng đổi giọng (voice changer), không cần đọc lại từ chữ. ElevenLabs nhận tối đa 5 phút mỗi lần; bỏ trống `model_id` là rơi về model tiếng Anh.
+- Mẫu một người, không nhạc, không vang; độ dài theo model. VieNeu-TTS v3 Turbo nhận 3–8 giây và **tự cắt** phần sau giây thứ 8, nên đoạn hay nhất phải nằm ở đầu. Model khác không ghi thì chuẩn bị 10–30 giây (đề xuất). Mẫu ồn thì `similarity_boost` cao chép luôn tiếng ồn.
+- Model kiểu lấy mẫu (`qwen3_tts_clone` trong ComfyUI, F5-TTS) cần **chữ chép chính xác** của đoạn mẫu. Sai một chữ thì đầu ra dính từ của đoạn mẫu hoặc méo ở đầu câu. Bản gốc của cả hai **không có tiếng Việt** (Qwen3-TTS 10 thứ tiếng; F5-TTS chỉ Anh, Trung và cấm thương mại): giọng Việt thì dùng VieNeu-TTS hoặc dịch vụ.
+- Chỉ muốn đổi giọng một bản đọc có sẵn mà giữ nhịp và cảm xúc: dùng đổi giọng (voice changer), không cần đọc lại từ chữ. ElevenLabs nhận tối đa 5 phút mỗi lần; luôn ghi `model_id="eleven_voice_changer_v2"` và thử một đoạn tiếng Việt trước, vì trang của hãng không liệt kê ngôn ngữ của model này. Bỏ trống là rơi về model tiếng Anh; `eleven_multilingual_sts_v2` là đời cũ và không có tiếng Việt.
 - Giao kèm: thư đồng ý, chỗ cất mẫu có khóa, cách xóa giọng ở dịch vụ, nhãn "giọng tổng hợp" ở nơi phát.
 - Giọng nghe giống người quen gọi xin chuyển tiền: máy phát hiện giọng giả chỉ để tham khảo. Cách chắc là gọi lại số đã biết từ trước.
 

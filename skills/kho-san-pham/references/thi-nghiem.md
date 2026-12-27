@@ -15,7 +15,7 @@ Tỷ lệ gốc 3%, muốn thấy mức tăng tương đối 10%: hơn 53.000 ng
 - Chưa biết vì sao người ta rơi: 5 buổi thử khả dụng cho nhiều hơn một phép thử thiếu người.
 - Vẫn muốn thử: đổi thứ gì đó **mạnh**, hoặc đo bước gần hơn (bấm "đặt hàng" thay vì đơn thành công), và ghi rõ đó là chỉ số thay thế.
 
-`--moi-ngay` là **người mới vào thử nghiệm**, không phải lượt xem. Người ghé lại ngày hôm sau không tính thêm.
+Đủ người trong vài ngày vẫn chạy 2 tuần; script đã tính mức sàn này. `--moi-ngay` là **người mới vào thử nghiệm**, không phải lượt xem. Người ghé lại ngày hôm sau không tính thêm.
 
 ## Viết trước ngày chạy
 
@@ -57,7 +57,7 @@ Theo đúng thứ tự, trượt bước nào dừng ở bước đó:
 1. **Tỷ lệ chia:** `python3 scripts/thi_nghiem.py srm 50210 48790`. Dưới 0,001 thì **không đọc kết quả**, dù B thắng đậm. Đừng xét bằng mắt theo phần trăm: 50,5/49,5 trên 200.000 người là lệch thật; 55/45 trên 200 người là bình thường.
    Chỗ hay hỏng: chuyển hướng chỉ ở một nhánh, nhánh tải chậm mất người trước khi ghi nhận, lọc bot khác nhau, cờ đổi tỷ lệ giữa chừng.
 2. **Đủ mẫu, đủ tuần.** Chưa đủ thì chờ, không kết luận.
-3. **Chênh lệch và khoảng tin cậy:** `python3 scripts/thi_nghiem.py doc --a 300 10000 --b 330 10050`. Đọc hai đầu khoảng, không đọc mỗi dấu sao.
+3. **Chênh lệch và khoảng tin cậy:** `python3 scripts/thi_nghiem.py doc --a 300 10000 --b 330 10050`. Đọc hai đầu khoảng, không đọc mỗi dấu sao. Từ ba nhánh trở lên: kiểm `srm` với số người của mọi nhánh trước, rồi thêm `--nhanh` đúng như lúc tính cỡ mẫu. Ví dụ 300 và 355 đơn trên 10.000 người mỗi nhánh: hai nhánh thì B cao hơn A, bốn nhánh thì chưa phân biệt được.
 4. **Chỉ số chặn hại**, rồi mới tới quyết định đã ghi trước.
 
 | Khoảng tin cậy | Kết luận |

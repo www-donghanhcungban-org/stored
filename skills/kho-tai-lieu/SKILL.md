@@ -1,6 +1,6 @@
 ---
 name: kho-tai-lieu
-description: "Viết, sửa và giữ đúng tài liệu cho người và cho agent, gồm README, hướng dẫn, tra cứu API, ghi quyết định, nhật ký thay đổi, trang tài liệu, sơ đồ, slide, PDF xuất hàng loạt. Dùng khi muốn viết README, viết hướng dẫn sử dụng, tài liệu đã cũ hay sai lệnh, người đọc vẫn hỏi lại, cần vẽ sơ đồ, soạn đề xuất hay báo cáo cho sếp, làm slide, viết AGENTS.md. Keywords: documentation, README, Diataxis, ADR, changelog, docs drift, diagram, Mermaid, slides, technical writing."
+description: "Viết, sửa và giữ đúng tài liệu: README, hướng dẫn, tra cứu API, ghi quyết định, nhật ký thay đổi, trang tài liệu, sơ đồ, slide, PDF xuất hàng loạt. Dùng khi muốn viết README, viết hướng dẫn sử dụng, tài liệu đã cũ hay sai lệnh, người đọc vẫn hỏi lại, cần vẽ sơ đồ, soạn đề xuất hoặc đặc tả để người khác duyệt, làm slide. Báo cáo tiến độ tuần, tháng cho sếp dùng kho-du-an-ho-tro; AGENTS.md, CLAUDE.md, SKILL.md dùng kho-agent-code; bài bán hàng dùng kho-marketing-seo. Keywords: documentation, README, Diataxis, ADR, changelog, docs drift, diagram, Mermaid, slides, proposal, technical writing."
 ---
 
 # Tài liệu
@@ -13,9 +13,10 @@ Một trang trả lời **một câu hỏi của một người đọc**, và m�
 |---|---|
 | Viết mới một trang | Quy trình dưới đây; khuôn từng loại ở [khuôn trang](references/khuon-trang.md) |
 | Nhiều tài liệu cũ, không biết trang nào còn đúng | [giữ cho đúng](references/giu-cho-dung.md) trước, viết sau |
-| Đề xuất, đặc tả, báo cáo cần người khác duyệt | Bước 1 → hỏi cho đủ bối cảnh → bước 6 (người đọc thử) là bắt buộc |
+| Đề xuất, đặc tả cần người khác duyệt | Bước 1 → hỏi cho đủ bối cảnh → bước 6 (người đọc thử) là bắt buộc |
+| Báo cáo tiến độ tuần, tháng cho sếp | Skill `kho-du-an-ho-tro` |
 | Sơ đồ, slide | [hình và trình chiếu](references/hinh-va-trinh-chieu.md) |
-| Tài liệu cho agent (`AGENTS.md`, skill) | [khuôn trang](references/khuon-trang.md#cho-agent-đọc) |
+| Tài liệu cho agent (`AGENTS.md`, skill) | Skill `kho-agent-code`; không có thì [khuôn trang](references/khuon-trang.md#cho-agent-đọc) |
 
 ## Quy trình
 
@@ -43,7 +44,7 @@ Một trang trả lời **một câu hỏi của một người đọc**, và m�
 - Hai từ cho một khái niệm ("dự án" rồi "không gian làm việc") khiến người đọc tưởng hai thứ. Dùng đúng chữ trên nút bấm.
 - Chi tiết bên trong (tên hàng đợi, CSDL) lọt vào tài liệu người dùng. Giữ lại chỉ khi thiếu nó họ sẽ bất ngờ hoặc chọn sai: giới hạn tần suất, chạy ngoại tuyến, xung đột, cái gì mất khi gỡ.
 - Số đếm trong tài liệu ("có 42 lệnh") sai ngay lần thêm kế tiếp. Ghi lệnh sinh ra con số, hoặc bỏ số.
-- Đọc `git log` trên bản clone nông để kết luận trang còn mới là sai: ở ranh giới, mọi tệp trông như cùng đổi một lần.
+- Đọc `git log` trên bản clone nông để kết luận trang còn mới là sai: ở ranh giới, mọi tệp trông như cùng đổi một lần. Commit chỉ đổi tên hay sửa lỗi gõ cũng không làm trang đúng lại.
 
 ## Kiểm trước khi báo xong
 

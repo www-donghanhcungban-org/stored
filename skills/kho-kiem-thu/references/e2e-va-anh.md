@@ -55,7 +55,7 @@ await expect(page.getByRole('heading', { name: 'Đã nhận đơn' })).toBeVisib
 
 Không giả API của chính mình: khi đó test chỉ kiểm giao diện với dữ liệu tưởng tượng. Giả bên thứ ba tính tiền theo lượt, có giới hạn, hoặc hay chết; chặn phân tích và quảng cáo.
 
-`page.route` chỉ bắt yêu cầu **từ trình duyệt**. Lời gọi từ máy chủ của bạn tới cổng thanh toán phải giả ở máy chủ: đổi địa chỉ qua cấu hình sang máy chủ giả.
+`page.route` chỉ bắt yêu cầu **từ trình duyệt**, và không thấy yêu cầu đi qua service worker: trang có service worker hoặc MSW thì đặt `use: { serviceWorkers: 'block' }`, nếu không test gọi dịch vụ thật mà tưởng đã giả. Lời gọi từ máy chủ của bạn tới cổng thanh toán phải giả ở máy chủ: đổi địa chỉ qua cấu hình sang máy chủ giả.
 
 ## Cấu hình tối thiểu
 
@@ -64,11 +64,12 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
+  failOnFlakyTests: !!process.env.CI, // từ Playwright 1.52
   use: { trace: 'on-first-retry', screenshot: 'only-on-failure' },
 });
 ```
 
-`retries` để lấy vết, không để cho qua: đọc mục "flaky" trong báo cáo và xử lý như lỗi. Bộ chạy trên 5 phút dù đã đủ worker (mốc của currents-dev) thì chia bằng `--shard=1/4` với báo cáo `blob`, rồi `merge-reports`. Chia mảnh mà không bật `fullyParallel` thì chia theo tệp, dễ lệch.
+`retries` để lấy vết, không để cho qua: thiếu `failOnFlakyTests` thì test đỏ rồi xanh vẫn cho CI xanh. Repo đang có nhiều test chập chờn thì cách ly trước rồi mới bật. Bộ chạy trên 5 phút dù đã đủ worker (mốc của currents-dev) thì chia bằng `--shard=1/4` với báo cáo `blob`, rồi `merge-reports`. Chia mảnh mà không bật `fullyParallel` thì chia theo tệp, dễ lệch.
 
 ## So ảnh
 

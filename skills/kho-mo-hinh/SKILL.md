@@ -30,19 +30,19 @@ Phần lớn lỗi ở đây **im lặng**: vẫn chạy, vẫn giảm sai số,
 5. **Chạy nhỏ rồi chạy thật.** Học thuộc 10 mẫu để thử đường ống, chạy ngắn 60 bước, rồi mới chạy đủ. Mỗi lần đổi một thứ, ít nhất hai hạt giống cho cấu hình cuối.
    Xong khi: có đường sai số tập kiểm và câu sinh ra ở mỗi mốc lưu.
 6. **Quyết định thăng cấp.** So với mốc ở việc chính **và** ở khả năng chung, theo cổng trong [tinh chỉnh](references/tinh-chinh.md).
-   Xong khi: hơn mốc nhiều hơn nửa khoảng tin cậy, và khả năng chung tụt không quá ngưỡng đã đặt trước.
+   Xong khi: hơn mốc nhiều hơn nửa khoảng tin cậy, và khả năng chung tụt không quá ngưỡng đã đặt trước, trên đủ ca để nói được điều đó (khoảng 1.300 ca cho ngưỡng 5 điểm).
 7. **Gộp, nén, phục vụ rồi chấm lại.** Theo [nén và phục vụ](references/nen-va-phuc-vu.md). Chạy ca mẫu trong đúng phần mềm sẽ dùng thật, nhiệt độ 0.
    Xong khi: bản đang phục vụ, không phải bản trong máy huấn luyện, đạt cùng cổng ở bước 6.
 
 ## Bẫy
 
 - Mẫu hội thoại hỏng không báo lỗi. Triệu chứng: nói mãi không dừng, lặp vai "user", chữ rác. Đừng tự ghép chuỗi mẫu; giữ dữ liệu dạng `messages` để thư viện áp mẫu.
-- Đặt token đệm trùng token kết thúc: token kết thúc bị che khỏi phần học, nên mô hình không bao giờ học cách dừng.
+- Token kết thúc lượt nằm ngoài phần học thì mô hình không bao giờ học cách dừng. Ở TRL, nguyên nhân là mẫu hội thoại đặt token đó ngoài `{% generation %}`: bản 1.8.0 chỉ cảnh báo "may not learn to stop" rồi chạy tiếp. Đệm trùng token kết thúc chỉ gây lỗi này với bộ gom che theo mã đệm (`DataCollatorForLanguageModeling` của transformers, mã tự viết); TRL đệm nhãn theo độ dài nên không bị.
 - Chuỗi đã áp mẫu có sẵn token mở đầu; mã hóa lần nữa sinh **hai** token mở đầu và giảm chất lượng. Mã hóa với `add_special_tokens=False`.
 - Đường dữ liệu dạng văn bản phẳng (`dataset_text_field`) tính lỗi trên cả câu hỏi. Mô hình học đóng vai người dùng, sai số vẫn giảm đẹp.
 - Sai số huấn luyện xuống dưới 0,2 thường là học vẹt (Unsloth), không phải thành công.
-- Điểm việc chính tăng, khả năng chung tụt hơn 5 điểm: bỏ bản đó dù việc chính tăng bao nhiêu (wshobson).
-- 50 ca chấm có nửa khoảng khoảng 13 điểm; một chuỗi 46, 64, 72, 46 qua các mốc lưu từng là nhiễu thuần (wshobson). Đừng chọn mốc lưu bằng đỉnh của đường nhiễu.
+- Khả năng chung tụt hơn 5 điểm: bỏ bản đó dù việc chính tăng bao nhiêu. Tụt 2–5 điểm chưa phải đạt: chạy lại hạt giống khác, vẫn tụt quá 1 điểm thì cũng bỏ (wshobson).
+- 50 ca chấm có nửa khoảng khoảng 13 điểm; một chuỗi 46, 64, 72, 46 qua bốn lượt chạy khác cấu hình, chấm trên 50 ca, hóa ra chủ yếu là nhiễu lấy mẫu (wshobson). Đừng chọn cấu hình hay mốc lưu bằng đỉnh của đường nhiễu.
 - Gộp LoRA vào bản **đã lượng tử hóa** làm lệch trọng số. Nạp lại bản gốc 16 bit rồi gộp, sau đó mới nén.
 - "Vừa GPU" theo dung lượng tệp là sai: bộ nhớ khóa-giá trị tăng theo ngữ cảnh nhân số luồng. Với mô hình 8B kiểu Llama 3, mỗi 8.192 token của mỗi luồng tốn khoảng 1 GiB.
 - vLLM có thể không nén theo tham số bạn đặt mà chạy 16 bit, không dừng. Đọc nhật ký khởi động và đo bộ nhớ.

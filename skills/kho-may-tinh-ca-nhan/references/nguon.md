@@ -10,6 +10,6 @@
 
 **Đã đính chính:** `deploying-tailscale-for-zero-trust-vpn` ghi chính sách mặc định là chặn hết. [Tài liệu Tailscale](https://tailscale.com/kb/1018/acls) nói ngược lại, tailnet mới cho mọi thiết bị nói chuyện với nhau. Skill này theo tài liệu chính thức.
 
-Tài liệu chính thức mở ngày 27/12/2026: Tailscale (luật, Funnel, hết hạn khóa), restic (kiểm kho), Syncthing, RustDesk, Homepage, Electron, CISA. Trang chứng thực của Apple không trả nội dung nên không trích.
+Tài liệu chính thức mở ngày 27/12/2026: Tailscale (luật, mẫu grants, Funnel, hết hạn khóa), restic (tạo kho, kiểm kho), Syncthing (câu hỏi thường gặp, giữ bản cũ), RustDesk (cổng), Homepage, Electron, electron-builder (tự cập nhật), Sparkle, CISA, Tổng chưởng lý California (lừa đảo hỗ trợ kỹ thuật). Chưa thử trên tailnet, máy chủ RustDesk và kho restic thật; tài liệu Tailscale không nói `grants` và `acls` gộp với nhau thế nào. Trang chứng thực của Apple không trả nội dung nên không trích.
 
 Danh sách ứng dụng: trang [ứng dụng theo 16 loại việc](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/17-ung-dung-chi-tiet.md) của kho.

@@ -25,7 +25,7 @@ Chỉ để trả lời "tệp này làm gì, có nên tin không, dấu hiệu 
 python3 -I scripts/xem_tep_la.py duong-dan/mau.bin
 ```
 
-Script chỉ đọc byte: mã băm, loại tệp theo byte đầu, độ hỗn loạn theo khối, chuỗi ASCII và UTF-16, danh sách trong tệp zip. Không giải nén, không chạy, in chuỗi ở dạng đã thoát ký tự để terminal không bị điều khiển.
+Script chỉ đọc byte: mã băm, loại tệp theo byte đầu, độ hỗn loạn theo khối, chuỗi ASCII và UTF-16, khóa tự chạy trong PDF (`/JavaScript`, `/Launch`, `/EmbeddedFile`), danh sách trong tệp zip kể cả zip nối sau tệp khác. Không giải nén, không chạy, in chuỗi ở dạng đã thoát ký tự để terminal không bị điều khiển.
 
 | Thấy | Nghĩa có thể | Đừng kết luận |
 |---|---|---|
@@ -33,6 +33,10 @@ Script chỉ đọc byte: mã băm, loại tệp theo byte đầu, độ hỗn l
 | Nhiều khối trên 7,2 bit/byte (đề xuất) | Đã nén, mã hóa hoặc đóng gói | Bộ cài hợp lệ và ảnh cũng vậy |
 | Rất ít chuỗi đọc được, bảng hàm nhập gần trống | Đóng gói hoặc tự nạp hàm lúc chạy | "Không có gì đáng ngờ" |
 | Có chữ ký số | Có người ký | An toàn. Kiểm chữ ký còn hợp lệ, đúng tên nhà phát hành |
+| PDF có `/Launch`, `/JavaScript` hoặc tệp nhúng | Có thể tự chạy khi mở. `/OpenAction` một mình thường chỉ để chọn trang mở đầu | |
+| PDF không có các khóa đó | Chúng có thể nằm trong phần đã nén | "PDF sạch" |
+| Tệp Office không có `vbaProject.bin` | Vẫn có thể kéo mẫu từ xa về khi mở (tệp `.rels` có `TargetMode="External"`); script không giải nén nên không thấy | "Tài liệu sạch" |
+| Zip báo có tệp nén bên trong | Script không nhìn vào lớp trong | "Zip không có tệp chạy" |
 | Không thấy URL ở chuỗi ASCII | Có thể nằm ở UTF-16 hoặc bị mã hóa | "Không gọi mạng" |
 
 ## Đọc sâu hơn

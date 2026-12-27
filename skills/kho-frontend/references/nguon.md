@@ -18,5 +18,6 @@ Chỗ nguồn nói khác nhau và cách chọn:
 - Hộp thoại: agent-skills có ví dụ `<dialog open>`; theo modern-web-guidance vì thuộc tính đó không chặn phần nền.
 - Danh sách trên 50 mục là ảo hóa (Vercel) hay `content-visibility` (Chrome): phân trang ở máy chủ trước, xem bảng trong tệp bảng và trợ năng.
 - Phân trang: xem mục SEO kỹ thuật.
+- Đính chính `next/image`: vercel-optimize nêu `preload` hoặc `fetchPriority` như hai lựa chọn thay `priority`. Tài liệu Next.js (đọc 27/12/2026) ghi riêng `fetchPriority` không tắt tải lười, nên phải kèm `loading="eager"`.
 
 Đọc thêm, không lấy nội dung: `web-design-guidelines` trong repo của Vercel, vì nội dung nằm ở một repo khác chưa kiểm giấy phép. Phần `Intl.Collator`, 404, bộ lọc và khung loại việc: từ trang [frontend theo 18 loại việc](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/01-frontend-chi-tiet.md) và kiến thức chung của kho.

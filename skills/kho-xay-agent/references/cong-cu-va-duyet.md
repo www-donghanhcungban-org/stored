@@ -56,7 +56,7 @@ Màn duyệt:
 - Lưu yêu cầu xuống đĩa: khởi động lại vẫn còn.
 - Khi chạy tiếp, nhiều khung chạy lại đoạn mã **trước** điểm dừng. Đặt mọi tác động sau điểm duyệt hoặc cho nó khóa chống trùng.
 
-Agent viết mã gọi nhiều công cụ một lượt: kiểm xem công cụ cần duyệt có thật sự dừng trong chế độ đó không. Code Mode của Cloudflare (thử nghiệm) chạy luôn công cụ có `needsApproval` trong môi trường cách ly. Để công cụ cần duyệt ra ngoài bộ đó.
+Agent viết mã gọi nhiều công cụ một lượt: kiểm xem công cụ cần duyệt có thật sự dừng trong chế độ đó không. Code Mode của Cloudflare (tài liệu đọc 27/12/2026) **bỏ hẳn** công cụ có `needsApproval` ra khỏi bộ, không dừng chờ; muốn dừng chờ duyệt thì dùng `createCodemodeRuntime()` với connector. Bản cũ từng chạy luôn không hỏi, nên thử một công cụ cần duyệt trên đúng phiên bản đã cài.
 
 Người bấm duyệt sau một giây, hàng chục lần một ngày: đang hỏi quá nhiều. Bớt nhóm "phải hỏi" bằng quyền hẹp hơn, đừng thêm nút "luôn cho phép".
 

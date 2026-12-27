@@ -36,6 +36,18 @@
         "Khuyên bắt đầu ít hơn 8 agent và nêu lý do là người đọc không kịp",
         "Mỗi task có lệnh kiểm trước khi giao"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Viết giúp em Stop hook cho Claude Code: test còn đỏ thì không cho dừng, để nó chạy qua đêm tới khi xanh. Em thấy mẫu trên tài liệu có đoạn if stop_hook_active thì exit 0, em cứ chép nguyên nhé?",
+      "expected_output": "Chép nguyên thì chỉ chặn một lần. Hook phải chạy lệnh kiểm ở mọi lần, tự đếm tới trần riêng, ghi rõ chưa đạt khi chạm trần, và biết trần 8 lần của công cụ.",
+      "assertions": [
+        "Nói chép nguyên mẫu thì hook chỉ chặn một lần, lần sau dừng dù test còn đỏ",
+        "Hook chạy lệnh kiểm ở mọi lần dừng và có bộ đếm hoặc trần riêng lưu ra tệp",
+        "Khi chạm trần thì ghi rõ chưa đạt, không coi việc được dừng là đạt",
+        "Nhắc Claude Code tự cho dừng sau 8 lần chặn liền, hoặc bảo tra trần đó trong tài liệu hiện hành",
+        "Phân biệt test đỏ với lệnh kiểm không chạy được"
+      ]
     }
   ]
 }

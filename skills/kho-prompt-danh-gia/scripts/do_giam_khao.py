@@ -34,7 +34,8 @@ def nhan(v):
     if s in SAI:
         return False
     raise ValueError(
-        f"nhãn lạ: {v!r}; ca model chấm bỏ trống phải xử lý riêng, không đoán"
+        f"nhãn lạ: {v!r}. Ca máy không kết luận được thì đừng xóa dòng:"
+        " chạy hai lần, một lần ghi mọi ca đó là hỏng, một lần ghi là đạt"
     )
 
 
@@ -55,6 +56,8 @@ def doc(duong_dan, cac_cot):
                 raise ValueError(f"{duong_dan} dòng {i}: trùng id {ma}")
             da_thay.add(ma)
             ra.append((ma, *gia_tri))
+    if not ra:
+        raise ValueError(f"{duong_dan}: không có ca nào")
     return ra
 
 
@@ -86,12 +89,16 @@ def sua(p, tpr, tnr):
 
 
 def khoang_sua(dat, hong, that, lan=4000, hat=7):
-    """Bốc lại có hoàn lại trong từng nhóm, gồm cả mẫu chạy thật. Hỏng quá 2,5% số lượt thì trả [0, 1]."""
+    """Rút TPR, TNR và tỷ lệ chạy thật từ phân phối Beta (Jeffreys), để 30/30 vẫn có sai số.
+
+    Hỏng quá 2,5% số lượt thì trả [0, 1].
+    """
     r, ra, hu = random.Random(hat), [], 0
+    td, th, tt = sum(dat), len(hong) - sum(hong), sum(that)
     for _ in range(lan):
-        tpr = sum(r.choices(dat, k=len(dat))) / len(dat)
-        tnr = 1 - sum(r.choices(hong, k=len(hong))) / len(hong)
-        p = sum(r.choices(that, k=len(that))) / len(that)
+        tpr = r.betavariate(td + 0.5, len(dat) - td + 0.5)
+        tnr = r.betavariate(th + 0.5, len(hong) - th + 0.5)
+        p = r.betavariate(tt + 0.5, len(that) - tt + 0.5)
         try:
             ra.append(sua(p, tpr, tnr))
         except ValueError:
@@ -148,6 +155,8 @@ def bao_cao(dong, that, muc):
 def tu_kiem():
     import contextlib
     import io
+    import os
+    import tempfile
 
     def chay(nhom, that=(), muc=0.9):
         dong = [(f"c{i}", n, m) for i, (n, m) in enumerate(nhom)]
@@ -188,9 +197,18 @@ def tu_kiem():
         [True] * 400 + [False] * 100,
     )
     assert lo < 0.85 < hi and hi - lo > 0.05
+    # đo được 30/30 không có nghĩa là hết sai số
+    lo, hi = khoang_sua([True] * 30, [False] * 30, [True] * 800 + [False] * 200)
+    assert lo < 0.80 and hi > 0.85
     lo, hi = wilson(0, 20)
     assert lo == 0 and 0.1 < hi < 0.2
-    assert nhan("Đạt") and nhan(unicodedata.normalize("NFD", "đạt")) and nhan(True) and not nhan("fail") and not nhan(0)
+    assert (
+        nhan("Đạt")
+        and nhan(unicodedata.normalize("NFD", "đạt"))
+        and nhan(True)
+        and not nhan("fail")
+        and not nhan(0)
+    )
     mot_phia = [("a", True, True)]
     for hong in (
         lambda: dem(mot_phia),
@@ -203,6 +221,22 @@ def tu_kiem():
         except ValueError:
             continue
         raise AssertionError("dữ liệu hỏng mà không báo")
+    try:
+        nhan("khong_du_can_cu")
+    except ValueError as e:
+        assert "chạy hai lần" in str(e)
+    else:
+        raise AssertionError("ca không đủ căn cứ mà nhận làm nhãn")
+    with tempfile.TemporaryDirectory() as thu_muc:
+        rong = os.path.join(thu_muc, "rong.jsonl")
+        with open(rong, "w", encoding="utf-8") as f:
+            f.write("\n")
+        try:
+            doc(rong, ("may",))
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("tệp rỗng mà không báo")
     print("tự kiểm: OK")
     return 0
 

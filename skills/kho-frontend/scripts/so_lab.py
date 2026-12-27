@@ -9,11 +9,14 @@ Dùng:
 Mỗi tệp là JSON do `lighthouse --output=json` ghi. Mỗi bên cần ít nhất 3 lần chạy.
 Chỉ kết luận "nhanh hơn" khi khoảng [nhỏ nhất, lớn nhất] của hai bên không chồng nhau.
 Đây là phép so thận trọng cho ít lần chạy, không thay số đo từ người dùng thật.
-Thoát mã 1 khi có chỉ số chậm đi rõ, 2 khi dữ liệu không dùng được.
+Thoát mã 1 khi có chỉ số chậm đi rõ; 2 khi dữ liệu hỏng, thiếu số hoặc thiếu lần chạy.
 """
 
 import argparse
+import contextlib
+import io
 import json
+import math
 import statistics
 import sys
 import tempfile
@@ -27,20 +30,28 @@ CHI_SO = {
 TOI_THIEU = 3
 
 
+def muc(o, khoa):
+    """Đối tượng con, hoặc rỗng khi `o` hay giá trị bên trong không phải đối tượng."""
+    con = o.get(khoa) if isinstance(o, dict) else None
+    return con if isinstance(con, dict) else {}
+
+
 def doc(tep):
     """Trả về (giá trị theo chỉ số, điều kiện chạy). Báo lỗi nếu lần chạy hỏng."""
-    kq = json.loads(Path(tep).read_text(encoding="utf-8"))
-    if kq.get("runtimeError", {}).get("code", "NO_ERROR") != "NO_ERROR":
-        raise ValueError(f"{tep}: lần chạy hỏng, {kq['runtimeError']['code']}")
-    kiem = kq.get("audits")
+    kq = json.loads(Path(tep).read_text(encoding="utf-8-sig"))
+    # Khóa có thể vắng, là null hoặc sai kiểu: coi như không có số.
+    ma_loi = muc(kq, "runtimeError").get("code") or "NO_ERROR"
+    if ma_loi != "NO_ERROR":
+        raise ValueError(f"{tep}: lần chạy hỏng, {ma_loi}")
+    kiem = muc(kq, "audits")
     if not kiem:
         raise ValueError(f"{tep}: không phải JSON của Lighthouse")
-    so = {
-        k: kiem[k]["numericValue"]
-        for k in CHI_SO
-        if isinstance(kiem.get(k, {}).get("numericValue"), (int, float))
-    }
-    cai = kq.get("configSettings", {})
+    so = {}
+    for k in CHI_SO:
+        gia_tri = muc(kiem, k).get("numericValue")
+        if isinstance(gia_tri, (int, float)) and math.isfinite(gia_tri):
+            so[k] = gia_tri
+    cai = muc(kq, "configSettings")
     dieu_kien = (
         kq.get("lighthouseVersion"),
         cai.get("formFactor"),
@@ -79,24 +90,30 @@ CHU = {
 
 
 def bao_cao(truoc, sau):
-    xau = False
+    """In từng chỉ số; trả về mã thoát."""
+    xau = thieu = False
     for khoa, (ten, dv, moc) in CHI_SO.items():
         t, s = gom(truoc, khoa), gom(sau, khoa)
         if not s:
             print(f"{ten:5} không có số")
+            thieu = True
             continue
+        thieu |= bool(truoc) and not t
         dong = f"{ten:5} "
         if t:
             kq = so_sanh(t, s)
             xau |= kq == "tang"
+            thieu |= kq == "thieu"
             dong += f"{hien(t, dv)} → "
         dong += f"{hien(s, dv)}"
         if t:
             dong += f"  {CHU[kq]}"
+        elif truoc:
+            dong += "  bản trước không có số, chưa so được"
         if moc is not None and statistics.median(s) > moc:
             dong += f"  (trung vị vẫn trên mốc {moc}{dv})"
         print(dong)
-    return xau
+    return 1 if xau else 2 if thieu else 0
 
 
 def tu_kiem():
@@ -122,13 +139,33 @@ def tu_kiem():
         so, _ = doc(tep)
         # 0 là số đo thật, None là thiếu số.
         assert so == {"largest-contentful-paint": 0}
-        for hong in ({"runtimeError": {"code": "NO_FCP"}, "audits": {"x": {}}}, {}):
+        # null ở chỗ thường là đối tượng: vẫn đọc được các số còn lại.
+        lcp = {"largest-contentful-paint": {"numericValue": 1}}
+        rong = {"runtimeError": None, "configSettings": None}
+        tep.write_text(json.dumps({**rong, "audits": lcp}), encoding="utf-8")
+        assert doc(tep)[0] == {"largest-contentful-paint": 1}
+        for hong in (
+            {"runtimeError": {"code": "NO_FCP"}, "audits": {"x": {}}},
+            {},
+            [],
+            None,
+            {"audits": None},
+            {"audits": []},
+        ):
             tep.write_text(json.dumps(hong), encoding="utf-8")
             try:
                 doc(tep)
             except ValueError:
                 continue
             raise AssertionError("phải báo lỗi với tệp hỏng")
+    mot = [({k: 1 for k in CHI_SO}, ())]
+    cham = [({k: 9 for k in CHI_SO}, ())]
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert bao_cao(mot, mot) == 2, "một lần chạy chưa phải là đạt"
+        assert bao_cao(mot * 3, mot * 3) == 0
+        assert bao_cao(mot * 3, cham * 3) == 1
+        assert bao_cao([], [({}, ())]) == 2, "không có số không phải là đạt"
+        assert bao_cao([({}, ())] * 3, mot * 3) == 2, "bản trước thiếu số"
     print("tự kiểm: đạt")
 
 
@@ -155,7 +192,7 @@ def main():
             "cảnh báo: các lần chạy khác phiên bản, thiết bị, kiểu giả lập hoặc URL; so sánh không công bằng",
             file=sys.stderr,
         )
-    return 1 if bao_cao(truoc, sau) else 0
+    return bao_cao(truoc, sau)
 
 
 if __name__ == "__main__":

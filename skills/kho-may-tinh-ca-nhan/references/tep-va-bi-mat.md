@@ -11,11 +11,15 @@
 3. Chạy với [restic](https://github.com/restic/restic). Mật khẩu kho để trong tệp quyền 600 hoặc trình quản lý khóa của máy, không gõ thẳng vào lệnh.
 
 ```bash
+export RESTIC_REPOSITORY=/media/ten/o-ngoai/restic
+export RESTIC_PASSWORD_FILE=~/.config/restic/mat-khau
 restic init
 restic backup ~/TaiLieu ~/Anh --exclude node_modules
-restic check --read-data-subset=1/5     # tuần này nhóm 1, tuần sau 2/5…
+restic check --read-data-subset=1/5
 restic restore latest --target ~/khoi-phuc-thu
 ```
+
+`RESTIC_REPOSITORY` là ổ **ngoài**, `sftp:` hoặc `s3:`, không phải ổ đang sao lưu. Tệp mật khẩu quyền 600, người dùng tự tạo. Kiểm `1/5` tuần này thì tuần sau `2/5`.
 
 `restic restore` dựng lại cả đường dẫn đầy đủ bên dưới thư mục đích. Tìm đúng thư mục con rồi so:
 
@@ -23,7 +27,7 @@ restic restore latest --target ~/khoi-phuc-thu
 python3 scripts/so_thu_muc.py ~/TaiLieu ~/khoi-phuc-thu/home/ten/TaiLieu --bo-qua node_modules
 ```
 
-Tệp sửa sau lúc sao lưu sẽ hiện "KHÁC", đó là bình thường; xem danh sách chứ đừng chỉ xem mã thoát.
+Tệp sửa sau lúc sao lưu sẽ hiện "KHÁC", đó là bình thường; xem danh sách chứ đừng chỉ xem mã thoát. Script không so thư mục rỗng, quyền, chủ sở hữu, ngày giờ: khóa SSH và script thì kiểm quyền riêng.
 
 - `--read-data-subset` nhận `n/t` (chia nhóm, chạy đủ t lần là hết), `x%` hoặc dung lượng như `10G`. `--read-data` đọc tất cả, tốn băng thông.
 - `forget --prune` xóa thật. Chạy `--dry-run` trước, xem còn những mốc nào.
@@ -32,7 +36,7 @@ Tệp sửa sau lúc sao lưu sẽ hiện "KHÁC", đó là bình thường; xem
 
 ## Đồng bộ
 
-[Syncthing](https://github.com/syncthing/syncthing): một thư mục thử → chọn chiều → bật giữ bản cũ → loại `node_modules`, tệp tạm, tệp CSDL đang mở → thêm một máy bật thường xuyên. Đạt khi sửa cùng tệp ở hai máy lúc mất mạng ra tệp xung đột và không mất bản nào. Vẫn cần sao lưu riêng.
+[Syncthing](https://github.com/syncthing/syncthing): một thư mục thử → chọn chiều → bật giữ bản cũ trên **mọi** máy ([chỉ cất khi thay đổi đến từ máy khác](https://docs.syncthing.net/users/versioning.html), sửa hay xóa ngay trên máy đó thì không) → loại `node_modules`, tệp tạm, tệp CSDL đang mở → thêm một máy bật thường xuyên. Đạt khi sửa cùng tệp ở hai máy lúc mất mạng ra tệp xung đột và không mất bản nào. Vẫn cần sao lưu riêng.
 
 ## Dọn ổ
 

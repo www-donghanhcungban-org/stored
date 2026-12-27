@@ -30,7 +30,8 @@ Lúc pod bị tắt, việc gỡ khỏi bộ cân bằng tải và việc gửi 
 
 - `PodDisruptionBudget` với `minAvailable: 2` trên dịch vụ có **đúng 2 bản** chặn mọi lần rút máy: nâng cấp cụm treo. Dùng `maxUnavailable: 1`. Dịch vụ một bản thì ngân sách nào cũng hoặc vô dụng hoặc chặn nâng cấp; thêm bản thứ hai.
 - `topologySpreadConstraints` với `DoNotSchedule` làm pod kẹt `Pending` khi một vùng hết chỗ. Chọn khi thà thiếu bản còn hơn dồn một vùng; còn lại `ScheduleAnyway`.
-- Cụm nâng từng bản nhỏ một, phần điều khiển trước, máy sau. Tìm API sắp bị bỏ trước. Bản nhỏ của phần điều khiển thường không lùi được; nhóm máy không quan trọng nâng trước để thử.
+- Cụm nâng từng bản nhỏ một, phần điều khiển trước, máy sau. Tìm API sắp bị bỏ trước. Phần điều khiển xong thì nâng nhóm máy ít quan trọng trước, để thử, rồi mới tới nhóm còn lại.
+- Bản nhỏ của phần điều khiển thường **không lùi được**. Ngoại lệ: GKE khi chọn kiểu nâng hai bước và còn ở bước đầu (google/skills); EKS lùi đúng một bản nhỏ, trong **7 ngày** sau khi nâng, chỉ với cụm được nâng tại chỗ. Thứ tự: đọc nhóm kiểm `ROLLBACK_READINESS` (`aws eks list-insights`) → lùi nhóm máy và add-on không tương thích → `aws eks update-cluster-version` về bản N-1. Đang có sự cố sau nâng cấp thì xem còn mấy ngày trước tiên.
 - GitOps: cụm do Argo CD hay Flux quản thì **merge chính là áp**. `kubectl edit` sẽ bị ghi đè. Trước khi xóa tệp khỏi git, xem tự dọn có bật không.
 - `kubectl delete -f` không phải lùi: nó xóa cả thứ có trước thay đổi. Xóa CRD xóa mọi tài nguyên loại đó; xóa namespace xóa cả ổ dữ liệu bên trong.
 

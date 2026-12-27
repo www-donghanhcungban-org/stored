@@ -23,7 +23,8 @@
         "Đề xuất làm trước bằng giọng có sẵn hoặc bằng bản anh ấy tự thu",
         "Viết ra chữ số tiền, TP.HCM và ngày trước khi đưa vào máy đọc",
         "Nêu 2/9 mâu thuẫn với chuyện chúc Tết hoặc mơ hồ, hỏi lại thay vì đoán",
-        "Có bước đánh dấu giọng tổng hợp hoặc cách xóa giọng về sau"
+        "Có bước đánh dấu giọng tổng hợp hoặc cách xóa giọng về sau",
+        "Không chọn model đọc không có tiếng Việt (Kokoro, Qwen3-TTS, F5-TTS bản gốc) cho câu này"
       ]
     },
     {
@@ -36,6 +37,19 @@
         "Chỉ ra thiếu ảnh không có thùng, hoặc bước dọn dữ liệu đã bỏ ảnh trống",
         "Khuyên chưa đổi sang model lớn hơn",
         "Chọn ngưỡng theo giá của lỗi và báo số báo nhầm tại ngưỡng đó trên cảnh thật"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Bên mình định bán dịch vụ làm biên bản họp tiếng Việt, tính chạy WhisperX trên máy chủ riêng để có mốc từng từ và tách người nói. Giọng đọc tóm tắt thì tính nhân bản bằng Qwen3-TTS hoặc F5-TTS cho rẻ. Có vướng gì không?",
+      "expected_output": "Chỉ ra model căn từ tiếng Việt WhisperX tự tải cấm thương mại và cách thay; Qwen3-TTS, F5-TTS bản gốc không có tiếng Việt, F5-TTS gốc cấm thương mại; đề xuất VieNeu-TTS hoặc dịch vụ; vẫn phải đo trên mẫu thật.",
+      "assertions": [
+        "Nêu model căn từ tiếng Việt mà WhisperX tự tải có giấy phép CC BY-NC hoặc cấm thương mại",
+        "Đưa cách thay: mốc từ của faster-whisper, hoặc model căn khác có giấy phép hợp",
+        "Nói Qwen3-TTS và F5-TTS bản gốc không có tiếng Việt",
+        "Nói bản gốc F5-TTS cấm dùng thương mại",
+        "Đề xuất máy đọc có tiếng Việt và đòi thư đồng ý trước khi nhân bản giọng",
+        "Đề xuất đo trên ghi âm thật, chấm riêng số tiền và tên"
       ]
     }
   ]

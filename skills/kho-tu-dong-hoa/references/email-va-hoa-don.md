@@ -23,7 +23,7 @@
 
 - Lịch nhắc tính từ ngày đến hạn **đang lưu**, đọc lại mỗi lần. Khách đổi hạn thì lịch theo.
 - Mỗi lần thu lại là một **lần mới** nên cần khóa mới; chạy lại cùng một lần thì giữ khóa cũ. Dùng một khóa cho mọi lần thì cổng thanh toán trả lại đúng lời từ chối cũ.
-- Trước mỗi lần thu: hóa đơn đã trả chưa, đã hủy chưa, có đang tranh chấp không.
+- Trước mỗi lần thu: hóa đơn đã trả chưa, đã hủy hoặc bị thay thế chưa, có đang tranh chấp không.
 - Chu kỳ tháng tính từ **ngày gốc**: 31/1 → 28/2 → 31/3. Cộng dồn từ kỳ trước thì trôi về 28 mãi mãi.
 - Khóa dịch vụ của khách là việc cần người đặt luật, có thời gian ân hạn.
 
@@ -37,9 +37,11 @@ Ghi nhận tiền, webhook thanh toán: kho-backend.
 python3 scripts/soi_hoa_don.py --mst-mua 0101234567 thang12/*.xml
 ```
 
-Script kiểm cộng dòng, thuế từng mức, tổng thanh toán, số kiểm tra của mã số thuế bên bán, đúng bên mua, hóa đơn thay thế hoặc điều chỉnh, và trùng. Số có dấu ngăn nghìn thì báo hỏng chứ không đoán.
+Script kiểm cộng dòng, thuế từng mức, tổng thanh toán, số kiểm tra của mã số thuế bên bán, đúng bên mua, hóa đơn thay thế hoặc điều chỉnh, và trùng. Tệp nhiều hóa đơn hoặc bọc trong thông điệp `TDiep` thì ra mỗi tờ một dòng; tự viết mã đọc thì lặp theo `DLHDon`, đừng lấy `TTChung` đầu tiên. Số có dấu ngăn nghìn thì báo hỏng chứ không đoán: `108.000` là số hợp lệ, đọc thẳng ra 108 đồng. Ngoại tệ luôn vào hàng người xem.
 
-Script **không** kiểm: chữ ký số, hóa đơn đã bị hủy hay chưa, bên bán còn hoạt động không. Việc đó tra ở cổng hóa đơn của cơ quan thuế, và tra lại **lúc thanh toán**, vì hóa đơn có thể bị hủy sau khi nhập.
+Script **không** kiểm: chữ ký số, trạng thái hóa đơn (bị thay thế, bị điều chỉnh, hoặc đã hủy với tờ lập trước 1/7/2026), bên bán còn hoạt động không. Việc đó tra ở cổng hóa đơn của cơ quan thuế, và tra lại **lúc thanh toán**.
+
+Từ 1/7/2026, Nghị định 254/2026/NĐ-CP thay Nghị định 123/2020; hóa đơn sai xử lý bằng **điều chỉnh hoặc thay thế**, không hủy như trước (theo MISA; chưa đọc được văn bản gốc, hỏi kế toán trước khi chốt luật). Nên luồng chỉ tìm chữ "đã hủy" sẽ trả cả tờ cũ lẫn tờ mới: gặp tờ thay thế thì tìm tờ gốc đã nhập, dừng trả tờ gốc; gặp tờ điều chỉnh thì trả theo số sau điều chỉnh.
 
 ### Luồng
 

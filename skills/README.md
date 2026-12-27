@@ -52,6 +52,8 @@ Skill là phần để **AI chạy**. Muốn tự đọc và chọn công cụ t
 /plugin install kho-ca-nhan --marketplace www-donghanhcungban-org/stored
 ```
 
+Lệnh một dòng có `--marketplace` cần Claude Code từ 2.1.275. Bản cũ hơn: chạy `/plugin marketplace add www-donghanhcungban-org/stored` rồi `/plugin install kho-giao-dien@stored`. Cài gói nào cũng tải cả kho về máy (khoảng 42 MB, riêng `skills/` khoảng 2 MB).
+
 **Một skill, hoặc công cụ khác** đọc được `SKILL.md`: chép nguyên thư mục vào `.claude/skills/` của dự án, hoặc `~/.claude/skills/` cho mọi dự án. Mỗi thư mục tự đủ, không trỏ ra ngoài.
 
 **Chỉ cài 1–3 gói đang cần.** Mỗi skill chiếm khoảng 310 token ở mọi phiên (số `claude plugin details` ước tính) chỉ để AI biết nó tồn tại. Danh sách mô tả lại có hạn mức; vượt thì mô tả của skill ít dùng bị bỏ và AI không còn biết khi nào cần gọi.

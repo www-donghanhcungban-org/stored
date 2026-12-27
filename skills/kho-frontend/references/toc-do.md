@@ -21,6 +21,8 @@ npx lighthouse https://trang.vn --only-categories=performance --output=json --ou
 python3 scripts/so_lab.py --truoc truoc/*.json --sau sau/*.json
 ```
 
+Mã thoát: 1 là có chỉ số chậm đi rõ; 2 là **chưa kết luận được** (tệp hỏng, thiếu số, dưới 3 lần mỗi bên), không phải đạt.
+
 ## LCP: nội dung chính hiện chậm
 
 Tìm **phần tử** LCP trước, ở điện thoại và máy tính riêng (thường khác nhau). Rồi chia:
@@ -36,7 +38,7 @@ Tìm **phần tử** LCP trước, ở điện thoại và máy tính riêng (th
 - `fetchpriority="high"` cho tối đa 1–2 ảnh. Ảnh ẩn trong băng chuyền: `fetchpriority="low"`.
 - `preload` chỉ khi tài nguyên bị phát hiện muộn. Preload ảnh mặc định **ưu tiên thấp**, thêm `fetchpriority="high"`; ảnh có `srcset` thì dùng `imagesrcset`, `imagesizes`, nếu không sẽ tải hai lần.
 - Preload phông cần `crossorigin` **kể cả cùng tên miền**; thiếu là tải hai lần. Với tiếng Việt, preload đúng tệp chứa bộ `vietnamese`, không phải tệp `latin`.
-- Next.js 16: `priority` của `next/image` đã ngừng khuyên dùng, thay bằng `preload` hoặc `fetchPriority` (vercel-optimize). `fill` phải kèm `sizes`.
+- Next.js 16: `priority` của `next/image` đã ngừng khuyên dùng, thay bằng `loading="eager"` kèm `fetchPriority="high"` cho ảnh LCP, hoặc `preload` khi muốn giữ đúng cách nạp trước cũ ([tài liệu Next.js](https://nextjs.org/docs/app/api-reference/components/image)). Chỉ đặt `fetchPriority` thì ảnh **vẫn** tải lười. Ngoại lệ: cặp ảnh sáng và tối ẩn hiện bằng CSS thì giữ tải lười, chỉ thêm `fetchPriority="high"`; `eager` hoặc `preload` sẽ tải cả hai. `fill` phải kèm `sizes`.
 
 ## INP: bấm bị đơ
 

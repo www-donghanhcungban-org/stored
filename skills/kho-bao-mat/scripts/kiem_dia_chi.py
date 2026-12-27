@@ -14,6 +14,11 @@ import socket
 from urllib.parse import urlsplit
 
 NAT64 = ipaddress.ip_network("64:ff9b::/96")
+# Dải IPv6 duy nhất IANA cấp cho Internet công cộng. is_global của Python vẫn trả True
+# cho fec0::/10, 5f00::/16 và ::ffff:0:a.b.c.d, nên không đủ để cho qua.
+CONG_CONG_V6 = ipaddress.ip_network("2000::/3")
+# Cổng chuyển tiếp 6to4 đã bỏ (RFC 7526); is_global vẫn trả True
+BO_ROI = ipaddress.ip_network("192.88.99.0/24")
 # Địa chỉ công cộng về hình thức nhưng là dịch vụ nội bộ của đám mây (Azure)
 RIENG = {ipaddress.ip_address("168.63.129.16")}
 
@@ -39,8 +44,13 @@ def ly_do_chan(ip):
     for x in tat_ca[1:] + tat_ca[:1]:
         if x in RIENG:
             return f"{x} là dịch vụ nội bộ của đám mây"
+        if x in BO_ROI:
+            return f"{x} thuộc dải 6to4 đã bỏ"
         if x.is_multicast:
             return f"{x} là multicast"
+        la_v6 = x.version == 6 and not x.ipv4_mapped and x not in NAT64
+        if la_v6 and x not in CONG_CONG_V6:
+            return f"{x} không phải địa chỉ công cộng"
         # is_global chứ không phải is_private: 100.64.0.0/10 không thuộc cả hai
         if not x.is_global and not (x.version == 6 and x.ipv4_mapped):
             return f"{x} không phải địa chỉ công cộng"
@@ -97,14 +107,13 @@ def tu_kiem():
         "127.0.0.1 10.1.2.3 172.16.0.1 192.168.1.1 169.254.169.254 100.64.0.1 0.0.0.0 "
         "224.0.0.1 255.255.255.255 168.63.129.16 ::1 :: fe80::1%eth0 fd00:ec2::254 "
         "::ffff:169.254.169.254 ::ffff:7f00:1 64:ff9b::a9fe:a9fe 2002:7f00:1:: ::127.0.0.1 "
+        "fec0::1 ::ffff:0:a9fe:a9fe 5f00::1 4000::1 192.88.99.1 "
         "2852039166 0x7f000001 0177.0.0.1 127.1 [::1] "
         "http://8.8.8.8/ https://a@8.8.8.8/ https://[::1]/ https://127.1/ https:///x"
     ).split()
     for m in chan:
         assert not kiem(m)[0], m
-    for m in (
-        "8.8.8.8 1.1.1.1 2606:4700:4700::1111 ::ffff:8.8.8.8 https://8.8.8.8/a".split()
-    ):
+    for m in "8.8.8.8 1.1.1.1 2606:4700:4700::1111 ::ffff:8.8.8.8 64:ff9b::808:808 https://8.8.8.8/a".split():
         assert kiem(m)[0], (m, kiem(m))
     # một bản ghi xấu trong nhiều bản ghi tốt là chặn cả tên
     assert not kiem("https://x.test/", lambda t: ["8.8.8.8", "10.0.0.1"])[0]

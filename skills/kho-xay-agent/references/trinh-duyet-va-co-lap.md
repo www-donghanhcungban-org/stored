@@ -50,7 +50,8 @@ Bẫy khi dùng dịch vụ:
 - Mỗi lệnh thường là một shell mới: `cd` và `export` không còn ở lệnh sau. Truyền thư mục và biến theo từng lệnh.
 - Mã tiến trình gắn với container hiện tại; container bị thay thì mã đó vô nghĩa. Lưu cả đề việc, đừng chỉ lưu mã.
 - Đĩa mất khi hủy. Lấy kết quả ra và kiểm trước khi hủy. Dịch vụ tính tiền theo phút: hủy trong `finally`.
-- Dịch vụ đổi API nhanh. Cloudflare Sandbox đang có hai dòng (`@cloudflare/sandbox` ổn định và `@next`); gói và ảnh container phải **cùng dòng**, và `exec` của dòng `@next` trả về khi tiến trình **bắt đầu**.
+- Dịch vụ đổi API nhanh. Cloudflare Sandbox nay ổn định ở 1.0; dòng 0.x chỉ còn vá tới 31/12/2026, và thẻ npm `next` đang trỏ về 0.13 cũ, đừng cài. Ở 1.0, `exec([...])` trả về khi tiến trình **bắt đầu**: phải `await process.output()` rồi xem `exitCode`. Nó không có shell, không có hạn giờ (bọc bằng `timeout` của coreutils), bắt đầu ở `/` và không nhận biến môi trường của `start()`: truyền `cwd`, `env` cho từng lệnh.
+- Còn ở 0.x thì ghim gói và ảnh cùng `0.12.14`. Lần triển khai chuyển sang 1.0 **không lùi được**, và kiểu xếp lịch container mà 1.0 cần còn là bản beta công khai: thử ở staging trước, người quyết.
 
 Dùng lại môi trường ấm cho nhanh: kiểm đúng khách, đúng phiên bản mã, đúng thư viện, không còn dữ liệu cũ, rồi mới giao việc. Dấu nhắc lệnh hiện ra chưa chứng minh gì.
 

@@ -5,7 +5,7 @@
 | Việc | Mặc định | Đổi khi |
 |---|---|---|
 | Tệp tiếng Việt, tự chạy | faster-whisper với `large-v3`, so với PhoWhisper trên mẫu của bạn | Máy yếu: `turbo` (khoảng 6 GB VRAM, bản `large` khoảng 10 GB) |
-| Cần mốc từng từ, nhiều người nói | WhisperX: chép, căn từ, rồi tách người | Mỗi người có micro riêng: chép từng kênh, bỏ khâu tách |
+| Cần mốc từng từ, nhiều người nói | WhisperX: chép, căn từ, rồi tách người. Model căn tiếng Việt nó tự tải (`wav2vec2-base-vi-vlsp2020`) **cấm thương mại** (CC BY-NC 4.0); khâu tách người cần token Hugging Face và bấm chấp nhận điều khoản | Dùng để kinh doanh: lấy mốc từ của faster-whisper (`word_timestamps=True`), hoặc truyền `--align_model` có giấy phép hợp. Mỗi người có micro riêng: chép từng kênh, bỏ khâu tách |
 | Gọi dịch vụ | Scribe `scribe_v3` của ElevenLabs | Tệp không được rời máy |
 | Chữ hiện lúc đang nói | sherpa-onnx, vosk, hoặc `scribe_v3_live` | Không dùng Whisper: nó cần cả đoạn 30 giây mới chép tốt |
 
@@ -33,7 +33,7 @@ Chấm trên ghi âm thật của bạn, chia theo vùng giọng và mức ồn.
 
 `python3 scripts/doi_chieu_loi.py mau.csv --ten ten-rieng.txt` nhận cột `id, nhom, chuan, may`; đưa hai bên về cùng cách viết số, dấu thanh, dấu câu rồi mới so. Không làm bước này thì "1.500.000đ" và "một triệu năm trăm nghìn đồng" bị tính là sai năm sáu từ, "hoà" và "hòa" cũng bị tính sai.
 
-Lỗi từ 6% vẫn có thể hỏng cả bản ghi nếu số tiền sai. Đọc ba cột riêng: lỗi từ, cụm số đúng, tên đúng.
+Lỗi từ 6% vẫn có thể hỏng cả bản ghi nếu số tiền sai. Đọc ba cột riêng: lỗi từ, cụm số đúng, tên đúng. Script tính cụm số là sai cả khi máy chỉ **thêm** từ số sát mép: 15 nghìn thành 115 nghìn, 500 thành 500 nghìn.
 
 ## Tách người nói
 
@@ -45,7 +45,7 @@ Lỗi từ 6% vẫn có thể hỏng cả bản ghi nếu số tiền sai. Đọ
 
 ## Biên bản họp
 
-Mỗi quyết định và việc cần làm kèm mốc giờ bấm nghe lại được. Bốn chỗ AI hay sai:
+Đã có ghi chú, chỉ cần chia việc và theo dõi thì dùng `kho-du-an-ho-tro`. Làm từ bản ghi: mỗi quyết định và việc cần làm kèm mốc giờ bấm nghe lại được. Bốn chỗ AI hay sai:
 
 - "Sẽ xem xét", "chắc là được" thành "đã đồng ý". Ghi nguyên mức cam kết.
 - Tự điền người phụ trách và hạn. Không ai nói thì ghi "chưa giao", "chưa có hạn".

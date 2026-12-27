@@ -18,6 +18,7 @@ Skill phải chạy được khi chép riêng thư mục của nó sang dự án
 ## SKILL.md
 
 - `description` tối đa 700 ký tự, là thứ duy nhất AI thấy khi chọn skill: làm gì, "Dùng khi …" với lời người dùng hay nói (cả triệu chứng), "Keywords: …" tiếng Anh. Không tóm tắt quy trình ở đây.
+- Việc mà skill khác cũng có thể nhận: ghi ranh giới ngay trong `description` của **cả hai** skill, dạng "<việc> dùng kho-<tên>". Ranh giới chỉ nằm trong thân thì AI đọc được khi đã chọn xong. Không dùng điều kiện đúng với mọi yêu cầu, như "giao diện có tiếng Việt".
 - Một câu mở đầu nêu ý dẫn của cả nhóm.
 - Các mục bắt buộc: `Chọn nhánh` (tình huống → làm gì, đọc tệp nào) · `Quy trình` (5–8 bước, bước nào cũng kết bằng `Xong khi:` kiểm được) · `Bẫy` · `Kiểm trước khi báo xong` · `Cần người quyết` · `Giao lại`.
 

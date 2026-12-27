@@ -26,7 +26,7 @@ Khuôn việc mà `python3 scripts/kiem_ke_hoach.py KE-HOACH.md` đọc được
   bằng chứng: a1b2c3d, 12 test xanh
 ```
 
-Script báo việc thiếu lệnh kiểm, vòng chờ, việc tích xong mà không có bằng chứng, và xếp đợt cho việc không đụng tệp nhau. Giữ một bản kế hoạch gốc rồi chạy thêm `--goc`: bắt được việc bị **xóa** hoặc lệnh kiểm bị **đổi cho dễ**, là hai cách agent hay "hoàn thành" kế hoạch.
+Mỗi việc viết sát lề và có mã riêng, kể cả việc con; ô đánh dấu thụt vào bị báo lỗi. Danh sách `chờ`, `tệp` nằm trọn trên một dòng, ngăn bằng dấu phẩy. Dấu `-` nghĩa là không có. Script báo việc thiếu lệnh kiểm, vòng chờ, việc tích xong mà không có bằng chứng, và xếp đợt cho việc không đụng tệp nhau. Giữ một bản kế hoạch gốc rồi chạy thêm `--goc`: bắt được việc bị **xóa** hoặc lệnh kiểm bị **đổi cho dễ**, là hai cách agent hay "hoàn thành" kế hoạch.
 
 Nhật ký một dòng: `giờ · việc · làm gì · vì sao · bằng chứng · kết quả`. Ghi cả lần hỏng. Thỉnh thoảng đối chiếu nhật ký với bản ghi thật; dòng không có bằng chứng là lời khai.
 

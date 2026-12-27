@@ -6,17 +6,21 @@ script thử mọi kinh tuyến trục cách nhau 15 phút với múi 3 độ (h
 các múi UTM 6 độ (hệ số 0,9996), cả hai thứ tự cột, rồi xếp theo khoảng cách.
 
 ĐÂY LÀ GỢI Ý, KHÔNG PHẢI BẰNG CHỨNG. Script bỏ qua phép dời gốc giữa VN-2000 và
-WGS 84 (cỡ một, hai trăm mét), nên không thay được việc hỏi người giao dữ liệu
-và kiểm bằng điểm khống chế.
+WGS 84 (cỡ một, hai trăm mét) và không thử HN-72 (số HN-72 vẫn khớp nhầm thành
+VN-2000, lệch vài trăm mét), nên không thay được việc hỏi người giao dữ liệu và
+kiểm bằng điểm khống chế.
 
 Dùng:
   python3 -I doan_he_toa_do.py --cap 1192000 603000 --kinh-do 106.70 --vi-do 10.78
   python3 -I doan_he_toa_do.py --tu-kiem
 
+Số thập phân dùng dấu chấm: 1192480,25 viết là 1192480.25.
 Mã thoát: 0 có ứng viên, 2 không có ứng viên trong bán kính, 1 đầu vào sai.
 """
 
 import argparse
+import contextlib
+import io
 import math
 import sys
 
@@ -38,6 +42,17 @@ _BETA = (
     17 * _N**3 / 480 - 37 * _N**4 / 840,
     4397 * _N**4 / 161280,
 )
+
+
+class BoDoc(argparse.ArgumentParser):
+    """argparse thoát mã 2 khi tham số sai; ở đây 2 nghĩa là không có ứng viên."""
+
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(
+            1,
+            f"lỗi: {message} (số thập phân dùng dấu chấm: 1192480,25 viết là 1192480.25)\n",
+        )
 
 
 def _tan_bao_giac(vi_do: float) -> float:
@@ -110,6 +125,24 @@ def doan(so1, so2, kinh, vi, ban_kinh):
     return sorted(ra)
 
 
+def loi_nhac(ung_vien) -> list[str]:
+    """Nói đúng lý do vì sao còn nhiều ứng viên."""
+    he = {(truc, k0) for _, _, truc, k0, _ in ung_vien}
+    truc = {t for t, _ in he}
+    ra = []
+    if len(truc) > 1:
+        ra.append(
+            "nhiều kinh tuyến trục: trục lệch 15 phút kéo vị trí đi khoảng 27 km; "
+            "lấy vị trí hiện trường chính xác hơn rồi thu nhỏ --ban-kinh"
+        )
+    if len(he) > len(truc):
+        ra.append(
+            "cùng trục khác hệ số chiếu: chỉ lệch vài trăm mét, "
+            "phải dùng điểm khống chế để phân định"
+        )
+    return ra
+
+
 def do_phut(do: float) -> str:
     phut = round(do * 60)
     return f"{phut // 60}°{phut % 60:02d}'"
@@ -161,13 +194,41 @@ def tu_kiem() -> None:
     assert all(u[2] in (105.75,) for u in doan(bac, dong, 106.70, 10.78, 5000))
     # Vị trí sai hẳn thì không bịa ứng viên.
     assert doan(bac, dong, 105.85, 21.03, 5000) == []
+    # Lời nhắc theo đúng loại nhầm: khác trục, hay cùng trục khác hệ số.
+    khac_truc = loi_nhac(doan(1192480.25, 597310.60, 106.65, 10.8, 30000))
+    assert len(khac_truc) == 1 and "nhiều kinh tuyến trục" in khac_truc[0]
+    dong, bac = chieu(105.5, 21.0, 105.0, 0.9999)
+    khac_he_so = loi_nhac(doan(bac, dong, 105.5, 21.0, 5000))
+    assert len(khac_he_so) == 1 and "cùng trục khác hệ số" in khac_he_so[0]
+    assert loi_nhac(doan(1192480.25, 597310.60, 106.65, 10.8, 5000)) == []
+    # Đầu vào sai luôn là mã 1, không lẫn với mã 2 (không có ứng viên).
+    noi = ("--kinh-do", "106.65", "--vi-do", "10.8")
+    for ma, tham_so in (
+        (0, ("--cap", "1192480.25", "597310.60", *noi)),
+        (2, ("--cap", "1000", "2000", *noi)),
+        (1, ("--cap", "1192480,25", "597310,60", *noi)),
+        (1, ("--cap", "nan", "597310.60", *noi)),
+        (1, ("--cap", "1192480.25", "597310.60", *noi, "--ban-kinh", "nan")),
+        (1, ("--cap", "1192480.25", "597310.60", *noi, "--ban-kinh", "-5")),
+        (
+            1,
+            ("--cap", "1192480.25", "597310.60", "--kinh-do", "nan", "--vi-do", "10.8"),
+        ),
+    ):
+        ra = io.StringIO()
+        with contextlib.redirect_stdout(ra), contextlib.redirect_stderr(ra):
+            try:
+                that = main(list(tham_so))
+            except SystemExit as thoat:
+                that = thoat.code
+        assert that == ma, (tham_so, that, ra.getvalue())
+        if ma == 2:
+            assert "dấu ngăn nghìn" in ra.getvalue(), ra.getvalue()
     print("tự kiểm: đạt")
 
 
-def main() -> int:
-    p = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
-    )
+def main(argv=None) -> int:
+    p = BoDoc(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument(
         "--cap",
         nargs=2,
@@ -188,12 +249,15 @@ def main() -> int:
         help="bán kính chấp nhận, mét (đề xuất 5000)",
     )
     p.add_argument("--tu-kiem", action="store_true")
-    a = p.parse_args()
+    a = p.parse_args(argv)
     if a.tu_kiem:
         tu_kiem()
         return 0
     if a.cap is None or a.kinh_do is None or a.vi_do is None:
         print("lỗi: cần --cap, --kinh-do, --vi-do", file=sys.stderr)
+        return 1
+    if not all(map(math.isfinite, (*a.cap, a.ban_kinh))) or a.ban_kinh <= 0:
+        print("lỗi: --cap phải hữu hạn, --ban-kinh phải dương", file=sys.stderr)
         return 1
     if not (100 <= a.kinh_do <= 118 and 5 <= a.vi_do <= 25):
         print(
@@ -211,6 +275,13 @@ def main() -> int:
         )
         return 1
     ung_vien = doan(*a.cap, a.kinh_do, a.vi_do, a.ban_kinh)
+    if not ung_vien and max(a.cap) < 500_000:
+        # Ở Việt Nam số Bắc luôn trên 0,9 triệu mét: 1192.480 thường là 1.192.480 hoặc km.
+        print(
+            "không có ứng viên: cả hai số quá nhỏ so với tọa độ nhà nước tính bằng mét; "
+            "xem dấu chấm có phải dấu ngăn nghìn, đơn vị có phải km, hay là tọa độ giả định"
+        )
+        return 2
     if not ung_vien:
         print(
             "không có ứng viên trong bán kính: có thể là tọa độ giả định của công trường, hệ khác, hoặc sai vị trí"
@@ -219,10 +290,8 @@ def main() -> int:
     print("cách hiện trường · hệ · kinh tuyến trục · hệ số · thứ tự cột")
     for d, ten, truc, k0, thu_tu in ung_vien:
         print(f"{d:8.0f} m · {ten} · {do_phut(truc)} · {k0} · {thu_tu}")
-    if len(ung_vien) > 1:
-        print(
-            "nhiều ứng viên: hai hệ số chiếu chỉ lệch vài trăm mét, phải dùng điểm khống chế để phân định"
-        )
+    for dong in loi_nhac(ung_vien):
+        print(dong)
     print("chỉ là gợi ý: hỏi người giao dữ liệu và kiểm bằng điểm đã biết tọa độ")
     return 0
 

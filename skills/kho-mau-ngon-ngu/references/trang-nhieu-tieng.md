@@ -33,7 +33,7 @@ Dịch máy hàng loạt cả nghìn trang rồi công khai không ai đọc có
 ## Chữ từ phải sang trái
 
 1. `<html lang="ar" dir="rtl">` ở gốc; không gắn `dir` rải rác.
-2. Thuộc tính logic thay trái phải: `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `text-align: start`. Tailwind: `ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`.
+2. Thuộc tính logic thay trái phải: `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `text-align: start`. Tailwind: `ms-`, `me-`, `ps-`, `pe-`; vị trí dùng `inset-s-`, `inset-e-` từ bản 4.2, bản cũ hơn dùng `start-`, `end-`.
 3. Lật: mũi tên tới lui, thụt lề, thanh tiến trình, biểu tượng gửi. **Không** lật: nút phát, đồng hồ, dấu tích, logo, ảnh, biểu đồ thời gian nếu quy ước ngành giữ trái sang phải.
 4. Chữ trộn chiều: tên người dùng nhập đặt trong `<bdi>`; số có dấu như `+12%` trong `<bdi dir="ltr">`. Ô email, số điện thoại, mã đặt `dir="ltr"`.
 5. Chữ Ả Rập: `letter-spacing: 0` vì giãn chữ làm đứt nét nối; cao dòng rộng hơn, khoảng 1,6–1,8 (theo unslop); không in nghiêng, không HOA.

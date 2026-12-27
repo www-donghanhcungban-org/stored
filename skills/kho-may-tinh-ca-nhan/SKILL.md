@@ -1,6 +1,6 @@
 ---
 name: kho-may-tinh-ca-nhan
-description: "Chọn và cài ứng dụng máy tính, sao lưu và thử khôi phục, đồng bộ tệp, dọn ổ đĩa, mật khẩu và mã khôi phục, vào máy từ xa, VPN riêng, mở dịch vụ ở nhà ra ngoài, trang chủ homelab, trông phiên agent từ điện thoại, đóng gói app desktop. Dùng khi người dùng hỏi nên cài app gì, máy đầy, sợ mất dữ liệu, muốn vào máy ở nhà khi đi xa, chia sẻ dịch vụ tự host, phát hành app Electron hoặc macOS. Keywords: backup, restic, Syncthing, KeePassXC, Tailscale, RustDesk, tunnel, homelab, Homepage, scrcpy, disk cleanup, Electron, notarization."
+description: "Lo máy tính cá nhân và máy ở nhà: chọn và cài ứng dụng, sao lưu và thử khôi phục tệp của mình, đồng bộ, dọn ổ đĩa, mật khẩu và mã khôi phục, vào máy từ xa, VPN riêng, mở dịch vụ ở nhà ra ngoài, trang chủ homelab, xem phiên agent từ điện thoại, đóng gói app desktop. Dùng khi người dùng hỏi nên cài app gì, máy đầy, sợ mất dữ liệu, muốn vào máy ở nhà khi đi xa, chia sẻ dịch vụ tự host, phát hành app Electron hoặc macOS. Backup VPS, máy chủ chạy web cho người khác dùng kho-devops; khóa lộ, máy chủ bị xâm nhập dùng kho-bao-mat. Keywords: backup, restic, Syncthing, KeePassXC, Tailscale, RustDesk, tunnel, homelab, Homepage, scrcpy, disk cleanup, Electron, notarization."
 ---
 
 # Máy tính cá nhân và truy cập từ xa
@@ -34,18 +34,18 @@ Máy chủ chạy dịch vụ cho người khác dùng: chuyển sang skill `kho
 
 ## Bẫy
 
-- Đồng bộ **không phải** sao lưu. [Tài liệu Syncthing nói thẳng](https://docs.syncthing.net/users/faq.html) nó không hợp làm sao lưu: xóa nhầm sẽ xóa khắp nơi.
+- Đồng bộ **không phải** sao lưu. [Tài liệu Syncthing nói thẳng](https://docs.syncthing.net/users/faq.html) nó không hợp làm sao lưu: xóa nhầm sẽ xóa khắp nơi. Bật giữ bản cũ cũng không cứu được tệp bị xóa ngay trên máy đó.
 - `restic check` mặc định chỉ kiểm cấu trúc, [không đọc dữ liệu đã lưu](https://restic.readthedocs.io/en/stable/045_working_with_repos.html). Cần `--read-data` hoặc `--read-data-subset`.
 - Tailnet mới của Tailscale [cho mọi thiết bị nói chuyện với nhau](https://tailscale.com/kb/1018/acls); bỏ phần `acls` cũng vẫn là cho hết. Nhiều bài viết, kể cả một skill nguồn, ghi ngược là mặc định chặn.
 - Ghi nhầm ổ khi tạo USB hoặc định dạng. Rút ổ ngoài khác, đối chiếu dung lượng trước khi bấm.
 - Khóa và dữ liệu đã mã hóa nằm cùng một chỗ. Mất chỗ đó là mất cả hai.
 - Ảnh chụp màn hình tự tải lên mạng; che chữ bằng làm mờ thay vì khối đặc.
 - Cấp quyền điều khiển toàn máy cho năm tiện ích nhỏ.
-- Kẻ gian gọi điện dụ cài đúng loại phần mềm điều khiển từ xa hợp pháp. Có dấu hiệu đó thì dừng hướng dẫn cài và nói rõ.
+- Kẻ gian gọi điện dụ cài đúng loại phần mềm điều khiển từ xa hợp pháp. Có dấu hiệu đó thì dừng hướng dẫn cài và nói rõ; đã lỡ cài thì **ngắt mạng trước**, gỡ sau ([thứ tự](references/truy-cap-tu-xa.md#điều-khiển-màn-hình)).
 
 ## Kiểm trước khi báo xong
 
-- [ ] Có bản sao lưu ngoài máy đang sửa, và đã khôi phục thử, so bằng [scripts/so_thu_muc.py](scripts/so_thu_muc.py).
+- [ ] Có bản sao lưu ngoài máy đang sửa, và đã khôi phục thử, so bằng [scripts/so_thu_muc.py](scripts/so_thu_muc.py) (chỉ so nội dung; quyền của khóa SSH và script thì xem riêng).
 - [ ] Từ mạng ngoài chỉ thấy đúng cổng định mở.
 - [ ] Biết cách gỡ, tắt khẩn, thu hồi một máy hoặc một người.
 - [ ] Không có mật khẩu hay khóa trong lệnh, ảnh, tệp cấu hình đã chia sẻ.

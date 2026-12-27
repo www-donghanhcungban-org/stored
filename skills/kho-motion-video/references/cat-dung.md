@@ -64,4 +64,14 @@ ffmpeg -y -f concat -safe 0 -i danh_sach.txt -c copy nen.mov
 
 Ở mỗi mối cắt, lấy khung và dạng sóng ±1,5 giây: có nháy, nhảy, gai tiếng, phụ đề bị che, lớp phủ sai đoạn không. Đo độ to riêng từng phần: thẻ kết nhỏ hơn lời 15 dB, hay hiệu ứng to hơn giọng, là lỗi.
 
-Cảnh do AI tạo: chốt ảnh tĩnh trước rồi cho chuyển động từ ảnh; mỗi cảnh một hành động, 3–6 giây; chữ và logo thêm sau; ghi model, hạt giống, giấy phép đầu ra.
+## Cảnh AI làm từ ảnh tĩnh
+
+Chỉ cần ảnh sản phẩm có sức sống thì thử **không dùng AI** trước: phóng chậm, trượt lớp, quét sáng bằng mã. Sản phẩm giữ đúng từng nét, không tốn tiền. Cần nước chảy, vải bay, tay cầm mới dùng model.
+
+1. **Chốt ảnh trước.** Cắt hoặc nới ảnh về đúng tỷ lệ của video ngay từ đầu: nhiều model lấy tỷ lệ theo ảnh vào (Wan2.2 coi `size` là diện tích, không phải khung). Đưa ảnh ngang rồi cắt dọc sau là mất hai bên.
+2. **Lời nhắc chỉ tả thứ thay đổi:** một hành động, một chuyển động máy, và nói rõ máy đứng yên nếu muốn đứng yên. Hình dáng đã có trong ảnh, tả lại dễ làm model vẽ khác đi. Mỗi cảnh 3–6 giây.
+3. **Nháp ở độ phân giải thấp, 3–4 bản**, chọn một rồi mới làm bản lớn. Bản lớn là một lượt tạo **mới**: đổi độ phân giải thì cùng hạt giống vẫn ra chuyển động khác, nên phải so lại ở bước 4. Dịch vụ hết giờ chờ là chưa biết kết quả: xem lịch sử trước khi gửi lại, kẻo trả tiền hai lần.
+4. **So với ảnh gốc** ở khung đầu, giữa, cuối, xem chậm: nhãn, chữ trên bao bì, số nút, tỷ lệ, tay người. Sản phẩm bị vẽ khác thì bỏ bản đó; hàng giao khác hình là lỗi với khách.
+5. Chữ, giá, logo đặt sau bằng công cụ dựng. Ép về cùng khung/giây với các đoạn khác rồi mới ghép.
+
+Tự chạy: Wan2.2 (Apache-2.0; bản TI2V-5B ra 720p, 24 khung/giây, cần GPU từ 24 GB). LTX-2 có giấy phép trọng số riêng, đọc trước khi bán hàng. Giao kèm model, hạt giống, lời nhắc, giấy phép đầu ra và nhãn do AI tạo. Tải ảnh người thật hoặc hàng chưa công bố lên dịch vụ, và chi tiền: hỏi trước.

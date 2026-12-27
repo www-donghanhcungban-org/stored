@@ -29,7 +29,7 @@ App đã nằm trong máy người dùng thì không gọi về được. Vì v�
    Xong khi: luồng chính chạy trên bản release, máy thật tầm thấp; không có máy thì ghi "chưa kiểm trên máy thật".
 5. **Thử chỗ web không có.** Mở nguội từ liên kết sâu khi chưa đăng nhập; Back ở từng màn; bàn phím hiện ở ô cuối; bị hệ điều hành đóng rồi mở lại; từ chối từng quyền; chữ hệ thống 200%; nâng cấp từ bản cũ còn dữ liệu.
    Xong khi: mỗi mục có kết quả hoặc lý do bỏ qua.
-6. **Soát trước khi nộp** theo [lên store](references/len-store.md): quyền, xóa tài khoản, tài khoản thử, tệp bí mật trong gói. Có thư viện native thì chạy `python3 scripts/can_16kb.py app-release.apk`.
+6. **Soát trước khi nộp** theo [lên store](references/len-store.md): quyền, xóa tài khoản, tài khoản thử, tệp bí mật trong gói. Có thư viện native thì chạy `python3 scripts/can_16kb.py app-release.apk`; nộp AAB thì chạy trên tệp `.apks` do `bundletool` sinh từ chính AAB đó.
    Xong khi: script thoát mã 0 và mỗi quyền nhạy cảm có một tính năng nhìn thấy được cần tới nó.
 7. **Nộp đúng bản, báo đúng mức.** Nộp bằng mã bản dựng cụ thể. Báo cáo bằng một trong các mức: đã dựng, đã tải lên, xử lý xong, người thử cài được, đã gửi duyệt, đã duyệt, **người dùng tải được**.
    Xong khi: mức báo khớp với màn hình trên App Store Connect hoặc Play Console, không suy từ lệnh chạy xong.
@@ -45,7 +45,7 @@ App đã nằm trong máy người dùng thì không gọi về được. Vì v�
 - `eas submit` xong không phải đã phát hành. Trên App Store còn "Submit for Review", duyệt, rồi có thể cả nút phát hành tay.
 - Hồ sơ dựng tên `production` không quyết định ai nhận bản; `track` của hồ sơ nộp mới quyết định.
 - Android 15 vẽ tràn viền: đặt đệm lên khung cha làm nội dung bị cắt cứng ở mép; phải đưa vào phần đệm **bên trong** danh sách. Đệm bàn phím hai lần tạo khoảng trống lớn trên bàn phím.
-- `zipalign -c` thiếu `-P 16` chỉ kiểm mức 4 KB, nên báo đạt nhầm. Căn lại gói không chữa được thư viện dựng sai; phải lấy bản dựng lại.
+- `zipalign -c` thiếu `-P 16` chỉ kiểm mức 4 KB, nên báo đạt nhầm; có `-P 16` thì vẫn không thấy lỗi nằm trong `.so` (LOAD, GNU_RELRO). Căn lại gói không chữa được thư viện dựng sai; phải lấy bản dựng lại. Từ 1/2/2027 Play không nhận bản cập nhật chưa đạt.
 - Xóa tài khoản mà mã chỉ gọi `logout()` hoặc dọn cache là chưa đạt chính sách Play.
 - Mã SwiftUI cũ vẫn dựng không cảnh báo: nhiều API được đánh dấu bỏ ở mức "mềm". Không có cảnh báo không phải là API hiện hành.
 - Điểm mượt đo trên giả lập hoặc bản debug không nói gì về máy người dùng.

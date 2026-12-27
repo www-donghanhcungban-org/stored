@@ -10,6 +10,8 @@ Chỉ dùng thư viện chuẩn. Dùng như thư viện (import) hoặc dòng l�
   python3 tieng_viet.py --tu-kiem
 """
 
+import contextlib
+import io
 import re
 import sys
 import unicodedata
@@ -17,16 +19,26 @@ from decimal import Decimal
 
 # Năm dấu thanh ở dạng tách; mũ, trăng, móc là một phần của nguyên âm nên không nằm ở đây.
 THANH = {"\u0300", "\u0301", "\u0303", "\u0309", "\u0323"}
+# Ð ð (U+00D0, U+00F0) và Ɖ ɖ (U+0189, U+0256) nhìn như Đ đ nhưng là chữ khác.
+GIONG_D = str.maketrans("\u00d0\u00f0\u0189\u0256", "ĐđĐđ")
 
 
-def chuan(s):
-    """NFC và gộp khoảng trắng. Không đổi kiểu đặt dấu, không đổi hoa thường."""
-    return re.sub(r"\s+", " ", unicodedata.normalize("NFC", s)).strip()
+def chuan(s, nhieu_dong=False):
+    """NFC và gộp khoảng trắng. Không đổi kiểu đặt dấu, không đổi hoa thường.
+
+    Ghi chú, địa chỉ, tin nhắn nhiều dòng: đặt nhieu_dong=True, nếu không sẽ mất xuống dòng.
+    """
+    s = unicodedata.normalize("NFC", s)
+    if nhieu_dong:
+        return "\n".join(
+            re.sub(r"\s+", " ", d).strip() for d in re.split(r"\r\n|\r|\n", s)
+        ).strip()
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def bo_dau(s):
     """Bỏ mọi dấu; đ/Đ phải đổi riêng vì NFD không tách được."""
-    tach = unicodedata.normalize("NFD", s)
+    tach = unicodedata.normalize("NFD", s.translate(GIONG_D))
     khong = "".join(c for c in tach if not unicodedata.combining(c))
     return khong.replace("đ", "d").replace("Đ", "D")
 
@@ -34,7 +46,8 @@ def bo_dau(s):
 def khoa(s):
     """Khóa so khớp có dấu, coi "hoà" và "hòa" là một: dời dấu thanh ra cuối từng tiếng."""
     ra = []
-    for tieng in re.findall(r"\w+", unicodedata.normalize("NFC", s).casefold()):
+    s = unicodedata.normalize("NFC", s.translate(GIONG_D)).casefold()
+    for tieng in re.findall(r"\w+", s):
         chu, thanh = [], ""
         for c in unicodedata.normalize("NFD", tieng):
             if c in THANH:
@@ -119,15 +132,27 @@ def doc_so(s):
     """Đọc số người dùng gõ theo kiểu Việt. Trả (giá trị, cần_xác_nhận).
 
     Mơ hồ như "1,500" (Việt: 1,5; Mỹ: 1500) thì vẫn trả cách hiểu Việt và đặt cờ True.
-    Không phải số thì ValueError.
+    Không phải một số thì ValueError. "10 000 20 000" bị từ chối, nhưng "10 000 200 000"
+    vẫn đọc là một số vì đủ nhóm ba: luôn hiện lại cho người dùng xem.
     """
-    t = re.sub(r"[\s\u00a0\u202f_]|₫|đồng|đ$|vnd|vnđ", "", chuan(s).casefold())
+    if re.search(
+        r"[\t\n\v\f\r]", s.strip()
+    ):  # dán hai ô hay hai dòng: không ghép thành một số
+        raise ValueError(f"không đọc được số: {s!r}")
+    t = chuan(s).translate(GIONG_D).casefold()
+    t = re.sub(r"^(-?) ?(?:₫|vnđ|vnd|đ)? ?", r"\1", t)
+    t = re.sub(r" ?(?:₫|đồng|vnđ|vnd|đ)$", "", t)
+    if " " in t:  # khoảng trắng chỉ được ngăn các nhóm ba số
+        if not re.fullmatch(r"-?[1-9]\d{0,2}( \d{3})+(,\d+)?", t):
+            raise ValueError(f"không đọc được số: {s!r}")
+        t = t.replace(" ", "")
     if re.fullmatch(r"-?\d+", t):
         return Decimal(t), False
-    if re.fullmatch(r"-?\d{1,3}(\.\d{3})+(,\d+)?", t):  # 1.234.567,5
+    # 1.234.567,5. Nhóm đầu không bắt đầu bằng 0: "0.500" là 0,5 kiểu Mỹ, không phải 500.
+    if re.fullmatch(r"-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?", t):
         return Decimal(t.replace(".", "").replace(",", ".")), False
-    if re.fullmatch(r"-?\d{1,3}(,\d{3}){2,}(\.\d+)?", t) or re.fullmatch(
-        r"-?\d{1,3},\d{3}\.\d+", t
+    if re.fullmatch(r"-?[1-9]\d{0,2}(,\d{3}){2,}(\.\d+)?", t) or re.fullmatch(
+        r"-?[1-9]\d{0,2},\d{3}\.\d+", t
     ):
         return Decimal(t.replace(",", "")), True  # kiểu Mỹ rõ ràng
     if re.fullmatch(r"-?\d+,\d+", t):
@@ -150,8 +175,15 @@ def tu_kiem():
     nfd = unicodedata.normalize("NFD", "Nguyễn")
     assert nfd != "Nguyễn" and chuan(nfd) == "Nguyễn"
     assert chuan("  a \u00a0 b ") == "a b" and chuan("") == ""
+    assert (
+        chuan("Số 5 \r\n Phường  A\n\nGiờ", nhieu_dong=True) == "Số 5\nPhường A\n\nGiờ"
+    )
+    assert chuan("a\nb") == "a b" and chuan(" \n", nhieu_dong=True) == ""
     assert bo_dau("Đặng Thị Ánh đứng") == "Dang Thi Anh dung"
     assert bo_dau(unicodedata.normalize("NFD", "ƯỜNG ớ")) == "UONG o"
+    for d in "\u00d0\u00f0\u0189\u0256":  # chữ giống Đ trong dữ liệu chuyển mã cũ
+        assert bo_dau(d + "ặng").lower() == "dang" and khoa(d + "ặng") == khoa("Đặng")
+        assert xep("Đặng", [d + "ặng Văn A"]) and xep("dang", [d + "ặng Văn A"])
     assert khoa("hoà") == khoa("hòa") == khoa("HÒA") and khoa("hoà") != khoa("hoá")
     assert khoa("tuý") == khoa("túy") and khoa("ma") != khoa("mơ")
     assert khoa("Đằng") != khoa("Đặng")
@@ -199,10 +231,25 @@ def tu_kiem():
         "1.5": ("1.5", True),
         "1,234,567.89": ("1234567.89", True),
         "-2.000": ("-2000", False),
+        "0.500": ("0.5", True),
+        "0.125": ("0.125", True),
+        "-0.250": ("-0.25", True),
+        "10.500": ("10500", False),
+        "₫1.500": ("1500", False),
+        "VND 1.500.000": ("1500000", False),
+        "1.500 VNĐ": ("1500", False),
+        "1.500 VN\u00d0": ("1500", False),
+        "1.500 đồng": ("1500", False),
+        "1\u202f500\u00a0₫": ("1500", False),
+        "1 500,5": ("1500.5", False),
+        " 1.500\r\n": ("1500", False),
     }
     for s, (v, co) in ca.items():
         assert doc_so(s) == (Decimal(v), co), (s, doc_so(s))
-    for s in ("", "abc", "1.2.3", "12,34,56"):
+    for s in (
+        *("", "đ", "abc", "1.2.3", "12,34,56", "0.500.000", "0,500,000"),
+        *("1 5", "10 000 20 000", "2 đồng 5", "1.500 000", "5\t500", "5\n500"),
+    ):
         try:
             doc_so(s)
         except ValueError:
@@ -213,10 +260,17 @@ def tu_kiem():
         and tien(-500) == "-500\u00a0₫"
         and tien(0) == "0\u00a0₫"
     )
+    ra = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    with contextlib.redirect_stdout(ra):
+        assert main(["chu", "1005"]) == 0
+    ra.flush()
+    assert "một nghìn" in ra.buffer.getvalue().decode("utf-8")
     print("tự kiểm: đạt")
 
 
 def main(a):
+    for luong in (sys.stdout, sys.stderr):  # Windows: ống dẫn dùng bảng mã ANSI
+        luong.reconfigure(encoding="utf-8", errors="backslashreplace")
     if a == ["--tu-kiem"]:
         tu_kiem()
         return 0

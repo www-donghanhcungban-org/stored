@@ -1,6 +1,6 @@
 ---
 name: kho-bao-mat
-description: "Phòng thủ cho hệ thống của mình: rà lỗ hổng trong mã và PR, phân quyền giữa người dùng và khách hàng, GitHub Actions, vá thư viện, khóa và mật khẩu, chống tiêm lệnh vào AI, xử lý khi bị lộ hoặc bị xâm nhập. Dùng khi nói 'rà bảo mật giúp', 'user này xem được dữ liệu của user khác', 'npm audit ra 80 lỗi', 'lỡ đẩy API key lên git', 'chatbot bị dụ', 'máy chủ có đăng nhập lạ', cho nhập URL hay webhook. Chấm theo chuẩn ASVS, viết luật OPA, mổ tệp lạ là việc của kho-kiem-soat. Keywords: security review, IDOR, SSRF, XSS, secrets, CVE, KEV, EPSS, supply chain, prompt injection, incident response."
+description: "Phòng thủ cho hệ thống của mình: rà lỗ hổng trong mã và PR, rò dữ liệu giữa người dùng hoặc khách hàng, GitHub Actions, vá thư viện, khóa và mật khẩu, chống tiêm lệnh vào AI, xử lý khi bị lộ hoặc bị xâm nhập. Dùng khi nói 'rà bảo mật giúp', 'user này xem được dữ liệu của user khác', 'npm audit ra 80 lỗi', 'lỡ đẩy API key lên git', 'chatbot bị dụ', 'máy chủ có đăng nhập lạ', cho nhập URL từ ngoài. Dựng mới đăng nhập, RLS, webhook dùng kho-backend; chấm ASVS, viết luật OPA, mổ tệp lạ dùng kho-kiem-soat. Keywords: security review, IDOR, SSRF, XSS, secrets, CVE, KEV, EPSS, supply chain, prompt injection, incident response."
 ---
 
 # Bảo mật hệ thống của mình
@@ -38,9 +38,10 @@ Phạm vi: chỉ hệ thống của người dùng hoặc nơi có phép bằng 
 
 - Đăng nhập rồi không có nghĩa là có quyền trên bản ghi đó. Kiểm truy vấn có mang người dùng hoặc khách hàng không; đừng dừng ở `IsAuthenticated`. Kiểm cả **mã phụ** trong thân yêu cầu (`parent_id`, `attachment_id`).
 - Tham số hóa không che được **tên**: cột sắp xếp, tên trường, toán tử, chiều `ASC/DESC` lấy từ yêu cầu phải so với danh sách cho phép.
-- Kiểm URL rồi để thư viện phân giải tên lại lần nữa là còn hở. Kết nối tới đúng IP đã kiểm, kiểm **mọi** bản ghi A và AAAA. `is_private` của Python bỏ lọt `100.64.0.0/10`; IPv4 bọc trong IPv6 cũng hay lọt. Dùng `python3 scripts/kiem_dia_chi.py <địa chỉ hoặc URL>`.
+- Kiểm URL rồi để thư viện phân giải tên lại lần nữa là còn hở. Kết nối tới đúng IP đã kiểm, kiểm **mọi** bản ghi A và AAAA. `is_private` của Python bỏ lọt `100.64.0.0/10`, `is_global` cho qua `fec0::/10`; IPv4 bọc trong IPv6 cũng hay lọt. Dùng `python3 scripts/kiem_dia_chi.py <địa chỉ hoặc URL>`.
 - Khóa đã lên remote là đã lộ, kể cả repo riêng, kể cả đã `git rebase`. Thu hồi trước, dọn sau.
-- Tắt access key không giết phiên tạm đã cấp từ nó. Thu hồi phiên là bước riêng.
+- Tắt access key không giết phiên tạm đã cấp từ nó. Thu hồi phiên là bước riêng, chặn ở **cả user có khóa lộ** lẫn vai trò.
+- Công cụ quét khóa có thể in nguyên khóa ra log (TruffleHog, trường `Raw`), và trả mã 0 khi quét hỏng. Lọc đầu ra, bật cờ báo lỗi.
 - Biến môi trường cứu được `run:` khỏi chèn lệnh shell, nhưng không cứu được bước gọi AI: agent vẫn đọc nội dung đó.
 - "Không thấy trong nhật ký" chỉ có nghĩa khi đã xác nhận nhật ký bật, không lấy mẫu, đủ khoảng thời gian.
 - Cấu hình thiếu mà mã chọn phía không an toàn (`REQUIRE_AUTH` mặc định `false`, `ORIGINS || '*'`, khóa ký dự phòng) là lỗi, kể cả production hiện đặt đúng.

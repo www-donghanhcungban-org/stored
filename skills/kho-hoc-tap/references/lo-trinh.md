@@ -6,16 +6,16 @@
 
 | Mục tiêu | Bắt đầu từ | Thứ tự | Đạt khi |
 |---|---|---|---|
-| Ngôn ngữ đầu tiên | [freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) nếu làm web; [30-Days-Of-Python](https://github.com/Asabeneh/30-Days-Of-Python) nếu tự động hóa | Gõ tay → đổi rồi đoán → bài có chấm → dự án nhỏ từ tuần 3 | Viết từ trang trắng chương trình đọc, xử lý, ghi tệp, có 3 test |
+| Ngôn ngữ đầu tiên | [freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) nếu làm web; [30-Days-Of-Python](https://github.com/Asabeneh/30-Days-Of-Python) nếu tự động hóa (bài viết theo Python 3.7, cứ cài bản ổn định mới; khóa không dạy test nên tự thêm một bài `unittest`) | Gõ tay → đổi rồi đoán → bài có chấm → dự án nhỏ từ tuần 3 | Viết từ trang trắng chương trình đọc, xử lý, ghi tệp, có 3 test |
 | Thêm một ngôn ngữ | Tài liệu chính thức, rồi bài sửa lỗi như [rustlings](https://github.com/rust-lang/rustlings) | Viết lại chương trình cũ → nhờ góp ý → bộ công cụ → đọc một thư viện nhỏ | Một PR vào dự án thật không bị nhắc cách viết |
 | Web | [Web-Dev-For-Beginners](https://github.com/microsoft/Web-Dev-For-Beginners) | HTML, CSS → JavaScript → một khung → máy chủ, CSDL → đăng nhập; đưa lên mạng từ tuần đầu | Trang chạy công khai, có test luồng chính, dùng được trên điện thoại |
 | DevOps | Linux và mạng, [90DaysOfDevOps](https://github.com/MichaelCade/90DaysOfDevOps) | Bằng tay → container → CI → giám sát → khôi phục → cố ý làm hỏng → Kubernetes nếu cần | Xóa máy chủ, dựng lại từ git trong 1 giờ |
-| Dữ liệu, học máy | SQL, rồi [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) | Mốc đơn giản → chia tập đúng → đọc ca sai → đưa một model nhỏ vào dùng | Nói được hơn mốc bao nhiêu và sai ở nhóm nào |
-| Dùng LLM, làm agent | [generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners) | Một lần gọi đúng khuôn → 20 ca chấm → công cụ → tự viết vòng lặp → mới so với khung | Có số trước và sau trên 20 ca, biết giá mỗi việc |
-| Hiểu LLM bên trong | [LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) | Dựng từng khối, chạy trên dữ liệu nhỏ | Giải thích được mỗi khối bỏ đi thì hỏng gì |
+| Dữ liệu, học máy | Python cơ bản (chưa viết được hàm đọc CSV thì làm dòng đầu bảng trước) và SQL, rồi [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) | Mốc đơn giản → chia tập đúng → đọc ca sai → đưa một model nhỏ vào dùng | Nói được hơn mốc bao nhiêu và sai ở nhóm nào |
+| Dùng LLM, làm agent | Biết Python hoặc TypeScript cơ bản, rồi [generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners) | Một lần gọi đúng khuôn → 20 ca chấm → công cụ → tự viết vòng lặp → mới so với khung | Có số trước và sau trên 20 ca, biết giá mỗi việc |
+| Hiểu LLM bên trong | Vững Python, rồi [LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) | Dựng từng khối, chạy trên dữ liệu nhỏ | Giải thích được mỗi khối bỏ đi thì hỏng gì |
 | Bảo mật | Máy ảo cách mạng với [juice-shop](https://github.com/juice-shop/juice-shop) | Khai thác → giải thích → tự vá → viết test chặn | Mỗi loại lỗi: khai thác, vá, phát hiện. Chỉ thử trên thứ của mình |
 
-Chọn **một** dòng. Dự án của người học lái lộ trình; khóa chỉ lấp chỗ trống mà dự án lộ ra.
+Chọn **một** dòng. Dòng có điều kiện đầu vào thì đo điều kiện đó bằng một bài nhỏ trước; chưa đạt thì học nó trước. Dự án của người học lái lộ trình; khóa chỉ lấp chỗ trống mà dự án lộ ra.
 
 ## Lập lộ trình
 

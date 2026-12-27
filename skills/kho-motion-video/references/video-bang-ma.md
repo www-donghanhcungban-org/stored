@@ -6,8 +6,8 @@
 
 | Việc | Dùng |
 |---|---|
-| Mặc định: giao diện sản phẩm, chữ động, trang web thành video | [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML, CSS, GSAP; Apache-2.0; cần Node.js 22 trở lên) |
-| Đội đã viết React, hoặc có sẵn hệ Remotion | Remotion; kiểm giấy phép: miễn phí tới 3 người, dựng tự động tính riêng |
+| Mặc định: giao diện sản phẩm, chữ động, trang web thành video | [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML, CSS, GSAP; Apache-2.0; cần Node.js 22.19 trở lên và FFmpeg) |
+| Đội đã viết React, hoặc có sẵn hệ Remotion | Remotion; kiểm giấy phép: miễn phí tới 3 người, kể cả dựng tự động; công ty từ 4 người phải mua, và chỉ khi đó dựng tự động mới tính theo lượt |
 | Công thức, đồ thị biến đổi, chứng minh | Manim Community |
 | Thẻ chữ, bộ đếm đơn giản phủ lên cảnh quay | Ảnh PNG từng khung rồi ffmpeg |
 
@@ -20,7 +20,7 @@
 - Chuyển động dùng `fromTo`, không dùng `from`, vì `from` ghi trạng thái đầu một lần rồi trôi khi tua lui.
 - Nhúng phông và ảnh vào dự án. Phông chỉ có trên máy bạn sẽ mất khi dựng ở nơi khác.
 - HyperFrames: đăng ký timeline sau khi dựng bất đồng bộ xong; `id` của khung chứa, gốc cảnh và khóa timeline phải trùng nhau, nếu không mỗi cảnh chờ 45 giây rồi ra hình tĩnh. Chạy `npx hyperframes check --json` trước khi dựng.
-- Manim: chuỗi LaTeX phải là `r"..."`; nhóm có `Text()` dùng `Group`, không dùng `VGroup` (bản 0.20 trở lên). Xem thử chữ ở `-qm`, vì `-ql` làm chữ dính nhau trông như lỗi.
+- Manim: chuỗi LaTeX phải là `r"..."`; `VGroup` nhận `Text`, `MathTex` và hình vẽ, và `Write`, `Create` chỉ chạy với nhóm kiểu này; chỉ dùng `Group` khi trong nhóm có `ImageMobject`, hoặc để xóa hết cảnh bằng `FadeOut(Group(*self.mobjects))`. Xem thử chữ ở `-qm`, vì `-ql` làm chữ dính nhau trông như lỗi.
 
 ## Kể chuyện
 

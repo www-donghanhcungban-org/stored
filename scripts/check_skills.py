@@ -19,8 +19,13 @@ MUC = [
     "Giao lại",
 ]
 MAX_DESC, MAX_SKILL, MAX_REF = 700, 8000, 9000
-LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
+# [chữ](đích "tiêu đề"), [nhãn]: đích, href="đích"
+LINK = re.compile(
+    r"""(?<!!)\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+["'(][^\n]*?)?\)|^ {0,3}\[[^\]^][^\]]*\]:\s*<?([^\s>]+)|href=["']([^"']+)["']""",
+    re.M,
+)
 KHO = "https://github.com/www-donghanhcungban-org/stored/blob/main/"
+KHO_THU_MUC = KHO.replace("/blob/", "/tree/")
 NGUON = re.compile(
     r"^\|.*https://github\.com/[\w.-]+/[\w.-]+.*`[0-9a-f]{7,40}`.*\|", re.M
 )
@@ -65,9 +70,10 @@ def phan(text: str, ten: str) -> str:
 def kiem_lien_ket(d: Path, tep: Path, loi: list[str]) -> set[Path]:
     """Liên kết tương đối phải có thật và nằm trong thư mục skill."""
     dich = set()
-    for u in LINK.findall(bo_ma(tep.read_text(encoding="utf-8"))):
+    for nhom in LINK.findall(bo_ma(tep.read_text(encoding="utf-8"))):
+        u = "".join(nhom)
         duong, _, n = u.partition("#")
-        if u.startswith(KHO):
+        if u.startswith((KHO, KHO_THU_MUC)):
             # trang của chính kho: tệp và neo phải có thật ở cây hiện tại
             p = ROOT.parent / duong[len(KHO) :]
         elif re.match(r"[a-z]+:", u):
@@ -98,10 +104,12 @@ def kiem_eval(d: Path, loi: list[str]) -> None:
     if len(ca) < 3:
         loi.append("evals.json: cần ít nhất 3 tình huống")
     for c in ca:
+        ds = c.get("assertions")
         if (
             not c.get("prompt")
             or not c.get("expected_output")
-            or len(c.get("assertions", [])) < 3
+            or not isinstance(ds, list)
+            or len({x for x in ds if isinstance(x, str) and x.strip()}) < 3
         ):
             loi.append(
                 f"evals.json: ca {c.get('id')} thiếu prompt, expected_output hoặc dưới 3 tiêu chí"
@@ -137,9 +145,12 @@ def kiem(d: Path) -> list[str]:
     if [m for m in thay if m in MUC] != MUC:
         loi.append(f"mục cấp hai thiếu hoặc sai thứ tự: {thay}")
     qt = bo_ma(phan(text, "Quy trình"))
-    buoc, xong = len(re.findall(r"^\d+\. ", qt, re.M)), qt.count("Xong khi:")
-    if not 4 <= buoc <= 9 or buoc != xong:
-        loi.append(f"Quy trình có {buoc} bước nhưng {xong} 'Xong khi:'")
+    buoc = re.split(r"^\d+\. ", qt, flags=re.M)[1:]
+    if not 5 <= len(buoc) <= 8:
+        loi.append(f"Quy trình có {len(buoc)} bước, cần 5–8")
+    for i, b in enumerate(buoc, 1):
+        if b.count("Xong khi:") != 1:
+            loi.append(f"Quy trình bước {i} cần đúng một 'Xong khi:'")
     if len(re.findall(r"^- ", phan(text, "Bẫy"), re.M)) < 4:
         loi.append("Bẫy cần ít nhất 4 ý")
     if "- [ ] " not in phan(text, "Kiểm trước khi báo xong"):
@@ -163,9 +174,12 @@ def kiem(d: Path) -> list[str]:
         )
     kiem_eval(d, loi)
     gop = "\n".join(p.read_text(encoding="utf-8") for p in [tep, *refs])
-    for s in sorted((d / "scripts").glob("*.py")):
+    for s in sorted((d / "scripts").rglob("*.py")):
         if s.name not in gop:
             loi.append(f"scripts/{s.name} không được nhắc tới")
+        if "--tu-kiem" not in s.read_text(encoding="utf-8"):
+            loi.append(f"scripts/{s.name} chưa có --tu-kiem")
+            continue
         o = subprocess.run(
             [sys.executable, "-I", str(s), "--tu-kiem"],
             capture_output=True,
@@ -211,6 +225,10 @@ def main(argv: list[str]) -> int:
             if f"({d.name}/SKILL.md)" not in muc_luc:
                 hong += 1
                 print(f"{d.name}: chưa có trong skills/README.md")
+        for p in sorted(ROOT.iterdir()):
+            if p.is_dir() and not p.name.startswith(".") and p not in ds:
+                hong += 1
+                print(f"{p.name}: thư mục skill phải có tên bắt đầu bằng kho-")
         for x in kiem_goi(ds):
             hong += 1
             print(x)

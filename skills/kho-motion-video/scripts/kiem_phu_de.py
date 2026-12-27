@@ -23,16 +23,31 @@ def giay(gio, phut, giay_, mili):
 
 
 def doc(text):
-    """Trả về danh sách (bắt đầu, kết thúc, [dòng chữ])."""
+    """Trả về danh sách (bắt đầu, kết thúc, [dòng chữ]). Chữ nằm ngoài câu thì báo lỗi, không bỏ qua."""
     cue = []
     text = text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+    vtt = text.startswith("WEBVTT")
     for khoi in re.split(r"\n\s*\n", text):
         dong = khoi.strip("\n").split("\n")
         i = next((n for n, d in enumerate(dong) if GIO.search(d)), None)
         if i is None:
             if any("-->" in d for d in dong):
                 raise ValueError(f"mốc giờ sai khuôn: {khoi.strip()[:60]!r}")
+            if khoi.strip() and not (
+                re.match(r"\s*(?:WEBVTT|NOTE|STYLE|REGION)\b", khoi) if vtt else not cue
+            ):
+                raise ValueError(
+                    f"đoạn chữ không có mốc giờ, có thể do dòng trống giữa câu: {khoi.strip()[:60]!r}"
+                )
             continue
+        if i > 1 or (i == 1 and not vtt and not dong[0].strip().isdigit()):
+            raise ValueError(
+                f"chữ đứng trước mốc giờ, có thể do dòng trống giữa câu: {dong[0][:60]!r}"
+            )
+        if any("-->" in d for d in dong[i + 1 :]):
+            raise ValueError(
+                f"thiếu dòng trống giữa hai câu, hoặc mốc giờ nằm trong chữ: {dong[i]!r}"
+            )
         p = GIO.search(dong[i]).groups()
         chu = [THE.sub("", d).strip() for d in dong[i + 1 :]]
         cue.append((giay(*p[:4]), giay(*p[4:]), [c for c in chu if c]))
@@ -119,12 +134,21 @@ def tu_kiem():
     assert loi(dung) == []
     roi = unicodedata.normalize("NFD", dung)
     assert loi(roi) == [], "dấu tổ hợp không được tính thành ký tự thừa"
-    try:
-        doc("1\n00:00:1 --> 00:00:03\nhỏng\n")
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("mốc giờ sai phải báo lỗi")
+    assert loi("\n" + tot + "\n\n\n") == [], "dòng trống thừa không phải lỗi"
+    vtt = "WEBVTT\n\nNOTE ghi chú\n\nmở đầu\n00:01.000 --> 00:03.000\nHà Nội\n\n"
+    assert loi(vtt + "NOTE cuối\n") == []
+    for hong in (
+        "1\n00:00:1 --> 00:00:03\nhỏng\n",  # mốc giờ sai khuôn
+        tot + "\nchữ rơi ra ngoài\n",  # dòng trống giữa câu, FFmpeg vẫn hiện chữ này
+        vtt + "chữ rơi ra ngoài\n",
+        tot + "\nchữ rơi\n" + chong.split("\n\n")[1],
+        tot + chong.split("\n\n")[1],  # hai câu dính nhau
+    ):
+        try:
+            doc(hong)
+        except ValueError:
+            continue
+        raise AssertionError(f"phải báo lỗi: {hong!r}")
     print("tự kiểm: đạt")
 
 

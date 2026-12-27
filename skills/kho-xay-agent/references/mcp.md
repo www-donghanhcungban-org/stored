@@ -57,7 +57,7 @@ Chú thích như `readOnlyHint` là gợi ý, không phải bảo đảm. Bên g
 
 ## Mở ra mạng
 
-- Bộ xử lý HTTP **không tự kiểm token**. Mọi máy chủ ra ngoài localhost phải có lớp xác thực phía trước (`requireBearerAuth` với `expectedResource` là địa chỉ của chính máy chủ này).
+- Bộ xử lý HTTP **không tự kiểm token**. Mọi máy chủ ra ngoài localhost phải có lớp xác thực phía trước (`requireBearerAuth` của `@modelcontextprotocol/express` **từ 2.0.2**, nâng cùng lúc với `/server`, với `expectedResource` là địa chỉ của chính máy chủ này). Bản 2.0.1 bỏ qua tùy chọn đó: TypeScript báo lỗi kiểu, còn chạy bỏ kiểm kiểu thì token của dịch vụ khác vẫn lọt. Bộ xác minh phải điền `AuthInfo.resource` từ claim `aud`.
 - Từ chối token cấp cho dịch vụ khác. Không chuyển tiếp token của người dùng sang API phía sau; dùng thông tin riêng cho chặng đó.
 - Quyền kiểm ở từng công cụ theo người dùng thật, không chỉ ở cửa.
 - Chạy cục bộ qua HTTP: gắn `127.0.0.1`, kiểm `Host` và `Origin`. Trang web lạ có thể gọi vào localhost của bạn. `createMcpExpressApp()` làm việc này; khi mở mọi địa chỉ phải tự khai `allowedHosts`.

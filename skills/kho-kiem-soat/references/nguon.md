@@ -19,6 +19,9 @@
 | Mẫu Gatekeeper của mukul975 áp cho Deployment nhưng đọc `spec.containers`; mẫu conftest đặt `package kubernetes` mà lệnh không có `--namespace` | Cả hai luôn xanh theo cách công cụ hoạt động. Đưa thành bẫy, viết lại mẫu |
 | Mẫu Rego của mukul975, wshobson dùng cú pháp trước OPA 1.0 | Dùng cú pháp mới, nhắc kiểm phiên bản |
 | trailofbits đòi mọi lỗi luật đi qua test tự động; K-Dense để người xem hết | Máy kiểm hình thức, người kiểm nội dung; script không kết luận "đạt chuẩn" |
+| Mẫu nhãn của wshobson đặt `enforce` ngay | Tài liệu Kubernetes khuyên thử `--dry-run=server` trước. Chỉ cảnh báo, sửa, xin phép, rồi mới chặn |
 | Skill GDPR ghi "30 ngày" và "một tháng" lẫn lộn | Dùng "một tháng" theo điều khoản được dẫn |
+
+Đối chiếu tài liệu chính thức ngày 27/12/2026: mục 8.2.1, 8.2.2, 8.3.1, 8.4.1 của ASVS v5.0.0; Pod Security Admission; FAQ 1588 của PCI SSC về SAQ A. Hạn 72 giờ, 60 ngày, 5 năm và hạn trả lời yêu cầu lấy từ mhfed/vn-law-check; các hạn trả lời và mốc báo người bị ảnh hưởng (Điều 5, 8, 29 NĐ 356/2025) đã so với bản đăng lại toàn văn ở ketoananpha.vn. Chưa mở Công báo.
 
 Hiểu biết chung, chưa mở lại tài liệu gốc: conftest mặc định `package main`, OPA 1.x đòi `if` và `contains`, `failurePolicy` của webhook, cách ghi số mục ASVS kèm phiên bản. Cách Cedar bỏ qua luật bị lỗi, chế độ của Gatekeeper: từ trang [bảng kiểm, luật thành mã, dịch ngược](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/09-kiem-soat-chi-tiet.md) của kho, đọc tài liệu gốc ngày 27/12/2026.

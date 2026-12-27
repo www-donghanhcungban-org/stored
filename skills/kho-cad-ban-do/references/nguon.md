@@ -12,6 +12,12 @@
 | [timescale/pg-aiguide](https://github.com/timescale/pg-aiguide) `973ba41` | design-postgis-tables | Apache-2.0 | Chọn `geometry` hay `geography` |
 | [Trang nền](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/14-cad-ban-do-chi-tiet.md) và [hồ sơ mục 27](https://github.com/www-donghanhcungban-org/stored/blob/main/27-3d-cad-bim-engineering/README.md) | các phần liên quan | kho này | VN-2000, IFC, IDS, BCF, ảnh bay, nghiên cứu lưới |
 
+Văn bản, tài liệu mở thêm cùng ngày:
+
+- [Thông tư 26/2024/TT-BTNMT](https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/26-btnmt.pdf): Điều 3 (múi 3 độ, k₀ = 0,9999), Điều 5 (gốc X, Y), Phụ lục số 01.
+- Thông tư 23/2025/TT-BNNMT, Điều 8: khoản 4 (giữ trục của bản đồ lập trước sáp nhập), khoản 5 (Phụ lục số 01 mới). Đọc bản PDF do trang thuvienphapluat.vn lưu; cổng của Bộ không tải được.
+- [Tài liệu điểm khống chế của OpenDroneMap](https://docs.opendronemap.org/gcp/) và `opendm/gcp.py`.
+
 ## Mâu thuẫn và cách chọn
 
 | Điểm | Khác nhau | Kho chọn |
@@ -25,6 +31,7 @@
 ## Chưa chắc
 
 - Không skill nào đã đọc nói về VN-2000 hoặc IFC. Phần đó dựa trên trang nền và hồ sơ của kho.
-- Thói quen X là Bắc, trục theo tỉnh và cách dùng góc thứ nhất trong nước là kinh nghiệm chung, chưa trích văn bản.
-- Script chỉ được kiểm bằng công thức và cung kinh tuyến chuẩn, chưa so với `pyproj` hay mốc thật.
+- Cách dùng góc thứ nhất trong nước là kinh nghiệm chung, chưa trích văn bản.
+- Chưa loại trừ có văn bản sau Thông tư 23/2025 sửa tiếp bảng kinh tuyến trục.
+- Phép chiếu trong script đã so với `pyproj` ở 4 điểm, lệch dưới 0,001 mm; chưa so với mốc thật.
 - Mốc chế tạo là của vài hãng dịch vụ, xưởng của bạn có thể khác.

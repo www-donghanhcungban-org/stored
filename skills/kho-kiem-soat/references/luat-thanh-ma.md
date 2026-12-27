@@ -42,7 +42,7 @@ package main
 import rego.v1
 
 pod_spec := input.spec if input.kind == "Pod"
-pod_spec := input.spec.template.spec if input.kind in {"Deployment", "StatefulSet", "DaemonSet", "Job"}
+pod_spec := input.spec.template.spec if input.kind in {"Deployment", "ReplicaSet", "StatefulSet", "DaemonSet", "Job"}
 pod_spec := input.spec.jobTemplate.spec.template.spec if input.kind == "CronJob"
 
 containers contains c if some c in pod_spec.containers
@@ -56,6 +56,7 @@ deny contains msg if {
 ```
 
 - `not x == false` bắt cả khi trường **vắng**. Viết `x == true` thì vắng sẽ lọt, trong khi mặc định của Kubernetes có thể chính là giá trị xấu.
+- Loại không có trong `pod_spec` (`kind: List`, tài nguyên riêng có mẫu pod) thì luật im và **vẫn xanh**. Tách `List` trước khi kiểm, và so số tệp có `containers` với số tệp luật nhận ra.
 - conftest chỉ chạy `package main` nếu không nói khác. Luật ở `package kubernetes` cần `--namespace kubernetes` hoặc `--all-namespaces`; quên thì kết quả là 0 test và **xanh**. Xem số test trong đầu ra.
 - OPA 1.x đòi `if` và `contains`; mẫu cũ `deny[msg] { … }` báo lỗi cú pháp. Kiểm phiên bản đang chạy rồi mới chép mẫu.
 - So tên ảnh: `not contains(image, ":")` sai với `registry:5000/app`. Tách phần sau dấu `/` cuối, hoặc đòi `@sha256:`. Tiền tố kho ảnh phải kết bằng `/`, nếu không `ghcr.io/my-org` khớp luôn `ghcr.io/my-org-gia`.
@@ -64,7 +65,7 @@ deny contains msg if {
 
 ## Kubernetes
 
-1. Bật nhãn `pod-security.kubernetes.io/warn` và `audit` ở mức `restricted`, đặt `enforce: baseline`. Phần này có sẵn, không cần cài gì. Xem cảnh báo rồi mới nâng `enforce`.
+1. Bật nhãn `pod-security.kubernetes.io/warn` và `audit` ở mức `restricted`; **chưa** đặt `enforce`. Có sẵn, không cần cài gì. Thử mức chặn mà chưa đổi gì: `kubectl label --dry-run=server --overwrite ns --all pod-security.kubernetes.io/enforce=baseline`, đọc cảnh báo về từng pod đang chạy. Sửa hết và được người phụ trách cụm đồng ý mới đặt `enforce: baseline` cho từng không gian tên. `enforce` chỉ chặn Pod: Deployment vẫn được nhận mà pod không lên. Lùi: gỡ nhãn `enforce`.
 2. Luật riêng: Gatekeeper có `enforcementAction: dryrun`, `warn`, `deny`; **không ghi gì là `deny`**. Bắt đầu bằng `dryrun` hoặc `warn`.
 3. Luật áp cho Deployment phải đọc đường của Deployment. Mẫu hay chép trên mạng khai `kinds: Deployment` nhưng đọc `spec.containers`. Áp cho Pod là chắc nhất; áp cho cả hai thì tách đường đọc.
 4. Kể cả `initContainers` và `ephemeralContainers`.

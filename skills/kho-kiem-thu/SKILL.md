@@ -1,6 +1,6 @@
 ---
 name: kho-kiem-thu
-description: "Viết, sửa và giữ khỏe bộ kiểm thử tự động: test đơn vị, tích hợp, E2E Playwright, cổng CI, test chập chờn, kiểm tải k6, so ảnh giao diện, kiểm trợ năng WCAG, đo chất lượng test bằng mutation và property-based. Dùng khi nói 'viết test cho phần này', 'test lúc xanh lúc đỏ', 'chạy ở máy thì qua mà CI đỏ', 'CI chậm quá', 'web chịu được bao nhiêu người', 'test xanh mà vẫn lỗi', 'ảnh chụp cứ lệch', 'kiểm người khiếm thị dùng được không'. Rà lỗ hổng là việc của kho-bao-mat. Keywords: unit test, e2e, Playwright, flaky, CI gate, k6 load test, visual regression, a11y, axe, coverage, TDD, mutation testing."
+description: "Viết, sửa và giữ khỏe bộ kiểm thử tự động: test đơn vị, tích hợp, E2E Playwright, cổng CI, test chập chờn, kiểm tải k6, so ảnh giao diện, kiểm trợ năng WCAG, mutation, property-based. Dùng khi nói 'viết test cho phần này', 'test lúc xanh lúc đỏ', 'chạy ở máy thì qua mà CI đỏ', 'test trong CI chậm quá', 'web chịu được bao nhiêu người', 'test xanh mà vẫn lỗi', 'ảnh chụp cứ lệch', 'kiểm người khiếm thị dùng được không'. Sửa lỗi trợ năng trong mã web dùng kho-frontend; build image, triển khai trong CI dùng kho-devops; rà lỗ hổng dùng kho-bao-mat. Keywords: unit test, e2e, Playwright, flaky, CI gate, k6 load test, visual regression, a11y, axe, coverage, TDD, mutation testing."
 ---
 
 # Kiểm thử tự động
@@ -41,7 +41,7 @@ Một test chỉ có giá trị khi **đã thấy nó đỏ vì đúng lỗi c�
 - Kiểm vật giả (`expect(mock).toHaveBeenCalled`) chỉ chứng minh vật giả được gọi. Giả ở ranh giới hệ thống: dịch vụ ngoài, đồng hồ, số ngẫu nhiên. Không giả mã của mình.
 - Vật giả trả thứ mà dịch vụ thật không bao giờ trả. Lấy từ phản hồi ghi lại, đủ trường, kể cả trường test không đọc.
 - 20 lần xanh liên tiếp vẫn hợp với một test hỏng 14% số lần. Muốn loại trừ mức hỏng 5% cần 59 lần xanh.
-- Tự chạy lại cho xanh giấu lỗi thật của sản phẩm. Chạy lại để **lấy vết**, và đếm lần "đỏ rồi xanh" là hỏng cần xử lý.
+- Tự chạy lại cho xanh giấu lỗi thật của sản phẩm. Chạy lại để **lấy vết**, và đếm lần "đỏ rồi xanh" là hỏng cần xử lý. Báo cáo JUnit của Playwright mặc định **không ghi** lần đỏ đó, nên "chưa thấy chập chờn" có thể là giả.
 - `networkidle` không phải "trang đã sẵn sàng": trang có kết nối dài thì treo, trang gọi API muộn thì qua sớm. Chờ thứ người dùng thấy.
 - Trong GitHub Actions, việc bị bỏ qua do `if:` được tính là đạt. `lệnh | tee log` có thể nuốt mã lỗi. Job gộp phải kiểm từng kết quả bằng `success`.
 - k6 `check` hỏng không làm lần chạy đỏ, còn ngưỡng đặt trên số đo **không có mẫu nào** thì luôn đạt.

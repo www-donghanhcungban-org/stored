@@ -1,6 +1,6 @@
 ---
 name: kho-backend
-description: "Viết và sửa phần máy chủ của ứng dụng: API, đăng nhập, phân quyền nhiều khách hàng, thanh toán, nhận webhook, đổi schema, truy vấn chậm, khóa và tranh chấp, bộ nhớ đệm, hàng đợi trên PostgreSQL, MySQL, Redis. Dùng khi khách bị trừ tiền hai lần, bán quá số tồn, webhook đến trùng, migration làm treo trang, API chậm, lỗi quá nhiều kết nối, deadlock, người này xem được dữ liệu người kia, việc nền bị mất hoặc chạy hai lần. Không dùng cho kho dữ liệu phân tích hay luồng n8n, Temporal. Keywords: backend, REST API, idempotency, Stripe, webhook signature, database migration, index, RLS, multi-tenant, OAuth, cache, job queue, outbox."
+description: "Viết và sửa phần máy chủ của ứng dụng: API, dựng đăng nhập và phân quyền nhiều khách hàng, thanh toán, nhận webhook, đổi schema, truy vấn chậm, khóa và tranh chấp, bộ nhớ đệm, hàng đợi trên PostgreSQL, MySQL, Redis. Dùng khi khách bị trừ tiền hai lần, bấm hai lần ra hai đơn, bán quá số tồn, webhook đến trùng, migration làm treo trang, API chậm, quá nhiều kết nối, deadlock, việc nền bị mất hoặc chạy hai lần. Đang bị người này xem dữ liệu người kia dùng kho-bao-mat; n8n, Temporal dùng kho-tu-dong-hoa; kho phân tích dùng kho-data. Keywords: backend, REST API, idempotency, Stripe, webhook signature, database migration, index, RLS, OAuth, cache, job queue, outbox."
 ---
 
 # Backend: API, dữ liệu giao dịch, thanh toán
@@ -37,16 +37,17 @@ Mọi yêu cầu có thể đến hai lần, đến cùng lúc, hoặc chết gi
 ## Bẫy
 
 - `SELECT` xem khóa chống trùng có chưa rồi mới `INSERT` là cuộc đua, không phải lớp chặn. Cứ `INSERT`, để ràng buộc duy nhất chọn người thắng. `ON CONFLICT DO NOTHING RETURNING` trả về **0 dòng** khi trùng: phải đọc lại dòng cũ.
-- `ALTER TABLE` chỉ mất vài mili giây vẫn làm sập trang: nó đứng chờ một truy vấn dài, và mọi truy vấn sau xếp hàng sau nó. Luôn đặt `lock_timeout` rồi thử lại.
+- `ALTER TABLE` chỉ mất vài mili giây vẫn làm sập trang: nó đứng chờ một truy vấn dài, và mọi truy vấn sau xếp hàng sau nó. Luôn đặt `lock_timeout` rồi thử lại, trừ lệnh `CONCURRENTLY`: lệnh đó đặt 0, vì hết hạn giữa chừng để lại chỉ mục hỏng.
 - `NOT VALID` rồi `VALIDATE` trong **cùng một giao dịch** thì mất hết tác dụng. Nhiều công cụ tự bọc cả tệp: tách thành hai tệp.
 - `CREATE INDEX CONCURRENTLY IF NOT EXISTS` báo thành công cả khi chỉ mục cũ đang hỏng dở. Kiểm `pg_index.indisvalid`, xóa rồi dựng lại.
 - `SET` ở mức phiên khi kết nối đi qua PgBouncer kiểu transaction sẽ dính sang khách kế tiếp. Dùng `SET LOCAL` hoặc `set_config(…, true)` trong giao dịch. Rò mã khách hàng cho RLS xảy ra đúng ở đây.
-- Chép dữ liệu cũ theo khoảng `id` mà dừng khi "0 dòng được sửa" sẽ dừng ở khoảng trống đầu tiên, bỏ lại phần sau. Dừng khi vượt `max(id)`.
+- Chép dữ liệu cũ theo khoảng `id` mà dừng khi "0 dòng được sửa" sẽ dừng ở khoảng trống đầu tiên, bỏ lại phần sau. Dừng khi vượt `max(id)`. Bảng có `FORCE` RLS thì chính chủ bảng cũng thấy 0 dòng mà không báo lỗi, nên câu đếm "còn sót" ra 0 giả: chép bằng vai trò có `BYPASSRLS`, đặt `SET row_security = off` để bị lọc thì báo lỗi.
+- Nhận việc bằng `WHERE id IN (SELECT … LIMIT 10 FOR UPDATE SKIP LOCKED)` có thể nhận **cả hàng đợi**, vì truy vấn con bị chạy lại cho từng dòng. Đặt phần `SELECT` vào `WITH … AS MATERIALIZED`.
 - Trang "thanh toán thành công" không phải bằng chứng đã thu tiền. Khách có thể đóng trình duyệt trước đó, hoặc tự gõ địa chỉ trang.
 - VND không có đơn vị lẻ. Với Stripe gửi `50000` là 50.000 đ; VNPay lại yêu cầu nhân 100. Đọc quy ước của từng cổng, viết một hàm đổi có test cho mỗi cổng.
 - MySQL: `SELECT … FOR UPDATE` trên dòng **không tồn tại** vẫn khóa khoảng trống, và `UPDATE` lọc theo cột không có index khóa mọi dòng nó quét qua.
 - Mã làm mới (refresh token) băm bằng bcrypt hay Argon2 thì không tra lại được vì mỗi lần ra một kết quả. Mã ngẫu nhiên dài thì băm SHA-256; hàm băm chậm chỉ dành cho mật khẩu.
-- Quyền thường thủng ở đường phụ: xuất tệp, tìm kiếm, thao tác hàng loạt, việc nền, view. View trong PostgreSQL bỏ qua RLS trừ khi tạo với `security_invoker = true` (từ 15).
+- Quyền thường thủng ở đường phụ: xuất tệp, tìm kiếm, thao tác hàng loạt, việc nền, view. View trong PostgreSQL xét RLS theo **chủ view**, không theo người gọi; tạo với `security_invoker = true` (từ 15).
 
 ## Kiểm trước khi báo xong
 

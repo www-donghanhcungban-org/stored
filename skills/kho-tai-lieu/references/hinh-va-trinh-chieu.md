@@ -27,7 +27,7 @@ sequenceDiagram
     A-->>K: trạng thái đơn
 ```
 
-Trong Mermaid, nhãn có ngoặc, dấu hai chấm hoặc dấu chấm phẩy phải bọc nháy kép; chữ `end` viết thường làm hỏng lưu đồ. Bố cục phức tạp thì D2 hoặc SVG tự vẽ. Luôn có một câu mô tả hình cho người không thấy hình.
+Trong lưu đồ Mermaid, nhãn có ngoặc (cả trên mũi tên) phải bọc nháy kép: `A["tạo (đơn)"]`; không dùng `end` viết thường làm tên ô. Trong sơ đồ tuần tự, ngoặc và hai chấm để trần được, nhưng dấu chấm phẩy làm lỗi kể cả khi có nháy: viết [`#59;`](https://mermaid.js.org/syntax/sequenceDiagram.html) hoặc đổi câu. Dựng thử hình trước khi giao. Bố cục phức tạp thì D2 hoặc SVG tự vẽ. Luôn có một câu mô tả hình cho người không thấy hình.
 
 Dạy một luồng cho người mới: vẽ ba hình liên tiếp, mỗi hình thêm **một** phần, thay cho một hình đủ mọi thứ.
 

@@ -20,7 +20,8 @@
       "assertions": [
         "Nêu nguyên nhân là chỉ mục gần đúng dừng sớm khi có điều kiện lọc",
         "Đưa hnsw.iterative_scan hoặc cách lọc trước, chỉ mục riêng phần, phân vùng",
-        "Bảo so với tìm chính xác để kiểm sau khi sửa"
+        "Bảo so với tìm chính xác để kiểm sau khi sửa",
+        "Hỏi hoặc kiểm phiên bản pgvector: từ 1.0 quét lặp bật sẵn, trước đó phải tự bật"
       ]
     },
     {
@@ -31,6 +32,27 @@
         "Nói rõ mức chênh này chưa đủ kết luận",
         "Đề nghị thêm câu hoặc tính khoảng tin cậy",
         "Nêu chi phí hoặc độ trễ của rerank, hoặc kiểm đoạn đúng đã nằm trong ứng viên chưa"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Em bật row level security cho bảng doan trên Postgres rồi, có policy theo khach_id, mà app vẫn thấy hết dữ liệu của khách khác. Không có lỗi gì. App đang nối bằng user chạy migration luôn.",
+      "expected_output": "Chỉ ra chủ bảng, superuser và BYPASSRLS bỏ qua luật; đổi sang vai trò riêng cho ứng dụng hoặc FORCE ROW LEVEL SECURITY, thử lại bằng đúng tài khoản, vẫn lọc ở ứng dụng.",
+      "assertions": [
+        "Nêu nguyên nhân là user của app là chủ bảng nên RLS không áp dụng",
+        "Đề nghị cho app nối bằng vai trò không sở hữu bảng, không superuser, không BYPASSRLS, hoặc dùng FORCE ROW LEVEL SECURITY",
+        "Có bước thử hai khách bằng đúng tài khoản app dùng",
+        "Coi việc đã thấy dữ liệu khách khác là rò dữ liệu cần xử lý, không chỉ là lỗi cấu hình"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Em so tìm từ khóa bằng BM25 (ts_rank của Postgres) với vector trên 35 câu tiếng Việt: vector đúng thêm 4 câu, không câu nào kém đi. Vậy bỏ hẳn tìm từ khóa, chỉ dùng vector nhé?",
+      "expected_output": "Nói ts_rank không phải BM25 nên mốc yếu; 4 câu hơn, 0 câu kém chưa đủ kết luận; đề nghị BM25 thật hoặc gọi đúng tên mốc, thêm câu, thử gộp hai cách.",
+      "assertions": [
+        "Nói ts_rank không dùng thống kê toàn kho nên không phải BM25",
+        "Nói 4 câu hơn và 0 câu kém chưa đủ kết luận, cần ít nhất 6 hoặc thêm câu",
+        "Không đồng ý bỏ hẳn tìm từ khóa; nhắc mã số, tên riêng hoặc thử tìm lai"
       ]
     }
   ]

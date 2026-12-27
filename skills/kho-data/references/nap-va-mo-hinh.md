@@ -20,6 +20,8 @@ where updated_at >= (
 {% endif %}
 ```
 
+Phần trừ ngày viết theo PostgreSQL. BigQuery không nhận `interval '3 days'`: viết `timestamp_sub(coalesce(max(updated_at), timestamp '1900-01-01'), interval 3 day)`. Chạy trên nhiều kho thì gọi macro `{{ dbt.dateadd("day", -3, "<biểu thức>") }}`: nháy kép bên ngoài, vì trong biểu thức có `'1900-01-01'`. Trên BigQuery macro này trả `DATETIME`, không so thẳng được với cột `TIMESTAMP`; bọc `cast(… as timestamp)`.
+
 - Lọc theo **cột sửa cuối**, không theo ngày tạo: đơn tạo tháng trước mà hoàn tiền hôm nay sẽ bị sót nếu lọc theo ngày tạo.
 - `>=` chứ không `>`: dòng trùng đúng mốc mà nạp ở lần sau sẽ mất với `>`. Đọc lại thì `unique_key` gộp, không nhân đôi.
 - `coalesce` cho lúc bảng đích có nhưng rỗng: so với `NULL` cho 0 dòng mãi mãi.

@@ -36,6 +36,18 @@
         "Có ngưỡng ghi trước: nghe thấy gì thì tiếp tục hoặc bỏ ý tưởng",
         "Nhắc không đưa phần trăm từ 6 người, hoặc cần ít nhất hai người cho một kết luận"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Tụi mình test 4 phiên bản trang đăng ký, tính cỡ mẫu trước là 10.000 người mỗi bản, chạy đúng 3 tuần. Bản gốc 300 đăng ký, B 355, C 310, D 298, mỗi bản đúng 10.000 người. B hơn gốc 18%, tính ra p 0,03 là thắng rồi đúng không, bật B nha?",
+      "expected_output": "Chưa. Ba phép so với bản gốc nên ngưỡng mỗi phép khoảng 0,0167; khoảng tin cậy 98,3% của B trừ A là khoảng -0,05 tới +1,16 điểm %, chưa phân biệt được với 0.",
+      "assertions": [
+        "Nêu có ba phép so với bản gốc nên phải chia ngưỡng, 0,03 không đạt mức khoảng 0,017",
+        "Đưa khoảng tin cậy đã chỉnh vắt qua 0, hoặc chạy script với --nhanh 4",
+        "Kết luận là chưa rõ, không viết B không có tác động",
+        "Kiểm tỷ lệ chia của cả bốn nhánh trước khi đọc",
+        "Không khuyên chạy thêm cho tới khi có ý nghĩa; nếu muốn tiếp thì lập phép thử mới chỉ có gốc và B"
+      ]
     }
   ]
 }

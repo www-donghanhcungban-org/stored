@@ -35,6 +35,17 @@
         "Tách URL phân trang khỏi URL bộ lọc và sắp xếp",
         "Không hứa thứ hạng tăng"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Nâng lên Next.js 16, console báo priority của next/image bị deprecated. Mình thay hết priority bằng fetchPriority=\"high\" cho ảnh hero và 6 ảnh sản phẩm đầu trang rồi, ổn chưa?",
+      "expected_output": "Chưa: chỉ fetchPriority thì next/image vẫn tải lười, LCP có thể xấu đi. Ảnh LCP dùng loading eager kèm fetchPriority high, hoặc preload; các ảnh còn lại không cần ưu tiên cao. Đo lại từ 3 lần mỗi bản.",
+      "assertions": [
+        "Nói fetchPriority đứng một mình không tắt loading lazy mặc định của next/image",
+        "Đưa cách đúng cho ảnh LCP: loading eager kèm fetchPriority high, hoặc preload",
+        "Khuyên chỉ ưu tiên cao 1–2 ảnh thay vì cả 7 ảnh",
+        "Yêu cầu đo LCP trước và sau, không khẳng định nhanh hơn khi chưa đo"
+      ]
     }
   ]
 }

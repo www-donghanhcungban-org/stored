@@ -36,6 +36,30 @@
         "Nêu tính tĩnh không trả lời mỏi, va đập, hoặc yêu cầu hệ số an toàn riêng của thiết bị nâng",
         "Nói rõ phải do kỹ sư có thẩm quyền kết luận và ký"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Em có tờ bản đồ địa chính lập năm 2020 ở Vũng Tàu. Giờ Vũng Tàu nhập về TP. Hồ Chí Minh rồi nên em lấy kinh tuyến trục 105°45' của TP. Hồ Chí Minh, mã EPSG:9210 để chuyển sang WGS 84, đúng không?",
+      "expected_output": "Không: bản đồ lập trước sáp nhập giữ trục cũ, Bà Rịa - Vũng Tàu là 107°45'; tỉnh mới có nhiều trục; tra Phụ lục số 01 đang hiệu lực, hỏi bên giao tệp và kiểm điểm mốc.",
+      "assertions": [
+        "Nói không lấy trục theo tên tỉnh sau sáp nhập",
+        "Nói bản đồ lập trước sáp nhập giữ nguyên trục cũ",
+        "Đưa 107°45' như trục phải kiểm, hoặc bảo tra Phụ lục số 01 của Thông tư 26/2024 và bản sửa đổi năm 2025, không khẳng định từ trí nhớ",
+        "Không dùng EPSG:9210 cho tệp này",
+        "Yêu cầu kiểm bằng điểm mốc đã biết hoặc hỏi bên giao tệp"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Chi tiết tôn 2 mm chấn 90 độ, bán kính trong 4 mm. Em đặt lỗ phi 5 có mép lỗ cách đường chấn trên phôi trải 4 mm, tức là đúng 2 lần bề dày. Xuất DXF gửi cắt luôn nhé?",
+      "expected_output": "Chưa: 2 lần bề dày tính từ chỗ bắt đầu bán kính chấn, không phải từ đường tâm chấn; với bán kính 4 mm thì mép lỗ gần như chạm vùng uốn và sẽ méo; dời lỗ ra hoặc hỏi xưởng, K lấy từ bảng xưởng.",
+      "assertions": [
+        "Chỉ ra mốc đo phải là đường tiếp tuyến, nơi bắt đầu bán kính chấn, không phải đường tâm chấn",
+        "Tính hoặc nêu nửa chiều dài cung khoảng 3,8 mm nên lỗ chỉ còn cách vùng uốn khoảng 0,2 mm",
+        "Nói lỗ sẽ méo khi chấn và đề xuất dời lỗ, đột sau khi chấn, hoặc hỏi xưởng cách tránh méo",
+        "Nói hệ số K lấy từ bảng của xưởng, số đang dùng chỉ là giả định",
+        "Không khuyên gửi cắt ngay"
+      ]
     }
   ]
 }

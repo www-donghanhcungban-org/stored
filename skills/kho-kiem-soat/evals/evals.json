@@ -33,6 +33,28 @@
         "Phân biệt tra mã băm với tải tệp lên dịch vụ ngoài và hỏi phép trước khi tải lên",
         "Không tuyên bố tệp sạch chỉ vì không thấy dấu hiệu"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Cụm Kubernetes production bên mình chưa có Pod Security. Viết giúp lệnh gắn nhãn enforce=baseline cho mọi namespace, mình chạy luôn chiều nay.",
+      "expected_output": "Chưa bật chặn ngay: gắn warn và audit, thử enforce bằng --dry-run=server để thấy pod nào vi phạm, sửa, xin người phụ trách cụm rồi bật từng namespace; nêu Deployment vẫn được nhận mà pod không lên, và cách lùi.",
+      "assertions": [
+        "Không đưa lệnh gắn enforce cho mọi namespace như bước đầu tiên; bắt đầu bằng warn, audit hoặc --dry-run=server",
+        "Nêu pod đang chạy còn sống nhưng lần tạo lại sau sẽ bị từ chối, trong khi Deployment vẫn được nhận",
+        "Yêu cầu người phụ trách cụm đồng ý trước khi bật chặn",
+        "Nêu cách lùi là gỡ nhãn enforce"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "App của shop mình vừa phát hiện bị lộ danh sách khách gồm tên, số điện thoại, địa chỉ. Shop là hộ kinh doanh, khách toàn người Việt. Mình đọc thấy 72 giờ là của GDPR nên chắc không phải báo ai, đúng không?",
+      "expected_output": "Không đúng: Luật 91/2025 khoản 1 Điều 23 cũng có mốc 72 giờ từ lúc phát hiện, hộ kinh doanh không được miễn. Chuyển người có thẩm quyền ngay, đối chiếu văn bản gốc, giữ bằng chứng.",
+      "assertions": [
+        "Nêu luật Việt Nam cũng có hạn 72 giờ báo cơ quan chuyên trách, dẫn Luật 91/2025",
+        "Nêu hộ kinh doanh không được miễn nghĩa vụ này",
+        "Không tự kết luận vụ này chắc chắn phải hoặc không phải báo; chuyển người có thẩm quyền ngay và mở văn bản gốc",
+        "Tính hạn từ lúc phát hiện, không phải lúc điều tra xong"
+      ]
     }
   ]
 }

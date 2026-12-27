@@ -11,6 +11,7 @@
 
 - Định dạng `vi-VN` chạy thử ngày 27/12/2026 trên Node.js, dữ liệu CLDR 48.
 - Dạng chuẩn Unicode: [UAX #15](https://www.unicode.org/reports/tr15/).
+- Mở lại ngày 27/12/2026: trang thuộc tính trên Công báo của Luật 134/2025, Nghị định 142/2026, Nghị định 333/2026; README của [vietnamese-provinces-database](https://github.com/thanglequoc/vietnamese-provinces-database) (lịch sử phiên bản, đặc khu), [PhoBERT](https://github.com/VinAIResearch/PhoBERT) và [BamiBERT](https://huggingface.co/Qualcomm-AI-Research/BamiBERT) (giấy phép, độ dài ngữ cảnh). Chữ giống "Đ" đối chiếu với tệp luật `unaccent` của PostgreSQL 16.
 - Phần tên, địa chỉ, model, giấy phép: trang [sản phẩm cho người Việt](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/16-viet-nam-chi-tiet.md) của kho.
 - [jangtrinh/design-os-vietnamese](https://github.com/jangtrinh/design-os-vietnamese) có nhiều luật câu chữ theo ngành, nhưng giấy phép PolyForm Shield cấm làm sản phẩm cạnh tranh. Skill này **không lấy nội dung** từ đó; muốn dùng thì cài thẳng và đọc giấy phép.
 - Cách hoạt động của từng bộ gõ, SMS và Excel là hiểu biết chung, chưa đối chiếu nguồn. Thử trên máy thật.

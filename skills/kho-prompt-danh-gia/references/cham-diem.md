@@ -53,6 +53,7 @@ Chỉ đưa thứ cần cho tiêu chí đó. Tiêu chí về giọng thì không
 2. Hai người chấm riêng 20 ca. Họ lệch nhau nhiều thì tiêu chí chưa rõ, sửa định nghĩa trước.
 3. Chia nhãn: 10–20% làm ví dụ, 40–45% để chỉnh, 40–45% khóa lại (evals-skills).
 4. Chạy `python3 scripts/do_giam_khao.py nhan.jsonl` trên phần chỉnh. Script liệt kê ca đạt oan và trượt oan. Đạt oan thì siết định nghĩa Hỏng; trượt oan thì làm rõ Đạt.
+   Ca máy trả `khong_du_can_cu`, trả rác hoặc hết giờ thì **đừng xóa**: chạy script hai lần, lần một ghi mọi ca đó là hỏng, lần hai ghi là đạt, làm giống nhau ở cả tệp nhãn lẫn tệp `--chay-that`. Chỉ tính là qua mức khi cả hai lần đều qua; báo cả hai tỷ lệ và số ca này.
 5. Qua mức mới chạy phần khóa **một lần**, và báo số đó.
 
 Mức: nhắm trên 0,9 cả hai, dưới 0,8 thì không dùng (evals-skills). Không tới mức thì: đổi model chấm mạnh hơn, chẻ tiêu chí, hoặc giữ người chấm. Hạ mức cho qua là bỏ luôn cổng; model chấm dưới mức chỉ được gợi ý.

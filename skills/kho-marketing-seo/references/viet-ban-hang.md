@@ -43,7 +43,7 @@ Câu đã bỏ hay lẻn về theo bốn đường:
 
 Theo bộ kiểm vn-law-check (dẫn nguồn thứ cấp cho Thông tư 12/2026); đối chiếu văn bản gốc trước khi chạy, cách tra ở `kho-viet-nam`:
 
-- "Nhất", "duy nhất", "tốt nhất", "số một" và từ tương tự: cần tài liệu hợp pháp chứng minh, là khảo sát của tổ chức nghiên cứu thị trường hoặc giải thưởng, và ghi tên, số, ngày của tài liệu ngay trong quảng cáo. Tính cả title, banner, thẻ meta.
+- "Nhất", "duy nhất", "tốt nhất", "số một", "dẫn đầu" và từ tương tự, kể cả chữ nước ngoài như "No.1", "best": cần tài liệu hợp pháp chứng minh, là khảo sát của tổ chức nghiên cứu thị trường, hoặc giải thưởng, cuộc thi quy mô toàn quốc, khu vực, quốc tế, và ghi tên, số, ngày của tài liệu ngay trong quảng cáo. Tài liệu hết hạn thì gỡ câu đó. Tính cả title, banner, thẻ meta.
 - Bài tài trợ phải có dấu hiệu nhận biết. Người có ảnh hưởng phải báo là quảng cáo **trước và trong khi** quảng cáo, và không giới thiệu thứ mình chưa dùng hoặc chưa hiểu rõ.
 - Thực phẩm bảo vệ sức khỏe có câu khuyến cáo bắt buộc. Thuốc, mỹ phẩm, thiết bị y tế cần giấy tờ lưu hành.
 - Đồng ý điều khoản không gộp với đồng ý nhận quảng cáo.

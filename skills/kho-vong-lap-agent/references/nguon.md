@@ -14,6 +14,8 @@
 
 Đã đọc nhưng không dùng: `ruinosus/dress-rehearsal` (diễn tập sự cố, khác chủ đề).
 
+Hook dừng, trần 8 lần chặn và cách `/goal` kết thúc khi chạm trần: tài liệu Claude Code, trang [hooks](https://code.claude.com/docs/en/hooks), [hooks-guide](https://code.claude.com/docs/en/hooks-guide), [goal](https://code.claude.com/docs/en/goal), đọc 27/12/2026.
+
 Chỗ các nguồn trái nhau và cách chọn:
 
 - Chững lại: pstack bảo tiếp tục tìm cách, gstack và planning-with-files đặt trần. Chọn: đổi cách một lần, trần luôn thắng.

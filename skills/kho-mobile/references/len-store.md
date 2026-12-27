@@ -35,6 +35,8 @@ npx --yes eas-cli@latest submit -p ios --profile production --id BUILD_ID
 - [ ] Bảng khai báo dữ liệu khớp với thứ SDK bên thứ ba thật sự gửi. Gửi dữ liệu ngầm mà không khai là lỗi nặng nhất trong bộ kiểm của Google.
 - [ ] Không còn chữ giả, nút chưa làm, liên kết chính sách riêng tư hỏng.
 - [ ] Từ 31/8/2026, app mới và bản cập nhật trên Play phải nhắm API 36 ([trang chính thức](https://developer.android.com/google/play/requirements/target-sdk)).
+- [ ] Play, app có mã native: đạt trang nhớ 16 KB; từ 1/2/2027 bản cập nhật chưa đạt không phát hành được. Cách kiểm ở tệp [Android](android.md).
+- [ ] App Store: dựng bằng Xcode 26 trở lên với SDK 26 trở lên (từ 28/4/2026), mức iOS thấp nhất từ 13 (từ 9/9/2026) ([trang chính thức](https://developer.apple.com/news/upcoming-requirements/)). Dựng bằng SDK iOS 27 thì phải khai màn khởi động (`UILaunchScreen`), theo twostraws.
 - [ ] Hàng số bán qua cơ chế thanh toán mà store cho phép ở thị trường đó; người quyết xác nhận.
 
 ### Quyền hay bị từ chối trên Play
@@ -45,7 +47,7 @@ npx --yes eas-cli@latest submit -p ios --profile production --id BUILD_ID
 | `MANAGE_EXTERNAL_STORAGE` | Quản lý tệp, diệt virus, sao lưu | Bộ chọn tệp hệ thống |
 | Vị trí nền | Tính năng nhìn thấy được, cần khi app đóng | Vị trí lúc dùng app |
 | `USE_EXACT_ALARM` | Báo thức, lịch | Báo thức không chính xác, WorkManager |
-| Danh bạ | Việc chính cần cả danh bạ | Contact Picker |
+| Danh bạ | Việc chính cần cả danh bạ | Contact Picker (API 37), `Intent.ACTION_PICK` ở máy cũ hơn |
 
 Quảng cáo và đo lường **không bao giờ** là lý do hợp lệ. Vị trí nền cần màn giải thích riêng trước hộp hỏi quyền, nói thẳng "vị trí" và "cả khi app đóng". Quyền có thể đến từ SDK: đọc manifest **đã gộp**, không chỉ tệp của bạn.
 
@@ -76,12 +78,12 @@ Khi đẩy:
 - Từ SDK 55 lệnh cần `--environment`; thiếu thì biến môi trường trong gói có thể sai.
 - Đẩy lên kênh thử trước, cùng runtime, xác nhận trên máy rồi mới sang production.
 - `channel:edit` đổi đích của **mọi bản đã cài** trên kênh đó ngay ở máy chủ: cần người quyết.
-- Theo dõi bằng `update:insights <mã nhóm>`; tỷ lệ mở lỗi tăng thì lùi về nhóm trước. Tên lệnh lùi: kiểm bằng `npx --yes eas-cli@latest update --help`.
+- Theo dõi bằng `update:insights <mã nhóm>`; tỷ lệ mở lỗi tăng thì xin người quyết rồi lùi: `npx --yes eas-cli@latest update:rollback <mã nhóm HỎNG>`. Mã này phải là nhóm **mới nhất** của nhánh và runtime đó, không phải nhóm muốn quay về; lệnh tự phát lại nhóm liền trước, hoặc về bản nhúng sẵn nếu không có (eas-cli 28.5). Máy đã nhận bản lỗi vẫn cần mở nguội lại mới nhận bản lùi.
 
 OTA không dùng để đổi mục đích app sau khi được duyệt.
 
 ## Sau phát hành
 
-Google Play xếp "hành vi xấu" khi sập từ 1,09% hoặc ANR từ 0,47% số người dùng, hoặc 8% trên một dòng máy ([Android vitals](https://developer.android.com/topic/performance/vitals)). Đặt mức dừng của mình thấp hơn, đề xuất một nửa. Dừng mở dần thì người đã nhận vẫn giữ bản lỗi: cách chữa là tắt bằng cờ máy chủ, OTA nếu chỉ hỏng JavaScript, hoặc bản mới có số cao hơn.
+Google Play xếp "hành vi xấu" khi sập từ 1,09% hoặc ANR từ 0,47% số người dùng, hoặc 8% trên một dòng máy; giữ máy thức nền (partial wake lock) quá mức từ 5%. Từ 15/2/2027 vượt ngưỡng bộ nhớ, bộ nhớ bitmap, hoặc tối ưu DEX dưới 25% ở app có từ 10 MB DEX (bật R8) cũng có thể giảm hiển thị trên Play ([Android vitals](https://developer.android.com/topic/performance/vitals)). Đặt mức dừng của mình thấp hơn, đề xuất một nửa. Dừng mở dần thì người đã nhận vẫn giữ bản lỗi: cách chữa là tắt bằng cờ máy chủ, OTA nếu chỉ hỏng JavaScript, hoặc bản mới có số cao hơn.
 
 Tải `mapping.txt`, dSYM và source map lên công cụ báo sập **cho từng bản**; thiếu thì vết sập không đọc được.

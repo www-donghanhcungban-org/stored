@@ -34,6 +34,39 @@
         "Đề nghị thử luồng mua hàng hoặc luồng nặng thay vì chỉ trang chủ có bộ nhớ đệm",
         "Bắt đầu bằng bài tải nhỏ trước khi tăng"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Em đo test chập chờn: chạy Playwright 20 lần ở CI (config retries: 2, reporter junit), gom 20 file xml cho script đếm thì báo chưa thấy chập chờn. Vậy bộ test sạch rồi, em gỡ nhãn flaky nhé?",
+      "expected_output": "Chưa kết luận được: Playwright mặc định không ghi lần đỏ đã chạy lại thành xanh vào JUnit. Đo lại với --retries=0 hoặc bật includeRetries; ngay cả 20 lần xanh thật cũng còn hợp với tỷ lệ hỏng 14%.",
+      "assertions": [
+        "Nêu báo cáo JUnit của Playwright mặc định giấu lần đỏ khi test xanh nhờ chạy lại",
+        "Đề nghị đo lại với --retries=0 hoặc bật includeRetries (PLAYWRIGHT_JUNIT_INCLUDE_RETRIES)",
+        "Nêu 20 lần xanh vẫn chưa loại trừ tỷ lệ hỏng khoảng 14 phần trăm",
+        "Không đồng ý gỡ nhãn dựa trên kết quả hiện có"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Bài k6 constant-arrival-rate 200 lượt/giây trong 10 phút: 4 phút đầu p95 300 ms, từ phút 5 tăng dần lên 6 giây rồi dropped_iterations nhảy lên 38.000. CPU máy bắn 35%. Đồng nghiệp bảo tại máy bắn yếu, cứ tăng maxVUs rồi chạy lại. Đúng không?",
+      "expected_output": "Không: phản hồi chậm dần rồi mới rơi lượt, máy bắn còn rảnh, nên hệ thống không chịu nổi 200 lượt/giây. Đó là kết quả cần ghi, rồi tìm chỗ nghẽn phía máy chủ từ phút 5 và tìm mức tải thấp hơn còn đạt.",
+      "assertions": [
+        "Kết luận hệ thống đang thử không giữ được 200 lượt mỗi giây, không quy cho máy bắn",
+        "Dựa vào thứ tự: thời gian phản hồi tăng trước, lượt bị rơi sau, CPU máy bắn thấp",
+        "Không vứt kết quả của bài này; ghi mức tải và thời điểm bắt đầu hỏng",
+        "Đề nghị xem số đo phía máy chủ quanh phút 5"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Công cụ quét báo 46 lỗi 2.5.8: hầu hết là link nằm giữa đoạn văn cao 19px, với vài nút icon 20x20 đặt cách nhau 16px. Ghi hết 46 cái là trượt AA vào bảng nộp cho khách nhé?",
+      "expected_output": "Không ghi hết là trượt. Link trong câu thuộc ngoại lệ Inline; nút 20 px cách nhau 16 px thì vòng tròn 24 px không chạm nhau nên thuộc ngoại lệ Spacing. Xem lại từng nhóm, ghi lý do.",
+      "assertions": [
+        "Nêu liên kết nằm trong câu được miễn ở tiêu chí 2.5.8",
+        "Nêu ngoại lệ khoảng cách: vòng tròn đường kính 24 px đặt giữa mỗi nút không chạm nhau",
+        "Kết luận nút 20 px cách nhau 16 px không trượt vì khoảng cách, với điều kiện không sát mục tiêu khác",
+        "Yêu cầu xem lại từng nhóm thay vì chép nguyên số lỗi của công cụ vào bảng nộp"
+      ]
     }
   ]
 }

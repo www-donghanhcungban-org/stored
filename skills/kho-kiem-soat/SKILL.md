@@ -1,6 +1,6 @@
 ---
 name: kho-kiem-soat
-description: "Chấm hệ thống theo chuẩn và biến luật thành mã: lập bảng kiểm ASVS, OSPS, trước phát hành; so mã với đặc tả; viết và thử luật OPA/Rego, Cedar, Cerbos, Gatekeeper, conftest, Terraform Policy, Semgrep; rà theo luật Việt Nam, GDPR, PCI DSS, ISO; đọc tệp chạy hoặc APK lạ mà không chạy nó. Dùng khi nói 'khách đòi bảng ASVS', 'web mình có đúng luật chưa', 'viết luật chặn trong CI', 'luật sao không bắt được', 'ai được làm gì', 'tệp exe này có an toàn không'. Tìm và vá lỗ hổng, thu hồi khóa lộ là việc của kho-bao-mat. Keywords: ASVS, compliance, policy as code, OPA, Rego, Cedar, Cerbos, Gatekeeper, PDPL, GDPR, PCI, SBOM, YARA, jadx, static triage."
+description: "Chấm hệ thống theo chuẩn và biến luật thành mã: lập bảng kiểm ASVS, OSPS, trước phát hành; so mã với đặc tả; viết và thử luật OPA/Rego, Cedar, Cerbos, Gatekeeper, conftest, Terraform Policy, Semgrep; rà theo luật Việt Nam, GDPR, PCI DSS, ISO; đọc tệp chạy hoặc APK lạ mà không chạy nó. Dùng khi nói 'khách đòi bảng ASVS', 'web mình có đúng luật chưa', 'viết luật chặn trong CI', 'luật sao không bắt được', 'tệp exe này có an toàn không'. Tìm và vá lỗ hổng, thu hồi khóa lộ dùng kho-bao-mat; chỉ tra, dẫn một điều luật dùng kho-viet-nam. Keywords: ASVS, compliance, policy as code, OPA, Rego, Cedar, Cerbos, Gatekeeper, PDPL, GDPR, PCI, SBOM, YARA, static triage."
 ---
 
 # Bảng kiểm, luật thành mã, tuân thủ, tệp lạ

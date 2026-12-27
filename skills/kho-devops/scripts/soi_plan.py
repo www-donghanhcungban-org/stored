@@ -6,10 +6,13 @@
     python3 soi_plan.py --tu-kiem
 
 Chỉ in địa chỉ và tên thuộc tính, không in giá trị. Mã thoát: 0 không có mục
-CHẶN, 1 có mục CHẶN, 2 không đọc được. Không thấy gì KHÔNG có nghĩa là an toàn.
+CHẶN, 1 có mục CHẶN, 2 không đọc được. Không thấy gì KHÔNG có nghĩa là an toàn:
+khối lồng nhau (luật hết hạn, versioning) và giá trị chưa biết lúc lập kế hoạch
+không được soi.
 """
 
 import argparse
+import ipaddress
 import json
 import re
 import sys
@@ -25,41 +28,56 @@ GIU_DU_LIEU = re.compile(
     r"|kubernetes_namespace|database_cluster|droplet_snapshot|_volume$)"
 )
 
-# Đổi tại chỗ nhưng áp lại mã cũ không hoàn tác được: (thuộc tính, điều kiện, lời báo).
+CUM_K8S = r"(eks|kubernetes|container)_cluster$"
+MAY_CSDL = r"(postgresql|mysql|mariadb)\w*_server$|database_cluster$"
+LOI_BAN_CSDL = "đổi bản chính của CSDL, không hạ lại được"
+LOI_BAN_K8S = (
+    "nâng bản Kubernetes, thường không lùi được (EKS: một bản nhỏ, trong 7 ngày)"
+)
+
+# Đổi tại chỗ nhưng áp lại mã cũ không hoàn tác được:
+# (thuộc tính, loại tài nguyên, điều kiện nhận giá trị trước, sau, tên máy CSDL; lời báo).
 MOT_CHIEU = [
     (
         "backup_retention_period",
-        lambda a, b: so(b) == 0 and so(a) not in (None, 0),
-        "xóa backup tự động",
+        "",
+        lambda a, b, _: giam(a, b) or (so(b) == 0 and so(a) not in (None, 0)),
+        "xóa backup tự động cũ hơn hạn mới; về 0 là xóa hết",
     ),
     (
         "retention_in_days",
-        lambda a, b: giam(a, b) or (so(a) == 0 and (so(b) or 0) > 0),
+        "",
+        lambda a, b, _: giam(a, b) or (so(a) == 0 and (so(b) or 0) > 0),
         "xóa nhật ký cũ hơn",
     ),
-    (
-        "engine_version",
-        lambda a, b: chinh(a) != chinh(b),
-        "nâng bản chính, không hạ lại được",
-    ),
+    ("engine_version", "", lambda a, b, may: khac_ban(a, b, may), LOI_BAN_CSDL),
+    ("version", MAY_CSDL, lambda a, b, may: khac_ban(a, b, may), LOI_BAN_CSDL),
+    ("database_version", "", lambda a, b, _: bool(a and b), LOI_BAN_CSDL),
+    ("version", CUM_K8S, lambda a, b, _: khac_ban(a, b, "k8s"), LOI_BAN_K8S),
+    ("kubernetes_version", "", lambda a, b, _: khac_ban(a, b, "k8s"), LOI_BAN_K8S),
+    ("min_master_version", "", lambda a, b, _: khac_ban(a, b, "k8s"), LOI_BAN_K8S),
     (
         "allocated_storage",
-        lambda a, b: (so(b) or 0) > (so(a) or 0),
+        "",
+        lambda a, b, _: (so(b) or 0) > (so(a) or 0),
         "ổ chỉ tăng, không thu lại được",
     ),
     (
         "deletion_protection",
-        lambda a, b: a is True and b is not True,
+        "",
+        lambda a, b, _: a is True and b is not True,
         "gỡ khóa chống xóa",
     ),
     (
         "skip_final_snapshot",
-        lambda a, b: a is not True and b is True,
+        "",
+        lambda a, b, _: a is not True and b is True,
         "xóa sau này sẽ không có bản chụp cuối",
     ),
     (
         "force_destroy",
-        lambda a, b: a is not True and b is True,
+        "",
+        lambda a, b, _: a is not True and b is True,
         "cho phép xóa cả khi còn dữ liệu",
     ),
 ]
@@ -76,20 +94,128 @@ def giam(a, b):
     return so(a) is not None and so(b) is not None and 0 < so(b) < so(a)
 
 
-def chinh(x):
-    return str(x).split(".")[0]
+def ban_chinh(x, may):
+    """Phần số làm nên bản chính: PostgreSQL 15.4 → 15, MySQL 8.4.3 → 8.4, MariaDB 10.11.6 → 10.11."""
+    phan = re.findall(r"\d+", str(x or ""))
+    if ten := re.match(r"[A-Za-z]{2,}", str(x or "")):  # OpenSearch_2.11
+        return [ten[0].lower(), *phan[:1]]
+    if re.search(r"redis|valkey", may):
+        mot_so = True
+    elif re.search(r"postgres|^pg$", may) or (not may and len(phan) <= 2):
+        mot_so = bool(phan) and int(phan[0]) >= 10
+    else:
+        mot_so = False
+    return phan[:1] if mot_so else phan[:2]
 
 
-def mo_ra_ngoai(x):
+def khac_ban(a, b, may):
+    """So phần chung, vì mã có thể chỉ ghi '8.0' còn bản thật là '8.0.39'."""
+    a, b = ban_chinh(a, may), ban_chinh(b, may)
+    n = min(len(a), len(b))
+    return a[:n] != b[:n]
+
+
+TUONG_LUA = re.compile(r"security_group|security_rule|secgroup|firewall|network_acl")
+KHOI_VAO = ("ingress", "inbound_rule", "inbound", "security_rule", "rule")
+KHOI_RA = ("egress", "outbound_rule", "outbound")
+# Đổi mấy thuộc tính này không làm luật mở thêm.
+KHONG_XET = {
+    "description",
+    "name",
+    "id",
+    "arn",
+    "tags",
+    "tags_all",
+    "timeouts",
+    "priority",
+    "rule_no",
+    "rule_number",
+    "security_group_rule_id",
+}
+
+
+def la_nguon_mo(x, khoa):
+    """Một chuỗi có nghĩa là 'từ bất kỳ đâu' hay không."""
+    if not isinstance(x, str):
+        return False
+    if x.lower() in ("*", "any", "internet"):  # Azure; ở đích và cổng thì '*' vô hại
+        return khoa.startswith("source") and "address" in khoa
+    try:
+        # /1 cũng tính: hai dải /1 cộng lại là cả internet
+        return "/" in x and ipaddress.ip_network(x, strict=False).prefixlen <= 1
+    except ValueError:
+        return False
+
+
+def co_nguon_mo(x, khoa=""):
     if isinstance(x, dict):
-        return any(mo_ra_ngoai(v) for v in x.values())
+        dau, cuoi = x.get("start_ip_address"), x.get("end_ip_address")
+        try:  # tường lửa của CSDL Azure khai bằng dải địa chỉ
+            if (
+                int(ipaddress.ip_address(cuoi)) - int(ipaddress.ip_address(dau))
+                >= 2**31
+            ):
+                return True
+        except ValueError:
+            pass
+        return any(
+            co_nguon_mo(v, k)
+            for k, v in x.items()
+            if not k.startswith(("dest", *KHOI_RA))
+        )
     if isinstance(x, list):
-        return any(mo_ra_ngoai(v) for v in x)
-    return x in ("0.0.0.0/0", "::/0")
+        return any(co_nguon_mo(v, khoa) for v in x)
+    return la_nguon_mo(x, khoa)
+
+
+def cho_vao(luat):
+    """Luật chiều vào, loại cho phép, đang bật."""
+    chu = [str(luat.get(k) or "").lower() for k in ("direction", "type")]
+    if luat.get("egress") is True or any(c.startswith(("out", "egress")) for c in chu):
+        return False
+    viec = [str(luat.get(k) or "").lower() for k in ("access", "rule_action", "action")]
+    if any(v in ("deny", "drop", "reject", "block") for v in viec):
+        return False
+    return not (luat.get("deny") and not luat.get("allow")) and not luat.get("disabled")
+
+
+def gon(x):
+    """Bỏ phần không làm luật rộng ra, để đổi mô tả hay thêm một IP lẻ không bị báo là mở mới."""
+    if not isinstance(x, dict):
+        return x
+    ra = {}
+    for k, v in x.items():
+        if k in KHONG_XET or v in (None, "", [], {}):
+            continue
+        if isinstance(v, list) and all(isinstance(i, str) for i in v):
+            mo = sorted(i for i in v if la_nguon_mo(i, k))
+            if not mo and re.search(r"cidr|source|src|prefix_list", k):
+                continue
+            v = mo or sorted(v)
+        elif isinstance(v, list):
+            v = [gon(i) for i in v]
+        ra[k] = gon(v)
+    return ra
+
+
+def luat_mo(loai, x):
+    """Tập các luật vào đang mở cho cả internet của một tài nguyên."""
+    if "egress" in loai:
+        return set()
+    khoi = [k for k in KHOI_VAO if isinstance(x.get(k), list)]
+    if khoi or any(isinstance(x.get(k), list) for k in KHOI_RA):
+        cac = [d for k in khoi for d in x[k] if isinstance(d, dict)]
+    else:
+        cac = [x]  # tài nguyên tự nó là một luật
+    return {
+        json.dumps(gon(d), sort_keys=True) for d in cac if cho_vao(d) and co_nguon_mo(d)
+    }
 
 
 def soi(plan):
     """Trả (đếm hành động, danh sách (mức, địa chỉ, lời))."""
+    if not isinstance(plan, dict):
+        raise ValueError("không giống JSON của `show -json <tệp plan>`")
     if "resource_changes" not in plan and "planned_values" not in plan:
         raise ValueError("không giống JSON của `show -json <tệp plan>`")
     ra, dem = [], Counter()
@@ -143,6 +269,16 @@ def soi(plan):
                     + ("; giữ dữ liệu" if quy else ""),
                 )
             )
+        elif viec == {"create", "forget"}:
+            dem["tạo mới và bỏ cái cũ khỏi state"] += 1
+            ra.append(
+                (
+                    "CHẶN",
+                    dia_chi,
+                    "TẠO CÁI MỚI và bỏ cái cũ khỏi state: cái cũ vẫn chạy, vẫn tính tiền"
+                    + ("; dữ liệu không tự chuyển sang" if quy else ""),
+                )
+            )
         elif viec == {"forget"}:
             dem["bỏ khỏi state"] += 1
             ra.append(
@@ -154,27 +290,32 @@ def soi(plan):
             )
         elif viec == {"update"}:
             dem["sửa"] += 1
-            for cot, dung, loi in MOT_CHIEU:
-                if cot in truoc and not (
-                    isinstance(chua_biet, dict) and chua_biet.get(cot)
+            may = str(truoc.get("engine") or "").lower()
+            if not may and re.search(MAY_CSDL, loai):
+                may = loai
+            for cot, chi_loai, dung, loi in MOT_CHIEU:
+                if (
+                    cot not in truoc
+                    or not re.search(chi_loai, loai)
+                    or (isinstance(chua_biet, dict) and chua_biet.get(cot))
                 ):
-                    if truoc.get(cot) != sau.get(cot) and dung(
-                        truoc.get(cot), sau.get(cot)
-                    ):
-                        ra.append(("CHẶN", dia_chi, f"một chiều: {cot}, {loi}"))
+                    continue
+                a, b = truoc.get(cot), sau.get(cot)
+                if a != b and dung(a, b, may):
+                    ra.append(("CHẶN", dia_chi, f"một chiều: {cot}, {loi}"))
         elif viec == {"create"}:
             dem["tạo"] += 1
+        elif not viec or not viec <= {"no-op", "read"}:
+            dem["không rõ"] += 1
+            ten = ", ".join(sorted(map(str, viec))) or "(trống)"
+            ra.append(("CHẶN", dia_chi, f"hành động script chưa biết: {ten}; tự đọc"))
         if viec & {"create", "update"}:
-            if (
-                re.search(r"security_group|firewall|network_acl", loai)
-                and mo_ra_ngoai(sau)
-                and not mo_ra_ngoai(truoc)
-            ):
+            if TUONG_LUA.search(loai) and luat_mo(loai, sau) - luat_mo(loai, truoc):
                 ra.append(
                     (
                         "CHẶN",
                         dia_chi,
-                        "mở cho cả internet (0.0.0.0/0 hoặc ::/0); kiểm cổng nào",
+                        "mở thêm luật vào cho cả internet; kiểm cổng nào",
                     )
                 )
             if re.search(r"iam_|role_assignment|role_binding", loai):
@@ -212,10 +353,13 @@ def tu_kiem():
     )
     assert muc(mot("aws_instance", ["create", "delete"], {}, {}))[0][0] == "CHẶN"
     assert "XÓA" in muc(mot("aws_iam_user", ["delete"], {}, None))[0][1]
-    mot_chieu = lambda c, a, b: muc(mot("aws_db_instance", ["update"], {c: a}, {c: b}))  # noqa: E731
+    mot_chieu = lambda c, a, b, loai="aws_db_instance", **k: muc(  # noqa: E731
+        mot(loai, ["update"], {c: a, **k}, {c: b, **k})
+    )
     assert mot_chieu("backup_retention_period", 7, 0) and not mot_chieu(
         "backup_retention_period", 7, 14
     )
+    assert mot_chieu("backup_retention_period", 30, 1)
     assert mot_chieu("engine_version", "15.4", "16.1") and not mot_chieu(
         "engine_version", "15.4", "15.7"
     )
@@ -223,12 +367,122 @@ def tu_kiem():
         "0 ở CloudWatch là giữ mãi, đổi thành 30 là xóa bớt"
     )
     assert mot_chieu("deletion_protection", True, False)
-    sg = lambda a, b: muc(
-        mot("aws_security_group", ["update"], {"ingress": a}, {"ingress": b})
-    )  # noqa: E731
-    assert sg([], [{"cidr_blocks": ["0.0.0.0/0"]}]) and not sg(
-        [], [{"cidr_blocks": ["10.0.0.0/8"]}]
+    for a, b, may, bao in (
+        ("8.0.39", "8.4.3", "mysql", True),
+        ("8.0.39", "8.4.3", "", True),
+        ("8.0.39", "8.0.40", "mysql", False),
+        ("8.0", "8.0.39", "mysql", False),
+        ("10.6.14", "10.11.6", "mariadb", True),
+        ("11.4", "11.8", "mariadb", True),
+        ("9.5.25", "9.6.24", "postgres", True),
+        ("15.4", "15.7", "aurora-postgresql", False),
+        ("15.4", "16.1", "aurora-postgresql", True),
+        ("5.7.mysql_aurora.2.11.1", "8.0.mysql_aurora.3.04.0", "aurora-mysql", True),
+        ("7.0", "7.1", "redis", False),
+        ("OpenSearch_2.11", "OpenSearch_2.13", "", False),
+        ("OpenSearch_2.11", "OpenSearch_3.1", "", True),
+    ):
+        k = {"engine": may} if may else {}
+        assert bool(mot_chieu("engine_version", a, b, **k)) is bao, (a, b, may)
+    for loai, cot, a, b, bao in (
+        ("aws_eks_cluster", "version", "1.33", "1.34", True),
+        ("aws_eks_node_group", "version", "1.33", "1.34", False),
+        ("azurerm_kubernetes_cluster", "kubernetes_version", "1.32.4", "1.33.1", True),
+        ("google_container_cluster", "min_master_version", "1.32.4", "1.32.6", False),
+        ("azurerm_postgresql_flexible_server", "version", "14", "16", True),
+        ("azurerm_mysql_flexible_server", "version", "8.0.21", "8.4", True),
+        (
+            "google_sql_database_instance",
+            "database_version",
+            "POSTGRES_15",
+            "POSTGRES_17",
+            True,
+        ),
+        ("aws_lambda_layer_version", "version", "1", "2", False),
+    ):
+        assert bool(mot_chieu(cot, a, b, loai)) is bao, (loai, cot, a, b)
+
+    luat = lambda cong, *dai: {
+        "from_port": cong,
+        "to_port": cong,
+        "cidr_blocks": [*dai],
+    }  # noqa: E731
+    sg = lambda a, b: muc(  # noqa: E731
+        mot("aws_security_group", ["update"], {"egress": ra, **a}, {"egress": ra, **b})
     )
+    moi, ra = "0.0.0.0/0", [luat(0, "0.0.0.0/0")]
+    vao = lambda *x: {"ingress": [*x]}  # noqa: E731
+    assert sg(vao(), vao(luat(5432, moi))), "egress mở sẵn không được che ingress mới"
+    assert sg(vao(luat(443, moi)), vao(luat(443, moi), luat(22, moi)))
+    assert sg(vao(), vao(luat(22, "0.0.0.0/1", "128.0.0.0/1")))
+    assert not sg(vao(), vao(luat(22, "10.0.0.0/8")))
+    assert not sg(
+        vao(luat(443, moi)), vao({**luat(443, moi, "1.2.3.4/32"), "description": "a"})
+    )
+    assert not muc(
+        mot("aws_security_group", ["create"], None, {"ingress": [], "egress": ra})
+    )
+    az = {"direction": "Inbound", "access": "Allow", "source_address_prefix": "*"}
+    az_ra = {"destination_address_prefix": "*", "source_port_range": "*"}
+    for loai, x, bao in (
+        ("aws_security_group_rule", {"type": "ingress", **luat(22, moi)}, True),
+        ("aws_security_group_rule", {"type": "egress", **luat(22, moi)}, False),
+        ("aws_vpc_security_group_ingress_rule", {"cidr_ipv6": "::/0"}, True),
+        ("aws_vpc_security_group_egress_rule", {"cidr_ipv4": moi}, False),
+        ("aws_network_acl_rule", {"egress": True, "cidr_block": moi}, False),
+        ("aws_network_acl_rule", {"rule_action": "deny", "cidr_block": moi}, False),
+        ("azurerm_network_security_rule", {**az, **az_ra}, True),
+        (
+            "azurerm_network_security_rule",
+            {**az, "source_address_prefix": "Internet"},
+            True,
+        ),
+        ("azurerm_network_security_rule", {**az, "access": "Deny"}, False),
+        ("azurerm_network_security_rule", {**az, "direction": "Outbound"}, False),
+        (
+            "azurerm_network_security_rule",
+            {**az, **az_ra, "source_address_prefix": "10.0.0.0/8"},
+            False,
+        ),
+        ("azurerm_network_security_group", {"security_rule": [az]}, True),
+        (
+            "azurerm_mssql_firewall_rule",
+            {"start_ip_address": "0.0.0.0", "end_ip_address": "255.255.255.255"},
+            True,
+        ),
+        (
+            "google_compute_firewall",
+            {
+                "direction": "INGRESS",
+                "allow": [{"ports": ["22"]}],
+                "source_ranges": [moi],
+            },
+            True,
+        ),
+        (
+            "google_compute_firewall",
+            {"direction": "EGRESS", "destination_ranges": [moi]},
+            False,
+        ),
+        ("linode_firewall", {"inbound": [], "outbound": [{"ipv4": [moi]}]}, False),
+        ("linode_firewall", {"inbound": [{"ipv4": [moi]}], "outbound": []}, True),
+        (
+            "digitalocean_firewall",
+            {
+                "inbound_rule": [{"port_range": "22", "source_addresses": [moi]}],
+                "outbound_rule": [],
+            },
+            True,
+        ),
+    ):
+        assert bool(muc(mot(loai, ["create"], None, x))) is bao, (loai, x)
+    doi_cong = mot("aws_security_group_rule", ["update"], luat(443, moi), luat(22, moi))
+    assert muc(doi_cong), "luật đã mở mà đổi cổng là mở cổng mới"
+
+    for viec in (["create", "forget"], ["forget", "create"]):
+        assert "cái cũ vẫn chạy" in muc(mot("aws_instance", viec, {}, {}))[0][1]
+    assert "chưa biết" in muc(mot("aws_instance", ["hien-la"], {}, {}))[0][1]
+    assert muc(mot("aws_instance", ["read"], {}, {})) == []
     assert muc({"resource_changes": [], "complete": False})[0][0] == "CHẶN"
     assert (
         "ngoài mã"
@@ -236,12 +490,12 @@ def tu_kiem():
     )
     bi_mat = str(soi(mot("aws_db_instance", ["delete"], {"password": "hunter2"}, None)))
     assert "hunter2" not in bi_mat
-    try:
-        soi({"values": {}})
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("phải từ chối JSON của state")
+    for la in ({"values": {}}, None, [], "x", 1):
+        try:
+            soi(la)
+        except ValueError:
+            continue
+        raise AssertionError(f"phải từ chối {la!r}: không phải JSON của plan")
     print("tự kiểm đạt")
 
 
@@ -260,7 +514,7 @@ def main():
     try:
         with open(a.tep, encoding="utf-8-sig") as f:
             dem, ra = soi(json.load(f))
-    except (OSError, ValueError, AttributeError) as loi:
+    except (OSError, ValueError, AttributeError, TypeError) as loi:
         print(f"Không đọc được: {loi}", file=sys.stderr)
         return 2
     print("Tổng:", ", ".join(f"{n} {k}" for k, n in dem.items()) or "không đổi gì")

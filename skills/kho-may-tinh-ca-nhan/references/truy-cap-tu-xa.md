@@ -15,7 +15,7 @@ Mở cổng thẳng trên router là lựa chọn cuối. Địa chỉ khó đo�
 
 ## Tailscale
 
-- Tailnet mới **cho hết**, bỏ phần `acls` cũng cho hết. Muốn chặn thì phải viết luật rõ; danh sách `acls` rỗng mới là chặn hết ([mẫu](https://tailscale.com/kb/1192/acl-samples)). Cấu hình mới nên viết bằng grants theo khuyến nghị của họ.
+- Tailnet mới **cho hết**, bỏ phần `acls` cũng cho hết. Muốn chặn: mở tệp chính sách, xóa luật cho hết ở **cả hai** cú pháp (`grants` có `"src": ["*"], "dst": ["*"]`; `acls` có `"dst": ["*:*"]`) rồi viết luật hẹp thay vào. Hai phần [được phép nằm chung một tệp](https://tailscale.com/docs/features/access-control/grants), nên đừng tin mẫu chặn hết bằng `acls` rỗng ([mẫu](https://tailscale.com/kb/1192/acl-samples)) khi trong tệp còn `grants` cho hết. Cấu hình mới nên viết bằng grants theo khuyến nghị của họ.
 - Bắt đầu bằng luật: người nào, tới máy nào, cổng nào. Thử từ một thiết bị **không** được phép, phải bị từ chối.
 - `serve` chỉ trong tailnet; [`funnel` đưa ra internet công khai](https://tailscale.com/kb/1223/funnel). Cùng một cổng thì lệnh chạy sau thắng. Kiểm trạng thái sau khi đổi.
 - Khóa máy [mặc định hết hạn sau 180 ngày](https://tailscale.com/kb/1028/key-expiry), hết hạn là mất kết nối. Máy chủ không người trực: gắn tag khi đăng ký (tag tắt hết hạn) hoặc tắt riêng cho máy đó và ghi lại.
@@ -23,9 +23,15 @@ Mở cổng thẳng trên router là lựa chọn cuối. Địa chỉ khó đo�
 
 ## Điều khiển màn hình
 
-[RustDesk](https://github.com/rustdesk/rustdesk) với máy chủ của mình: cổng tối thiểu [21115–21117; 21118 và 21119 đóng nếu không dùng bản web](https://rustdesk.com/docs/en/self-host/rustdesk-server-oss/install/). Mật khẩu mạnh hoặc bấm đồng ý từng phiên. Người ngồi máy phải biết khi đang bị xem. Công ty thì có danh sách phần mềm được phép và chặn phần còn lại ([hướng dẫn của CISA](https://www.cisa.gov/resources-tools/resources/guide-securing-remote-access-software)).
+[RustDesk](https://github.com/rustdesk/rustdesk) với máy chủ của mình: cổng tối thiểu là [TCP 21115–21117 **và UDP 21116**](https://rustdesk.com/docs/en/self-host/) (thiếu UDP thì máy không đăng ký được); [21118 và 21119 đóng nếu không dùng bản web](https://rustdesk.com/docs/en/self-host/rustdesk-server-oss/install/). Bật `ufw` trên VPS thì cho phép cổng SSH đang dùng **trước** `ufw enable`; lệnh mẫu ở trang đó không có dòng này, chép nguyên dễ tự khóa mình ở ngoài. Mật khẩu mạnh hoặc bấm đồng ý từng phiên. Người ngồi máy phải biết khi đang bị xem. Công ty thì có danh sách phần mềm được phép và chặn phần còn lại ([hướng dẫn của CISA](https://www.cisa.gov/resources-tools/resources/guide-securing-remote-access-software)).
 
-Người dùng kể có "nhân viên ngân hàng", "công an", "hỗ trợ kỹ thuật" gọi bảo cài: đây là dấu hiệu lừa đảo. Khuyên cúp máy, gỡ phần mềm, ngắt mạng, gọi ngân hàng bằng số in trên thẻ.
+Người dùng kể có "nhân viên ngân hàng", "công an", "hỗ trợ kỹ thuật" gọi bảo cài: đây là dấu hiệu lừa đảo. Khuyên cúp máy. Đã lỡ cài thì theo thứ tự ([tắt máy để cắt phiên trước](https://www.oag.ca.gov/consumers/general/tech-support-scams), rồi mới dọn):
+
+1. **Ngắt mạng hoặc tắt máy ngay.** Gỡ phần mềm lúc còn mạng là để kẻ gian ngồi trong máy suốt lúc gỡ.
+2. Dùng điện thoại hay máy khác gọi ngân hàng bằng số in trên thẻ để khóa giao dịch.
+3. Đổi mật khẩu email, ngân hàng **từ máy khác**.
+4. Gỡ phần mềm điều khiển, quét mã độc. Chưa sạch thì không đăng nhập lại trên máy đó.
+5. Giữ ảnh chụp cuộc gọi, tin nhắn để trình báo.
 
 ## Mở một dịch vụ ra ngoài
 

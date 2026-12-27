@@ -69,11 +69,11 @@ export const options = {
 - Ngưỡng chung `http_req_duration` bị tệp tĩnh và API nhỏ kéo đẹp. Gắn `tags: { name }` cho từng hành động và đặt ngưỡng riêng.
 - `check()` của k6 không chờ Promise, mà Promise luôn đúng. Trong bài có trình duyệt, dùng bản biết chờ của `k6-utils` hoặc `await` trước.
 - Phản hồi 401, 404 có chủ ý làm vỡ `http_req_failed`. Khai trạng thái mong đợi cho đúng yêu cầu đó, không nới ngưỡng chung.
-- `dropped_iterations` khác 0: máy bắn không phát đủ tải, kết quả không dùng được.
+- `dropped_iterations` khác 0: k6 hết người ảo rảnh. Rơi ngay đầu bài mà phản hồi vẫn nhanh: thiếu `preAllocatedVUs`, `maxVUs` hoặc máy bắn yếu, tăng rồi chạy lại. Phản hồi chậm dần rồi mới rơi: **hệ thống không chịu nổi mức này**, đó là kết quả, ghi mức tải và phút bắt đầu. Cả hai đều không được nói "đã chịu được N lượt/giây".
 
 ## Đọc kết quả
 
-- **Máy bắn nghẽn trước?** CPU máy bắn trên 90%, hoặc lượt đạt được thấp hơn lượt đặt ra: hỏng bài, đổi máy hoặc chia máy.
+- **Máy bắn nghẽn trước?** CPU máy bắn trên 80% (mốc của tài liệu k6): hỏng bài, đổi máy hoặc chia máy. Lượt đạt được thấp hơn lượt đặt ra: phân biệt như dòng `dropped_iterations` ở trên.
 - Đọc p95, p99 và lỗi theo từng khoảng thời gian, không chỉ dòng tổng cuối. Đừng lấy trung bình của các p95.
 - k6 chỉ thấy từ phía người gọi. "Cơ sở dữ liệu chậm" cần số đo phía máy chủ cùng khung giờ.
 - Bộ nhớ của k6 tăng dần ở bài dài là do nó giữ mẫu. Kết luận rò rỉ phải nhìn bộ nhớ máy chủ.

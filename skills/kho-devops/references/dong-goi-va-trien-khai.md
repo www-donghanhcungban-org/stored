@@ -9,6 +9,7 @@
 - Lệnh có ống: `test | tee log` trả mã của `tee`. Trong GitHub Actions khai `shell: bash` để bật `pipefail`.
 - Khóa bộ nhớ đệm gồm hệ điều hành, phiên bản ngôn ngữ, mã băm tệp khóa. Bộ nhớ đệm từ nhánh lạ không được dùng cho bản phát hành.
 - Đăng nhập nhà cung cấp bằng OIDC. Điều kiện `sub` ghi đúng repo **và** nhánh hoặc môi trường; ký tự đại diện kiểu `repo:<tổ chức>/*` cho mọi repo mượn quyền.
+- `sub` của GitHub có **hai dạng**. Repo tạo, đổi tên hoặc chuyển chủ sau 15/7/2026: `repo:<chủ>@<mã chủ>/<repo>@<mã repo>:ref:refs/heads/main`. Repo cũ: không có `@<mã>`, trừ khi tự bật. Job có khai `environment` thì đuôi là `:environment:<tên>`, không phải `:ref:…`. Bị từ chối thì in `sub` thật của lần chạy đó (chỉ trường `sub`, không in cả token), chép nguyên vào điều kiện; đừng nới bằng `*`.
 - Triển khai: `concurrency` theo môi trường, không hủy lần đang chạy. Hai lần triển khai chồng nhau có thể để bản cũ thắng.
 - Đọc lỗi: `gh run view <mã> --log-failed`, tìm dòng lỗi **đầu tiên**. Nói được "đỏ vì X" rồi mới sửa. Hai lần sửa vẫn cùng lỗi thì dừng lại hỏi.
 - Rà bảo mật của workflow (PR lạ, tiêm lệnh, ghim action) là việc của kho-bao-mat.
@@ -35,7 +36,10 @@
 
    (Addy Osmani.) Ngưỡng cố định kiểu "thành công trên 95%" bỏ qua bản mới làm lỗi tăng từ 0,1% lên 4%.
 4. Lưu lượng nhỏ thì tỷ lệ vô nghĩa: 1% của 200 yêu cầu là 2 yêu cầu. Dưới vài trăm yêu cầu mỗi bậc (đề xuất) thì bật cho nhân viên trước rồi mở theo nhóm khách, đừng giả vờ có canary.
-5. Phép đo không có dữ liệu là **chưa kết luận**, không phải đạt. Argo Rollouts: đặt `inconclusiveLimit`, không thì treo mãi. Tên chỉ số đổi trong bản mới là nguyên nhân thường gặp.
+5. Phép đo không có dữ liệu **không phải là đạt**. Tên chỉ số đổi trong bản mới là nguyên nhân thường gặp. Argo Rollouts tách hai ca:
+   - **Error**: truy vấn Prometheus rỗng mà điều kiện đọc `result[0]`. Lỗi liền nhau quá `consecutiveErrorLimit` (mặc định 4) thì rollout tự hủy, trở về bản cũ.
+   - **Inconclusive**: khai cả điều kiện đạt lẫn hỏng mà số rơi vào khoảng giữa. Rollout **tạm dừng tới khi có người bấm**; `inconclusiveLimit` (mặc định 0) chỉ cho đo lại thêm, không làm nó tự lùi. Cảnh báo khi dừng quá lâu.
+   - Muốn rỗng là hỏng ngay: chỉ khai `successCondition: len(result) > 0 && result[0] >= <ngưỡng>`. Mẫu `len(result) == 0 || …` ở `successCondition` làm ngược lại: không có số thì cho đạt.
 6. Xong thì theo dõi hết một chu kỳ bận nhất trong ngày rồi mới xóa bản cũ. Cờ tính năng có chủ và ngày gỡ.
 
 **Lùi không hoàn tác được:** thư đã gửi, tiền đã thu, tin đã vào hàng đợi theo dạng mới, dữ liệu bản mới đã ghi, bộ nhớ đệm trình duyệt. Liệt kê trước khi lên. `helm rollback` không trả lại dữ liệu trong ổ, CRD, hay migration do hook chạy.

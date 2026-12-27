@@ -1,6 +1,6 @@
 # Hàng đợi, outbox, bộ nhớ đệm
 
-Quy trình nhiều bước, chờ nhiều ngày, có người duyệt thì không giải ở đây; đó là việc của máy chạy bền (Temporal và tương tự).
+Quy trình nhiều bước, chờ nhiều ngày, có người duyệt thì không giải ở đây; đó là việc của máy chạy bền (Temporal và tương tự; skill kho-tu-dong-hoa).
 
 ## Việc nền trong PostgreSQL
 
@@ -9,16 +9,18 @@ Quy trình nhiều bước, chờ nhiều ngày, có người duyệt thì khôn
 Tự viết thì khuôn là: **nhận trong giao dịch ngắn, làm ở ngoài, đánh dấu sau**.
 
 ```sql
-UPDATE viec SET trang_thai = 'dang_lam', nhan_luc = now(), lan_thu = lan_thu + 1
-WHERE id IN (
+WITH nhan AS MATERIALIZED (
   SELECT id FROM viec
   WHERE trang_thai = 'cho' AND chay_sau <= now()
   ORDER BY chay_sau LIMIT 10
   FOR UPDATE SKIP LOCKED)
-RETURNING *;
+UPDATE viec v SET trang_thai = 'dang_lam', nhan_luc = now(), lan_thu = v.lan_thu + 1
+FROM nhan WHERE v.id = nhan.id
+RETURNING v.*;
 ```
 
-- Câu `UPDATE` này tự chốt. Đừng giữ giao dịch mở trong lúc làm việc: vừa giữ khóa vừa chặn dọn rác.
+- Đừng viết `WHERE id IN (SELECT … LIMIT 10 FOR UPDATE SKIP LOCKED)`: khi bảng nhỏ hoặc thống kê cũ, truy vấn con bị chạy lại cho từng dòng và `LIMIT` mất tác dụng (đã thử trên bản 16: `LIMIT 1` nhận cả 40 việc). Kiểm số dòng trả về không vượt cỡ lô.
+- Câu này tự chốt. Đừng giữ giao dịch mở trong lúc làm việc: vừa giữ khóa vừa chặn dọn rác.
 - Tiến trình chết để lại việc kẹt ở `dang_lam`. Cần một việc quét trả về `cho` khi quá hạn thuê; hạn thuê phải **dài hơn** cỡ lô nhân thời hạn mỗi việc, nếu không việc đang chạy sẽ bị người khác nhận.
 - Hết số lần thử thì sang `hong`, có cảnh báo và nút chạy lại. Một việc hỏng không được chặn cả lô.
 - Đánh dấu xong thất bại nghĩa là việc sẽ chạy lại. Việc nào cũng phải chịu được chạy hai lần.

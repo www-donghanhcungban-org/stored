@@ -30,6 +30,17 @@
         "Có ít nhất một câu dự đoán hoặc vận dụng, không chỉ hỏi định nghĩa",
         "Nêu mốc ôn tiếp theo"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Mình chưa biết lập trình, muốn học machine learning, vào thẳng khóa ML-For-Beginners của Microsoft được không?",
+      "expected_output": "Nói khóa cần Python trước, đo bằng một bài nhỏ, đề nghị học Python cơ bản với dữ liệu gắn mục tiêu của họ rồi mới vào khóa, không đổ ra danh sách khóa.",
+      "assertions": [
+        "Nói rõ khóa cần biết Python trước",
+        "Có cách kiểm xem đã đủ Python chưa bằng việc làm, không hỏi mức tự tin",
+        "Hỏi hoặc gắn với việc họ muốn làm được bằng học máy",
+        "Đưa một đường đi chính, không liệt kê nhiều khóa ngang nhau"
+      ]
     }
   ]
 }

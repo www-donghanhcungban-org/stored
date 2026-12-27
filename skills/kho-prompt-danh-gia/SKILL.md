@@ -1,6 +1,6 @@
 ---
 name: kho-prompt-danh-gia
-description: "Viết và sửa prompt có căn cứ, lập bộ ca thử, chấm bằng mã và bằng model đã đo với người, so hai phiên bản, chọn model, ghi vết và theo dõi chi phí của tính năng AI. Dùng khi prompt lúc đúng lúc sai, sửa chỗ này hỏng chỗ kia, không biết bản mới có tốt hơn thật không, muốn đo chất lượng chatbot, cho AI chấm AI, model trả JSON sai hoặc bịa, phân vân dùng model nào cho rẻ, tiền API tăng không rõ vì sao. Keywords: prompt engineering, evals, LLM judge, golden dataset, error analysis, TPR TNR, structured output, prompt regression, tracing, Langfuse, promptfoo, model selection."
+description: "Viết và sửa prompt có căn cứ, lập bộ ca thử, chấm bằng mã và bằng model đã đo với người, so hai phiên bản, chọn model, ghi vết và theo dõi chi phí của tính năng AI. Dùng khi prompt lúc đúng lúc sai, sửa prompt được ca này hỏng ca kia, không biết bản mới có tốt hơn thật không, muốn đo chất lượng chatbot, cho AI chấm AI, model trả JSON sai hoặc bịa, phân vân dùng model nào cho rẻ, tiền API tăng không rõ vì sao. Bịa khi hỏi trên tài liệu dùng kho-rag; gói công cụ viết mã dùng kho-vong-lap-agent; model riêng cho tiếng Việt dùng kho-viet-nam. Keywords: prompt engineering, evals, LLM judge, golden dataset, error analysis, structured output, tracing, Langfuse, promptfoo, model selection."
 ---
 
 # Prompt và đánh giá

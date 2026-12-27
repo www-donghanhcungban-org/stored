@@ -27,6 +27,16 @@
 | DMARC | Cloudflare gợi ý `p=quarantine` ngay | `p=none` trước nếu tên miền đang có nơi gửi khác |
 | `$env` trong n8n | Hai tệp của cùng bộ nói khác nhau: dùng được, và luôn lỗi | Không dựa vào; để giá trị ở credential |
 
+## Đính chính so với nguồn
+
+Tra lại ngày 27/12/2026:
+
+| Nguồn nói, hoặc hay hiểu sai | Thực tế | Căn cứ |
+|---|---|---|
+| n8n-skills: `queryReplacement` là chuỗi ngăn bằng dấu phẩy | Nhận cả mảng. Ở bản nút Postgres 2.5–2.7, giá trị chứa dấu phẩy bị tách thêm; từ 2.8 mỗi biểu thức là một giá trị | [Mã nút Postgres](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Postgres/v2/actions/database/executeQuery.operation.ts) |
+| Tham số `$1` tới CSDL đúng như đã truyền | Nút MySQL từ bản 2.3 chuyển mọi giá trị đổi được sang số, nên mất số 0 đầu. Đọc từ mã, chưa chạy thử | [Mã nút MySQL](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/MySql/v2/actions/database/executeQuery.operation.ts) |
+| Hóa đơn sai thì hủy, theo Nghị định 123/2020 | Nghị định 254/2026/NĐ-CP thay từ 1/7/2026 ([EY](https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-254-2026-nd-cp-ve-hoa-don-dien-tu-va-chung-tu-dien-tu)); tờ sai thì điều chỉnh hoặc thay thế ([MISA](https://amis.misa.vn/80258/phuong-phap-huy-hoa-don-dien-tu/)) | Nguồn thứ cấp, **chưa đọc được văn bản gốc** |
+
 Không có trong các skill trên, thêm từ hiểu biết chung nên cần kiểm lại: bộ quét thư tự mở đường dẫn, SPF và DMARC chi tiết, `Remove Duplicates` nhớ lúc mục đi qua, dữ liệu tĩnh không lưu khi chạy tay, bốn phần khóa hóa đơn, tên thẻ XML của hóa đơn điện tử Việt Nam, số kiểm tra của mã số thuế, mã 12 số cho cá nhân, lừa đổi số tài khoản.
 
 Thêm từ trang [tự động hóa theo 13 loại việc](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/12-tu-dong-hoa-chi-tiet.md) của kho.

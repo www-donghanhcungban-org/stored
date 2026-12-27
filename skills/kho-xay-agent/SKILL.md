@@ -1,6 +1,6 @@
 ---
 name: kho-xay-agent
-description: "Xây agent làm tính năng trong sản phẩm: vòng lặp gọi công cụ, thiết kế công cụ, máy chủ MCP, xin phép người trước việc có hậu quả, lưu trạng thái, bộ nhớ dài hạn, điều khiển trình duyệt, cô lập mã do AI viết. Dùng khi làm chatbot biết hành động, trợ lý đặt lịch hay hoàn tiền, viết hoặc sửa MCP server, agent gọi sai công cụ, làm trùng, lặp vô hạn, quên giữa chừng, nhớ nhầm người, tự ý gửi hay xóa, cần cho AI bấm web hoặc chạy mã của khách. Keywords: AI agent, tool calling, tool schema, MCP server, human-in-the-loop, agent memory, checkpoint, browser automation, sandbox, LangGraph, multi-agent."
+description: "Xây agent làm tính năng trong sản phẩm: vòng lặp gọi công cụ, thiết kế công cụ, máy chủ MCP, xin phép người trước việc có hậu quả, lưu trạng thái, bộ nhớ dài hạn, điều khiển trình duyệt, cô lập mã do AI viết. Dùng khi làm chatbot biết hành động, trợ lý đặt lịch hay hoàn tiền, viết hoặc sửa MCP server, bot gọi sai công cụ, làm trùng, lặp vô hạn, quên giữa chừng, nhớ nhầm người, tự ý gửi hay xóa, cho AI bấm web hoặc chạy mã của khách. Chatbot chỉ trả lời từ tài liệu dùng kho-rag; agent viết mã cho mình chạy mãi không dừng dùng kho-vong-lap-agent. Keywords: AI agent, tool calling, MCP server, human-in-the-loop, agent memory, checkpoint, browser automation, sandbox, LangGraph."
 ---
 
 # Xây agent cho sản phẩm

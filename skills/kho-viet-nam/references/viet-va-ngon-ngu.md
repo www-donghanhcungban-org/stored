@@ -30,12 +30,12 @@ Khi biên tập bài người khác: sửa lỗi thì sửa, còn chỗ thuộc 
 
 1. Gán tay 200 mẫu thật: có không dấu, tiếng lóng, viết tắt, vùng miền.
 2. Dựng mốc bằng luật đơn giản và một LLM nhỏ.
-3. Muốn chạy tại chỗ: [underthesea](https://github.com/undertheseanlp/underthesea) (Apache-2.0) cho tách từ, nhãn từ loại; phân loại nhiều dữ liệu thì tinh chỉnh [PhoBERT](https://github.com/VinAIResearch/PhoBERT).
+3. Muốn chạy tại chỗ: [underthesea](https://github.com/undertheseanlp/underthesea) (Apache-2.0) cho tách từ, nhãn từ loại; phân loại nhiều dữ liệu thì tinh chỉnh [PhoBERT](https://github.com/VinAIResearch/PhoBERT). Đo kèm [BamiBERT](https://huggingface.co/Qualcomm-AI-Research/BamiBERT) khi văn bản dài hoặc ngại bước tách từ: nó đọc văn bản thô, tới 2.048 token, nhưng trang model ghi dành cho nghiên cứu và giáo dục, đọc giấy phép trước khi đưa vào sản phẩm.
 4. So theo **nhóm mẫu**, không chỉ trung bình.
 
 - PhoBERT cần đầu vào **đã tách từ** đúng kiểu lúc huấn luyện. Bỏ bước này điểm tụt mà không báo lỗi.
 - Bộ chuẩn hóa mặc định của một số tokenizer **xóa dấu** hoặc hạ chữ thường. In thử "Đặng ăn bún" sau bước chuẩn hóa trước khi huấn luyện.
-- Giấy phép theo hồ sơ trong kho: PhoBERT bản v2 AGPL, VnCoreNLP GPL. Kiểm lại ở trang gốc trước khi nhúng vào sản phẩm đóng.
+- Giấy phép: `phobert-base-v2` là AGPL-3.0, còn `phobert-base` và `phobert-large` là MIT ([README](https://github.com/VinAIResearch/PhoBERT), tra 27/12/2026); VnCoreNLP GPL theo hồ sơ trong kho. Kiểm lại ở trang gốc trước khi nhúng vào sản phẩm đóng.
 
 ## Chọn LLM
 

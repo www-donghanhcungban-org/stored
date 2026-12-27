@@ -50,7 +50,7 @@ Bản mới dùng lịch sử dài hơn hoặc ngắn hơn sẽ chấm trên t�
 python3 scripts/so_du_bao.py model.csv moc.csv
 ```
 
-Tệp cần các cột `chuoi,diem_cat,do_xa,thuc_te,du_bao`, thêm `thap,cao` nếu có khoảng. Script từ chối khóa trùng, NaN, và hai bên có giá trị thật khác nhau. Nhiều điểm cắt chồng lên nhau thì sai số phụ thuộc nhau: đọc "thắng ở mấy trên mấy điểm cắt", đừng tính p như mẫu độc lập.
+Tệp cần các cột `chuoi,diem_cat,do_xa,thuc_te,du_bao`, thêm `thap,cao` nếu có khoảng. Script từ chối khóa trùng, NaN, dòng có số ô khác tiêu đề (`10,5` không bọc nháy), và hai bên có giá trị thật khác nhau. Nhiều điểm cắt chồng lên nhau thì sai số phụ thuộc nhau: đọc "thắng ở mấy trên mấy điểm cắt", đừng tính p như mẫu độc lập.
 
 ### Chọn mô hình
 

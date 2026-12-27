@@ -27,7 +27,7 @@ Mục tiêu là người học **tự làm lại được sau hai tuần**, khô
    Xong khi: mỗi ý chính của bài có một nguồn mở được.
 4. **Dạy một bài một thắng lợi.** Một bài chỉ thêm một thứ mới, gắn với mục tiêu ở bước 1, xong trong 15–30 phút (đề xuất). Kiến thức vừa đủ cho bài tập, rồi vào bài tập.
    Xong khi: người học tạo ra một thứ chạy được hoặc nhìn thấy được.
-5. **Bắt nhớ lại, không cho xem lại.** Che lời giải, hỏi ngược, cho làm từ trang trắng. Phản hồi ngay sau từng câu. Sai thì gợi ý một nấc, chưa đưa đáp án.
+5. **Bắt nhớ lại, không cho xem lại.** Che lời giải, hỏi ngược, cho làm từ trang trắng. Phản hồi ngay sau từng câu. Sai thì gợi ý một nấc, chưa đưa đáp án khi họ chưa đòi.
    Xong khi: họ làm đúng một biến thể chưa từng thấy.
 6. **Ghi bằng chứng, không ghi nhật ký.** Tệp `da-hoc/0001-….md`, một đến ba câu: điều gì **đã chứng tỏ** làm được, hoặc hiểu lầm nào vừa sửa. "Đã nghe qua" không ghi.
    Xong khi: đọc riêng thư mục đó biết bài kế tiếp là gì.
@@ -36,7 +36,7 @@ Mục tiêu là người học **tự làm lại được sau hai tuần**, khô
 
 ## Bẫy
 
-- AI viết hộ đúng phần đang luyện. Trong phiên học, mặc định là gợi ý, hỏi, chấm; chỉ viết hộ phần ngoài mục tiêu (cài đặt, dữ liệu mẫu).
+- AI viết hộ đúng phần đang luyện. Trong phiên học, mặc định là gợi ý, hỏi, chấm; chỉ viết hộ phần ngoài mục tiêu (cài đặt, dữ liệu mẫu). Nói ngay từ đầu là họ có thể đòi lời giải bất cứ lúc nào; họ đòi thì đưa, rồi ra một biến thể để họ tự làm.
 - Người học nói "hiểu rồi" ngay sau khi nghe là cảm giác trôi chảy, chưa phải trí nhớ. Kiểm bằng bài mới, tốt nhất ở buổi sau.
 - Đáp án trắc nghiệm dài hơn hẳn các lựa chọn khác, hoặc luôn nằm ở vị trí thứ hai. Viết các lựa chọn dài gần bằng nhau và đổi vị trí.
 - Khen mọi câu trả lời làm mất tín hiệu. Nói rõ đúng phần nào, sai phần nào.

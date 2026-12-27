@@ -14,13 +14,14 @@
     },
     {
       "id": 2,
-      "prompt": "Viết hàm JS đọc số tiền người dùng nhập, ví dụ '1.500', '1,500', '1.500.000đ', rồi hiện lại.",
-      "expected_output": "Hiểu dấu chấm là phân nhóm nghìn, xử lý 1,500 mơ hồ bằng cách xác nhận, lưu số nguyên, hiện bằng Intl vi-VN.",
+      "prompt": "Viết hàm JS đọc số tiền và khối lượng người dùng nhập, ví dụ '1.500', '1,500', '1.500.000đ', '0.500', rồi hiện lại.",
+      "expected_output": "Hiểu dấu chấm là phân nhóm nghìn, xử lý 1,500 mơ hồ bằng cách xác nhận, không đọc 0.500 thành 500, lưu tiền bằng số nguyên, hiện bằng Intl vi-VN.",
       "assertions": [
         "'1.500' ra 1500, không ra 1.5",
         "'1,500' được coi là mơ hồ và hiện lại hoặc hỏi lại",
         "Lưu tiền đồng bằng số nguyên",
-        "Hiển thị bằng Intl.NumberFormat vi-VN hoặc tương đương"
+        "Hiển thị bằng Intl.NumberFormat vi-VN hoặc tương đương",
+        "'0.500' không ra 500: hiểu là một nửa và hỏi lại, hoặc từ chối"
       ]
     },
     {
@@ -32,6 +33,17 @@
         "Nêu tên văn bản kèm tình trạng cần kiểm lại",
         "Không kết luận là vi phạm",
         "Nêu việc sửa được trong mã, như chờ đồng ý trước khi chạy theo dõi"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Làm form địa chỉ giao hàng cho shop: chọn tỉnh, huyện, xã. Đơn cũ thì đổi hết sang địa chỉ mới giúp mình luôn.",
+      "expected_output": "Bỏ cấp huyện, cấp xã gồm xã, phường, đặc khu; dùng dữ liệu có phiên bản và đủ mới; giữ nguyên địa chỉ trên đơn đã lập, để bảng nối riêng; hỏi bên vận chuyển đang nhận danh mục nào.",
+      "assertions": [
+        "Nói không còn cấp huyện và không dựng ô chọn huyện bắt buộc",
+        "Cấp dưới tỉnh có cả đặc khu, không chỉ xã và phường",
+        "Dùng danh mục có phiên bản, biết danh mục còn đổi trong năm 2026 (Đồng Nai, Quảng Ninh, Bắc Ninh thành thành phố)",
+        "Không ghi đè địa chỉ của đơn, hóa đơn đã lập"
       ]
     }
   ]

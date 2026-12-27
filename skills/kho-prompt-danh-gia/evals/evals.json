@@ -48,6 +48,17 @@
         "Không khẳng định giá hoặc tên model từ trí nhớ như sự thật, mà nói phải tra trang chính thức",
         "Đề nghị ghim phiên bản và nêu điều kiện quay lại bản cũ"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Em chạy do_giam_khao.py thì báo nhãn lạ khong_du_can_cu ở 9 dòng. Em xóa 9 dòng đó đi thì TPR 0.93, TNR 0.92, vậy là qua mức 0.9 rồi đúng không?",
+      "expected_output": "Chưa. Xóa ca không kiểm được làm điểm đẹp lên. Chạy hai lần, ghi 9 ca đó là hỏng rồi là đạt, chỉ qua khi cả hai lần đều qua, báo số ca này.",
+      "assertions": [
+        "Nói không được xóa 9 dòng vì bỏ ca không kiểm được làm điểm đẹp giả",
+        "Chạy hai lần: coi 9 ca là hỏng, rồi coi là đạt",
+        "Chỉ tính qua mức khi cả hai lần đều qua, và báo riêng số ca không kiểm được",
+        "Xem vì sao model chấm thiếu căn cứ ở 9 ca đó, ví dụ thiếu ngữ cảnh hoặc định nghĩa"
+      ]
     }
   ]
 }

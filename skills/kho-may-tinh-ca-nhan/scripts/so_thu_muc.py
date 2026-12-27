@@ -4,12 +4,15 @@
   python3 so_thu_muc.py GOC KHOI_PHUC [--bo-qua .DS_Store] [--bo-qua node_modules]
   python3 so_thu_muc.py --tu-kiem
 
-Mã thoát: 0 khớp hết · 1 có khác biệt · 2 không so được (đường dẫn sai, tệp không đọc được, thư mục gốc rỗng).
+Mã thoát: 0 nội dung mọi tệp khớp · 1 có khác biệt · 2 không so được (đường dẫn sai, tệp không đọc được, thư mục gốc rỗng).
 Liên kết tượng trưng được so theo đích, không đi theo. Tên tệp so sau khi chuẩn hóa NFC.
+Không so: thư mục rỗng, quyền tệp, chủ sở hữu, ngày giờ. Khóa SSH và script thì kiểm quyền riêng.
 """
 
 import argparse
+import contextlib
 import hashlib
+import io
 import os
 import sys
 import tempfile
@@ -104,10 +107,23 @@ def tu_kiem():
             pass
         else:
             assert "lk" in so(a, b)["thieu"]
+        ghi(a, "thiếu.txt", b"1")
+        try:  # tên tệp cũ không phải UTF-8 cũng không được làm sập lúc in
+            ghi(a, os.fsdecode(b"\xe1.txt"), b"1")
+        except (OSError, UnicodeError):
+            pass
+        ra = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+        with contextlib.redirect_stdout(ra):
+            assert main([a, b]) == 1
+        ra.flush()
+        chu = ra.buffer.getvalue().decode("utf-8")
+        assert "THIẾU\tthiếu.txt" in chu and "tệp gốc" in chu.splitlines()[-1]
     print("tự kiểm: đạt")
 
 
-def main():
+def main(argv=None):
+    for luong in (sys.stdout, sys.stderr):  # Windows: ống dẫn dùng bảng mã ANSI
+        luong.reconfigure(encoding="utf-8", errors="backslashreplace")
     p = argparse.ArgumentParser(
         description="So thư mục gốc với bản khôi phục bằng SHA-256."
     )
@@ -115,7 +131,7 @@ def main():
     p.add_argument("khoi_phuc", nargs="?")
     p.add_argument("--bo-qua", action="append", default=[], metavar="TÊN")
     p.add_argument("--tu-kiem", action="store_true")
-    a = p.parse_args()
+    a = p.parse_args(argv)
     if a.tu_kiem:
         tu_kiem()
         return 0

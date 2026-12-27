@@ -12,6 +12,6 @@
 | [garrytan/gstack](https://github.com/garrytan/gstack) `e5d29cc` | `document-generate`, `document-release` | MIT | Đọc cả bề mặt mã trước khi viết, bảng phủ, hai lần bấm |
 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) `987b526` | `diagram-design` | MIT | Ngân sách ô và mũi tên, khi nào không vẽ |
 
-Bốn kiểu tài liệu là khung [Diátaxis](https://diataxis.fr/). Phần slide, PDF và nhiều lỗi hay gặp lấy từ trang [tài liệu theo 13 loại việc](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/16-docs-chi-tiet.md) của kho.
+Bốn kiểu tài liệu là khung [Diátaxis](https://diataxis.fr/). Phần slide, PDF và nhiều lỗi hay gặp lấy từ trang [tài liệu theo 13 loại việc](https://github.com/www-donghanhcungban-org/stored/blob/main/recipes/16-docs-chi-tiet.md) của kho. Luật cú pháp Mermaid đã thử bằng `mermaid.parse`, bản 13.0.0, ngày 27/12/2026.
 
 Khác nhau giữa các nguồn: `perfect-docs` đòi tra cứu viết tay hoàn toàn, trang của kho cho sinh phần hình từ đặc tả. Chọn: sinh chữ ký và kiểu, viết tay phần nghĩa, vì nhóm nhỏ không giữ nổi bản viết tay.

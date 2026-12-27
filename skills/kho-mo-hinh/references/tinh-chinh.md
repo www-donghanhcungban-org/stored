@@ -16,12 +16,14 @@ Tên tham số dưới đây lấy từ skill nói về TRL 1.8.0 và Unsloth 20
 | Kiểu số | bf16 | fp16 dễ tràn số; máy không có bf16 thì ghi rõ |
 | QLoRA | nf4, tính bằng bf16 | Chỉ khi bản thường không vừa |
 
-rsLoRA chỉ đáng thử khi `r` từ 32. Hết bộ nhớ thì giảm theo thứ tự: lô mỗi máy (tăng tích lũy), độ dài, bật lưu điểm gradient, QLoRA, rồi mới tới hạng. PEFT gợi ý gắn ít lớp hơn; wshobson phản đối vì mất chất lượng ngay ở phần quan trọng nhất. Kho theo wshobson: bớt lớp là lựa chọn cuối.
+rsLoRA chỉ đáng thử khi `r` từ 32. Hết bộ nhớ thì giảm theo thứ tự: lô mỗi máy (tăng tích lũy), độ dài, bật lưu điểm gradient, QLoRA, rồi mới tới hạng. Skill `peft` của Orchestra gợi ý gắn ít lớp hơn; wshobson phản đối vì mất chất lượng ngay ở phần quan trọng nhất. Kho theo wshobson: bớt lớp là lựa chọn cuối.
 
 ## Đường chuẩn với TRL
 
 - Dữ liệu cột `messages`; `SFTConfig(assistant_only_loss=True, max_length=...)`.
-- `assistant_only_loss` cần mẫu hội thoại có thẻ `{% generation %}`. Thiếu thẻ thì TRL báo lỗi: đó là điều tốt, đừng né bằng cách chuyển sang văn bản phẳng.
+- `assistant_only_loss` cần mẫu hội thoại có thẻ `{% generation %}`. Thiếu thẻ thì TRL 1.8.0 **tự thay** bằng mẫu huấn luyện có sẵn nếu mẫu gốc khớp đúng từng ký tự với danh sách của nó; không khớp thì báo lỗi. Không thấy lỗi chưa có nghĩa là đang học đúng mẫu đi kèm mô hình.
+- Gặp lỗi đó thì thêm thẻ vào bản sao của mẫu gốc, đặt token kết thúc lượt **bên trong** thẻ, chỉ nạp vào bộ nhớ, không ghi đè tệp của mô hình gốc. Đừng né bằng cách chuyển sang văn bản phẳng.
+- Thấy cảnh báo "may not learn to stop" thì dừng, sửa mẫu rồi mới chạy: TRL không tự dừng.
 - Tên cũ hay gặp trong ví dụ trên mạng: `tokenizer=` nay là `processing_class=`, `max_seq_length` nay là `max_length`.
 
 **Nhìn phần được học.** Bắt buộc, trước mọi lần chạy thật:
@@ -34,11 +36,11 @@ print(tokenizer.decode(batch["input_ids"][0][giu]))
 
 Phải thấy: chỉ lời trợ lý, có token kết thúc lượt. Bật gói nhiều mẫu vào một chuỗi thì giải mã 5–10 chuỗi, xem ranh giới mẫu. Gói mẫu cũng làm số bước mỗi lượt giảm mạnh, nên lịch tốc độ học theo số bước cũ sẽ sai.
 
-## Unsloth: ba chỗ im lặng
+## Unsloth: một chỗ báo lỗi, hai chỗ im lặng
 
 Theo wshobson, ở bản 2026.7.x:
 
-1. Không có đường `messages` với `assistant_only_loss=True`. wshobson chuyển hẳn sang TRL thuần; tài liệu Unsloth có `train_on_responses_only(trainer, instruction_part=..., response_part=...)`. Dùng cách nào cũng phải giải mã để kiểm.
+1. Không có đường `messages` với `assistant_only_loss=True`: báo lỗi ngay khi dựng trainer. wshobson chuyển hẳn sang TRL thuần; tài liệu Unsloth có `train_on_responses_only(trainer, instruction_part=..., response_part=...)`. Dùng cách nào cũng phải giải mã để kiểm.
 2. Chỉ cần nạp thư viện là `trl.SFTTrainer` bị thay ngầm. Muốn chạy TRL thuần thì đừng nạp Unsloth trong cùng tiến trình.
 3. `attn_implementation` bị bỏ qua không báo.
 
@@ -50,13 +52,13 @@ Chọn: một GPU, mô hình phổ biến, cần nhanh thì Unsloth. Cần đún
 - AdamW: khoảng 8 byte cho mỗi tham số **được học**, bản 8 bit khoảng 2.
 - Phần kích hoạt tăng theo lô × độ dài, thường là thứ làm tràn.
 
-Tài liệu PEFT nhắc QLoRA 70B trên máy 24 GB. Riêng trọng số nf4 của 70B đã là 35 GB theo phép nhân, thực tế quanh 40 GB. Vì vậy một máy 24 GB không đủ nếu không đẩy bớt ra ngoài; wshobson lấy mốc 48 GB cho cỡ 65B.
+Skill `peft` của Orchestra nói QLoRA 70B vừa máy 24 GB. Riêng trọng số nf4 của 70B đã là 35 GB theo phép nhân, thực tế quanh 40 GB. Vì vậy một máy 24 GB không đủ nếu không đẩy bớt ra ngoài; wshobson lấy mốc 48 GB cho cỡ 65B.
 
 ## Đọc triệu chứng
 
 | Thấy | Nghi trước tiên |
 |---|---|
-| Sinh mãi không dừng | Token kết thúc bị che (đệm trùng kết thúc), hoặc mẫu lúc chạy khác lúc học |
+| Sinh mãi không dừng | Token kết thúc lượt nằm ngoài phần học (mẫu hội thoại, hoặc bộ gom che theo mã đệm), hoặc mẫu lúc chạy khác lúc học |
 | Tự viết cả câu của người dùng | Tính lỗi trên cả chuỗi |
 | Sai số không giảm | Tốc độ học, hoặc phần được học rỗng vì che hết |
 | Sai số học xuống dưới 0,2, sai số kiểm đi lên | Học vẹt: bớt lượt, thêm dữ liệu khác loại |
@@ -69,7 +71,7 @@ Tài liệu PEFT nhắc QLoRA 70B trên máy 24 GB. Riêng trọng số nf4 củ
 Đặt ngưỡng **trước** khi xem điểm.
 
 1. Việc chính: hơn mốc nhiều hơn nửa khoảng tin cậy.
-2. Khả năng chung (bộ chung nhỏ, chạy bằng `lm_eval` trên cả bản gốc lẫn bản mới, cùng phần mềm chạy): tụt tới 1 điểm coi là nhiễu; 2–5 điểm thì chạy lại hạt giống khác; hơn 5 điểm là loại (wshobson).
+2. Khả năng chung (bộ chung nhỏ, chạy bằng `lm_eval` trên cả bản gốc lẫn bản mới, cùng phần mềm chạy): tụt tới 1 điểm coi là nhiễu; 2–5 điểm thì chạy lại hạt giống khác, chỉ qua khi lần chạy lại tụt không quá 1 điểm, còn lại là loại; hơn 5 điểm là loại. Khoảng cách từ mức tụt đo được tới mốc loại 5 điểm nhỏ hơn nửa khoảng tin cậy thì ghi "chưa đủ bằng chứng", không thăng cấp, và tăng số ca. 200 ca có nửa khoảng khoảng 6 điểm, nên đo được tụt 0 điểm vẫn chưa loại trừ mức tụt 5: cỡ đó chỉ để sàng. Quyết định cuối cần khoảng 1.300 ca, nửa khoảng 2,5 điểm (wshobson).
 3. Ca vàng: 20–50 ca không được phép sai, sai một là loại (đề xuất).
 4. Không ai chọn mốc lưu bằng bộ chấm cuối. Chọn bằng tập kiểm, chấm cuối một lần.
 

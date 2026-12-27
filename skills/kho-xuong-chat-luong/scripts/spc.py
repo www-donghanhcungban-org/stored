@@ -9,6 +9,7 @@ Dùng:
   python3 -I spc.py --du-lieu moi.txt --tam 10.02 --sigma 0.031   # chấm theo giới hạn ĐÃ KHÓA
   python3 -I spc.py --du-lieu do.txt --lsl 9.9 --usl 10.1     # thêm năng lực quá trình
   python3 -I spc.py --du-lieu do.txt --luat 1                 # chỉ dùng luật vượt 3 sigma
+  python3 -I spc.py --du-lieu do.txt --luat 1,2,3,4           # bật đủ bốn luật (mặc định 1,4)
   python3 -I spc.py --tu-kiem
 
 Luật (điểm hiện tại phải tự nằm trong vùng thì mới báo tại điểm đó):
@@ -17,17 +18,30 @@ Luật (điểm hiện tại phải tự nằm trong vùng thì mới báo tại
   3  ít nhất 4 trong 5 điểm liên tiếp vượt 1 sigma, cùng một phía
   4  8 điểm liên tiếp cùng một phía đường tâm (điểm nằm đúng đường tâm cắt chuỗi)
 
-Mã thoát: 0 không có điểm báo, 2 có điểm báo, 1 đầu vào sai.
+Mã thoát tính cả hai biểu đồ: 0 không có điểm báo, 2 có điểm báo, 1 đầu vào sai.
+Riêng biểu đồ khoảng di động (MR) đã báo nhầm khoảng 1% số điểm dù quá trình ổn định.
 """
 
 import argparse
+import contextlib
+import io
 import math
 import random
 import statistics
 import sys
+import tempfile
+from pathlib import Path
 
 D2 = 1.128  # khoảng di động hai điểm
 D4 = 3.267
+
+
+class BoDoc(argparse.ArgumentParser):
+    """argparse thoát mã 2 khi tham số sai; ở đây 2 nghĩa là có điểm báo."""
+
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(1, f"lỗi: {message} (số thập phân dùng dấu chấm)\n")
 
 
 def gioi_han(x: list[float]) -> dict:
@@ -51,8 +65,8 @@ def gioi_han(x: list[float]) -> dict:
 
 def luat_western_electric(x, tam, sigma, luat=(1, 2, 3, 4)) -> dict[int, list[int]]:
     """Trả {vị trí điểm (đếm từ 1): [luật vi phạm]}."""
-    if sigma <= 0:
-        raise ValueError("sigma phải dương")
+    if not (math.isfinite(tam) and math.isfinite(sigma) and sigma > 0):
+        raise ValueError("tâm và sigma phải hữu hạn, sigma phải dương")
     # Làm tròn để điểm nằm ĐÚNG giới hạn không bị báo do sai số dấu phẩy động.
     z = [round((v - tam) / sigma, 9) for v in x]
     ra: dict[int, list[int]] = {}
@@ -84,6 +98,8 @@ def nang_luc(x, sigma_ngan, lsl=None, usl=None) -> dict:
         raise ValueError("cần ít nhất một giới hạn quy cách")
     if lsl is not None and usl is not None and lsl >= usl:
         raise ValueError("--lsl phải nhỏ hơn --usl")
+    if len(x) < 2:
+        raise ValueError("cần ít nhất 2 điểm để tính năng lực")
     n, tb, s = len(x), statistics.fmean(x), statistics.stdev(x)
     if s == 0 or sigma_ngan <= 0:
         raise ValueError("không có dao động, không tính được năng lực")
@@ -129,6 +145,20 @@ def doc_so(duong_dan: str) -> list[float]:
                 raise ValueError(f"dòng {so}: giá trị không hữu hạn")
             ra.append(v)
     return ra
+
+
+def chay(so_lieu: str, *tham_so: str) -> tuple[int, str]:
+    """Chạy cả lệnh trên một tệp tạm, trả (mã thoát, mọi thứ đã in)."""
+    ra = io.StringIO()
+    with tempfile.TemporaryDirectory() as thu_muc:
+        tep = Path(thu_muc) / "so.txt"
+        tep.write_text(so_lieu, encoding="utf-8")
+        with contextlib.redirect_stdout(ra), contextlib.redirect_stderr(ra):
+            try:
+                ma = main(["--du-lieu", str(tep), *tham_so])
+            except SystemExit as thoat:
+                ma = thoat.code
+    return ma, ra.getvalue()
 
 
 def tu_kiem() -> None:
@@ -186,27 +216,76 @@ def tu_kiem() -> None:
         lambda: gioi_han([5, 5, 5]),
         lambda: gioi_han([1]),
         lambda: nang_luc(x, 1.0, 6, -6),
+        lambda: nang_luc([1.0], 1.0, 0, 2),
+        lambda: luat_western_electric([1], 0, float("nan")),
     ):
         try:
             hong()
         except ValueError:
             continue
         raise AssertionError("phải báo lỗi với đầu vào không tính được")
+    # Giới hạn đã khóa: một điểm, hay nhiều điểm bằng nhau, vẫn phải chấm được.
+    khoa = ("--tam", "10.02", "--sigma", "0.031")
+    for so_lieu in ("10.50", "10.50\n10.50\n10.50"):
+        ma, chu = chay(so_lieu, *khoa)
+        assert ma == 2 and "điểm 1 = 10.5: luật 1" in chu, chu
+    ma, chu = chay("10.03", *khoa)
+    assert ma == 0 and "MR: chưa có" in chu, chu
+    # Chưa đủ số để tính năng lực thì vẫn không được nuốt điểm báo.
+    ma, chu = chay("10.50", *khoa, "--usl", "10.1")
+    assert ma == 2 and "chưa tính được năng lực" in chu, chu
+    # Năng lực phải dùng đúng sigma đang in: 0,2 / (6 × 0,03) = 1,11.
+    ma, chu = chay(
+        "10.00\n10.01\n9.99",
+        "--tam",
+        "10",
+        "--sigma",
+        "0.03",
+        "--lsl",
+        "9.9",
+        "--usl",
+        "10.1",
+    )
+    assert ma == 0 and "(sigma 0.03, đã khóa): Cp 1.11" in chu, chu
+    # Đầu vào sai luôn là mã 1, không lẫn với mã 2; nan không được thành "không có điểm báo".
+    for sai in (
+        ("--usl", "10,1"),
+        ("--tam", "10", "--sigma", "nan"),
+        ("--tam", "nan", "--sigma", "1"),
+        ("--tam", "10", "--sigma", "0"),
+        ("--lsl", "nan", "--usl", "10.1"),
+        ("--usl", "inf"),
+        (*khoa, "--lsl", "11", "--usl", "10"),
+        ("--luat", "5"),
+    ):
+        ma, chu = chay("10.0\n10.1\n10.0", *sai)
+        assert ma == 1 and "lỗi: " in chu, (sai, ma, chu)
+    assert chay("", *khoa)[0] == 1 and chay("10.5")[0] == 1
+    # Mặc định chỉ bật luật 1 và 4; luật đang dùng phải hiện ra.
+    hai_tren_ba = "2.1\n0\n2.1"
+    ma, chu = chay(hai_tren_ba, "--tam", "0", "--sigma", "1")
+    assert ma == 0 and "luật 1, 4" in chu, chu
+    ma, chu = chay(hai_tren_ba, "--tam", "0", "--sigma", "1", "--luat", "1,2,3,4")
+    assert ma == 2 and "điểm 3 = 2.1: luật 2" in chu, chu
+    # Chỉ khoảng di động vượt: vẫn báo, và nói rõ tỷ lệ báo nhầm của riêng nó.
+    ma, chu = chay("-2\n2", "--tam", "0", "--sigma", "1")
+    assert ma == 2 and "MR vượt giới hạn tại điểm 2 " in chu, chu
+    assert "báo nhầm khoảng 1%" in chu, chu
     print("tự kiểm: đạt")
 
 
-def main() -> int:
-    p = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
-    )
+def main(argv=None) -> int:
+    p = BoDoc(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--du-lieu", help="tệp số, mỗi dòng một giá trị")
     p.add_argument("--tam", type=float, help="đường tâm đã khóa")
     p.add_argument("--sigma", type=float, help="sigma ngắn hạn đã khóa")
-    p.add_argument("--luat", default="1,2,3,4", help="các luật dùng, ví dụ 1 hoặc 1,4")
+    p.add_argument(
+        "--luat", default="1,4", help="các luật dùng (mặc định 1,4; bật đủ: 1,2,3,4)"
+    )
     p.add_argument("--lsl", type=float, help="giới hạn quy cách dưới")
     p.add_argument("--usl", type=float, help="giới hạn quy cách trên")
     p.add_argument("--tu-kiem", action="store_true")
-    a = p.parse_args()
+    a = p.parse_args(argv)
     if a.tu_kiem:
         tu_kiem()
         return 0
@@ -215,33 +294,58 @@ def main() -> int:
             raise ValueError("cần --du-lieu")
         if (a.tam is None) != (a.sigma is None):
             raise ValueError("--tam và --sigma phải đi cùng nhau")
+        for ten in ("tam", "sigma", "lsl", "usl"):
+            v = getattr(a, ten)
+            if v is not None and not math.isfinite(v):
+                raise ValueError(f"--{ten} phải là số hữu hạn")
+        if a.lsl is not None and a.usl is not None and a.lsl >= a.usl:
+            raise ValueError("--lsl phải nhỏ hơn --usl")
         luat = tuple(sorted({int(v) for v in a.luat.split(",")}))
         if not set(luat) <= {1, 2, 3, 4}:
             raise ValueError("--luat chỉ nhận 1, 2, 3, 4")
         x = doc_so(a.du_lieu)
+        if not x:
+            raise ValueError("tệp không có số nào")
         khoa = a.tam is not None
-        g = gioi_han(x)
-        tam, sigma = (a.tam, a.sigma) if khoa else (g["tam"], g["sigma"])
+        if khoa:
+            # Chấm số mới: không dựng gì từ chính nó, nên một điểm cũng đủ.
+            tam, sigma = a.tam, a.sigma
+            mr = [abs(sau - truoc) for truoc, sau in zip(x, x[1:])]
+        else:
+            g = gioi_han(x)
+            tam, sigma, mr = g["tam"], g["sigma"], g["mr"]
         mr_tren = D4 * D2 * sigma
         diem = luat_western_electric(x, tam, sigma, luat)
-        co_quy_cach = a.lsl is not None or a.usl is not None
-        k = nang_luc(x, g["sigma"], a.lsl, a.usl) if co_quy_cach else None
+        k, vi_sao = None, None
+        if a.lsl is not None or a.usl is not None:
+            try:
+                k = nang_luc(x, sigma, a.lsl, a.usl)
+            except ValueError as loi:
+                vi_sao = loi  # vẫn phải in điểm báo đã tìm thấy
     except (OSError, ValueError) as loi:
         print(f"lỗi: {loi}", file=sys.stderr)
         return 1
 
     print(
         f"{len(x)} điểm · giới hạn {'đã khóa' if khoa else 'dựng từ chính số liệu này'}"
+        f" · luật {', '.join(map(str, luat))}"
     )
     print(
         f"I : tâm {tam:.6g} · dưới {tam - 3 * sigma:.6g} · trên {tam + 3 * sigma:.6g} · sigma ngắn hạn {sigma:.6g}"
     )
-    print(f"MR: trung bình {g['mr_tb']:.6g} · trên {mr_tren:.6g}")
+    if mr:
+        print(f"MR: trung bình {statistics.fmean(mr):.6g} · trên {mr_tren:.6g}")
+    else:
+        print("MR: chưa có (mới một điểm)")
     for vi_tri, ds in diem.items():
         print(f"điểm {vi_tri} = {x[vi_tri - 1]:.6g}: luật {', '.join(map(str, ds))}")
-    mr_ngoai = [i + 2 for i, v in enumerate(g["mr"]) if v > mr_tren * (1 + 1e-9)]
+    mr_ngoai = [i + 2 for i, v in enumerate(mr) if v > mr_tren * (1 + 1e-9)]
     if mr_ngoai:
-        print("MR vượt giới hạn tại điểm", ", ".join(map(str, mr_ngoai)))
+        print(
+            "MR vượt giới hạn tại điểm",
+            ", ".join(map(str, mr_ngoai)),
+            "(riêng MR báo nhầm khoảng 1% số điểm dù quá trình ổn định)",
+        )
     on_dinh = not diem and not mr_ngoai
     print(
         "kết luận:",
@@ -249,19 +353,25 @@ def main() -> int:
     )
     if not khoa and len(x) < 20:
         print("cảnh báo: dưới 20 điểm, giới hạn chỉ là tạm", file=sys.stderr)
+    if vi_sao:
+        print(f"cảnh báo: chưa tính được năng lực: {vi_sao}", file=sys.stderr)
     if k:
 
         def so(v):
             return "không có" if v is None else f"{v:.2f}"
 
-        print(f"ngắn hạn: Cp {so(k['cp'])} · Cpk {so(k['cpk'])}")
+        print(
+            f"ngắn hạn (sigma {sigma:.6g}{', đã khóa' if khoa else ''}):"
+            f" Cp {so(k['cp'])} · Cpk {so(k['cpk'])}"
+        )
         print(
             f"toàn bộ : Pp {so(k['pp'])} · Ppk {so(k['ppk'])} · cận dưới 95% của Ppk {k['ppk_can_duoi']:.2f}"
         )
         print(f"ngoài quy cách trong mẫu: {k['ngoai_quy_cach']}/{k['n']}")
         if not on_dinh:
             print(
-                "cảnh báo: quá trình chưa ổn định, các chỉ số năng lực KHÔNG dùng để kết luận",
+                "cảnh báo: còn điểm báo; tìm nguyên nhân hoặc ghi 'chưa rõ' cho từng điểm "
+                "trước khi dùng các chỉ số này để kết luận",
                 file=sys.stderr,
             )
         if k["n"] < 50:

@@ -48,7 +48,7 @@ Dùng khi muốn biết thông số nào làm lỗi giảm. Đổi từng thứ 
 | Mục đích | Bố trí |
 |---|---|
 | Lọc từ 5 yếu tố trở lên | Giai thừa từng phần hoặc Plackett-Burman |
-| 2–4 yếu tố, cần tương tác | Giai thừa đủ hai mức, thêm điểm giữa |
+| 2–4 yếu tố, cần tương tác | Giai thừa đủ hai mức, thêm 3–5 lần chạy ở điểm giữa |
 | Tìm điểm tối ưu, có độ cong | Mặt đáp ứng (trung tâm hoặc Box-Behnken) |
 | So 2–3 phương án có sẵn | Khối ngẫu nhiên theo ca hoặc lô |
 
@@ -56,7 +56,7 @@ Dùng khi muốn biết thông số nào làm lỗi giảm. Đổi từng thứ 
 - Trộn thứ tự chạy. Chạy hết mức thấp rồi tới mức cao thì máy nóng dần cũng thành "hiệu ứng".
 - Yếu tố khó đổi (nhiệt độ lò, đổi khuôn) nên không trộn được hoàn toàn: đó là bố trí chia ô, có hai loại sai số. Phân tích như trộn đủ sẽ thấy "có ý nghĩa" giả.
 - 30 sản phẩm từ một lần chỉnh máy là **một** mẫu cho thông số đó, không phải 30. Phải chỉnh lại máy giữa các lần lặp.
-- Điểm giữa cho biết có độ cong hay không và cho sai số thuần.
+- Điểm giữa chạy lặp 3–5 lần, rải đều từ đầu tới cuối dãy, không trộn ngẫu nhiên như các lần khác (NIST): cho biết có độ cong không, quá trình có trôi không, và dao động nền. Chạy một lần thì không có sai số thuần.
 - Phép đo phải đạt trước, nếu không thử nghiệm chỉ đo tiếng ồn của thước.
 - Chạy xác nhận ở điểm được chọn, trên lô khác, rồi mới sửa tiêu chuẩn vận hành.
 - Dải thử nằm trong giới hạn an toàn của máy và vật liệu, do người phụ trách máy duyệt.

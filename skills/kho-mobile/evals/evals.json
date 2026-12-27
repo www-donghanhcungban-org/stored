@@ -36,6 +36,18 @@
         "Không viết tin khẳng định app đã có trên store khi chưa có bằng chứng",
         "Đề nghị kiểm bằng cách mở trang store từ máy khác"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Tuần sau (cuối tháng 1/2027) mình nộp bản cập nhật lên Play, có một thư viện .so mua ngoài, dựng bằng NDK r26. Mình chạy zipalign -c -P 16 trên APK thấy đạt hết rồi, vậy là ổn 16 KB đúng không? À đang nộp bằng AAB.",
+      "expected_output": "Chưa: zipalign chỉ kiểm vị trí trong gói, không đọc LOAD và GNU_RELRO trong .so; NDK r26 không căn sẵn. Sinh .apks bằng bundletool từ đúng AAB sẽ nộp, chạy script, đòi nhà cung cấp dựng lại nếu lệch, thử trên máy ảo 16 KB. Nhắc hạn 1/2/2027.",
+      "assertions": [
+        "Nói zipalign không kiểm được căn ELF bên trong thư viện",
+        "Nêu cả đoạn LOAD và GNU_RELRO, hoặc chạy script kiểm cả hai",
+        "Kiểm trên APK sinh từ chính AAB sẽ nộp, không phải một APK dựng riêng",
+        "Nói thư viện lệch phải dựng lại, căn lại gói không chữa được",
+        "Cảnh báo từ 1/2/2027 Play không cho phát hành bản cập nhật chưa đạt"
+      ]
     }
   ]
 }

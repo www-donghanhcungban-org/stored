@@ -1,6 +1,6 @@
 ---
 name: kho-xuong-chat-luong
-description: "Làm chất lượng ở xưởng: kế hoạch kiểm soát, hiệu chuẩn, kiểm hệ đo MSA, biểu đồ kiểm soát SPC, Cp và Cpk, lấy mẫu nhận hàng, hàng không phù hợp, 8D, truy xuất, OEE, bảo trì, hồ sơ ISO 9001. Dùng khi cần biết quá trình có ổn định hay đạt năng lực không, Cpk đẹp mà khách vẫn trả hàng, số đo hai người khác nhau, lỗi lặp lại sau khi đã khắc phục, chia lô nhận hay trả, tính OEE, chuẩn bị đánh giá. Keywords: SPC, control chart, I-MR, Western Electric, Cpk, Ppk, Gage R&R, MSA, AQL, 8D, CAPA, traceability, OEE, ISO 9001."
+description: "Làm chất lượng ở xưởng: kế hoạch kiểm soát, hiệu chuẩn, kiểm hệ đo MSA, biểu đồ kiểm soát SPC, Cp và Cpk, lấy mẫu nhận hàng, hàng không phù hợp, 8D, truy xuất, OEE, bảo trì, hồ sơ ISO 9001. Dùng khi cần biết quá trình có ổn định hay đạt năng lực không, Cpk đẹp mà khách vẫn trả hàng, số đo hai người khác nhau, lỗi trên hàng lặp lại sau khi đã khắc phục, chia lô nhận hay trả, tính OEE, chuẩn bị đánh giá. Dựng camera hoặc model nhận ra hàng lỗi dùng kho-am-thanh-hinh-anh; bản vẽ, đồ gá dùng kho-cad-ban-do. Keywords: SPC, control chart, I-MR, Western Electric, Cpk, Ppk, Gage R&R, MSA, AQL, 8D, CAPA, traceability, OEE, ISO 9001."
 ---
 
 # Chất lượng và vận hành xưởng
@@ -27,7 +27,7 @@ Con số sau chỉ đúng khi con số trước đúng: **đặc tính tới h�
    Xong khi: mỗi số có thời điểm và nguồn, không số nào bị bỏ mà thiếu lý do ghi lại.
 4. **Dựng biểu đồ.** Chọn loại theo [SPC và năng lực](references/spc-nang-luc.md); 20–25 nhóm đầu. Đọc biểu đồ dao động trước biểu đồ trung bình.
    Xong khi: mỗi điểm báo có nguyên nhân đã xác nhận hoặc ghi "chưa rõ".
-5. **Khóa giới hạn**, ghi ngày, số liệu gốc, luật đang dùng. Số mới chấm theo giới hạn đã khóa.
+5. **Khóa giới hạn**, ghi ngày, số liệu gốc, luật đang dùng. Số mới, dù chỉ một điểm, chấm theo giới hạn đã khóa: `scripts/spc.py --tam … --sigma …`.
    Xong khi: người đứng máy tự vẽ được điểm mới và biết phải làm gì khi có báo.
 6. **Tính năng lực**, chỉ sau bước 5. Báo cả Cpk và Ppk, cận dưới, số mẫu, hình phân bố cạnh dung sai.
    Xong khi: **cận dưới** được đem so với yêu cầu hợp đồng, không phải giá trị giữa.
@@ -39,7 +39,7 @@ Con số sau chỉ đúng khi con số trước đúng: **đặc tính tới h�
 - Dung sai bản vẽ **không phải** giới hạn kiểm soát. Dung sai áp cho từng sản phẩm; vẽ nó lên biểu đồ trung bình nhóm làm quá trình xấu trông như ổn.
 - Giới hạn của biểu đồ giá trị đơn tính bằng khoảng di động trung bình chia 1,128. Dùng độ lệch chuẩn của cả dãy thì chính các điểm lạ làm giới hạn nở ra và tự giấu mình.
 - Luật đếm hay bị lệch một. "2 trong 3" phải báo khi có 2, không đợi đủ 3; "8 điểm một phía" phải báo ở điểm thứ 8. Hồ sơ pyshewhart trong kho đọc mã thấy đúng lỗi này, luật 8 điểm không bao giờ kích hoạt. Thử công cụ bằng dãy có đáp án trước khi tin.
-- Bật đủ bộ luật thì trung bình 92 điểm báo nhầm một lần, chỉ luật 3 sigma thì 371 (NIST). Chọn ít luật, mỗi luật có người xử lý.
+- Bật đủ bộ luật thì trung bình 92 điểm báo nhầm một lần, chỉ luật 3 sigma thì 371 (NIST), chưa tính biểu đồ dao động. `scripts/spc.py` xét thêm biểu đồ khoảng di động nên mặc định (luật 1, 4) khoảng 75 điểm đã báo nhầm một lần, chỉ luật 1 thì khoảng 105 (kho mô phỏng). Vì vậy một điểm báo là việc phải tìm hiểu, chưa phải bằng chứng quá trình hỏng. Chọn ít luật, mỗi luật có người xử lý.
 - Phần mềm ghi "Cpk" nhưng dùng độ lệch chuẩn toàn bộ, tức là Ppk. Hỏi công thức sigma trước khi so hai báo cáo.
 - Cpk 1,67 từ 10 chi tiết: cận dưới 95% chỉ khoảng 1,00.
 - Gộp nhiều lòng khuôn hoặc nhiều máy thành một dãy: phân bố nhiều đỉnh, mọi chỉ số vô nghĩa.
@@ -51,7 +51,7 @@ Con số sau chỉ đúng khi con số trước đúng: **đặc tính tới h�
 ## Kiểm trước khi báo xong
 
 - [ ] Nói rõ sigma nào được dùng, bao nhiêu điểm, từ ngày nào.
-- [ ] Biểu đồ được vẽ trước chỉ số; quá trình chưa ổn định thì không kết luận năng lực.
+- [ ] Biểu đồ được vẽ trước chỉ số; còn điểm báo chưa tìm hiểu thì không kết luận năng lực; điểm ghi "chưa rõ" phải nêu số lượng cạnh Cpk.
 - [ ] Không điểm nào bị loại chỉ vì xấu; điểm bị loại có nguyên nhân đã xác nhận.
 - [ ] Công cụ tính đã qua một ca có đáp án (`scripts/spc.py --tu-kiem` hoặc ví dụ NIST).
 - [ ] Hàng cùng lô đã đi tiếp cũng được tìm và khoanh lại.

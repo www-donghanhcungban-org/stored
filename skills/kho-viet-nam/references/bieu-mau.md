@@ -17,8 +17,8 @@ Dùng [libphonenumber](https://github.com/google/libphonenumber), vùng mặc đ
 
 ## Địa chỉ
 
-- Danh mục hành chính mới: 34 tỉnh, thành; không còn cấp huyện. Dữ liệu có phiên bản: [vietnamese-provinces-database](https://github.com/thanglequoc/vietnamese-provinces-database) (tác giả ghi không thuộc cơ quan nhà nước).
-- Biểu mẫu: tỉnh → xã, phường → ô chữ tự do "số nhà, đường, thôn". Có ô ghi chú cho người giao hàng.
+- Danh mục hành chính mới: 34 tỉnh, thành; không còn cấp huyện. Vẫn còn đổi: trong năm 2026 Đồng Nai (30/04), Quảng Ninh (01/09), Bắc Ninh (20/09) từ tỉnh thành thành phố trực thuộc trung ương. Dữ liệu có phiên bản: [vietnamese-provinces-database](https://github.com/thanglequoc/vietnamese-provinces-database), dùng từ v5.2.0 và đặt lịch kiểm bản mới (tác giả ghi không thuộc cơ quan nhà nước).
+- Biểu mẫu: tỉnh → xã, phường, **đặc khu** (đảo) → ô chữ tự do "số nhà, đường, thôn". Có ô ghi chú cho người giao hàng.
 - Lưu **mã kèm phiên bản danh mục**, và cả chuỗi hiển thị lúc nhập.
 - Địa chỉ trên đơn, hóa đơn đã lập: giữ nguyên. Bảng nối cũ sang mới nằm riêng.
 - Nhận cách gọi cũ khi tìm: người dùng còn gõ tên huyện nhiều năm.
@@ -28,7 +28,7 @@ Dùng [libphonenumber](https://github.com/google/libphonenumber), vùng mặc đ
 
 - `Intl.NumberFormat('vi-VN')` cho `1.234.567,5`; thêm `{style:'currency',currency:'VND'}` cho `1.500.000 ₫`. Khoảng trắng trước ₫ là loại không ngắt, nên so chuỗi trong test dễ trượt.
 - Đồng lưu bằng số nguyên. Ghi rõ bước làm tròn nằm ở đâu: từng dòng hay tổng.
-- Ô nhập: định dạng khi rời ô, không chèn dấu chấm lúc đang gõ rồi làm nhảy con trỏ. `1,500` thì hỏi lại. Hàm `doc_so` trả sẵn cờ cần xác nhận.
+- Ô nhập: định dạng khi rời ô, không chèn dấu chấm lúc đang gõ rồi làm nhảy con trỏ. `1,500` và `0.500` thì hỏi lại; hai số trong một ô thì từ chối, đừng ghép. Hàm `doc_so` trả sẵn cờ cần xác nhận.
 - "tr", "k", "tỷ" trong ô tìm giá: hiểu được nhưng phải hiện lại số đầy đủ.
 - Số thành chữ trên phiếu thu: dùng hàm có test cho 0, 15, 21, 101, 1.005, 1.000.005. "Linh" hay "lẻ", "nghìn" hay "ngàn": chọn theo nơi dùng và giữ một kiểu.
 - Bảng tiền: canh phải, chữ số rộng bằng nhau.

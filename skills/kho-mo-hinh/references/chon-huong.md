@@ -15,7 +15,7 @@ Hỏi "mô hình đang thiếu gì", không hỏi "nên dùng kỹ thuật nào"
 | Đáp án kiểm được bằng mã, mô hình **thỉnh thoảng** đã làm đúng | GRPO | Không bao giờ đúng thì phần thưởng toàn 0, không có gì để học |
 | Ngôn ngữ hoặc chuyên ngành mô hình chưa từng thấy | Học tiếp trên văn bản thô rồi SFT | Tốn nhất, chỉ khi có rất nhiều văn bản |
 
-Mốc theo lượng văn bản chuyên ngành (Orchestra ml-training-recipes): dưới 10 MB dùng RAG; 10–500 MB thì RAG kèm tinh chỉnh; trên 500 MB mới tính tới học tiếp trên văn bản thô. Đây là mốc kinh nghiệm của nguồn, không phải luật.
+Mốc theo lượng văn bản chuyên ngành (wshobson finetuning-method-selection): dưới 10 MB dùng RAG; 10–500 MB thì RAG kèm tinh chỉnh; trên 500 MB mới tính tới học tiếp trên văn bản thô. Đây là mốc kinh nghiệm của nguồn, không phải luật.
 
 ## Dừng ở đâu
 
@@ -30,8 +30,8 @@ Nửa khoảng tin cậy 95% ở tỷ lệ đúng 70%:
 | Số ca | Nửa khoảng | Dùng được cho |
 |---|---|---|
 | 50 | khoảng 13 điểm | Chỉ thấy khác biệt rất lớn |
-| 200 | khoảng 6,3 điểm | Quyết định thăng cấp thông thường |
-| 1.300 | khoảng 2,5 điểm | So hai bản gần nhau |
+| 200 | khoảng 6,3 điểm | Thấy mức tăng lớn ở việc chính; sàng mức tụt khả năng chung |
+| 1.300 | khoảng 2,5 điểm | Chốt là khả năng chung không tụt quá 5 điểm; so hai bản gần nhau |
 
 Hai bản chạy trên **cùng** bộ ca thì so theo từng ca (bản nào đúng khi bản kia sai) sẽ nhạy hơn so hai tỷ lệ rời.
 

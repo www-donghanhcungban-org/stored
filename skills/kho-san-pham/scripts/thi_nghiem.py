@@ -4,7 +4,8 @@
   co-mau   cần bao nhiêu người mỗi nhánh, chạy mấy tuần; hoặc với lượng người đang có
            thì thấy được mức thay đổi nhỏ nhất là bao nhiêu
   srm      số người vào hai nhánh có khớp tỷ lệ đã đặt không (chi bình phương)
-  doc      chênh lệch kèm khoảng tin cậy 95%, chỉ sau khi SRM đạt
+  doc      chênh lệch kèm khoảng tin cậy, chỉ sau khi SRM đạt; từ ba nhánh thì thêm --nhanh
+           đúng như lúc tính cỡ mẫu để khoảng rộng ra theo số phép so
 
 Chỉ dùng cho chỉ số dạng tỷ lệ, mỗi người tính một lần, cỡ mẫu chốt trước, đọc một lần.
 Doanh thu, số lần, tỷ số có mẫu số thay đổi, hoặc xem giữa chừng: cần phép khác.
@@ -33,11 +34,36 @@ def ty_le(chu):
     return gia_tri
 
 
+def muc_tang(chu):
+    """Mức tăng tương đối: đọc như ty_le nhưng nhận cả từ 100% trở lên."""
+    chu = str(chu).strip().replace(",", ".")
+    gia_tri = float(chu.rstrip("%"))
+    if chu.endswith("%") or gia_tri >= 1:
+        gia_tri /= 100
+    if not 0 < gia_tri < math.inf:
+        raise argparse.ArgumentTypeError(f"{chu} phải lớn hơn 0")
+    return gia_tri
+
+
+def chia_alpha(alpha, nhanh):
+    """Alpha cho mỗi phép so với bản gốc; dùng chung cho lúc tính cỡ mẫu và lúc đọc."""
+    if nhanh < 2:
+        raise ValueError("cần ít nhất hai nhánh, tính cả bản gốc")
+    if not 0 < alpha < 1:
+        raise ValueError(f"--alpha {alpha} phải nằm giữa 0 và 1, ví dụ 0.05")
+    return alpha / (nhanh - 1)
+
+
+def so_tuan(nguoi, moi_ngay):
+    """Số tuần trọn; đủ người sớm vẫn chạy ít nhất 2 tuần (references/thi-nghiem.md)."""
+    return max(2, math.ceil(nguoi / moi_ngay / 7))
+
+
 def co_mau(goc, moi, alpha=0.05, suc_manh=0.8, nhanh=2):
     """Số người mỗi nhánh, hai phía. Nhiều nhánh thì chia alpha cho số phép so với gốc."""
     if not 0 < moi < 1 or goc == moi:
         raise ValueError(f"tỷ lệ đích {moi:.4f} không hợp lệ hoặc bằng tỷ lệ gốc")
-    za = CHUAN.inv_cdf(1 - alpha / (nhanh - 1) / 2)
+    za = CHUAN.inv_cdf(1 - chia_alpha(alpha, nhanh) / 2)
     zb = CHUAN.inv_cdf(suc_manh)
     giua = (goc + moi) / 2
     tu = za * math.sqrt(2 * giua * (1 - giua))
@@ -120,8 +146,14 @@ def doc_ket_qua(xa, na, xb, nb, alpha=0.05):
 
 def lenh_co_mau(a):
     """In cỡ mẫu và thời gian, hoặc mức nhỏ nhất thấy được."""
-    if a.nhanh < 2:
-        raise ValueError("cần ít nhất hai nhánh, tính cả bản gốc")
+    chia_alpha(a.alpha, a.nhanh)
+    for ten, gia_tri in (("--moi-ngay", a.moi_ngay), ("--tuan", a.tuan)):
+        if gia_tri is not None and not 0 < gia_tri < math.inf:
+            raise ValueError(f"{ten} phải là số lớn hơn 0")
+    if a.tang is not None and a.goc * (1 + a.tang) >= 1:
+        raise ValueError(
+            f"tăng {a.tang:.1%} từ {a.goc:.2%} thì chạm hoặc vượt 100%, không thể đạt"
+        )
     ra = 0
     if a.nhanh > 2:
         print(
@@ -136,7 +168,7 @@ def lenh_co_mau(a):
             n = co_mau(a.goc, a.goc * (1 + tang), a.alpha, a.suc_manh, a.nhanh)
             dong = f"  tăng {tang:.1%} ({a.goc:.2%} → {a.goc * (1 + tang):.2%}): {n:,} người mỗi nhánh"
             if a.moi_ngay:
-                tuan = max(1, math.ceil(n * a.nhanh / a.moi_ngay / 7))
+                tuan = so_tuan(n * a.nhanh, a.moi_ngay)
                 dong += f", {tuan} tuần trọn"
                 if he_so == 1 and tuan > 8:
                     ra = 1
@@ -159,6 +191,10 @@ def lenh_co_mau(a):
         print(
             f"  tức {a.goc:.2%} → {a.goc * (1 + muc):.2%}. Thay đổi yếu hơn thì đừng thử."
         )
+        if a.tuan < 2:
+            print(
+                "  Dưới 2 tuần: chưa qua đủ hai vòng ngày trong tuần; chạy ít nhất 2 tuần."
+            )
     else:
         raise ValueError("cần --tang, hoặc --moi-ngay cùng --tuan")
     return ra
@@ -181,11 +217,19 @@ def lenh_srm(dem, phan):
 
 def lenh_doc(a):
     """Kiểm SRM rồi mới in chênh lệch."""
+    alpha = chia_alpha(a.alpha, a.nhanh)
     if lenh_srm([a.a[1], a.b[1]], a.ty_le):
         return 1
-    pa, pb, lech, thap, cao = doc_ket_qua(*a.a, *a.b)
+    if a.nhanh > 2:
+        print(
+            f"{a.nhanh - 1} phép so với bản gốc: đã chia alpha {a.alpha} cho {a.nhanh - 1}. "
+            "SRM ở trên mới xét hai nhánh; chạy srm với mọi nhánh."
+        )
+    pa, pb, lech, thap, cao = doc_ket_qua(*a.a, *a.b, alpha)
     print(f"A {pa:.3%}, B {pb:.3%}, chênh {lech * 100:+.3f} điểm %")
-    print(f"  khoảng tin cậy 95%: {thap * 100:+.3f} tới {cao * 100:+.3f} điểm %")
+    print(
+        f"  khoảng tin cậy {1 - alpha:.1%}: {thap * 100:+.3f} tới {cao * 100:+.3f} điểm %"
+    )
     if thap > 0 or cao < 0:
         print(
             f"  B {'cao' if thap > 0 else 'thấp'} hơn A. So đầu khoảng gần 0 với mức đáng làm đã ghi trước."
@@ -219,7 +263,30 @@ def tu_kiem():
     assert lech == 0 and thap < 0 < cao
     _, _, _, thap, _ = doc_ket_qua(300, 10_000, 400, 10_000)
     assert thap > 0
+    # cùng số liệu: hai nhánh thì B thắng, bốn nhánh thì chưa phân biệt được
+    kq = (300, 10_000, 355, 10_000)
+    assert doc_ket_qua(*kq)[3] > 0 > doc_ket_qua(*kq, chia_alpha(0.05, 4))[3]
+    assert muc_tang("100%") == muc_tang("100") == 1 and muc_tang("0,1") == 0.1
+    assert so_tuan(5036, 5000) == 2 and so_tuan(107_000, 800) == 20
+    dung = argparse.Namespace(
+        goc=0.02, tang=0.1, moi_ngay=400, tuan=None, nhanh=2, alpha=0.05, suc_manh=0.8
+    )
+    for doi in (
+        {"moi_ngay": -400},
+        {"moi_ngay": 0},
+        {"tang": None, "tuan": -2},
+        {"goc": 0.6, "tang": 0.7},
+        {"nhanh": 1},
+        {"tang": None, "tuan": math.inf},
+    ):
+        try:
+            lenh_co_mau(argparse.Namespace(**{**vars(dung), **doi}))
+        except ValueError:
+            continue
+        raise AssertionError(f"đáng lẽ phải báo lỗi: {doi}")
     for sai in (
+        lambda: chia_alpha(0.05, 1),
+        lambda: chia_alpha(5, 2),
         lambda: srm([1], [1]),
         lambda: doc_ket_qua(5, 3, 1, 3),
         lambda: co_mau(0.9, 1.1),
@@ -239,7 +306,9 @@ def main():
     c = con.add_parser("co-mau", help="cỡ mẫu và thời gian chạy")
     c.add_argument("--goc", type=ty_le, required=True, help="tỷ lệ hiện tại, ví dụ 3%%")
     c.add_argument(
-        "--tang", type=ty_le, help="mức tăng TƯƠNG ĐỐI nhỏ nhất đáng làm, ví dụ 10%%"
+        "--tang",
+        type=muc_tang,
+        help="mức tăng TƯƠNG ĐỐI nhỏ nhất đáng làm, ví dụ 10%%; được từ 100%% trở lên",
     )
     c.add_argument(
         "--moi-ngay", type=float, help="số NGƯỜI MỚI vào thử nghiệm mỗi ngày, mọi nhánh"
@@ -255,6 +324,13 @@ def main():
     d.add_argument("--a", type=int, nargs=2, required=True, metavar=("CHUYEN", "NGUOI"))
     d.add_argument("--b", type=int, nargs=2, required=True, metavar=("CHUYEN", "NGUOI"))
     d.add_argument("--ty-le", type=float, nargs=2)
+    d.add_argument(
+        "--nhanh",
+        type=int,
+        default=2,
+        help="tổng số nhánh của thử nghiệm, tính cả bản gốc; như lúc chạy co-mau",
+    )
+    d.add_argument("--alpha", type=float, default=0.05, help="như lúc chạy co-mau")
     a = p.parse_args()
     if a.tu_kiem:
         tu_kiem()

@@ -1,6 +1,6 @@
 ---
 name: kho-san-pham
-description: "Quyết định làm gì cho sản phẩm và biết nó có tác dụng không: chọn giả định, phỏng vấn người dùng, khảo sát, xếp thứ tự tính năng, đặt sự kiện đo, đọc phễu và giữ chân, thử nghiệm A/B, cờ tính năng, mở dần. Dùng khi chưa rõ khách có cần không, có quá nhiều yêu cầu tính năng, viết câu hỏi phỏng vấn, người dùng bỏ giữa chừng, số liệu lệch nhau, hỏi A/B chạy bao lâu hoặc bản B có thắng thật không, bật tính năng cho vài phần trăm người, dọn cờ cũ. Viết nội dung bán hàng và SEO thì dùng kho-marketing-seo. Keywords: product discovery, user interview, survey, prioritization, RICE, analytics, funnel, retention, A/B test, sample size, SRM, feature flag."
+description: "Quyết định làm gì cho sản phẩm và biết nó có tác dụng không: chọn giả định, phỏng vấn người dùng, khảo sát, xếp thứ tự tính năng, đặt sự kiện đo, phễu, giữ chân, A/B, cờ tính năng, mở dần. Dùng khi chưa rõ khách có cần không, quá nhiều yêu cầu tính năng, viết câu hỏi phỏng vấn, người dùng bỏ giữa chừng, số sự kiện lệch với đơn thật, hỏi A/B chạy bao lâu hoặc bản B có thắng thật không, bật tính năng cho vài phần trăm người, dọn cờ cũ. Hai báo cáo doanh thu lệch dùng kho-data; canary bản triển khai dùng kho-devops; bài bán hàng, SEO dùng kho-marketing-seo. Keywords: user interview, prioritization, analytics, funnel, retention, A/B test, sample size, SRM, feature flag."
 ---
 
 # Sản phẩm: tìm nhu cầu, đo, thử nghiệm
@@ -12,7 +12,7 @@ Mỗi việc ở đây phục vụ **một quyết định sắp phải ra**. Vi
 | Tình huống | Đọc |
 |---|---|
 | Chưa có người dùng, chưa rõ nhu cầu, nhiều yêu cầu chồng nhau | [hiểu người dùng](references/hieu-nguoi-dung.md) |
-| Đặt sự kiện, phễu, giữ chân, số liệu lệch | [đo lường](references/do-luong.md) |
+| Đặt sự kiện, phễu, giữ chân, số sự kiện lệch với đơn thật | [đo lường](references/do-luong.md) |
 | A/B: có nên chạy, bao lâu, đọc kết quả | [thử nghiệm](references/thi-nghiem.md) |
 | Bật dần, nút tắt khẩn, cờ cũ | [cờ tính năng](references/co-tinh-nang.md) |
 
@@ -43,6 +43,7 @@ Dưới vài trăm người dùng mỗi tuần thì gần như mọi câu hỏi 
 - "Không có ý nghĩa thống kê" bị viết thành "không có tác động". Đọc khoảng tin cậy.
 - Xem mỗi ngày rồi dừng khi thắng: trong 28 lần xem, 28% phép thử giữa hai bản giống hệt nhau báo có khác biệt (mô phỏng của kho).
 - "Người dùng tính năng X ở lại nhiều hơn" không có nghĩa X giữ chân. Người ở lại lâu chạm mọi thứ.
+- Thử nhiều nhánh mà vẫn đọc từng cặp ở mức 95%: ba bản mới giống hệt bản gốc, 12–13% lần thử có ít nhất một bản "khác biệt" (mô phỏng của kho). Thêm `--nhanh` cả lúc tính mẫu lẫn lúc đọc.
 - Nhóm mới đăng ký tuần này chưa đủ ngày mà đã đem so giữ chân.
 - "Anh có dùng không" luôn được trả lời "có". Hỏi lần gần nhất và số tiền đã bỏ ra.
 - AI tóm phỏng vấn hay sửa câu nói cho mượt mà vẫn để trong ngoặc kép. Tìm lại nguyên văn từng câu.

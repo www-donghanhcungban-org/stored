@@ -17,9 +17,11 @@ docs/dang-nhap.md <- src/auth/, src/session.js
 python3 scripts/tai_lieu_cu.py bang.txt --repo .
 ```
 
-Kết quả một trong ba: `cũ` (mã đổi sau tài liệu), `mới`, `không biết`. **Không biết không phải là mới**: xảy ra khi clone nông, đổi tên tệp, hoặc hai nhánh rời nhau. Lấy đủ lịch sử bằng `git fetch --unshallow` rồi chạy lại.
+Kết quả một trong ba: `cũ` (mã đổi sau tài liệu), `mới`, `không biết`. **Không biết không phải là mới**: xảy ra khi clone nông, đường dẫn trong bảng gõ sai hoặc không còn, hoặc hai nhánh rời nhau. Clone nông thì `git fetch --unshallow`, đường dẫn sai thì sửa bảng, rồi chạy lại. Mã thoát: 1 có trang cũ, 2 chạy sai; chỉ có `không biết` vẫn thoát 0, nên trong CI phải in danh sách ra.
 
-`cũ` cũng chưa chắc sai: mã có thể chỉ đổi định dạng. Mở khác biệt từ commit cuối của tài liệu tới nay, so từng khẳng định.
+`cũ` cũng chưa chắc sai: mã có thể chỉ đổi định dạng. **`mới` cũng chưa chắc đúng**: nó chỉ nói tài liệu được chạm sau hoặc cùng lúc với mã, kể cả khi chỉ sửa lỗi gõ (riêng commit chỉ đổi tên tài liệu thì script đã bỏ qua). Trang quan trọng (cài đặt, bảo mật, thanh toán) vẫn rà từng khẳng định dù báo `mới`.
+
+Với trang `cũ`: script in kèm commit sửa nội dung cuối của tài liệu. Chạy `git diff <commit đó> -- <đường dẫn mã>` rồi so từng khẳng định. Đừng tự lấy commit từ `git log -1` của trang: trang vừa đổi tên thì đó là commit đổi tên, khác biệt sẽ ra rỗng.
 
 ## Rà một trang cũ
 

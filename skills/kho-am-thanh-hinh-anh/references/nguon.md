@@ -23,6 +23,14 @@ VieNeu-TTS, PhoWhisper, giấy phép FLUX.2 và Ultralytics, mức 2–4 tuần 
 - **Cú pháp trọng số `(từ:1.5)`.** Orchestra viết như diffusers hiểu được. Chọn coi là cú pháp của giao diện; cần trọng số thì dùng thư viện riêng.
 - **Bộ phát hiện khởi đầu.** Trang của kho nhắc Ultralytics trước; Hugging Face dùng D-FINE. Chọn D-FINE vì giấy phép AGPL của Ultralytics vướng sản phẩm đóng.
 
+## Đính chính so với nguồn
+
+Đối chiếu ngày 27/12/2026 với trang của từng dự án:
+
+- comfyui-agent-skill đưa `qwen3_tts_clone` làm đường nhân bản giọng mà không nhắc ngôn ngữ. README của Qwen3-TTS liệt kê 10 thứ tiếng, không có tiếng Việt; bảng model của F5-TTS cũng không, và bản gốc là CC BY-NC 4.0.
+- WhisperX tự tải `nguyenvulebinh/wav2vec2-base-vi-vlsp2020` để căn từ tiếng Việt; trang model ghi CC BY-NC 4.0.
+- VieNeu-TTS: README ghi mẫu 3–8 giây, cắt còn tối đa 8 giây; v3 Turbo là bản mở mới nhất, v4 đóng.
+
 ## Đã tự thử và giới hạn
 
 - `scripts/doi_chieu_loi.py`: các ca tự kiểm và một tệp mẫu bốn câu.
