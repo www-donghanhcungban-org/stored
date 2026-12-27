@@ -5,6 +5,8 @@ Mỗi nhóm một trang ngắn: thế nào là đạt, làm theo thứ tự nào
 **Không có cách làm hoàn hảo cho mọi hoàn cảnh.** Mục tiêu ở đây là kết quả *kiểm chứng được*: biết nó đạt tới đâu, còn thiếu gì, và khi nào nên dừng.
 
 > **Muốn xem nhanh:** [bảng quy trình](bang-tong-hop.md) có một dòng cho mỗi nhóm và mỗi hạng mục, từ chuẩn bị, bắt đầu, làm, kiểm, bàn giao tới theo dõi.
+>
+> **Hai hạng mục rộng đã tách chi tiết:** [backend theo 18 loại việc](08-backend-chi-tiet.md) và [devops theo 17 loại việc](11-devops-chi-tiet.md).
 
 ## Bảy điều chung cho mọi nhóm
 

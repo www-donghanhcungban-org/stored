@@ -108,7 +108,7 @@ Cột *Đạt khi* không có nguồn cạnh số thì là đề xuất, chưa �
 
 | Hạng mục | 1. Chuẩn bị | 2. Bắt đầu từ | 3. Làm | 4. Đạt khi | 5. Bàn giao | 6. Theo dõi, cải tiến |
 |---|---|---|---|---|---|---|
-| `backend` | Bất biến, ma trận quyền, hợp đồng API | Test với CSDL thật qua [testcontainers/testcontainers-python](../30-software-testing-quality/README.md#testcontainers-python-factory) | Schema → lát dọc → chống trùng → test đồng thời → đo. **Mấu chốt:** một khối chia mô-đun, bất biến đặt trong CSDL, khóa chống trùng | 20 yêu cầu giống nhau gửi song song cho một kết quả; tài khoản B không chạm được đồ của A | API có tài liệu, migration, lệnh lùi | Lỗi, p95, truy vấn chậm, hàng đợi tồn |
+| `backend` ([18 loại việc](08-backend-chi-tiet.md)) | Bất biến, ma trận quyền, hợp đồng API | Test với CSDL thật qua [testcontainers/testcontainers-python](../30-software-testing-quality/README.md#testcontainers-python-factory) | Schema → lát dọc → chống trùng → test đồng thời → đo. **Mấu chốt:** một khối chia mô-đun, bất biến đặt trong CSDL, khóa chống trùng | 20 yêu cầu giống nhau gửi song song cho một kết quả; tài khoản B không chạm được đồ của A | API có tài liệu, migration, lệnh lùi | Lỗi, p95, truy vấn chậm, hàng đợi tồn |
 | `data` | Câu hỏi cần trả lời, nguồn, chủ từng chỉ số | [duckdb/duckdb](../15-ai-for-data/README.md#ch-duckdb) và [unionai-oss/pandera](../15-ai-for-data/README.md#n2-pandera) | Nạp thô → làm sạch → mô hình → kiểm → báo cáo. **Mấu chốt:** giữ dữ liệu thô, mỗi chỉ số một định nghĩa, chạy lại ra như cũ | Kiểm tự động chặn báo cáo khi khóa trùng, rỗng, cũ hoặc lệch tổng | Từ điển chỉ số, lịch chạy, cách chạy lại | Độ tươi, lệch nguồn, báo cáo không ai xem thì bỏ |
 
 ## 09 · Bảo mật
@@ -130,7 +130,7 @@ Cột *Đạt khi* không có nguồn cạnh số thì là đề xuất, chưa �
 
 | Hạng mục | 1. Chuẩn bị | 2. Bắt đầu từ | 3. Làm | 4. Đạt khi | 5. Bàn giao | 6. Theo dõi, cải tiến |
 |---|---|---|---|---|---|---|
-| `devops` | Mức dừng, mức mất dữ liệu, ngân sách | [restic/restic](../09-engineering-checklists/README.md#operations-recovery-cost-evidence) và một lần diễn tập; [louislam/uptime-kuma](../36-self-hosting-homelab/README.md#chuyen-uptime-kuma) đặt ở nơi khác | Máy bằng mã → HTTPS → CI/CD → backup → cảnh báo. **Mấu chốt:** một máy chủ trước, hạ tầng bằng mã, cảnh báo theo ảnh hưởng tới người dùng | Dựng lại từ số không được; đã khôi phục backup thật và ghi thời gian | Trang vận hành và diễn tập khôi phục | SLO, chi phí, bản vá, diễn tập mỗi quý |
+| `devops` ([17 loại việc](11-devops-chi-tiet.md)) | Mức dừng, mức mất dữ liệu, ngân sách | [restic/restic](../09-engineering-checklists/README.md#operations-recovery-cost-evidence) và một lần diễn tập; [louislam/uptime-kuma](../36-self-hosting-homelab/README.md#chuyen-uptime-kuma) đặt ở nơi khác | Máy bằng mã → HTTPS → CI/CD → backup → cảnh báo. **Mấu chốt:** một máy chủ trước, hạ tầng bằng mã, cảnh báo theo ảnh hưởng tới người dùng | Dựng lại từ số không được; đã khôi phục backup thật và ghi thời gian | Trang vận hành và diễn tập khôi phục | SLO, chi phí, bản vá, diễn tập mỗi quý |
 | `feature-management` | Tên cờ, chủ, ngày gỡ, giá trị mặc định | [open-feature/flagd](../28-product-discovery-experimentation/README.md#flagd) với một cờ | Bọc mã → bật nội bộ → phần nhỏ → tất cả. **Mấu chốt:** tách triển khai khỏi bật tính năng; cờ có chủ và ngày gỡ | Tắt được ngay không cần triển khai lại; máy chủ cờ chết vẫn có giá trị mặc định đúng | Cách tắt khẩn cấp | Cờ quá hạn thì gỡ khỏi mã |
 
 ## 12 · Tự động hóa
@@ -188,5 +188,5 @@ Cột *Đạt khi* không có nguồn cạnh số thì là đề xuất, chưa �
 ## Giới hạn
 
 - Mỗi dòng là một câu tóm, nên bỏ bớt điều kiện. Khi bảng và trang nhóm khác nhau, theo trang nhóm.
-- Hạng mục rộng như `backend`, `devops`, `data` chứa nhiều loại việc; dòng ở đây chỉ nêu điều đúng cho phần lớn. Tra tiếp ở [catalog](../catalog/README.md).
+- Hạng mục rộng chứa nhiều loại việc; dòng ở đây chỉ nêu điều đúng cho phần lớn. Đã tách chi tiết: [backend theo 18 loại việc](08-backend-chi-tiet.md), [devops theo 17 loại việc](11-devops-chi-tiet.md). Tra tiếp ở [catalog](../catalog/README.md).
 - Nguồn của các ngưỡng có số nằm ở bảng "Thế nào là đạt" của từng trang nhóm.

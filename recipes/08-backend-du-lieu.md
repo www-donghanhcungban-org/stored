@@ -4,6 +4,8 @@
 
 Gồm các hạng mục: `backend`, `data`.
 
+> Làm một việc cụ thể (đăng nhập, thanh toán, hàng đợi, migration…): xem [backend theo 18 loại việc](08-backend-chi-tiet.md).
+
 ## Thế nào là đạt
 
 | Kiểm | Ngưỡng | Cách đo | Căn cứ |
