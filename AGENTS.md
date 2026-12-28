@@ -64,3 +64,7 @@ Skill `.claude/skills/`: factory autopilot complete optimize blueprint gate rese
 - UI (bỏ nếu không có giao diện): theo `DESIGN.md` và token; xong việc UI khi `<XT> contrast <theme.css> --pairs <file>` xanh (`UX-DS-003`, `UX-DS-020`).
 - Tên phiên **bắt buộc, đặt ngay đầu phiên**: `<Tên repo> — <tên nhánh>` (`LOOP-HARNESS-028`).
 - Giao tiếp: tiếng Việt có dấu, ngắn, dẫn đầu bằng kết quả; báo cáo cuối: đã làm · bằng chứng · D-NNN · còn treo · đề xuất.
+
+## Mặc định khi phát triển web
+
+Ưu tiên SEO, AEO, GEO, AIO và SXO ngay khi thiết kế, triển khai và nghiệm thu trang công khai. Đọc phần liên quan trong ~/stored/39-web-seo-geo/README.md hoặc https://github.com/www-donghanhcungban-org/stored/tree/main/39-web-seo-geo khi cần. Với URL bị tác động, kiểm mục đích tìm kiếm, HTTP, render, robots/noindex, canonical, liên kết và sitemap, metadata, schema khớp nội dung, trả lời có nguồn, mobile và Core Web Vitals. Chọn kiểm thử phù hợp phạm vi, báo điều chưa đo, tách trích dẫn AI khỏi traffic và chuyển đổi. Không mở trang riêng tư, đổi quyền bot hay gửi dữ liệu ra ngoài để tối ưu. Tôn trọng yêu cầu cụ thể của dự án và người dùng.
